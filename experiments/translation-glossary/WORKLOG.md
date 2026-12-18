@@ -1084,3 +1084,29 @@ A second read of the ANOVA call sites narrowed the `analysisOfVariance` context.
 This was a context-only correction; no source metadata, locale translation, or key coverage changed. The complete source audit after adding `analysisOfVariance` remains valid: 276 records × 7 locales = 1,932 exact comparisons, zero mismatches; 1,932 placeholder comparisons, zero mismatches; zero duplicate source keys; zero missing definitions, contexts, or translations. Current totals remain 227 concepts (67 labels + 160 primary terms), 49 variants attached to 36 concepts, 209/241 term keys covered, and 32 unselected.
 
 The latest branch state before this WORKLOG append was `eece464812c6fc4ec5966f91ee126166bb4f8961`; comparison with `chatgpt/w147-c1` was 226 commits ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge or rebase was performed. Validator `validate.mjs` remains unexecuted in a repository checkout; no runtime code or locale dictionaries were modified.
+## 2026-12-18 — Multilingual foundation design and source audit
+
+The owner clarified that centralization must not become an end in itself: a unified system that makes translation editing harder is unacceptable, and existing implementation changes could span many files. This is now a binding design constraint.
+
+Added:
+- `experiments/translation-glossary/I18N-FOUNDATION-DESIGN.ja.md`: design principles, boundaries, decision criteria, phased improvement plan, and prohibited changes.
+- `experiments/translation-glossary/I18N-ARCHITECTURE-AUDIT.ja.md`: read-only audit of format locales, warning catalogue, report messages, and API translation JSON.
+
+Source findings:
+- FormatLocale separates labels, messages, terms, and explain; their roles and fallback rules differ.
+- Warning translations use a separate stable-ID catalogue and exact-match lookup; unknown warning text remains unchanged.
+- report() has its own locale message modules with report-specific phrase fragments and placeholders.
+- API documentation JSON is keyed by API symbol/member and stores English/Japanese documentation text; it is not the runtime format locale.
+- The multilingual glossary is a concept/provenance audit layer and must not become the runtime source of truth.
+
+No runtime code, locale dictionary, API translation JSON, generated file, or test was changed. No test or validator was executed in a repository checkout. The audit is deliberately partial: full warning/report locale parity, complete fallback construction, explain fallback, and API translation generation/stale-hash workflow remain to be examined.
+
+Current branch HEAD at this work-log checkpoint: `369dbaca2e1a91d186a4ac95e15b1efdd83c05a4`. Comparison with `chatgpt/w147-c1`: 230 ahead / 3 behind; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Do not merge or rebase.
+
+### Next exact steps
+
+1. Complete the read-only audit of warning catalogue key parity, report locale key/placeholder parity, and `completeLocale` / `explain` fallback behavior.
+2. Review the existing `validate.mjs` statically for false positives, missing invariants, and consistency with the actual schema; do not claim execution.
+3. Continue concept-level review of the 49 source variants and the 32 unselected term keys using call-site evidence. Do not add entries mechanically.
+4. Update the glossary overview, inventories, work log, and handoff consistently after each coherent batch.
+5. Keep implementation changes out of this branch unless the owner explicitly authorizes a separate scoped change.
