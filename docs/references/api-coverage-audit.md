@@ -1,0 +1,95 @@
+# Public API reference-coverage audit
+
+## Scope and audit basis
+
+This audit compares the package's published API surface with the reference corpus in this directory. It is a literature/provenance audit, not a proof that every implementation is mathematically correct.
+
+- Audited branch: `docs/statistical-references`.
+- Package version at the inspected branch snapshot: `1.46.0`.
+- Public entry points: root `.` plus 17 package subpaths in `package.json`; `./package.json` is metadata, not a statistical API.
+- Root declarations are assembled by `src/index.ts`; the complete public API reference entry additionally re-exports the 11 areas that are intentionally outside the root barrel through `src/api-reference.ts`.
+- API entry modules inspected: `src/entries/*.ts`.
+- Reference sources inspected: `docs/references/references.yaml`, source comments in algorithm implementations, and preserved clean-room research notes.
+- The source tree contains many internal modules. A method was counted as in scope only when reachable through a package export entry, not merely because an internal implementation file exists.
+
+### Important count limitation
+
+A previously recorded TypeScript-Compiler-API inventory (documented in `briefs/cs/rstats-cs-public-api-inventory.ja.md`) was produced against package version 1.44.3, not this 1.46.0 snapshot. It recorded 18 entry points, 3,265 export-path entries, 2,026 distinct resolved symbols, 1,500 callable function export paths, 923 distinct callable function symbols, and 1,103 distinct non-function type exports. These are historical baseline figures, **not certified current counts**. The generated inventory was deliberately not committed and the remote GitHub file interface used for this audit cannot execute `npm run spec:inventory` against the checkout. Therefore this report does not misrepresent those figures as a fresh 1.46.0 measurement.
+
+The full, current denominator must be refreshed in a repository checkout with:
+
+```sh
+npm run spec:inventory
+npm run spec:coverage
+```
+
+The historical inventory is still useful evidence that the public surface is much larger than a hand-written list of popular functions: it includes thousands of export paths, hundreds of distinct functions, and a large public type surface.
+
+## Public entry-point inventory and reference assessment
+
+| Public entry point | Main exported API families | Reference coverage in current corpus | Audit finding |
+|---|---|---|---|
+| `.` | Root barrel: special functions, probability distributions/random generation, tests/models, linear algebra, descriptive statistics, numerics | Mixed; it inherits the coverage of the areas below | A barrel is not a separate method family. Audit each underlying subpath; do not count a root re-export as new bibliographic coverage. |
+| `./distributions` | Density/CDF/quantile functions; random variates; RNG algorithms and streams; multivariate normal/t distributions | Partial | The eight explicit RNG algorithm papers plus Loader now cover several named algorithms. General distribution theory, tail/quantile algorithms, noncentral distributions, multivariate probability integration, and several RNG generators still need a systematic source pass. |
+| `./tests` | Hypothesis tests, confidence intervals, effect sizes, power/sample size, ANOVA, regression/survival tests, ROC, multiple comparisons, meta-analysis exports | Moderate but uneven | The imported bibliography has strong topical sections for contingency tables, nonparametric tests, correlation, normality/variance, ROC, survival, and meta-analysis. Loader and the six multiple-testing/p-value records have now closed explicit source-comment gaps. Many specialized test variants still need method-level confirmation. |
+| `./linalg` | QR, LU, Cholesky, eigen, Schur, SVD, matrix exponential, solve/inverse, condition numbers, PCA-related decomposition | Weak | Golub–Reinsch covers the cited SVD implementation only. QR/LU/Cholesky/eigen/Schur, balancing, matrix exponential, rank-deficient least squares, and condition estimation do not yet have a verified API-specific source map. |
+| `./descriptive` | Summary/moments, quantiles/ranks, covariance/correlation, missingness, tables, density/histograms, LOWESS, factor analysis, omega, QCC | Partial | Correlation, factor analysis, quality control, and selected robust/descriptive methods have topical bibliography coverage. Robust moments, quantile conventions, bandwidth selection, density estimation, omega variants, and specific control-chart rules need a method-to-source check. |
+| `./numerics` | Integration, optimization, roots, interpolation, derivatives/Jacobians/Hessians, ODE, polynomial roots | Weak | The bibliography is not yet a numerical-analysis bibliography. QUADPACK/Gauss–Kronrod, optimization methods, interpolation/splines, ODE solvers, root-finding, and polynomial root algorithms need primary algorithm references. |
+| `./special` | Gamma/beta, Bessel, erf, incomplete functions, digamma/polygamma, log-exp transforms | Weak | Loader is a binomial probability source, not a general special-function source. Approximation/continued-fraction/asymptotic algorithms and accuracy regimes need their own verified references. |
+| `./mixed` | Linear/generalized linear mixed models, random effects, inference, confidence intervals, simulation | Partial | The corpus includes mixed-model and longitudinal-data material. It must be checked against each implemented estimator/inference path (REML, Laplace/adaptive quadrature, Kenward–Roger, bootstrap, covariance structures), not treated as blanket coverage. |
+| `./regression` | LM/GLM, robust/quantile/ordinal/beta/Tobit/NLS/penalized regression, ANOVA tables and contrasts | Partial | General regression and selected robust/regularized methods are represented. Missing or uncertain method-specific sources include exact estimator variants, robust MM procedures, ordinal likelihoods, beta regression, Tobit, GEE/cluster-robust covariance, and model-selection procedures. |
+| `./multivariate` | Distances, hierarchical/k-means clustering, optimal 1-D clustering, class intervals, LDA, MANOVA, canonical correlation, CA/MCA, MDS | Partial | Correspondence analysis and some multivariate methods have topical references. Ckmeans.1d.dp, class-interval algorithms, linkage variants, Sammon mapping, non-metric MDS, naive Bayes, LDA and silhouette need an explicit source-to-implementation audit. |
+| `./timeseries` | ACF/PACF/CCF, ARIMA/auto-ARIMA, ETS, STL/MSTL, Holt–Winters, forecasts, unit-root tests, spectrum/FFT, Kalman/state-space | Weak | There is no dedicated time-series section in the imported bibliography. Box–Jenkins/ARIMA, ETS, STL, unit-root tests (ADF/KPSS/PP/OCSB), state-space/Kalman, spectral estimators and forecast accuracy require a dedicated reference set. |
+| `./smoothing` | Running median, Tukey smoothers, kernel smoothing, isotonic regression, LOWESS, splines, projection pursuit regression | Weak to partial | LOWESS and splines have general topical support but method variants and algorithm details are not mapped. Isotonic regression, PPR, kernel bandwidth selection, and smoothing-spline algorithms need verified primary sources. |
+| `./causal` | Matching, propensity score weights, balance diagnostics, mediation, moderation, scale/weight procedures | Moderate | Propensity-score matching, IPTW, mediation and difference-in-differences have topical references. Matching estimands, weighting estimators, trimming/truncation, balance diagnostics, mediation estimators and sensitivity assumptions need per-variant verification. |
+| `./plot` | Plot-data builders for distributions, models, survival, multivariate, ordinal, meta-analysis and quality control | Inherited from the statistical method | Plot-data transformation itself generally does not need a separate statistical paper. The underlying interval, smoother, estimator, or diagnostic method does; do not cite a plot builder as if it were the method. |
+| `./emmeans` | Estimated marginal means, contrasts, grids, reference trends, ordinal and meta-regression support, Kenward–Roger | Partial | The corpus contains mixed-model and contrast-related sources, but estimated marginal means, reference-grid construction, contrast families, multiplicity adjustments, and KR/Satterthwaite inference need explicit linkage. |
+| `./io` | Data-frame readers/writers and format parsers for delimited, Excel, Stata, SPSS, SAS and related formats | Not a statistical-method bibliography target | Cite official format specifications and parser provenance in an I/O standards register, not statistical-method papers. Binary-format implementation must remain license-clean. |
+| `./format` | Statistical result formatting, printing, text/block conversion | Not applicable to statistical method coverage | Formatting conventions should be covered by behavior/API documentation and locale tests, not by inventing statistical citations. |
+| `./locales` | Locale definitions and translated labels | Not applicable to statistical method coverage | Locale data needs translation provenance and review, not method papers. |
+
+## Verified bibliography additions made in this audit
+
+Seven new records were added to `references.yaml` after checking the source citations and bibliographic metadata against authoritative publisher, R manual, or original-report pages:
+
+| Record ID | Source | Public API / implementation relevance |
+|---|---|---|
+| `loader2000` | Loader (2000), *Fast and Accurate Computation of Binomial Probabilities* | Stable binomial mass evaluation in `src/special/loader.ts` and `src/distributions/binomial.ts`. This is a technical report/manuscript, not a journal article. |
+| `holm1979` | Holm (1979), *A simple sequentially rejective multiple test procedure* | `pAdjust(method: "holm")`. |
+| `hochberg1988` | Hochberg (1988), *A sharper Bonferroni procedure for multiple tests of significance* | `pAdjust(method: "hochberg")`. |
+| `hommel1988` | Hommel (1988), *A stagewise rejective multiple test procedure based on a modified Bonferroni test* | `pAdjust(method: "hommel")`. |
+| `benjamini_hochberg1995` | Benjamini & Hochberg (1995), *Controlling the False Discovery Rate* | `pAdjust(method: "BH" / "fdr")`; independence conditions must not be generalized away. |
+| `benjamini_yekutieli2001` | Benjamini & Yekutieli (2001), *The control of the false discovery rate in multiple testing under dependency* | `pAdjust(method: "BY")`. |
+| `wright1992` | Wright (1992), *Adjusted P-values for simultaneous inference* | Interpretation/background for adjusted p-values; not a replacement for each procedure's original paper. |
+
+The existing three clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight source-cited random-number/SVD papers remain in the corpus. The resulting bibliography has 170 records: 152 imported records and 18 rStats.js-specific additions.
+
+## Explicit coverage gaps and next references to verify
+
+These are gaps in the *reference audit*, not claims that the corresponding implementation is incorrect. Add a record only after confirming that the paper supports the actual algorithm/variant in source.
+
+### Highest priority: explicitly named implementation algorithms
+
+1. **One-dimensional optimal clustering** — inspect `src/multivariate/ckmeans.ts` and preserved clean-room research; verify the exact dynamic-programming formulation and citation for Ckmeans.1d.dp (including any weighted/constraint variants).
+2. **Class intervals** — inspect `src/multivariate/classIntervals.ts`; identify each supported style separately (e.g. Fisher–Jenks, head/tail breaks, quantiles, pretty breaks) and cite the original method or authoritative definition, not just the R package.
+3. **Numerical optimization and integration** — inspect `src/optim/*`, `src/numerics/integrate.ts`, `src/integrate/quadpack.ts`; map each exposed method (Nelder–Mead, BFGS/L-BFGS-B, conjugate gradient, Brent, Newton, Gauss–Kronrod/QUADPACK, etc.) to the algorithm actually used. Do not infer method coverage from the option name alone.
+4. **Time-series decomposition and forecasting** — add a dedicated section for ARIMA, ETS, STL/MSTL, Holt–Winters and state-space/Kalman methods; identify exact variants and forecast interval assumptions.
+5. **Linear algebra** — add primary numerical references for QR/LU/Cholesky/eigen/Schur, matrix exponential, balancing and condition estimation. Existing SVD reference alone does not cover these routines.
+6. **Special functions** — trace each algorithm branch in `src/special/*` (series, continued fractions, asymptotic expansions, rational approximations and recurrence relations) to its primary source or a recognized numerical handbook.
+
+### Statistical methods requiring variant-level references
+
+7. **Mixed models and inference** — distinguish ML/REML estimation, Laplace vs quadrature, KR vs Satterthwaite degrees of freedom, profile likelihood and bootstrap intervals.
+8. **Regression** — verify robust MM regression, quantile regression, beta regression, ordinal cumulative-link models, GEE, penalized Cox/GLM, Tobit and nonlinear least squares against their exact estimators.
+9. **Multivariate analysis** — verify LDA, canonical correlation, MANOVA statistics, CA/MCA, Sammon mapping, non-metric MDS, silhouette and each clustering linkage.
+10. **Smoothing and splines** — verify LOWESS/LOESS, PPR, kernel smoothers, isotonic regression, smoothing splines and basis construction separately.
+11. **Causal inference** — distinguish matching algorithm, estimand, weight construction, trimming, balance measures, mediation identification and sensitivity assumptions.
+12. **Meta-analysis** — cross-check all `metagen`, `metabin`, `metacont`, `rma*`, network meta-analysis, robust variance, GLMM and publication-bias variants against primary sources; the broad meta-analysis section is not sufficient evidence for every estimator.
+
+## Audit status and interpretation
+
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; explicit source citations in Loader and `pAdjust` were added and mapped; known gaps are recorded above.
+- **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
+- **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
+
+The next rigorous step is to regenerate the current export inventory and join each callable symbol/overload to a canonical method record. A method-family table is a useful audit index, but it is not a substitute for that machine-checkable API-level mapping.
