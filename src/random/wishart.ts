@@ -38,7 +38,15 @@ export function rWishart(n: number, df: number, sigma: MatrixInput): number[][][
   const count = Math.trunc(n);
   if (!(count >= 0)) throw new RangeError("rWishart: 'n' must be a non-negative integer");
   if (!(df >= p)) throw new RangeError("inconsistent degrees of freedom and dimension");
-  const R = chol(sigma);
+  // R's message where its Cholesky factor of Sigma fails (a singular Sigma; chol multiplies by the pivot's reciprocal
+  // since 1.47.0, as LAPACK, and decides as R where the last pivot is a rounding error: before, a singular Sigma could
+  // pass and be drawn from)
+  let R: number[][];
+  try {
+    R = chol(sigma);
+  } catch {
+    throw new RangeError("'scal' matrix is not positive-definite");
+  }
   const out: number[][][] = [];
   for (let k = 0; k < count; k++) {
     const U: number[][] = Array.from({ length: p }, () => new Array<number>(p).fill(0));

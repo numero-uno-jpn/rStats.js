@@ -31,7 +31,11 @@ const decidedPatterns: Record<string, Array<[RegExp, string]>> = {
     [/^(add|subtract|multiply|divide) (\S+ v0|v0 \S+|\S+ m0|m0 \S+)$/, "1.44.3 GLM linalg G3: an operation with a zero-length vector is zero-length, as R"],
     [/^outer bad fun$/, "1.44.3 GLM linalg G4: R's message for a function name not found"],
   ],
-  G5: [[/^(spline|splineN|splineMM) (empty|len) foo$/, "1.44.3 GLM numerics H1: the method is matched first, as R's match.arg"]],
+  G5: [
+    [/^(spline|splineN|splineMM) (empty|len) foo$/, "1.44.3 GLM numerics H1: the method is matched first, as R's match.arg"],
+    // knots whose range is outside [2^-100, 2^100] built in x / 2^k (NaN before, R's values on the rescaled data now)
+    [/^(spline|splineN|splineMM) tiny |^splinefun (tiny|huge hyman) /, "1.47.0 W3 num-2 (D1504): splines of knots about 1e+-300 apart, experiments/w147/w3/log.md"],
+  ],
 };
 
 /**

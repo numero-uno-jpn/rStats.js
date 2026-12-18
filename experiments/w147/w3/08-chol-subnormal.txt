@@ -1,0 +1,10 @@
+6.8782825469970707e-306 | the leading minor of order 2 is not positive 
+6.8782825469970706e-300 | the leading minor of order 2 is not positive 
+6.8782825469970712e-150 | the leading minor of order 2 is not positive 
+6.8782825469970703e-06 | the leading minor of order 2 is not positive 
+6.8782825469970703 | the leading minor of order 2 is not positive 
+1.5865481514554721e-301 | the leading minor of order 2 is not positive 
+4.8417607161116701e-306 | 2.5147644555242061e-161 
+near1 | 2.1073424255447017e-08 
+subnormal diag | 2.8451311993408992e-160 
+normal tiny diag | 3.0549363634996047e-151 

@@ -114,3 +114,28 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   knots are 100, 9.153, 7.493, 4.541: a decreasing spline. R's back spline: an NA row first and the x values paired
   with the y knots in reverse; that is D0938 (R's garbage for a decreasing spline, known since 1.33.0), not the offset.
   The KNOWN's condition is now "the spline's values fall" (it matches exactly this case) and cites D0938 (b).
+
+## linalg-3: svd of a singular matrix with an outlier (2026-12-18)
+
+- The 3 cases (983, 998, 1056): singular values 0.0674, 4.96e-6 and 5.7e-18 (rank 2); the vectors of the second are
+  6e-13 apart. The test's tolerance 100 eps / gap took the gap without the masked (null) value: 1; the second value's
+  vectors are bounded by its gap to the null one, 4.96e-6 / 0.0674 = 7.4e-5: 100 eps / 7.4e-5 = 3e-10. gapOf now takes
+  every other value (the masked vectors still not compared): the cases agree, no other KNOWN became stale. (a: the
+  test's rule corrected; no entry.)
+
+## linalg-1: chol of a singular matrix scaled by 1e-300 (2026-12-18)
+
+- The 2 cases: 322 (4 x 4, rStats.js "minor 4 not positive", R a value) and 336 (the constant 2 x 2 of 6.878e-306: R
+  "minor 2 not positive", rStats.js a value). Exact leading minors (Python fractions): 322's fourth is negative
+  (-1e-324 order), 336's second is exactly 0: each side right once.
+- 08-chol-subnormal.R: the constant 2 x 2 at 6.878e-306 fails in R at every scale tried but 2^-1015 1.7, where R gives
+  2.5147644555242061e-161 = sqrt(6.3e-322); subnormal pivots are kept (diag(1, 2^-1060) works): no flush to zero.
+  Ours c - (c / sqrt c)^2 = 2.53e-321 at 6.878e-306 (exact 1.98e-321: FMA does not explain R either); with the row
+  scaled by the reciprocal, c - (c (1 / sqrt c))^2 = -1.27e-321 and 6.3e-322 at the other: R's decisions in all
+  seven. LAPACK's dpotf2 scales by 1 / ajj (its documented algorithm). chol (the exported function) now does
+  (potf2(a, true)); the other callers of potf2 (glmer, lmer's PLS) divide as before. Both fuzz cases then equal R's.
+- Consequences: rWishart of a singular Sigma (fuzz1351-distributions-random's "D0401's kind" KNOWN: "rStats.js draws
+  from the semidefinite Sigma") now stops as R and its doc say; its message is now R's "'scal' matrix is not
+  positive-definite" (a new error text). The 92 chol-dependent test files (clm, clmm, polr, rlm, aovEz, qcc, linalg,
+  wishart, precleanroom): only that KNOWN and precleanroomBits G5 (the spline cases of num-2, NaN -> values; a
+  decidedPattern added) changed.

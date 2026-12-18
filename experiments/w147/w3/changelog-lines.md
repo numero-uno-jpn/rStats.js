@@ -3,3 +3,4 @@
 - `nlm` takes `ndigit` as R: truncated to an integer, 0 an error ("minimization function has no good digits in nlm"), a negative value 15 digits (D1508).
 - `density` with `from` and `to` inside the data leaves out the points beyond `to + 4 bw`, as R (they added their kernel's tail before: 1.4e-5 relative off R).
 - `lowess` decides which points are fitted (the `delta` cut) on the x given, as R: the x centred first made `x + delta` round otherwise, so that on a grid such as 0, 0.01, ... the fits were at other points than R's (3.8e-3 relative off R).
+- `chol` scales each row by the reciprocal of its pivot, as LAPACK behind R, so that a matrix whose leading minor is 0 up to rounding is decided as R decides it; `rWishart` of such a Sigma stops with R's "'scal' matrix is not positive-definite" (it drew from it before).

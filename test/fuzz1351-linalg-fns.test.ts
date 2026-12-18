@@ -114,13 +114,17 @@ function alignFrom(m: M, start: number): void {
     if (m[i]![k]! < 0) for (const r of m) r[k] = -r[k]!;
   }
 }
-/** The smallest gap between the values of a case's field (relative to the largest), those of the mask left out */
+/**
+ * The smallest gap (relative to the largest value) between a compared value of a case's field and any other value: the
+ * second singular value 4.96e-6 of a singular matrix next to its masked 5.7e-18, at 7.4e-5 of the largest 0.0674:
+ * vectors 6e-13 apart, within 100 eps / 7.4e-5 = 3e-10; with the masked value left out the gap was 1)
+ */
 function gapOf(values: number[], mask: number[]): number {
   const s = Math.max(0, ...values.map(Math.abs).filter(Number.isFinite));
   let gap = 1;
   values.forEach((v, k) => {
     if (mask.includes(k + 1)) return;
-    for (let j = 0; j < values.length; j++) if (j !== k && !mask.includes(j + 1)) gap = Math.min(gap, Math.abs(v - values[j]!) / s);
+    for (let j = 0; j < values.length; j++) if (j !== k) gap = Math.min(gap, Math.abs(v - values[j]!) / s);
   });
   return gap > 0 ? gap : 1;
 }
@@ -351,13 +355,11 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1154 (NEW-linalg-8, both): where a sum of products overflows, Inf or NaN (Inf - Inf) depends on the order of the summation (R's BLAS; test/linalg.test.ts treats it the same way)",
   })),
   // numerically singular matrices: decisions by rounding
-  { fn: "chol", when: (c) => c.opts.pivot !== true && (has(c, "singular") || has(c, "constant")) && has(c, "scaleTiny"), reason: "UNRESOLVED-linalg-1: chol without pivoting of a positive semi-definite matrix (singular or constant axis, scaled by 1e-300): whether a leading minor is positive is decided by rounding; R and rStats.js decide differently in 2 cases" },
   ...["qr", "qr.qty", "qr.X", "qr.Q"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => (has(c, "singular") || has(c, "constant")) && (has(c, "scaleHuge") || has(c, "scaleTiny")),
     reason: "UNRESOLVED-linalg-2: qr of a numerically singular matrix scaled by 1e300 or 1e-300: LINPACK's limited pivoting and R's qr.X/qr.Q (NaN, \"NA/NaN/Inf in foreign function call\") decide the rank differently (not examined further)",
   })),
-  { fn: "svd", when: (c) => has(c, "singular") && has(c, "outlier"), reason: "UNRESOLVED-linalg-3: svd of a singular matrix with an outlier: singular vectors differ by up to 6e-13 (above the area's rule 1e-13 or 100 eps / gap; not examined further)" },
 ];
 
 describe("linear algebra on covering arrays against R (fuzz1351-linalg-fns)", () => {

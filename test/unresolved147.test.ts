@@ -2,7 +2,7 @@
 // resolved in 1.47.0 (W3 of briefs/w147/completion-plan.ja.md; experiments/w147/w3/log.md): the behaviour changes.
 import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
-import { density } from "../src/index.js";
+import { chol, density, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
@@ -114,5 +114,15 @@ describe("lowess's delta on the x given (UNRESOLVED-smooth-2)", () => {
     const r = lowess(x, y, { iter: 0 }).y;
     // 0.15 halfway between the fits at 0.1 and 0.2 (before: between 0.1 and 0.19)
     expect(r[15]).toBeCloseTo((r[10]! + r[20]!) / 2, 14);
+  });
+});
+
+describe("chol scales each row by the pivot's reciprocal, as LAPACK behind R (UNRESOLVED-linalg-1)", () => {
+  it("decides a rounding-level last pivot as R (experiments/w147/w3/08-chol-subnormal.R)", () => {
+    // c - (c (1 / sqrt c))^2 is -1.3e-321 for c = 6.878e-306 (R: not positive; c - (c / sqrt c)^2 was 2.5e-321)
+    expect(() => chol([[6.8782825469970707e-306, 6.8782825469970707e-306], [6.8782825469970707e-306, 6.8782825469970707e-306]])).toThrow("leading minor of order 2");
+    const c = 2 ** -1015 * 1.7;
+    expect(chol([[c, c], [c, c]])[1]![1]).toBe(2.5147644555242061e-161);
+    expect(() => rWishart(1, 3, [[6.8782825469970707e-306, 6.8782825469970707e-306], [6.8782825469970707e-306, 6.8782825469970707e-306]])).toThrow("'scal' matrix is not positive-definite");
   });
 });

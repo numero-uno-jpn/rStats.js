@@ -116,7 +116,7 @@ export function chol(x: MatrixInput, options: CholOptions = {}): number[][] | Ch
     zeroTrailing(a, rank);
     return { r: fromMat(a), pivot: pivot.map((v) => v - 1), rank };
   }
-  const info = potf2(a);
+  const info = potf2(a, true);
   if (info > 0) throw new Error(`the matrix is not positive definite: the leading minor of order ${info} is not positive`);
   zeroLower(a);
   return fromMat(a);
@@ -133,8 +133,14 @@ function zeroTrailing(a: Mat, k: number): void {
   for (let j = k; j < n; j++) for (let i = k; i < n; i++) a.data[i + j * n] = 0;
 }
 
-/** Overwrite a with its upper-triangular Cholesky factor (dpotf2). Returns the failing column (1-based), or 0 on success */
-export function potf2(A: Mat): number {
+/**
+ * Overwrite a with its upper-triangular Cholesky factor (dpotf2). Returns the failing column (1-based), or 0 on success.
+ * With `reciprocal` the rest of each row is scaled by 1 / ajj, as LAPACK's dpotf2 behind R's chol (its rounding: the
+ * constant 2 x 2 matrix 6.878e-306 has the second pivot c - (c / sqrt c)^2 = 2.5e-321 but c - (c (1 / sqrt c))^2 =
+ * -1.3e-321, where R stops; 1.47.0, UNRESOLVED-linalg-1, experiments/w147/w3/08-chol-subnormal.R); the other callers
+ * divide, as before.
+ */
+export function potf2(A: Mat, reciprocal = false): number {
   const n = A.nrow;
   const a = A.data;
   for (let j = 0; j < n; j++) {
@@ -147,12 +153,13 @@ export function potf2(A: Mat): number {
     }
     ajj = Math.sqrt(ajj);
     a[j + cj] = ajj;
+    const rinv = 1 / ajj;
     // Rest of row j: a(j, j+1:n) = (a(j, j+1:n) - a(0:j-1, j)^T a(0:j-1, j+1:n)) / ajj
     for (let c = j + 1; c < n; c++) {
       const cc = c * n;
       let s = a[j + cc]!;
       for (let k = 0; k < j; k++) s -= a[k + cj]! * a[k + cc]!;
-      a[j + cc] = s / ajj;
+      a[j + cc] = reciprocal ? s * rinv : s / ajj;
     }
   }
   return 0;
