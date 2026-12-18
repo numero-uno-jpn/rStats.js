@@ -1072,6 +1072,7 @@
 - warning inventory の代表値に `x1` と既知の内側警告を使用し、再帰 placeholder の期待訳も実際の再帰翻訳に合わせた。prefix wrapper と単一文字 token は構造上の pass-through なので、英語のまま残る文章の検査対象から明示的に除外し、文章として未訳のまま許す ID は引き続き `models.clm.iteration-warning` のみとした。
 - `warning-catalog-supplement.json` に WA6 runtime audit ID の不足98件を追加した。追加行は `src/format/warningCatalog.ts` の各カタログ宣言位置を参照し、`runtime-audit-catalog-entry` として、実行時 collector で確認された ID とテンプレートの対応を記録した。台帳は111 records、重複位置0、baseline との衝突0、catalog ID の未参照0。
 - 日本語の `descriptive.omega.one-factor-not-meaningful` に必要な空白を追加した。中国語の半角句読点方針に合わせ、`glm.fit` の中国語期待値も半角コロンに直した。
+- 未知の `x1: ...` が翻訳されず原文に戻ること、および既知の `glm.fit:` が固定文カタログで翻訳されることを専用試験で固定した。
 - 静的再照合: catalog 403件、8 locale のキー不足・余剰0、placeholder 名の不一致0、全テンプレートの代表値は一意な pattern に一致し capture 数も placeholder 数と一致、supplement 111件の source line 照合エラー0。中国語辞書の全角括弧・全角コロン0件。主要な nested case (Fisher 差分、counted warning、predictor-scale warning、model / measure parameter) は翻訳経路を静的に追跡した。
 - TypeScript / Vitest は未実施。check-13 の再検査を依頼者側でお願いします。
 - 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/ja.ts`、`test/formatWarnings.test.ts`、`test/warningInventory.test.ts`、`experiments/w147/a/warning-catalog-supplement.json`、この報告書のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
