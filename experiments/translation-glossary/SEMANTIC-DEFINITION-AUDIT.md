@@ -76,3 +76,18 @@ A second source-grounded batch tightened definitions that were previously too te
 - `src/htest/fisherTest.ts` identifies the 2×2 Fisher estimate as a conditional maximum-likelihood odds ratio and labels the result accordingly.
 
 Only English definitions and contexts in the glossary changed. Existing locale strings, source metadata, runtime code, API translations, generated files, and tests were not changed. Translation review statuses remain unchanged.
+
+
+## Ordered contrasts: mean difference and ROC AUC difference
+
+Two further definitions now state the sign convention rather than leaving the direction implicit.
+
+- **Mean difference (`meanDifference`)** is defined as an ordered signed contrast. The two-sample `tTest` implementation computes the first sample mean minus the second (`mean(x) - mean(y))); paired inference uses the ordered within-pair difference. Formula-based comparisons identify the first and second factor levels, and the exact group-placeholder variant records group {a} minus group {b}.
+- **AUC difference (`aucDifference`)** is defined as `AUC(roc1) - AUC(roc2)`. The `rocTest` implementation constructs the two-curve contrast in that order and uses zero as its null value. Reversing the curve order reverses the sign.
+
+### Implementation evidence
+
+- `src/htest/tTest.ts`: paired tests are explicitly on `x - y`; two-sample tests compute the t statistic from `mean(x) - mean(y)`; formula results name the first and second factor levels in order.
+- `src/htest/rocTest.ts`: the result identifies `roc1` and `roc2`, sets the null-value name to `difference in AUC`, and forms the contrast as the first curve's AUC minus the second curve's AUC.
+
+The exact locale values and source keys are unchanged. These edits clarify English definitions/contexts only and do not constitute translation review.
