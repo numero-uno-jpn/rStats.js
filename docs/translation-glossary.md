@@ -49,6 +49,7 @@ The reproducible validator is [`validate.mjs`](../experiments/translation-glossa
 - [Format term inventory](../experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md)
 - [Format label inventory](../experiments/translation-glossary/FORMAT-LABELS-INVENTORY.md)
 - [Source-variant semantic review](../experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md)
+- [Statistical definition audit](../experiments/translation-glossary/SEMANTIC-DEFINITION-AUDIT.md)
 - [Unselected-term audit](../experiments/translation-glossary/UNSELECTED-TERM-AUDIT.md)
 - [Japanese API terminology audit](../experiments/translation-glossary/JAPANESE-TERM-AUDIT.md)
 - [Network-meta-analysis terminology audit](../experiments/translation-glossary/NETWORK-META-TERMINOLOGY-AUDIT.md)
