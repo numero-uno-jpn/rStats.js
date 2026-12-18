@@ -512,3 +512,22 @@ Bumped `docs/translation-glossary.json` to `schemaVersion: 2` to formalize two a
 - `sourceVariants`, preserving alternate exact English keys and all seven translations under one shared concept.
 
 Updated `validate.mjs` to require schema version 2, validate every source variant's exact locale strings and placeholders, and report the variant count. The script remains unexecuted in a repository checkout; manual source extraction verified 189 concepts plus 7 variants.
+
+
+## Spectral and forecast terminology expansion
+
+Added four terms from `FormatLocale.terms`:
+- `AR ({p}) spectrum`: spectral density implied by an autoregressive model of order `{p}`;
+- `Smoothed Periodogram`: smoothed periodogram estimate;
+- `Raw Periodogram`: unsmoothed periodogram;
+- `Forecasts from {model}`: forecast values produced by the named model.
+
+Definitions/context distinguish model-based spectra from periodogram estimates and preserve the source placeholders. The glossary now contains **193 concepts** (67 labels + 126 terms) plus 7 source variants. Manual extraction validated 200 source phrases across all eight languages: 0 mismatches, 193 unique IDs, no missing definitions or contexts.
+
+## Current restart point
+
+1. Review the 193 concept definitions and seven source variants for precision, especially treatment/TE, spectral phase, and spectral/periodogram terminology.
+2. Continue selectively through the 115 remaining `FormatLocale.terms` keys; prioritize distinct statistical concepts.
+3. Continue the Japanese API glossary audit and cross-locale semantic review.
+4. Run the validator in a repository checkout; it now checks schema v2 and source variants but has not yet been executed.
+5. Preserve the documentation-only scope and keep the procedure/work log current.
