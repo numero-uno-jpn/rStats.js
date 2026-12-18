@@ -5,7 +5,7 @@
     "description": "Normalized search index generated from the bibliography records; references.yaml remains the authoritative annotation source."
   },
   "counts": {
-    "records": 232,
+    "records": 233,
     "withDOI": 169,
     "withPMID": 37,
     "withISBN": 13
@@ -5857,6 +5857,61 @@
         {
           "label": "Full text",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4160560/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "lapack3121_source",
+      "type": "webpage",
+      "title": "LAPACK Reference Source, Release v3.12.1",
+      "authors": [
+        "Reference-LAPACK Developers"
+      ],
+      "year": 2025,
+      "publication": {
+        "publisher": "Reference-LAPACK"
+      },
+      "links": [
+        {
+          "label": "Release",
+          "url": "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.1"
+        },
+        {
+          "label": "Source tag",
+          "url": "https://github.com/Reference-LAPACK/lapack/tree/v3.12.1"
+        },
+        {
+          "label": "dgeqp3",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqp3.f"
+        },
+        {
+          "label": "dpotf2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotf2.f"
+        },
+        {
+          "label": "dpstf2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpstf2.f"
+        },
+        {
+          "label": "dpotri",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotri.f"
+        },
+        {
+          "label": "dgetrf",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetrf.f"
+        },
+        {
+          "label": "dgebal",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebal.f"
+        },
+        {
+          "label": "dgebak",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebak.f"
+        },
+        {
+          "label": "dlanv2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlanv2.f"
         }
       ],
       "hasJapaneseAnnotation": true
