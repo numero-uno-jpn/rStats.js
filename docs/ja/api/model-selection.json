@@ -257,7 +257,7 @@
   "add1#@param options": {
     "hash": "3a53a5ddb099",
     "en": "See {@link AddDropOptions}.",
-    "ja": ""
+    "ja": "{@link AddDropOptions} を参照してください。"
   },
   "add1#summary": {
     "hash": "49fba54499cc",
@@ -282,7 +282,7 @@
   "drop1#@param options": {
     "hash": "3a53a5ddb099",
     "en": "See {@link AddDropOptions}.",
-    "ja": ""
+    "ja": "{@link AddDropOptions} を参照してください。"
   },
   "drop1#summary": {
     "hash": "28eba24a8fa0",
@@ -302,7 +302,7 @@
   "extractAIC#@param options": {
     "hash": "83446b06efe6",
     "en": "See {@link ExtractAicOptions}.",
-    "ja": ""
+    "ja": "{@link ExtractAicOptions} を参照してください。"
   },
   "extractAIC#summary": {
     "hash": "2304ae26faa7",
@@ -327,7 +327,7 @@
   "step#@param options": {
     "hash": "23e88ef1fa6f",
     "en": "See {@link StepOptions}.",
-    "ja": ""
+    "ja": "{@link StepOptions} を参照してください。"
   },
   "step#summary": {
     "hash": "a398a7512008",
@@ -352,7 +352,7 @@
   "stepAIC#@param options": {
     "hash": "23e88ef1fa6f",
     "en": "See {@link StepOptions}.",
-    "ja": ""
+    "ja": "{@link StepOptions} を参照してください。"
   },
   "stepAIC#summary": {
     "hash": "d68ab0cfa800",
