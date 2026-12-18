@@ -22,16 +22,15 @@
             "required": true,
             "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
+            "description": "Treatment indicator for each unit (boolean, numeric, or string labels).",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "x",
@@ -41,17 +40,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Numeric score used to calculate distances between units.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -194,18 +192,17 @@
                 }
               }
             ],
+            "description": "Matching estimand, number of matches, caliper, and tie-handling settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(tr: readonly (boolean | null | number | string)[], x: readonly number[], options?: MatchOptions): MatchResult",

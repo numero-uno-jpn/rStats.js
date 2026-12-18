@@ -23,17 +23,16 @@
             "tsType": "readonly number[] | string",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Kernel name or its coefficient sequence.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -129,18 +128,17 @@
                 }
               }
             ],
+            "description": "Kernel construction settings, including the half-width or order where required.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(coef: readonly number[] | string, options?: KernelOptions): Kernel",

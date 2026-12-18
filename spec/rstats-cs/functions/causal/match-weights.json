@@ -23,17 +23,16 @@
             "tsType": "MatchResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Matching result containing the matched treated-control pairs.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(m: MatchResult): number[]",

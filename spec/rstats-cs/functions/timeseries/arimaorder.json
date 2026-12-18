@@ -23,17 +23,16 @@
             "tsType": "ArimaResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "ARIMA model fit whose orders are to be returned.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: ArimaResult): Record<string, number>",

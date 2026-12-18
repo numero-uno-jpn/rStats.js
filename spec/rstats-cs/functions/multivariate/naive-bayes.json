@@ -153,17 +153,16 @@
                 }
               }
             ],
+            "description": "- smoothing and prior-probability settings for the classifier",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: NaiveBayesOptions): NaiveBayesFit",
@@ -214,17 +213,16 @@
             "tsType": "DataFrame | readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Training predictor columns, or a numeric matrix with predictors in columns.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -234,17 +232,16 @@
             "tsType": "readonly Cell[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Class label for each training row.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -378,17 +375,16 @@
                 ]
               }
             ],
+            "description": "Smoothing and prior-probability settings, with optional names for matrix columns.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[]; }): NaiveBayesFit",

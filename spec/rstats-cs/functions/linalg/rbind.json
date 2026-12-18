@@ -59,18 +59,17 @@
             "tsType": "DataFrame[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Data frames with the same column names to combine as rows.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "data-frame",
@@ -88,7 +87,7 @@
     ]
   },
   "semantics": {
-    "summary": "Combine vectors and matrices as rows. Equivalent to R's `rbind()`. Given data frames (objects of columns), stacks\ntheir rows, as R's `rbind()` of data frames: all must have the same column names, matched by name (the result has\nthe first frame's column order).",
+    "summary": "Combine vectors and matrices as rows. Equivalent to R's `rbind()`. Given data frames (objects of columns), stacks\ntheir rows, as R's `rbind()` of data frames: all must have the same column names, matched by name (the result has\nthe first frame's column order).\nStacks data frames row-wise, matching columns by name.",
     "details": [
       "The overload is chosen by the argument types: numeric vectors and matrices give number[][] (sig-01), and data frames give a DataFrame (sig-02).",
       "Each vector is added as one row, and each matrix contributes its rows in order.",

@@ -679,18 +679,17 @@
                 }
               }
             ],
+            "description": "- classing method and method-specific settings, such as fixed breakpoints",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (null | number)[], n?: number, options?: ClassIntervalsOptions): ClassIntervalsResult",

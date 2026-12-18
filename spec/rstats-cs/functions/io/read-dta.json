@@ -145,18 +145,17 @@
                 }
               }
             ],
+            "description": "Stata file-reading settings, including character encoding and handling of extended missing values.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(bytes: FileBytes, options?: ReadDtaOptions): DataFileResult",

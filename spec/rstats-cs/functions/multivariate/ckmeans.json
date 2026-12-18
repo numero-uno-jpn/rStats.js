@@ -185,18 +185,17 @@
                 }
               }
             ],
+            "description": "- optional observation weights for weighted one-dimensional clustering",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly number[], k?: number | readonly [number, number], options?: CkmeansOptions): CkmeansFit",

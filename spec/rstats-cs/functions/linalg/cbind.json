@@ -59,18 +59,17 @@
             "tsType": "DataFrame[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Data frames with the same number of rows to combine as columns.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "data-frame",
@@ -88,7 +87,7 @@
     ]
   },
   "semantics": {
-    "summary": "Combine vectors and matrices as columns. Equivalent to R's `cbind()`. Vectors are recycled to the number of rows.\nGiven data frames (objects of columns), puts their columns side by side, as R's `cbind()` of data frames: all must\nhave the same number of rows, and a column name may occur only once.",
+    "summary": "Combine vectors and matrices as columns. Equivalent to R's `cbind()`. Vectors are recycled to the number of rows.\nGiven data frames (objects of columns), puts their columns side by side, as R's `cbind()` of data frames: all must\nhave the same number of rows, and a column name may occur only once.\nCombines data frames side by side, preserving their column names.",
     "details": [
       "Vectors are recycled to the number of rows of the result, and matrices contribute their columns in order.",
       "With data frames, the columns of all frames are placed side by side; every frame must have the same number of rows.",

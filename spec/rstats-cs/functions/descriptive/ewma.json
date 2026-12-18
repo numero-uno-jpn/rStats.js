@@ -192,18 +192,17 @@
                 }
               }
             ],
+            "description": "EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(data: QccData, options?: EwmaOptions): EwmaResult",

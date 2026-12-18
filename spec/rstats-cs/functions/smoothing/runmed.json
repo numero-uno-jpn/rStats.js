@@ -23,17 +23,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Numeric sequence to smooth with running medians.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "k",
@@ -42,7 +41,9 @@
             "required": true,
             "tsType": "number",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Span of the running-median window; an even value is increased to the next odd value.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -50,8 +51,7 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
-              "description"
+              "constraints"
             ]
           },
           {
@@ -118,18 +118,17 @@
                 }
               }
             ],
+            "description": "End-rule and missing-value handling settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly number[], k: number, options?: RunmedOptions): RunmedResult",

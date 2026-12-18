@@ -508,18 +508,17 @@
                 }
               }
             ],
+            "description": "Parsing settings for separators, headers, quoting, missing values, column names, and character encoding.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",

@@ -90,18 +90,17 @@
                 }
               }
             ],
+            "description": "Settings for converting labelled values to factor levels.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(file: DataFileResult, options?: AsFactorOptions): AsFactorResult",

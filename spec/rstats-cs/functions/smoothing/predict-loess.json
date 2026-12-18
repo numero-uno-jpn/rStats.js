@@ -23,17 +23,16 @@
             "tsType": "LoessResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Loess model fit to evaluate.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newdata",
@@ -43,17 +42,16 @@
             "tsType": "readonly (readonly number[])[] | readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor values at which to obtain predictions, as a vector for one predictor or rows for multiple predictors.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -85,18 +83,17 @@
                 }
               }
             ],
+            "description": "Whether to return standard errors along with predictions.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LoessResult, newdata: readonly (readonly number[])[] | readonly number[], options?: PredictLoessOptions): { fit: number[]; se?: number[]; residualScale?: number; df?: number; dataUsage?: DataUsage; }",

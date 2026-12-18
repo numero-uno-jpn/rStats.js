@@ -340,18 +340,17 @@
                 }
               }
             ],
+            "description": "Workbook-reading settings such as sheet or cell range, missing-value strings, and the number of rows used to guess column types.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(bytes: FileBytes, options?: ReadXlsxOptions): ReadXlsxResult",

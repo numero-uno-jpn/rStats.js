@@ -145,18 +145,17 @@
                 }
               }
             ],
+            "description": "SAS data-set settings, including character encoding and date-time conversion.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(bytes: FileBytes, options?: ReadSasOptions): DataFileResult",

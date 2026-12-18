@@ -485,18 +485,17 @@
                 }
               }
             ],
+            "description": "CSV parsing settings, including missing values, column types, and character encoding.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(input: FileBytes | string, options?: ReadTableOptions): ReadTableResult",

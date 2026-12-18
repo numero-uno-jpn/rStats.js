@@ -213,18 +213,17 @@
                 }
               }
             ],
+            "description": "CUSUM chart settings, including group sizes, target, reference value, and decision interval.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(data: QccData, options?: CusumOptions): CusumResult",

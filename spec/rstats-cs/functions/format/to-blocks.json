@@ -23,17 +23,16 @@
             "tsType": "unknown",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Statistical result or other value to convert into structured output blocks.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -216,18 +215,17 @@
                 ]
               }
             ],
+            "description": "Text, locale, detail, and effect-scale settings for the blocks.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: unknown, options?: FormatOptions): Block[]",
