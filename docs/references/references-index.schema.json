@@ -152,6 +152,14 @@
               },
               "series": {
                 "type": "string"
+              },
+              "editors": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "uniqueItems": true
               }
             }
           },
