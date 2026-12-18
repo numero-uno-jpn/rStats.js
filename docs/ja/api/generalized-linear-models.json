@@ -950,9 +950,9 @@
     "ja": "{@link GlmConfintOptions} を参照してください。係数、信頼水準、尤度比に基づく推論かスコアに基づく推論かを選びます。"
   },
   "glmConfint#summary": {
-    "hash": "2f50ff9f8984",
-    "en": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double\nprecision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
-    "ja": "一般化線形モデルの係数のプロファイル尤度信頼区間です (縮退した列、プロファイルが到達しない限界、および、分散が固定で事前の重みが 1 よりはるかに小さいときのように、当てはめを倍精度で計算できる範囲の外にある限界では NaN です)。`glm` の当てはめに対するものです。R の `confint()` と同等です。\nプロファイルの方程式の厳密解を用います (R は、プロファイルの点の格子を通るスプラインで補間しますが、その値は厳密解から最大で約 5e-4 標準誤差ずれます)。"
+    "hash": "9e0ec6b36fe4",
+    "en": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double\nprecision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Every limit is checked to be\na root of the profile (1.47.0): where the profile is flat up to where its fits leave the double range (separated or\nsaturated binomial data) the limit is infinite; where the computed profile jumps over the cutoff (restricted fits\nthat reach other maxima) NaN; for an exact fit (an estimated dispersion of rounding residue) the Wald limit, which\nthe profile's tends to. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
+    "ja": "一般化線形モデルの係数のプロファイル尤度信頼区間です (縮退した列、プロファイルが到達しない限界、および、分散が固定で事前の重みが 1 よりはるかに小さいときのように、当てはめを倍精度で計算できる範囲の外にある限界では NaN です)。`glm` の当てはめに対するものです。すべての限界について、プロファイルの根であることを確かめます (1.47.0): 当てはめが倍精度の範囲を出るまでプロファイルが平らな所 (分離した、または飽和した二項のデータ) では限界は無限大、計算したプロファイルが閾値を飛び越える所 (制約した当てはめが別の極大に達する) では NaN、完全な当てはめ (推定した分散が丸めの残り) ではプロファイルの限界が近づく Wald の限界です。R の `confint()` と同等です。\nプロファイルの方程式の厳密解を用います (R は、プロファイルの点の格子を通るスプラインで補間しますが、その値は厳密解から最大で約 5e-4 標準誤差ずれます)。"
   },
   "glmConfint.dataUsage#summary": {
     "hash": "3c90ef77142d",

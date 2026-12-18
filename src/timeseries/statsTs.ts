@@ -233,7 +233,9 @@ export interface DecomposeResult {
 
 /**
  * Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)
- * of the first observation in the cycle; `figure` starts at that position, as R's.
+ * of the first observation in the cycle; `figure` starts at that position, as R's. Missing values at the start or the
+ * end of the series are accepted, as R's (they propagate through the moving average and are left out of the figure's
+ * means; 1.47.0); an internal one is R's error.
  * Equivalent to R's `decompose()`.
  *
  * @param x Numeric seasonal time series with at least two complete periods.

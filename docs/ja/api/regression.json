@@ -1605,9 +1605,9 @@
     "ja": "推定方程式で使用する応答分布です。"
   },
   "GeeResult.fittedValues#summary": {
-    "hash": "5ea1b1d4f3b7",
-    "en": "Fitted marginal means for the original input rows.",
-    "ja": "元の入力行に対する当てはめた周辺平均です。"
+    "hash": "0c0576297db7",
+    "en": "Fitted marginal means, one per row of the model frame: the input rows without a missing value, the rows of weight 0\nincluded, as geepack's (before 1.47.0 one per input row, NaN at the rows left out). {@link geePredict} without new\ndata pads them with NaN at the rows left out under `naAction: \"exclude\"`, and `naResid` pads any of these fields.",
+    "ja": "当てはめた周辺平均で、モデルフレームの行 (欠測値のない入力の行。重み 0 の行を含む) ごとに 1 つです。geepack と同じです (1.47.0 より前は入力の行ごとに 1 つで、除いた行は NaN でした)。新しいデータなしの {@link geePredict} は、`naAction: \"exclude\"` のとき除いた行を NaN で埋め、`naResid` はこれらのどのフィールドも埋めます。"
   },
   "GeeResult.formulaState#summary": {
     "hash": "9e04d7a79e37",
@@ -1625,9 +1625,9 @@
     "ja": "実行した係数更新の反復回数です。"
   },
   "GeeResult.linearPredictors#summary": {
-    "hash": "1334e983617e",
-    "en": "Fitted linear predictors for the original input rows.",
-    "ja": "元の入力行に対する当てはめた線形予測子です。"
+    "hash": "1943cc1eee8b",
+    "en": "Fitted linear predictors, one per row of the model frame (as `fittedValues`).",
+    "ja": "当てはめた線形予測子で、モデルフレームの行ごとに 1 つです (`fittedValues` と同じ)。"
   },
   "GeeResult.link#summary": {
     "hash": "c100ba9c2c86",
@@ -1765,14 +1765,14 @@
     "ja": "作業相関の下でのモデルベース共分散行列です。"
   },
   "GeeResult.pearsonResiduals#summary": {
-    "hash": "28647a88b071",
-    "en": "Pearson residuals for the original input rows.",
-    "ja": "元の入力行に対するPearson 残差です。"
+    "hash": "5eb337c0139f",
+    "en": "Pearson residuals, one per row of the model frame (as `fittedValues`; 0 at the rows of weight 0).",
+    "ja": "Pearson 残差で、モデルフレームの行ごとに 1 つです (`fittedValues` と同じ。重み 0 の行では 0)。"
   },
   "GeeResult.residuals#summary": {
-    "hash": "c26432f3e76d",
-    "en": "Response residuals for the original input rows.",
-    "ja": "元の入力行に対する応答残差です。"
+    "hash": "08a1e145fbc8",
+    "en": "Response residuals, one per row of the model frame (as `fittedValues`).",
+    "ja": "応答残差で、モデルフレームの行ごとに 1 つです (`fittedValues` と同じ)。"
   },
   "GeeResult.rows#summary": {
     "hash": "4fa2bc7327f5",
