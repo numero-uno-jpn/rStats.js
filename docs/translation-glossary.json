@@ -5378,8 +5378,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A permutation-based test comparing the shapes of two paired ROC curves, rather than only their areas.",
-      "context": "Paired ROC curves.",
+      "definition": "A two-sided permutation test of equality of the full shapes of two paired ROC curves, not merely their AUCs. Its statistic E sums, over all rank cutpoints, the absolute difference between the curves' combined false-negative and false-positive counts. Each permutation jitters ranks and randomly exchanges the two predictors' ranks within subjects; the p-value is the fraction of permuted E values at least as large as the observed E.",
+      "context": "Venkatraman and Begg's paired ROC-curve test, used when both predictors are measured on the same subjects. `rocTest(method: \"venkatraman\")` supports only a two-sided alternative and does not support partial AUC.",
       "translations": {
         "en": "Venkatraman's test for two paired ROC curves",
         "ja": "対応のある 2 つの ROC 曲線の Venkatraman 検定",
@@ -5390,7 +5390,8 @@
         "ko": "대응되는 두 ROC 곡선에 대한 Venkatraman 검정",
         "ptBR": "Teste de Venkatraman para duas curvas ROC pareadas"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The permutation preserves the pairing of predictors within subjects while exchanging their ranks under the null. The test compares the entire ROC curves, so equal AUCs do not imply that the curves are equal."
     },
     {
       "id": "venkatramanUnpairedRocTest",
@@ -5411,8 +5412,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A permutation-based test comparing the shapes of two independent ROC curves.",
-      "context": "Independent ROC curves.",
+      "definition": "A two-sided permutation test of equality of the full shapes of two independent ROC curves, not merely their AUCs. Its statistic E is the area between the curves of misclassification rates. Each permutation jitters ranks and separately shuffles controls and cases across the two curves while preserving the group sizes; the p-value is the fraction of permuted E values at least as large as the observed E.",
+      "context": "Venkatraman's unpaired ROC-curve test, used for independent samples. `rocTest(method: \"venkatraman\")` supports only a two-sided alternative and does not support partial AUC; the pooled case proportion is used to construct the curves.",
       "translations": {
         "en": "Venkatraman's test for two unpaired ROC curves",
         "ja": "対応のない 2 つの ROC 曲線の Venkatraman 検定",
@@ -5423,7 +5424,8 @@
         "ko": "대응되지 않는 두 ROC 곡선에 대한 Venkatraman 검정",
         "ptBR": "Teste de Venkatraman para duas curvas ROC não pareadas"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The permutation pools controls separately from cases across the two independent samples. The test compares the entire ROC curves, so it is not interchangeable with a test of the difference between AUCs."
     },
     {
       "id": "boxPierceTest",
@@ -8569,9 +8571,9 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A bootstrap test of the difference between two ROC curves' full or partial AUCs, using paired resampling for correlated curves and independent resampling otherwise.",
-      "context": "Comparing two ROC curves by their (partial) areas under the curve.",
-      "note": "The source phrase has a correlated-curve variant in sourceVariants.",
+      "definition": "A bootstrap test of the difference between two ROC curves' full or partial AUCs. For paired curves, the same resampled subjects are used for both predictors; for unpaired curves, each curve is resampled independently. With the default stratified option, cases and controls are resampled separately. The test statistic is the observed AUC difference divided by the standard deviation of the bootstrap differences, with a normal-reference p-value.",
+      "context": "Comparison of the full or partial AUCs of two ROC curves using `rocTest(method: \"bootstrap\")`. Pairing is determined by whether the curves use the same subjects (or by the explicit `paired` option). `bootStratified` defaults to true; setting it false resamples all observations together.",
+      "note": "The paired bootstrap preserves within-subject pairing across predictors; the unpaired bootstrap draws each curve independently. Stratified resampling preserves case/control counts within each curve. The bootstrap statistic is D = observed AUC difference / bootstrap SD, not a percentile-tail count.",
       "translations": {
         "en": "Bootstrap test for two ROC curves",
         "ja": "2 つの ROC 曲線のブートストラップ検定",
@@ -8634,9 +8636,9 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A bootstrap comparison of the sensitivities of two ROC curves at a specified common specificity.",
-      "context": "ROC comparison at a fixed specificity coordinate.",
-      "note": "The word “Specificity” in the source method label names the fixed ROC coordinate; the tested difference is sensitivity at that common specificity.",
+      "definition": "A bootstrap test comparing the sensitivities of two ROC curves at a specified common specificity. The observed sensitivity difference is standardized by the bootstrap standard deviation of that difference and evaluated with a normal reference distribution.",
+      "context": "ROC comparison at a fixed specificity coordinate. `rocTest(method: \"specificity\")` compares sensitivity at the requested specificity; the bootstrap resampling follows the paired/unpaired and stratified/unstratified options.",
+      "note": "The method name identifies the fixed coordinate (specificity); the quantity being compared is sensitivity. It is not a test of a difference in specificity.",
       "translations": {
         "en": "Specificity test for two ROC curves",
         "ja": "2 つの ROC 曲線の特異度の検定",
@@ -8699,9 +8701,9 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A bootstrap comparison of the specificities of two ROC curves at a specified common sensitivity.",
-      "context": "ROC comparison at a fixed sensitivity coordinate.",
-      "note": "The word “Sensitivity” in the source method label names the fixed ROC coordinate; the tested difference is specificity at that common sensitivity.",
+      "definition": "A bootstrap test comparing the specificities of two ROC curves at a specified common sensitivity. The observed specificity difference is standardized by the bootstrap standard deviation of that difference and evaluated with a normal reference distribution.",
+      "context": "ROC comparison at a fixed sensitivity coordinate. `rocTest(method: \"sensitivity\")` compares specificity at the requested sensitivity; the bootstrap resampling follows the paired/unpaired and stratified/unstratified options.",
+      "note": "The method name identifies the fixed coordinate (sensitivity); the quantity being compared is specificity. It is not a test of a difference in sensitivity.",
       "translations": {
         "en": "Sensitivity test for two ROC curves",
         "ja": "2 つの ROC 曲線の感度の検定",
