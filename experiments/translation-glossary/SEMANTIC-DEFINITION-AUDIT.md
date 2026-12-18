@@ -211,3 +211,17 @@ A focused review of time-series and distributional test definitions made the nul
 - Shapiro-Francia: null of normality, based on correlation between ordered observations and expected normal scores.
 
 KPSS definitions already state the opposite null orientation (level or trend stationarity), and Phillips-Ouliaris already states the null of no cointegration. These distinctions are important: ADF/PP and KPSS do not share the same null hypothesis.
+
+
+## Categorical and ROC test nulls made explicit
+
+A final test-definition pass made the inferential null explicit for several procedures where it is easy to confuse the test family with its target:
+
+- Jarque-Bera: null of normality; the statistic uses sample skewness and kurtosis and has a large-sample chi-squared reference.
+- Boschloo: unconditional exact test of independence/equality of two proportions in a 2-by-2 table, using Fisher's exact p-value as the test statistic.
+- Cochran-Mantel-Haenszel: null of conditional independence across 2-by-2 strata, controlling for the stratification variable.
+- DeLong: null of equal AUCs; the correlated version uses the covariance between the two ROC estimates.
+- Pearson with Yates correction: null of independence in a 2-by-2 table.
+- G-test of independence: null of independence between categorical variables; the correction choice is part of the method variant.
+
+These clarifications complement the earlier explicit nulls for Fisher, McNemar, Cochran Q, Stuart-Maxwell, and the ROC curve-shape tests. No locale translations or runtime source changed.
