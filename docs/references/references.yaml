@@ -4048,6 +4048,7 @@ references:
       dgebal: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebal.f"
       dgebak: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebak.f"
       dlanv2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
+      dlaev2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaev2.f"
     note_ja: |
       <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>
 
