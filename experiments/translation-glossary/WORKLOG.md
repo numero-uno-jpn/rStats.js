@@ -594,3 +594,23 @@ The glossary now contains **208 concepts** (67 labels + 141 terms) and **29 sour
 3. Continue selectively through the 71 unselected `FormatLocale.terms` keys; avoid low-value generic labels and punctuation/capitalization-only variants.
 4. Continue cross-locale semantic review of treatment/TE, spectral phase, and other potentially misleading terms.
 5. Run `validate.mjs` in a repository checkout; it now checks schema v2 and all source variants but has not yet been executed.
+
+
+## Post-Friedman multiple-comparison methods
+
+Added four procedures whose English labels and API summaries were cross-checked in `multiple-comparisons.json`:
+- Shirley-Williams: nonparametric ordered dose-trend test based on Shirley's method and Williams's reranking approach.
+- Conover all-pairs: post-Friedman pairwise comparisons in a balanced complete-block design.
+- Nemenyi-Wilcoxon-Wilcox all-pairs: post-Friedman all-pairs mean-rank comparisons.
+- Nemenyi-Wilcoxon-Wilcox-Miller many-to-one: post-Friedman comparisons of each treatment against the control/first group.
+
+Definitions include the design and comparison target. The glossary now contains **212 concepts** (67 labels + 145 terms) and 29 source variants. Of the 241 term keys, 174 are represented by 145 primary keys plus 29 source variants; **67 remain unselected**. Manual validation checked 241 total source phrases (212 concepts + 29 variants) across all eight locales with 0 source/placeholder mismatches and no missing definitions/contexts.
+
+## Current restart point
+
+1. Review the four new post-Friedman procedure definitions against the API descriptions, especially the control-group convention in the many-to-one procedure.
+2. Review the 29 source variants for design/correction specificity.
+3. Continue with the 67 unselected term keys only where they add a distinct statistical concept or result interpretation.
+4. Continue cross-locale review of treatment/TE, spectral phase, and other terminology concerns.
+5. Run `validate.mjs` in a repository checkout; it remains unexecuted here.
+6. Refresh the handoff branch tip after the next substantial batch.
