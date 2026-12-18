@@ -114,7 +114,7 @@ The previous work log also records a verified subset of 16 API JSON files (9,346
 
 1. Run `node experiments/translation-glossary/validate.mjs` from the repository root. The script has been reviewed but not yet executed in a repository checkout; record the actual output and fix any script defects.
 2. Review the 49 test/procedure definitions and 19 power/design definitions for statistical precision, especially rank-test interpretation, ROC comparisons, stationarity null hypotheses, and funnel-plot diagnostics.
-3. Continue the remaining 108 `FormatLocale.terms` keys selectively; prioritize distinct concepts and avoid adding near-duplicate method labels without contextual justification.
+3. Continue the remaining 91 `FormatLocale.terms` keys selectively; prioritize distinct concepts and avoid adding near-duplicate method labels without contextual justification.
 4. Continue tracing any unselected property labels only when they represent stable statistical concepts. The 7 generic translation-only keys have been deliberately excluded; the 9 English-only keys correctly fall back through the English label dictionary.
 5. Audit the 200 entries for translation semantics and cross-locale consistency, with particular attention to spectral phase, treatment terminology, trend, remainder, and context-sensitive scale/rank/frequency.
 6. Continue the Japanese API glossary audit, keeping API translation JSON and runtime locale dictionaries unchanged on this branch.
