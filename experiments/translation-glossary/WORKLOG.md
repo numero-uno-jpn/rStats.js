@@ -259,3 +259,28 @@ The glossary now has **94 entries** (48 initial labels + 27 result terms + 19 fa
 3. Review the 94 entries for conceptual precision, especially `phase`, `trend`, `remainder`, `seasonal`, and `inactive treatment` wording.
 4. Continue selecting high-value concepts from the remaining `FormatLocale.terms` keys and API property labels, with source context and independent locale extraction.
 5. Add reproducible validation only after deciding whether the current JSON schema is stable enough.
+
+
+## Statistical test and procedure terminology
+
+Added 29 test/procedure entries from the shared `FormatLocale.terms` source keys. Coverage includes:
+- Welch, one-sample, and paired t tests;
+- F, Bartlett, Fligner-Killeen, Ansari-Bradley, and Levene variance/scale procedures;
+- Brunner-Munzel, Mauchly sphericity, Wilcoxon, Kruskal-Wallis, Friedman, and Jonckheere-Terpstra tests;
+- Shapiro-Wilk and Anderson-Darling normality tests;
+- Pearson chi-squared, Fisher exact, exact binomial, McNemar, and Cochran Q tests;
+- Pearson, Spearman, and Kendall correlations;
+- DeLong ROC comparison;
+- Box-Ljung, augmented Dickey-Fuller, and KPSS level-stationarity tests.
+
+Each entry has a definition, design/domain context, and exact translations extracted from all seven non-English `terms` maps. The definitions avoid treating rank tests as automatic median tests and distinguish paired/independent or repeated designs. The Brazilian Portuguese locale's `Box-Ljung test` rendering uses the canonical name `Ljung-Box`; this is recorded as a locale naming choice rather than silently normalized.
+
+The glossary now has **123 entries** (48 initial result labels + 27 core result terms + 19 property-label fallback terms + 29 statistical tests/procedures). Re-extracted the eight locale sources and compared every stored value for all 123 entries: 0 mismatches, 123 unique IDs, and all eight language values present/non-empty. Every entry remains explicitly marked `transcribed-not-independently-reviewed`.
+
+## Current restart point
+
+1. Review the 29 new test definitions for statistical correctness and scope, especially Brunner-Munzel, Ansari-Bradley, Fligner-Killeen, DeLong, and the rank-based procedures.
+2. Continue selecting high-value concepts from the remaining `FormatLocale.terms` inventory; avoid adding low-value duplicate method-name variants without a reason.
+3. Continue tracing translation-only label keys and audit the nine English-only label fallbacks.
+4. Consider a reproducible validator for the 123-entry glossary and API translation inventory; keep it under `experiments/translation-glossary/` and avoid runtime changes.
+5. Continue resolving Japanese terminology issues and maintain explicit review status.
