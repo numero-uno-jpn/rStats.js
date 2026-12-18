@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 578,
-    "needsMethodReview": 255,
+    "linked": 581,
+    "needsMethodReview": 252,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -5841,9 +5841,32 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/gsdesign-binomial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wang_tsiatis1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Efficacy-boundary family for group sequential tests"
+        },
+        {
+          "id": "pampallona_tsiatis1994",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Group sequential tests with null-favoring futility"
+        },
+        {
+          "id": "casagrande_pike1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Continuity-corrected sample-size approximation for independent binomial proportions"
+        },
+        {
+          "id": "fleiss_tytun_ury1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Extension of the binomial sample-size approximation to unequal allocation"
+        }
+      ],
+      "evidence": [
+        "src/htest/gsdesign.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.gsdesign-normal",
@@ -5851,9 +5874,32 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/gsdesign-normal.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wang_tsiatis1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "One-parameter efficacy boundaries across the Pocock-to-O'Brien-Fleming family"
+        },
+        {
+          "id": "pampallona_tsiatis1994",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Group sequential boundaries with early stopping for the null"
+        },
+        {
+          "id": "armitage_mcpherson_rowe1969",
+          "role": "theoretical-background",
+          "appliesTo": "Repeated significance testing and cumulative type-I error"
+        },
+        {
+          "id": "jennison_turnbull2000_book",
+          "role": "theoretical-background",
+          "appliesTo": "Canonical joint-normal increments and boundary-crossing probabilities"
+        }
+      ],
+      "evidence": [
+        "src/htest/gsdesign.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.gsdesign-survival",
@@ -5861,9 +5907,32 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/gsdesign-survival.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wang_tsiatis1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Efficacy-boundary family for group sequential tests"
+        },
+        {
+          "id": "pampallona_tsiatis1994",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Group sequential tests with null-favoring futility"
+        },
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Required event count for proportional-hazards comparisons"
+        },
+        {
+          "id": "jennison_turnbull2000_book",
+          "role": "theoretical-background",
+          "appliesTo": "Group sequential design and boundary-crossing probability for survival endpoints"
+        }
+      ],
+      "evidence": [
+        "src/htest/gsdesign.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.hedges-g",
