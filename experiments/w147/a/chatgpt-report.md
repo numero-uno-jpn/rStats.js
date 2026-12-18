@@ -1061,3 +1061,18 @@
 - TypeScript / Vitest は未実施。依頼者側の check-12 再実行で実行時の確認をお願いします。
 - 書込範囲は `src/format/warnings/fr.ts`、`src/format/warnings/zh.ts`、`test/warningJapaneseSpacing.test.ts`、`experiments/w147/a/chatgpt-report.md` のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は check-12-failures.json、指定ブランチの warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-112: check-13 の10件を修正し、WA6 台帳を補完
+
+- `models.warning.prefixed` の pattern を狭め、`glm.fit:` / `glmer:` / `Warning:` / `spline:` / `splinefun:` の既知の固定警告を横取りしないようにした。prefix の後ろは `warning` placeholder として再帰翻訳し、既知の警告に一致しない場合は prefix を含む原文全体を返す。`x1:` と `g:` の実例は内側の既知警告だけを翻訳する。
+- `models.multinom.empty-group` の引用符付き `group ‘…’ is empty` と `multivariate.lda.empty-group` の引用符なし形式が重複一致していたため、LDA 側の pattern から curly quote を除外した。両方の型が一意に一致する。
+- Fisher の丸め警告の `rounding` を再帰翻訳対象にし、`Mean relative difference:` / `Mean absolute difference:` の数値付き pattern を追加した。入れ子の数値はそのまま保持する。
+- 入れ子警告の試験を修正した。`(g)lmerControl` の保持確認は該当する predictor-scale 警告に限定し、GLMM の2つの別警告に対して誤って同じ関数名を要求しない。parameterized warning の保持値も文ごとに指定し、`model` / `measure` の引用された値を保持しつつ、通常の `outcome measure` は訳文側で翻訳可能にした。
+- warning inventory の代表値に `x1` と既知の内側警告を使用し、再帰 placeholder の期待訳も実際の再帰翻訳に合わせた。prefix wrapper と単一文字 token は構造上の pass-through なので、英語のまま残る文章の検査対象から明示的に除外し、文章として未訳のまま許す ID は引き続き `models.clm.iteration-warning` のみとした。
+- `warning-catalog-supplement.json` に WA6 runtime audit ID の不足98件を追加した。追加行は `src/format/warningCatalog.ts` の各カタログ宣言位置を参照し、`runtime-audit-catalog-entry` として、実行時 collector で確認された ID とテンプレートの対応を記録した。台帳は111 records、重複位置0、baseline との衝突0、catalog ID の未参照0。
+- 日本語の `descriptive.omega.one-factor-not-meaningful` に必要な空白を追加した。中国語の半角句読点方針に合わせ、`glm.fit` の中国語期待値も半角コロンに直した。
+- 静的再照合: catalog 403件、8 locale のキー不足・余剰0、placeholder 名の不一致0、全テンプレートの代表値は一意な pattern に一致し capture 数も placeholder 数と一致、supplement 111件の source line 照合エラー0。中国語辞書の全角括弧・全角コロン0件。主要な nested case (Fisher 差分、counted warning、predictor-scale warning、model / measure parameter) は翻訳経路を静的に追跡した。
+- TypeScript / Vitest は未実施。check-13 の再検査を依頼者側でお願いします。
+- 書込範囲は `src/format/warningCatalog.ts`、`src/format/warnings/ja.ts`、`test/formatWarnings.test.ts`、`test/warningInventory.test.ts`、`experiments/w147/a/warning-catalog-supplement.json`、この報告書のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は check-13-failures.json、指定ブランチの warning catalog / locale / tests / source inventory / WA6 collector audit のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
