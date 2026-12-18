@@ -122,7 +122,9 @@ function diamond(label: string, y: number, est: number, lo: number, hi: number, 
  * `pooled` (`label`, `y`, `estimate`, `lower`, `upper`, `type`: "common", "random", "prediction"); `diamonds`
  * (closed polygons `x`, `y`, `group`, one per pooled estimate). `meta` carries tau2, I2, Q and its p-value.
  *
- * @example
+ *  * @param fit The meta-analysis or intercept-only meta-regression fit to represent in the forest plot.
+ * @param options Study labels, study-interval level, estimate transformation, and which pooled estimates or prediction interval to show.
+@example
  * ```ts
  * const m = metagen([0.2, 0.5, -0.1], [0.1, 0.2, 0.15]);
  * forestPlotData(m, { labels: ["A", "B", "C"] }).layers.studies[0].label; // "A"
@@ -268,7 +270,9 @@ export interface FunnelPlotDataOptions {
  * Layers: `studies` (`x` = estimate, `y` = standard error); `region` (`y`, `xmin`, `xmax`); `reference` (two points
  * of the vertical line); `contours` (`level`, `y`, `xmin`, `xmax`).
  *
- * @example
+ *  * @param fit The meta-analysis result or fitted meta-analysis model whose study estimates and standard errors are plotted.
+ * @param options The pseudo-region level and reference, and optional contour levels and centre.
+@example
  * ```ts
  * funnelPlotData(metagen([0.2, 0.5, -0.1, 0.3], [0.1, 0.2, 0.15, 0.3])).layers.region.length; // 50
  * ```
@@ -385,7 +389,8 @@ export interface NetgraphInput {
  *
  * Layers: `nodes` (`label`, `x`, `y`); `edges` (`from`, `to`, `x1`, `y1`, `x2`, `y2`, `studies`).
  *
- * @example
+ *  * @param fit The network meta-analysis input or fit containing the treatments and direct comparisons.
+@example
  * ```ts
  * const fit = netmeta([0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.15, 0.2], ["A", "A", "B", "A"], ["B", "C", "C", "B"],
  *   ["s1", "s2", "s3", "s4"]);
@@ -477,7 +482,9 @@ export interface LabbePlotDataOptions {
  * Layers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of
  * the points).
  *
- * @example
+ *  * @param fit The Mantel-Haenszel or Peto meta-analysis fit whose two-group outcomes are plotted.
+ * @param options Which group is placed on each axis and the range of point sizes.
+@example
  * ```ts
  * const f = rmaMh({ measure: "OR", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });
  * labbePlotData(f).layers.studies[0].x; // log(11 / 128)
@@ -580,7 +587,8 @@ export function labbePlotData(fit: RmaMhResult, options: LabbePlotDataOptions = 
  *
  * Layers: `studies` (`x`, `y`, `id`, `label`).
  *
- * @category Plot data
+ *  * @param fit The fitted meta-analysis model whose study contributions and influence are plotted.
+@category Plot data
  */
 export function baujatPlotData(fit: RmaMhResult | RmaResult) {
   if (!("model" in fit)) return baujatRma(fit);
