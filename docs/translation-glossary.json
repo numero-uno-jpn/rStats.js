@@ -3163,8 +3163,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A two-sample t-test comparing independent group means without assuming equal population variances.",
-      "context": "Two independent samples; unequal-variance t test.",
+      "definition": "A two-sample Welch t procedure for comparing independent group means without assuming equal population variances. Specific implementations may additionally transform the observations or obtain the p-value by bootstrap.",
+      "context": "Two independent samples; unequal-variance t inference, with source variants identifying a transformed analysis scale or bootstrap p-value calculation.",
       "translations": {
         "en": "Welch Two Sample t-test",
         "ja": "Welch の 2 標本 t 検定",
@@ -7247,7 +7247,7 @@
       },
       "definition": "A test of equality of means across several normal groups, using either the classical equal-variance F test or Welch's unequal-variance procedure.",
       "context": "One-way comparison of multiple independent groups.",
-      "note": "The sourceVariants field records the explicit unequal-variance label; the API defaults to Welch unless equal variances are requested.",
+      "note": "The unqualified method string is emitted when equal variances are assumed (classical one-way F test); the parenthetical source variant is emitted by the default Welch procedure when equal variances are not assumed. These are distinct variance-assumption procedures within the one-way means-comparison family.",
       "translations": {
         "en": "One-way analysis of means",
         "ja": "平均の一元配置分析",
@@ -7310,8 +7310,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of a fitted regression coefficient against a null value using a t reference distribution.",
-      "context": "Regression/model coefficient inference.",
+      "definition": "Inference for fitted regression coefficients against their null values, using a t reference distribution or a normal (z) reference distribution as appropriate to the fitted model.",
+      "context": "Regression and model coefficient inference; the method string identifies the reference distribution used.",
       "note": "The sourceVariants field records the z-reference variant.",
       "translations": {
         "en": "t test of coefficients",
@@ -7715,9 +7715,9 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A central two-sided mid-p version of Fisher's exact test for a 2-by-2 table; it subtracts half the probability of the observed table from the relevant exact tail probability.",
-      "context": "2-by-2 contingency tables; central/two-sided alternative.",
-      "note": "Mid-p reduces conservatism but does not retain the strict conditional exact-test size guarantee in the same way as the ordinary Fisher exact test.",
+      "definition": "A mid-p version of Fisher's exact test for a 2-by-2 contingency table, using half the probability of the observed table in the relevant exact tail or tails. The procedure supports both the central two-sided test and one-sided alternatives.",
+      "context": "2-by-2 contingency tables; the alternative determines whether the central two-sided or one-sided mid-p tail is used.",
+      "note": "The central two-sided and one-sided method strings are alternative forms of the same mid-p Fisher procedure, not interchangeable descriptions of the same tail calculation.",
       "translations": {
         "en": "Central Fisher's Exact Test (mid-p version)",
         "ja": "Fisher の正確検定 (central 法、mid-p 版)",
@@ -7983,7 +7983,7 @@
       },
       "definition": "A bootstrap comparison of the sensitivities of two ROC curves at a specified common specificity.",
       "context": "ROC comparison at a fixed specificity coordinate.",
-      "note": "The method label 'Specificity test' names the fixed coordinate: the statistic is sensitivity at that specificity. A clearer description is 'sensitivity at fixed specificity'. The sourceVariants field records correlated curves.",
+      "note": "The word “Specificity” in the source method label names the fixed ROC coordinate; the tested difference is sensitivity at that common specificity.",
       "translations": {
         "en": "Specificity test for two ROC curves",
         "ja": "2 つの ROC 曲線の特異度の検定",
@@ -8048,7 +8048,7 @@
       },
       "definition": "A bootstrap comparison of the specificities of two ROC curves at a specified common sensitivity.",
       "context": "ROC comparison at a fixed sensitivity coordinate.",
-      "note": "The method label 'Sensitivity test' names the fixed coordinate: the statistic is specificity at that sensitivity. A clearer description is 'specificity at fixed sensitivity'. The sourceVariants field records correlated curves.",
+      "note": "The word “Sensitivity” in the source method label names the fixed ROC coordinate; the tested difference is specificity at that common sensitivity.",
       "translations": {
         "en": "Sensitivity test for two ROC curves",
         "ja": "2 つの ROC 曲線の感度の検定",
