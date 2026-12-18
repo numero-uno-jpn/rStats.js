@@ -626,3 +626,12 @@ The default is `Chisq` for fixed-dispersion families (such as binomial and Poiss
 
 The single-fit and multi-fit paths also differ in what is tested: a sequential term test is conditional on terms preceding it in the formula order, whereas a multi-fit comparison concerns the specified nested models. Neither should be described merely as “the proportion of variance explained by a term.”
 
+## Test statistic and sample-moment estimator definitions
+
+Reviewed `src/htest/types.ts` and `src/descriptive/moments.ts`.
+
+- The generic `statistic` result field is specifically the observed numerical value of the test statistic. The result separately stores `statisticName`, null-distribution parameters, estimate(s), and p-value. The glossary now makes those distinctions explicit rather than defining the term tautologically as “a statistic reported by a test or model.”
+- The `estimate` field in hypothesis-test results reports the parameter quantity being tested; it can be one estimate or two ordered estimates. The definition now distinguishes the reported estimate from the estimator (the rule producing it), test statistic, and null value.
+- `skewness()` and `kurtosis()` use the e1071 sample-moment estimators with a `type` option. Both default to type 3, not the raw unadjusted moment coefficient. Skewness type 1 is `g1 = m3/m2^(3/2)`, type 2 is `g1*sqrt(n(n−1))/(n−2)`, and type 3 is `g1*((n−1)/n)^(3/2)`. Excess kurtosis type 1 is `g2 = m4/m2^2−3`, type 2 is `((n+1)g2+6)(n−1)/((n−2)(n−3))`, and type 3 is `(g2+3)*((n−1)/n)^2−3`.
+
+Updated the four corresponding English definitions/contexts. The `kurtosis` entry continues to identify the displayed quantity as **excess** kurtosis. No locale values or runtime files changed.
