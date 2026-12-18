@@ -1,0 +1,5900 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "path": "docs/references/references.yaml",
+    "description": "Normalized search index generated from the bibliography records; references.yaml remains the authoritative annotation source."
+  },
+  "counts": {
+    "records": 233,
+    "withDOI": 170,
+    "withPMID": 37,
+    "withISBN": 13
+  },
+  "records": [
+    {
+      "id": "boschloo1970",
+      "type": "article",
+      "title": "Raised conditional level of significance for the 2×2-table when testing the equality of two probabilities",
+      "authors": [
+        "Boschloo RD"
+      ],
+      "year": 1970,
+      "publication": {
+        "journal": "Statistica Neerlandica",
+        "volume": 24,
+        "pages": "1-9"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "campbell2007",
+      "type": "article",
+      "title": "Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations",
+      "authors": [
+        "Campbell I"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 26,
+        "issue": 19,
+        "pages": "3661-3675"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.2832",
+        "PMID": "17315184"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.2832",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/17315184/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17315184/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "lydersen2009",
+      "type": "article",
+      "title": "Recommended tests for association in 2×2 tables",
+      "authors": [
+        "Lydersen S",
+        "Fagerland MW",
+        "Laake P"
+      ],
+      "year": 2009,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 28,
+        "issue": 7,
+        "pages": "1159-1175"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.3531",
+        "PMID": "19170020"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.3531",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/19170020/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19170020/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fagerland2017_book",
+      "type": "book",
+      "title": "Statistical Analysis of Contingency Tables",
+      "authors": [
+        "Fagerland MW",
+        "Lydersen S",
+        "Laake P"
+      ],
+      "year": 2017,
+      "publication": {
+        "publisher": "Chapman and Hall/CRC"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "agresti2002",
+      "type": "book",
+      "title": "Categorical Data Analysis",
+      "authors": [
+        "Agresti A"
+      ],
+      "year": 2002,
+      "publication": {
+        "publisher": "Wiley",
+        "edition": 2
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "zou2004",
+      "type": "article",
+      "title": "A modified Poisson regression approach to prospective studies with binary data",
+      "authors": [
+        "Zou G"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "American Journal of Epidemiology",
+        "volume": 159,
+        "issue": 7,
+        "pages": "702-706"
+      },
+      "identifiers": {
+        "PMID": "15033648"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/15033648/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15033648/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "agresti2012",
+      "type": "book",
+      "title": "Categorical Data Analysis",
+      "authors": [
+        "Agresti A"
+      ],
+      "year": 2012,
+      "publication": {
+        "publisher": "Wiley",
+        "edition": 3
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "yates1934",
+      "type": "article",
+      "title": "Contingency tables involving small numbers and the χ² test",
+      "authors": [
+        "Yates F"
+      ],
+      "year": 1934,
+      "publication": {
+        "journal": "Supplement to the Journal of the Royal Statistical Society",
+        "volume": 1,
+        "issue": 2,
+        "pages": "217-235"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2983604"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2983604",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2983604"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fisher1935",
+      "type": "article",
+      "title": "The logic of inductive inference",
+      "authors": [
+        "Fisher RA"
+      ],
+      "year": 1935,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society",
+        "volume": 98,
+        "issue": 1,
+        "pages": "39-82"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2342435"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2342435",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2342435"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "irwin1935",
+      "type": "article",
+      "title": "Tests of significance for differences between percentages based on small numbers",
+      "authors": [
+        "Irwin JO"
+      ],
+      "year": 1935,
+      "publication": {
+        "journal": "Metron",
+        "volume": 12,
+        "pages": "83-94"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "pearson1947",
+      "type": "article",
+      "title": "The choice of statistical tests illustrated on the interpretation of data classed in a 2×2 table",
+      "authors": [
+        "Pearson ES"
+      ],
+      "year": 1947,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 34,
+        "issue": "1-2",
+        "pages": "139-167"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/34.1-2.139"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/34.1-2.139",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/34.1-2.139"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cochran1954",
+      "type": "article",
+      "title": "Some methods for strengthening the common χ² tests",
+      "authors": [
+        "Cochran WG"
+      ],
+      "year": 1954,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 10,
+        "issue": 4,
+        "pages": "417-451"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3001616"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3001616",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/3001616"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "armitage1955",
+      "type": "article",
+      "title": "Tests for linear trends in proportions and frequencies",
+      "authors": [
+        "Armitage P"
+      ],
+      "year": 1955,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 11,
+        "issue": 3,
+        "pages": "375-386"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3001775"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3001775",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/3001775"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "lancaster1961",
+      "type": "article",
+      "title": "Significance tests in discrete distributions",
+      "authors": [
+        "Lancaster HO"
+      ],
+      "year": 1961,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 56,
+        "issue": 294,
+        "pages": "223-234"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1961.10482105"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1961.10482105",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1961.10482105"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "haberman1973",
+      "type": "article",
+      "title": "The analysis of residuals in cross-classified tables",
+      "authors": [
+        "Haberman SJ"
+      ],
+      "year": 1973,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 29,
+        "issue": 1,
+        "pages": "205-220"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2529686"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2529686",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2529686"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kendall1938",
+      "type": "article",
+      "title": "A new measure of rank correlation",
+      "authors": [
+        "Kendall MG"
+      ],
+      "year": 1938,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 30,
+        "issue": "1-2",
+        "pages": "81-93"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/30.1-2.81"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/30.1-2.81",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/30.1-2.81"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "goodman1954",
+      "type": "article",
+      "title": "Measures of association for cross classifications",
+      "authors": [
+        "Goodman LA",
+        "Kruskal WH"
+      ],
+      "year": 1954,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 49,
+        "issue": 268,
+        "pages": "732-764"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1954.10501231"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1954.10501231",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1954.10501231"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "richardson2011",
+      "type": "article",
+      "title": "The analysis of 2 × 2 contingency tables—Yet again",
+      "authors": [
+        "Richardson JTE"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 30,
+        "issue": 8,
+        "pages": "890"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4116"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4116",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4116"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mcnemar1947",
+      "type": "article",
+      "title": "Note on the sampling error of the difference between correlated proportions or percentages",
+      "authors": [
+        "McNemar Q"
+      ],
+      "year": 1947,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 12,
+        "issue": 2,
+        "pages": "153-157"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02295996"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02295996",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02295996"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "connor1987",
+      "type": "article",
+      "title": "Sample size for testing differences in proportions for the paired-sample design",
+      "authors": [
+        "Connor RJ"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 43,
+        "issue": 1,
+        "pages": "207-211"
+      },
+      "identifiers": {
+        "PMID": "3567305"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3567305/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3567305/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fagerland2013",
+      "type": "article",
+      "title": "The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional",
+      "authors": [
+        "Fagerland MW",
+        "Lydersen S",
+        "Laake P"
+      ],
+      "year": 2013,
+      "publication": {
+        "journal": "BMC Medical Research Methodology",
+        "volume": 13,
+        "pages": "91"
+      },
+      "identifiers": {
+        "DOI": "10.1186/1471-2288-13-91",
+        "PMID": "23848987"
+      },
+      "canonicalDOI": "https://doi.org/10.1186/1471-2288-13-91",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/23848987/",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-13-91"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fagerland2014",
+      "type": "article",
+      "title": "Recommended tests and confidence intervals for paired binomial proportions",
+      "authors": [
+        "Fagerland MW",
+        "Lydersen S",
+        "Laake P"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 33,
+        "issue": 16,
+        "pages": "2850-2875"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.6148"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.6148",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.6148"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fleiss2003",
+      "type": "book",
+      "title": "Statistical Methods for Rates and Proportions",
+      "authors": [
+        "Fleiss JL",
+        "Levin B",
+        "Paik MC"
+      ],
+      "year": 2003,
+      "publication": {
+        "publisher": "Wiley",
+        "edition": 3
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "austin2011",
+      "type": "article",
+      "title": "Comparing paired vs non-paired statistical methods of analyses when making inferences about absolute risk reductions in propensity-score matched samples",
+      "authors": [
+        "Austin PC"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 30,
+        "issue": 11,
+        "pages": "1292-1301"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4200"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4200",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4200"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "austin2011caliper",
+      "type": "article",
+      "title": "Optimal caliper widths for propensity-score matching when estimating differences in means and differences in proportions in observational studies",
+      "authors": [
+        "Austin PC"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Pharmaceutical Statistics",
+        "volume": 10,
+        "issue": 2,
+        "pages": "150-161"
+      },
+      "identifiers": {
+        "DOI": "10.1002/pst.433"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/pst.433",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/pst.433"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "simon1985",
+      "type": "article",
+      "title": "Randomized phase II clinical trials",
+      "authors": [
+        "Simon R",
+        "Wittes RE",
+        "Ellenberg SS"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Cancer Treatment Reports",
+        "volume": 69,
+        "issue": 12,
+        "pages": "1375-1381"
+      },
+      "identifiers": {
+        "PMID": "4075313"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/4075313/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4075313/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cohen1988",
+      "type": "book",
+      "title": "Statistical Power Analysis for the Behavioral Sciences",
+      "authors": [
+        "Cohen J"
+      ],
+      "year": 1988,
+      "publication": {
+        "publisher": "Lawrence Erlbaum Associates",
+        "edition": 2
+      },
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.utstat.toronto.edu/~brunner/oldclass/378f16/readings/CohenPower.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "nakagawa2007",
+      "type": "article",
+      "title": "Effect size, confidence interval and statistical significance: a practical guide for biologists",
+      "authors": [
+        "Nakagawa S",
+        "Cuthill IC"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Biological Reviews",
+        "volume": 82,
+        "issue": 4,
+        "pages": "591-605"
+      },
+      "identifiers": {
+        "PMID": "17944619"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/17944619/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17944619/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "sullivan2012",
+      "type": "article",
+      "title": "Using effect size—or why the P value is not enough",
+      "authors": [
+        "Sullivan GM",
+        "Feinn R"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Journal of Graduate Medical Education",
+        "volume": 4,
+        "issue": 3,
+        "pages": "279-282"
+      },
+      "identifiers": {
+        "DOI": "10.4300/JGME-D-12-00156.1"
+      },
+      "canonicalDOI": "https://doi.org/10.4300/JGME-D-12-00156.1",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3444174/"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.4300/JGME-D-12-00156.1"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mizumoto2008",
+      "type": "article",
+      "title": "研究論文における効果量の報告のために―基礎的概念と注意点―",
+      "authors": [
+        "水本篤",
+        "竹内理"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "関西英語教育学会紀要 英語教育研究",
+        "volume": 31,
+        "pages": "57-66"
+      },
+      "links": [
+        {
+          "label": "PDF",
+          "url": "http://www.mizumot.com/files/EffectSize_KELES31.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "apa2020",
+      "type": "book",
+      "title": "Publication Manual of the American Psychological Association",
+      "authors": [
+        "American Psychological Association"
+      ],
+      "year": 2020,
+      "publication": {
+        "edition": 7
+      },
+      "identifiers": {
+        "DOI": "10.1037/0000165-000"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/0000165-000",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/0000165-000"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jpa_manual",
+      "type": "webpage",
+      "title": "執筆・投稿の手びき",
+      "authors": [
+        "日本心理学会"
+      ],
+      "year": "~",
+      "links": [
+        {
+          "label": "Web",
+          "url": "https://psych.or.jp/manual/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "icmje",
+      "type": "webpage",
+      "title": "Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals",
+      "authors": [
+        "International Committee of Medical Journal Editors"
+      ],
+      "year": "~",
+      "links": [
+        {
+          "label": "Web",
+          "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kaplan1958",
+      "type": "article",
+      "title": "Nonparametric Estimation from Incomplete Observations",
+      "authors": [
+        "Kaplan EL",
+        "Meier P"
+      ],
+      "year": 1958,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 53,
+        "issue": 282,
+        "pages": "457-481"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2281868"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2281868",
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2281868"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cox1972",
+      "type": "article",
+      "title": "Regression Models and Life-Tables",
+      "authors": [
+        "Cox DR"
+      ],
+      "year": 1972,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society Series B",
+        "volume": 34,
+        "issue": 2,
+        "pages": "187-202"
+      },
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2985181"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "klein2007",
+      "type": "article",
+      "title": "Analyzing survival curves at a fixed point in time",
+      "authors": [
+        "Klein JP",
+        "Logan B",
+        "Harhoff M",
+        "Andersen PK"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 26,
+        "issue": 24,
+        "pages": "4505-4519"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.2864"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.2864",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.2864"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fine1999",
+      "type": "article",
+      "title": "A Proportional Hazards Model for the Subdistribution of a Competing Risk",
+      "authors": [
+        "Fine JP",
+        "Gray RJ"
+      ],
+      "year": 1999,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 94,
+        "issue": 446,
+        "pages": "496-509"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1999.10474144"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1999.10474144",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1999.10474144"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "gray1988",
+      "type": "article",
+      "title": "A Class of K-Sample Tests for Comparing the Cumulative Incidence of a Competing Risk",
+      "authors": [
+        "Gray RJ"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Annals of Statistics",
+        "volume": 16,
+        "issue": 3,
+        "pages": "1141-1154"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aos/1176350951"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aos/1176350951",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aos/1176350951"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "blanche2013",
+      "type": "article",
+      "title": "Estimating and comparing time-dependent areas under receiver operating characteristic curves for censored event times with competing risks",
+      "authors": [
+        "Blanche P",
+        "Dartigues JF",
+        "Jacqmin-Gadda H"
+      ],
+      "year": 2013,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 32,
+        "issue": 30,
+        "pages": "5381-5397"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.5958",
+        "PMID": "24027076"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.5958",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/24027076/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24027076/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "liang1986",
+      "type": "article",
+      "title": "Longitudinal Data Analysis Using Generalized Linear Models",
+      "authors": [
+        "Liang KY",
+        "Zeger SL"
+      ],
+      "year": 1986,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 73,
+        "issue": 1,
+        "pages": "13-22"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/73.1.13"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/73.1.13",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/73.1.13"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "bates2015",
+      "type": "article",
+      "title": "Fitting Linear Mixed-Effects Models Using lme4",
+      "authors": [
+        "Bates D",
+        "Mächler M",
+        "Bolker B",
+        "Walker S"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 67,
+        "issue": 1,
+        "pages": "1-48"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v067.i01"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v067.i01",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v067i01"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hojsgaard2006",
+      "type": "article",
+      "title": "The R Package geepack for Generalized Estimating Equations",
+      "authors": [
+        "Højsgaard S",
+        "Halekoh U",
+        "Yan J"
+      ],
+      "year": 2006,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 15,
+        "issue": 2,
+        "pages": "1-11"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v015.i02"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v015.i02",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v015i02"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "muthen1994",
+      "type": "article",
+      "title": "Multilevel Covariance Structure Analysis",
+      "authors": [
+        "Muthén BO"
+      ],
+      "year": 1994,
+      "publication": {
+        "journal": "Sociological Methods & Research",
+        "volume": 22,
+        "issue": 3,
+        "pages": "376-398"
+      },
+      "identifiers": {
+        "DOI": "10.1177/0049124194022003006"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/0049124194022003006",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "preacher2010",
+      "type": "article",
+      "title": "A general multilevel SEM framework for assessing multilevel mediation",
+      "authors": [
+        "Preacher KJ",
+        "Zyphur MJ",
+        "Zhang Z"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Psychological Methods",
+        "volume": 15,
+        "issue": 3,
+        "pages": "209-233"
+      },
+      "identifiers": {
+        "DOI": "10.1037/a0020141"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/a0020141",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "shojima2022_book",
+      "type": "book",
+      "title": "Test Data Engineering: Latent Rank Analysis, Biclustering, and Bayesian Network",
+      "authors": [
+        "Shojima K"
+      ],
+      "year": 2022,
+      "publication": {
+        "publisher": "Springer"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-981-16-9986-3"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-981-16-9986-3",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kosugi2026",
+      "type": "article",
+      "title": "exametrika: Test Data Engineering with R",
+      "authors": [
+        "Kosugi K",
+        "Shojima K"
+      ],
+      "year": 2026,
+      "publication": {
+        "journal": "The R Journal",
+        "volume": 18,
+        "issue": 2,
+        "pages": "85-102"
+      },
+      "identifiers": {
+        "DOI": "10.32614/RJ-2026-023"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/RJ-2026-023",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "rosseel2012",
+      "type": "article",
+      "title": "lavaan: An R Package for Structural Equation Modeling",
+      "authors": [
+        "Rosseel Y"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 48,
+        "issue": 2,
+        "pages": "1-36"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v048.i02"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v048.i02",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v048i02"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "tibshirani1996",
+      "type": "article",
+      "title": "Regression Shrinkage and Selection via the Lasso",
+      "authors": [
+        "Tibshirani R"
+      ],
+      "year": 1996,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society Series B",
+        "volume": 58,
+        "issue": 1,
+        "pages": "267-288"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.2517-6161.1996.tb02080.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "friedman2010",
+      "type": "article",
+      "title": "Regularization Paths for Generalized Linear Models via Coordinate Descent",
+      "authors": [
+        "Friedman JH",
+        "Hastie T",
+        "Tibshirani R"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 33,
+        "issue": 1,
+        "pages": "1-22"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v033.i01"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v033.i01",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v033i01"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "linzer2011",
+      "type": "article",
+      "title": "poLCA: An R Package for Polytomous Variable Latent Class Analysis",
+      "authors": [
+        "Linzer DA",
+        "Lewis JB"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 42,
+        "issue": 10,
+        "pages": "1-29"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v042.i10"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v042.i10",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v042i10"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "scrucca2016",
+      "type": "article",
+      "title": "mclust 5: Clustering, Classification and Density Estimation Using Gaussian Finite Mixture Models",
+      "authors": [
+        "Scrucca L",
+        "Fop M",
+        "Murphy TB",
+        "Raftery AE"
+      ],
+      "year": 2016,
+      "publication": {
+        "journal": "The R Journal",
+        "volume": 8,
+        "issue": 1,
+        "pages": "289-317"
+      },
+      "identifiers": {
+        "DOI": "10.32614/RJ-2016-021"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/RJ-2016-021",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://journal.r-project.org/archive/2016/RJ-2016-021/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "vanbuuren2011",
+      "type": "article",
+      "title": "mice: Multivariate Imputation by Chained Equations in R",
+      "authors": [
+        "van Buuren S",
+        "Groothuis-Oudshoorn K"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 45,
+        "issue": 3,
+        "pages": "1-67"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v045.i03"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v045.i03",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v045i03"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "rucker2012",
+      "type": "article",
+      "title": "Network Meta-Analysis, Electrical Networks and Graph Theory",
+      "authors": [
+        "Rücker G"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 3,
+        "issue": 4,
+        "pages": "312-324"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.1058"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.1058",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.1058"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "balduzzi2023",
+      "type": "article",
+      "title": "netmeta: An R Package for Network Meta-Analysis Using Frequentist Methods",
+      "authors": [
+        "Balduzzi S",
+        "Rücker G",
+        "Nikolakopoulou A",
+        "Papakonstantinou T",
+        "Salanti G",
+        "Efthimiou O",
+        "Schwarzer G"
+      ],
+      "year": 2023,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 106,
+        "issue": 2,
+        "pages": "1-40"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v106.i02"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v106.i02",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v106i02"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "robins2000",
+      "type": "article",
+      "title": "Marginal Structural Models and Causal Inference in Epidemiology",
+      "authors": [
+        "Robins JM",
+        "Hernán MÁ",
+        "Brumback B"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Epidemiology",
+        "volume": 11,
+        "issue": 5,
+        "pages": "550-560"
+      },
+      "identifiers": {
+        "PMID": "10955408"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/10955408/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10955408/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "austin2015",
+      "type": "article",
+      "title": "Moving towards best practice when using inverse probability of treatment weighting (IPTW) using the propensity score to estimate causal treatment effects in observational studies",
+      "authors": [
+        "Austin PC",
+        "Stuart EA"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 34,
+        "issue": 28,
+        "pages": "3661-3679"
+      },
+      "identifiers": {
+        "PMID": "26238958"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26238958/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26238958/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "robin2011",
+      "type": "article",
+      "title": "pROC: an open-source package for R and S+ to analyze and compare ROC curves",
+      "authors": [
+        "Robin X",
+        "Turck N",
+        "Hainard A",
+        "Tiberti N",
+        "Lisacek F",
+        "Sanchez JC",
+        "Müller M"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "BMC Bioinformatics",
+        "volume": 12,
+        "pages": "77"
+      },
+      "identifiers": {
+        "DOI": "10.1186/1471-2105-12-77",
+        "PMID": "21414208"
+      },
+      "canonicalDOI": "https://doi.org/10.1186/1471-2105-12-77",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/21414208/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1186/1471-2105-12-77"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "balduzzi2019",
+      "type": "article",
+      "title": "How to perform a meta-analysis with R: a practical tutorial",
+      "authors": [
+        "Balduzzi S",
+        "Rücker G",
+        "Schwarzer G"
+      ],
+      "year": 2019,
+      "publication": {
+        "journal": "Evidence-Based Mental Health",
+        "volume": 22,
+        "issue": 4,
+        "pages": "153-160"
+      },
+      "identifiers": {
+        "DOI": "10.1136/ebmental-2019-300117",
+        "PMID": "31563865"
+      },
+      "canonicalDOI": "https://doi.org/10.1136/ebmental-2019-300117",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/31563865/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31563865/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "zeileis2020",
+      "type": "article",
+      "title": "Various Versatile Variances: An Object-Oriented Implementation of Clustered Covariances in R",
+      "authors": [
+        "Zeileis A",
+        "Köll S",
+        "Graham N"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 95,
+        "issue": 1,
+        "pages": "1-36"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v095.i01"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v095.i01",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v095i01"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "nenadic2007",
+      "type": "article",
+      "title": "Correspondence Analysis in R, with Two- and Three-Dimensional Graphics: The ca Package",
+      "authors": [
+        "Nenadic O",
+        "Greenacre M"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 20,
+        "issue": 3,
+        "pages": "1-13"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v020.i03"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v020.i03",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v020i03"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "le2008",
+      "type": "article",
+      "title": "FactoMineR: A Package for Multivariate Analysis",
+      "authors": [
+        "Lê S",
+        "Josse J",
+        "Husson F"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 25,
+        "issue": 1,
+        "pages": "1-18"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v025.i01"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v025.i01",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v025i01"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "therneau2000_book",
+      "type": "book",
+      "title": "Modeling Survival Data: Extending the Cox Model",
+      "authors": [
+        "Therneau TM",
+        "Grambsch PM"
+      ],
+      "year": 2000,
+      "publication": {
+        "publisher": "Springer"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "wilcoxon1945",
+      "type": "article",
+      "title": "Individual Comparisons by Ranking Methods",
+      "authors": [
+        "Wilcoxon F"
+      ],
+      "year": 1945,
+      "publication": {
+        "journal": "Biometrics Bulletin",
+        "volume": 1,
+        "issue": 6,
+        "pages": "80-83"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3001968"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3001968",
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/3001968"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mann1947",
+      "type": "article",
+      "title": "On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other",
+      "authors": [
+        "Mann HB",
+        "Whitney DR"
+      ],
+      "year": 1947,
+      "publication": {
+        "journal": "Annals of Mathematical Statistics",
+        "volume": 18,
+        "issue": 1,
+        "pages": "50-60"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177730491"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177730491",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177730491"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kruskal1952",
+      "type": "article",
+      "title": "Use of Ranks in One-Criterion Variance Analysis",
+      "authors": [
+        "Kruskal WH",
+        "Wallis WA"
+      ],
+      "year": 1952,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 47,
+        "issue": 260,
+        "pages": "583-621"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1952.10483441"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1952.10483441",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1952.10483441"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "friedman1937",
+      "type": "article",
+      "title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance",
+      "authors": [
+        "Friedman M"
+      ],
+      "year": 1937,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 32,
+        "issue": 200,
+        "pages": "675-701"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1937.10503522"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1937.10503522",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1937.10503522"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "pearson1895",
+      "type": "article",
+      "title": "Notes on Regression and Inheritance in the Case of Two Parents",
+      "authors": [
+        "Pearson K"
+      ],
+      "year": 1895,
+      "publication": {
+        "journal": "Proceedings of the Royal Society of London",
+        "volume": 58,
+        "pages": "240-242"
+      },
+      "identifiers": {
+        "DOI": "10.1098/rspl.1895.0041"
+      },
+      "canonicalDOI": "https://doi.org/10.1098/rspl.1895.0041",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1098/rspl.1895.0041"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "pearson1900",
+      "type": "article",
+      "title": "On the Criterion that a Given System of Deviations from the Probable in the Case of a Correlated System of Variables Is Such that It Can Be Reasonably Supposed to Have Arisen from Random Sampling",
+      "authors": [
+        "Pearson K"
+      ],
+      "year": 1900,
+      "publication": {
+        "journal": "Philosophical Magazine",
+        "volume": 50,
+        "issue": 302,
+        "pages": "157-175"
+      },
+      "identifiers": {
+        "DOI": "10.1080/14786440009463897"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/14786440009463897",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/14786440009463897"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "spearman1904",
+      "type": "article",
+      "title": "The Proof and Measurement of Association between Two Things",
+      "authors": [
+        "Spearman C"
+      ],
+      "year": 1904,
+      "publication": {
+        "journal": "The American Journal of Psychology",
+        "volume": 15,
+        "issue": 1,
+        "pages": "72-101"
+      },
+      "identifiers": {
+        "DOI": "10.2307/1412159"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/1412159",
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/1412159"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "shapiro1965",
+      "type": "article",
+      "title": "An Analysis of Variance Test for Normality (Complete Samples)",
+      "authors": [
+        "Shapiro SS",
+        "Wilk MB"
+      ],
+      "year": 1965,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 52,
+        "issue": "3-4",
+        "pages": "591-611"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/52.3-4.591"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/52.3-4.591",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/52.3-4.591"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "royston1995",
+      "type": "article",
+      "title": "Remark AS R94: A remark on Algorithm AS 181: The W-test for normality",
+      "authors": [
+        "Royston P"
+      ],
+      "year": 1995,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society Series C (Applied Statistics)",
+        "volume": 44,
+        "issue": 4,
+        "pages": "547-551"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2986146"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2986146",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2986146"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "levene1960",
+      "type": "book_chapter",
+      "title": "Robust Tests for Equality of Variances",
+      "authors": [
+        "Levene H"
+      ],
+      "year": 1960,
+      "publication": {
+        "publisher": "Stanford University Press",
+        "pages": "278-292"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "bartlett1937",
+      "type": "article",
+      "title": "Properties of Sufficiency and Statistical Tests",
+      "authors": [
+        "Bartlett MS"
+      ],
+      "year": 1937,
+      "publication": {
+        "journal": "Proceedings of the Royal Society of London Series A",
+        "volume": 160,
+        "pages": "268-282"
+      },
+      "identifiers": {
+        "DOI": "10.1098/rspa.1937.0109"
+      },
+      "canonicalDOI": "https://doi.org/10.1098/rspa.1937.0109",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1098/rspa.1937.0109"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "anderson1954",
+      "type": "article",
+      "title": "A Test of Goodness of Fit",
+      "authors": [
+        "Anderson TW",
+        "Darling DA"
+      ],
+      "year": 1954,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 49,
+        "issue": 268,
+        "pages": "765-769"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1954.10501232"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1954.10501232",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1954.10501232"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "tukey1949",
+      "type": "article",
+      "title": "Comparing Individual Means in the Analysis of Variance",
+      "authors": [
+        "Tukey JW"
+      ],
+      "year": 1949,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 5,
+        "issue": 2,
+        "pages": "99-114"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3001913"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3001913",
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/3001913"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dunnett1955",
+      "type": "article",
+      "title": "A Multiple Comparison Procedure for Comparing Several Treatments with a Control",
+      "authors": [
+        "Dunnett CW"
+      ],
+      "year": 1955,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 50,
+        "issue": 272,
+        "pages": "1096-1121"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1955.10501294"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1955.10501294",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1955.10501294"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mantel1966",
+      "type": "article",
+      "title": "Evaluation of Survival Data and Two New Rank Order Statistics Arising in Its Consideration",
+      "authors": [
+        "Mantel N"
+      ],
+      "year": 1966,
+      "publication": {
+        "journal": "Cancer Chemotherapy Reports",
+        "volume": 50,
+        "issue": 3,
+        "pages": "163-170"
+      },
+      "identifiers": {
+        "PMID": "5910392"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/5910392/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/5910392/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "nelson1972",
+      "type": "article",
+      "title": "Theory and Applications of Hazard Plotting for Censored Failure Data",
+      "authors": [
+        "Nelson W"
+      ],
+      "year": 1972,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 14,
+        "issue": 4,
+        "pages": "945-966"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1972.10488991"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1972.10488991",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1972.10488991"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "aalen1978",
+      "type": "article",
+      "title": "Nonparametric Inference for a Family of Counting Processes",
+      "authors": [
+        "Aalen OO"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Annals of Statistics",
+        "volume": 6,
+        "issue": 4,
+        "pages": "701-726"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aos/1176344247"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aos/1176344247",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aos/1176344247"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "delong1988",
+      "type": "article",
+      "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
+      "authors": [
+        "DeLong ER",
+        "DeLong DM",
+        "Clarke-Pearson DL"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 44,
+        "issue": 3,
+        "pages": "837-845"
+      },
+      "identifiers": {
+        "PMID": "3203132"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3203132/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3203132/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "youden1950",
+      "type": "article",
+      "title": "Index for Rating Diagnostic Tests",
+      "authors": [
+        "Youden WJ"
+      ],
+      "year": 1950,
+      "publication": {
+        "journal": "Cancer",
+        "volume": 3,
+        "issue": 1,
+        "pages": "32-35"
+      },
+      "identifiers": {
+        "PMID": "15405679"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/15405679/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15405679/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dersimonian1986",
+      "type": "article",
+      "title": "Meta-Analysis in Clinical Trials",
+      "authors": [
+        "DerSimonian R",
+        "Laird N"
+      ],
+      "year": 1986,
+      "publication": {
+        "journal": "Controlled Clinical Trials",
+        "volume": 7,
+        "issue": 3,
+        "pages": "177-188"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0197-2456(86)90046-2",
+        "PMID": "3802833"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0197-2456(86)90046-2",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3802833/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3802833/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "higgins2002",
+      "type": "article",
+      "title": "Quantifying heterogeneity in a meta-analysis",
+      "authors": [
+        "Higgins JPT",
+        "Thompson SG"
+      ],
+      "year": 2002,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 21,
+        "issue": 11,
+        "pages": "1539-1558"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.1186",
+        "PMID": "12111919"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.1186",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/12111919/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12111919/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "higgins2003",
+      "type": "article",
+      "title": "Measuring inconsistency in meta-analyses",
+      "authors": [
+        "Higgins JPT",
+        "Thompson SG",
+        "Deeks JJ",
+        "Altman DG"
+      ],
+      "year": 2003,
+      "publication": {
+        "journal": "BMJ",
+        "volume": 327,
+        "issue": 7414,
+        "pages": "557-560"
+      },
+      "identifiers": {
+        "DOI": "10.1136/bmj.327.7414.557",
+        "PMID": "12958120"
+      },
+      "canonicalDOI": "https://doi.org/10.1136/bmj.327.7414.557",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/12958120/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12958120/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://www.bmj.com/content/327/7414/557"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cochrane_handbook_v6",
+      "type": "book",
+      "title": "Cochrane Handbook for Systematic Reviews of Interventions",
+      "authors": [
+        "Higgins JPT",
+        "Thomas J",
+        "Chandler J",
+        "Cumpston M",
+        "Li T",
+        "Page MJ",
+        "Welch VA"
+      ],
+      "year": 2023,
+      "publication": {
+        "publisher": "Wiley",
+        "edition": 2
+      },
+      "links": [
+        {
+          "label": "Web",
+          "url": "https://training.cochrane.org/handbook/current"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "egger1997",
+      "type": "article",
+      "title": "Bias in Meta-Analysis Detected by a Simple, Graphical Test",
+      "authors": [
+        "Egger M",
+        "Davey Smith G",
+        "Schneider M",
+        "Minder C"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "BMJ",
+        "volume": 315,
+        "issue": 7109,
+        "pages": "629-634"
+      },
+      "identifiers": {
+        "PMID": "9310563"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9310563/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9310563/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "begg1994",
+      "type": "article",
+      "title": "Operating Characteristics of a Rank Correlation Test for Publication Bias",
+      "authors": [
+        "Begg CB",
+        "Mazumdar M"
+      ],
+      "year": 1994,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 50,
+        "issue": 4,
+        "pages": "1088-1101"
+      },
+      "identifiers": {
+        "PMID": "7786990"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/7786990/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7786990/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "brunner2000",
+      "type": "article",
+      "title": "The Nonparametric Behrens-Fisher Problem: Asymptotic Theory and a Small-Sample Approximation",
+      "authors": [
+        "Brunner E",
+        "Munzel U"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Biometrical Journal",
+        "volume": 42,
+        "issue": 1,
+        "pages": "17-25"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1521-4036(200001)42:1<17::AID-BIMJ17>3.0.CO;2-U"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/(SICI)1521-4036(200001)42:1<17::AID-BIMJ17>3.0.CO;2-U",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jonckheere1954",
+      "type": "article",
+      "title": "A Distribution-Free k-Sample Test Against Ordered Alternatives",
+      "authors": [
+        "Jonckheere AR"
+      ],
+      "year": 1954,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 41,
+        "issue": "1-2",
+        "pages": "133-145"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/41.1-2.133"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/41.1-2.133",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/41.1-2.133"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "terpstra1952",
+      "type": "article",
+      "title": "The Asymptotic Normality and Consistency of Kendall's Test Against Trend, When Ties Are Present in One Ranking",
+      "authors": [
+        "Terpstra TJ"
+      ],
+      "year": 1952,
+      "publication": {
+        "journal": "Indagationes Mathematicae",
+        "volume": 14,
+        "pages": "327-333"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cochran1950",
+      "type": "article",
+      "title": "The Comparison of Percentages in Matched Samples",
+      "authors": [
+        "Cochran WG"
+      ],
+      "year": 1950,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 37,
+        "issue": "3-4",
+        "pages": "256-266"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/37.3-4.256"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/37.3-4.256",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/37.3-4.256"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "deming1943",
+      "type": "book",
+      "title": "Statistical Adjustment of Data",
+      "authors": [
+        "Deming WE"
+      ],
+      "year": 1943,
+      "publication": {
+        "publisher": "Wiley"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "passing1983",
+      "type": "article",
+      "title": "A New Biometrical Procedure for Testing the Equality of Measurements from Two Different Analytical Methods",
+      "authors": [
+        "Passing H",
+        "Bablok W"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "Journal of Clinical Chemistry and Clinical Biochemistry",
+        "volume": 21,
+        "issue": 11,
+        "pages": "709-720"
+      },
+      "identifiers": {
+        "PMID": "6655447"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/6655447/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6655447/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "bland1986",
+      "type": "article",
+      "title": "Statistical methods for assessing agreement between two methods of clinical measurement",
+      "authors": [
+        "Bland JM",
+        "Altman DG"
+      ],
+      "year": 1986,
+      "publication": {
+        "journal": "Lancet",
+        "volume": 1,
+        "issue": 8476,
+        "pages": "307-310"
+      },
+      "identifiers": {
+        "DOI": "10.1016/S0140-6736(86)90837-8",
+        "PMID": "2868172"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/S0140-6736(86)90837-8",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/2868172/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2868172/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "bland1999",
+      "type": "article",
+      "title": "Measuring agreement in method comparison studies",
+      "authors": [
+        "Bland JM",
+        "Altman DG"
+      ],
+      "year": 1999,
+      "publication": {
+        "journal": "Statistical Methods in Medical Research",
+        "volume": 8,
+        "issue": 2,
+        "pages": "135-160"
+      },
+      "identifiers": {
+        "DOI": "10.1177/096228029900800204",
+        "PMID": "10501650"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/096228029900800204",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/10501650/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/096228029900800204"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mauchly1940",
+      "type": "article",
+      "title": "Significance Test for Sphericity of a Normal n-Variate Distribution",
+      "authors": [
+        "Mauchly JW"
+      ],
+      "year": 1940,
+      "publication": {
+        "journal": "Annals of Mathematical Statistics",
+        "volume": 11,
+        "issue": 2,
+        "pages": "204-209"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177731915"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177731915",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177731915"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "greenhouse1959",
+      "type": "article",
+      "title": "On Methods in the Analysis of Profile Data",
+      "authors": [
+        "Greenhouse SW",
+        "Geisser S"
+      ],
+      "year": 1959,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 24,
+        "issue": 2,
+        "pages": "95-112"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02289823"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02289823",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02289823"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "huynh1976",
+      "type": "article",
+      "title": "Estimation of the Box Correction for Degrees of Freedom from Sample Data in Randomized Block and Split-Plot Designs",
+      "authors": [
+        "Huynh H",
+        "Feldt LS"
+      ],
+      "year": 1976,
+      "publication": {
+        "journal": "Journal of Educational Statistics",
+        "volume": 1,
+        "issue": 1,
+        "pages": "69-82"
+      },
+      "identifiers": {
+        "DOI": "10.3102/10769986001001069"
+      },
+      "canonicalDOI": "https://doi.org/10.3102/10769986001001069",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3102/10769986001001069"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "bowker1948",
+      "type": "article",
+      "title": "A Test for Symmetry in Contingency Tables",
+      "authors": [
+        "Bowker AH"
+      ],
+      "year": 1948,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 43,
+        "issue": 244,
+        "pages": "572-574"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1948.10483284"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1948.10483284",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1948.10483284"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "stuart1955",
+      "type": "article",
+      "title": "A Test for Homogeneity of the Marginal Distributions in a Two-Way Classification",
+      "authors": [
+        "Stuart A"
+      ],
+      "year": 1955,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 42,
+        "issue": "3-4",
+        "pages": "412-416"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/42.3-4.412"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/42.3-4.412",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/42.3-4.412"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "maxwell1970",
+      "type": "article",
+      "title": "Comparing the Classification of Subjects by Two Independent Judges",
+      "authors": [
+        "Maxwell AE"
+      ],
+      "year": 1970,
+      "publication": {
+        "journal": "The British Journal of Psychiatry",
+        "volume": 116,
+        "issue": 535,
+        "pages": "651-655"
+      },
+      "identifiers": {
+        "DOI": "10.1192/bjp.116.535.651",
+        "PMID": "5452368"
+      },
+      "canonicalDOI": "https://doi.org/10.1192/bjp.116.535.651",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/5452368/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/5452368/"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1192/bjp.116.535.651"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hoenig1995",
+      "type": "article",
+      "title": "Analysing differences between two age determination methods by tests of symmetry",
+      "authors": [
+        "Hoenig JM",
+        "Morgan MJ",
+        "Brown CA"
+      ],
+      "year": 1995,
+      "publication": {
+        "journal": "Canadian Journal of Fisheries and Aquatic Sciences",
+        "volume": 52,
+        "issue": 2,
+        "pages": "364-368"
+      },
+      "identifiers": {
+        "DOI": "10.1139/f95-038"
+      },
+      "canonicalDOI": "https://doi.org/10.1139/f95-038",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1139/f95-038"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cohen1960",
+      "type": "article",
+      "title": "A Coefficient of Agreement for Nominal Scales",
+      "authors": [
+        "Cohen J"
+      ],
+      "year": 1960,
+      "publication": {
+        "journal": "Educational and Psychological Measurement",
+        "volume": 20,
+        "issue": 1,
+        "pages": "37-46"
+      },
+      "identifiers": {
+        "DOI": "10.1177/001316446002000104"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/001316446002000104",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/001316446002000104"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cohen1968",
+      "type": "article",
+      "title": "Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit",
+      "authors": [
+        "Cohen J"
+      ],
+      "year": 1968,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 70,
+        "issue": 4,
+        "pages": "213-220"
+      },
+      "identifiers": {
+        "DOI": "10.1037/h0026256"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/h0026256",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/h0026256"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fleiss1969",
+      "type": "article",
+      "title": "Large Sample Standard Errors of Kappa and Weighted Kappa",
+      "authors": [
+        "Fleiss JL",
+        "Cohen J",
+        "Everitt BS"
+      ],
+      "year": 1969,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 72,
+        "issue": 5,
+        "pages": "323-327"
+      },
+      "identifiers": {
+        "DOI": "10.1037/h0028106"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/h0028106",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/h0028106"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fleiss1971",
+      "type": "article",
+      "title": "Measuring nominal scale agreement among many raters",
+      "authors": [
+        "Fleiss JL"
+      ],
+      "year": 1971,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 76,
+        "issue": 5,
+        "pages": "378-382"
+      },
+      "identifiers": {
+        "DOI": "10.1037/h0031619"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/h0031619",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/h0031619"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fleiss1973",
+      "type": "article",
+      "title": "The Equivalence of Weighted Kappa and the Intraclass Correlation Coefficient as Measures of Reliability",
+      "authors": [
+        "Fleiss JL",
+        "Cohen J"
+      ],
+      "year": 1973,
+      "publication": {
+        "journal": "Educational and Psychological Measurement",
+        "volume": 33,
+        "issue": 3,
+        "pages": "613-619"
+      },
+      "identifiers": {
+        "DOI": "10.1177/001316447303300309"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/001316447303300309",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/001316447303300309"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "landis1977",
+      "type": "article",
+      "title": "The Measurement of Observer Agreement for Categorical Data",
+      "authors": [
+        "Landis JR",
+        "Koch GG"
+      ],
+      "year": 1977,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 33,
+        "issue": 1,
+        "pages": "159-174"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2529310"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2529310",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2529310"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mchugh2012",
+      "type": "article",
+      "title": "Interrater reliability: the kappa statistic",
+      "authors": [
+        "McHugh ML"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Biochemia Medica",
+        "volume": 22,
+        "issue": 3,
+        "pages": "276-282"
+      },
+      "identifiers": {
+        "DOI": "10.11613/BM.2012.031"
+      },
+      "canonicalDOI": "https://doi.org/10.11613/BM.2012.031",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.11613/BM.2012.031"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ioannidis2005",
+      "type": "article",
+      "title": "Why Most Published Research Findings Are False",
+      "authors": [
+        "Ioannidis JPA"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "PLOS Medicine",
+        "volume": 2,
+        "issue": 8,
+        "pages": "e124"
+      },
+      "identifiers": {
+        "DOI": "10.1371/journal.pmed.0020124",
+        "PMID": "16060722"
+      },
+      "canonicalDOI": "https://doi.org/10.1371/journal.pmed.0020124",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16060722/",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16060722/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "brant1990",
+      "type": "article",
+      "title": "Assessing proportionality in the proportional odds model for ordinal logistic regression",
+      "authors": [
+        "Brant R"
+      ],
+      "year": 1990,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 46,
+        "issue": 4,
+        "pages": "1171-1178"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2532457"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2532457",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2532457"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fox2019_book",
+      "type": "book",
+      "title": "An R Companion to Applied Regression",
+      "authors": [
+        "Fox J",
+        "Weisberg S"
+      ],
+      "year": 2019,
+      "publication": {
+        "publisher": "Sage, Thousand Oaks CA",
+        "edition": 3
+      },
+      "links": [
+        {
+          "label": "CRAN",
+          "url": "https://CRAN.R-project.org/package=car"
+        },
+        {
+          "label": "Web",
+          "url": "https://www.john-fox.ca/Companion/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kaufman1990_book",
+      "type": "book",
+      "title": "Finding Groups in Data: An Introduction to Cluster Analysis",
+      "authors": [
+        "Kaufman L",
+        "Rousseeuw PJ"
+      ],
+      "year": 1990,
+      "publication": {
+        "publisher": "Wiley, New York",
+        "isbn": "0-471-87876-6"
+      },
+      "identifiers": {
+        "DOI": "10.1002/9780470316801",
+        "ISBN": "0-471-87876-6"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/9780470316801",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/9780470316801"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hothorn2008a",
+      "type": "article",
+      "title": "Implementing a class of permutation tests: The coin package",
+      "authors": [
+        "Hothorn T",
+        "Hornik K",
+        "van de Wiel MA",
+        "Zeileis A"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 28,
+        "issue": 8,
+        "pages": "1-23"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v028.i08"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v028.i08",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v028.i08"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dunn1964",
+      "type": "article",
+      "title": "Multiple Comparisons Using Rank Sums",
+      "authors": [
+        "Dunn OJ"
+      ],
+      "year": 1964,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 6,
+        "issue": 3,
+        "pages": "241-252"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1964.10490181"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1964.10490181",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1964.10490181"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "benshachar2020",
+      "type": "article",
+      "title": "effectsize: Estimation of Effect Size Indices and Standardized Parameters",
+      "authors": [
+        "Ben-Shachar MS",
+        "Lüdecke D",
+        "Makowski D"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "Journal of Open Source Software",
+        "volume": 5,
+        "issue": 56,
+        "pages": "2815"
+      },
+      "identifiers": {
+        "DOI": "10.21105/joss.02815"
+      },
+      "canonicalDOI": "https://doi.org/10.21105/joss.02815",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.21105/joss.02815"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "schuirmann1987",
+      "type": "article",
+      "title": "A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability",
+      "authors": [
+        "Schuirmann DJ"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "Journal of Pharmacokinetics and Biopharmaceutics",
+        "volume": 15,
+        "issue": 6,
+        "pages": "657-680"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF01068419"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF01068419",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF01068419"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fay2010",
+      "type": "article",
+      "title": "Two-sided Exact Tests and Matching Confidence Intervals for Discrete Data",
+      "authors": [
+        "Fay MP"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "The R Journal",
+        "volume": 2,
+        "issue": 1,
+        "pages": "53-58"
+      },
+      "identifiers": {
+        "DOI": "10.32614/RJ-2010-008"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/RJ-2010-008",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/RJ-2010-008"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "bernaards2005",
+      "type": "article",
+      "title": "Gradient Projection Algorithms and Software for Arbitrary Rotation Criteria in Factor Analysis",
+      "authors": [
+        "Bernaards CA",
+        "Jennrich RI"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "Educational and Psychological Measurement",
+        "volume": 65,
+        "issue": 5,
+        "pages": "676-696"
+      },
+      "identifiers": {
+        "DOI": "10.1177/0013164404272507"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/0013164404272507",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/0013164404272507"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "moritz2017",
+      "type": "article",
+      "title": "imputeTS: Time Series Missing Value Imputation in R",
+      "authors": [
+        "Moritz S",
+        "Bartz-Beielstein T"
+      ],
+      "year": 2017,
+      "publication": {
+        "journal": "The R Journal",
+        "volume": 9,
+        "issue": 1,
+        "pages": "207-218"
+      },
+      "identifiers": {
+        "DOI": "10.32614/RJ-2017-009"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/RJ-2017-009",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/RJ-2017-009"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hui2008",
+      "type": "article",
+      "title": "lawstat: An R Package for Law, Public Policy and Biostatistics",
+      "authors": [
+        "Hui W",
+        "Gel YR",
+        "Gastwirth JL"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 28,
+        "issue": 3,
+        "pages": "1-26"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v028.i03"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v028.i03",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v028.i03"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kuznetsova2017",
+      "type": "article",
+      "title": "lmerTest Package: Tests in Linear Mixed Effects Models",
+      "authors": [
+        "Kuznetsova A",
+        "Brockhoff PB",
+        "Christensen RHB"
+      ],
+      "year": 2017,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 82,
+        "issue": 13,
+        "pages": "1-26"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v082.i13"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v082.i13",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v082.i13"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "zeileis2002",
+      "type": "article",
+      "title": "Diagnostic Checking in Regression Relationships",
+      "authors": [
+        "Zeileis A",
+        "Hothorn T"
+      ],
+      "year": 2002,
+      "publication": {
+        "journal": "R News",
+        "volume": 2,
+        "issue": 3,
+        "pages": "7-10"
+      },
+      "links": [
+        {
+          "label": "Web",
+          "url": "https://CRAN.R-project.org/doc/Rnews/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kruskal1964",
+      "type": "article",
+      "title": "Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis",
+      "authors": [
+        "Kruskal JB"
+      ],
+      "year": 1964,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 29,
+        "issue": 1,
+        "pages": "1-27"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02289565"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02289565",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02289565"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "venables2002_book",
+      "type": "book",
+      "title": "Modern Applied Statistics with S",
+      "authors": [
+        "Venables WN",
+        "Ripley BD"
+      ],
+      "year": 2002,
+      "publication": {
+        "journal": "Behavior Research Methods",
+        "publisher": "Springer, New York",
+        "volume": 42,
+        "issue": 3,
+        "pages": "847-862",
+        "edition": 4,
+        "isbn": "0-387-95457-0"
+      },
+      "identifiers": {
+        "DOI": "10.3758/BRM.42.3.847",
+        "ISBN": "0-387-95457-0"
+      },
+      "canonicalDOI": "https://doi.org/10.3758/BRM.42.3.847",
+      "links": [
+        {
+          "label": "Web",
+          "url": "https://www.stats.ox.ac.uk/pub/MASS4/"
+        },
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3758/BRM.42.3.847"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "choi2011_lordif",
+      "type": "article",
+      "title": "lordif: An R Package for Detecting Differential Item Functioning Using Iterative Hybrid Ordinal Logistic Regression/Item Response Theory and Monte Carlo Simulations",
+      "authors": [
+        "Choi SW",
+        "Gibbons LE",
+        "Crane PK"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 39,
+        "issue": 8,
+        "pages": "1-30"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v039.i08"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v039.i08",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v039.i08"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "chalmers2012_mirt",
+      "type": "article",
+      "title": "mirt: A Multidimensional Item Response Theory Package for the R Environment",
+      "authors": [
+        "Chalmers RP"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 48,
+        "issue": 6,
+        "pages": "1-29"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v048.i06"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v048.i06",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v048.i06"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "leisch2004_flexmix",
+      "type": "article",
+      "title": "FlexMix: A General Framework for Finite Mixture Models and Latent Class Regression in R",
+      "authors": [
+        "Leisch F"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 11,
+        "issue": 8,
+        "pages": "1-18"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v011.i08"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v011.i08",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v011.i08"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "sekhon2011",
+      "type": "article",
+      "title": "Multivariate and Propensity Score Matching Software with Automated Balance Optimization: The Matching Package for R",
+      "authors": [
+        "Sekhon JS"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 42,
+        "issue": 7,
+        "pages": "1-52"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v042.i07"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v042.i07",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v042.i07"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hothorn2008b",
+      "type": "article",
+      "title": "Simultaneous Inference in General Parametric Models",
+      "authors": [
+        "Hothorn T",
+        "Bretz F",
+        "Westfall P"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "Biometrical Journal",
+        "volume": 50,
+        "issue": 3,
+        "pages": "346-363"
+      },
+      "identifiers": {
+        "DOI": "10.1002/bimj.200810425"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/bimj.200810425",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/bimj.200810425"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "pinheiro2000_book",
+      "type": "book",
+      "title": "Mixed-Effects Models in S and S-PLUS",
+      "authors": [
+        "Pinheiro JC",
+        "Bates DM"
+      ],
+      "year": 2000,
+      "publication": {
+        "publisher": "Springer, New York"
+      },
+      "identifiers": {
+        "DOI": "10.1007/b98882"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/b98882",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/b98882"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "lumley2004",
+      "type": "article",
+      "title": "Analysis of Complex Survey Samples",
+      "authors": [
+        "Lumley T"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 9,
+        "issue": 1,
+        "pages": "1-19"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v009.i08"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v009.i08",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v009.i08"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "uno2014",
+      "type": "article",
+      "title": "Moving Beyond the Hazard Ratio in Quantifying the Between-Group Difference in Survival Analysis",
+      "authors": [
+        "Uno H",
+        "Claggett B",
+        "Tian L",
+        "Inoue E",
+        "Gallo P",
+        "Wei LJ"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "Journal of Clinical Oncology",
+        "volume": 32,
+        "issue": 22,
+        "pages": "2380-2385"
+      },
+      "identifiers": {
+        "DOI": "10.1200/JCO.2014.55.2208"
+      },
+      "canonicalDOI": "https://doi.org/10.1200/JCO.2014.55.2208",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1200/JCO.2014.55.2208"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "anderson1983",
+      "type": "article",
+      "title": "Analysis of survival by tumor response",
+      "authors": [
+        "Anderson JR",
+        "Cain KC",
+        "Gelber RD"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "Journal of Clinical Oncology",
+        "volume": 1,
+        "issue": 11,
+        "pages": "710-719"
+      },
+      "identifiers": {
+        "DOI": "10.1200/JCO.1983.1.11.710"
+      },
+      "canonicalDOI": "https://doi.org/10.1200/JCO.1983.1.11.710",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1200/JCO.1983.1.11.710"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "wei1992",
+      "type": "article",
+      "title": "The accelerated failure time model: a useful alternative to the Cox regression model in survival analysis",
+      "authors": [
+        "Wei LJ"
+      ],
+      "year": 1992,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 11,
+        "issue": "14-15",
+        "pages": "1871-1879"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4780111409"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4780111409",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4780111409"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "collett2015_book",
+      "type": "book",
+      "title": "Modelling Survival Data in Medical Research",
+      "authors": [
+        "Collett D"
+      ],
+      "year": 2015,
+      "publication": {
+        "publisher": "CRC Press",
+        "edition": 3
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "chow2008_book",
+      "type": "book",
+      "title": "Sample Size Calculations in Clinical Research",
+      "authors": [
+        "Chow SC",
+        "Shao J",
+        "Wang H"
+      ],
+      "year": 2008,
+      "publication": {
+        "publisher": "Chapman & Hall/CRC, New York",
+        "edition": 2,
+        "isbn": "978-1-58488-982-3"
+      },
+      "identifiers": {
+        "DOI": "10.1201/9781584889830",
+        "ISBN": "978-1-58488-982-3"
+      },
+      "canonicalDOI": "https://doi.org/10.1201/9781584889830",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1201/9781584889830"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kowarik2016",
+      "type": "article",
+      "title": "Imputation with the R Package VIM",
+      "authors": [
+        "Kowarik A",
+        "Templ M"
+      ],
+      "year": 2016,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 74,
+        "issue": 7,
+        "pages": "1-16"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v074.i07"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v074.i07",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v074.i07"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "zhang2018_book",
+      "type": "book",
+      "title": "Practical Statistical Power Analysis Using WebPower and R",
+      "authors": [
+        "Zhang Z",
+        "Yuan KH"
+      ],
+      "year": 2018,
+      "publication": {
+        "publisher": "ISDSA Press, Granger IN"
+      },
+      "identifiers": {
+        "DOI": "10.35566/power"
+      },
+      "canonicalDOI": "https://doi.org/10.35566/power",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.35566/power"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "montgomery2019_book",
+      "type": "book",
+      "title": "Introduction to Statistical Quality Control",
+      "authors": [
+        "Montgomery DC"
+      ],
+      "year": 2019,
+      "publication": {
+        "publisher": "Wiley",
+        "edition": 8
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "griffin1995",
+      "type": "article",
+      "title": "Correlational analysis of dyad-level data in the exchangeable case",
+      "authors": [
+        "Griffin D",
+        "Gonzalez R"
+      ],
+      "year": 1995,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 118,
+        "issue": 3,
+        "pages": "430-439"
+      },
+      "identifiers": {
+        "DOI": "10.1037/0033-2909.118.3.430"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/0033-2909.118.3.430",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "gonzalez1999",
+      "type": "article",
+      "title": "The correlational analysis of dyad-level data in the distinguishable case",
+      "authors": [
+        "Gonzalez R",
+        "Griffin D"
+      ],
+      "year": 1999,
+      "publication": {
+        "journal": "Personal Relationships",
+        "volume": 6,
+        "issue": 4,
+        "pages": "449-469"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.1475-6811.1999.tb00203.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.1475-6811.1999.tb00203.x",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ishimori2004",
+      "type": "article",
+      "title": "二者間データ分析へのペアワイズ・アプローチ",
+      "authors": [
+        "石盛真徳",
+        "清水裕士"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "対人社会心理学研究",
+        "volume": 4,
+        "pages": "127-133"
+      },
+      "identifiers": {
+        "DOI": "10.18910/4001"
+      },
+      "canonicalDOI": "https://doi.org/10.18910/4001",
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4001/jjisp_04_127.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kenny2006_book",
+      "type": "book",
+      "title": "Dyadic Data Analysis",
+      "authors": [
+        "Kenny DA",
+        "Kashy DA",
+        "Cook WL"
+      ],
+      "year": 2006,
+      "publication": {
+        "publisher": "Guilford Press"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cook2005",
+      "type": "article",
+      "title": "The Actor-Partner Interdependence Model: A model of bidirectional effects in developmental studies",
+      "authors": [
+        "Cook WL",
+        "Kenny DA"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "International Journal of Behavioral Development",
+        "volume": 29,
+        "issue": 2,
+        "pages": "101-109"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01650250444000405"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01650250444000405",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kenny2010",
+      "type": "article",
+      "title": "Detecting, measuring, and testing dyadic patterns in the actor-partner interdependence model",
+      "authors": [
+        "Kenny DA",
+        "Ledermann T"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Journal of Family Psychology",
+        "volume": 24,
+        "issue": 3,
+        "pages": "359-366"
+      },
+      "identifiers": {
+        "DOI": "10.1037/a0019651"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/a0019651",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "mccullagh1989_book",
+      "type": "book",
+      "title": "Generalized Linear Models",
+      "authors": [
+        "McCullagh P",
+        "Nelder JA"
+      ],
+      "year": 1989,
+      "publication": {
+        "publisher": "Chapman and Hall",
+        "edition": 2
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "collett2003_book",
+      "type": "book",
+      "title": "Modelling Binary Data",
+      "authors": [
+        "Collett D"
+      ],
+      "year": 2003,
+      "publication": {
+        "publisher": "Chapman and Hall/CRC",
+        "edition": 2
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "williams1982",
+      "type": "article",
+      "title": "Extra-binomial variation in logistic linear models",
+      "authors": [
+        "Williams DA"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "Applied Statistics",
+        "volume": 31,
+        "issue": 2,
+        "pages": "144-148"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2347977"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2347977",
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "shimizu2016",
+      "type": "article",
+      "title": "フリーの統計分析ソフト HAD: 機能の紹介と統計学習・教育，研究実践における利用方法の提案",
+      "authors": [
+        "清水裕士"
+      ],
+      "year": 2016,
+      "publication": {
+        "journal": "メディア・情報・コミュニケーション研究",
+        "volume": 1,
+        "pages": "59-73"
+      },
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://repository.tku.ac.jp/dspace/bitstream/11150/10815/1/JMIC01-05.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "had_software",
+      "type": "webpage",
+      "title": "HAD: 統計分析ソフト (Excel VBA)",
+      "authors": [
+        "清水裕士"
+      ],
+      "year": "~",
+      "links": [
+        {
+          "label": "Web",
+          "url": "https://norimune.net/had"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "scrucca2004",
+      "type": "article",
+      "title": "qcc: an R package for quality control charting and statistical process control",
+      "authors": [
+        "Scrucca L"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "R News",
+        "volume": 4,
+        "issue": 1,
+        "pages": "11-17"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dufey2020",
+      "type": "article",
+      "title": "Derivation of Passing–Bablok regression from Kendall’s tau",
+      "authors": [
+        "Dufey F"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "The International Journal of Biostatistics",
+        "volume": 16,
+        "issue": 2,
+        "pages": "20190157"
+      },
+      "identifiers": {
+        "DOI": "10.1515/ijb-2019-0157",
+        "PMID": "32780716"
+      },
+      "canonicalDOI": "https://doi.org/10.1515/ijb-2019-0157",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/32780716/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1515/ijb-2019-0157"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32780716/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "zou2013",
+      "type": "article",
+      "title": "Confidence interval estimation for the Bland–Altman limits of agreement with multiple observations per individual",
+      "authors": [
+        "Zou GY"
+      ],
+      "year": 2013,
+      "publication": {
+        "journal": "Statistical Methods in Medical Research",
+        "volume": 22,
+        "issue": 6,
+        "pages": "630-642"
+      },
+      "identifiers": {
+        "DOI": "10.1177/0962280211402548",
+        "PMID": "21705434"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/0962280211402548",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/21705434/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/0962280211402548"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21705434/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "obuchowski1997",
+      "type": "article",
+      "title": "Sample size determination for diagnostic accuracy studies involving binormal ROC curve indices",
+      "authors": [
+        "Obuchowski NA",
+        "McClish DK"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 16,
+        "issue": 13,
+        "pages": "1529-1542"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H",
+        "PMID": "9249923"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9249923/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9249923/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ahrens_dieter1982_gamma",
+      "type": "article",
+      "title": "Generating gamma variates by a modified rejection technique",
+      "authors": [
+        "Ahrens JH",
+        "Dieter U"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "Communications of the ACM",
+        "volume": 25,
+        "issue": 1,
+        "pages": "47-54"
+      },
+      "links": [
+        {
+          "label": "Search",
+          "url": "https://tugraz.elsevierpure.com/en/publications/generating-gamma-variates-by-a-modified-rejection-technique/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dieter_ahrens1974",
+      "type": "article",
+      "title": "Computer methods for sampling from gamma, beta, Poisson and binomial distributions",
+      "authors": [
+        "Dieter U",
+        "Ahrens J"
+      ],
+      "year": 1974,
+      "publication": {
+        "journal": "Computing",
+        "volume": 12,
+        "issue": 3,
+        "pages": "223-246"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02293108"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02293108",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02293108"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ahrens_dieter1982_poisson",
+      "type": "article",
+      "title": "Computer generation of Poisson deviates from modified normal distributions",
+      "authors": [
+        "Ahrens JH",
+        "Dieter U"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "ACM Transactions on Mathematical Software",
+        "volume": 8,
+        "issue": 2,
+        "pages": "163-179"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kachitvichyanukul_schmeiser1988",
+      "type": "article",
+      "title": "Binomial random variate generation",
+      "authors": [
+        "Kachitvichyanukul V",
+        "Schmeiser BW"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Communications of the ACM",
+        "volume": 31,
+        "issue": 2,
+        "pages": "216-222"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cheng1978",
+      "type": "article",
+      "title": "Generating beta variates with nonintegral shape parameters",
+      "authors": [
+        "Cheng RCH"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Communications of the ACM",
+        "volume": 21,
+        "issue": 4,
+        "pages": "317-322"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kachitvichyanukul_schmeiser1985",
+      "type": "article",
+      "title": "Computer generation of hypergeometric random variates",
+      "authors": [
+        "Kachitvichyanukul V",
+        "Schmeiser BW"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Journal of Statistical Computation and Simulation",
+        "volume": 22,
+        "issue": 1,
+        "pages": "127-145"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "matsumoto_nishimura1998",
+      "type": "article",
+      "title": "Mersenne Twister: A 623-dimensionally equidistributed uniform pseudorandom number generator",
+      "authors": [
+        "Matsumoto M",
+        "Nishimura T"
+      ],
+      "year": 1998,
+      "publication": {
+        "journal": "ACM Transactions on Modeling and Computer Simulation",
+        "volume": 8,
+        "issue": 1,
+        "pages": "3-30"
+      },
+      "identifiers": {
+        "DOI": "10.1145/272991.272995"
+      },
+      "canonicalDOI": "https://doi.org/10.1145/272991.272995",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/272991.272995"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "golub_reinsch1970",
+      "type": "article",
+      "title": "Singular value decomposition and least squares solutions",
+      "authors": [
+        "Golub GH",
+        "Reinsch C"
+      ],
+      "year": 1970,
+      "publication": {
+        "journal": "Numerische Mathematik",
+        "volume": 14,
+        "pages": "403-420"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02163327"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02163327",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02163327"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "loader2000",
+      "type": "report",
+      "title": "Fast and Accurate Computation of Binomial Probabilities",
+      "authors": [
+        "Loader C"
+      ],
+      "year": 2000,
+      "publication": {
+        "publisher": "Bell Laboratories"
+      },
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "holm1979",
+      "type": "article",
+      "title": "A simple sequentially rejective multiple test procedure",
+      "authors": [
+        "Holm S"
+      ],
+      "year": 1979,
+      "publication": {
+        "journal": "Scandinavian Journal of Statistics",
+        "volume": 6,
+        "pages": "65-70"
+      },
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/4615733"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hochberg1988",
+      "type": "article",
+      "title": "A sharper Bonferroni procedure for multiple tests of significance",
+      "authors": [
+        "Hochberg Y"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 75,
+        "issue": 4,
+        "pages": "800-802"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/75.4.800"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/75.4.800",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/75.4.800"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hommel1988",
+      "type": "article",
+      "title": "A stagewise rejective multiple test procedure based on a modified Bonferroni test",
+      "authors": [
+        "Hommel G"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 75,
+        "issue": 2,
+        "pages": "383-386"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/75.2.383"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/75.2.383",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/75.2.383"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "benjamini_hochberg1995",
+      "type": "article",
+      "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
+      "authors": [
+        "Benjamini Y",
+        "Hochberg Y"
+      ],
+      "year": 1995,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series B (Methodological)",
+        "volume": 57,
+        "issue": 1,
+        "pages": "289-300"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.2517-6161.1995.tb02031.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "benjamini_yekutieli2001",
+      "type": "article",
+      "title": "The control of the false discovery rate in multiple testing under dependency",
+      "authors": [
+        "Benjamini Y",
+        "Yekutieli D"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "The Annals of Statistics",
+        "volume": 29,
+        "issue": 4,
+        "pages": "1165-1188"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aos/1013699998"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aos/1013699998",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aos/1013699998"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "wright1992",
+      "type": "article",
+      "title": "Adjusted P-values for simultaneous inference",
+      "authors": [
+        "Wright SP"
+      ],
+      "year": 1992,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 48,
+        "issue": 4,
+        "pages": "1005-1013"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2532694"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2532694",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2532694"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ckmeans2011",
+      "type": "article",
+      "title": "Ckmeans.1d.dp: Optimal k-means Clustering in One Dimension by Dynamic Programming",
+      "authors": [
+        "Wang H",
+        "Song M"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "The R Journal",
+        "volume": 3,
+        "issue": 2,
+        "pages": "29-33"
+      },
+      "identifiers": {
+        "DOI": "10.32614/RJ-2011-015"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/RJ-2011-015",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/RJ-2011-015"
+        },
+        {
+          "label": "Full text",
+          "url": "https://journal.r-project.org/articles/RJ-2011-015/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jiang2013",
+      "type": "article",
+      "title": "Head/Tail Breaks: A New Classification Scheme for Data with a Heavy-Tailed Distribution",
+      "authors": [
+        "Jiang B"
+      ],
+      "year": 2013,
+      "publication": {
+        "journal": "The Professional Geographer",
+        "volume": 65,
+        "issue": 3,
+        "pages": "482-494"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00330124.2012.700499"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00330124.2012.700499",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00330124.2012.700499"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "leisch1999",
+      "type": "report",
+      "title": "Bagged clustering",
+      "authors": [
+        "Leisch F"
+      ],
+      "year": 1999,
+      "publication": {
+        "publisher": "SFB Adaptive Information Systems and Modelling in Economics and Management Science, WU Vienna University of Economics and Business",
+        "issue": 51,
+        "series": "Working Papers SFB Adaptive Information Systems and Modelling in Economics and Management Science"
+      },
+      "identifiers": {
+        "DOI": "10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
+      },
+      "canonicalDOI": "https://doi.org/10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "wand1997",
+      "type": "article",
+      "title": "Data-Based Choice of Histogram Bin Width",
+      "authors": [
+        "Wand MP"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "The American Statistician",
+        "volume": 51,
+        "issue": 1,
+        "pages": "59-64"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00031305.1997.10473591"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00031305.1997.10473591",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00031305.1997.10473591"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "kenward_roger1997",
+      "type": "article",
+      "title": "Small sample inference for fixed effects from restricted maximum likelihood",
+      "authors": [
+        "Kenward MG",
+        "Roger JH"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 53,
+        "issue": 3,
+        "pages": "983-997"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2533558",
+        "PMID": "9333350"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2533558",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9333350/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2533558"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9333350/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "halekoh_hojsgaard2014",
+      "type": "article",
+      "title": "A Kenward-Roger Approximation and Parametric Bootstrap Methods for Tests in Linear Mixed Models: The R Package pbkrtest",
+      "authors": [
+        "Halekoh U",
+        "Højsgaard S"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 59,
+        "issue": 9,
+        "pages": "1-32"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v059.i09"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v059.i09",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v059.i09"
+        },
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v059i09"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "quadpack1983_book",
+      "type": "book",
+      "title": "QUADPACK: A Subroutine Package for Automatic Integration",
+      "authors": [
+        "Piessens R",
+        "de Doncker-Kapenga E",
+        "Überhuber CW",
+        "Kahaner DK"
+      ],
+      "year": 1983,
+      "publication": {
+        "publisher": "Springer"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-3-642-61786-7"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-3-642-61786-7",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-642-61786-7"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "byrd_lu_nocedal_zhu1995",
+      "type": "article",
+      "title": "A Limited Memory Algorithm for Bound Constrained Optimization",
+      "authors": [
+        "Byrd RH",
+        "Lu P",
+        "Nocedal J",
+        "Zhu C"
+      ],
+      "year": 1995,
+      "publication": {
+        "journal": "SIAM Journal on Scientific Computing",
+        "volume": 16,
+        "issue": 5,
+        "pages": "1190-1208"
+      },
+      "identifiers": {
+        "DOI": "10.1137/0916069"
+      },
+      "canonicalDOI": "https://doi.org/10.1137/0916069",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1137/0916069"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "zhu_byrd_lu_nocedal1997",
+      "type": "article",
+      "title": "Algorithm 778: L-BFGS-B: Fortran Subroutines for Large-Scale Bound-Constrained Optimization",
+      "authors": [
+        "Zhu C",
+        "Byrd RH",
+        "Lu P",
+        "Nocedal J"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "ACM Transactions on Mathematical Software",
+        "volume": 23,
+        "issue": 4,
+        "pages": "550-560"
+      },
+      "identifiers": {
+        "DOI": "10.1145/279232.279236"
+      },
+      "canonicalDOI": "https://doi.org/10.1145/279232.279236",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/279232.279236"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dennis_schnabel1983_book",
+      "type": "book",
+      "title": "Numerical Methods for Unconstrained Optimization and Nonlinear Equations",
+      "authors": [
+        "Dennis JE",
+        "Schnabel RB"
+      ],
+      "year": 1983,
+      "publication": {
+        "publisher": "Prentice-Hall",
+        "isbn": "0-13-627216-9"
+      },
+      "identifiers": {
+        "ISBN": "0-13-627216-9"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "brent1973_book",
+      "type": "book",
+      "title": "Algorithms for Minimization without Derivatives",
+      "authors": [
+        "Brent RP"
+      ],
+      "year": 1973,
+      "publication": {
+        "publisher": "Prentice-Hall"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "nash1990_book",
+      "type": "book",
+      "title": "Compact Numerical Methods for Computers: Linear Algebra and Function Minimisation",
+      "authors": [
+        "Nash JC"
+      ],
+      "year": 1990,
+      "publication": {
+        "publisher": "Adam Hilger",
+        "edition": 2,
+        "isbn": "0-85274-318-1"
+      },
+      "identifiers": {
+        "ISBN": "0-85274-318-1"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "belisle1992",
+      "type": "article",
+      "title": "Convergence theorems for a class of simulated annealing algorithms on R^d",
+      "authors": [
+        "Bélisle CJP"
+      ],
+      "year": 1992,
+      "publication": {
+        "journal": "Journal of Applied Probability",
+        "volume": 29,
+        "issue": 4,
+        "pages": "885-895"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3214721"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3214721",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/3214721"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cleveland1990_stl",
+      "type": "article",
+      "title": "STL: A Seasonal-Trend Decomposition Procedure Based on Loess",
+      "authors": [
+        "Cleveland RB",
+        "Cleveland WS",
+        "McRae JE",
+        "Terpenning I"
+      ],
+      "year": 1990,
+      "publication": {
+        "journal": "Journal of Official Statistics",
+        "volume": 6,
+        "issue": 1,
+        "pages": "3-73"
+      },
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://math.unm.edu/~lil/Stat581/STL.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "friedman1984_report",
+      "type": "report",
+      "title": "A Variable Span Smoother",
+      "authors": [
+        "Friedman JH"
+      ],
+      "year": 1984,
+      "publication": {
+        "publisher": "Stanford Linear Accelerator Center",
+        "issue": "LCS 5",
+        "series": "Stanford Linear Accelerator Center Technical Report"
+      },
+      "links": [
+        {
+          "label": "Full text",
+          "url": "https://www.slac.stanford.edu/pubs/slacpubs/3250/slac-pub-3477.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hyndman2008_book",
+      "type": "book",
+      "title": "Forecasting with Exponential Smoothing: The State Space Approach",
+      "authors": [
+        "Hyndman RJ",
+        "Koehler AB",
+        "Ord JK",
+        "Snyder RD"
+      ],
+      "year": 2008,
+      "publication": {
+        "publisher": "Springer"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-3-540-71918-2"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-3-540-71918-2",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-540-71918-2"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "brockwell_davis1996_book",
+      "type": "book",
+      "title": "Introduction to Time Series and Forecasting",
+      "authors": [
+        "Brockwell PJ",
+        "Davis RA"
+      ],
+      "year": 1996,
+      "publication": {
+        "publisher": "Springer"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-1-4757-2526-1"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-1-4757-2526-1",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-1-4757-2526-1"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "durbin_koopman2001_book",
+      "type": "book",
+      "title": "Time Series Analysis by State Space Methods",
+      "authors": [
+        "Durbin J",
+        "Koopman SJ"
+      ],
+      "year": 2001,
+      "publication": {
+        "publisher": "Oxford University Press"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "gardner_harvey_phillips1980",
+      "type": "article",
+      "title": "An Algorithm for Exact Maximum Likelihood Estimation of Autoregressive-Moving Average Models by Means of Kalman Filtering",
+      "authors": [
+        "Gardner G",
+        "Harvey AC",
+        "Phillips GDA"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series C (Applied Statistics)",
+        "volume": 29,
+        "issue": 3,
+        "pages": "311-322"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2346910"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2346910",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2346910"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jones1980_arma",
+      "type": "article",
+      "title": "Maximum Likelihood Fitting of ARMA Models to Time Series With Missing Observations",
+      "authors": [
+        "Jones RH"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 22,
+        "issue": 3,
+        "pages": "389-395"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1980.10486171"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1980.10486171",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1980.10486171"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ripatti_palmgren2000",
+      "type": "article",
+      "title": "Estimation of Multivariate Frailty Models Using Penalized Partial Likelihood",
+      "authors": [
+        "Ripatti S",
+        "Palmgren J"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 56,
+        "issue": 4,
+        "pages": "1016-1022"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.0006-341x.2000.01016.x",
+        "PMID": "11129456"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.0006-341x.2000.01016.x",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/11129456/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.0006-341x.2000.01016.x"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11129456/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fisher1958",
+      "type": "article",
+      "title": "On Grouping for Maximum Homogeneity",
+      "authors": [
+        "Fisher WD"
+      ],
+      "year": 1958,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 53,
+        "issue": 284,
+        "pages": "789-798"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1958.10501479"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1958.10501479",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1958.10501479"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jenks1977",
+      "type": "report",
+      "title": "Optimal Data Classification for Choropleth Maps",
+      "authors": [
+        "Jenks GF"
+      ],
+      "year": 1977,
+      "publication": {
+        "publisher": "University of Kansas, Department of Geography-Meteorology",
+        "issue": 2,
+        "series": "University of Kansas Department of Geography-Meteorology Occasional Paper"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "steel1960",
+      "type": "article",
+      "title": "A Rank Sum Test for Comparing All Pairs of Treatments",
+      "authors": [
+        "Steel RGD"
+      ],
+      "year": 1960,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 2,
+        "issue": 2,
+        "pages": "197-207"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1960.10489894"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1960.10489894",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1960.10489894"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "huber1981_book",
+      "type": "book",
+      "title": "Robust Statistics",
+      "authors": [
+        "Huber PJ"
+      ],
+      "year": 1981,
+      "publication": {
+        "publisher": "John Wiley & Sons",
+        "isbn": "0-471-41805-6"
+      },
+      "identifiers": {
+        "ISBN": "0-471-41805-6"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hampel1986_book",
+      "type": "book",
+      "title": "Robust Statistics: The Approach Based on Influence Functions",
+      "authors": [
+        "Hampel FR",
+        "Ronchetti EM",
+        "Rousseeuw PJ",
+        "Stahel WA"
+      ],
+      "year": 1986,
+      "publication": {
+        "publisher": "John Wiley & Sons",
+        "isbn": "0-471-82921-8"
+      },
+      "identifiers": {
+        "ISBN": "0-471-82921-8"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "koenker_bassett1978",
+      "type": "article",
+      "title": "Regression Quantiles",
+      "authors": [
+        "Koenker R",
+        "Bassett G"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Econometrica",
+        "volume": 46,
+        "issue": 1,
+        "pages": "33-50"
+      },
+      "identifiers": {
+        "DOI": "10.2307/1913643"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/1913643",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/1913643"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "portnoy_koenker1997",
+      "type": "article",
+      "title": "The Gaussian Hare and the Laplacian Tortoise: Computability of Squared-Error versus Absolute-Error Estimators",
+      "authors": [
+        "Portnoy S",
+        "Koenker R"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "Statistical Science",
+        "volume": 12,
+        "issue": 4,
+        "pages": "279-296"
+      },
+      "identifiers": {
+        "DOI": "10.1214/ss/1030037960"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/ss/1030037960",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/ss/1030037960"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "efron1977",
+      "type": "article",
+      "title": "The Efficiency of Cox's Likelihood Function for Censored Data",
+      "authors": [
+        "Efron B"
+      ],
+      "year": 1977,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 72,
+        "issue": 359,
+        "pages": "557-565"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1977.10480613"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1977.10480613",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1977.10480613"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "breslow1974",
+      "type": "article",
+      "title": "Covariance Analysis of Censored Survival Data",
+      "authors": [
+        "Breslow NE"
+      ],
+      "year": 1974,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 30,
+        "pages": "89-99"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "andersen_gill1982",
+      "type": "article",
+      "title": "Cox's Regression Model for Counting Processes: A Large Sample Study",
+      "authors": [
+        "Andersen PK",
+        "Gill RD"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "The Annals of Statistics",
+        "volume": 10,
+        "issue": 4,
+        "pages": "1100-1120"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aos/1176345976"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aos/1176345976",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aos/1176345976"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "imai_keele_tingley2010",
+      "type": "article",
+      "title": "A General Approach to Causal Mediation Analysis",
+      "authors": [
+        "Imai K",
+        "Keele L",
+        "Tingley D"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Psychological Methods",
+        "volume": 15,
+        "issue": 4,
+        "pages": "309-334"
+      },
+      "identifiers": {
+        "DOI": "10.1037/a0020761",
+        "PMID": "20954780"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/a0020761",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/20954780/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/a0020761"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20954780/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "imai_ratkovic2014",
+      "type": "article",
+      "title": "Covariate Balancing Propensity Score",
+      "authors": [
+        "Imai K",
+        "Ratkovic M"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series B (Statistical Methodology)",
+        "volume": 76,
+        "issue": 1,
+        "pages": "243-263"
+      },
+      "identifiers": {
+        "DOI": "10.1111/rssb.12027"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/rssb.12027",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/rssb.12027"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "graham_pinto_egel2012",
+      "type": "article",
+      "title": "Inverse Probability Tilting for Moment Condition Models with Missing Data",
+      "authors": [
+        "Graham BS",
+        "Pinto CCX",
+        "Egel D"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "The Review of Economic Studies",
+        "volume": 79,
+        "issue": 3,
+        "pages": "1053-1079"
+      },
+      "identifiers": {
+        "DOI": "10.1093/restud/rdr047"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/restud/rdr047",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/restud/rdr047"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hainmueller2012",
+      "type": "article",
+      "title": "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies",
+      "authors": [
+        "Hainmueller J"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Political Analysis",
+        "volume": 20,
+        "issue": 1,
+        "pages": "25-46"
+      },
+      "identifiers": {
+        "DOI": "10.1093/pan/mpr025"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/pan/mpr025",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/pan/mpr025"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "li_morgan_zaslavsky2018",
+      "type": "article",
+      "title": "Balancing Covariates via Propensity Score Weighting",
+      "authors": [
+        "Li F",
+        "Morgan KL",
+        "Zaslavsky AM"
+      ],
+      "year": 2018,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 113,
+        "issue": 521,
+        "pages": "390-400"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.2016.1260466"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.2016.1260466",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.2016.1260466"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "imhof1961",
+      "type": "article",
+      "title": "Computing the Distribution of Quadratic Forms in Normal Variables",
+      "authors": [
+        "Imhof JP"
+      ],
+      "year": 1961,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 48,
+        "issue": "3-4",
+        "pages": "419-426"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/48.3-4.419"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/48.3-4.419",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/48.3-4.419"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "harville1977",
+      "type": "article",
+      "title": "Maximum Likelihood Approaches to Variance Component Estimation and to Related Problems",
+      "authors": [
+        "Harville DA"
+      ],
+      "year": 1977,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 72,
+        "issue": 358,
+        "pages": "320-338"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1977.10480998"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1977.10480998",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1977.10480998"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "green_silverman1994_book",
+      "type": "book",
+      "title": "Nonparametric Regression and Generalized Linear Models: A Roughness Penalty Approach",
+      "authors": [
+        "Green PJ",
+        "Silverman BW"
+      ],
+      "year": 1994,
+      "publication": {
+        "publisher": "Chapman and Hall",
+        "isbn": "0-412-30040-0"
+      },
+      "identifiers": {
+        "ISBN": "0-412-30040-0"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jackson2013",
+      "type": "article",
+      "title": "Confidence Intervals for the Between-Study Variance in Random Effects Meta-Analysis Using Generalised Cochran Heterogeneity Statistics",
+      "authors": [
+        "Jackson D"
+      ],
+      "year": 2013,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 4,
+        "issue": 3,
+        "pages": "220-229"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.1081",
+        "PMID": "26053842"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.1081",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26053842/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.1081"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26053842/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ruecker2012",
+      "type": "article",
+      "title": "Network Meta-Analysis, Electrical Networks and Graph Theory",
+      "authors": [
+        "Rücker G"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 3,
+        "issue": 4,
+        "pages": "312-324"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.1058",
+        "PMID": "26053424"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.1058",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26053424/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.1058"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26053424/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "white_barrett_jackson_higgins2012",
+      "type": "article",
+      "title": "Consistency and Inconsistency in Network Meta-Analysis: Model Estimation Using Multivariate Meta-Regression",
+      "authors": [
+        "White IR",
+        "Barrett JK",
+        "Jackson D",
+        "Higgins JPT"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 3,
+        "issue": 2,
+        "pages": "111-125"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.1045",
+        "PMID": "26062085"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.1045",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26062085/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.1045"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26062085/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ruecker_schwarzer2015",
+      "type": "article",
+      "title": "Ranking Treatments in Frequentist Network Meta-Analysis Works without Resampling Methods",
+      "authors": [
+        "Rücker G",
+        "Schwarzer G"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "BMC Medical Research Methodology",
+        "volume": 15,
+        "pages": "58"
+      },
+      "identifiers": {
+        "DOI": "10.1186/s12874-015-0060-8",
+        "PMID": "26227148"
+      },
+      "canonicalDOI": "https://doi.org/10.1186/s12874-015-0060-8",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26227148/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1186/s12874-015-0060-8"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26227148/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ruecker_petropoulou_schwarzer2020",
+      "type": "article",
+      "title": "Network Meta-Analysis of Multicomponent Interventions",
+      "authors": [
+        "Rücker G",
+        "Petropoulou M",
+        "Schwarzer G"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "Biometrical Journal",
+        "volume": 62,
+        "issue": 3,
+        "pages": "808-821"
+      },
+      "identifiers": {
+        "DOI": "10.1002/bimj.201800167",
+        "PMID": "31021449"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/bimj.201800167",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/31021449/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/bimj.201800167"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31021449/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "linpack1979_book",
+      "type": "book",
+      "title": "LINPACK Users' Guide",
+      "authors": [
+        "Dongarra JJ",
+        "Moler CB",
+        "Bunch JR",
+        "Stewart GW"
+      ],
+      "year": 1979,
+      "publication": {
+        "publisher": "Society for Industrial and Applied Mathematics",
+        "isbn": "0-89871-172-X"
+      },
+      "identifiers": {
+        "ISBN": "0-89871-172-X"
+      },
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://epubs.siam.org/doi/book/10.1137/1.9781611971811"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "lapack1999_book",
+      "type": "book",
+      "title": "LAPACK Users' Guide",
+      "authors": [
+        "Anderson E",
+        "Bai Z",
+        "Bischof C",
+        "Blackford LS",
+        "Demmel J",
+        "Dongarra JJ",
+        "Du Croz J",
+        "Greenbaum A",
+        "Hammarling S",
+        "McKenney A",
+        "Sorensen D"
+      ],
+      "year": 1999,
+      "publication": {
+        "publisher": "Society for Industrial and Applied Mathematics",
+        "edition": 3,
+        "isbn": "0-89871-447-8"
+      },
+      "identifiers": {
+        "ISBN": "0-89871-447-8"
+      },
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://epubs.siam.org/doi/book/10.1137/1.9780898719604"
+        },
+        {
+          "label": "Netlib",
+          "url": "https://www.netlib.org/lapack/lug/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "eispack1976_book",
+      "type": "book",
+      "title": "Matrix Eigensystem Routines — EISPACK Guide",
+      "authors": [
+        "Smith BT",
+        "Boyle JM",
+        "Dongarra JJ",
+        "Garbow BS",
+        "Ikebe Y",
+        "Klema VC",
+        "Moler CB"
+      ],
+      "year": 1976,
+      "publication": {
+        "publisher": "Springer-Verlag",
+        "volume": 6,
+        "edition": 2,
+        "series": "Lecture Notes in Computer Science",
+        "isbn": "0-387-06710-8"
+      },
+      "identifiers": {
+        "DOI": "10.1007/3-540-07546-1",
+        "ISBN": "0-387-06710-8"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/3-540-07546-1",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/3-540-07546-1"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "higham2005",
+      "type": "article",
+      "title": "The Scaling and Squaring Method for the Matrix Exponential Revisited",
+      "authors": [
+        "Higham NJ"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "SIAM Journal on Matrix Analysis and Applications",
+        "volume": 26,
+        "issue": 4,
+        "pages": "1179-1193"
+      },
+      "identifiers": {
+        "DOI": "10.1137/04061101X"
+      },
+      "canonicalDOI": "https://doi.org/10.1137/04061101X",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1137/04061101X"
+        },
+        {
+          "label": "Author repository",
+          "url": "https://eprints.maths.manchester.ac.uk/634/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "forsythe_malcolm_moler1977_book",
+      "type": "book",
+      "title": "Computer Methods for Mathematical Computations",
+      "authors": [
+        "Forsythe GE",
+        "Malcolm MA",
+        "Moler CB"
+      ],
+      "year": 1977,
+      "publication": {
+        "publisher": "Prentice-Hall",
+        "isbn": "0-13-165332-6"
+      },
+      "identifiers": {
+        "ISBN": "0-13-165332-6"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "fritsch_carlson1980",
+      "type": "article",
+      "title": "Monotone Piecewise Cubic Interpolation",
+      "authors": [
+        "Fritsch FN",
+        "Carlson RE"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "SIAM Journal on Numerical Analysis",
+        "volume": 17,
+        "issue": 2,
+        "pages": "238-246"
+      },
+      "identifiers": {
+        "DOI": "10.1137/0717021"
+      },
+      "canonicalDOI": "https://doi.org/10.1137/0717021",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1137/0717021"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hyman1983",
+      "type": "article",
+      "title": "Accurate Monotonicity Preserving Cubic Interpolation",
+      "authors": [
+        "Hyman JM"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "SIAM Journal on Scientific and Statistical Computing",
+        "volume": 4,
+        "issue": 4,
+        "pages": "645-654"
+      },
+      "identifiers": {
+        "DOI": "10.1137/0904045"
+      },
+      "canonicalDOI": "https://doi.org/10.1137/0904045",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1137/0904045"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "hairer_noersett_wanner1993_book",
+      "type": "book",
+      "title": "Solving Ordinary Differential Equations I: Nonstiff Problems",
+      "authors": [
+        "Hairer E",
+        "Nørsett SP",
+        "Wanner G"
+      ],
+      "year": 1993,
+      "publication": {
+        "publisher": "Springer-Verlag",
+        "volume": 8,
+        "edition": 2,
+        "series": "Springer Series in Computational Mathematics",
+        "isbn": "3-540-56670-8"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-3-540-78862-1",
+        "ISBN": "3-540-56670-8"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-3-540-78862-1",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-3-540-78862-1"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "cephes_doubledoc",
+      "type": "webpage",
+      "title": "Cephes Mathematical Library: Double Precision Special Functions",
+      "authors": [
+        "Moshier SL"
+      ],
+      "year": 2000,
+      "publication": {
+        "publisher": "Netlib"
+      },
+      "links": [
+        {
+          "label": "Documentation",
+          "url": "https://netlib.sandia.gov/cephes/doubldoc.html"
+        },
+        {
+          "label": "Library",
+          "url": "https://netlib.sandia.gov/cephes/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "scipy_xsf_c6a3afe",
+      "type": "webpage",
+      "title": "SciPy XSF special-functions source snapshot c6a3afe",
+      "authors": [
+        "SciPy Developers"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "SciPy"
+      },
+      "links": [
+        {
+          "label": "Source commit",
+          "url": "https://github.com/scipy/xsf/commit/c6a3afef194c58892c67266c28d52773e7a61389"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "boost_math_bessel_0a0fb4e",
+      "type": "webpage",
+      "title": "Boost.Math Bessel-function implementation source snapshot 0a0fb4e",
+      "authors": [
+        "Zhang X",
+        "Maddock J",
+        "Borland M"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "Boost C++ Libraries"
+      },
+      "links": [
+        {
+          "label": "Source commit",
+          "url": "https://github.com/boostorg/math/commit/0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b"
+        },
+        {
+          "label": "Documentation",
+          "url": "https://www.boost.org/doc/libs/1_61_0/libs/math/doc/html/math_toolkit/credits.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dunnett1955",
+      "type": "article",
+      "title": "A Multiple Comparison Procedure for Comparing Several Treatments with a Control",
+      "authors": [
+        "Dunnett CW"
+      ],
+      "year": 1955,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 50,
+        "issue": 272,
+        "pages": "1096-1121"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2281208"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2281208",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2281208"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "games_howell1976",
+      "type": "article",
+      "title": "Pairwise Multiple Comparison Procedures with Unequal N's and/or Variances: A Monte Carlo Study",
+      "authors": [
+        "Games PA",
+        "Howell JF"
+      ],
+      "year": 1976,
+      "publication": {
+        "journal": "Journal of Educational Statistics",
+        "volume": 1,
+        "issue": 2,
+        "pages": "113-125"
+      },
+      "identifiers": {
+        "DOI": "10.3102/10769986001002113"
+      },
+      "canonicalDOI": "https://doi.org/10.3102/10769986001002113",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3102/10769986001002113"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "critchlow_fligner1991",
+      "type": "article",
+      "title": "On Distribution-Free Multiple Comparisons in the One-Way Analysis of Variance",
+      "authors": [
+        "Critchlow DE",
+        "Fligner MA"
+      ],
+      "year": 1991,
+      "publication": {
+        "journal": "Communications in Statistics — Theory and Methods",
+        "volume": 20,
+        "issue": 1,
+        "pages": "127-139"
+      },
+      "identifiers": {
+        "DOI": "10.1080/03610929108830487"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/03610929108830487",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/03610929108830487"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "steel1959",
+      "type": "article",
+      "title": "A Multiple Comparison Rank Sum Test: Treatments versus Control",
+      "authors": [
+        "Steel RGD"
+      ],
+      "year": 1959,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 15,
+        "issue": 4,
+        "pages": "560-572"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2527654"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2527654",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2527654"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dwass1960",
+      "type": "article",
+      "title": "Some k-Sample Rank-Order Tests",
+      "authors": [
+        "Dwass M"
+      ],
+      "year": 1960,
+      "publication": {
+        "journal": "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling",
+        "publisher": "Stanford University Press",
+        "pages": "198-202"
+      },
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "ruben1962",
+      "type": "article",
+      "title": "Probability Content of Regions Under Spherical Normal Distributions, IV: The Distribution of Homogeneous and Non-Homogeneous Quadratic Functions of Normal Variables",
+      "authors": [
+        "Ruben H"
+      ],
+      "year": 1962,
+      "publication": {
+        "journal": "The Annals of Mathematical Statistics",
+        "volume": 33,
+        "issue": 2,
+        "pages": "542-570"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177704580"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177704580",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177704580"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "dersimonian_kacker2007",
+      "type": "article",
+      "title": "Random-effects Model for Meta-analysis of Clinical Trials: An Update",
+      "authors": [
+        "DerSimonian R",
+        "Kacker R"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Contemporary Clinical Trials",
+        "volume": 28,
+        "issue": 2,
+        "pages": "105-114"
+      },
+      "identifiers": {
+        "DOI": "10.1016/j.cct.2006.04.004",
+        "PMID": "16807131"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/j.cct.2006.04.004",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16807131/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.cct.2006.04.004"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16807131/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "jackson_turner_rhodes_viechtbauer2014",
+      "type": "article",
+      "title": "Methods for Calculating Confidence and Credible Intervals for the Residual Between-Study Variance in Random Effects Meta-Regression Models",
+      "authors": [
+        "Jackson D",
+        "Turner R",
+        "Rhodes K",
+        "Viechtbauer W"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "BMC Medical Research Methodology",
+        "volume": 14,
+        "pages": "103"
+      },
+      "identifiers": {
+        "DOI": "10.1186/1471-2288-14-103"
+      },
+      "canonicalDOI": "https://doi.org/10.1186/1471-2288-14-103",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1186/1471-2288-14-103"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4160560/"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    }
+  ]
+}
