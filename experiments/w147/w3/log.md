@@ -544,3 +544,10 @@ From da53e8f5b.
   trial after a cut-back) were tried and reverted: survreg.fixture case 21 (rel.tolerance 0, R 6 iterations) then
   takes 12 or 27 iterations (its coefficients 1.5e-11 off R's with the first). Left (d), the reason rewritten.
   c52-tobit-cases.mts: 259 and 632 (reg-3) and 1041 remain different with and without contr.sum; not taken further.
+
+## plot-3: sorted only
+
+- FUZZ_SKIP_KNOWN on it: 8 cases of four kinds (an offset with regrid or bias.adjust: 33, 179, 264, 269, where 264's
+  R value e^2 for rStats.js's 1 suggests that R's response-scale values carry the offset; standard errors at the ends
+  of the double range: 153, 299; a separated glm's warnings: 20; an mlm with residuals of rank 0: 204). The reason
+  lists them; the offset kind is the first to examine next.
