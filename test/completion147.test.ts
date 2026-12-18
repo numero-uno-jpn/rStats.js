@@ -35,3 +35,17 @@ describe("glmnet's multinomial intercepts sum to 0, as R's (the 1.45.1 review's 
     [-0.98627968627877705, 0.3185655410025145, 0.66771414527626272].forEach((v, k) => expect(Math.abs(a0[k]! - v)).toBeLessThan(5e-5));
   });
 });
+
+describe("the alternative hypothesis in Japanese and Chinese: a space only where the name's edge is an ASCII letter or digit", () => {
+  it("rho and a name in the language", async () => {
+    const { corTest, tTest } = await import("../src/index.js");
+    const { format, localeJa } = await import("../src/entries/format.js");
+    const { localeZh } = await import("../src/entries/locales.js");
+    const r = corTest([1, 2, 3, 4, 5, 6], [2, 1, 4, 3, 6, 5], { method: "spearman" });
+    const t = tTest([1.1, 2.3, 1.9, 2.8], [2.2, 3.1, 2.9, 3.6]);
+    expect(format(r, { locale: localeJa() })).toContain("真の rho は 0 と等しくない");
+    expect(format(r, { locale: localeZh() })).toContain("备择假设: 真实的 rho 不等于 0");
+    expect(format(t, { locale: localeJa() })).toContain("真の平均の差は 0 と等しくない");
+    expect(format(t, { locale: localeZh() })).toMatch(/备择假设: 真实的[^ ]+不等于 0/);
+  });
+});

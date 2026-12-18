@@ -43,7 +43,8 @@ function resolveTerm(term: string, locale: FormatLocale): string {
   return s;
 }
 
-/** Adds a space at either edge where a Japanese hypothesis name meets an ASCII letter or digit. */
+/** Adds a space at either edge where a hypothesis name in Japanese or Chinese text meets an ASCII letter or digit
+ * ("真の rho は", "真实的 rho 不等于"; a name in those languages is joined without one: "真の平均の差は") */
 function spaceJapaneseName(name: string): string {
   return name.replace(/^([A-Za-z0-9])/, " $1").replace(/([A-Za-z0-9])$/, "$1 ");
 }
@@ -68,7 +69,7 @@ export function resolve(t: Text, locale: FormatLocale): string {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => {
     if (t.params?.[k] === undefined) return m;
     const value = resolve(t.params[k]!, locale);
-    return locale.tag === "ja" && k === "name" ? spaceJapaneseName(value) : value;
+    return (locale.tag === "ja" || locale.tag === "zh-Hans") && k === "name" ? spaceJapaneseName(value) : value;
   });
 }
 
