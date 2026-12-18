@@ -1,0 +1,77 @@
+# Translation glossary work log
+
+## Working branch
+
+- Repository: `numero-uno-jpn/rStats.js`
+- Branch: `chatgpt/statistical-glossary`
+- Base: `chatgpt/w147-c1` (the branch was created from its then-current tip, not from the older `main`)
+- Scope: documentation and glossary data only. No locale dictionaries, API translations, implementation code, or tests have been changed.
+- No pull request has been opened.
+
+## Completed
+
+### 1. Reuse the existing Japanese API glossary
+
+The repository already has `docs/ja/api-glossary.md`. It is a substantial Japanese terminology and style guide for `docs/ja/api/*.json`, and its latest branch version includes a section for terms added while translating the 1.47.0 API descriptions. `src/format/ja.ts` also explicitly refers to this glossary.
+
+Do not create a competing Japanese-only glossary. Keep `docs/ja/api-glossary.md` as the detailed Japanese API-reference standard and link to it from the multilingual reference.
+
+### 2. Add an initial multilingual glossary from existing translations
+
+Created:
+
+- `docs/translation-glossary.json`: 48 selected statistical and model-output labels, with exact English display text and existing Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese translations.
+- `docs/translation-glossary.md`: scope, source provenance, usage guidance, review status, and update rules.
+
+The entries were copied from the actual `format()` / `print()` locale dictionaries, not generated translations:
+
+- English: `src/format/locale.ts`
+- Japanese: `src/format/ja.ts`
+- French: `src/format/fr.ts`
+- German: `src/format/de.ts`
+- Spanish: `src/format/es.ts`
+- Simplified Chinese: `src/format/zh.ts`
+- Korean: `src/format/ko.ts`
+- Brazilian Portuguese: `src/format/pt.ts`
+
+### 3. Verify API translation source coverage
+
+Directly checked these Japanese API translation files:
+
+| File | Entries | Missing Japanese translations |
+|---|---:|---:|
+| `distributions.json` | 609 | 0 |
+| `hypothesis-tests.json` | 1,211 | 0 |
+| `regression.json` | 1,340 | 0 |
+| `linear-algebra.json` | 392 | 0 |
+| `time-series.json` | 870 | 0 |
+| `smoothing.json` | 332 | 0 |
+| **Total checked** | **4,754** | **0** |
+
+This is a verified subset of the API areas, not a complete inventory of every file under `docs/ja/api/`.
+
+## Validation performed
+
+- Parsed `docs/translation-glossary.json` as JSON.
+- Confirmed 48 entries, 8 language codes, non-empty definitions and source display text, no duplicate IDs, and no missing translations.
+- Re-fetched all 8 locale source files and compared every stored translation with its exact source key: no mismatches.
+- Compared the working branch with `chatgpt/w147-c1`: only the two glossary files are added; the working branch is ahead and not behind.
+- No runtime tests were run because only documentation and data files were added.
+
+## Important distinctions and review cautions
+
+- The 48-entry multilingual set is a starting subset of shared result labels, not an exhaustive statistical glossary.
+- Every entry is marked `transcribed-not-independently-reviewed`. Existing translations are evidence of current usage, not automatic proof that they are the best translations.
+- `observed` and `expected` are generic English labels whose translations sometimes make the contingency-table count context explicit.
+- `scale` is context-sensitive; a measurement scale is not necessarily a distribution's scale parameter.
+- `rank` in rank-based tests is not matrix rank. The Japanese glossary distinguishes `順位` from `ランク`.
+- `deviance` and `kurtosis` need their precise statistical definitions retained; in particular, the English output label is `excess kurtosis`, not simply `kurtosis`.
+- Do not invent translations for languages that do not yet have a repository translation. Add only actual source pairs, and keep proposed translations separate from established ones.
+
+## Next work
+
+1. Inventory the remaining `docs/ja/api/*.json` files and their coverage without assuming the six checked files are exhaustive.
+2. Audit the existing Japanese API glossary against the actual `en`/`ja` descriptions, focusing first on entries marked `(要確認)` and on terms whose meanings vary by domain.
+3. Add domain-specific entries to the multilingual glossary only where real locale translations exist; record exact source paths, keys, definitions, and context.
+4. Review the selected locale terms for conceptual accuracy and consistency. Keep the initial source transcription intact until a review justifies a change.
+5. Add a lightweight validation/schema only after the entry structure has stabilised and there is a concrete audit use for it.
