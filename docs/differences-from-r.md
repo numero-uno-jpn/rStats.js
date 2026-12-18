@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (130)
 - [Where R fails and rStats.js returns a value](#r-fails) (404)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (231)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
 - [Deliberate differences](#design-choice) (636)
 - [Behaviour matched to R](#matched) (60)
 - [Not supported](#unsupported) (34)
@@ -1189,6 +1189,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1342 | 1.35.1 | rma.mv's tolerances | (`rmaMv`, `confintRmaMv`, `profileRmaMv`, `predictRmaMv`; 1.35.1): metafor finds the profile bounds with uniroot's default tolerance (about 1.2e-4) and its estimates at nlminb's default tolerance (a large component 2e-5 off, 6.16842 for 6.16853, with the profile's default range following it; prediction intervals about 1e-6 apart); rStats.js's are to 1e-10. | R: metafor |
 | D1343 | 1.35.1 | The upper bound of a variance component in confint of rma.mv | (`confintRmaMv`, 1.35.1): metafor's search stops at max(10, 100 est) and reports that end, without a warning, where the profile is still above the cut; rStats.js widens until it crosses. | R: metafor |
 | D1517 | 1.47.0 | rma.glmm's Wald test of heterogeneity with a study of zero events | (`rmaGlmm` with IRLN; 1.47.0): the saturated model's estimate of a study without events is −∞. R's glm runs toward it until its convergence test stops, and metafor's QE.Wld depends on how far: 6.864587 with glm's default epsilon, 6.848826 with 1e−12, 7.410518 with 1e−14, or NA with "Cannot invert the Hessian for the saturated model." when the dummies' covariance is no longer invertible in double precision (also with add = 0, to = "all"). rStats.js gives the limit, to which such a study contributes 0 (6.864583; as D0876 for CM.EL). experiments/w147/w3/18-glmm-irln.R, 19-glmm-control-rema.R. | R: metafor |
+| D1528 | 1.47.0 | metareg on effects far larger than their standard errors | (`metareg`; 1.47.0): with equal effects near 1e293 and standard errors near 1e−7 (k 10, case 95 of the random-input comparisons) R's slope is 1.77e277, rounding noise of the constant 3.09e293 (5.7e−17 relative), so that its z (1.6e284), p (0) and QM (Inf) are noise as well; rStats.js takes the effects relative to their common value where one scale for the effects and the standard errors would make the variances underflow, adds it back to the intercept, and gives the slope 0 and QM 0 with R's intercept, standard errors and se(tau2). Where the effects themselves differ by more than about 2^1000 times their standard errors (QE and tau2 beyond the doubles) R stops with "singular matrix 'a' in solve" and rStats.js with "metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented" (it gave an error about non-positive sampling variances before). | R: meta, metafor |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 

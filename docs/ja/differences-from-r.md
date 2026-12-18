@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (130)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (231)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
 - [意図的な違い](#design-choice) (636)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
@@ -1190,6 +1190,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1342 | 1.35.1 | rma.mv の許容誤差 | (`rmaMv`、`confintRmaMv`、`profileRmaMv`、`predictRmaMv`; 1.35.1): metafor は uniroot の既定の許容誤差 (約 1.2e-4) でプロファイルの限界を見つけ、nlminb の既定の許容誤差で推定値を求めます (大きな成分が 2e-5 ずれ、6.16853 に対して 6.16842 で、プロファイルの既定の範囲もそれに従います。予測区間は約 1e-6 異なります)。rStats.js は 1e-10 までです。 | R: metafor |
 | D1343 | 1.35.1 | rma.mv の confint での分散成分の上限 | (`confintRmaMv`, 1.35.1): metafor の探索は max(10, 100 est) で停止し、プロファイルがまだ切断より上にあるのに、警告なしでその端を報告します。rStats.js は交差するまで広げます。 | R: metafor |
 | D1517 | 1.47.0 | 事象 0 の研究を含む rma.glmm の異質性の Wald 検定 | (`rmaGlmm` の IRLN; 1.47.0): 事象のない研究の飽和モデルでの推定値は −∞ です。R の glm は収束の判定で止まるまでそこへ向かって進み、metafor の QE.Wld はどこまで進んだかで変わります (glm の既定の epsilon で 6.864587、1e−12 で 6.848826、1e−14 で 7.410518、ダミーの共分散が倍精度で逆行列を持たなくなると NA と "Cannot invert the Hessian for the saturated model."。add = 0, to = "all" でも同じ)。rStats.js は極限の値を返し、そこではその研究の寄与は 0 です (6.864583。CM.EL の D0876 と同じ)。experiments/w147/w3/18-glmm-irln.R、19-glmm-control-rema.R。 | R: metafor |
+| D1528 | 1.47.0 | 標準誤差よりはるかに大きい効果での metareg | (`metareg`; 1.47.0): 1e293 付近の等しい効果と 1e−7 付近の標準誤差 (k 10、乱数入力の照合の case 95) では、R の傾きは 1.77e277 で、定数 3.09e293 の丸めの雑音 (相対 5.7e−17) です。そのため z (1.6e284)・p (0)・QM (Inf) も雑音です。rStats.js は、効果と標準誤差に 1 つの尺度を使うと分散がアンダーフローする場合に効果を共通の値からの差として扱い、その値を切片に足し戻します。傾き 0・QM 0 と、R と同じ切片・標準誤差・se(tau2) を返します。効果そのものが標準誤差の約 2^1000 倍を超えて異なる場合 (QE と tau2 が倍精度の範囲を超える)、R は "singular matrix 'a' in solve" で止まり、rStats.js は "metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented" で止まります (以前は標本分散が正でないという誤りでした)。 | R: meta, metafor |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 

@@ -401,3 +401,26 @@ editing the test.
   studies with NAs omitted from model fitting." (the catalog's meta.rma-mh templates), and rmaGlmm adds "Some yi/vi
   values are NA." (the catalog's meta.rma-mh.some-yi-vi-na); the catalog key meta.rma-glmm.na-studies-omitted is no
   longer emitted. No line of experiments/w147/a/warning-catalog-supplement.json moved (its files untouched).
+
+# Batch 3 (2026-12-18: the 12 not taken up, Cmeta-1, mv-3, Ctd-2's rest)
+
+From da53e8f5b.
+
+## Cmeta-1: metareg of effects near 1e294 with standard errors near 1e-7
+
+- c34-cmeta.mts (the scaleHuge cases, rStats.js beside R) and scratch/cmeta-c.mts (rma of TE / c, (seTE / c)^2 at c =
+  2^0 .. 2^500): no single scale serves case 95: (TE / seTE)^2 is 2^1996 at any c, so the weighted sums overflow (NaN)
+  wherever the variances stay positive, and above 2^488 (seTE / c)^2 underflows. The effects are equal, so the overflow
+  is of the common value only.
+- Fixed (a, in metareg only; extremeEffectScale and rescaleRma unchanged for meta and netmeta): where the effects'
+  scale would push a positive variance below 2^-1022, the effects are taken relative to a common value (the first when
+  all are equal, else shiftReference's), the scale chosen on their deviations, and the value added back to the
+  intercept (addToIntercept: its z, p, limits, and QM where the intercept is the only coefficient). Case 95: R's
+  intercept, se (1e-14) and se.tau2; slope 0 and QM 0 where R's slope 1.77e277 is rounding noise of the constant and
+  its QM Inf: D1528 (r-inaccurate); the KNOWN checks R's slopes below 1e-14 of the intercept and ours 0. Case 68 (one
+  study 9.5e295) now R's values (QM Inf, z 8.6e302).
+- Effects that differ by more than 2^1000 times their standard errors (84, 106, 116: QE and tau2 beyond the doubles):
+  R "singular matrix 'a' in solve"; rStats.js now "metareg: the effects and their standard errors are too far apart in
+  scale (more than 2^1000) for the variances to be represented" (new error text; it was rma's about non-positive
+  variances). In D1528.
+- Tests: unresolved147 (case 95's fit, the same se and tau2 as on effects 1; the new error); the 6 metareg test files pass.

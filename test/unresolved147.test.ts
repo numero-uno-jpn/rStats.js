@@ -2,7 +2,7 @@
 // resolved in 1.47.0 (W3 of briefs/w147/completion-plan.ja.md; experiments/w147/w3/log.md): the behaviour changes.
 import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
-import { chol, density, rWishart } from "../src/index.js";
+import { chol, density, metagen, metareg, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
 import { powerRocTest, rmaGlmm, rmaMv, timeROC } from "../src/entries/tests.js";
 
@@ -197,5 +197,28 @@ describe("timeROC: the bottom cut of an empty group is NaN (UNRESOLVED-Ctd-2, na
     const f = timeROC([18.435, 1.189, 6.633, 6.491, 9.97], [2, 1, 1, 1, 0], [NaN, 1e8, 1e8, 1e8, 1e8], { times: [6.63], cause: 2 } as never) as unknown as { tp: number[][] };
     // R: TP NA, NA (rStats.js gave NaN, 1)
     expect(f.tp.flat().filter((v) => !Number.isNaN(v))).toEqual([]);
+  });
+});
+
+describe("metareg of effects far larger than their standard errors (UNRESOLVED-Cmeta-1, D1528)", () => {
+  // fuzz1351-tests-Cmeta case 95: ten equal effects 3.09e293 with standard errors near 1e-7
+  const se = [3.2043457031250002e-7, 2.5653839111328127e-7, 1.2493133544921876e-7, 3.62396240234375e-7, 3.2711029052734378e-7, 2.3269653320312499e-7, 3.7288665771484376e-7, 1.5640258789062501e-7, 4.0912628173828124e-7, 3.5381317138671875e-7];
+  const x = [-0.81, -0.88, -0.07, 1.75, -0.75, -0.58, -1.09, -0.85, 0.64, 1.09];
+  it("fits equal effects near 1e293 (one scale for both made the variances underflow): R's intercept and standard errors", () => {
+    const r = metareg(metagen(se.map(() => 3.0899047851562502e293), se), x.map((v) => [v]));
+    expect(r.beta.rows.map((b) => b[0])).toEqual([3.0899047851562502e293, 0]);
+    expect(r.QM).toBe(0);
+    // R: se 8.1276659666317953e-08, 1.092102644884317e-07; se.tau2 2.3523048629826667e-14
+    expect(Math.abs((r.se as number[])[0]! / 8.1276659666317953e-8 - 1)).toBeLessThan(1e-14);
+    expect(Math.abs((r.se as number[])[1]! / 1.092102644884317e-7 - 1)).toBeLessThan(1e-14);
+    expect(Math.abs(r["se.tau2"] / 2.3523048629826667e-14 - 1)).toBeLessThan(1e-13);
+    // the same fit as on the effects 1 (the intercept apart)
+    const one = metareg(metagen(se.map(() => 1), se), x.map((v) => [v]));
+    expect(r.se).toEqual(one.se);
+    expect(r.tau2).toBe(one.tau2);
+  });
+  it("stops with a plain message where the effects differ by more than 2^1000 times their standard errors", () => {
+    // case 106: R "singular matrix 'a' in solve"
+    expect(() => metareg(metagen([1.2397766113281252e293, 6.4659118652343764e293], [3.4904479980468749e-7, 3.6144256591796875e-7]), [[1.07], [-0.5]])).toThrow(/too far apart in scale/);
   });
 });

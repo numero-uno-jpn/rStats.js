@@ -102,8 +102,13 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "metareg",
-    when: (c) => ax(c, "scaleHuge") && (nums(c.input.TE).length === 1 || ax(c, "pow2")) && (rError(c, /singular matrix/) || throwsWith(c, /sampling variances/)),
-    reason: "UNRESOLVED-Cmeta-1 (1.35.1 P3w; the cause found in 1.47.0, not fixed): effects near 1e294 with standard errors near 1e-7 (case 95): metareg divides TE and seTE by one power of 2 from the largest of both (extremeEffectScale, 2^975), so seTE / c is near 1e-300 and its square underflows to 0, and rma stops (\"random-effects estimators require positive sampling variances\"); R gives a fit (its slope 1.8e277 is rounding noise of the constant 3.09e293). A scale chosen for the effects and the variances apart (c = 1 would do here) is the fix, to be checked on extremeEffectScale's other callers (meta and netmeta)",
+    when: (c) => {
+      // R's slopes are rounding noise of the common effect; rStats.js's (on the effects less that value) are 0
+      if (!(constantTE(c) && ax(c, "scaleHuge"))) return false;
+      const rb = nums((c.r.value as Opts)?.beta), jb = (CALLS.metareg!.call(c.input, camelOptions(c.opts)) as Opts).beta as number[];
+      return rb.length > 1 && rb.slice(1).every((v) => Math.abs(v) < 1e-14 * Math.abs(rb[0]!)) && jb.slice(1).every((v) => v === 0) && Math.abs(jb[0]! - rb[0]!) <= 1e-15 * Math.abs(rb[0]!);
+    },
+    reason: "D1528 (r-inaccurate; UNRESOLVED-Cmeta-1 until 1.47.0): equal effects near 1e293 with standard errors near 1e-7 (case 95): R's slope 1.77e277 is rounding noise of the constant 3.09e293 (and so its z, p and QM Inf); rStats.js fits the effects less their common value (one scale for both made (seTE / c)^2 underflow before, and rma refused the fit) and gives the slope 0, QM 0, with R's intercept, standard errors and se(tau2)",
   },
   {
     fn: "metareg",
