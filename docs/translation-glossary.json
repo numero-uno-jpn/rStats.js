@@ -8351,14 +8351,14 @@
       },
       "definition": "The complete-linkage method of hierarchical agglomerative clustering, in which the distance between two clusters is the maximum pairwise distance between observations in the two clusters.",
       "context": "The `method` option and returned `method` field of `hclust`; also used as the default linkage method by the `hclust` style of `classIntervals`.",
-      "note": "The exact source key is the short method selector `complete`. Current locale values translate only the adjective (ja 「完全」, fr « complet », de „vollständig“, es « completo », zh 「完全」, ko 「완전」, pt « completo »); a future translation review may prefer the full method name (for example, 「完全連結法」) to avoid a context-free adjective. Separately, `AliasResult.complete` is an object property label, not a term value; this glossary entry does not resolve that label-path issue.",
+      "note": "The exact source key is the short method selector `complete`. Current locale values translate only the adjective (ja 「完全」, fr « complet », de „vollständig“, es « completo », zh 「完整」, ko 「완전」, pt « completo »); a future translation review may prefer the full method name (for example, 「完全連結法」) to avoid a context-free adjective. Separately, `AliasResult.complete` is an object property label, not a term value; this glossary entry does not resolve that label-path issue.",
       "translations": {
         "en": "complete",
         "ja": "完全",
         "fr": "complet",
         "de": "vollständig",
         "es": "completo",
-        "zhHans": "完全",
+        "zhHans": "完整",
         "ko": "완전",
         "ptBR": "completo"
       },
