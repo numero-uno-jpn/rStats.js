@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 468,
+    "records": 469,
     "withDOI": 363,
     "withPMID": 60,
     "withISBN": 50,
-    "withJapaneseNotes": 468,
-    "linkedToApi": 345
+    "withJapaneseNotes": 469,
+    "linkedToApi": 346
   },
   "records": [
     {
@@ -17884,6 +17884,38 @@
       ],
       "sourceFiles": [
         "src/htest/tableTests.ts"
+      ]
+    },
+    {
+      "id": "fisher1924_fdistribution",
+      "citationKey": "fisher1924_fdistribution",
+      "type": "chapter",
+      "title": "On a Distribution Yielding the Error Functions of Several Well Known Statistics",
+      "authors": [
+        "Fisher RA"
+      ],
+      "year": 1924,
+      "publication": {
+        "containerTitle": "Proceedings of the International Congress of Mathematicians, Toronto",
+        "volume": 2,
+        "pages": "805-813"
+      },
+      "links": [
+        {
+          "label": "University of Adelaide archive",
+          "url": "https://digital.library.adelaide.edu.au/items/40fa0ae6-b451-4f9a-b63d-531001bc8d0d"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Fisher の F 分布を含む統計量の分布を扱う原著。src/htest/varTest.ts の二標本分散比に対する F 検定と信頼区間の分布論的根拠。</p>",
+      "apiFunctions": [
+        "varTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/varTest.ts"
       ]
     }
   ]
