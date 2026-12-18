@@ -233,6 +233,37 @@ function withinBound(c: FuzzCase): boolean {
   return true;
 }
 
+/**
+ * D1529: ca's mjca (adjusted or Burt lambda) takes the first J columns of a supplementary category's Burt row as its
+ * cross-counts with the J active categories. Whether R's supplementary standard coordinates are, up to the columns'
+ * signs, that rule's from rStats.js's active coordinates and singular values (and R's active ones rStats.js's).
+ */
+function supFromFirstColumns(c: FuzzCase): boolean {
+  if (!given(c, "supcol") || given(c, "subsetcat") || !["adjusted", "Burt"].includes(String(c.opts.lambda ?? "adjusted")) || c.r.error !== undefined) return false;
+  const j = js(c);
+  if (j === undefined) return false;
+  const d = c.input.data as Record<string, unknown>, names = Object.keys(d);
+  const col = (k: string): string[] => [d[k]].flat().map((v) => (v === null ? "NA" : String(v)));
+  if (names.some((k) => col(k).includes("NA"))) return false;
+  const sup = new Set(nums(c.opts.supcol).map((v) => v - 1));
+  if (!names.some((_, q) => !sup.has(q) && [...sup].some((s) => s < q))) return false;
+  const cats = names.flatMap((k, q) => [...new Set(col(k))].sort().map((level) => ({ q, level })));
+  const active = cats.map((x, i) => (sup.has(x.q) ? -1 : i)).filter((i) => i >= 0);
+  const ncol = nums(j.colcoordNcol)[0]!, ours = asRows(j.colcoord, ncol), sv = nums(j.sv);
+  const theirs = asRows((rv(c).colcoord as { values: unknown }).values, nums((rv(c).colcoord as { ncol: unknown }).ncol)[0]!);
+  if (theirs.length !== cats.length || theirs[0]!.length !== ncol) return false;
+  const n = col(names[0]!).length, has = (i: number, x: { q: number; level: string }): boolean => col(names[x.q]!)[i] === x.level;
+  const sign = Array.from({ length: ncol }, (_, k) => Math.sign(active.reduce((t, i) => t + theirs[i]![k]! * ours[i]![k]!, 0)) || 1);
+  const close = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+  if (!active.every((i) => ours[i]!.every((v, k) => close(theirs[i]![k]! * sign[k]!, v)))) return false;
+  return cats.every((x, s) => {
+    if (!sup.has(x.q)) return true;
+    const prof = active.map((_, k) => Array.from({ length: n }, (_, i) => (has(i, x) && has(i, cats[k]!) ? 1 : 0)).reduce((a: number, b: number) => a + b, 0));
+    const total = prof.reduce((a, b) => a + b, 0);
+    return Array.from({ length: ncol }, (_, k) => prof.reduce((t, p, m) => t + p * ours[active[m]!]![k]!, 0) / total / sv[k]!).every((v, k) => close(theirs[s]![k]! * sign[k]!, v));
+  });
+}
+
 const KNOWN: KnownFuzz[] = [
   ...(["ca", "cacoord", "summary.ca"] as const).map((fn): KnownFuzz => ({
     fn,
@@ -306,8 +337,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "mjca",
-    when: (c) => ((c.opts.lambda ?? "adjusted") === "adjusted" || given(c, "supcol")) && js(c) !== undefined && c.r.error === undefined && !given(c, "subsetcat"),
-    reason: "UNRESOLVED-mv-3: mjca's adjusted lambda on small data and the supplementary categories (any lambda): rStats.js's colcor exceeds 1 (1.427 where R has 0.908; 2 for 1 with a supplementary variable), which a squared correlation cannot: its distance of an active category under the adjusted lambda is not R's (case 519, v1:a1: R's colcor is the principal coordinate squared over 0.17188, rStats.js's over 0.10937, coldist squared being 0.19792); the supplementary categories' coordinates (Burt: 2.10 where R has 0.35) differ too; the ca package's rule for the adjusted distances is not determined",
+    when: (c) => supFromFirstColumns(c),
+    reason: "D1529 (r-bug, suspected; UNRESOLVED-mv-3 until 1.47.0): ca's mjca with the adjusted or Burt lambda and a supplementary variable before an active one: R's supplementary categories' coordinates are those of the first J columns of their Burt rows (the categories in the table's order, supplementary ones among them) taken as the J active categories' (checked: R's coordinates by that rule from rStats.js's active ones); the same data with the supplementary variables last gives rStats.js's (experiments/w147/w3/30-mjca-supcol.R)",
   },
 ];
 

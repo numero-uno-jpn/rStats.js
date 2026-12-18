@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 import { chol, density, metagen, metareg, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
+import { mjca } from "../src/entries/multivariate.js";
 import { powerRocTest, rmaGlmm, rmaMv, timeROC } from "../src/entries/tests.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
@@ -220,5 +221,28 @@ describe("metareg of effects far larger than their standard errors (UNRESOLVED-C
   it("stops with a plain message where the effects differ by more than 2^1000 times their standard errors", () => {
     // case 106: R "singular matrix 'a' in solve"
     expect(() => metareg(metagen([1.2397766113281252e293, 6.4659118652343764e293], [3.4904479980468749e-7, 3.6144256591796875e-7]), [[1.07], [-0.5]])).toThrow(/too far apart in scale/);
+  });
+});
+
+describe("mjca's colcor under the adjusted lambda on small data (UNRESOLVED-mv-3)", () => {
+  const fit = (cols: Record<string, string[]>, o: Parameters<typeof mjca>[1]) => {
+    const names = Object.keys(cols);
+    return mjca({ rows: null, cols: names, values: cols[names[0]!]!.map((_, i) => names.map((k) => cols[k]![i]!)) }, o);
+  };
+  it("takes an active category's adjusted inertia from its cross-tables: R's colcor (case 519), never above 1", () => {
+    // the indicator has 3 dimensions of the J - Q = 4 here (one of singular value 0)
+    const f = fit({ v1: ["a1", "a1", "a1", "a1", "a2"], v2: ["b2", "b2", "b2", "b1", "b1"], v3: ["c2", "c1", "c2", "c1", "c3"] }, {});
+    const cor = f.colcor.values as number[][];
+    const r = [[0.90818654748024241, 0.0027059837017748885], [0.90818654748023586, 0.0027059837017749662], [0.99717665654614374, 0.0068336998148627696],
+      [0.99717665654615062, 0.0068336998148629006], [0.1875689753481003, 0.21544064598345847], [0.85168978908751103, 0.039247221752299298], [0.90818654748023586, 0.0027059837017749649]];
+    cor.forEach((row, i) => row.forEach((v, k) => expect(Math.abs(v - r[i]![k]!)).toBeLessThan(1e-12)));
+  });
+  it("gives the supplementary categories the same coordinates whatever the variables' order (D1529)", () => {
+    const d = { v1: ["a2", "a2", "a1", "a1", "a1", "a1", "a2", "a3"], v2: ["b2", "b3", "b1", "b1", "b2", "b3", "b1", "b2"], v3: ["c2", "c2", "c1", "c2", "c3", "c3", "c1", "c1"] };
+    const mid = fit(d, { lambda: "adjusted", supcol: 2 }).colcoord.values as number[][];
+    const last = fit({ v1: d.v1, v3: d.v3, v2: d.v2 }, { lambda: "adjusted", supcol: 3 }).colcoord.values as number[][];
+    // R with v2 last: v2:b1 (-0.2113249, 0.1195732), b2 (-0.1220085, 0.5773503), b3 (0.5, -1.0453851) up to the signs
+    [3, 4, 5].forEach((i, m) => mid[i]!.forEach((v, k) => expect(Math.abs(v - last[6 + m]![k]!)).toBeLessThan(1e-12)));
+    expect(Math.abs(Math.abs(mid[3]![1]!) - 0.1195732)).toBeLessThan(1e-7);
   });
 });

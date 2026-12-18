@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1528 件 (箇条書き 1086、表の行 442)、報告 79 件。
+項目 1529 件 (箇条書き 1087、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 232 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 404 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 130 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 131 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 636 | rStats.js の設計上の選択 |
 | `matched` | 60 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1385 | 該当しない |
-| `suspected` | 82 | 疑い |
+| `suspected` | 83 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1528 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1529 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -47,7 +47,7 @@
 | 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 12 |  | 2 | 1 | 8 | 1 |  |  |
 | 多変量解析: manova・lda・cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
-| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 28 |  | 4 | 2 | 20 |  | 1 | 1 |
+| 自己相関・対応分析・非計量の尺度法 (1.11.0) | 29 |  | 4 | 3 | 20 |  | 1 | 1 |
 | 傾向スコアのマッチングと条件付きロジスティック回帰 (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | 逆確率重み付け (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
 | 多項ロジスティック回帰 (1.14.0) | 8 |  |  |  | 8 |  |  |  |
@@ -97,7 +97,7 @@
 | メタ分析 (`meta-analysis`) | 78 | 14 | 14 | 5 | 34 | 5 | 3 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
-| 多変量解析 (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
+| 多変量解析 (`multivariate-analysis`) | 64 | 4 | 13 | 11 | 29 | 2 | 1 | 4 |
 | 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
 | 平滑化 (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 16 |  | 1 |  | 13 |  | 2 |  |
@@ -138,12 +138,12 @@
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
+| `ca` | 9 |  | 3 | 2 | 2 |  | 1 | 1 |
 | `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
-| `ca` | 8 |  | 3 | 1 | 2 |  | 1 | 1 |
 | `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
 | `ordinal` | 8 | 1 | 2 | 1 | 4 |  |  |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
@@ -213,7 +213,7 @@
 | `exact` | 49 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 70 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 12 | 10 | 39 | 1 |  |  |
 | `interface` | 102 | 入出力: 名前、引数、オプション、結果の形 | 1 | 19 | 6 | 69 | 4 | 3 |  |
-| `output` | 211 | メッセージ、警告、表示、ラベル | 7 | 42 | 17 | 127 | 9 | 1 | 8 |
+| `output` | 212 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 127 | 9 | 1 | 8 |
 | `intervals` | 144 | 信頼区間と予測区間 | 16 | 35 | 18 | 60 | 8 | 5 | 2 |
 | `p-values` | 99 | p 値と検定統計量 | 19 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 70 | R やパッケージの版による | 26 | 11 | 15 | 12 | 4 |  | 2 |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 41 | 7 | 10 | 10 | 6 | 7 |  | 1 |
+| 1.47.0 | 42 | 7 | 10 | 11 | 6 | 7 |  | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -431,6 +431,7 @@
 | D1400 | 確定 | classInt, e1071 | R070 | 1e300 や 1e-300 付近での classInt の bclust (classIntervals、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、 R … |
 | D1233 | 疑い |  |  | 観測が 1 つのときの相互相関 (ccf、acf; 1.35.1): rStats.js では NaN (0/0) です。R は相互の項を正規化せずに残します (ccf(3, 5, lag.max = 0) は … |
 | D1211 | 疑い | ca |  | nd が [0, 1) の ca と 1 次元の caCoord (ca、caCoord; 1.35.1): R の ca は 1 次元を保ち (その 1:nd は c(1, 0) または … |
+| D1529 | 疑い | ca |  | 能動変数より前にある mjca の補助変数 (mjca の supcol と lambda "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt … |
 | D1406 | 疑い | MASS | R071, R074 | 尤度の最大点から離れる theta.ml の Newton 法 (thetaMl・glmNb、1.42.0): MASS の theta.ml は n / Σ w (y/mu − 1)^2 から 始め、尤度を確かめずに … |
 | D1407 | 疑い | MASS | R072 | 重みつきの glm の fit を渡すと重み 1 で推定する theta.ml・theta.md・theta.mm (thetaMl・thetaMd・thetaMm、1.42.0): fit を渡すと、MASS … |
 | D1408 | 疑い | MASS | R073 | 逸脱度が dfr に届かないとき 0 を返す theta.md (thetaMd、1.42.0): 過分散がない (Poisson 極限での逸脱度が dfr より小さい) と 方程式「逸脱度 = … |
@@ -601,6 +602,7 @@
 - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
+- D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1525 r-bug (suspected) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO

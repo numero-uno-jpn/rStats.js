@@ -424,3 +424,21 @@ From da53e8f5b.
   scale (more than 2^1000) for the variances to be represented" (new error text; it was rma's about non-positive
   variances). In D1528.
 - Tests: unresolved147 (case 95's fit, the same se and tau2 as on effects 1; the new error); the 6 metareg test files pass.
+
+## mv-3: mjca's colcor under the adjusted lambda; the supplementary categories
+
+- c35-mjca.mts (the 4 cases): case 519 (5 rows, 3 variables): R's colcor of v1:a1 = colpcoord^2 / 0.171875; that is
+  its share of the off-diagonal Burt tables, (0.075 with v2 + 0.2 with v3) / (Q (Q - 1)) = 0.0458, over its mass 4/15.
+  rStats.js's denominator, Q / (Q - 1) times the sum over the dimensions of the standard coordinates squared times
+  (lambda - 1/Q)^2, equals that only where the indicator has all J - Q dimensions: here 3 of 4 (scratch/mjca-dims.mts:
+  the fourth singular value 0, not kept, D1216). Fixed (a): the direct rule from the Burt cross-tables. 519 and 604
+  then agree in every field; 30-mjca-supcol.R's G (four active variables, 10 rows): all 30 colcor values R's
+  (c36-mjca-probe.mts). The subset analysis (subsetcat) keeps the old sum: the wg93 subset fixture of test/mjca.test.ts
+  is R's with it and not with the new rule (UNRESOLVED-mv-2 for the rest of subsetcat).
+- The supplementary categories (522: adjusted, supcol 2; 594: Burt, supcol 1 and 3): R's coordinates are reproduced
+  (sup.py search, then the rule in the test) by taking the first J columns of each supplementary row of the Burt
+  matrix (the categories in table order, the supplementary ones among them) as its cross-counts with the J active
+  categories, divided by their sum. 30-mjca-supcol.R: the same data with the supplementary variables last give
+  rStats.js's coordinates (B, F); with lambda "indicator" R's are the same in both orders (C, D). D1529 (r-bug,
+  suspected, b); the KNOWN recomputes R's coordinates by that rule from rStats.js's active ones.
+- Tests: unresolved147 (519's colcor, the supplementary coordinates in either order); the 4 mjca test files pass.

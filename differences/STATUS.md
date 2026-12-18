@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1528 entries (1086 list items, 442 table rows) and 79 reports.
+1529 entries (1087 list items, 442 table rows) and 79 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 232 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 404 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 130 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 131 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 636 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 60 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1385 | not a question of a bug in R |
-| `suspected` | 82 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 83 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1528 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1529 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -47,7 +47,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Small tests: Tamhane's T2, Page's test and Grubbs' test | 12 |  | 2 | 1 | 8 | 1 |  |  |
 | Multivariate analysis: manova, lda and cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
-| Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 28 |  | 4 | 2 | 20 |  | 1 | 1 |
+| Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 29 |  | 4 | 3 | 20 |  | 1 | 1 |
 | Propensity score matching and conditional logistic regression (1.12.0) | 14 | 1 | 2 |  | 11 |  |  |  |
 | Inverse probability of treatment weighting (1.13.0) | 21 |  |  |  | 18 |  | 2 | 1 |
 | Multinomial logistic regression (1.14.0) | 8 |  |  |  | 8 |  |  |  |
@@ -97,7 +97,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Meta-analysis (`meta-analysis`) | 78 | 14 | 14 | 5 | 34 | 5 | 3 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
-| Multivariate analysis (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
+| Multivariate analysis (`multivariate-analysis`) | 64 | 4 | 13 | 11 | 29 | 2 | 1 | 4 |
 | Time series (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
 | Smoothing (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
 | Plot data (`plot-data`) | 16 |  | 1 |  | 13 |  | 2 |  |
@@ -138,12 +138,12 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
+| `ca` | 9 |  | 3 | 2 | 2 |  | 1 | 1 |
 | `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
-| `ca` | 8 |  | 3 | 1 | 2 |  | 1 | 1 |
 | `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
 | `ordinal` | 8 | 1 | 2 | 1 | 4 |  |  |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
@@ -213,7 +213,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `exact` | 49 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 70 | large sizes: performance, memory, limits on sizes | 8 | 12 | 10 | 39 | 1 |  |  |
 | `interface` | 102 | the interface: names, arguments, options, the shape of results | 1 | 19 | 6 | 69 | 4 | 3 |  |
-| `output` | 211 | messages, warnings, printing and labels | 7 | 42 | 17 | 127 | 9 | 1 | 8 |
+| `output` | 212 | messages, warnings, printing and labels | 7 | 42 | 18 | 127 | 9 | 1 | 8 |
 | `intervals` | 144 | confidence and prediction intervals | 16 | 35 | 18 | 60 | 8 | 5 | 2 |
 | `p-values` | 99 | p-values and test statistics | 19 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 70 | depends on the version of R or of the package | 26 | 11 | 15 | 12 | 4 |  | 2 |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 41 | 7 | 10 | 10 | 6 | 7 |  | 1 |
+| 1.47.0 | 42 | 7 | 10 | 11 | 6 | 7 |  | 1 |
 
 ## Reports to R and package authors
 
@@ -431,6 +431,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1400 | confirmed | classInt, e1071 | R070 | classInt's bclust near 1e300 and 1e-300 (classIntervals, 1.38.0): near 1e300 its hclust stops twice on … |
 | D1233 | suspected |  |  | The cross-correlation of one observation (ccf, acf; 1.35.1): NaN (0/0) in rStats.js; R leaves the cross term … |
 | D1211 | suspected | ca |  | ca with nd in [0, 1) and caCoord of one dimension (ca, caCoord; 1.35.1): R's ca keeps one dimension (its 1:nd … |
+| D1529 | suspected | ca |  | mjca's supplementary variables before an active one (mjca with supcol and lambda "adjusted" or "Burt" … |
 | D1406 | suspected | MASS | R071, R074 | theta.ml's Newton steps leave the maximum of the likelihood (thetaMl, glmNb, 1.42.0): MASS's theta.ml starts … |
 | D1407 | suspected | MASS | R072 | theta.ml, theta.md and theta.mm of a weighted glm fit use weights 1 (thetaMl, thetaMd, thetaMm, 1.42.0) … |
 | D1408 | suspected | MASS | R073 | theta.md returns 0 where the deviance stays below dfr (thetaMd, 1.42.0): with no overdispersion (the deviance … |
@@ -601,6 +602,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1393 r-bug (confirmed) without a report: - **classInt's fisher with breaks outside the data** (`classIntervals`, 1.38.0):
 - D1233 r-bug (suspected) without a report: - **The cross-correlation of one observation** (`ccf`, `acf`; 1.35.1): NaN (0/0)
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
+- D1529 r-bug (suspected) without a report: - **mjca's supplementary variables before an active one** (`mjca` with `supcol` 
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
 - D1525 r-bug (suspected) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO

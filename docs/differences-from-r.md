@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (130)
+- [Where R is in error](#r-bug) (131)
 - [Where R fails and rStats.js returns a value](#r-fails) (404)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
 - [Deliberate differences](#design-choice) (636)
@@ -230,6 +230,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1393 | 1.38.0 | classInt's fisher with breaks outside the data | (`classIntervals`, 1.38.0): on small values (near 1e-5, with ties, an outlier and largeN forcing the sample), classInt 0.4.11's fisher returned the breaks 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4: out of order and far outside the data. rStats.js returns the optimal breaks of the same sample. | R: classInt; error of R: confirmed |
 | D1400 | 1.38.0 | classInt's bclust near 1e300 and 1e-300 | (`classIntervals`, 1.38.0): near 1e300 its hclust stops twice on infinite distances and R's memory is left corrupted: a later `gc()` aborts R (x86_64 R 4.6.2, classInt 0.4.11, e1071 1.7.17). e1071's `bclust` alone does the same on the jittered values classInt passes it (111 values; report R070). Near 1e-300 the distances underflow and it fails ("bclust failed after jittering"). rStats.js returns the breaks. | R: classInt, e1071; error of R: confirmed; reports: R070 |
 | D1449 | 1.43.0 | MASS's lda on a matrix with na.omit or na.exclude | (`lda`, 1.43.0): `lda(x, grouping, na.action = na.omit)` and `na.exclude`, with a missing value in x or in the grouping, stop with "non-conformable arrays" (after the warning "groups p q are empty"), also through predict; `na.fail` gives "missing values in object" and the default "infinite, NA or NaN values in 'x'". rStats.js's matrix form drops the incomplete rows under "omit" and "exclude" (and pads under "exclude"), and gives R's errors without naAction and under "fail". experiments/na143-review-probe2.R. | R: MASS; error of R: suspected; reports: R076 |
+| D1529 | 1.47.0 | mjca's supplementary variables before an active one | (`mjca` with `supcol` and `lambda` "adjusted" or "Burt"; 1.47.0): the ca package computes a supplementary category's coordinates from the first J columns of its row of the Burt matrix, taken as its cross-counts with the J active categories; where a supplementary variable comes before an active one, those columns hold supplementary categories (its own among them), so that its coordinates are wrong (case 522: v2:b1 (−0.211, 0.936) where the same data with v2 last give (−0.211, 0.120)); with the supplementary variables last, and with `lambda` "indicator" in any order, R's coordinates are rStats.js's. rStats.js uses the active categories' columns whatever the order. experiments/w147/w3/30-mjca-supcol.R. | R: ca; error of R: suspected |
 
 <a id="r-bug-time-series"></a>
 

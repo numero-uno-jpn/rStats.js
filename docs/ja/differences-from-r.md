@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (130)
+- [R の誤り](#r-bug) (131)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
 - [意図的な違い](#design-choice) (636)
@@ -231,6 +231,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1393 | 1.38.0 | データの外に区切りを返す classInt の fisher | (`classIntervals`、1.38.0): 小さな値 (1e-5 程度、同順位・外れ値あり、largeN で標本化) で、classInt 0.4.11 の fisher は区切り 0, 5.0e30, -5.0e30, -5.7e-6, 3.8e-4 を返しました。順序が乱れ、データから遠く外れています。rStats.js は同じ標本の最適な区切りを返します。 | R: classInt; R の誤り: 確定 |
 | D1400 | 1.38.0 | 1e300 や 1e-300 付近での classInt の bclust | (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。classInt が渡す jitter した111 個の値では、e1071 の `bclust` 単独でも起きます。報告 R070)。1e-300 付近では距離が 0 になり、"bclust failed after jittering" で失敗します。rStats.js は区切りを返します。 | R: classInt, e1071; R の誤り: 確定; 報告: R070 |
 | D1449 | 1.43.0 | 行列に na.omit・na.exclude を渡した MASS の lda | (`lda`、1.43.0): x かグループに欠測があると、`lda(x, grouping, na.action = na.omit)` と `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まり、predict を通しても同じです。`na.fail` は "missing values in object"、既定は "infinite, NA or NaN values in 'x'" です。rStats.js の行列の形は "omit" と"exclude" で欠けた行を除き ("exclude" では埋め)、naAction なしと "fail" では R と同じエラーです。experiments/na143-review-probe2.R。 | R: MASS; R の誤り: 疑い; 報告: R076 |
+| D1529 | 1.47.0 | 能動変数より前にある mjca の補助変数 | (`mjca` の `supcol` と `lambda` "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt 行列のその行の最初の J 列を J 個の能動カテゴリとの交差度数とみなして計算します。補助変数が能動変数より前にあると、その列には補助カテゴリ (自分自身も含む) が入るため、座標が誤ります (case 522: v2:b1 が (−0.211, 0.936)。同じデータで v2 を最後に置くと (−0.211, 0.120))。補助変数が最後にある場合と、`lambda` "indicator" ではどの順序でも、R の座標は rStats.js と一致します。rStats.js は順序によらず能動カテゴリの列を使います。experiments/w147/w3/30-mjca-supcol.R。 | R: ca; R の誤り: 疑い |
 
 <a id="r-bug-time-series"></a>
 

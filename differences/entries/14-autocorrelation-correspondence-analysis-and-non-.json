@@ -1044,6 +1044,61 @@
       ]
     },
     {
+      "id": "D1529",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **mjca's supplementary variables before an active one** (`mjca` with `supcol` and `lambda` \"adjusted\" or \"Burt\"; 1.47.0): the ca package computes a supplementary category's coordinates from the first J columns of its row of the Burt matrix, taken as its cross-counts with the J active categories; where a supplementary variable comes before an active one, those columns hold supplementary categories (its own among them), so that its coordinates are wrong (case 522: v2:b1 (−0.211, 0.936) where the same data with v2 last give (−0.211, 0.120)); with the supplementary variables last, and with `lambda` \"indicator\" in any order, R's coordinates are rStats.js's. rStats.js uses the active categories' columns whatever the order. experiments/w147/w3/30-mjca-supcol.R.",
+        "ja": "- **能動変数より前にある mjca の補助変数** (`mjca` の `supcol` と `lambda` \"adjusted\" または \"Burt\"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt 行列のその行の最初の J 列を J 個の能動カテゴリとの交差度数とみなして計算します。補助変数が能動変数より前にあると、その列には補助カテゴリ (自分自身も含む) が入るため、座標が誤ります (case 522: v2:b1 が (−0.211, 0.936)。同じデータで v2 を最後に置くと (−0.211, 0.120))。補助変数が最後にある場合と、`lambda` \"indicator\" ではどの順序でも、R の座標は rStats.js と一致します。rStats.js は順序によらず能動カテゴリの列を使います。experiments/w147/w3/30-mjca-supcol.R。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the same data with the supplementary variables last give rStats.js's coordinates; the misplaced ones are reproduced from the first J columns of the Burt rows"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/30-mjca-supcol.txt",
+        "test/fuzz1351-multivariate-ca.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:output"
+        ]
+      }
+    },
+    {
       "id": "D0705",
       "kind": "item",
       "section": {
