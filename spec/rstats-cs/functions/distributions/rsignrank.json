@@ -23,17 +23,16 @@
             "tsType": "number",
             "description": "Number of values to generate.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",

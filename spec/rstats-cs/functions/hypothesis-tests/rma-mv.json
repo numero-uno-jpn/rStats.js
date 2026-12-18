@@ -234,18 +234,29 @@
                 "description": "How the matrices in `R` are scaled: \"cor\" (default; to correlations, as cov2cor), \"none\", \"cor0\" (to correlations,\nthen (R - min R) / (1 - min R)) or \"cov0\" (R - min R); also 0 to 3 in this order after \"none\", or true (\"cor\")\nand false (\"none\").",
                 "conditional": "R != null",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"cor\" or value == \"none\" or value == \"cor0\" or value == \"cov0\" or value == 0 or value == 1 or value == 2 or value == 3 or value == true or value == false",
+                    "message": "options.Rscale must be one of \"cor\", \"none\", \"cor0\", \"cov0\", 0, 1, 2, 3, true, false",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sparse",
@@ -327,7 +338,9 @@
                 "description": "Degrees of freedom of the t tests: \"residual\" (k - p, default), \"contain\", or one number per coefficient (a single number is used for every coefficient, as metafor).",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "conditional": "test == \"t\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -335,10 +348,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "level",

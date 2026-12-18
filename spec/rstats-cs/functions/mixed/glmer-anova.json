@@ -41,17 +41,17 @@
             "required": false,
             "tsType": "GlmerAnovaOptions | undefined",
             "description": "For one fit none; for several `refit` and `names` (see {@link LmerCompareOptions}).",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmerResult, options?: GlmerAnovaOptions): GlmerAnovaTable",

@@ -174,18 +174,51 @@
                 "description": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 3",
+                    "message": "options.optlevel must be >= 0 and <= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.optlevel must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 0 or value == 1 or value == 2 or value == 3",
+                    "message": "options.optlevel must be one of 0, 1, 2, 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "smMethod",
@@ -222,18 +255,30 @@
                 "default": 0,
                 "description": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"supsmu\"",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 10",
+                    "message": "options.bass must be >= 0 and <= 10",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "span",
@@ -243,18 +288,30 @@
                 "default": 0,
                 "description": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"supsmu\"",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.span must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "df",
@@ -265,7 +322,9 @@
                 "description": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"spline\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -273,10 +332,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "gcvpen",
@@ -287,7 +343,9 @@
                 "description": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"gcvspline\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -295,10 +353,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "weights",
@@ -496,18 +551,51 @@
                 "description": "How thoroughly the terms are refitted: 0 (not), 1 (the ridge functions and coefficients), 2 (default) or 3 (also the directions).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 3",
+                    "message": "options.optlevel must be >= 0 and <= 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.optlevel must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 0 or value == 1 or value == 2 or value == 3",
+                    "message": "options.optlevel must be one of 0, 1, 2, 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "smMethod",
@@ -544,18 +632,30 @@
                 "default": 0,
                 "description": "supsmu's bass (0 to 10; outside that range 0, as R). Default `0`.",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"supsmu\"",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0 and value <= 10",
+                    "message": "options.bass must be >= 0 and <= 10",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "span",
@@ -565,18 +665,30 @@
                 "default": 0,
                 "description": "supsmu's span: 0 (default) for its cross-validation, or a value up to 1 (larger values 1, as R).",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"supsmu\"",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.span must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "df",
@@ -587,7 +699,9 @@
                 "description": "The equivalent degrees of freedom of each ridge function for \"spline\". Default `5`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"spline\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -595,10 +709,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "gcvpen",
@@ -609,7 +720,9 @@
                 "description": "The penalty of each degree of freedom in GCV for \"gcvspline\". Default `1`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "smMethod == \"gcvspline\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -617,10 +730,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "weights",

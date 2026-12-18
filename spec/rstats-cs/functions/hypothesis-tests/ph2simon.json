@@ -23,17 +23,28 @@
             "tsType": "number",
             "description": "Unacceptable response rate.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "pu must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "pa",
@@ -43,17 +54,28 @@
             "tsType": "number",
             "description": "Desirable response rate.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "pa must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "ep1",
@@ -63,17 +85,28 @@
             "tsType": "number",
             "description": "Maximum type-I error at pu.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "ep1 must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "ep2",
@@ -83,17 +116,28 @@
             "tsType": "number",
             "description": "Maximum type-II error at pa.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 1",
+                "message": "ep2 must be >= 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -113,18 +157,40 @@
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "default": 100,
                 "description": "Maximum total sample size considered; default `100`, maximum `1000`.",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 1000",
+                    "message": "options.nmax must be >= 1 and <= 1000",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.nmax must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               }
             ],
             "provenance": {

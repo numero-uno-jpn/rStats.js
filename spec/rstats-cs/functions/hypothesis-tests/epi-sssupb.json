@@ -132,17 +132,16 @@
                 "description": "Target power; null/omitted when solving for power.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "r",
@@ -153,18 +152,17 @@
                 "description": "Treatment/control allocation ratio. Default 1.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "type",
@@ -175,18 +173,29 @@
                 "description": "Equivalence or equality. Default \"equivalence\".",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"equivalence\" or value == \"equality\"",
+                    "message": "options.type must be one of \"equivalence\", \"equality\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "nfractional",
@@ -227,18 +236,17 @@
                 "description": "Significance level. Default 0.05.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "sidedTest",

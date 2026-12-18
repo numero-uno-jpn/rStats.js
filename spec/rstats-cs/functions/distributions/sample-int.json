@@ -23,17 +23,28 @@
             "tsType": "number",
             "description": "Number of candidates: a non-negative number up to 4.5e15 (2^52, as R); below 2^31 with `prob`, and for\nsampling without replacement more than n / 2 of them.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0 and value <= 4500000000000000",
+                "message": "n must be >= 0 and <= 4500000000000000",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",
@@ -52,17 +63,28 @@
                 "description": "Number of items to draw (truncated, as R; below 2^31 with `prob`). Default: the number of candidates (a random\npermutation).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 0",
+                    "message": "options.size must be >= 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "replace",

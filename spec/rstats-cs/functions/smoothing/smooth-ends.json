@@ -43,7 +43,32 @@
             "default": 3,
             "llmModel": "anthropic/claude-haiku-5.5",
             "description": "Largest odd window used for smoothing the ends.",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1",
+                "message": "k must be >= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "k must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "default": "typescript",
               "description": "tsdoc",
               "id": "typescript",
@@ -51,10 +76,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: readonly number[], k?: number): number[]",

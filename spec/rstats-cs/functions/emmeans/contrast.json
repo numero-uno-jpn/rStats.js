@@ -134,7 +134,9 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "conditional": "method == \"trt.vs.ctrl\" or method == \"trt.vs.ctrl1\" or method == \"trt.vs.ctrlk\" or method == \"dunnett\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -142,10 +144,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "reverse",

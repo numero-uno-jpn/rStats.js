@@ -175,17 +175,28 @@
                 "description": "A contrast per factor predictor (default `\"contr.treatment\"`).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "enum",
+                    "expression": "value == \"contr.helmert\" or value == \"contr.sum\" or value == \"contr.treatment\"",
+                    "message": "options.contrasts must be one of \"contr.helmert\", \"contr.sum\", \"contr.treatment\"",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "maxit",

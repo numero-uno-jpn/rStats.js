@@ -30,8 +30,33 @@
             "notes": [
               "Semantic evidence: The 2 × 2 table of counts (an array of two rows)."
             ],
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "table must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "table must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
               "acceptedScales": "llm",
+              "constraints": "llm",
               "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
@@ -39,10 +64,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",

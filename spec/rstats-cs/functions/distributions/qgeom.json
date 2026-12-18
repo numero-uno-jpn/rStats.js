@@ -42,17 +42,28 @@
             "tsType": "number",
             "description": "- Probability of success on each trial.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value > 0 and value <= 1",
+                "message": "prob must be > 0 and <= 1",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",

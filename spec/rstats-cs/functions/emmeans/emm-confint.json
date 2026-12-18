@@ -165,17 +165,16 @@
                 "description": "The error SD σ of the bias adjustment, one value or one per row (recycled).",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "type == \"response\" and biasAdjust == true",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "biasAdjust",

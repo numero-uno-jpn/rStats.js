@@ -30,8 +30,22 @@
             "notes": [
               "Semantic evidence: The K strata, each an I x J table of counts as an array of rows (all of the same shape; I, J >= 2,\nK >= 2 for the asymptotic test)."
             ],
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 0",
+                "message": "strata must be >= 0",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
               "acceptedScales": "llm",
+              "constraints": "llm",
               "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
@@ -39,10 +53,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",

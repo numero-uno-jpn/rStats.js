@@ -22,17 +22,17 @@
             "required": true,
             "tsType": "string",
             "description": "The original English warning.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "locale",
@@ -41,17 +41,17 @@
             "required": false,
             "tsType": "FormatLocale | undefined",
             "description": "The locale whose translation is requested. Defaults to English.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           }
         ],
         "tsSignature": "(message: string, locale?: FormatLocale): string",
@@ -65,14 +65,18 @@
   },
   "semantics": {
     "summary": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
-    "details": [],
+    "details": [
+      "The function translates a whole warning sentence that exists in the built-in catalogue; it does not translate fragments of a sentence.",
+      "A message that is not in the catalogue is returned exactly as given, so the call never fails for unknown text.",
+      "When locale is omitted, the English text is used.",
+      "The locale argument is checked for unknown keys against the known translateWarning keys before translation.",
+      "Usage is described in chapter 12 of the analysis guide (docs/guide/12-printing-results.md)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "details": "scaffold",
+      "details": "llm",
       "summary": "tsdoc"
-    },
-    "pending": [
-      "details"
-    ]
+    }
   },
   "result": {
     "type": "string",
@@ -83,24 +87,86 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the locale object contains a key that translateWarning does not know",
+        "message": "unknown option 'bogus' for translateWarning",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Some warning text",
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
-    "controls": [],
+    "controls": [
+      {
+        "argument": "message",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Warning text",
+        "help": "The original English warning.",
+        "localized": {
+          "ja": {
+            "label": "警告文",
+            "help": "元の英語の警告文。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "locale",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Locale",
+        "help": "The locale whose translation is requested. Defaults to English.",
+        "localized": {
+          "ja": {
+            "label": "翻訳先の言語",
+            "help": "翻訳先の言語。省略時は英語です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "controls": "scaffold"
-    },
-    "pending": [
-      "controls"
-    ]
+      "controls": "llm"
+    }
   },
   "implementations": {
     "typescript": {

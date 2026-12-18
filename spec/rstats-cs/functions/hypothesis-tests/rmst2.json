@@ -72,8 +72,10 @@
             "notes": [
               "Semantic evidence: The event indicator, coded as R's `Surv()` reads it within each arm: 0/1 (1 an event), 1/2 (2 an event;\nthe coding when the arm's largest value is 2) or true/false (true an event). Values no coding defines are omitted\nwith a warning (as survRM2). The default tau reads the events with the same coding…"
             ],
+            "constraints": [],
             "provenance": {
               "acceptedScales": "llm",
+              "constraints": "llm",
               "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
@@ -81,10 +83,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "arm",
@@ -120,17 +119,28 @@
                 "description": "Restriction time. Defaults to the largest follow-up time allowed by both arms.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.tau must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "covariates",

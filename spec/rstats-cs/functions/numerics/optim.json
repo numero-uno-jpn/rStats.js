@@ -119,7 +119,9 @@
                 "description": "Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`.",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "conditional": "method == \"L-BFGS-B\" or method == \"Brent\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -127,10 +129,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "upper",
@@ -141,7 +140,9 @@
                 "description": "Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`.",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "conditional": "method == \"L-BFGS-B\" or method == \"Brent\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -149,10 +150,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "hessian",

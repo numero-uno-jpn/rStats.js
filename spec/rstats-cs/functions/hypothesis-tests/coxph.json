@@ -743,19 +743,20 @@
                 "notes": [
                   "Semantic evidence: Subject identifiers (R's `id`; 1.46.0): an array parallel to the rows of `data`, or the name of a column. As the\noption `id` of the matrix form: the rows with a missing id are dropped (an error with `…"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedScales": "llm",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "dataRole": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "contrasts",

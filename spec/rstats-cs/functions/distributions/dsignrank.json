@@ -128,16 +128,32 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "n is so large that the required signed rank table cannot be allocated",
+        "message": "allocated",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            1000000000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
     "controls": [

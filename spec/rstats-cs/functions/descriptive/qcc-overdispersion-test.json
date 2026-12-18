@@ -241,16 +241,38 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "options.size is undefined, so the sample sizes needed for the binomial test are missing",
+        "message": "size must be given for binomial data",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            [
+              5,
+              3,
+              8
+            ],
+            {
+              "type": "binomial"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
     "controls": [

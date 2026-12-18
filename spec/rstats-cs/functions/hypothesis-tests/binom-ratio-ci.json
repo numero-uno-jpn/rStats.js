@@ -81,8 +81,33 @@
             "notes": [
               "Semantic evidence: Trials in group 1."
             ],
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1 and value <= 9007199254740992",
+                "message": "n1 must be >= 1 and <= 9007199254740992",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n1 must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
               "acceptedScales": "llm",
+              "constraints": "llm",
               "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
@@ -90,10 +115,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "x2",
@@ -161,8 +183,33 @@
             "notes": [
               "Semantic evidence: Trials in group 2."
             ],
+            "constraints": [
+              {
+                "kind": "range",
+                "expression": "value >= 1 and value <= 9007199254740992",
+                "message": "n2 must be >= 1 and <= 9007199254740992",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              },
+              {
+                "kind": "domain",
+                "expression": "isInteger(value)",
+                "message": "n2 must be an integer",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
               "acceptedScales": "llm",
+              "constraints": "llm",
               "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
@@ -170,10 +217,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",

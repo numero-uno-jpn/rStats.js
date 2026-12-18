@@ -50,8 +50,22 @@
             "notes": [
               "Semantic evidence: The event indicator. Right and left censoring: coded as R's `Surv()` reads it, 0/1 (1 an event), 1/2 (2 an\nevent; the coding when the largest value is 2) or true/false (true an event), any other value an error; with\n`levels.event`, any two values. Interval data: 0 = right, 1 = exact, 2 = left, 3 = i…"
             ],
+            "constraints": [
+              {
+                "kind": "enum",
+                "expression": "value == 0 or value == 1 or value == 2 or value == 3 or value == true or value == false",
+                "message": "event must be one of 0, 1, 2, 3, true, false",
+                "provenance": {
+                  "expression": "llm",
+                  "kind": "llm",
+                  "message": "llm"
+                },
+                "llmModel": "anthropic/claude-haiku-5.5"
+              }
+            ],
             "provenance": {
               "acceptedScales": "llm",
+              "constraints": "llm",
               "dataRole": "llm",
               "description": "tsdoc",
               "id": "typescript",
@@ -59,10 +73,7 @@
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "x",

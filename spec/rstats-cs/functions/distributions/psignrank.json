@@ -149,16 +149,54 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option name in the options object is not one of the known keys (lowerTail, logP)",
+        "message": "unknown option 'foo' for psignrank",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            10,
+            10,
+            {
+              "lowerTail": true,
+              "foo": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "n is so large that the required table cannot be allocated",
+        "message": "",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            10,
+            1000000000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
     "controls": [

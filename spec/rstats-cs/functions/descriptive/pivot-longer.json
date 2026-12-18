@@ -147,17 +147,16 @@
                 "description": "Functions applied to the parts, by `namesTo` column (the part as a string; missing parts stay missing). Own\nproperties only: a `namesTo` column named toString has no transform unless one is given. The transform of\n`\".value\"` gives the names of the value columns, and must return strings.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "always",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "valuesTo",
@@ -168,7 +167,9 @@
                 "description": "The name of the value column (without `\".value\"` in `namesTo`). Default `\"value\"`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "always",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -176,10 +177,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "valuesDropNa",
@@ -190,7 +188,9 @@
                 "description": "Drop the rows where every value column is missing. Default `false`.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "always",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -198,10 +198,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "colsVary",
@@ -216,8 +213,10 @@
                 ],
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "always",
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -225,10 +224,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "onWarning",
@@ -238,17 +234,16 @@
                 "description": "Called with each of tidyr's warnings, once per distinct warning, in order. Default: the warnings go to the handler\nof {@link setWarningHandler } (none by default).",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "always",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               }
             ],
             "provenance": {

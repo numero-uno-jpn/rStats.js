@@ -195,16 +195,57 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "a diagonal element of R used in back-substitution is exactly zero, which can occur when the decomposition was computed with lapack: true and a used column is exactly zero (the call below is a plausible trigger, not verified)",
+        "message": "exact singularity in qrCoef",
+        "kind": "Error",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "qr",
+              "args": [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                {
+                  "lapack": true
+                }
+              ]
+            },
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
     "controls": [

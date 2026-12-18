@@ -42,17 +42,16 @@
             "tsType": "number",
             "description": "- Size of the first sample.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "n",
@@ -62,17 +61,16 @@
             "tsType": "number",
             "description": "- Size of the second sample.",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "constraints": [],
             "provenance": {
+              "constraints": "llm",
               "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "constraints"
-            ]
+            }
           },
           {
             "id": "options",

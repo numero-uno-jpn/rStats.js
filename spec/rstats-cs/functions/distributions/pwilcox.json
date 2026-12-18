@@ -168,16 +168,77 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "an option key other than lowerTail or logP is passed",
+        "message": "unknown option 'bogus' for pwilcox",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            4,
+            6,
+            {
+              "bogus": true
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "lowerTail or logP is given as null",
+        "message": "null",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            5,
+            4,
+            6,
+            {
+              "lowerTail": null
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "m and n are so large that the required table cannot be allocated or would take more than 2^29 steps to build",
+        "message": "pwilcox",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            5,
+            5000,
+            5000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -213,17 +213,18 @@
                 "required": false,
                 "tsType": "readonly string[]",
                 "description": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "methodTau",
@@ -1886,6 +1887,28 @@
           "ja": {
             "label": "異質性統計量の水準",
             "help": "異質性の統計量 (tau2、tau、H、I2) の区間の信頼水準です (既定は 0.95。`level` の値にはかかわりません。meta の level.hetstat と同じです。1.27.0 より前は `level` に従いました)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.studlab",
+        "widget": "array-input",
+        "order": 15,
+        "label": "Study labels",
+        "help": "Optional study labels, one non-empty string per input study. Duplicate labels are allowed.",
+        "localized": {
+          "ja": {
+            "label": "研究ラベル",
+            "help": "研究ごとのラベルです。入力した研究ごとに 1 つの空でない文字列を指定します。重複を許します。"
           }
         },
         "provenance": {

@@ -121,7 +121,9 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "conditional": "x == \"best\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -129,10 +131,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               }
             ],
             "provenance": {

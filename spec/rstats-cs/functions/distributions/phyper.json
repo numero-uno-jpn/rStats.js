@@ -187,16 +187,34 @@
     }
   },
   "errors": {
-    "conditions": [],
+    "conditions": [
+      {
+        "when": "the number of terms needed by the summation (about the range of white-ball counts up to q) exceeds 2^26, for example with very large m, n and k",
+        "message": "at most 2^26",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            1000000000,
+            1000000000,
+            1000000000,
+            1000000000
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
     "warnings": [],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions"
-    ]
+    }
   },
   "interface": {
     "controls": [

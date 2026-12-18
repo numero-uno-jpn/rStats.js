@@ -177,8 +177,10 @@
                 "notes": [
                   "Semantic evidence: Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
                 ],
+                "conditional": "weighting == \"cox\" or weighting == \"aalen\"",
                 "provenance": {
                   "acceptedScales": "llm",
+                  "conditional": "llm",
                   "constraints": "llm",
                   "dataRole": "llm",
                   "description": "tsdoc",
@@ -186,10 +188,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "iid",
@@ -200,7 +199,9 @@
                 "description": "Compute the iid representation and the standard errors (marginal weights only). Default false.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "weighting == \"marginal\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -208,10 +209,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "roc",

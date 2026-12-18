@@ -184,33 +184,37 @@
                   "always",
                   "never"
                 ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional",
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "backtransf",
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints",
                   "description"
                 ]
               }
@@ -577,6 +581,89 @@
         "provenance": {
           "argument": "scaffold",
           "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exponentiate",
+        "widget": "select",
+        "order": 7,
+        "label": "Effect scale",
+        "help": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+        "localized": {
+          "ja": {
+            "label": "効果尺度",
+            "help": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "auto",
+            "help": "Exponentiate known ratio measures only.",
+            "localized": {
+              "ja": {
+                "help": "既知の比率尺度のみ指数変換する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "always",
+            "help": "Exponentiate all TE and CI values.",
+            "localized": {
+              "ja": {
+                "help": "すべての TE と CI を指数変換する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "never",
+            "help": "Keep the original effect scale.",
+            "localized": {
+              "ja": {
+                "help": "元の効果尺度を維持する"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.backtransf",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Back-transform",
+        "localized": {
+          "ja": {
+            "label": "逆変換"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
           "label": "llm",
           "localized": "llm",
           "order": "scaffold",

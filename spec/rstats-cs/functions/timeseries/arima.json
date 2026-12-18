@@ -170,7 +170,9 @@
                 "description": "Include a mean (ignored when differenced). Default true.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "always",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -178,10 +180,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "transformPars",

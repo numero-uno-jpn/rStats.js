@@ -153,3 +153,16 @@
   結果の欄 587 → 0 (5429 欄)、形の検査 84 → 1、保留の既定値 0、"omit" の誤読 0。c1 の TSDoc とあわせて、説明の保留は引数 2・選択肢 3・overload 7 だけ。
   **残りの保留:** llm-fill が扱う欄 (制約 281・表示の条件 56・エラーの条件 12・controls 2・details 2) と、llm-fill がまだ扱わない欄 (警告の when 3153・
   結果の欄の説明 112・警告の欄 86)。merge の後は tsc 0・spec:validate 通過。全体の試験は次のセッションで流す。
+
+## 2026-12-18 — セッション 88
+
+- merge の後の全体の試験 (Node 24、977e6817): 13602 件、失敗 0 (飛ばし 36)。llm-fill の分を入れた後も全体 13602 件・失敗 0。
+- W5 の llm-fill (ユーザーの了承、anthropic/claude-haiku-5.5、上限 $0.55): 判断の欄が保留の 188 関数、すべて ok・却下 0、**$0.1346**、236 秒。
+  答えは作業ツリーの外 ($CLAUDE_JOB_DIR/tmp/llmfill、--out-dir) に書かせて、試験の後で spec/rstats-cs/functions に写した。spec:validate 通過
+  (条件式 4861)。残った判断の欄は zTest の y.sigmaY の conditional 1 件 (データか選択肢を受ける引数は llm-fill が展開しない既知の限界)。
+  llm-fill がまだ扱わない欄 (警告の when 3153・結果の欄の説明 112・警告の欄 86) は残り。
+- W6: rstats-ui の言語のファイルはすでに言語ごと・分野ごと (locales/<言語>/<分野>.json) なので、「分け方の判断」は済みとして外した。
+  ChatGPT (1 会話) に W6 を依頼: rstats-ui のブランチ chatgpt/ui-030 (9bdaa8c、chatgpt/ui-147 の上)、指示書
+  experiments/ui-147/chatgpt-brief-030.ja.md (rstats-ui の側)、依頼文 experiments/w147/request-ui-030.ja.md。T1 サンプルの結果の表を 8 言語に
+  (1.47.0 で警告が訳される)、T2 README の節、T3 記録のない 109 関数の既定値を明示した呼び出し (calls-extra.json) で「既定値を渡さない規則」を確かめる、
+  T4 CHANGELOG。
