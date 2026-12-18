@@ -102,3 +102,14 @@ The `pseudomedian` entry was previously circular ("the median or pseudomedian, d
 The glossary now states that the pseudomedian is the median of the Walsh averages for one-sample or paired signed-rank inference. It notes that this coincides with the population median under a symmetric location model, but is not generally interchangeable with the ordinary sample median.
 
 No locale strings or runtime source changed.
+
+
+## Variance ratio, scale ratio, and location shift orientation
+
+The following definitions now identify the first/second sample order and the parameter being compared:
+
+- **Variance ratio (`varianceRatio`)**: sample variance of x divided by sample variance of y. `src/htest/varTest.ts` documents and computes the F statistic from `(s_x² / s_y²) / ratio`; the estimate is `s_x² / s_y²`, and the numerator/denominator degrees of freedom correspond to x and y. Reversing the sample order takes the reciprocal.
+- **Scale ratio (`scaleRatio`)**: scale(x) divided by scale(y) in the Ansari-Bradley interval/estimate. `src/htest/ansariTest.ts` explicitly evaluates the test statistic for `x / s` against y, with null ratio 1. Reversing the sample order takes the reciprocal.
+- **Location shift (`locationShift`)**: a signed shift of the first distribution relative to the second under a location-shift model. `src/htest/wilcoxTest.ts` shifts x by subtracting the candidate d before comparing it with y. The definition explicitly avoids equating this parameter with a difference in arithmetic means and states the location-shift assumption.
+
+No locale strings or runtime source changed.
