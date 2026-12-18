@@ -8648,3 +8648,33 @@ references:
       DOI: "https://doi.org/10.1080/01621459.1972.10481232"
     note_ja: |
       <p>Shapiro–Francia W' 正規性検定を提案した原著。正規順序統計量の期待値に基づく係数と、順序標本との相関を用いる統計量の理論的根拠。src/htest/normalityTests.ts の sfTest に直接対応する。</p>
+
+  bakeman2005:
+    type: article
+    authors: [Bakeman R]
+    year: 2005
+    title: "Recommended Effect Size Statistics for Repeated Measures Designs"
+    journal: "Behavior Research Methods"
+    volume: 37
+    issue: 3
+    pages: "379-384"
+    doi: "10.3758/BF03192707"
+    pmid: 16405133
+    links:
+      DOI: "https://doi.org/10.3758/BF03192707"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16405133/"
+    note_ja: |
+      <p>反復測定を含む ANOVA の効果量として generalized eta-squared を推奨し、partial eta-squared との違いと設計間比較可能性を説明した論文。src/models/aovEz.ts の既定効果量 ges の選択根拠。</p>
+
+  maxwell_delaney2004_book:
+    type: book
+    authors: [Maxwell SE, Delaney HD]
+    year: 2004
+    title: "Designing Experiments and Analyzing Data: A Model Comparison Perspective"
+    edition: 2
+    publisher: "Psychology Press"
+    isbn: "0-8058-3718-3"
+    links:
+      Google Books: "https://books.google.com/books?id=gKZbD3lL88AC"
+    note_ja: |
+      <p>実験計画と線形モデル比較の専門書。第 11–15 章で一要因・多要因の反復測定、混合デザイン、within-subjects 要因を扱う。src/htest/aov.ts と src/models/aovEz.ts・anovaSequential.ts の反復測定 ANOVA と Error() strata の理論的背景。</p>

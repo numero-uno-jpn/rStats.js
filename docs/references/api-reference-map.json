@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 686,
-    "needsMethodReview": 147,
+    "linked": 691,
+    "needsMethodReview": 142,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4567,9 +4567,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/anova-upper.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "Type II and Type III partial-F tests for linear-model terms as implemented by car::Anova; scope is the model-comparison approach, not every contrast option"
+        }
+      ],
+      "evidence": [
+        "src/models/carAnova.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.anova",
@@ -4577,9 +4585,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "Sequential sums of squares and F tests for linear models, plus nested-model comparisons; the function's QR implementation is not attributed to the textbook"
+        }
+      ],
+      "evidence": [
+        "src/models/anovaSequential.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ansari-test",
@@ -4606,9 +4622,37 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/aov-ez.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "maxwell_delaney2004_book",
+          "role": "theoretical-background",
+          "appliesTo": "Univariate repeated-measures, between-subjects and mixed ANOVA design and model comparisons (chapters 11–15)"
+        },
+        {
+          "id": "mauchly1940",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Mauchly's test of sphericity for repeated-measures covariance"
+        },
+        {
+          "id": "greenhouse1959",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Greenhouse–Geisser epsilon and degrees-of-freedom correction"
+        },
+        {
+          "id": "huynh1976",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Huynh–Feldt epsilon estimator and degrees-of-freedom correction"
+        },
+        {
+          "id": "bakeman2005",
+          "role": "theoretical-background",
+          "appliesTo": "Generalized eta-squared (ges) as an effect size comparable across between- and within-subject designs"
+        }
+      ],
+      "evidence": [
+        "src/models/aovEz.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.aov-summary",
@@ -4616,9 +4660,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/aov-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "maxwell_delaney2004_book",
+          "role": "theoretical-background",
+          "appliesTo": "ANOVA summaries for repeated-measures fits with Error() strata and their within-subject error terms (chapters 11–15)"
+        }
+      ],
+      "evidence": [
+        "src/models/anovaSequential.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.aov",
@@ -4626,9 +4678,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/aov.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "One-way and factorial ANOVA as linear models; formula fits with Error() strata are separately supported by Maxwell & Delaney (2004)"
+        }
+      ],
+      "evidence": [
+        "src/htest/aov.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.auc",

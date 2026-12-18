@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 537,
-    "withDOI": 414,
-    "withPMID": 89,
-    "withISBN": 64,
-    "withJapaneseNotes": 537,
-    "linkedToApi": 434
+    "records": 539,
+    "withDOI": 415,
+    "withPMID": 90,
+    "withISBN": 65,
+    "withJapaneseNotes": 539,
+    "linkedToApi": 439
   },
   "records": [
     {
@@ -928,6 +928,49 @@
       ],
       "sourceFiles": [
         "src/smoothing/ksmooth.ts"
+      ]
+    },
+    {
+      "id": "bakeman2005",
+      "citationKey": "bakeman2005",
+      "type": "article",
+      "title": "Recommended Effect Size Statistics for Repeated Measures Designs",
+      "authors": [
+        "Bakeman R"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "Behavior Research Methods",
+        "volume": 37,
+        "issue": 3,
+        "pages": "379-384"
+      },
+      "identifiers": {
+        "DOI": "10.3758/BF03192707",
+        "PMID": "16405133"
+      },
+      "canonicalDOI": "https://doi.org/10.3758/BF03192707",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16405133/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3758/BF03192707"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16405133/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>反復測定を含む ANOVA の効果量として generalized eta-squared を推奨し、partial eta-squared との違いと設計間比較可能性を説明した論文。src/models/aovEz.ts の既定効果量 ges の選択根拠。</p>",
+      "apiFunctions": [
+        "aovEz"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/aovEz.ts"
       ]
     },
     {
@@ -6576,9 +6619,19 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>car パッケージの公式解説書。回帰診断・Type II/III ANOVA (car::Anova)・Box-Cox 変換などに使用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "Anova",
+        "anova",
+        "aov"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/carAnova.ts",
+        "src/models/anovaSequential.ts",
+        "src/htest/aov.ts"
+      ]
     },
     {
       "id": "freedman_diaconis1981",
@@ -7795,9 +7848,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Greenhouse-Geisser 補正の原著論文。</p>\n<p>反復測定 ANOVA で球面性の仮定が満たされない場合に\n自由度を補正するε係数 (Greenhouse-Geisser ε) を提案した。</p>\n<p>ε < 1 のとき自由度を下方修正することで\n第1種の過誤が膨張する問題を補正する。</p>\n<p>Mauchly 検定で球面性が棄却された場合の標準的な対処法として\nHuynh-Feldt 補正とともに広く使われている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "aovEz"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/aovEz.ts"
+      ]
     },
     {
       "id": "greenland_robins1985",
@@ -9527,9 +9586,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Huynh-Feldt 補正の原著論文。</p>\n<p>反復測定 ANOVA で球面性の仮定が満たされない場合の\n自由度補正ε係数の推定改良版を提案した。</p>\n<p>Greenhouse-Geisser ε が真の ε を過小推定する傾向があることを示し、\nより偏りの少ない推定量を与えた。</p>\n<p>Greenhouse-Geisser 補正が保守的すぎる場合の代替として使われるが、\nε の推定値が 1 を超えることがあるため、実際には min(ε̂, 1) が使われる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "aovEz"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/aovEz.ts"
+      ]
     },
     {
       "id": "hyman1983",
@@ -13649,13 +13714,54 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Mauchly の球面性検定の原著論文。</p>\n<p>繰り返し測定データの共分散行列が球面性の仮定\n(各時点間の分散が等しく、各対の共分散も等しい) を満たすかどうかを\n検定する手法を提案した。</p>\n<p>反復測定 ANOVA の前提条件の確認として標準的に実施される検定であり、\n球面性が棄却された場合は Greenhouse-Geisser 補正または Huynh-Feldt 補正を使用する。</p>",
       "apiFunctions": [
-        "mauchlyTest"
+        "mauchlyTest",
+        "aovEz"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/mauchly.ts"
+        "src/models/mauchly.ts",
+        "src/models/aovEz.ts"
+      ]
+    },
+    {
+      "id": "maxwell_delaney2004_book",
+      "citationKey": "maxwell_delaney2004_book",
+      "type": "book",
+      "title": "Designing Experiments and Analyzing Data: A Model Comparison Perspective",
+      "authors": [
+        "Maxwell SE",
+        "Delaney HD"
+      ],
+      "year": 2004,
+      "publication": {
+        "publisher": "Psychology Press",
+        "edition": 2
+      },
+      "identifiers": {
+        "ISBN": "0-8058-3718-3"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=gKZbD3lL88AC"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>実験計画と線形モデル比較の専門書。第 11–15 章で一要因・多要因の反復測定、混合デザイン、within-subjects 要因を扱う。src/htest/aov.ts と src/models/aovEz.ts・anovaSequential.ts の反復測定 ANOVA と Error() strata の理論的背景。</p>",
+      "apiFunctions": [
+        "aov",
+        "aovSummary",
+        "aovEz"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/aov.ts",
+        "src/models/anovaSequential.ts",
+        "src/models/aovEz.ts"
       ]
     },
     {
