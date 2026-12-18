@@ -1865,3 +1865,7 @@ Corrected a stale count typo in `PROCEDURE.md`: the label concepts are 82 (63 ex
 Attempted to obtain a real checkout for executable validation, but the execution environment cannot resolve GitHub (network/DNS unavailable), and the archive download route was not accessible. Consequently `validate.mjs`, TypeScript, and project tests remain unexecuted; no passing status is claimed. This limitation does not invalidate the JSON parse and custom structural recount above, but it prevents claiming repository-level executable validation.
 
 The branch comparison against `chatgpt/w147-c1` reports 632 commits ahead / 3 behind, with merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. The compared file set consists only of the glossary/documentation and experiment files in this branch; no runtime source, locale dictionary, API translation JSON, generated file, or test file appears in the cumulative diff.
+
+### Test statistic and sample-moment definitions
+
+Refined `statistic` and `estimate` using `src/htest/types.ts`: the former is the observed value of the test statistic, separate from its name, null-distribution parameters, estimate, and p-value; the latter is the reported parameter quantity, distinct from the estimator rule. Inspected `src/descriptive/moments.ts` and made `skewness`/`kurtosis` definitions estimator-specific, including e1071 type 3 defaults and types 1/2 alternatives. Preserved the explicit excess-kurtosis convention. No locale strings or runtime files changed.
