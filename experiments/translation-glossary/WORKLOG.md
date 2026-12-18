@@ -1430,3 +1430,10 @@ Reviewed the Wilcoxon/Mann-Whitney paths and their use in `wilcox_TOST`.
 - `rankBiserialCorrelation` now covers the implementation's independent-sample Mann-Whitney U form and the one-sample/paired signed-rank form, including sign conventions and its relationship to the Brunner-Munzel relative effect.
 
 The audit cites `src/htest/wilcoxTest.ts` and `src/htest/tostExtra.ts`. No locale translations or runtime code changed.
+
+
+## 2026-12-19 — Final contrast and validator-gap checks in this batch
+
+- Clarified `differenceInProportions` as an ordered signed contrast, ordinarily first-group proportion minus second-group proportion, and distinguished it from risk/odds ratios and one-sample estimates.
+- Added the exact static-inspection gaps in the current `validate.mjs` to `SOURCE-METADATA-AUDIT.md`: optional primary translation paths, unchecked source path/kind/displayText relationships, non-exact translation key sets, missing duplicate-key/overlap checks, unvalidated review status, and no protected-token comparison for glossary translations.
+- The validator remains unchanged and unexecuted pending a real checkout. These are documented hardening candidates, not reported test failures.
