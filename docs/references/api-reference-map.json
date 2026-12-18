@@ -8338,7 +8338,7 @@
         {
           "id": "mcnemar1947",
           "role": "algorithm-or-method-source",
-          "appliesTo": "McNemar's paired-binary discordance test and the conditional binomial setup for the discordant pairs"
+          "appliesTo": "Original paired-binary discordance test and its large-sample chi-square statistic; this citation does not establish the exact conditional variant"
         },
         {
           "id": "fagerland2013",
@@ -9380,12 +9380,12 @@
         {
           "id": "mcnemar1947",
           "role": "algorithm-or-method-source",
-          "appliesTo": "McNemar's paired-binary discordance test and the conditional binomial setup for the discordant pairs"
+          "appliesTo": "Original paired-binary discordance test and its large-sample chi-square statistic; this citation does not establish the exact conditional variant"
         },
         {
           "id": "fagerland2013",
           "role": "theoretical-background",
-          "appliesTo": "Exact conditional McNemar test and its discreteness; this citation supports tsmethod='central' only, not the minlike or blaker options"
+          "appliesTo": "Exact conditional McNemar test underlying the exhaustive sample-size search; this citation supports tsmethod='central' only, not the minlike or blaker options. The sample-size search is an implementation wrapper, not a published closed-form formula"
         }
       ],
       "evidence": [
