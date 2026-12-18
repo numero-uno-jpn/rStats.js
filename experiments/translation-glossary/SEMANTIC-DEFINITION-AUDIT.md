@@ -246,3 +246,8 @@ The existing translations for `FormatLocale.labels.freq` duplicate the count-sen
 ## Meta-analysis study labels versus study counts
 
 The `studlab` property is an array of study labels/identifiers attached to meta-analysis results. `src/meta/studlab.ts` validates a non-empty string for each study/contrast record and intentionally permits duplicate labels; in network meta-analysis, repeated labels group contrasts from the same multi-arm study. The English property label is simply “studies”, which can be mistaken for a count. A separate `studyLabels` concept now records the actual field meaning. The legacy label key `k.all` also displays as “studies”, but no active built-in producer was identified and it remains unselected.
+
+
+## Fixed effects in mixed models
+
+The `fixef` property in `src/models/lmer.ts` and `src/models/glmer.ts` contains the estimated fixed-effect coefficients (β). Related properties are `fixefNames` (names of fixed-effect design-matrix columns) and `coefTable` (the coefficient table). The glossary now records the fixed-effects concept separately from random-effects variance/correlation parameters (`varCorr`) and group-level conditional modes (`ranef`).
