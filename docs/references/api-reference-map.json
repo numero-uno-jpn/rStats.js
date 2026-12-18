@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 544,
-    "needsMethodReview": 289,
+    "linked": 545,
+    "needsMethodReview": 288,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -6982,9 +6982,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/oneway-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "welch1951",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Welch one-way ANOVA when equal population variances are not assumed"
+        },
+        {
+          "id": "fisher1924_fdistribution",
+          "role": "theoretical-background",
+          "appliesTo": "F-distribution used by the equal-variance one-way ANOVA branch"
+        }
+      ],
+      "evidence": [
+        "src/htest/onewayTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.p-weighted-chisq",
