@@ -74,3 +74,6 @@ A cross-locale terminology warning is recorded for network meta-analysis: `treat
 
 
 The JSON is now schema version 2. It records the source kind and exact translation paths for identity-fallback labels and supports `sourceVariants` so alternate source phrases can share one concept without losing their exact locale strings. The validator checks both primary entries and variants.
+
+
+Four additional time-series terms are included: autoregressive spectrum, smoothed periodogram, raw periodogram, and forecasts from a named model. The spectral entries distinguish a model-based spectrum from smoothed and unsmoothed periodogram estimates.
