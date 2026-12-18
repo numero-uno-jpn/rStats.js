@@ -56,14 +56,14 @@ At the audited 1.46.0 snapshot:
 
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
-| `linked` | 534 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 299 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `linked` | 535 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
+| `needs-method-review` | 298 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
 | `not-statistical-method` | 90 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 534 linked functions carry 1,076 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 299 pending functions are not claimed to lack literature.
+The 535 linked functions carry 1,077 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 298 pending functions are not claimed to lack literature.
 
-The YAML source contains **469 unique record IDs** (152 imported plus 317 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 469 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,076 API-map links resolve. The index has 346 records with API backlinks, 363 DOI identifiers, 60 PMID identifiers and 50 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **469 unique record IDs** (152 imported plus 317 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 469 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,077 API-map links resolve. The index has 347 records with API backlinks, 363 DOI identifiers, 60 PMID identifiers and 50 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
