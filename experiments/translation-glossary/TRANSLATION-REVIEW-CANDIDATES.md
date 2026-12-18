@@ -211,3 +211,20 @@ These are established project strings, not independently reviewed replacements. 
 | ptBR | escala | Confirm the model-parameter/residual-spread sense is clear in context. |
 
 No replacement terms are proposed without locale-specific review. The surrounding model name and result context should make the intended sense clear; do not translate through another locale.
+
+
+### Median-unbiased odds-ratio method label — `median-unbiased estimate & mid-p exact CI`
+
+**Context:** This method label is emitted by `oddsRatio()` for a 2 × 2 table. It describes the median-unbiased conditional odds-ratio estimate and its mid-p exact confidence interval; it does not refer to a binomial-proportion estimate. The method selector itself does not repeat “odds ratio”, so the surrounding result context is important.
+
+| Locale | Current value |
+|---|---|
+| ja | 中央値不偏推定と mid-p の正確な信頼区間 |
+| fr | estimation médianement sans biais et IC exact mid-p |
+| de | median-unverzerrte Schätzung und exaktes mid-p-KI |
+| es | estimación mediana insesgada e IC exacto mid-p |
+| zhHans | 中位数无偏估计与 mid-p 精确置信区间 |
+| ko | 중앙값 불편추정과 mid-p 정확 신뢰구간 |
+| ptBR | estimativa medianamente não viesada e IC exato mid-p |
+
+No replacement strings are proposed. Review whether the surrounding odds-ratio result context is sufficiently clear in each locale; do not infer that this is a generic median-unbiased estimate or a binomial interval.
