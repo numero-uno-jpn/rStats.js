@@ -7835,3 +7835,38 @@ references:
       Publisher: "https://shop.elsevier.com/books/statistical-methods-in-laboratory-medicine/strike/978-0-7506-1345-3"
     note_ja: |
       <p>臨床検査法の比較、分析誤差、測定法間の回帰と標準誤差を扱う専門書。src/htest/mcreg.ts の分析法比較における解析的標準誤差の根拠。</p>
+
+
+  olejnik_algina2003:
+    type: article
+    authors: [Olejnik S, Algina J]
+    year: 2003
+    title: "Generalized Eta and Omega Squared Statistics: Measures of Effect Size for Some Common Research Designs"
+    journal: "Psychological Methods"
+    volume: 8
+    issue: 4
+    pages: "434-447"
+    doi: "10.1037/1082-989X.8.4.434"
+    pmid: "14664681"
+    links:
+      DOI: "https://doi.org/10.1037/1082-989X.8.4.434"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/14664681/"
+    note_ja: |
+      <p>研究デザインの違いを考慮した generalized eta squared と generalized omega squared の推定式を提示した論文。src/htest/effectSize.ts の ANOVA 効果量の根拠。</p>
+
+  lakens2013:
+    type: article
+    authors: [Lakens D]
+    year: 2013
+    title: "Calculating and Reporting Effect Sizes to Facilitate Cumulative Science: A Practical Primer for t-Tests and ANOVAs"
+    journal: "Frontiers in Psychology"
+    volume: 4
+    pages: "863"
+    doi: "10.3389/fpsyg.2013.00863"
+    pmid: "24324449"
+    links:
+      DOI: "https://doi.org/10.3389/fpsyg.2013.00863"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/24324449/"
+      Full text: "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00863/full"
+    note_ja: |
+      <p>t 検定と ANOVA における Cohen's d、Hedges' g、eta squared などの算出・報告方法を実践的に整理したレビュー。src/htest/effectSize.ts の効果量定義と解釈の根拠。</p>
