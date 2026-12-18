@@ -1549,3 +1549,6 @@ The glossary now contains 238 concepts: 72 labels (53 explicit English labels + 
 
 
 The glossary concept name for `differenceInPseudoMedian` was also changed to **Hodges-Lehmann location estimate** while preserving the exact source display text/key. The translation-review candidates now prefer the established local-language name for the Hodges-Lehmann estimator over wording that can imply subtracting two sample medians.
+
+
+The Japanese Hodges-Lehmann candidate was aligned with the existing `docs/ja/api-glossary.md` convention: keep the eponym in English and use 「Hodges-Lehmann 推定値」 rather than transliterating the name. The current runtime label remains unchanged.
