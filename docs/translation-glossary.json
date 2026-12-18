@@ -8789,7 +8789,7 @@
     },
     {
       "id": "medianUnbiasedMidPInterval",
-      "concept": "median-unbiased estimate & mid-p exact CI",
+      "concept": "median-unbiased odds-ratio estimate and mid-p exact confidence interval",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -8806,9 +8806,9 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A median-unbiased point estimate of a binomial proportion together with a mid-p exact confidence interval.",
-      "context": "Exact binomial proportion inference.",
-      "note": "The mid-p interval is less conservative than a conventional exact interval; do not describe it as having the same guaranteed coverage.",
+      "definition": "For a 2 × 2 table, the median-unbiased odds-ratio estimate is the noncentrality parameter ψ of Fisher's noncentral hypergeometric distribution for the (1, 1) cell, conditional on the table margins, at which the lower and upper mid-p tails are equal (each 1/2). The confidence interval is mid-p exact: its lower and upper limits solve the corresponding opposite-tail equations at α/2.",
+      "context": "The default `method: \"midp\"` of `oddsRatio()`. The estimate is the median-unbiased odds ratio; the interval is obtained from the mid-p tails of the conditional noncentral hypergeometric distribution. The result also reports separate mid-p, Fisher exact, and Pearson chi-squared p-values.",
+      "note": "This label describes a 2 × 2 table odds-ratio estimator and interval, not a binomial-proportion estimate. The mid-p two-sided p-value is twice the smaller one-sided mid-p tail; the Fisher exact p-value uses a separate probability-ordering rule.",
       "translations": {
         "en": "median-unbiased estimate & mid-p exact CI",
         "ja": "中央値不偏推定と mid-p の正確な信頼区間",
