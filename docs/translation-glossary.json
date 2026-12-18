@@ -6561,8 +6561,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test for treatment differences in a randomized complete-block design, accounting for block effects.",
-      "context": "Blocked or repeated-measures design.",
+      "definition": "A rank-based test of treatment effects in an unreplicated complete-block design. Within each block, observations are ranked across treatments; the blocks are also ranked by their within-block ranges, and those range ranks weight the treatment-rank deviations. The resulting statistic is an F statistic.",
+      "context": "The `quadeTest()` result. Rows are complete blocks/subjects and columns are treatments/conditions; incomplete rows are dropped. The F reference distribution has numerator df k − 1 and denominator df (b − 1)(k − 1), where k is the number of treatments and b the number of complete blocks.",
       "translations": {
         "en": "Quade test",
         "ja": "Quade 検定",
@@ -6573,7 +6573,8 @@
         "ko": "Quade 검정",
         "ptBR": "Teste de Quade"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "Unlike Friedman, Quade weights each block's within-block treatment ranks by the rank of that block's range. The statistic is F = (b − 1)B/(A − B), with A and B formed from the weighted rank deviations; this is not the Friedman chi-squared statistic."
     },
     {
       "id": "pageOrderedRankTest",
