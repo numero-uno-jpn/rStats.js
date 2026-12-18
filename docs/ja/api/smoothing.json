@@ -912,7 +912,7 @@
   "anovaLoess#@param fits": {
     "hash": "4b9753b7d118",
     "en": "Nested loess model fits of the same data to compare.",
-    "ja": ""
+    "ja": "比較する、同じデータに当てはめた入れ子の loess モデルです。"
   },
   "anovaLoess#@throws": {
     "hash": "66280eb601c6",
@@ -1007,12 +1007,12 @@
   "isoreg#@param x": {
     "hash": "eb7ac12e6365",
     "en": "Predictor values; when omitted, the positions 1 through n are used.",
-    "ja": ""
+    "ja": "予測変数の値です。省略した場合は 1 から n までの位置を使います。"
   },
   "isoreg#@param y": {
     "hash": "65dcebbd74aa",
     "en": "Response values to fit with a nondecreasing sequence; omitted to use `x` as the response.",
-    "ja": ""
+    "ja": "非減少の系列を当てはめる応答値です。省略した場合は `x` を応答として使います。"
   },
   "isoreg#@throws": {
     "hash": "10c8349b1ae5",
@@ -1032,17 +1032,17 @@
   "ksmooth#@param options": {
     "hash": "9669c922d458",
     "en": "Kernel type, bandwidth, and evaluation-grid settings.",
-    "ja": ""
+    "ja": "カーネルの種類、帯域幅、評価グリッドの設定です。"
   },
   "ksmooth#@param x": {
     "hash": "f60da406e3db",
     "en": "Predictor values of the observations to smooth.",
-    "ja": ""
+    "ja": "平滑化する観測値の予測変数です。"
   },
   "ksmooth#@param y": {
     "hash": "d2f1cd501b01",
     "en": "Response values corresponding to `x`.",
-    "ja": ""
+    "ja": "`x` に対応する応答値です。"
   },
   "ksmooth#@throws": {
     "hash": "ba2293d81346",
@@ -1127,17 +1127,17 @@
   "loessSmooth#@param options": {
     "hash": "47a88e9a1ce4",
     "en": "Loess span, degree, family, and number of evaluation points.",
-    "ja": ""
+    "ja": "loess のスパン、次数、family、評価点の数を指定します。"
   },
   "loessSmooth#@param x": {
     "hash": "b83b7404aee7",
     "en": "Predictor values of the observations.",
-    "ja": ""
+    "ja": "観測値の予測変数です。"
   },
   "loessSmooth#@param y": {
     "hash": "d2f1cd501b01",
     "en": "Response values corresponding to `x`.",
-    "ja": ""
+    "ja": "`x` に対応する応答値です。"
   },
   "loessSmooth#summary": {
     "hash": "f676e466c0e2",
@@ -1162,7 +1162,7 @@
   "nknotsSmspl#@param n": {
     "hash": "fd6bd79f3b75",
     "en": "Number of unique predictor values.",
-    "ja": ""
+    "ja": "予測変数の異なる値の数です。"
   },
   "nknotsSmspl#summary": {
     "hash": "c5c0734184f5",
@@ -1297,12 +1297,12 @@
   "pprPredict#@param fit": {
     "hash": "87bb73026373",
     "en": "Projection-pursuit regression fit returned by {@link ppr}.",
-    "ja": ""
+    "ja": "{@link ppr} が返した射影追跡回帰の当てはめ結果です。"
   },
   "pprPredict#@param newx": {
     "hash": "30233215fd4d",
     "en": "New rows of predictor values at which to calculate predictions.",
-    "ja": ""
+    "ja": "予測値を計算する新しい予測変数の行です。"
   },
   "pprPredict#summary": {
     "hash": "ad53b7c2bc55",
@@ -1337,17 +1337,17 @@
   "predictLoess#@param fit": {
     "hash": "ecd1e31318f9",
     "en": "Loess model fit to evaluate.",
-    "ja": ""
+    "ja": "予測に使う loess モデルの当てはめ結果です。"
   },
   "predictLoess#@param newdata": {
     "hash": "3ca12789cbb5",
     "en": "Predictor values at which to obtain predictions, as a vector for one predictor or rows for multiple predictors.",
-    "ja": ""
+    "ja": "予測値を求める予測変数です。予測変数が 1 つならベクトル、複数なら行で指定します。"
   },
   "predictLoess#@param options": {
     "hash": "7fada7f5820d",
     "en": "Whether to return standard errors along with predictions.",
-    "ja": ""
+    "ja": "予測値とともに標準誤差を返すかどうかを指定します。"
   },
   "predictLoess#summary": {
     "hash": "fcc33e985f7d",
@@ -1387,17 +1387,17 @@
   "predictSmoothSpline#@param fit": {
     "hash": "163421fe0a79",
     "en": "Smoothing-spline fit to evaluate.",
-    "ja": ""
+    "ja": "評価する平滑化スプラインの当てはめ結果です。"
   },
   "predictSmoothSpline#@param options": {
     "hash": "d60526d57737",
     "en": "Derivative order to evaluate; defaults to the spline itself.",
-    "ja": ""
+    "ja": "評価する導関数の次数です。既定ではスプライン自体を評価します。"
   },
   "predictSmoothSpline#@param x": {
     "hash": "78141e7d2180",
     "en": "Predictor values at which to evaluate the spline.",
-    "ja": ""
+    "ja": "スプラインを評価する予測変数の値です。"
   },
   "predictSmoothSpline#@throws": {
     "hash": "e83eee5425a7",
@@ -1457,17 +1457,17 @@
   "runmed#@param k": {
     "hash": "1371c6fc7722",
     "en": "Span of the running-median window; an even value is increased to the next odd value.",
-    "ja": ""
+    "ja": "移動中央値ウィンドウの幅です。偶数を指定すると次の奇数に増やします。"
   },
   "runmed#@param options": {
     "hash": "6fe9b61f4ecb",
     "en": "End-rule and missing-value handling settings.",
-    "ja": ""
+    "ja": "端点の処理方法と欠測値の扱いを指定します。"
   },
   "runmed#@param x": {
     "hash": "daf2fb1112ea",
     "en": "Numeric sequence to smooth with running medians.",
-    "ja": ""
+    "ja": "移動中央値で平滑化する数値系列です。"
   },
   "runmed#@throws": {
     "hash": "1f88c2b14f09",
@@ -1487,12 +1487,12 @@
   "smoothEnds#@param k": {
     "hash": "cb5b1eba6690",
     "en": "Largest odd window used for smoothing the ends.",
-    "ja": ""
+    "ja": "系列の端点を平滑化する際に使う、最大の奇数ウィンドウ幅です。"
   },
   "smoothEnds#@param y": {
     "hash": "6908fb1c874a",
     "en": "Running-median-smoothed sequence whose end values are to be replaced.",
-    "ja": ""
+    "ja": "端点の値を置き換える対象の、移動中央値で平滑化した系列です。"
   },
   "smoothEnds#@throws": {
     "hash": "a906dd3b49cf",
@@ -1512,17 +1512,17 @@
   "smoothSpline#@param options": {
     "hash": "e9e0d5668dfc",
     "en": "Weights, smoothing parameter or target degrees of freedom, and cross-validation settings.",
-    "ja": ""
+    "ja": "重み、平滑化パラメータまたは目標自由度、交差検証の設定です。"
   },
   "smoothSpline#@param x": {
     "hash": "8f9bc4bd61ce",
     "en": "Predictor values for the smoothing spline.",
-    "ja": ""
+    "ja": "平滑化スプラインの予測変数です。"
   },
   "smoothSpline#@param y": {
     "hash": "d2f1cd501b01",
     "en": "Response values corresponding to `x`.",
-    "ja": ""
+    "ja": "`x` に対応する応答値です。"
   },
   "smoothSpline#@throws": {
     "hash": "115b83d2c1f4",
@@ -1642,12 +1642,12 @@
   "tukeySmooth#@param options": {
     "hash": "c7522feb1209",
     "en": "Smoother sequence, twicing, end-rule, and end-splitting settings.",
-    "ja": ""
+    "ja": "平滑化手順、twicing、端点の処理方法、端点分割の設定です。"
   },
   "tukeySmooth#@param x": {
     "hash": "dfab2cbfecd0",
     "en": "Numeric sequence to smooth with Tukey's running-median procedure.",
-    "ja": ""
+    "ja": "Tukey の移動中央値法で平滑化する数値系列です。"
   },
   "tukeySmooth#@throws": {
     "hash": "657e8a9aa44e",
