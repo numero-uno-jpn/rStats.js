@@ -436,6 +436,7 @@ describe("warning inventory baseline (WA6)", () => {
       "typed-template",
       "constant-warning-reference",
       "dynamic-warning-reference",
+      "runtime-audit-catalog-entry",
     ]);
     for (const item of warningSupplement.records) {
       expect(allowed.has(item.classification)).toBe(true);
