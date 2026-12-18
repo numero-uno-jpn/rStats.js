@@ -101,17 +101,16 @@
                 ]
               }
             ],
+            "description": "Choose the `prob` or `mu` parameterization.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, size: number, options: { prob?: number; mu?: number; }): number[]",

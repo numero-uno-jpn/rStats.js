@@ -314,6 +314,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rbeta#@param options": {
+    "hash": "6355212b44f1",
+    "en": "Non-centrality settings; omit `ncp` for the central distribution.",
+    "ja": ""
+  },
   "rbeta#@param shape1": {
     "hash": "5e47e68bb258",
     "en": "First shape parameter.",
@@ -379,6 +384,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rcauchy#@param options": {
+    "hash": "fa10f8ad2b92",
+    "en": "Location and scale settings.",
+    "ja": ""
+  },
   "rcauchy#@returns": {
     "hash": "9a598c2b506c",
     "en": "An array of `n` values; `NaN` for invalid parameters.",
@@ -414,6 +424,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rchisq#@param options": {
+    "hash": "6355212b44f1",
+    "en": "Non-centrality settings; omit `ncp` for the central distribution.",
+    "ja": ""
+  },
   "rchisq#@returns": {
     "hash": "9a598c2b506c",
     "en": "An array of `n` values; `NaN` for invalid parameters.",
@@ -438,6 +453,11 @@
     "hash": "be791cca1655",
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+  },
+  "rexp#@param options": {
+    "hash": "d71958aeb827",
+    "en": "Rate parameter settings.",
+    "ja": ""
   },
   "rexp#@returns": {
     "hash": "9a598c2b506c",
@@ -474,6 +494,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rf#@param options": {
+    "hash": "6355212b44f1",
+    "en": "Non-centrality settings; omit `ncp` for the central distribution.",
+    "ja": ""
+  },
   "rf#@returns": {
     "hash": "9a598c2b506c",
     "en": "An array of `n` values; `NaN` for invalid parameters.",
@@ -498,6 +523,11 @@
     "hash": "be791cca1655",
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+  },
+  "rgamma#@param options": {
+    "hash": "95af67cbf21a",
+    "en": "Rate and scale settings; give either `rate` or `scale`.",
+    "ja": ""
   },
   "rgamma#@param shape": {
     "hash": "a5851ea116dc",
@@ -599,6 +629,11 @@
     "en": "Number of values to generate.",
     "ja": "生成する値の個数。"
   },
+  "rinvgamma#@param options": {
+    "hash": "8710aa3c87ec",
+    "en": "The inverse-gamma scale parameter settings.",
+    "ja": ""
+  },
   "rinvgamma#summary": {
     "hash": "46e332471d51",
     "en": "Random numbers from the inverse gamma distribution. Equivalent to `extraDistr::rinvgamma(n, alpha, beta = 1)` in R.",
@@ -664,6 +699,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rlnorm#@param options": {
+    "hash": "7ce9d268730c",
+    "en": "Mean and standard deviation on the log scale.",
+    "ja": ""
+  },
   "rlnorm#@returns": {
     "hash": "9a598c2b506c",
     "en": "An array of `n` values; `NaN` for invalid parameters.",
@@ -693,6 +733,11 @@
     "hash": "be791cca1655",
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+  },
+  "rlogis#@param options": {
+    "hash": "fa10f8ad2b92",
+    "en": "Location and scale settings.",
+    "ja": ""
   },
   "rlogis#@returns": {
     "hash": "9a598c2b506c",
@@ -759,6 +804,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rnbinom#@param options": {
+    "hash": "a29b7c78358a",
+    "en": "Choose the `prob` or `mu` parameterization.",
+    "ja": ""
+  },
   "rnbinom#@param size": {
     "hash": "be1d6209acd7",
     "en": "Target number of successes (dispersion parameter; need not be an integer).",
@@ -798,6 +848,11 @@
     "hash": "be791cca1655",
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+  },
+  "rnorm#@param options": {
+    "hash": "7d4181cf8843",
+    "en": "Mean and standard deviation settings.",
+    "ja": ""
   },
   "rnorm#@returns": {
     "hash": "9a598c2b506c",
@@ -929,6 +984,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "rt#@param options": {
+    "hash": "6355212b44f1",
+    "en": "Non-centrality settings; omit `ncp` for the central distribution.",
+    "ja": ""
+  },
   "rt#@returns": {
     "hash": "9a598c2b506c",
     "en": "An array of `n` values; `NaN` for invalid parameters.",
@@ -974,6 +1034,11 @@
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
   },
+  "runif#@param options": {
+    "hash": "57c89fc73d20",
+    "en": "Lower and upper limits of the interval.",
+    "ja": ""
+  },
   "runif#@returns": {
     "hash": "9a598c2b506c",
     "en": "An array of `n` values; `NaN` for invalid parameters.",
@@ -1003,6 +1068,11 @@
     "hash": "be791cca1655",
     "en": "Number of values to generate (fractions are truncated, as in R).",
     "ja": "生成する値の個数 (小数は R と同じく切り捨てられます)。"
+  },
+  "rweibull#@param options": {
+    "hash": "3fd68786eec7",
+    "en": "Scale parameter settings.",
+    "ja": ""
   },
   "rweibull#@param shape": {
     "hash": "5a87ce5e3d25",

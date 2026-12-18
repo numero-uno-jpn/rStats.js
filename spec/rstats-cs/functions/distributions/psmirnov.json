@@ -226,17 +226,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Observed two-sample Smirnov statistics.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "sizes",
@@ -269,17 +268,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The two sample sizes, in the order m and n.",
             "provenance": {
               "constraints": "verified",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -398,17 +396,16 @@
                 }
               }
             ],
+            "description": "See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "numeric-vector",
@@ -426,7 +423,7 @@
     ]
   },
   "semantics": {
-    "summary": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
+    "summary": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.\nVector form: evaluate the distribution function at each observed two-sample Smirnov statistic.",
     "details": [
       "The default exact distribution is computed by lattice-path counting; setting exact to false returns the limiting distribution instead.",
       "When the pooled sample contains ties, pass the pooled data as z (length m + n) so that the distribution accounts for them; the values of z are not otherwise checked.",

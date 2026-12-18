@@ -1949,20 +1949,16 @@
     "en": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
     "ja": "標本サイズ m と n の 2 標本 Smirnov 統計量の分布関数です。P(D < q) を返します (`lowerTail: false` なら P(D >= q))。R の `psmirnov()` と同等です。既定では厳密 (格子経路) で、同順位がある場合は合わせたデータ `z` を与えます。各裾はそれぞれの項から和をとるため、小さい確率も精度が保たれます。"
   },
-  "psmirnov(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "psmirnov(1)#@param options": {
     "hash": "b1dbe9296f68",
     "en": "See {@link PsmirnovOptions}; `z` supplies pooled observations when ties are present.",
     "ja": "詳細は {@link PsmirnovOptions} を参照してください。同順位がある場合、`z` でプールした観測値を与えます。"
   },
   "psmirnov(1)#@param q": {
-    "hash": "3db0dcac8ed1",
-    "en": "Observed two-sample Smirnov statistic, as a scalar or vector of values.",
-    "ja": "観測された 2 標本の Smirnov 統計量。スカラーまたはベクトルです。"
+    "hash": "22aded1cce31",
+    "en": "Observed two-sample Smirnov statistics.",
+    "ja": "観測された 2 標本の Smirnov 統計量。スカラーまたはベクトルです。",
+    "stale": true
   },
   "psmirnov(1)#@param sizes": {
     "hash": "38abc8763eeb",
@@ -1970,9 +1966,10 @@
     "ja": "2 つの標本サイズ。m、n の順です。"
   },
   "psmirnov(1)#summary": {
-    "hash": "912dfb4c1397",
-    "en": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
-    "ja": "標本サイズ m と n の 2 標本 Smirnov 統計量の分布関数です。P(D < q) を返します (`lowerTail: false` なら P(D >= q))。R の `psmirnov()` と同等です。既定では厳密 (格子経路) で、同順位がある場合は合わせたデータ `z` を与えます。各裾はそれぞれの項から和をとるため、小さい確率も精度が保たれます。"
+    "hash": "e9f558345dd9",
+    "en": "Vector form: evaluate the distribution function at each observed two-sample Smirnov statistic.",
+    "ja": "標本サイズ m と n の 2 標本 Smirnov 統計量の分布関数です。P(D < q) を返します (`lowerTail: false` なら P(D >= q))。R の `psmirnov()` と同等です。既定では厳密 (格子経路) で、同順位がある場合は合わせたデータ `z` を与えます。各裾はそれぞれの項から和をとるため、小さい確率も精度が保たれます。",
+    "stale": true
   },
   "pt#@example": {
     "hash": "f2167be5edf2",
@@ -2849,20 +2846,16 @@
     "en": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
     "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。"
   },
-  "qsmirnov(1)#@example": {
-    "hash": "f0f4af682918",
-    "en": "⟦code1⟧\n\nA probability outside [0, 1] gives NaN, as R.",
-    "ja": "⟦code1⟧\n\n[0, 1] の外の確率は、R と同じく NaN になります。"
-  },
   "qsmirnov(1)#@param options": {
     "hash": "738669888756",
     "en": "See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.",
     "ja": "{@link QsmirnovOptions} を参照してください。同順位がある場合は、`z` にプールした観測値を指定します。"
   },
   "qsmirnov(1)#@param p": {
-    "hash": "d3f0e34c6064",
-    "en": "Cumulative probability, as a scalar or vector of values.",
-    "ja": "累積確率です。スカラーまたは値のベクトルです。"
+    "hash": "3b283c9a960c",
+    "en": "Cumulative probabilities.",
+    "ja": "累積確率です。スカラーまたは値のベクトルです。",
+    "stale": true
   },
   "qsmirnov(1)#@param sizes": {
     "hash": "38abc8763eeb",
@@ -2870,9 +2863,10 @@
     "ja": "2 つの標本サイズです。順に m と n です。"
   },
   "qsmirnov(1)#summary": {
-    "hash": "6d6c5e303c6e",
-    "en": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
-    "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。"
+    "hash": "693c0e865444",
+    "en": "Vector form: return the quantile for each cumulative probability.",
+    "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。",
+    "stale": true
   },
   "qt#@example": {
     "hash": "f2167be5edf2",

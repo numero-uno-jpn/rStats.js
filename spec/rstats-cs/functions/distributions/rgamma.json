@@ -102,18 +102,17 @@
                 ]
               }
             ],
+            "description": "Rate and scale settings; give either `rate` or `scale`.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, shape: number, options?: { rate?: number; scale?: number; }): number[]",
