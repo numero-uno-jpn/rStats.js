@@ -106,7 +106,7 @@ Prioritize distinctions that can reverse interpretation:
 
 Read the reports before re-auditing these topics:
 
-- `SEMANTIC-DEFINITION-AUDIT.md`: source-grounded corrections/refinements for relative effect, ordered mean/AUC/proportion contrasts, confidence interval/level, standard error/deviation, odds/rate/variance/scale ratios, pseudomedian, rank-biserial correlation, Hodges-Lehmann location estimates, GLM families, core model-summary quantities, Mauchly and GG/HF repeated-measures corrections, Satterthwaite degrees of freedom, model ANOVA comparisons, regression residuals/influence measures, and GLM analysis of deviance.
+- `SEMANTIC-DEFINITION-AUDIT.md`: source-grounded corrections/refinements for relative effect, ordered mean/AUC/proportion contrasts, confidence interval/level, standard error/deviation, odds/rate/variance/scale ratios, pseudomedian, rank-biserial correlation, Hodges-Lehmann location estimates, GLM families, core model-summary quantities, Mauchly and GG/HF repeated-measures corrections, Satterthwaite degrees of freedom, model ANOVA comparisons, regression residuals/influence measures, GLM analysis of deviance, test-statistic/estimate distinctions, sample skewness/kurtosis estimator types, and descriptive mode/intercept/slope semantics.
 - `TRANSLATION-REVIEW-CANDIDATES.md`: spectral phase, upper one-sided binomial interval option, network-meta-analysis TE, BlandAltmanLeh package method, complete linkage, trend, and remainder translations.
 - `SOURCE-VARIANT-REVIEW.md`: all 49 exact variants and their method/design distinctions.
 - `UNSELECTED-TERM-AUDIT.md`: the 26 deliberately unselected term keys, including focused rechecks of `categorical`, `numeric`, and `interpolate`.
