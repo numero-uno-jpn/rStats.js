@@ -6782,8 +6782,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The probability that a random observation from X exceeds one from Y, plus half the probability of a tie; the Brunner-Munzel relative effect.",
-      "context": "Brunner-Munzel and related probabilistic-index comparisons.",
+      "definition": "The probability that a randomly selected observation from the second sample (Y) exceeds a randomly selected observation from the first sample (X), plus half the probability of a tie: P(X < Y) + 0.5 P(X = Y). This is the Brunner-Munzel relative effect.",
+      "context": "Brunner-Munzel and related probabilistic-index comparisons; X is the first sample and Y is the second sample. The null hypothesis tested by the Brunner-Munzel procedure is that this relative effect equals 1/2.",
       "translations": {
         "en": "P(X<Y)+.5*P(X=Y)",
         "ja": "P(X<Y)+.5*P(X=Y)",
