@@ -35,8 +35,9 @@ The following references were identified directly in rStats.js source comments a
 | SUPSMU variable-span smoothing | Friedman (1984), `friedman1984_report` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
 | ETS state-space exponential smoothing | Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
 | ARIMA / state-space likelihood | Brockwell & Davis (1996), `brockwell_davis1996_book`; Durbin & Koopman (2001), `durbin_koopman2001_book`; Gardner et al. (1980), `gardner_harvey_phillips1980`; Jones (1980), `jones1980_arma` | [src/timeseries/arima.ts](../../src/timeseries/arima.ts) |
-| Cox mixed-effects / multivariate frailty | Ripatti & Palmgren (2000), `ripatti_palmgren2000`; Therneau & Grambsch (2000), `therneau2000_book` | [src/models/coxme.ts](../../src/models/coxme.ts) |
+| Cox mixed-effects / multivariate frailty | Ripatti & Palmgren (2000), `ripatti_palmgren2000`; Therneau & Grambsch (2000), `therneau2000_book`; Therneau, Grambsch & Pankratz (2003), `therneau_gramsch_pankratz2003` | [src/models/coxme.ts](../../src/models/coxme.ts) |
 | Dunn and Steel rank-based post-hoc comparisons | Dunn (1964), `dunn1964`; Steel (1960), `steel1960` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
+| Cox robust sandwich inference | Lin & Wei (1989), `linwei1989` | [src/models/coxph.ts](../../src/models/coxph.ts) |
 | Robust M-estimation and influence functions | Huber (1981), `huber1981_book`; Hampel et al. (1986), `hampel1986_book` | [src/models/rlm.ts](../../src/models/rlm.ts) |
 | Quantile regression | Koenker & Bassett (1978), `koenker_bassett1978`; Portnoy & Koenker (1997), `portnoy_koenker1997` | [src/models/rq.ts](../../src/models/rq.ts) |
 | Cox partial likelihood ties / counting processes | Efron (1977), `efron1977`; Breslow (1974), `breslow1974`; Andersen & Gill (1982), `andersen_gill1982` | [src/models/coxph.ts](../../src/models/coxph.ts) |
