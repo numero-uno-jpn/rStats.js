@@ -1300,3 +1300,8 @@ Important caveats are recorded: the literal translations of `right` and `package
 The final full dictionary comparison after the latest data addition found 0 missing keys and 0 value mismatches across all 233 entries and 49 variants in seven locales. The custom static comparison is not the project validator or runtime tests. All records remain `transcribed-not-independently-reviewed`.
 
 No runtime source, locale dictionary, API translation JSON, generated file, or test was changed. The branch remains documentation/data-only. Next: trace the last three unselected keys (`categorical`, `numeric`, `interpolate`), continue careful language-specific semantic review, and keep any runtime fix for the alias label issue separate.
+
+
+## Live branch status — 2026-12-18
+
+At the preceding checkpoint, branch HEAD was `aecb2920748d59247323cc7fd67cb826695422df`; comparison with `chatgpt/w147-c1` was 295 ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. The handoff update committed as `f85ad54a4ff8428336eca620be8978aeff957863`. Recheck the live ref after this work-log commit. No merge or rebase.
