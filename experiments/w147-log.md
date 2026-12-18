@@ -132,3 +132,12 @@
   意図した違い 2 / 絞り込んだが未解明 3)。全体の試験 Node 24 通過。所見: qcc の網羅の実験で run.length が qcc に届いていなかった (fixture の作り直しが要る)、
   Croc-3 の部分 AUC の Obuchowski の分散、chol の変更で最後の桁が動く関数 (試験は通る)。残り 31 件は 2 回目へ。
 - 2 回目の検査: ① check-14 (5c7f1eb9) 5 件 (spline の型、glm.fit の 8 言語の期待、日本語の空白)。① は古いブランチ chatgpt/w147-a の HEAD (18cc5712) を「完了」と報告していた (前の仕事と取り違え) → 担当は a2 と伝えた。② check-3 (dff9f40b) 1 件 = 関数の対応表の作り直し (私が push 4a7d7942)、未訳 58・stale 29。③ check-2 (aed1ef7d) 2 件 = 訳の見直しと zh の半角に伴う試験の期待 (私が辞書から取る形に直して push)。rstats-ui check-2 (5bc69ad) 通過。
+
+## 2026-12-18 — 立て直し (ユーザー: ChatGPT は今後 1 会話ずつ、①②③ は閉じた)
+
+- ① (a2) の残り 4 件は私が直して取り込み (d18f8a76 → merge 0314f27f): warningHandler.test の試験だけの文字 "a" はカタログに入れない
+  (監査の照合で source "someTest" を除く)、制約のある placeholder の見本の値、zh のコロンの後の空白、日本語の数字の隣の空白 9 件。
+- ③ (docs) を取り込み、zh の対立仮説を名前の端だけ空白に (真实的 rho 不等于 0)。② (spec) の 2 分野を取り込み、spec を作り直し。
+- 警告の台帳の行番号は、src の編集のたびに外れるので、試験を「前後 200 行の中」に緩めた。
+- W5 の説明のない欄: 引数・選択肢 350 (ChatGPT c1 へ)、overload の要約 177 は scaffold が overload の TSDoc を読まないため (道具の直し、Claude)。
+- 次の ChatGPT は 1 会話 (c1: chatgpt/w147-c1、指示書 briefs/w147/chatgpt-c1.ja.md)。
