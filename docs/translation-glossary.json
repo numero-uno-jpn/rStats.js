@@ -1388,8 +1388,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "Difference between two group means, reported as a test estimate or effect measure.",
-      "context": "Two-sample and related comparison results.",
+      "definition": "A signed contrast between two means, with the first or earlier group mean minus the second or later group mean; in the two-sample t test this is mean(x) − mean(y). For paired data, the contrast is the mean of the ordered within-pair differences.",
+      "context": "Two-sample and paired comparison results. The sign depends on sample/group order; the explicit source variants preserve x − y or group {a} − group {b} where supplied.",
       "translations": {
         "en": "mean difference",
         "ja": "平均の差",
@@ -1400,7 +1400,7 @@
         "ko": "평균 차이",
         "ptBR": "diferença de médias"
       },
-      "note": "The sourceVariants field records the exact alternate keys 'difference in means', 'mean difference (x - y)', and 'difference in means between group {a} and group {b}', preserving their locale-specific wording and placeholders.",
+      "note": "Reversing the sample or group order reverses the sign. The sourceVariants field preserves exact result wording, including the explicit x − y and ordered group forms.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
         {
@@ -2044,8 +2044,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The difference between areas under two ROC curves.",
-      "context": "ROC-curve comparisons.",
+      "definition": "The signed difference between the areas under two ROC curves, calculated as AUC(roc1) − AUC(roc2) in the two-curve comparison.",
+      "context": "ROC-curve comparisons; roc1 is the first curve and roc2 the second curve in the contrast.",
       "translations": {
         "en": "AUC difference",
         "ja": "AUC の差",
@@ -2056,7 +2056,7 @@
         "ko": "AUC 차이",
         "ptBR": "diferença de AUC"
       },
-      "note": "The sourceVariants field records the exact alternate key 'difference in AUC' with its own locale values.",
+      "note": "Reversing the curve order reverses the sign. The test result may display the two AUC estimates separately while using their difference as the tested contrast.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
         {
