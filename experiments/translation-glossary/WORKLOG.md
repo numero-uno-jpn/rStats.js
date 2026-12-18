@@ -1075,3 +1075,12 @@ The all-entry comparison was rerun after adding `analysisOfVariance`; the prior 
 - The 241-key inventory has 209 selected keys (160 primary + 49 variants) and 32 unselected keys.
 
 This is a complete manual/programmatic source comparison over the connector-fetched files, not execution of the repository's `validate.mjs`. The validator remains unexecuted in a checkout. Independent specialist-language review also remains outstanding.
+
+
+## ANOVA family-scope correction and final checkpoint
+
+A second read of the ANOVA call sites narrowed the `analysisOfVariance` context. `src/models/anovaSequential.ts` returns sequential and model-comparison tables via `reported("anova", ...)`. However, `src/htest/aov.ts` wraps `aov()` results with family `"aov"`, and `src/models/anovaSequential.ts` wraps `aovSummary()` results with family `"aovSummary"`. The glossary context has been corrected to apply the `anova` term only to the `anova()` result family; `aov()` and `aovSummary()` are explicitly excluded from this key. The concept definition remains the general statistical definition of analysis of variance.
+
+This was a context-only correction; no source metadata, locale translation, or key coverage changed. The complete source audit after adding `analysisOfVariance` remains valid: 276 records × 7 locales = 1,932 exact comparisons, zero mismatches; 1,932 placeholder comparisons, zero mismatches; zero duplicate source keys; zero missing definitions, contexts, or translations. Current totals remain 227 concepts (67 labels + 160 primary terms), 49 variants attached to 36 concepts, 209/241 term keys covered, and 32 unselected.
+
+The latest branch state before this WORKLOG append was `eece464812c6fc4ec5966f91ee126166bb4f8961`; comparison with `chatgpt/w147-c1` was 226 commits ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge or rebase was performed. Validator `validate.mjs` remains unexecuted in a repository checkout; no runtime code or locale dictionaries were modified.
