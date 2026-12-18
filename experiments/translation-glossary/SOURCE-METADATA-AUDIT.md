@@ -1,0 +1,61 @@
+# Glossary source metadata audit
+
+## Purpose
+
+This report classifies the complete source-metadata patterns in `docs/translation-glossary.json`. It provides the evidence needed before tightening `validate.mjs`; validation rules must match the actual schema rather than a few representative records.
+
+## Primary entry patterns
+
+The current 233 primary entries fall into three source patterns:
+
+| Pattern | Count | `source.key` | English value |
+|---|---:|---|---|
+| Explicit FormatLocale label | 48 | Exact label key (for example `pValue`, `confInt`) | `displayText` is the explicit value in `FormatLocale.labels` |
+| English identity-fallback label | 19 | `FormatLocale.labels (English identity fallback)` | `translationKey` is the property key and `displayText` is that same key |
+| FormatLocale term | 166 | `FormatLocale.terms` | `translationKey` is the exact English term key and `displayText` is the key itself |
+
+All 233 primary entries now include:
+- `source.path = "src/format/locale.ts"`;
+- a non-empty source key and English display text;
+- a locale-specific `translationPaths` entry for each of ja, fr, de, es, zhHans, ko, and ptBR;
+- a `source.kind` that identifies the explicit-label, identity-fallback-label, or term-key source pattern.
+
+The 48 explicit label entries previously lacked locale-specific translation paths and an explanatory `kind`. These metadata fields have now been added. The translation values themselves were not changed.
+
+## Source-variant patterns
+
+All 49 variants are term-map records:
+- `source.path = "src/format/locale.ts"`;
+- `source.key = "FormatLocale.terms"`;
+- `source.translationKey` and `source.displayText` preserve the exact source phrase;
+- all seven locale translation paths are present;
+- each variant has its own eight-language translation map and context.
+
+The current `source.kind` text has two established term variants:
+- `English source phrase is the map key; English locale uses identity fallback.`
+- `Exact English FormatLocale.terms key; English locale uses identity fallback.`
+
+Both describe the same structural lookup mechanism. A future validator may accept both exact strings or the schema may normalize them in a separately reviewed metadata-only change; do not reject one without an explicit schema decision.
+
+## Exact inventory checks
+
+- 233 unique primary concept IDs.
+- 67 label concepts (48 explicit labels + 19 English identity-fallback labels).
+- 166 primary term concepts.
+- 49 unique source variants, all attached to existing concepts.
+- 241 term keys partitioned as 166 primary + 49 variants + 26 unselected.
+- Every primary and variant has all eight language values.
+- Every primary and variant has all seven non-English source paths.
+
+## Validator hardening candidates
+
+The current `validate.mjs` already checks source values, locale paths when present, variant metadata, placeholders, and dictionary key parity. Since all current records now carry source paths, a future validator revision could safely require:
+
+1. `source.path` to equal `src/format/locale.ts` for primary entries and variants.
+2. All seven exact `translationPaths` for every primary entry and variant.
+3. One of the three primary source patterns above, including the appropriate relationship between `key`, `translationKey`, and `displayText`.
+4. One of the two documented source-kind strings for term entries/variants, and the exact source-kind strings for the two label patterns.
+5. No duplicate primary term keys, duplicate variant keys, or overlap between primary and variant term keys.
+6. The eight-language translation object to have exactly the configured language keys, not merely contain them.
+
+These are candidates, not implemented validator behavior. The validator remains unexecuted in a real repository checkout; do not claim that it passes. Before changing it, obtain a checkout, implement the checks as a small isolated change, and run the validator plus relevant project tests.
