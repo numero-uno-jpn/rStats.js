@@ -1527,3 +1527,15 @@ A source review of duplicate English label values found that `studlab` displays 
 Added the `studyLabels` concept and a locale-review candidate for clearer wording (e.g. Japanese 「研究ラベル」). The legacy `k.all` label also displays as “studies”, but no current built-in producer was found, so it remains outside the glossary.
 
 The dataset now contains 237 concepts: 71 labels (52 explicit English labels + 19 identity-fallback labels) and 166 terms, with 49 term variants and 26 unselected term keys.
+
+
+## 2026-12-19 — Duplicate English label-value audit
+
+A source-label scan found that duplicate English display strings are not uniformly aliases. It identified and separated four context-specific result fields:
+- `frequency` (occurrence count) versus `freq` (spectral frequency);
+- `varCorr` (random-effects variance/correlation parameters) versus `ranef` (group-level conditional estimates);
+- `studlab` (study labels/identifiers) versus the possible numeric-count reading of “studies” (legacy `k.all`, with no current producer identified).
+
+Added `spectralFrequency`, `randomEffectsVarianceComponents`, `randomEffectsConditionalModes`, and `studyLabels` as distinct label concepts. Their locale values were transcribed from the exact source keys. Candidate wording for ambiguous locale values is recorded separately. The label inventory now states the split criterion and notes that true aliases (e.g. p-value, correlation, lower/upper bound key variants) should not be mechanically split.
+
+Current dataset: 237 concepts (71 labels + 166 terms), 49 term variants, 26 unselected term keys. All 237 entries have all seven locale source paths and eight-language values.
