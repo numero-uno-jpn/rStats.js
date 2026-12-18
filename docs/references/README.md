@@ -5,7 +5,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 ## Contents
 
 - [references.yaml](./references.yaml) — annotated bibliography, imported from [ReactiveStat](https://github.com/numero-uno-jpn/ReactiveStat/blob/main/scripts/resources/references.yaml) and extended with verified rStats.js sources.
-- [references-index.json](./references-index.json) — normalized machine-readable records with stable IDs, authors, publication metadata, identifiers, canonical DOI/PubMed URLs and outbound links.
+- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths.
 - [api-reference-map.json](./api-reference-map.json) — one record for every function in the current rStats-CS catalogue, with verified reference links or an explicit review status.
 - [references-index.schema.json](./references-index.schema.json) and [api-reference-map.schema.json](./api-reference-map.schema.json) — JSON Schemas for the machine-readable datasets.
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
@@ -31,6 +31,6 @@ All imported notes should be checked before publication or reuse in user-facing 
 
 ## API data model
 
-`references.yaml` is the annotated bibliographic catalogue; `references-index.json` is its normalized lookup representation. `api-reference-map.json` is keyed by the current 923-function rStats-CS catalogue and stores links by stable reference ID, plus the source files that establish why the link applies. Each link has an `appliesTo` qualifier so method-specific options (for example `method=hyman`) are not mistaken for blanket support of every overload. Unreviewed functions remain explicitly marked `needs-method-review`; an empty reference list is not evidence that a method has no literature.
+`references.yaml` is the annotated bibliographic catalogue; `references-index.json` is its normalized lookup representation. Each index record exposes a stable `citationKey`, `noteJa`, `apiFunctions`, `apiAreas`, and `sourceFiles`; the API backlink arrays are derived only from verified entries in the crosswalk. `api-reference-map.json` is keyed by the current 923-function rStats-CS catalogue and stores links by stable reference ID, plus the source files that establish why the link applies. Each link has an `appliesTo` qualifier so method-specific options (for example `method=hyman`) are not mistaken for blanket support of every overload. Unreviewed functions remain explicitly marked `needs-method-review`; an empty reference list is not evidence that a method has no literature.
 
 At this snapshot, 90 functions have at least one verified mapping (179 function-to-reference links), 808 need method-level review, and 25 are I/O, formatting, or locale functions for which a statistical-method citation is not expected. The crosswalk is a conservative working map—not a claim that the full API has been bibliographically covered.
