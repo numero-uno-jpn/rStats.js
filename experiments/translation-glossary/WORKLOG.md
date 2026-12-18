@@ -46,7 +46,17 @@ Directly checked these Japanese API translation files:
 | `linear-algebra.json` | 392 | 0 |
 | `time-series.json` | 870 | 0 |
 | `smoothing.json` | 332 | 0 |
-| **Total checked** | **4,754** | **0** |
+| `descriptive-statistics.json` | 580 | 0 |
+| `multivariate-analysis.json` | 529 | 0 |
+| `causal-inference.json` | 284 | 0 |
+| `plot-data.json` | 398 | 0 |
+| `mixed-models.json` | 591 | 0 |
+| `special-functions.json` | 122 | 0 |
+| `numerical-methods.json` | 266 | 0 |
+| `meta-analysis.json` | 858 | 0 |
+| `survival-analysis.json` | 765 | 0 |
+| `estimated-marginal-means.json` | 199 | 0 |
+| **Total checked** | **9,346** | **0** |
 
 This is a verified subset of the API areas, not a complete inventory of every file under `docs/ja/api/`.
 
