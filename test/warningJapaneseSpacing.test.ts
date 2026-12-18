@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { jaWarnings } from "../src/format/warnings/ja.js";
+import { enWarnings } from "../src/format/warnings/en.js";
 
 const japanese = /[\u3040-\u30ff\u3400-\u9fff\uF900-\uFAFF々〆ヵヶ]/u;
 const asciiAlphaNumeric = /[A-Za-z0-9]/u;
 
 describe("Japanese warning typography", () => {
   it("uses glossary spacing and half-width parentheses in every translation", () => {
-    expect(Object.keys(jaWarnings)).toHaveLength(305);
+    expect(Object.keys(jaWarnings)).toHaveLength(Object.keys(enWarnings).length);
     for (const [id, value] of Object.entries(jaWarnings)) {
       expect(value, id).not.toMatch(/[（）]/u);
       for (let i = 0; i < value.length - 1; i++) {
