@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 87,
-    "needsMethodReview": 811,
+    "linked": 86,
+    "needsMethodReview": 812,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -3037,6 +3037,11 @@
           "id": "andersen_gill1982",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cox partial likelihood; Efron/Breslow tie handling; counting-process risk sets"
+        },
+        {
+          "id": "linwei1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "robust=true / cluster sandwich covariance and robust inference"
         }
       ],
       "evidence": [
@@ -4906,14 +4911,8 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/rma-glmm.json",
       "status": "scaffold",
-      "referenceStatus": "linked",
-      "references": [
-        {
-          "id": "dersimonian_kacker2007",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalised-Q method-of-moments estimator only; other estimators require separate mapping"
-        }
-      ],
+      "referenceStatus": "needs-method-review",
+      "references": [],
       "evidence": [
         "src/meta/genq.ts"
       ]
@@ -6618,6 +6617,11 @@
         },
         {
           "id": "therneau2000_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Gaussian frailty / penalized partial likelihood and Laplace approximation"
+        },
+        {
+          "id": "therneau_gramsch_pankratz2003",
           "role": "algorithm-or-method-source",
           "appliesTo": "Gaussian frailty / penalized partial likelihood and Laplace approximation"
         }
