@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 198,
-    "needsMethodReview": 700,
+    "linked": 221,
+    "needsMethodReview": 677,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -9602,9 +9602,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/ca-coord.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenacre1984_book",
+          "role": "theoretical-background",
+          "appliesTo": "correspondence analysis geometry, inertia decomposition and row/column coordinates"
+        },
+        {
+          "id": "nenadic2007",
+          "role": "software-lineage",
+          "appliesTo": "R implementation and computational methods for correspondence analysis"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/ca.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.ca-summary",
@@ -9612,9 +9625,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/ca-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenacre1984_book",
+          "role": "theoretical-background",
+          "appliesTo": "correspondence analysis geometry, inertia decomposition and row/column coordinates"
+        },
+        {
+          "id": "nenadic2007",
+          "role": "software-lineage",
+          "appliesTo": "R implementation and computational methods for correspondence analysis"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/ca.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.ca",
@@ -9622,9 +9648,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/ca.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenacre1984_book",
+          "role": "theoretical-background",
+          "appliesTo": "correspondence analysis geometry, inertia decomposition and row/column coordinates"
+        },
+        {
+          "id": "nenadic2007",
+          "role": "software-lineage",
+          "appliesTo": "R implementation and computational methods for correspondence analysis"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/ca.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.cancor",
@@ -9632,9 +9671,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/cancor.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hotelling1936",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "canonical correlation between two sets of variates"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/cancor.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.ckmeans",
@@ -9698,9 +9745,27 @@
       "area": "multivariate",
       "spec": "functions/multivariate/cmdscale.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "torgerson1952",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "classical metric multidimensional scaling"
+        },
+        {
+          "id": "gower1966",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Euclidean embeddability and eigenvector reconstruction of distance matrices"
+        },
+        {
+          "id": "cailliez1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "additive constant correction for non-Euclidean dissimilarities"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/cmdscale.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.cov-wt",
@@ -9728,9 +9793,32 @@
       "area": "multivariate",
       "spec": "functions/multivariate/cutree.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lance_williams1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Lance–Williams distance update recurrences for hierarchical linkage methods"
+        },
+        {
+          "id": "ward1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=ward.D / ward.D2; Ward minimum within-cluster sum-of-squares criterion"
+        },
+        {
+          "id": "murtagh_legendre2014",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=ward.D2; criterion-preserving implementation and distinction from legacy ward.D"
+        },
+        {
+          "id": "gower_ross1969",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=single; equivalence of single linkage and minimum spanning tree"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/hclust.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.dist",
@@ -9738,9 +9826,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/dist.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "gower1971",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "mixed-scale / binary variable similarity and distance coefficient"
+        },
+        {
+          "id": "mahalanobis1936",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Mahalanobis; covariance-standardized distance"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/dist.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.hclust",
@@ -9748,9 +9849,32 @@
       "area": "multivariate",
       "spec": "functions/multivariate/hclust.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lance_williams1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Lance–Williams distance update recurrences for hierarchical linkage methods"
+        },
+        {
+          "id": "ward1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=ward.D / ward.D2; Ward minimum within-cluster sum-of-squares criterion"
+        },
+        {
+          "id": "murtagh_legendre2014",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=ward.D2; criterion-preserving implementation and distinction from legacy ward.D"
+        },
+        {
+          "id": "gower_ross1969",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=single; equivalence of single linkage and minimum spanning tree"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/hclust.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.iso-mds",
@@ -9758,9 +9882,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/iso-mds.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kruskal1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "non-metric multidimensional scaling by stress minimization"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/isoMDS.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.kmeans",
@@ -9768,9 +9900,27 @@
       "area": "multivariate",
       "spec": "functions/multivariate/kmeans.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hartigan_wong1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "algorithm=Hartigan-Wong; optimal relocation k-means"
+        },
+        {
+          "id": "macqueen1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "algorithm=MacQueen; online sequential centroid updates"
+        },
+        {
+          "id": "lloyd1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "algorithm=Lloyd; nearest-centroid / least-squares quantization iterations"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/kmeans.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.lda-predict",
@@ -9778,9 +9928,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/lda-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fisher1936",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher linear discriminant / two-group and multi-group classification"
+        },
+        {
+          "id": "rao1948",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "multivariate biological classification and discriminant functions"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/lda.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.lda",
@@ -9788,9 +9951,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/lda.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fisher1936",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher linear discriminant / two-group and multi-group classification"
+        },
+        {
+          "id": "rao1948",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "multivariate biological classification and discriminant functions"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/lda.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.mahalanobis",
@@ -9798,9 +9974,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/mahalanobis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mahalanobis1936",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Mahalanobis generalized distance"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/dist.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.manova-summary",
@@ -9808,9 +9992,32 @@
       "area": "multivariate",
       "spec": "functions/multivariate/manova-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wilks1932",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilks likelihood-ratio lambda statistic"
+        },
+        {
+          "id": "hotelling1931",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hotelling–Lawley trace / multivariate mean testing"
+        },
+        {
+          "id": "pillai1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pillai–Bartlett trace statistic"
+        },
+        {
+          "id": "roy1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Roy largest-root statistic"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/manova.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.manova",
@@ -9818,9 +10025,32 @@
       "area": "multivariate",
       "spec": "functions/multivariate/manova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wilks1932",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilks likelihood-ratio lambda statistic"
+        },
+        {
+          "id": "hotelling1931",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hotelling–Lawley trace / multivariate mean testing"
+        },
+        {
+          "id": "pillai1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pillai–Bartlett trace statistic"
+        },
+        {
+          "id": "roy1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Roy largest-root statistic"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/manova.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.mjca",
@@ -9828,9 +10058,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/mjca.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenacre1984_book",
+          "role": "theoretical-background",
+          "appliesTo": "correspondence analysis geometry, inertia decomposition and row/column coordinates"
+        },
+        {
+          "id": "nenadic2007",
+          "role": "software-lineage",
+          "appliesTo": "R implementation and computational methods for correspondence analysis"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/mjca.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.naive-bayes-predict",
@@ -9858,9 +10101,27 @@
       "area": "multivariate",
       "spec": "functions/multivariate/princomp-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1901",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "least-squares principal axes and geometric derivation of PCA"
+        },
+        {
+          "id": "hotelling1933",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "statistical formulation of principal component analysis"
+        },
+        {
+          "id": "jolliffe2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "PCA options, eigenvalue interpretation and component retention"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/princomp.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.princomp-summary",
@@ -9868,9 +10129,27 @@
       "area": "multivariate",
       "spec": "functions/multivariate/princomp-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1901",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "least-squares principal axes and geometric derivation of PCA"
+        },
+        {
+          "id": "hotelling1933",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "statistical formulation of principal component analysis"
+        },
+        {
+          "id": "jolliffe2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "PCA options, eigenvalue interpretation and component retention"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/princomp.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.princomp",
@@ -9878,9 +10157,27 @@
       "area": "multivariate",
       "spec": "functions/multivariate/princomp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1901",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "least-squares principal axes and geometric derivation of PCA"
+        },
+        {
+          "id": "hotelling1933",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "statistical formulation of principal component analysis"
+        },
+        {
+          "id": "jolliffe2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "PCA options, eigenvalue interpretation and component retention"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/princomp.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.promax",
@@ -9888,9 +10185,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/promax.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kaiser1958",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "initial orthogonal varimax rotation used before oblique target rotation"
+        },
+        {
+          "id": "hendrickson_white1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Promax oblique rotation and power-transformed target matrix"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/promax.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.sammon",
@@ -9898,9 +10208,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/sammon.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sammon1969",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sammon nonlinear mapping stress objective"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/sammon.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.silhouette",
@@ -9908,9 +10226,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/silhouette.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "rousseeuw1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "silhouette width for cluster validation and interpretation"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/silhouette.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.varimax",
@@ -9918,9 +10244,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/varimax.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kaiser1958",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "varimax orthogonal factor rotation criterion"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/varimax.ts"
+      ]
     },
     {
       "id": "rstats.numerics.approx",
