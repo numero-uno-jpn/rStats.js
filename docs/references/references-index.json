@@ -3803,7 +3803,8 @@
         "pwrT2nTest",
         "pwrTTest",
         "powerTTest",
-        "powerAnovaTest"
+        "powerAnovaTest",
+        "powerPropTest"
       ],
       "apiAreas": [
         "hypothesis-tests"

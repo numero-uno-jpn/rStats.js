@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 663,
-    "needsMethodReview": 170,
+    "linked": 664,
+    "needsMethodReview": 169,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -8327,9 +8327,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-prop-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "theoretical-background",
+          "appliesTo": "Two-independent-proportion power and sample-size framework (Cohen, ch. 6); the implementation uses a direct normal approximation on p1 and p2 rather than Cohen's arcsine effect-size parameterization"
+        }
+      ],
+      "evidence": [
+        "src/htest/power.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-roc-test",
