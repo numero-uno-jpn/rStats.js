@@ -8297,6 +8297,74 @@
       "context": "Standalone coefficient-symbol label associated with Kendall rank correlation output. The symbol denotes the rank-correlation coefficient, not a generic parameter named tau."
     },
     {
+      "id": "equivalenceDecisionRejected",
+      "concept": "rejected",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "rejected",
+        "translationKey": "rejected",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The decision from an equivalence test that rejects the null hypothesis of non-equivalence, thereby demonstrating equivalence under the procedure's specified margin.",
+      "context": "The result field of TOST and binomial-difference equivalence tests; rejection occurs when the required one-sided tests both reject or the corresponding confidence interval lies wholly inside the equivalence bounds.",
+      "note": "This is not the ordinary test of a null hypothesis of no difference. In equivalence testing, the null is non-equivalence; rejecting it supports equivalence. Do not interpret this label without the test's null-hypothesis direction.",
+      "translations": {
+        "en": "rejected",
+        "ja": "棄却",
+        "fr": "rejetée",
+        "de": "verworfen",
+        "es": "rechazada",
+        "zhHans": "拒绝",
+        "ko": "기각",
+        "ptBR": "rejeitada"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "equivalenceDecisionNotRejected",
+      "concept": "not rejected",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "not rejected",
+        "translationKey": "not rejected",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The decision from an equivalence test that the null hypothesis of non-equivalence was not rejected; the procedure has not demonstrated equivalence within the specified margin.",
+      "context": "The result field of TOST and binomial-difference equivalence tests when the equivalence criterion is not met.",
+      "note": "“Not rejected” does not establish that the treatments differ, nor does it prove absence of an effect. It means only that equivalence was not demonstrated by this procedure and margin.",
+      "translations": {
+        "en": "not rejected",
+        "ja": "棄却しない",
+        "fr": "non rejetée",
+        "de": "nicht verworfen",
+        "es": "no rechazada",
+        "zhHans": "未拒绝",
+        "ko": "기각하지 않음",
+        "ptBR": "não rejeitada"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
       "id": "oneSampleTost",
       "concept": "one-sample TOST",
       "definition": "A two-one-sided-tests procedure for assessing whether one population mean lies within prespecified lower and upper equivalence bounds around a reference value.",
