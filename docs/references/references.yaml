@@ -5459,7 +5459,7 @@ references:
     title: "Distribution of the Estimators for Autoregressive Time Series with a Unit Root"
     journal: "Journal of the American Statistical Association"
     volume: 74
-    issue: 366a
+    issue: 366
     pages: "427-431"
     doi: "10.1080/01621459.1979.10482531"
     links:
@@ -5669,7 +5669,7 @@ references:
     journal: "Journal of the Royal Statistical Society: Series B (Methodological)"
     volume: 26
     issue: 2
-    pages: "211-243"
+    pages: "211-252"
     doi: "10.1111/j.2517-6161.1964.tb00553.x"
     links:
       DOI: "https://doi.org/10.1111/j.2517-6161.1964.tb00553.x"
