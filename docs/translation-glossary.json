@@ -1122,7 +1122,7 @@
         "ko": "평균 차이",
         "ptBR": "diferença de médias"
       },
-      "note": "The locale dictionary also contains the near-synonymous key 'difference in means'; keep source-specific variants distinguishable where their contexts differ.",
+      "note": "The sourceVariants field records the exact alternate keys 'difference in means', 'mean difference (x - y)', and 'difference in means between group {a} and group {b}', preserving their locale-specific wording and placeholders.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
         {
@@ -1713,7 +1713,7 @@
         "ko": "비율 차이",
         "ptBR": "diferença de proporções"
       },
-      "note": "The dictionary also has the singular key 'difference in proportion' as a separate output phrase.",
+      "note": "The sourceVariants field records the exact alternate key 'difference in proportion' with its own locale values.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
         {
@@ -1778,7 +1778,7 @@
         "ko": "AUC 차이",
         "ptBR": "diferença de AUC"
       },
-      "note": "The locale dictionary also has 'difference in AUC'; these are near-synonymous output phrases.",
+      "note": "The sourceVariants field records the exact alternate key 'difference in AUC' with its own locale values.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
         {
