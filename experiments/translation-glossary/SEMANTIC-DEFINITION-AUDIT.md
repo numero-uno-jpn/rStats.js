@@ -453,3 +453,13 @@ A source review of `src/htest/mcnemarTest.ts` made the distinction between the 2
 For an r × r table, the null is full symmetry of the off-diagonal counts, nᵢⱼ = nⱼᵢ for every i < j. The statistic sums (nᵢⱼ − nⱼᵢ)²/(nᵢⱼ + nⱼᵢ) over unordered category pairs and uses r(r − 1)/2 degrees of freedom. For 2 × 2 tables this is the usual McNemar test of marginal homogeneity for paired binary outcomes; the continuity-corrected statistic replaces |b − c| by max(0, |b − c| − 1) before squaring and dividing by b + c. The correction is only used for 2 × 2 tables and defaults to true, except that a perfectly symmetric table remains at statistic zero. The p-value is asymptotic chi-squared; there is no exact binomial method in this implementation.
 
 The glossary now states the full symmetry null for multi-category tables and the special 2 × 2 interpretation separately.
+
+
+## McNemar versus Stuart–Maxwell: symmetry versus marginal homogeneity
+
+A paired-categorical test review compared `mcnemarTest()` in `src/htest/mcnemarTest.ts` with `stuartMaxwellTest()` in `src/htest/tableTests.ts`.
+
+- **McNemar:** for an r × r table, tests full symmetry of every off-diagonal pair (nᵢⱼ = nⱼᵢ), with df = r(r − 1)/2. In 2 × 2 this is equivalent to marginal homogeneity.
+- **Stuart–Maxwell:** tests marginal homogeneity, equality of row and column marginal distributions, using d′ S⁻¹ d with d the vector of row-minus-column marginal differences and S their covariance matrix. Categories with no off-diagonal counts in either their row or column are removed; df = K − 1 for the K categories remaining. For 2 × 2 it reduces to the uncorrected McNemar statistic.
+
+For more than two categories, marginal homogeneity is weaker than full symmetry. The glossary now explicitly distinguishes the null hypotheses and degrees of freedom and notes that Stuart–Maxwell is asymptotic in this implementation.
