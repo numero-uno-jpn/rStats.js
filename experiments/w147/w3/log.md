@@ -551,3 +551,22 @@ From da53e8f5b.
   R value e^2 for rStats.js's 1 suggests that R's response-scale values carry the offset; standard errors at the ends
   of the double range: 153, 299; a separated glm's warnings: 20; an mlm with residuals of rank 0: 204). The reason
   lists them; the offset kind is the first to examine next.
+
+## Where batch 3 stopped (2026-12-18)
+
+Resolved or decided: Cmeta-1 (a, D1528), mv-3 (a, D1529), Ctd-2 (a for the warnings; D1530-D1532), Cnet-1 (D1533),
+models-1 (D1534; glmConfint's levelling-off profile, D1500), mv-1 (a: isoMDS is optim's BFGS; D0709 matched, D1535),
+reg-5 (D1534). Narrowed, still UNRESOLVED: reg-4 (the iterates are R's; R's stop after a cut-back step), plot-3
+(sorted by kind). Not taken up (reasons unchanged): mv-2, plot-2, reg-1, reg-2, reg-3, reg-6 (and from before:
+agree-1, mv-4, num-11, htestA-9).
+
+## The whole suite (Node 24, batch 3, at 2441f37ca + glmConfint's doc)
+
+- 1153 files (1 skipped), 13602 tests (36 skipped), 629 s: all pass (experiments/w147/w3/suite-batch3.log). tsc
+  --noEmit clean; differences check ok (1535 entries); api-ja-extract: 2 stale entries of this batch
+  (glmConfint#summary, SeSpPPVNPVResult.warnings#summary) translated; the 58 untranslated and 29 stale left are W5's
+  (before this batch, assigned to the ChatGPT conversation). docs/r-functions.md (en, ja) unchanged.
+- New error text: metareg "metareg: the effects and their standard errors are too far apart in scale (more than
+  2^1000) for the variances to be represented". No warning text added or changed; seSpPPVNPV's two R warnings now
+  come under R's condition (a time before every observed time). No line of the warning catalog supplement moved (none
+  of its records is in a file changed here).
