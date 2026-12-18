@@ -2930,7 +2930,38 @@
         "ko": "1표본 t 검정",
         "ptBR": "Teste t para uma amostra"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "One-sample t-test",
+            "translationKey": "One-sample t-test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "One-sample t-test",
+            "ja": "1 標本 t 検定",
+            "fr": "Test t pour un échantillon",
+            "de": "t-Test für eine Stichprobe",
+            "es": "Prueba t para una muestra",
+            "zhHans": "单样本 t 检验",
+            "ko": "1표본 t 검정",
+            "ptBR": "Teste t para uma amostra"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        }
+      ]
     },
     {
       "id": "pairedTTest",
@@ -3227,7 +3258,67 @@
         "ko": "Wilcoxon 순위합 검정",
         "ptBR": "Teste da soma de postos de Wilcoxon"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Wilcoxon rank sum exact test",
+            "translationKey": "Wilcoxon rank sum exact test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Wilcoxon rank sum exact test",
+            "ja": "Wilcoxon の順位和検定 (正確)",
+            "fr": "test exact de la somme des rangs de Wilcoxon",
+            "de": "Wilcoxon-Rangsummentest, exakt",
+            "es": "Prueba exacta de la suma de rangos de Wilcoxon",
+            "zhHans": "Wilcoxon 秩和精确检验",
+            "ko": "Wilcoxon 순위합 정확 검정",
+            "ptBR": "Teste exato da soma de postos de Wilcoxon"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Wilcoxon rank sum test with continuity correction",
+            "translationKey": "Wilcoxon rank sum test with continuity correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Wilcoxon rank sum test with continuity correction",
+            "ja": "Wilcoxon の順位和検定 (連続性補正)",
+            "fr": "test de la somme des rangs de Wilcoxon avec correction de continuité",
+            "de": "Wilcoxon-Rangsummentest mit Stetigkeitskorrektur",
+            "es": "Prueba de la suma de rangos de Wilcoxon con corrección de continuidad",
+            "zhHans": "Wilcoxon 秩和检验 (连续性校正)",
+            "ko": "Wilcoxon 순위합 검정 (연속성 보정)",
+            "ptBR": "Teste da soma de postos de Wilcoxon com correção de continuidade"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        }
+      ]
     },
     {
       "id": "wilcoxonSignedRankTest",
@@ -3260,7 +3351,67 @@
         "ko": "Wilcoxon 부호순위 검정",
         "ptBR": "Teste dos postos sinalizados de Wilcoxon"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Wilcoxon signed rank exact test",
+            "translationKey": "Wilcoxon signed rank exact test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Wilcoxon signed rank exact test",
+            "ja": "Wilcoxon の符号付き順位検定 (正確)",
+            "fr": "test exact des rangs signés de Wilcoxon",
+            "de": "Wilcoxon-Vorzeichen-Rang-Test, exakt",
+            "es": "Prueba exacta de rangos con signo de Wilcoxon",
+            "zhHans": "Wilcoxon 符号秩精确检验",
+            "ko": "Wilcoxon 부호순위 정확 검정",
+            "ptBR": "Teste exato dos postos sinalizados de Wilcoxon"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Wilcoxon signed rank test with continuity correction",
+            "translationKey": "Wilcoxon signed rank test with continuity correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Wilcoxon signed rank test with continuity correction",
+            "ja": "Wilcoxon の符号付き順位検定 (連続性補正)",
+            "fr": "test des rangs signés de Wilcoxon avec correction de continuité",
+            "de": "Wilcoxon-Vorzeichen-Rang-Test mit Stetigkeitskorrektur",
+            "es": "Prueba de rangos con signo de Wilcoxon con corrección de continuidad",
+            "zhHans": "Wilcoxon 符号秩检验 (连续性校正)",
+            "ko": "Wilcoxon 부호순위 검정 (연속성 보정)",
+            "ptBR": "Teste dos postos sinalizados de Wilcoxon com correção de continuidade"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        }
+      ]
     },
     {
       "id": "kruskalWallisTest",
@@ -6145,6 +6296,395 @@
         "zhHans": "{model} 的预测",
         "ko": "{model}에 의한 예측",
         "ptBR": "Previsões de {model}"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "tostEquivalenceTest",
+      "concept": "Two Sample TOST",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Two Sample TOST",
+        "translationKey": "Two Sample TOST",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A two-one-sided-tests procedure for assessing equivalence: both one-sided tests must reject for the effect to lie within prespecified equivalence bounds.",
+      "context": "Equivalence testing for two independent sample means; one-sample, paired, and Welch variants use distinct designs.",
+      "note": "The sourceVariants field records one-sample, paired, and unequal-variance two-sample renderings.",
+      "translations": {
+        "en": "Two Sample TOST",
+        "ja": "2 標本 TOST",
+        "fr": "TOST pour deux échantillons",
+        "de": "TOST für zwei Stichproben",
+        "es": "TOST para dos muestras",
+        "zhHans": "两样本 TOST",
+        "ko": "2표본 TOST",
+        "ptBR": "TOST para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "One Sample TOST",
+            "translationKey": "One Sample TOST",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "One Sample TOST",
+            "ja": "1 標本 TOST",
+            "fr": "TOST pour un échantillon",
+            "de": "TOST für eine Stichprobe",
+            "es": "TOST para una muestra",
+            "zhHans": "单样本 TOST",
+            "ko": "1표본 TOST",
+            "ptBR": "TOST para uma amostra"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Paired TOST",
+            "translationKey": "Paired TOST",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Paired TOST",
+            "ja": "対応のある TOST",
+            "fr": "TOST pour données appariées",
+            "de": "TOST für verbundene Stichproben",
+            "es": "TOST pareado",
+            "zhHans": "配对 TOST",
+            "ko": "대응표본 TOST",
+            "ptBR": "TOST pareado"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Welch Two Sample TOST",
+            "translationKey": "Welch Two Sample TOST",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Welch Two Sample TOST",
+            "ja": "Welch の 2 標本 TOST",
+            "fr": "TOST de Welch pour deux échantillons",
+            "de": "TOST für zwei Stichproben nach Welch",
+            "es": "TOST de Welch para dos muestras",
+            "zhHans": "Welch 两样本 TOST",
+            "ko": "Welch 2표본 TOST",
+            "ptBR": "TOST de Welch para duas amostras"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        }
+      ]
+    },
+    {
+      "id": "studentTwoSampleTTest",
+      "concept": "Two Sample t-test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Two Sample t-test",
+        "translationKey": "Two Sample t-test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The classical two-sample Student t-test comparing independent means under an equal-variance assumption, using a pooled variance estimate.",
+      "context": "Two independent samples with a common-variance assumption.",
+      "note": "Distinguish from Welch's unequal-variance two-sample t-test.",
+      "translations": {
+        "en": "Two Sample t-test",
+        "ja": "2 標本 t 検定",
+        "fr": "Test t pour deux échantillons",
+        "de": "t-Test für zwei Stichproben",
+        "es": "Prueba t para dos muestras",
+        "zhHans": "两样本 t 检验",
+        "ko": "2표본 t 검정",
+        "ptBR": "Teste t para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oneWayAnalysisMeans",
+      "concept": "One-way analysis of means",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "One-way analysis of means",
+        "translationKey": "One-way analysis of means",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of equality of means across several normal groups, using either the classical equal-variance F test or Welch's unequal-variance procedure.",
+      "context": "One-way comparison of multiple independent groups.",
+      "note": "The sourceVariants field records the explicit unequal-variance label; the API defaults to Welch unless equal variances are requested.",
+      "translations": {
+        "en": "One-way analysis of means",
+        "ja": "平均の一元配置分析",
+        "fr": "analyse des moyennes à un facteur",
+        "de": "Einfaktorielle Analyse der Mittelwerte",
+        "es": "Análisis de medias de un factor",
+        "zhHans": "均值的单因素分析",
+        "ko": "평균의 일원배치 분석",
+        "ptBR": "Análise de médias de um fator"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "One-way analysis of means (not assuming equal variances)",
+            "translationKey": "One-way analysis of means (not assuming equal variances)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "One-way analysis of means (not assuming equal variances)",
+            "ja": "平均の一元配置分析 (等分散を仮定しない)",
+            "fr": "analyse des moyennes à un facteur (sans hypothèse de variances égales)",
+            "de": "Einfaktorielle Analyse der Mittelwerte (ohne Annahme gleicher Varianzen)",
+            "es": "Análisis de medias de un factor (sin suponer varianzas iguales)",
+            "zhHans": "均值的单因素分析 (不假定方差相等)",
+            "ko": "평균의 일원배치 분석 (등분산을 가정하지 않음)",
+            "ptBR": "Análise de médias de um fator (sem assumir variâncias iguais)"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        }
+      ]
+    },
+    {
+      "id": "regressionCoefficientTest",
+      "concept": "t test of coefficients",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "t test of coefficients",
+        "translationKey": "t test of coefficients",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of a fitted regression coefficient against a null value using a t reference distribution.",
+      "context": "Regression/model coefficient inference.",
+      "note": "The sourceVariants field records the z-reference variant.",
+      "translations": {
+        "en": "t test of coefficients",
+        "ja": "係数の t 検定",
+        "fr": "test t des coefficients",
+        "de": "t-Test der Koeffizienten",
+        "es": "Prueba t de coeficientes",
+        "zhHans": "系数的 t 检验",
+        "ko": "계수의 t 검정",
+        "ptBR": "Teste t dos coeficientes"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "z test of coefficients",
+            "translationKey": "z test of coefficients",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "z test of coefficients",
+            "ja": "係数の z 検定",
+            "fr": "test z des coefficients",
+            "de": "z-Test der Koeffizienten",
+            "es": "Prueba z de coeficientes",
+            "zhHans": "系数的 z 检验",
+            "ko": "계수의 z 검정",
+            "ptBR": "Teste z dos coeficientes"
+          },
+          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        }
+      ]
+    },
+    {
+      "id": "tamhaneT2PrimeTest",
+      "concept": "Tamhane's T2'-test for unequal variances",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Tamhane's T2'-test for unequal variances",
+        "translationKey": "Tamhane's T2'-test for unequal variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A pairwise multiple-comparison procedure for group means that does not assume equal variances; T2' is a distinct Tamhane procedure variant.",
+      "context": "Post hoc comparisons following an unequal-variance one-way analysis.",
+      "note": "Keep distinct from Tamhane's T2; the exact procedure and degrees-of-freedom approximation should be checked in its API context.",
+      "translations": {
+        "en": "Tamhane's T2'-test for unequal variances",
+        "ja": "不等分散の Tamhane の T2' 検定",
+        "fr": "test T2' de Tamhane pour variances inégales",
+        "de": "Tamhane-T2'-Test für ungleiche Varianzen",
+        "es": "Prueba T2' de Tamhane para varianzas desiguales",
+        "zhHans": "方差不等的 Tamhane T2' 检验",
+        "ko": "불등분산에 대한 Tamhane의 T2' 검정",
+        "ptBR": "Teste T2' de Tamhane para variâncias desiguais"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "chiSquareGivenProbabilities",
+      "concept": "Chi-squared test for given probabilities",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Chi-squared test for given probabilities",
+        "translationKey": "Chi-squared test for given probabilities",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A chi-squared goodness-of-fit test comparing observed category counts with expected counts under specified probabilities.",
+      "context": "Multinomial/count goodness-of-fit analysis.",
+      "note": "Distinct from a test of independence in a contingency table.",
+      "translations": {
+        "en": "Chi-squared test for given probabilities",
+        "ja": "与えられた確率に対するカイ二乗検定",
+        "fr": "test du khi-deux pour probabilités données",
+        "de": "Chi-Quadrat-Test für gegebene Wahrscheinlichkeiten",
+        "es": "Prueba chi-cuadrado para probabilidades dadas",
+        "zhHans": "给定概率的卡方检验",
+        "ko": "주어진 확률에 대한 카이제곱 검정",
+        "ptBR": "Teste qui-quadrado para probabilidades dadas"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "medianOfDifferences",
+      "concept": "Median of Differences",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Median of Differences",
+        "translationKey": "Median of Differences",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The median of within-pair differences, calculated after subtracting paired observations in the specified order.",
+      "context": "Paired-sample descriptive and nonparametric analysis.",
+      "note": "Do not conflate with the difference between two independent sample medians.",
+      "translations": {
+        "en": "Median of Differences",
+        "ja": "差の中央値",
+        "fr": "Médiane des différences",
+        "de": "Median der Differenzen",
+        "es": "Mediana de las diferencias",
+        "zhHans": "差值的中位数",
+        "ko": "차이의 중앙값",
+        "ptBR": "Mediana das diferenças"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
     }
