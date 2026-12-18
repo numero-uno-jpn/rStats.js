@@ -382,6 +382,10 @@ function compareFits(fits: readonly LmerResult[], options: LmerCompareOptions): 
  * @category Mixed models
  */
 export function lmerAnova(fit: LmerResult, options?: LmerAnovaOptions): LmerAnovaTable;
+/** Compare a set of linear mixed-model fits by likelihood-ratio tests.
+ * @param fits At least two original {@link lmer} fits, fitted to the same data object and rows.
+ * @param options See {@link LmerCompareOptions}; controls refitting and model names.
+ */
 export function lmerAnova(fits: readonly LmerResult[], options?: LmerCompareOptions): LmerCompareTable;
 export function lmerAnova(
   fit: LmerResult | readonly LmerResult[],

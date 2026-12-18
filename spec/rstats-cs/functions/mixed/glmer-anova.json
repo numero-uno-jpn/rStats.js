@@ -87,17 +87,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "At least two original fits of {@link glmer }, {@link lmer }, or {@link glm }, including at least one mixed-model fit.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -147,17 +146,16 @@
                 }
               }
             ],
+            "description": "See {@link LmerCompareOptions}; controls refitting and model names.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fits: readonly (GlmResult | GlmerResult | LmerResult)[], options?: LmerCompareOptions): LmerCompareTable",
@@ -173,7 +171,7 @@
     ]
   },
   "semantics": {
-    "summary": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer }, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.\n\nFor one fit: for each term of the fixed effects (in the order of the columns, the intercept left out), the\nsequential Wald sum of squares, the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of\nR_X'R_X at the conditional mode), its number of columns (`npar`), the mean square and F = mean square / σ² (σ = 1\nfor binomial and poisson). As in lme4, there are no p-values (the statistics need not be F distributed).\n\nFor several fits: fits of {@link glmer }, {@link lmer } and {@link glm } together (at least one of glmer or lmer). The\nglmer and lmer fits must be fitted to the same data object with the same rows and the same response (the left-hand\nside of the formula); a glm fit must have the same number of observations and the same response values; all must\nhave the same prior weights. lmer's REML fits are refitted by maximum likelihood (unless `refit: false`); the models\nare sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test\nwhere that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),\nits fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger\nfit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see\n{@link glmer }), so that it can be compared with the Laplace fit and with glm.",
+    "summary": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer }, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.\n\nFor one fit: for each term of the fixed effects (in the order of the columns, the intercept left out), the\nsequential Wald sum of squares, the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of\nR_X'R_X at the conditional mode), its number of columns (`npar`), the mean square and F = mean square / σ² (σ = 1\nfor binomial and poisson). As in lme4, there are no p-values (the statistics need not be F distributed).\n\nFor several fits: fits of {@link glmer }, {@link lmer } and {@link glm } together (at least one of glmer or lmer). The\nglmer and lmer fits must be fitted to the same data object with the same rows and the same response (the left-hand\nside of the formula); a glm fit must have the same number of observations and the same response values; all must\nhave the same prior weights. lmer's REML fits are refitted by maximum likelihood (unless `refit: false`); the models\nare sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test\nwhere that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),\nits fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger\nfit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see\n{@link glmer }), so that it can be compared with the Laplace fit and with glm.\nCompare a set of generalized or linear mixed-model fits by likelihood-ratio tests.",
     "details": [
       "With one fit, no options are accepted: every option name, including refit and names, throws a RangeError from checkOptions with an empty list of known names.",
       "The refit and names options apply only to the several-fits overload; the applicability column is \"always\" because the overload id cannot be written in an applicability expression.",

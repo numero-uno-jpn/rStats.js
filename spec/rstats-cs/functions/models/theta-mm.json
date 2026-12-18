@@ -23,17 +23,16 @@
             "tsType": "GlmResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "A fitted `glm` whose response, means, and prior weights are used.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaResult",
@@ -57,17 +56,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The observed counts.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "mu",
@@ -77,17 +75,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The corresponding fitted means.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "dfr",
@@ -97,17 +94,16 @@
             "tsType": "number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The residual degrees of freedom.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -157,17 +153,16 @@
                 }
               }
             ],
+            "description": "See {@link ThetaOptions}; may supply observation weights.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
@@ -183,7 +178,7 @@
     ]
   },
   "semantics": {
-    "summary": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
+    "summary": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.\nEstimate theta by matching the Pearson statistic to the residual degrees of freedom.",
     "details": [
       "The overload thetaMm(fit) takes the response, fitted means and prior weights from the fitted glm, whereas R's theta.mm treats the weights as 1 in that case.",
       "The estimate is the value of theta at which the Pearson statistic sum of w (y - mu)^2 / V, with V = mu + mu^2 / theta, equals dfr.",

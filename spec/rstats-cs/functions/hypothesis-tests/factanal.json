@@ -174,18 +174,17 @@
                 }
               }
             ],
+            "description": "See {@link FactanalOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: null | readonly (readonly number[])[], factors: number, options?: FactanalOptions): FactanalResult",

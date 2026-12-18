@@ -176,18 +176,17 @@
                 }
               }
             ],
+            "description": "See {@link JonckheereTestOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample, g: readonly GroupLabel[], options?: JonckheereTestOptions): JonckheereTestResult",

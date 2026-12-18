@@ -929,6 +929,11 @@
     "en": "One fit, or an array of fits to compare.",
     "ja": "1 つの当てはめ、または比較する当てはめの配列です。"
   },
+  "glmAnova#@param options": {
+    "hash": "87514e460c07",
+    "en": "See {@link GlmAnovaOptions}.",
+    "ja": "{@link GlmAnovaOptions} を参照してください。"
+  },
   "glmAnova#summary": {
     "hash": "750551923762",
     "en": "Analysis of deviance, for one `glm` fit (the sequential table, each column of `x` added in order) or for several\nfits of the same data (`anova(fit1, fit2, ...)`). Equivalent to R's `anova()`.",
@@ -1109,6 +1114,11 @@
     "en": "A formula such as `\"y ~ x + f\"`; `offset(log(t))` terms are offsets.",
     "ja": "`\"y ~ x + f\"` のような式です。`offset(log(t))` の項はオフセットです。"
   },
+  "glmNb(0)#@param options": {
+    "hash": "1b5a453ead8f",
+    "en": "See {@link GlmNbFormulaOptions}; controls the formula fit and theta estimation.",
+    "ja": ""
+  },
   "glmNb(0)#@throws": {
     "hash": "a8f17642f65f",
     "en": "RangeError if a response is negative or all are zero; the errors of `glm`.",
@@ -1123,6 +1133,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmNb(1)#@param options": {
+    "hash": "bdc0e4870b87",
+    "en": "See {@link GlmNbOptions}; controls the matrix-form fit and theta estimation.",
+    "ja": ""
   },
   "glmNb(1)#@param x": {
     "hash": "b7f82c059e04",
@@ -1254,6 +1269,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "glmRstandard#@param given": {
+    "hash": "54126252ee3c",
+    "en": "The fitted generalized linear model.",
+    "ja": "当てはめた一般化線形モデルです。"
+  },
+  "glmRstandard#@param options": {
+    "hash": "8c3292295982",
+    "en": "See {@link GlmRstandardOptions}.",
+    "ja": "{@link GlmRstandardOptions} を参照してください。"
+  },
   "glmRstandard#summary": {
     "hash": "2e663834b3aa",
     "en": "Standardized Pearson (default) or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit.\nEquivalent to R's `rstandard()`. The residuals are divided by sigma sqrt(1 - h), sigma the square root of the\ndispersion, as R 4.6, whose default type is `\"pearson\"` (R before 4.6: `\"deviance\"`).",
@@ -1354,6 +1379,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "thetaMd(0)#@param fit": {
+    "hash": "9d119ca1fcf4",
+    "en": "A fitted `glm` whose response, means, and prior weights are used.",
+    "ja": ""
+  },
   "thetaMd(0)#@throws": {
     "hash": "b39d9f6f46ac",
     "en": "RangeError if the lengths differ or a value is out of range.",
@@ -1364,40 +1394,43 @@
     "en": "The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
     "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。"
   },
-  "thetaMd(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "thetaMd(1)#@param dfr": {
     "hash": "31371f1ccbcc",
     "en": "The residual degrees of freedom.",
     "ja": "残差の自由度です。"
   },
   "thetaMd(1)#@param mu": {
-    "hash": "d2e9946c2e85",
-    "en": "The means.",
-    "ja": "平均です。"
+    "hash": "ab594d7d3f15",
+    "en": "The corresponding fitted means.",
+    "ja": "平均です。",
+    "stale": true
+  },
+  "thetaMd(1)#@param options": {
+    "hash": "ca8844710ec0",
+    "en": "See {@link ThetaOptions}; may supply observation weights.",
+    "ja": ""
   },
   "thetaMd(1)#@param y": {
-    "hash": "d60297c893e9",
-    "en": "The counts, or a fitted `glm`.",
-    "ja": "計数、または当てはめた `glm` です。"
-  },
-  "thetaMd(1)#@throws": {
-    "hash": "b39d9f6f46ac",
-    "en": "RangeError if the lengths differ or a value is out of range.",
-    "ja": "長さが違うとき、または値が範囲外のとき RangeError。"
+    "hash": "c91c9509ec32",
+    "en": "The observed counts.",
+    "ja": "計数、または当てはめた `glm` です。",
+    "stale": true
   },
   "thetaMd(1)#summary": {
-    "hash": "fee7edb5d1a7",
-    "en": "The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
-    "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。"
+    "hash": "8c78a11c0903",
+    "en": "Estimate theta by matching the deviance to the residual degrees of freedom.",
+    "ja": "逸脱度を残差の自由度に等しくする theta の推定値です。R の `MASS::theta.md(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.md(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。逸脱度は theta とともに Poisson の逸脱度まで増えるので、それが `dfr` を超えないときは根がなく、推定値は警告つきの `Infinity` です (R は \"estimate truncated at zero\" とともに 0 を返します)。",
+    "stale": true
   },
   "thetaMl(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "thetaMl(0)#@param fit": {
+    "hash": "9d119ca1fcf4",
+    "en": "A fitted `glm` whose response, means, and prior weights are used.",
+    "ja": ""
   },
   "thetaMl(0)#@throws": {
     "hash": "0d7cec518992",
@@ -1409,35 +1442,38 @@
     "en": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
     "ja": "与えた平均に対する負の二項分布の形状パラメータ theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。"
   },
-  "thetaMl(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "thetaMl(1)#@param mu": {
-    "hash": "18e6075d6c93",
-    "en": "The means (positive), one per count.",
-    "ja": "平均です (正の値)。計数ごとに 1 つです。"
+    "hash": "37676eaf72c6",
+    "en": "The positive fitted means, one per count.",
+    "ja": "平均です (正の値)。計数ごとに 1 つです。",
+    "stale": true
+  },
+  "thetaMl(1)#@param options": {
+    "hash": "ca8844710ec0",
+    "en": "See {@link ThetaOptions}; may supply observation weights.",
+    "ja": ""
   },
   "thetaMl(1)#@param y": {
-    "hash": "5c10e9bf6353",
-    "en": "The counts (non-negative), or a fitted `glm` (its responses, fitted means and prior weights are used).",
-    "ja": "計数 (負でない値)、または当てはめた `glm` です (その応答、当てはめた平均、事前の重みを使います)。"
-  },
-  "thetaMl(1)#@throws": {
-    "hash": "0d7cec518992",
-    "en": "RangeError if the lengths differ, a value is out of range, or all the counts are zero.",
-    "ja": "長さが違うとき、値が範囲外のとき、または計数がすべて 0 のとき RangeError。"
+    "hash": "9e559b505c55",
+    "en": "The observed non-negative counts.",
+    "ja": "計数 (負でない値)、または当てはめた `glm` です (その応答、当てはめた平均、事前の重みを使います)。",
+    "stale": true
   },
   "thetaMl(1)#summary": {
-    "hash": "2df923d0056c",
-    "en": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
-    "ja": "与えた平均に対する負の二項分布の形状パラメータ theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。"
+    "hash": "150ee519de5a",
+    "en": "Estimate theta by maximum likelihood from counts and their fitted means.",
+    "ja": "与えた平均に対する負の二項分布の形状パラメータ theta の最尤推定値を、標準誤差とともに求めます。R の `MASS::theta.ml(y, mu, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.ml(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。スコアの根を最後の桁まで求めます (R の反復は `eps` の範囲で止まり、標準誤差は一歩前のものです)。データに過分散がないときは尤度が Poisson 極限へ増え続けるので、推定値は警告つきの `Infinity` です (R は反復の上限で止まった所を返します)。平均が大きく散らばると、尤度が複数の局所的な極大を持つことや、Poisson 極限のそばに極大を持つことがあります。そのすべてを求め、尤度の最も大きいものを返します (R は初期値から反復が行き着いたものを返します)。",
+    "stale": true
   },
   "thetaMm(0)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "thetaMm(0)#@param fit": {
+    "hash": "9d119ca1fcf4",
+    "en": "A fitted `glm` whose response, means, and prior weights are used.",
+    "ja": ""
   },
   "thetaMm(0)#@throws": {
     "hash": "b39d9f6f46ac",
@@ -1449,34 +1485,32 @@
     "en": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
     "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
   },
-  "thetaMm(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "thetaMm(1)#@param dfr": {
     "hash": "31371f1ccbcc",
     "en": "The residual degrees of freedom.",
     "ja": "残差の自由度です。"
   },
   "thetaMm(1)#@param mu": {
-    "hash": "d2e9946c2e85",
-    "en": "The means.",
-    "ja": "平均です。"
+    "hash": "ab594d7d3f15",
+    "en": "The corresponding fitted means.",
+    "ja": "平均です。",
+    "stale": true
+  },
+  "thetaMm(1)#@param options": {
+    "hash": "ca8844710ec0",
+    "en": "See {@link ThetaOptions}; may supply observation weights.",
+    "ja": ""
   },
   "thetaMm(1)#@param y": {
-    "hash": "d60297c893e9",
-    "en": "The counts, or a fitted `glm`.",
-    "ja": "計数、または当てはめた `glm` です。"
-  },
-  "thetaMm(1)#@throws": {
-    "hash": "b39d9f6f46ac",
-    "en": "RangeError if the lengths differ or a value is out of range.",
-    "ja": "長さが違うとき、または値が範囲外のとき RangeError。"
+    "hash": "c91c9509ec32",
+    "en": "The observed counts.",
+    "ja": "計数、または当てはめた `glm` です。",
+    "stale": true
   },
   "thetaMm(1)#summary": {
-    "hash": "907ba32a5b2e",
-    "en": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
-    "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。"
+    "hash": "b769a4f2861d",
+    "en": "Estimate theta by matching the Pearson statistic to the residual degrees of freedom.",
+    "ja": "theta のモーメント推定値です。Pearson 統計量 (分散を V = mu + mu^2 / theta とした w (y - mu)^2 / V の和) が残差の自由度に等しくなる値です。R の `MASS::theta.mm(y, mu, dfr, weights = )` と同等です。データの代わりに当てはめた `glm` を渡すと `theta.mm(fit)` で、fit の事前の重みを使います (R はそこで重みを 1 とします)。Poisson 統計量が `dfr` を超えないときは、R と同じく `Infinity` です。",
+    "stale": true
   }
 }

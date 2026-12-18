@@ -188,6 +188,10 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
 /**
  * H and I2 with Higgins and Thompson's (2002) intervals (H at least 1, as meta). Not an R function.
  *
+ * @param Q Cochran's Q statistic for heterogeneity.
+ * @param k Number of studies.
+ * @param level Confidence level for the intervals, between 0 and 1.
+ *
  * @category Meta-analysis
  */
 export function heterogeneityIntervals(Q: number, k: number, level: number): {

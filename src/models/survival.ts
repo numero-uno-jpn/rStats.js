@@ -466,6 +466,9 @@ export function survfit(formula: string, data: DataFrame, options?: SurvfitFormu
 /**
  * Predicted survival curves of a Cox model fitted from a formula: the same as {@link survfitCoxph} on the fit (R's
  * `survfit(coxph(...), newdata)`).
+ *
+ * @param fit A Cox model fitted from a formula.
+ * @param options See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.
  */
 export function survfit(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult;
 export function survfit(time: readonly number[] | string | CoxphFormulaResult, status?: readonly (number | string | boolean | null)[] | DataFrame | SurvfitCoxphFitOptions, options: SurvfitOptions | SurvfitFormulaOptions = {}): SurvfitResult | SurvfitCoxphResult {

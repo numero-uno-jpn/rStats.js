@@ -23,17 +23,16 @@
             "tsType": "RqResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "A fitted quantile-regression model returned by {@link rq}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newdata",
@@ -43,17 +42,16 @@
             "tsType": "DataFrame",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Data frame of predictor values for the observations to predict.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -174,18 +172,17 @@
                 }
               }
             ],
+            "description": "See {@link RqPredictOptions}; controls interval type and confidence level.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RqResult, newdata: DataFrame, options?: RqPredictOptions): RqPredictResult",

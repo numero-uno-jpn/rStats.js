@@ -452,6 +452,7 @@ export function design(parsed: ParsedFormula, data: DataFrame, options: DesignOp
  *
  * @param formula A formula such as `"y ~ A * B"`, `"y ~ x + A - 1"` or `"~ A"`.
  * @param data The data frame: an object of columns.
+ * @param options See {@link ModelMatrixOptions}.
  *
  * @example
  * ```ts

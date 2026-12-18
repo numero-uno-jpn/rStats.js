@@ -261,17 +261,16 @@
                 }
               }
             ],
+            "description": "See {@link AovEzOptions}.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(data: DataFrame, options: AovEzOptions): AovEzResult",

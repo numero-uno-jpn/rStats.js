@@ -341,7 +341,9 @@ export interface AovStrataSummary extends DataUsageResult {
  * @category Linear models and ANOVA
  */
 export function aovSummary(fit: AovStrataFit): AovStrataSummary;
+/** The ANOVA table for a formula-based fit without error strata. */
 export function aovSummary(fit: LmFormulaResult): AnovaTable;
+/** Summarize either a formula-based ANOVA fit or a fit with error strata. */
 export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | AovStrataSummary;
 export function aovSummary(fit: LmFormulaResult | AovStrataFit): AnovaTable | AovStrataSummary {
   if (typeof fit === "object" && fit !== null && (fit as AovStrataFit).multistratum === true) {

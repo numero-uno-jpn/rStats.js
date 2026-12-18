@@ -133,7 +133,7 @@ export interface MetaSubgroupResult extends DataUsageResult {
  * @param options Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.
  * @category Meta-analysis
  */
-export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { tauCommon?: boolean } = {}): MetaSubgroupResult {
+export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Whether to estimate one common between-study variance across the subgroups; defaults to false. */ tauCommon?: boolean } = {}): MetaSubgroupResult {
   checkOptions(options, META_SUBGROUP_KEYS, "metaSubgroup"); // generated: option-keys.mjs
   if (subgroup.length !== overall.TE.length) throw new RangeError("metaSubgroup: one subgroup per study");
   const ok = new Set(finiteIdx(overall));
@@ -420,7 +420,7 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
@@ -439,7 +439,7 @@ export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
@@ -529,7 +529,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @param options Common meta-analysis settings plus the side to fill and maximum iteration count.
  * @category Meta-analysis
  */
-export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { side?: "left" | "right"; maxiter?: number } = {}): TrimfillResult {
+export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. */ maxiter?: number } = {}): TrimfillResult {
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
   // studies mapped back (log 110)

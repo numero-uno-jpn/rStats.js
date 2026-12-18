@@ -202,6 +202,7 @@ export function promaxRotation(L: readonly (readonly number[])[], m = 4): { load
  *
  * @param x The data matrix (array of rows), or `null` with `options.covmat`.
  * @param factors The number of factors.
+ * @param options See {@link FactanalOptions}.
  *
  * @example
  * ```ts

@@ -1434,6 +1434,11 @@
     "en": "The number of factors.",
     "ja": "因子の数です。"
   },
+  "factanal#@param options": {
+    "hash": "37a406bceeb2",
+    "en": "See {@link FactanalOptions}.",
+    "ja": "{@link FactanalOptions} を参照してください。"
+  },
   "factanal#@param x": {
     "hash": "b79a8c1ee488",
     "en": "The data matrix (array of rows), or `null` with `options.covmat`.",
@@ -1704,15 +1709,10 @@
     "en": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.\n\nPairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;\nwith fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error\n(the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set\nto ±0.9999 with a warning.\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, polycor's chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
     "ja": "数値変数と順序変数のポリシリアル相関です。既定は 2 段階の便宜的な (ad hoc) 推定です。R の `polycor::polyserial(x, y)` と同等です。\n\n欠測値を含む組は除外されます。`y` のカテゴリは、相異なる値を昇順に並べたもので、1、2、... と符号化されます。カテゴリが 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。`x` が無限大の値を含むか定数の場合はエラーです (相関が定義されません。polycor も停止します)。2 段階の推定値が ±0.9999 を超える場合は、±0.9999 に設定され、警告が出ます。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、polycor の 2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
   },
-  "polyserial(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "polyserial(1)#@param options": {
-    "hash": "b148a017be36",
-    "en": "`ML` and `stdErr` (see {@link PolycorOptions}).",
-    "ja": "`ML` と `stdErr` ({@link PolycorOptions} を参照)。"
+    "hash": "c39f409a9f41",
+    "en": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
+    "ja": "{@link PolycorOptions} を参照してください。`ML` を指定すると、相関と閾値を同時に最尤推定します。"
   },
   "polyserial(1)#@param x": {
     "hash": "0cd40f5bbb97",
@@ -1720,13 +1720,13 @@
     "ja": "数値変数です。"
   },
   "polyserial(1)#@param y": {
-    "hash": "27ec7b0860cb",
-    "en": "Categories of the ordinal variable, the same length.",
-    "ja": "順序変数のカテゴリです。長さは同じです。"
+    "hash": "a6a07b578823",
+    "en": "Categories of the ordinal variable, the same length as `x`.",
+    "ja": "順序変数のカテゴリです。`x` と同じ長さで指定します。"
   },
   "polyserial(1)#summary": {
-    "hash": "d6e3dd13a3b7",
-    "en": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.\n\nPairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;\nwith fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error\n(the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set\nto ±0.9999 with a warning.\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, polycor's chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
-    "ja": "数値変数と順序変数のポリシリアル相関です。既定は 2 段階の便宜的な (ad hoc) 推定です。R の `polycor::polyserial(x, y)` と同等です。\n\n欠測値を含む組は除外されます。`y` のカテゴリは、相異なる値を昇順に並べたもので、1、2、... と符号化されます。カテゴリが 2 未満のときは、`rho` は `NaN` になり、結果にはほかのフィールドがありません。`x` が無限大の値を含むか定数の場合はエラーです (相関が定義されません。polycor も停止します)。2 段階の推定値が ±0.9999 を超える場合は、±0.9999 に設定され、警告が出ます。\n\n`ML` を指定すると、相関と閾値を最尤法で同時に推定します。`stdErr` を指定すると、結果にはそれらの分散、polycor の 2 変量正規性のカイ二乗検定、閾値も加わります (`stdErr` だけの場合は、2 段階の閾値を与えたうえで相関を最大化します)。厳密な最大値を返します (R の最適化ルーチンは、それより約 1e-4 手前で止まります)。尤度が |rho| = 0.9999 まで増加し続ける場合、`rho` は ±0.9999 になり、警告が出ます。"
+    "hash": "3e7c0629fd6b",
+    "en": "Polyserial correlation without requesting standard errors.",
+    "ja": "標準誤差を求めずにポリシリアル相関を計算します。"
   }
 }

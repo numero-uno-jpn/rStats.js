@@ -163,18 +163,17 @@
                 }
               }
             ],
+            "description": "See {@link AddDropOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: StepModel, data: DataFrame, options?: AddDropOptions): AddDropTable",

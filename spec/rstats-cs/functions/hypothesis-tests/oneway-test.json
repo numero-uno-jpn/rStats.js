@@ -51,7 +51,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "OnewayTestOptions | readonly GroupLabel[] | undefined",
-            "description": "Group labels, parallel to `x` (or the options, when `x` is an array of samples).\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload).",
+            "description": "Group labels, parallel to `x` (or the options, when `x` is an array of samples).",
             "options": [
               {
                 "id": "varEqual",
@@ -177,17 +177,16 @@
                 }
               }
             ],
+            "description": "See {@link OnewayTestOptions}.\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload).",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: OnewayTestOptions | readonly GroupLabel[], options?: OnewayTestOptions): OnewayTestResult",

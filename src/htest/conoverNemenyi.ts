@@ -418,6 +418,9 @@ export function frdAllPairsConoverTest(
 export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[]): PMCMRResult;
 /**
  * Nemenyi's all-pairs test from long data: responses, group labels and block labels (each combination once).
+ * @param y Response values, one per block-by-group combination.
+ * @param groups Group label for each response.
+ * @param blocks Block label for each response; each group/block combination occurs once.
  */
 export function frdAllPairsNemenyiTest(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[]): PMCMRResult;
 export function frdAllPairsNemenyiTest(y: readonly (readonly number[])[] | Sample, groups?: readonly GroupLabel[], blocks?: readonly GroupLabel[]): PMCMRResult {

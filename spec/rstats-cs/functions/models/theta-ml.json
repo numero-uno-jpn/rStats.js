@@ -23,17 +23,16 @@
             "tsType": "GlmResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "A fitted `glm` whose response, means, and prior weights are used.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaMlResult",
@@ -69,17 +68,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The observed non-negative counts.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "mu",
@@ -101,17 +99,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The positive fitted means, one per count.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -161,17 +158,16 @@
                 }
               }
             ],
+            "description": "See {@link ThetaOptions}; may supply observation weights.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult",
@@ -187,7 +183,7 @@
     ]
   },
   "semantics": {
-    "summary": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
+    "summary": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).\nEstimate theta by maximum likelihood from counts and their fitted means.",
     "details": [
       "With the fitted-model overload, the response, fitted means and prior weights of the glm fit are used in place of y, mu and weights.",
       "Where the data show no overdispersion, the likelihood increases towards the Poisson limit, so theta is Infinity and a warning is returned.",

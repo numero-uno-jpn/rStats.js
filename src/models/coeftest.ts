@@ -225,6 +225,8 @@ function nobsOf(fit: RobustFit): number {
  *
  * @param fit The result of {@link lm} or {@link glm}.
  *
+ * @param options See {@link CoeftestOptions}.
+ *
  * @example
  * ```ts
  * const fit = lm([1, 2, 3, 4, 5, 6], [1.1, 2.3, 2.8, 4.5, 4.9, 6.4]);
@@ -289,6 +291,8 @@ function percentNames(a: number): [string, string] {
  * its original matrix, not for a copy of the matrix (which gives intervals of width 0 where it holds 0).
  *
  * @param fit The result of {@link lm} or {@link glm}.
+ *
+ * @param options See {@link CoefciOptions}.
  *
  * @example
  * ```ts

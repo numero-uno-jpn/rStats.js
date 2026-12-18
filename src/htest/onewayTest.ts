@@ -56,6 +56,7 @@ export interface OnewayTestResult extends Omit<HTest, "alternative" | "parameter
  *
  * @param x An array of samples, or one sample with group labels `g`.
  * @param g Group labels, parallel to `x` (or the options, when `x` is an array of samples).
+ * @param options See {@link OnewayTestOptions}.
  *
  * There is also a formula form, `onewayTest("y ~ A + B", data, options)` (next overload).
  *

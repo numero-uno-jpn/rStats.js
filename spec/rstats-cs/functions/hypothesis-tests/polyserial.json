@@ -136,17 +136,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The numeric variable.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -156,17 +155,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Categories of the ordinal variable, the same length as `x`.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -218,17 +216,16 @@
                 }
               }
             ],
+            "description": "See {@link PolycorOptions}; `ML` requests joint maximum likelihood.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult",
@@ -244,7 +241,7 @@
     ]
   },
   "semantics": {
-    "summary": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.\n\nPairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;\nwith fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error\n(the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set\nto ±0.9999 with a warning.\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, polycor's chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.",
+    "summary": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.\n\nPairs with a missing value are dropped. The categories of `y` are its sorted distinct values, coded 1, 2, ...;\nwith fewer than two, `rho` is `NaN` (and the result has no other fields). An infinite or constant `x` is an error\n(the correlation is undefined; polycor stops too). A two-step estimate beyond ±0.9999 is set\nto ±0.9999 with a warning.\n\nWith `ML`, the correlation and the thresholds are estimated together by maximum likelihood; with `stdErr`, the\nresult also has their variances, polycor's chi-square test of bivariate normality and the thresholds (with `stdErr`\nalone, the correlation is maximised given the two-step thresholds). The exact maximum is returned (R's optimisers\nstop about 1e-4 short of it). If the likelihood increases up to |rho| = 0.9999, `rho` is ±0.9999 with a warning.\nPolyserial correlation without requesting standard errors.",
     "details": [
       "Pairs with a missing value in either variable are dropped before estimation.",
       "The categories of y are its sorted distinct values, coded 1, 2, ...; with fewer than two categories, rho is NaN and the result has no other fields.",

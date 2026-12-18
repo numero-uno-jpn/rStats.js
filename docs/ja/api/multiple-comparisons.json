@@ -469,6 +469,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "TukeyHSD#@param g": {
+    "hash": "813695389ad5",
+    "en": "Group labels parallel to `x`, or {@link TukeyHSDOptions} in the second position when `x` is an array of samples.",
+    "ja": "`x` と対応する群ラベルです。または、`x` が標本の配列の場合は、2 番目の位置に {@link TukeyHSDOptions} を指定します。"
+  },
+  "TukeyHSD#@param options": {
+    "hash": "db6dae668b15",
+    "en": "See {@link TukeyHSDOptions}.",
+    "ja": "{@link TukeyHSDOptions} を参照してください。"
+  },
   "TukeyHSD#@param x": {
     "hash": "44f797358d11",
     "en": "An array of samples (groups), or one sample with group labels `g` (then `options` comes third).",
@@ -739,6 +749,21 @@
     "en": "Nemenyi's all-pairs comparison of mean ranks after a Friedman test (Nemenyi, Wilcoxon and Wilcox). Equivalent to\n`PMCMRplus::frdAllPairsNemenyiTest()` in R. The statistic is q = |R̄_i − R̄_j| / √(k (k + 1)/(12 b)) with p-values from the\nstudentized range (k means, infinite df).",
     "ja": "Friedman 検定の後の、平均順位の Nemenyi による全対比較です (Nemenyi、Wilcoxon、Wilcox)。R の `PMCMRplus::frdAllPairsNemenyiTest()` と同等です。統計量は q = |R̄_i − R̄_j| / √(k (k + 1)/(12 b)) で、p 値は k 個の平均と無限大の自由度のスチューデント化範囲から求めます。"
   },
+  "frdAllPairsNemenyiTest(1)#@param blocks": {
+    "hash": "8ae68637a8ad",
+    "en": "Block label for each response; each group/block combination occurs once.",
+    "ja": "各応答に対応するブロックのラベルです。各群とブロックの組み合わせは 1 回ずつ現れます。"
+  },
+  "frdAllPairsNemenyiTest(1)#@param groups": {
+    "hash": "2aff0e493733",
+    "en": "Group label for each response.",
+    "ja": "各応答に対応する群のラベルです。"
+  },
+  "frdAllPairsNemenyiTest(1)#@param y": {
+    "hash": "4f0f0df39413",
+    "en": "Response values, one per block-by-group combination.",
+    "ja": "ブロックと群の組み合わせごとに 1 つずつの応答値です。"
+  },
   "frdAllPairsNemenyiTest(1)#summary": {
     "hash": "3a7d8f4d689f",
     "en": "Nemenyi's all-pairs test from long data: responses, group labels and block labels (each combination once).",
@@ -874,6 +899,11 @@
     "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
     "ja": "群のラベルです。`x` と対応させます (群は、ソートしたラベルの順になります)。"
   },
+  "kwAllPairsDunnTest#@param options": {
+    "hash": "a742cd1f2a07",
+    "en": "See {@link KwAllPairsDunnTestOptions}.",
+    "ja": "{@link KwAllPairsDunnTestOptions} を参照してください。"
+  },
   "kwAllPairsDunnTest#@param x": {
     "hash": "740ef4cf6e31",
     "en": "Response values.",
@@ -969,6 +999,11 @@
     "en": "Group labels, parallel to `x` (groups in the order of the sorted labels).",
     "ja": "群のラベルです。`x` と対応させます (群は、ソートしたラベルの順になります)。"
   },
+  "manyOneUTest#@param options": {
+    "hash": "b4f7d0fa9397",
+    "en": "See {@link ManyOneTestOptions}.",
+    "ja": "{@link ManyOneTestOptions} を参照してください。"
+  },
   "manyOneUTest#@param x": {
     "hash": "740ef4cf6e31",
     "en": "Response values.",
@@ -1014,6 +1049,11 @@
     "en": "Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then\n  numbered over the groups kept, as in R).",
     "ja": "群ごとの試行回数です。`x` または `n` に `NaN` を含む群は除外されます (その場合、行と列の番号は\n  残った群について、R と同じく振り直されます)。"
   },
+  "pairwisePropTest#@param options": {
+    "hash": "69cd4a84420b",
+    "en": "See {@link PairwisePropTestOptions}.",
+    "ja": "{@link PairwisePropTestOptions} を参照してください。"
+  },
   "pairwisePropTest#@param x": {
     "hash": "ed791b1914ab",
     "en": "Numbers of successes per group.",
@@ -1033,6 +1073,11 @@
     "hash": "0240cda1f378",
     "en": "Group labels, parallel to `x`.",
     "ja": "群のラベルです。`x` と対応させます。"
+  },
+  "pairwiseTTest#@param options": {
+    "hash": "1a4353bfbd7f",
+    "en": "See {@link PairwiseTTestOptions}.",
+    "ja": "{@link PairwiseTTestOptions} を参照してください。"
   },
   "pairwiseTTest#@param x": {
     "hash": "740ef4cf6e31",

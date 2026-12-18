@@ -23,17 +23,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix, with one observation per row.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Numeric response values.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -616,17 +614,16 @@
                 }
               }
             ],
+            "description": "See {@link CvGlmnetOptions}; supplies the family and cross-validation settings.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: CvGlmnetOptions): CvGlmnetResult",
@@ -650,17 +647,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix, with one observation per row.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -670,17 +666,16 @@
             "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Binary or multinomial response labels.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -1241,17 +1236,16 @@
                 }
               }
             ],
+            "description": "See {@link CvGlmnetOptions}; `family` must be `\"binomial\"` or `\"multinomial\"`.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
@@ -1267,7 +1261,7 @@
     ]
   },
   "semantics": {
-    "summary": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
+    "summary": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.\nCross-validate a penalized generalized linear model with a categorical response.",
     "details": [
       "foldid is required, must have the length of y, must contain no NaN, and must define at least three folds; the same checks apply on the multinomial path.",
       "Non-numeric y (string labels) requires family \"binomial\" or \"multinomial\", and a binomial factor response must have exactly two classes.",

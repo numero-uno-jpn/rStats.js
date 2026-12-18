@@ -1,0 +1,6 @@
+[
+ {
+  "test": "test/rIndexDoc.test.ts > the R function index docs/r-functions.md is the current output of scripts/r-index.mjs",
+  "message": "AssertionError: expected '# R functions in rStats.js\\n\\nEnglish…' to be '# R functions in rStats.js\\n\\nEnglish…' // Object.is equality"
+ }
+]

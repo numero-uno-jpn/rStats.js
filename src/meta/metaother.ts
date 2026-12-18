@@ -243,7 +243,7 @@ export function metainc(e1: readonly number[], t1: readonly number[], e2: readon
  * @param options Effect-measure and meta-analysis settings; `sm` selects Fisher-z (`"ZCOR"`) or raw-correlation (`"COR"`) scale.
  * @category Meta-analysis
  */
-export function metacor(cor: readonly number[], n: readonly number[], options: MetaCommonOptions & { sm?: "ZCOR" | "COR" } = {}): MetaResult {
+export function metacor(cor: readonly number[], n: readonly number[], options: MetaCommonOptions & { /** Effect measure: Fisher-z transformed correlation (default) or raw correlation. */ sm?: "ZCOR" | "COR" } = {}): MetaResult {
   checkOptions(options, METACOR_KEYS, "metacor"); // generated: option-keys.mjs
   cor = naNumbers(cor); // generated: na-normalize.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
@@ -272,7 +272,7 @@ export function metacor(cor: readonly number[], n: readonly number[], options: M
  * @param options Effect-measure, null-effect, and meta-analysis settings; `sm` selects raw means (`"MRAW"`) or log means (`"MLN"`).
  * @category Meta-analysis
  */
-export function metamean(n: readonly number[], mean: readonly number[], sd: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "MRAW" | "MLN" } = {}): MetaResult {
+export function metamean(n: readonly number[], mean: readonly number[], sd: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { /** Effect measure: raw mean (default) or log mean. */ sm?: "MRAW" | "MLN" } = {}): MetaResult {
   checkOptions(options, METAMEAN_KEYS, "metamean"); // generated: option-keys.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
   mean = naNumbers(mean); // generated: na-normalize.mjs
@@ -309,7 +309,7 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
  * @param options Effect-measure, null-rate, and meta-analysis settings; `sm` selects the rate transformation and `incr` the zero-count correction.
  * @category Meta-analysis
  */
-export function metarate(event: readonly number[], time: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "IRLN" | "IR" | "IRS" | "IRFT"; incr?: number } = {}): MetaResult {
+export function metarate(event: readonly number[], time: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { /** Rate effect measure: `"IRLN"` (default), `"IR"`, `"IRS"` or `"IRFT"`. */ sm?: "IRLN" | "IR" | "IRS" | "IRFT"; /** Continuity correction added to zero event counts for `"IRLN"` and `"IR"`; default `0.5`. */ incr?: number } = {}): MetaResult {
   checkOptions(options, METARATE_KEYS, "metarate"); // generated: option-keys.mjs
   event = naNumbers(event); // generated: na-normalize.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
@@ -344,7 +344,7 @@ export function metarate(event: readonly number[], time: readonly number[], opti
  * @param options Effect-measure, null-proportion, and meta-analysis settings; `sm` selects the proportion transformation and `incr` the continuity correction.
  * @category Meta-analysis
  */
-export function metaprop(event: readonly number[], n: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "PLOGIT" | "PFT" | "PAS" | "PRAW" | "PLN"; incr?: number } = {}): MetaResult {
+export function metaprop(event: readonly number[], n: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { /** Proportion effect measure: `"PLOGIT"` (default), `"PFT"`, `"PAS"`, `"PRAW"` or `"PLN"`. */ sm?: "PLOGIT" | "PFT" | "PAS" | "PRAW" | "PLN"; /** Continuity correction for boundary event counts; default `0.5`. */ incr?: number } = {}): MetaResult {
   checkOptions(options, METAPROP_KEYS, "metaprop"); // generated: option-keys.mjs
   event = naNumbers(event); // generated: na-normalize.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
