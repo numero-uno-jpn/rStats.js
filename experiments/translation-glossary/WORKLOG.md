@@ -1489,3 +1489,10 @@ Continued the source-grounded definition audit across time-series, normality, ca
 - Clarified Boschloo's unconditional exact null of independence/equal proportions, Cochran-Mantel-Haenszel's conditional-independence null, DeLong's equal-AUC null, Pearson-Yates's 2-by-2 independence null, and the G-test independence null.
 
 These refinements are in `docs/translation-glossary.json` and are documented in `SEMANTIC-DEFINITION-AUDIT.md`. They do not change any locale translation or runtime implementation.
+
+
+## 2026-12-19 — Identified a high-risk Hodges-Lehmann translation ambiguity
+
+After refining `differenceInPseudoMedian` to the actual Hodges-Lehmann estimand, compared the current locale wording with that definition. All seven non-English strings read literally as a “difference of (pseudo)medians”, which can imply subtracting two sample medians. For independent samples the implementation's estimate is instead the median of all pairwise cross-sample differences; paired data use within-pair differences; one-sample inference uses the pseudomedian (median of Walsh averages).
+
+Added a language-by-language candidate table to `TRANSLATION-REVIEW-CANDIDATES.md` and a note to the glossary entry. No locale values were changed; proposed replacements remain provisional pending independent statistical-language review.
