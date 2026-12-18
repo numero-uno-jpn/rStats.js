@@ -1539,3 +1539,10 @@ A source-label scan found that duplicate English display strings are not uniform
 Added `spectralFrequency`, `randomEffectsVarianceComponents`, `randomEffectsConditionalModes`, and `studyLabels` as distinct label concepts. Their locale values were transcribed from the exact source keys. Candidate wording for ambiguous locale values is recorded separately. The label inventory now states the split criterion and notes that true aliases (e.g. p-value, correlation, lower/upper bound key variants) should not be mechanically split.
 
 Current dataset: 237 concepts (71 labels + 166 terms), 49 term variants, 26 unselected term keys. All 237 entries have all seven locale source paths and eight-language values.
+
+
+## 2026-12-19 — Added fixed-effects concept alongside mixed-model random effects
+
+The mixed-model source inspection showed `fixef` contains the estimated fixed-effect coefficients β; `fixefNames` contains design-matrix column names and `coefTable` contains the coefficient table. Added a `fixedEffects` glossary concept with the exact `fixef` source key and source translations. Documented the related fields without treating their different data representations as separate statistical concepts.
+
+The glossary now contains 238 concepts: 72 labels (53 explicit English labels + 19 identity-fallback labels) and 166 terms, plus 49 term variants and 26 unselected term keys. The eight `fixef` locale values were read directly from the source dictionaries.
