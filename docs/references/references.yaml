@@ -3999,3 +3999,23 @@ references:
       Full text: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4160560/"
     note_ja: |
       <p>一般化 Cochran Q 統計量とそのモーメントをメタ回帰へ拡張する方法を提示した論文。src/meta/genq.ts の moderators を含む GENQM 系の根拠。Jackson (2013) の単純メタ解析における Q-profile 区間とは区別する。</p>
+
+  lapack3121_source:
+    type: webpage
+    authors: [Reference-LAPACK Developers]
+    year: 2025
+    title: "LAPACK Reference Source, Release v3.12.1"
+    publisher: "Reference-LAPACK"
+    links:
+      Release: "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.1"
+      Source tag: "https://github.com/Reference-LAPACK/lapack/tree/v3.12.1"
+      dgeqp3: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqp3.f"
+      dpotf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotf2.f"
+      dpstf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpstf2.f"
+      dpotri: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotri.f"
+      dgetrf: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetrf.f"
+      dgebal: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebal.f"
+      dgebak: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebak.f"
+      dlanv2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlanv2.f"
+    note_ja: |
+      <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.1 の参照実装ソース。qr.ts の dgeqp3、chol.ts の dpotf2/dpstf2/dpotri、lu.ts の dgetrf、balance.ts の dgebal/dgebak、schur.ts の dlanv2 の版を固定して参照する。これはアルゴリズムのソフトウェア上の直接出典であり、理論・誤差解析の文献として LAPACK Users' Guide と区別する。</p>
