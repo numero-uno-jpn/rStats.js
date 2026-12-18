@@ -90,3 +90,26 @@ The current translations in all seven locales read literally as a “difference 
 | ptBR | diferença de (pseudo)medianas | mediana das diferenças / estimador de Hodges-Lehmann |
 
 The candidate wording must preserve the one-sample pseudomedian case as well as the two-sample median-of-pairwise-differences case. A short label may need a fuller explanatory phrase in the surrounding result context. Do not replace these values until each locale has been reviewed directly by a statistical-language specialist.
+
+
+### Spectral frequency coordinate — `spectralFrequency` (`FormatLocale.labels.freq`)
+
+**Context:** `src/timeseries/spectrum.ts` returns `freq` as Fourier frequencies measured in cycles per unit time; `src/timeseries/spectrum.ts` and `cpgram()` use the property for the spectral/cumulative-periodogram horizontal coordinate. This is a frequency-domain coordinate, not a count of observations.
+
+The English `FormatLocale.labels` map has two distinct property keys with the same display text:
+- `frequency`: count of occurrences in descriptive/categorical summaries;
+- `freq`: spectral frequency coordinate.
+
+The current locale values for `freq` duplicate the count sense:
+
+| Locale | Current value | Candidate direction |
+|---|---|---|
+| ja | 度数 | 周波数 |
+| fr | effectif | fréquence |
+| de | Häufigkeit | Frequenz |
+| es | frecuencia | Existing value appears appropriate |
+| zhHans | 频数 | 频率 |
+| ko | 도수 | 주파수 |
+| ptBR | frequência | Existing value appears appropriate |
+
+Added a separate `spectralFrequency` concept to the glossary rather than merging the two meanings under one English word. This preserves the exact source keys and makes the polysemy visible. The current dictionary values remain unchanged pending locale review.
