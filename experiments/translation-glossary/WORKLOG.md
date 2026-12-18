@@ -1010,3 +1010,36 @@ Validation boundary: this was a direct, programmatic comparison of the connector
 - Term coverage: 204/241; 37 unselected, including `p` pending actual call-site context.
 - Direct locale audit: 1,897 comparisons, zero mismatches; validator not executed.
 - Next: inspect actual source call sites for the remaining 37 term keys; continue checking concept boundaries and specialist terminology. Preserve the distinction between `FormatLocale.labels` and `FormatLocale.terms` throughout all audits.
+
+
+## Sample-proportion estimate names: call-site resolution of `p`
+
+The prior source-map correction correctly established that `FormatLocale.terms.p` is not translated as a p-value, but the key had been left unselected pending its call-site. I located the actual result construction in `src/htest/propTest.ts`:
+
+- For one group, `names` is the exact string `p`.
+- For multiple groups, `names` is built as `prop ${i + 1}` for each retained original group index.
+- The result stores those names in `estimateNames`, alongside the observed proportion estimates (`phat`).
+
+`src/format/render.ts` confirms how the dynamic term key works: it first resolves exact keys, then checks placeholder templates such as `prop {n}`. Thus `prop 1` and `prop 2` are exact localized estimate-name keys, while `prop {n}` handles other group indices. The `{n}` placeholder is the original 1-based group index, not a sample size.
+
+The glossary now adds `sampleProportion` with `p` as the primary source phrase and `prop {n}`, `prop 1`, and `prop 2` as source variants. Its definition is the observed success proportion x/n. The context and note explicitly distinguish this from (a) the p-value property label `FormatLocale.labels.p` and (b) the hypothesized population proportion supplied through the `propTest` option `p`. This corrects the earlier uncertainty without conflating the two dictionaries.
+
+The four source strings and their seven locale translations were checked directly against `src/format/{ja,fr,de,es,zh,ko,pt}.ts`; all 28 comparisons matched. The full glossary-to-source comparison was then rerun:
+
+- 226 unique concepts: 67 label concepts + 159 primary term concepts.
+- 49 source variants attached to 36 concepts.
+- 275 source records × 7 locales = **1,925 exact comparisons, zero mismatches**.
+- Placeholder parity across all 1,925 locale values: **zero mismatches**.
+- No duplicate source keys within either dictionary map after resolving each entry's exact `translationKey`.
+- 208 of 241 term keys represented (159 primary + 49 variants); **33 remain unselected**.
+- 275 source records and 270 distinct English display strings; five strings are intentionally shared across label and term maps (`mean`, `correlation`, `variance`, `standard deviation`, `statistic`).
+
+No runtime source, locale dictionary, API translation JSON, generated file, or test was modified. The repository validator remains unexecuted because no checkout/runtime is available through this workflow. This manual source check does not claim independent specialist-language review.
+
+### Current restart point after sample-proportion audit
+
+- Branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`; do not merge/rebase without explicit authorization.
+- Current content: 226 concepts, 49 variants, 275 source records; 208/241 term keys covered and 33 unselected.
+- Source audit: 1,925 exact locale comparisons, zero mismatches; placeholder parity zero mismatches; no duplicate source keys within either map.
+- `FormatLocale.terms.p` is the observed sample-proportion estimate name, not a p-value. Keep it distinct from `FormatLocale.labels.p` and from the `propTest` null-proportion option.
+- Next: continue call-site review of the remaining 33 term keys, then audit the unresolved treatment/TE, spectral phase, trend/remainder, and Japanese API terminology flags. Do not change runtime/API translations on this branch.
