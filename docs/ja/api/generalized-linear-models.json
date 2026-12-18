@@ -932,7 +932,7 @@
   "glmAnova#@param options": {
     "hash": "87514e460c07",
     "en": "See {@link GlmAnovaOptions}.",
-    "ja": ""
+    "ja": "{@link GlmAnovaOptions} を参照してください。"
   },
   "glmAnova#summary": {
     "hash": "750551923762",
@@ -1262,12 +1262,12 @@
   "glmRstandard#@param given": {
     "hash": "54126252ee3c",
     "en": "The fitted generalized linear model.",
-    "ja": ""
+    "ja": "当てはめた一般化線形モデルです。"
   },
   "glmRstandard#@param options": {
     "hash": "8c3292295982",
     "en": "See {@link GlmRstandardOptions}.",
-    "ja": ""
+    "ja": "{@link GlmRstandardOptions} を参照してください。"
   },
   "glmRstandard#summary": {
     "hash": "2e663834b3aa",
