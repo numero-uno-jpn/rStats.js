@@ -66,3 +66,16 @@ The five sample-size/design strings and four convergence/fit strings have direct
 - Six formerly unselected keys (`rejected`, `not rejected`, `right`, `package`, `analytical`, `complete`) were added as context-specific concepts; 26 unselected keys remain.
 - No locale dictionary, runtime source, generated file, or test has been changed.
 - This audit is source-structure work, not an independent translation review.
+
+
+## Focused recheck of the remaining generic/data-type keys (2026-12-19)
+
+The three keys called out in the previous handoff were checked again against the current branch's source tree and formatter behavior:
+
+- **`numeric`**: `src/models/modelFrame.ts` uses this as the internal discriminant `FrameVariable.kind` for numeric model-frame columns. `src/models/modelMatrix.ts` and `src/models/glm.ts` branch on that internal kind and use “numeric” in input/type validation. These are data representation and API-validation roles, not a scalar result value passed to `FormatLocale.terms`. Keep unselected.
+- **`categorical`**: the prior source scan found this in descriptions of categorical response data, but no exact scalar result producer or term-resolution path. The model-frame implementation represents categorical predictors as factors/level indices rather than emitting a general `categorical` result value. Keep unselected; do not equate it with every factor or categorical outcome.
+- **`interpolate`**: `src/timeseries/forecastUtils.ts` uses the word in the `naInterp` / `tsclean` API descriptions, parameter documentation, and error messages. `naInterp` returns a numeric time series, while `tsoutliers` returns indices and replacement values; neither returns the scalar string `"interpolate"` for term rendering. The `tsclean` option `replaceMissing` is Boolean. Keep unselected.
+
+The generic formatter confirms the distinction: object property names are rendered through label lookup, scalar strings through term lookup, and arrays of numeric values are data rather than term strings. The focused checks therefore do not justify promoting any of these three keys.
+
+This does not claim that every possible third-party/custom result can never contain these strings. It records that no built-in result producer was found in the audited source. Keep the terms unselected unless a concrete built-in producer and rendering path are later demonstrated.
