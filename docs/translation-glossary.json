@@ -553,7 +553,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Statistical mode (most frequent value)",
+      "definition": "A value, or set of tied values, occurring more often than any other value in a sample or distribution.",
       "translations": {
         "en": "mode",
         "ja": "最頻値",
@@ -565,7 +565,7 @@
         "ptBR": "moda"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in descriptive summaries as the most frequent value or category."
+      "context": "The `modes()` result returns all sample values sharing the highest observed frequency, in increasing order. If every observed value occurs only once, the implementation reports no defined mode (`NaN`) rather than selecting an arbitrary value."
     },
     {
       "id": "skewness",
@@ -1196,7 +1196,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Regression intercept",
+      "definition": "The coefficient of the model's constant design-matrix column, when an intercept is included.",
       "translations": {
         "en": "intercept",
         "ja": "切片",
@@ -1208,7 +1208,7 @@
         "ptBR": "intercepto"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in regression results as the constant term in the linear predictor."
+      "context": "In linear regression it is the fitted response at zero-valued predictors under the chosen coding. In a generalized linear model it is the constant term on the linear-predictor scale; its response-scale interpretation depends on the link, offsets, and factor/reference coding."
     },
     {
       "id": "power",
@@ -1972,7 +1972,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Slope coefficient in a regression model",
+      "definition": "A regression coefficient associated with a predictor, describing its contribution to the model's linear predictor per unit change in that predictor.",
       "translations": {
         "en": "slope",
         "ja": "傾き",
@@ -1984,7 +1984,7 @@
         "ptBR": "inclinação"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in regression results as the coefficient describing change in the response per unit change in a predictor."
+      "context": "For an ordinary linear model with an identity link, the slope is the change in fitted response per unit predictor increase, holding other predictors fixed. In a generalized linear model it is ordinarily on the link (linear-predictor) scale, not automatically a marginal response-scale effect."
     },
     {
       "id": "sampleSize",
