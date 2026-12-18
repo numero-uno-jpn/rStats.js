@@ -1552,3 +1552,12 @@ The glossary concept name for `differenceInPseudoMedian` was also changed to **H
 
 
 The Japanese Hodges-Lehmann candidate was aligned with the existing `docs/ja/api-glossary.md` convention: keep the eponym in English and use 「Hodges-Lehmann 推定値」 rather than transliterating the name. The current runtime label remains unchanged.
+
+
+## 2026-12-19 — Corrected the linear-model meaning of the `effects` label
+
+A source-grounded review found that the existing glossary definition “Effects in a model or analysis” conflated several unrelated concepts. The `effects` property of `LmFormulaResult` is explicitly defined in `src/models/lm.ts` as the effects (Q'y) of the (weighted) fit, one per row of nonzero weight: the response transformed by the orthogonal factor of the model-matrix QR decomposition. It is not the regression coefficient vector, a treatment effect, or an effect-size estimate. `src/models/aovTables.ts` confirms the distinction between the fit's QR effects and the term-level projections used to form model tables.
+
+Updated the `effects` definition, context, and note in `docs/translation-glossary.json` to identify this exact result field and distinguish coefficients, fixed effects, and meta-analytic effect sizes. Added the source evidence to `SEMANTIC-DEFINITION-AUDIT.md` and recorded all seven current locale strings and their semantic risks in `TRANSLATION-REVIEW-CANDIDATES.md`.
+
+No locale dictionary, runtime source, API translation JSON, generated file, or test changed. No translation is promoted to independently reviewed. This is a definition correction and a candidate flag, not a runtime translation fix.
