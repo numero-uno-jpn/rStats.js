@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 664,
-    "needsMethodReview": 169,
+    "linked": 672,
+    "needsMethodReview": 161,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -8154,9 +8154,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ph2single.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ahern2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exact single-stage phase II binomial design: sample size and response cutoff satisfying type I and type II error limits (A'Hern 2001)"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.poisson-test",
@@ -8261,9 +8269,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-epi-int.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schmoor_sauerbrei_schumacher2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cox-model interaction power for two binary covariates; Schmoor et al. (2000) derive the approximate information factor and normal-theory power formula"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-epi",
@@ -8317,9 +8333,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-paired2x2.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mcnemar1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "McNemar's paired-binary discordance test and the conditional binomial setup for the discordant pairs"
+        },
+        {
+          "id": "fagerland2013",
+          "role": "theoretical-background",
+          "appliesTo": "Exact conditional McNemar test and its discreteness; this citation supports tsmethod='central' only, not the minlike or blaker options"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-prop-test",
@@ -8363,9 +8392,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-stratify.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "palta_amini1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Power of the stratified log-rank test under the exponential-survival and common-proportional-hazards assumptions of Palta & Amini (1985)"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-t-test",
@@ -9213,9 +9250,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/selection-design.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "simon1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Probability of correct selection in a randomized multi-arm phase II selection design, with random tie-breaking, as defined by Simon, Wittes & Ellenberg (1985)"
+        }
+      ],
+      "evidence": [
+        "src/htest/selectionDesign.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.sf-test",
@@ -9289,9 +9334,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ssize-epi-int.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schmoor_sauerbrei_schumacher2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Total sample size for detecting the interaction of two binary covariates in a Cox model, using Schmoor et al. (2000)'s approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ssize-epi",
@@ -9322,9 +9375,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ssize-paired2x2.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mcnemar1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "McNemar's paired-binary discordance test and the conditional binomial setup for the discordant pairs"
+        },
+        {
+          "id": "fagerland2013",
+          "role": "theoretical-background",
+          "appliesTo": "Exact conditional McNemar test and its discreteness; this citation supports tsmethod='central' only, not the minlike or blaker options"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ssize-stratify",
@@ -9332,9 +9398,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ssize-stratify.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "palta_amini1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample size for the stratified log-rank test using Palta & Amini (1985), Formula 1, with stratum-specific allocation, prevalence and hazards"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.step-aic",

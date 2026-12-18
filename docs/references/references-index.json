@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 520,
-    "withDOI": 401,
-    "withPMID": 80,
+    "records": 523,
+    "withDOI": 404,
+    "withPMID": 83,
     "withISBN": 61,
-    "withJapaneseNotes": 520,
-    "linkedToApi": 414
+    "withJapaneseNotes": 523,
+    "linkedToApi": 419
   },
   "records": [
     {
@@ -252,6 +252,49 @@
       ],
       "sourceFiles": [
         "src/htest/tableTests.ts"
+      ]
+    },
+    {
+      "id": "ahern2001",
+      "citationKey": "ahern2001",
+      "type": "article",
+      "title": "Sample size tables for exact single-stage phase II designs",
+      "authors": [
+        "A'Hern RP"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 20,
+        "issue": 6,
+        "pages": "859-866"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.721",
+        "PMID": "11252008"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.721",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/11252008/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.721"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11252008/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>正確二項分布に基づく単群・一段階第II相試験デザインの原著。許容できない奏効率 p0 と望ましい奏効率 p1 に対し、第一種・第二種過誤率を満たす標本数 n と判定境界 r を求める。src/htest/sampleSize.ts の ph2single が実装する exact single-stage design に直接対応する。</p>",
+      "apiFunctions": [
+        "ph2single"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts"
       ]
     },
     {
@@ -5555,9 +5598,17 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>マクネマー検定の 4 手法 (漸近検定、連続性補正付き漸近検定、\n正確検定、mid-p 検定) を広範なシミュレーションで比較した\n決定的論文。BMC オープンアクセスで誰でも全文取得可能。</p>\n<p>主な知見は以下の通り。</p>\n<p>(1) Mid-p 検定が第一種過誤率・検出力のバランスで最も優れており、\nあらゆるサンプルサイズで推奨できる第一選択手法である。</p>\n<p>(2) 正確検定 (Exact test) は理論的に正確だが、離散性により\n過度に保守的になり検出力が著しく低い。b+c < 6 では\n必ず非有意 (p > 0.05) になるという致命的な欠陥がある。</p>\n<p>(3) 連続性補正付き漸近検定も過度に保守的であり推奨しない。</p>\n<p>(4) 大サンプル (b+c ≥ 30) では漸近検定も許容できる。</p>\n<p>R の mcnemar.test() は連続性補正あり (correct=TRUE) がデフォルトで\nあり、推奨されない手法が R の標準として使われているという問題を\n指摘する文脈でも引用される。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "powerPaired2x2",
+        "ssizePaired2x2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts",
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "fagerland2014",
@@ -13598,13 +13649,17 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>マクネマー検定の原著論文。対応のある 2 値データにおける\n相関比率間の差の標本誤差について論じ、現在「マクネマー検定」\nと呼ばれる検定統計量 χ² = (b-c)² / (b+c) の基礎を提示した。</p>\n<p>論文自体は短い技術的ノートであり、統計量の提案が主目的。</p>\n<p>実際に広く使われるようになったのは後年のことで、\n現在では対応のある 2 値データ比較の標準手法として確立している。</p>",
       "apiFunctions": [
-        "mcnemarTest"
+        "mcnemarTest",
+        "powerPaired2x2",
+        "ssizePaired2x2"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/mcnemarTest.ts"
+        "src/htest/mcnemarTest.ts",
+        "src/htest/sampleSize.ts",
+        "src/htest/sampleSizeExtra.ts"
       ]
     },
     {
@@ -14561,6 +14616,51 @@
       ],
       "sourceFiles": [
         "src/htest/trendTests.ts"
+      ]
+    },
+    {
+      "id": "palta_amini1985",
+      "citationKey": "palta_amini1985",
+      "type": "article",
+      "title": "Consideration of covariates and stratification in sample size determination for survival time studies",
+      "authors": [
+        "Palta M",
+        "Amini SB"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Journal of Chronic Diseases",
+        "volume": 38,
+        "issue": 9,
+        "pages": "801-809"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0021-9681(85)90123-7",
+        "PMID": "4031006"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0021-9681(85)90123-7",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/4031006/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0021-9681(85)90123-7"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4031006/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>層別化を考慮した生存時間研究の標本サイズ決定法を提示した原著。層別 log-rank 検定、比例ハザード、指数生存モデルの仮定下で、層ごとの割付比・層割合・ハザードを用いる検出力および標本サイズ式を示す。src/htest/sampleSizeExtra.ts の powerStratify・ssizeStratify に直接対応。</p>",
+      "apiFunctions": [
+        "powerStratify",
+        "ssizeStratify"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSizeExtra.ts"
       ]
     },
     {
@@ -16587,6 +16687,52 @@
       ]
     },
     {
+      "id": "schmoor_sauerbrei_schumacher2000",
+      "citationKey": "schmoor_sauerbrei_schumacher2000",
+      "type": "article",
+      "title": "Sample size considerations for the evaluation of prognostic factors in survival analysis",
+      "authors": [
+        "Schmoor C",
+        "Sauerbrei W",
+        "Schumacher M"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 19,
+        "issue": 4,
+        "pages": "441-452"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1097-0258(20000229)19:4<441::AID-SIM349>3.0.CO;2-N",
+        "PMID": "10694729"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/%28SICI%291097-0258%2820000229%2919%3A4%3C441%3A%3AAID-SIM349%3E3.0.CO%3B2-N",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/10694729/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/%28SICI%291097-0258%2820000229%2919%3A4%3C441%3A%3AAID-SIM349%3E3.0.CO%3B2-N"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10694729/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Cox 比例ハザードモデルで予後因子を評価する研究の標本サイズ・検出力式を提示した原著。相関する共変量を調整する場合の効果、および二つの二値共変量の交互作用を検出するための近似式を導く。src/htest/sampleSizeExtra.ts の powerEpiInt・ssizeEpiInt に直接対応。</p>",
+      "apiFunctions": [
+        "powerEpiInt",
+        "ssizeEpiInt"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
       "id": "schoenfeld1983",
       "citationKey": "schoenfeld1983",
       "type": "article",
@@ -17369,9 +17515,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>無作為化第 2 相試験における Selection Design の原著論文。</p>\n<p>複数の治療群から「最も有望な 1 つ」を第 3 相試験に進めるための\n試験デザインを提案し、そのために必要なサンプルサイズを\n正解確率 PCS (Probability of Correct Selection) で設計する\n枠組みを示した。PCS の目標値は試験ごとに設定するものとされており、\n後の実践では 0.80〜0.90 が多く用いられている。</p>\n<p>現代の第 2 相試験設計の理論的基礎を築いた論文。</p>\n<p>腫瘍学・臨床試験の文脈で現在も広く引用されており、\nアメリカ国立がん研究所 (NCI) のメンバーによる論文であることから\n信頼性・権威性が高い。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "selectionDesign"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/selectionDesign.ts"
+      ]
     },
     {
       "id": "simon1989",

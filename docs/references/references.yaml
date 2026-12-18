@@ -8383,3 +8383,54 @@ references:
       Google Books: "https://books.google.com/books?id=_yZmmgEACAAJ"
     note_ja: |
       <p>第 4 章 (pp. 39–57) で算術平均、幾何平均・調和平均、中央値、最頻値、平均偏差、標準偏差、加重平均を説明し、4.7 節・8.1 節で標本統計量と分散を扱う。src/descriptive/basic.ts と src/descriptive/moments.ts の基本記述統計の理論的根拠。トリム平均や meanAD の中央値・任意中心オプションまでを直接裏付けるものではない。</p>
+
+  ahern2001:
+    type: article
+    authors: [A'Hern RP]
+    year: 2001
+    title: "Sample size tables for exact single-stage phase II designs"
+    journal: "Statistics in Medicine"
+    volume: 20
+    issue: 6
+    pages: "859-866"
+    doi: "10.1002/sim.721"
+    pmid: 11252008
+    links:
+      DOI: "https://doi.org/10.1002/sim.721"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/11252008/"
+    note_ja: |
+      <p>正確二項分布に基づく単群・一段階第II相試験デザインの原著。許容できない奏効率 p0 と望ましい奏効率 p1 に対し、第一種・第二種過誤率を満たす標本数 n と判定境界 r を求める。src/htest/sampleSize.ts の ph2single が実装する exact single-stage design に直接対応する。</p>
+
+  palta_amini1985:
+    type: article
+    authors: [Palta M, Amini SB]
+    year: 1985
+    title: "Consideration of covariates and stratification in sample size determination for survival time studies"
+    journal: "Journal of Chronic Diseases"
+    volume: 38
+    issue: 9
+    pages: "801-809"
+    doi: "10.1016/0021-9681(85)90123-7"
+    pmid: 4031006
+    links:
+      DOI: "https://doi.org/10.1016/0021-9681(85)90123-7"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/4031006/"
+    note_ja: |
+      <p>層別化を考慮した生存時間研究の標本サイズ決定法を提示した原著。層別 log-rank 検定、比例ハザード、指数生存モデルの仮定下で、層ごとの割付比・層割合・ハザードを用いる検出力および標本サイズ式を示す。src/htest/sampleSizeExtra.ts の powerStratify・ssizeStratify に直接対応。</p>
+
+  schmoor_sauerbrei_schumacher2000:
+    type: article
+    authors: [Schmoor C, Sauerbrei W, Schumacher M]
+    year: 2000
+    title: "Sample size considerations for the evaluation of prognostic factors in survival analysis"
+    journal: "Statistics in Medicine"
+    volume: 19
+    issue: 4
+    pages: "441-452"
+    doi: "10.1002/(SICI)1097-0258(20000229)19:4<441::AID-SIM349>3.0.CO;2-N"
+    pmid: 10694729
+    links:
+      DOI: "https://doi.org/10.1002/%28SICI%291097-0258%2820000229%2919%3A4%3C441%3A%3AAID-SIM349%3E3.0.CO%3B2-N"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/10694729/"
+    note_ja: |
+      <p>Cox 比例ハザードモデルで予後因子を評価する研究の標本サイズ・検出力式を提示した原著。相関する共変量を調整する場合の効果、および二つの二値共変量の交互作用を検出するための近似式を導く。src/htest/sampleSizeExtra.ts の powerEpiInt・ssizeEpiInt に直接対応。</p>
