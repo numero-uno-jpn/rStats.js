@@ -151,3 +151,13 @@ The glossary currently contains 19 selected concepts from translation-only `labe
 - Definitions must come from API result-property descriptions and formatter context, not the generic property key alone.
 - Preserve exact current locale values while recording semantic concerns in notes. Example: `phase` is used for spectral phase in `SpecResult.phase`, but the Japanese locale value is 「段階」; 「位相」 is a candidate, not an authorized runtime change.
 - Other context-sensitive terms include `trend` (the locale says 「傾向」 while API prose often says 「トレンド」), `remainder` (locale 「残り」 vs API explanation as residual component), and `seasonal` (short label for seasonal component).
+
+
+## 11. Statistical test-name entries
+
+The glossary now includes 29 test/procedure names from `FormatLocale.terms`. Before adding more:
+- Define the null/alternative or inferential target accurately enough to distinguish the procedure from similarly named tests.
+- State the design (one/two sample, paired/independent, repeated/blocked, categorical, time series) in the context field.
+- Avoid overclaiming assumptions or interpretation. For example, rank tests are not automatically tests of medians without additional distribution-shape/location-shift assumptions.
+- Keep canonical names (e.g. Box-Ljung / Ljung-Box) and locale-specific naming choices as exact transcriptions, with notes when names differ.
+- The current 29 entries are definition-backed summaries but still `transcribed-not-independently-reviewed`; do not mark them reviewed solely because the English definition is plausible.
