@@ -1612,3 +1612,10 @@ A source audit of explicit `FormatLocale.labels` fields found `pseudoRSquared` w
 Added `betaRegressionPseudoRSquared` concept semantics under the stable source-field ID `pseudoRSquared`, with the exact English label, all seven locale values, source paths, definition, context, and a note preventing conflation with other pseudo-R-squared measures. All seven non-English values were read directly from their respective `src/format/*.ts` dictionaries. Added the concept to the label inventory and recorded the source distinction in the semantic audit and translation-review candidates.
 
 Updated current dataset counts from 238 to 239 concepts and from 72 to 73 selected labels (54 explicit English labels + 19 identity-fallback labels). The 166 term concepts, 49 variants, 215 selected term keys, and 26 unselected term keys are unchanged. No runtime source, locale dictionary, API translation JSON, generated file, or test changed.
+
+
+## 2026-12-19 — Added the adjusted R-squared result concept
+
+A source inventory found that the explicit `FormatLocale.labels.adjRSquared` label was not represented in the glossary. `src/models/lm.ts` exposes `LmResult.adjRSquared` and computes it as `1 - (1 - R²) × ((n - d) / dfResidual)`, with `d = 1` for an intercept and 0 otherwise, `n` the number of nonzero-weight rows, and `dfResidual = n - rank`. The ordinary R² is based on the model's weighted or unweighted sums of squares as appropriate; the intercept-only result is 0, as in R.
+
+Added the `adjRSquared` concept with the exact English display label, seven locale values, source paths, definition, and context. Recorded the formula and distinction from pseudo-R-squared in the semantic audit and label inventory. No runtime source, locale dictionary, API translation JSON, generated file, or test changed.
