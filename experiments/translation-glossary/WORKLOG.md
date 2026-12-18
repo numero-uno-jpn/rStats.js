@@ -688,3 +688,33 @@ Next:
 3. Continue cross-locale terminology review.
 4. If a repository checkout becomes available, run `node experiments/translation-glossary/validate.mjs` and record its output.
 5. Refresh `HANDOFF.md` with the current exact branch HEAD.
+
+
+## Binomial power and mid-p interval methods
+
+Added two concepts:
+- one-sample binomial-proportion power calculation using the arcsine transformation;
+- median-unbiased binomial proportion estimate with a mid-p exact confidence interval.
+
+Added two source variants:
+- lowercase `difference of proportion power calculation for binomial distribution (arcsine transformation)` under the existing two-proportion difference power concept;
+- `approximate correlation power calculation (arctangh transformation)` under the correlation power concept. The English key contains the apparent typo `arctangh`; the mathematical transformation is Fisher's `arctanh`. The exact key and locale values are preserved and the likely typo is explicitly flagged.
+
+The glossary now contains **217 concepts** (67 labels + 150 terms) and **34 source variants**. The 241 `FormatLocale.terms` keys have 184 selected keys (150 primary + 34 variants); **57 remain unselected**. Manual validation checked 251 source phrases across eight languages with 0 source mismatches, 0 placeholder mismatches, 217 unique IDs, no duplicate source keys, and no missing definitions/contexts.
+
+## Current authoritative restart point
+
+- Branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`.
+- Glossary: 217 concepts (67 labels + 150 terms), 34 source variants attached to 22 concepts.
+- `FormatLocale.terms`: 241 keys; 184 covered (150 primary + 34 variants); 57 remain unselected.
+- Source/placeholder validation: 251 phrases, 0 mismatches, 217 unique IDs, no duplicate source keys, no missing definitions or contexts.
+- API translation inventory: 27 files, 12,201 records, no missing English/Japanese values, one documented protected-token formatting exception.
+- `validate.mjs` includes schema v2 and source variant checks, but remains unexecuted because a repository checkout could not be obtained in the container.
+- Known review flags: network-meta-analysis treatment/TE, spectral phase, ROC fixed-coordinate labels, source spelling `arctangh`, trend/remainder, and context-sensitive Japanese API terms.
+
+Next:
+1. Review the 34 source variants and their contexts.
+2. Continue selectively through the 57 unselected term keys.
+3. Continue cross-locale semantic review of the flagged terms.
+4. Run the validator if a repository checkout becomes available.
+5. Refresh `HANDOFF.md` with the exact current branch HEAD before ending.
