@@ -123,7 +123,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "OptimMethod",
-                "default": "BFGS",
                 "description": "optim's method. Default `\"BFGS\"`, or `\"L-BFGS-B\"` with bounds.",
                 "acceptedValues": [
                   "Nelder-Mead",
@@ -140,7 +139,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

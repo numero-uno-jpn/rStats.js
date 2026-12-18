@@ -325,13 +325,18 @@ function documentedDefault(rawDescription, type) {
   const description = rawDescription.replace(/\bR(?:'s|’s)?\s+(?:own\s+)?defaults?\b[^.;)\n]*/gi, "");
   // several defaults that differ ("readTable's default false, readCsv's and readDelim's true", a type shared by
   // functions with different defaults): none is this function's
-  const stated = [...description.matchAll(/\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(`[^`]+`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/gi)]
+  // "the default `from`" names another value's default (densityPlotData's cut: "How many bandwidths beyond the data
+  // the default `from` and `to` reach. Default `3`."): a default after an article or a possessive is not a statement
+  const ARTICLE = String.raw`(?<!\b(?:the|a|an|its|their|whose)\s+)`;
+  const stated = [...description.matchAll(new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)`, "gi"))]
     .map((match) => match[1].replace(/^`|`$/g, ""));
   if (new Set(stated).size > 1) return { known: false };
+  // alternatives ("Default 8 or 4.685", rlm's c by psi function): the default depends on other options
+  if (new RegExp(ARTICLE + String.raw`\bdefaults?(?:\s+(?:to|is|value))?\s*:?[ \t]+(?:` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|[^\s,;.)]+)\s*,?\s+or\s`, "i").test(description)) return { known: false };
   // another function's default ("readTable's default false"): the default depends on the function
   if (/\b[A-Za-z][\w.]*(?:'s|’s)\s+defaults?\b/.test(description)) return { known: false };
-  const explicit = /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+`([^`]+)`/i.exec(description) ??
-    /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
+  const explicit = new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+` + "`([^`]+)`", "i").exec(description) ??
+    new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)`, "i").exec(description);
   const quotedBeforeDefault = /["']([^"']+)["']\s*,?\s*\(?\s*default\b/i.exec(description.replace(/`/g, ""));
   const rawValue = explicit?.[1] ?? quotedBeforeDefault?.[1];
   if (!rawValue) return { known: false };

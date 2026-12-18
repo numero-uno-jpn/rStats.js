@@ -87,7 +87,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "string",
-                "default": "Sum",
                 "description": "The margin's level name. Default `\"Sum\"`, or the name of `fun` (as R).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -95,7 +94,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

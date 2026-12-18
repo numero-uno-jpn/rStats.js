@@ -110,7 +110,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 1,
                 "description": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -118,7 +117,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
