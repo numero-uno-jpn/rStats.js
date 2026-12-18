@@ -178,3 +178,14 @@ The model-family entries had been defined largely by repeating their names. They
 - Negative binomial: count response with mean `μ`, shape `θ`, and variance `μ + μ²/θ`; it approaches the Poisson limit as `θ` tends to infinity.
 
 The definitions distinguish quasi-likelihood families from full probability distributions and avoid describing quasi-Poisson/quasi-binomial as ordinary distributions. No locale translations changed.
+
+
+## Wilcoxon rank-sum location estimate
+
+The `differenceInLocation` entry was previously described only as a difference between location parameters or central positions. The implementation provides a more specific estimand.
+
+**Source evidence:** `src/htest/wilcoxTest.ts` defines the exact rank-sum interval from the order statistics of the pairwise differences `x_i - y_j` and reports their median as the estimate. Its normal-approximation interval shifts the first sample by a candidate d and finds the value where the standardized rank-sum statistic crosses zero. The source-level file comment identifies this as the Hodges-Lehmann location estimate.
+
+The definition now identifies the estimate as the median of all pairwise first-sample-minus-second-sample differences, with the common-shape/location-shift assumption stated. It explicitly distinguishes this estimator from the difference between sample means or sample medians. The related `differenceInPseudoMedian` entry now cross-references the rank-sum wording while retaining the separate paired and one-sample cases.
+
+No locale values or runtime code changed.
