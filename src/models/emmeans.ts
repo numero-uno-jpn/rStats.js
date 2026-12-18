@@ -478,11 +478,19 @@ export interface ContrastOptions {
   /** The reference level of trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (1-based position or a label); given, it
    * overrides trt.vs.ctrl1's first level and trt.vs.ctrlk's last, as emmeans. Default 1 (trt.vs.ctrlk: the last). */
   ref?: number | string;
-  /** Reverse the order of pairwise differences (pairs and pairwise only). */
+  /**
+   * Reverse the direction of the comparisons: pairwise differences (pairs, and also pairwise and revpairwise here,
+   * where emmeans' contrast ignores it), the control minus each treatment (trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk,
+   * dunnett), each level minus the next (consec), the mean changes negated (mean_chg), as emmeans. Ignored by eff,
+   * del.eff, poly and identity, as in emmeans.
+   */
   reverse?: boolean;
   /** Interaction contrasts: one method per variable (or one for all). */
   interaction?: ContrastMethod | readonly ContrastMethod[];
-  /** Simple contrasts: the variable(s) contrasted, the others becoming `by` variables. */
+  /**
+   * Simple contrasts: the variable(s) contrasted, the others becoming `by` variables. emmeans' `"each"` and `"all"`
+   * are not supported (an error).
+   */
   simple?: string | readonly string[];
   /**
    * Levels left out of the contrasts (weight 0 in all of them): 1-based positions among the means of a `by` group,
@@ -579,19 +587,24 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
       }
       const K: number[][] = [];
       const names: string[] = [];
+      // reverse: the control minus each treatment, as emmeans' trt.vs.ctrl.emmc (and dunnett, trt.vs.ctrl1, trt.vs.ctrlk
+      // through it): experiments/w147/w4/10-contrast-reverse.txt (1.47.0 W4; reverse was ignored here)
+      const rev = opts.reverse === true;
       for (let i = 0; i < k; i++) {
         if (i === ref) continue;
-        K.push(diff(i, ref));
-        names.push(`${labels[i]} - ${labels[ref]}`);
+        K.push(rev ? diff(ref, i) : diff(i, ref));
+        names.push(rev ? `${labels[ref]} - ${labels[i]}` : `${labels[i]} - ${labels[ref]}`);
       }
       return { K, names, adjust: "dunnettx", pairs: false, desc: "differences from control" };
     }
     case "consec": {
       const K: number[][] = [];
       const names: string[] = [];
+      // reverse: each level minus the next, as emmeans' consec.emmc (1.47.0 W4, experiments/w147/w4/10-contrast-reverse.txt)
+      const rev = opts.reverse === true;
       for (let i = 1; i < k; i++) {
-        K.push(diff(i, i - 1));
-        names.push(`${labels[i]} - ${labels[i - 1]}`);
+        K.push(rev ? diff(i - 1, i) : diff(i, i - 1));
+        names.push(rev ? `${labels[i - 1]} - ${labels[i]}` : `${labels[i]} - ${labels[i - 1]}`);
       }
       return { K, names, adjust: "mvt", pairs: false, desc: "changes between consecutive levels" };
     }
@@ -608,8 +621,11 @@ function methodCoefficients(fn: string, method: ContrastMethod | Record<string, 
     case "mean_chg": {
       const K: number[][] = [];
       const names: string[] = [];
+      // reverse: the coefficients negated and the names kept, as emmeans' mean_chg.emmc (1.47.0 W4,
+      // experiments/w147/w4/10-contrast-reverse.txt)
+      const sign = opts.reverse === true ? -1 : 1;
       for (let j = 1; j < k; j++) {
-        K.push(Array.from({ length: k }, (_, i) => (i < j ? -1 / j : 1 / (k - j))));
+        K.push(Array.from({ length: k }, (_, i) => sign * (i < j ? -1 / j : 1 / (k - j))));
         names.push(`${labels[j - 1]}|${labels[j]}`);
       }
       return { K, names, adjust: "mvt", pairs: false, desc: "mean changes" };
@@ -731,6 +747,13 @@ export function contrast(grid: EmmGrid, method: ContrastMethod | Record<string, 
   let by = options.by === undefined ? [...grid.by] : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   if (options.simple !== undefined) {
     const simple = typeof options.simple === "string" ? [options.simple] : [...options.simple];
+    // (emmeans' simple = "each" and "all" are not implemented: an error, not an empty table as before 1.47.0, and a
+    // name that is not a variable of the grid too; 1.47.0 W4, fuzz1351-gaps-emm)
+    for (const s of simple) {
+      if (!grid.variables.some((v) => v.name === s)) {
+        throw new RangeError(s === "each" || s === "all" ? `${fn}: simple = "${s}" is not supported (give the variables)` : `${fn}: '${s}' in 'simple' is not a variable of the grid`);
+      }
+    }
     by = grid.variables.map((v) => v.name).filter((n) => !simple.includes(n));
   }
   for (const b of by) if (!grid.variables.some((v) => v.name === b)) throw new RangeError(`${fn}: '${b}' is not a variable of the grid`);
@@ -1129,13 +1152,20 @@ function summaryOf(fn: string, grid: EmmGrid, options: EmmSummaryOptions): EmmSu
   const groups = byGroups(grid, by.filter((b) => grid.variables.some((v) => v.name === b)));
   const messages: string[] = [];
   const avg = grid.avgdOver.filter((a) => !grid.variables.some((v) => v.name === a));
-  if (avg.length > 0) messages.push(`Results are averaged over the levels of: ${avg.join(", ")}`);
+  // (the nuisance factors counted in place of the first of them, as emmeans: "1 nuisance factors, x";
+  // experiments/fuzz1351-gaps-emm.R, 1.47.0 W4)
+  const nuis = avg.filter((a) => grid.nuisance?.includes(a));
+  const avgText = avg.flatMap((a) => (!nuis.includes(a) ? [a] : a === nuis[0] ? [`${nuis.length} nuisance factors`] : []));
+  if (avg.length > 0) messages.push(`Results are averaged over the levels of: ${avgText.join(", ")}`);
   // (with either type, after the averaging note, as R; 1.34.1, BUG-emmixed-3: only with type "response", before it)
   if (grid.stillOn !== undefined) {
     messages.push(`Note: contrasts are still on the ${grid.stillOn} scale. Consider using\n      regrid() if you want contrasts of back-transformed estimates.`);
   }
   if (grid.model.kind === "lmer" && grid.df === undefined && options.df === undefined) {
     messages.push(grid.regridded ? `Degrees-of-freedom method: inherited from ${grid.lmerDf} when re-gridding` : `Degrees-of-freedom method: ${grid.lmerDf}`);
+  } else if (grid.df !== undefined || options.df !== undefined) {
+    // (a df given, to the grid or to the summary: emmeans' note, for every model; 1.47.0 W4, fuzz1351-gaps-emm)
+    messages.push("Degrees-of-freedom method: user-specified");
   }
   if (tran !== undefined && !back) messages.push(`Results are given on the ${tran.name} (not the response) scale.`);
 
@@ -1438,7 +1468,9 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   if (joint !== true) return inheritUsage(reported("emmTest", summaryOf("emmTest", grid, { ...rest, infer: [false, true] }), grid), [grid]);
   const by = options.by === undefined ? grid.by : options.by === null ? [] : typeof options.by === "string" ? [options.by] : [...options.by];
   const groups = byGroups(grid, by);
-  const rows = groups.map((grp) => jointTestOf(grid, grp.rows, options.null, options.df));
+  // (a group with non-estimable rows is tested on its estimable part, note "e", as emmeans' test(joint = TRUE) and
+  // jointTests: experiments/fuzz1351-gaps-emm.R, 1.47.0 W4; it was NaN with the note "nonEst")
+  const rows = groups.map((grp) => jointTestOf(grid, grp.rows, options.null, options.df, true));
   const columns = [...by, "df1", "df2", "F.ratio"];
   const anyChisq = rows.some((r) => r.df2 === Infinity);
   if (anyChisq) columns.push("Chisq");
@@ -1455,8 +1487,8 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
   if (notes !== undefined) {
     data.note = notes;
     columns.push("note");
-    if (notes.includes("d")) messages.push("d: df1 reduced due to linear dependence");
-    if (notes.includes("nonEst")) messages.push("nonEst: not estimable");
+    if (notes.some((n) => n.includes("d"))) messages.push("d: df1 reduced due to linear dependence");
+    if (notes.some((n) => n.includes("e"))) messages.push("e: df1 reduced due to non-estimability");
   }
   return inheritUsage({ columns, data, messages, warnings: grid.warnings.slice() }, [grid]);
 }
@@ -1465,7 +1497,8 @@ export function emmTest(grid: EmmGrid, options: EmmTestOptions = {}): EmmSummary
 export function jointTestOf(g: EmmGrid, rowsGiven: readonly number[], nullValue?: number | readonly number[], dfFixed?: number, dropNonEst = false): { df1: number; df2: number; F: number; p: number; note: string; tested?: number[][] } {
   // (only the estimability, not the inference of every row: experiments/debug144-log.md E9)
   const nonEst = g.linfct.map((l) => notEstimable(g.nullBasis, l));
-  // (joint_tests: only the estimable contrasts, noted "e", log 7.5; test(joint): NaN, noted "nonEst")
+  // (only the estimable contrasts, noted "e", log 7.5; test(joint) too since 1.47.0 W4, as emmeans; without
+  // dropNonEst: NaN, noted "nonEst")
   const someNonEst = rowsGiven.some((r) => nonEst[r]);
   if (someNonEst && !dropNonEst) return { df1: NaN, df2: NaN, F: NaN, p: NaN, note: "nonEst" };
   const rows0 = rowsGiven.filter((r) => !nonEst[r]);
@@ -2220,6 +2253,10 @@ function emtrendsOf(fn: string, fit: object, specs: string | readonly string[], 
   if (options.counterfactuals !== undefined) throw new RangeError(`${fn}: 'counterfactuals' is not supported for trends`);
   // (a variable kept as a factor stays one: the trend at each of its values, averaged; log 7.12)
   const g0 = gridOf(fn, fit, rest);
+  // (the probability modes of an ordinal fit make a regridded grid whose rows are the identity: their differences
+  // were 0, trends of 0 with standard errors 0. An error until the trends of those modes are made from the values and
+  // their Jacobians; 1.47.0 W4, fuzz1351-gaps-emm: emmeans gives them)
+  if (g0.model.ordinal !== undefined && g0.regridded) throw new RangeError(`${fn}: the trends of the ordinal mode "${String(options.mode ?? "latent")}"${g0.model.ordinal.scaleRhs !== undefined ? " of a fit with a scale model" : ""} are not supported (those of latent and linear.predictor without a scale model are)`);
   const v0 = g0.variables.find((v) => v.name === name);
   if (v0 === undefined) throw new RangeError(`${fn}: '${name}' is not a variable of the model`);
   if (typeof v0.levels[0] !== "number") throw new RangeError(`${fn}: '${name}' must be numeric`);

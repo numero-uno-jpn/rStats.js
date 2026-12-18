@@ -848,6 +848,8 @@ export interface EmmGrid extends DataUsageResult {
   invLabel: string;
   /** The variables averaged over. */
   avgdOver: string[];
+  /** The nuisance factors among them (R's `nuisance`; its summaries count them, "1 nuisance factors"). */
+  nuisance?: string[];
   /** The method's description ("pairwise differences", ...). */
   methDesc?: string;
   /** The df method for lmer fits. */
@@ -1235,14 +1237,26 @@ export function buildGrid(fn: string, fit: object, options: RefGridOptions, extr
   // (covariates with two values or more in the grid count as factors in the terms' rule, as R: y ~ A + B + A:x with x
   // at two values has x %in% A; 1.35.0, NEW-emmixed-6 and the joint tests of y ~ A:x, feat135-emmfix log 1.3)
   const covNames = gvars.filter((v) => v.factor !== true && v.numeric && v.levels.length > 1).map((v) => v.name);
+  // (a covariate kept as a factor, cov.keep, its grid values the data's: a factor of the data's rule too, and its nests
+  // restricted to the data's combinations, as emmeans: "x %in% (A*B)" for y ~ A + B + x with cov.keep = "x" and x
+  // distinct; 1.47.0 W4, fuzz1351-gaps-emm). The nesting of a kept covariate is found by the data's rule among the
+  // factors that are not nuisance factors (emmeans: y ~ A + B + x with nuisance B and cov.keep x nests x in A, where a
+  // nuisance factor that is a factor's nest or grouping factor stays an error, test/emmeans124edge.test.ts)
+  const keptNames = gvars.filter((v) => v.factor !== true && v.counted && v.numeric && v.levels.length > 1).map((v) => v.name);
+  const keptNesting = (): Record<string, string[]> => {
+    if (keptNames.length === 0) return {};
+    const names = [...factorNames.filter((n) => !nuisance.includes(n)), ...keptNames];
+    const nest = detectNesting(model, data, names, gvars.map((v) => v.name).filter((n) => names.includes(n)));
+    return Object.fromEntries(Object.entries(nest).filter(([n]) => keptNames.includes(n)));
+  };
   const nestGiven = options.nesting !== undefined;
-  const nesting = options.nesting === null ? {} : nestGiven ? parseNesting(fn, options.nesting!, gvars.map((v) => v.name)) : detectNesting(model, data, factorNames, gvars.map((v) => v.name).filter((n) => factorNames.includes(n) || covNames.includes(n)));
+  const nesting = options.nesting === null ? {} : nestGiven ? parseNesting(fn, options.nesting!, gvars.map((v) => v.name)) : { ...detectNesting(model, data, factorNames, gvars.map((v) => v.name).filter((n) => factorNames.includes(n) || covNames.includes(n))), ...keptNesting() };
   for (const nm of nuisance) {
     if (Object.hasOwn(nesting, nm) || Object.values(nesting).some((gs) => gs.includes(nm))) throw new RangeError(`${fn}: nuisance '${nm}' cannot be a nested or a grouping factor`);
   }
   // the combinations of each nested factor with its grouping factors that occur in the data
   // (a covariate's values are the grid's, not the data's: every combination of a nest with a covariate is kept)
-  const nestSets = Object.entries(nesting).filter(([n, gs]) => ![n, ...gs].some((x) => covNames.includes(x))).map(([n, gs]) => {
+  const nestSets = Object.entries(nesting).filter(([n, gs]) => ![n, ...gs].some((x) => covNames.includes(x) && !keptNames.includes(x))).map(([n, gs]) => {
     const vs = [n, ...gs];
     const set = new Set<string>();
     const nD = Object.values(data)[0]?.length ?? 0;
@@ -1570,6 +1584,7 @@ function averageOut(g: EmmGrid, drop: readonly string[], wt: "equal" | "proporti
     offset: off.map((o, k) => o / wsum[k]!),
     linfct: lin.map((row, k) => row.map((v) => v / wsum[k]!)),
     avgdOver: [...g.avgdOver, ...drop],
+    nuisance: [...(g.nuisance ?? []), ...drop],
   };
   if (g.nesting === undefined) return out;
   // (with nesting: only the combinations in the nests)

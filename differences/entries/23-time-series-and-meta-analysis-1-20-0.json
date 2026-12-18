@@ -940,6 +940,56 @@
       ]
     },
     {
+      "id": "D1546",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **netmeta's reference group when none is given** (`netmeta`; 1.47.0): netmeta stores the first treatment (in its order of the treatments) as `reference.group`; rStats.js's `referenceGroup` stays null (none given). A reference given is matched as netmeta matches it.",
+        "ja": "- **基準の群を与えないときの netmeta** (`netmeta`; 1.47.0): netmeta は (処理の順で) 最初の処理を `reference.group` に入れます。rStats.js の `referenceGroup` は null (与えられていない) のままです。与えた基準は netmeta と同じ規則で処理に対応させます。"
+      },
+      "functions": [
+        "netmeta"
+      ],
+      "rFunctions": [
+        "netmeta"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta"
+      ]
+    },
+    {
       "id": "D1533",
       "kind": "item",
       "section": {

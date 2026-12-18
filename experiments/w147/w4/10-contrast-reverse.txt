@@ -1,0 +1,33 @@
+pairwise                     a1 - a2=-1; a1 - a3=-3; a1 - a4=-7; a2 - a3=-2; a2 - a4=-6; a3 - a4=-4
+pairwise reverse             a1 - a2=-1; a1 - a3=-3; a1 - a4=-7; a2 - a3=-2; a2 - a4=-6; a3 - a4=-4
+revpairwise                  a2 - a1=1; a3 - a1=3; a3 - a2=2; a4 - a1=7; a4 - a2=6; a4 - a3=4
+revpairwise reverse          a2 - a1=1; a3 - a1=3; a3 - a2=2; a4 - a1=7; a4 - a2=6; a4 - a3=4
+tukey                        a1 - a2=-1; a1 - a3=-3; a1 - a4=-7; a2 - a3=-2; a2 - a4=-6; a3 - a4=-4
+tukey reverse                a2 - a1=1; a3 - a1=3; a3 - a2=2; a4 - a1=7; a4 - a2=6; a4 - a3=4
+trt.vs.ctrl                  a2 - a1=1; a3 - a1=3; a4 - a1=7
+trt.vs.ctrl reverse          a1 - a2=-1; a1 - a3=-3; a1 - a4=-7
+trt.vs.ctrl1                 a2 - a1=1; a3 - a1=3; a4 - a1=7
+trt.vs.ctrl1 reverse         a1 - a2=-1; a1 - a3=-3; a1 - a4=-7
+trt.vs.ctrlk                 a1 - a4=-7; a2 - a4=-6; a3 - a4=-4
+trt.vs.ctrlk reverse         a4 - a1=7; a4 - a2=6; a4 - a3=4
+dunnett                      a2 - a1=1; a3 - a1=3; a4 - a1=7
+dunnett reverse              a1 - a2=-1; a1 - a3=-3; a1 - a4=-7
+consec                       a2 - a1=1; a3 - a2=2; a4 - a3=4
+consec reverse               a1 - a2=-1; a2 - a3=-2; a3 - a4=-4
+mean_chg                     a1|a2=3.66667; a2|a3=4.5; a3|a4=5.66667
+mean_chg reverse             a1|a2=-3.66667; a2|a3=-4.5; a3|a4=-5.66667
+eff                          a1 effect=-2.75; a2 effect=-1.75; a3 effect=0.25; a4 effect=4.25
+eff reverse                  a1 effect=-2.75; a2 effect=-1.75; a3 effect=0.25; a4 effect=4.25
+del.eff                      a1 effect=-3.66667; a2 effect=-2.33333; a3 effect=0.333333; a4 effect=5.66667
+del.eff reverse              a1 effect=-3.66667; a2 effect=-2.33333; a3 effect=0.333333; a4 effect=5.66667
+poly                         linear=23; quadratic=3; cubic=1
+poly reverse                 linear=23; quadratic=3; cubic=1
+identity                     a1=1; a2=2; a3=4; a4=8
+identity reverse             a1=1; a2=2; a3=4; a4=8
+trt.vs.ctrl ref 2 reverse    a2 - a1=1; a2 - a3=-2; a2 - a4=-6
+dunnett ref 2 reverse        a2 - a1=1; a2 - a3=-2; a2 - a4=-6
+pairs reverse                a2 - a1=1; a3 - a1=3; a3 - a2=2; a4 - a1=7; a4 - a2=6; a4 - a3=4
+interaction pairwise     reverse: a1 - a2/b1 - b2=1; a1 - a3/b1 - b2=2; a2 - a3/b1 - b2=1
+interaction consec       reverse: a1 - a2/b1 - b2=1; a2 - a3/b1 - b2=1
+interaction trt.vs.ctrl  reverse: a1 - a2/b1 - b2=1; a1 - a3/b1 - b2=2
+interaction mean_chg     reverse: a1|a2/b1|b2=1.5; a2|a3/b1|b2=1.5

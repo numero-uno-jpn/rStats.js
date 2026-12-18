@@ -227,7 +227,10 @@ interface MetabiasCounts {
 
 /** Options for tests of funnel-plot asymmetry. */
 interface MetabiasOptions {
-  /** Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests. */
+  /**
+   * Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests. Default, as meta: Harbord for the
+   * odds ratio of a binary outcome (`counts` given), else Egger.
+   */
   method?: "Egger" | "Begg" | "Thompson" | "Harbord" | "Peters";
   /** Per-study 2 x 2 event counts, required for Harbord and Peters. */
   counts?: MetabiasCounts;
@@ -255,7 +258,9 @@ export function metabias(m: MetaResult, options: MetabiasOptions = {}): Metabias
 }
 
 function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & object): Omit<MetabiasResult, "warnings"> {
-  const method = options.method ?? "Egger"; const idx = finiteIdx(m); const k = idx.length;
+  // (the default, as meta: Harbord for a binary outcome with the odds ratio, here where the counts are given, else
+  // Egger; 1.47.0 W4, fuzz1351-gaps-meta: Egger always)
+  const method = options.method ?? (options.counts !== undefined && m.sm === "OR" ? "Harbord" : "Egger"); const idx = finiteIdx(m); const k = idx.length;
   if (k < 3) throw new RangeError("metabias: at least three studies");
   // TE and seTE divided by a power of two beyond 2^+-200 (the statistics do not depend on it; log 110)
   const cs = extremeEffectScale(idx.map((i) => m.TE[i]!), idx.map((i) => m.seTE[i]!));

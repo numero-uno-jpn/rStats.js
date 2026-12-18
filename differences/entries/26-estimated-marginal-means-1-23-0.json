@@ -635,6 +635,403 @@
       ]
     },
     {
+      "id": "D1538",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds the value of `offset` to the trends (for an lm, a poisson glm, with or without an offset term: the slope plus 0.5 for `offset = 0.5`, plus 1 for 1, minus 2 for −2; experiments/w147/w4/11-emtrends-offset.txt). A trend is a derivative, which a constant offset does not change: rStats.js gives the slope whatever the offset.",
+        "ja": "- **emmeans の offset 引数を付けた emtrends** (`emtrends`; 1.47.0): emmeans は `offset` の値を傾きに足します (lm でも poisson の glm でも、offset の項の有無にかかわらず、`offset = 0.5` で傾き + 0.5、1 で + 1、−2 で − 2。experiments/w147/w4/11-emtrends-offset.txt)。傾きは微分なので一定の offset では変わりません。rStats.js は offset にかかわらず傾きを返します。"
+      },
+      "functions": [
+        "emtrends"
+      ],
+      "rFunctions": [
+        "emtrends"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts",
+        "experiments/w147/w4/11-emtrends-offset.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:degenerate",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1539",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **reverse in contrast with pairwise and revpairwise** (`contrast`; 1.47.0): rStats.js reverses the pairwise differences (as `pairs(reverse = TRUE)` does); emmeans' `contrast(method = \"pairwise\", reverse = TRUE)` ignores `reverse` (pairwise.emmc and revpairwise.emmc take none), also in interaction contrasts. For trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk, dunnett, consec and mean_chg, `reverse` is emmeans' since 1.47.0 (the control minus each treatment, each level minus the next, the mean changes negated; it was ignored), and eff, del.eff, poly and identity ignore it as emmeans. experiments/w147/w4/10-contrast-reverse.txt.",
+        "ja": "- **pairwise と revpairwise の contrast での reverse** (`contrast`; 1.47.0): rStats.js は対ごとの差を (`pairs(reverse = TRUE)` と同じく) 逆にします。emmeans の `contrast(method = \"pairwise\", reverse = TRUE)` は `reverse` を無視します (pairwise.emmc と revpairwise.emmc は受け取らない)。交互作用の対比でも同じです。trt.vs.ctrl・trt.vs.ctrl1・trt.vs.ctrlk・dunnett・consec・mean_chg の `reverse` は 1.47.0 から emmeans と同じです (対照 − 各処理、各水準 − 次の水準、平均の変化の符号を逆に。以前は無視していました)。eff・del.eff・poly・identity は emmeans と同じく無視します。experiments/w147/w4/10-contrast-reverse.txt。"
+      },
+      "functions": [
+        "contrast",
+        "pairs"
+      ],
+      "rFunctions": [
+        "contrast"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts",
+        "experiments/w147/w4/10-contrast-reverse.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans"
+      ]
+    },
+    {
+      "id": "D1540",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **regrid \"identity\"** (`regrid`, and the `regrid` option of `emmeans`, `refGrid`, `jointTests`; 1.47.0): rStats.js takes \"identity\" as another name of \"response\"; emmeans has no \"identity\" among its transformations and stops (\"'arg' should be one of ...\").",
+        "ja": "- **regrid の \"identity\"** (`regrid`、`emmeans`・`refGrid`・`jointTests` の `regrid`; 1.47.0): rStats.js は \"identity\" を \"response\" の別名として受け取ります。emmeans の変換に \"identity\" はなく、エラーで止まります (\"'arg' should be one of ...\")。"
+      },
+      "functions": [
+        "emmeans",
+        "jointTests",
+        "refGrid",
+        "regrid"
+      ],
+      "rFunctions": [
+        "regrid"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1541",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Not supported in the contrasts and trends** (1.47.0; an error, not a result): `contrast`'s and `pairs`' `simple = \"each\"` (and `\"all\"`; before 1.47.0 an empty table), `exclude` and `include` with interaction contrasts, `emtrends`' trends of the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) and of a clm with a scale model (before 1.47.0 trends of 0), and `emtrends`' `regrid` other than \"response\". emmeans gives all of them. experiments/fuzz1351-gaps-emm.R.",
+        "ja": "- **対比と傾きで使えないもの** (1.47.0; 結果ではなくエラー): `contrast` と `pairs` の `simple = \"each\"` (と `\"all\"`。1.47.0 より前は空の表)、交互作用の対比での `exclude`・`include`、順序のある応答の確率のモード (cum.prob・exc.prob・prob・mean.class) と尺度のモデルのある clm での `emtrends` の傾き (1.47.0 より前は 0 の傾き)、`emtrends` の \"response\" 以外の `regrid`。emmeans はどれも結果を返します。experiments/fuzz1351-gaps-emm.R。"
+      },
+      "functions": [
+        "contrast",
+        "pairs",
+        "emtrends"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "pkg:ordinal",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1542",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The df of a joint test** (`emmTest` with `joint: true` and `df`; 1.47.0): rStats.js uses the given df as the denominator df of the joint F test; emmeans' `test(joint = TRUE, df = )` ignores it (the model's df). Since 1.47.0 a group with non-estimable rows is tested on its estimable part with the note \"e\", as emmeans (it was NaN with the note \"nonEst\").",
+        "ja": "- **同時検定の自由度** (`joint: true` と `df` を付けた `emmTest`; 1.47.0): rStats.js は与えた df を同時 F 検定の分母の自由度にします。emmeans の `test(joint = TRUE, df = )` はそれを無視します (モデルの自由度)。1.47.0 から、推定できない行を含む群は emmeans と同じく推定できる部分で検定し、注 \"e\" を付けます (以前は NaN と注 \"nonEst\")。"
+      },
+      "functions": [
+        "emmTest"
+      ],
+      "rFunctions": [
+        "test.emmGrid"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans"
+      ]
+    },
+    {
+      "id": "D1543",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The class probabilities averaged over the classes** (`emmeans` of an ordinal fit with `mode: \"prob\"`; 1.47.0): their mean is 1/K exactly, and its standard error is rounding residue: R gives 0, rStats.js about 1e-10, or NaN where the residue is negative.",
+        "ja": "- **クラスで平均したクラスの確率** (`mode: \"prob\"` の順序のある当てはめの `emmeans`; 1.47.0): その平均はちょうど 1/K で、標準誤差は丸めの残りです。R は 0、rStats.js は 1e-10 程度か、残りが負のとき NaN です。"
+      },
+      "functions": [
+        "emmeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "pkg:ordinal"
+      ]
+    },
+    {
+      "id": "D1544",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **emmeans' joint_tests stops where jointTests tests** (1.47.0): with `regrid` (any transformation) and with the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) R stops with \"numbers of columns of arguments do not match\", with `nesting` given with \"Nonexistent variables specified in 'nesting'\"; rStats.js tests the terms. experiments/fuzz1351-gaps-emm.R.",
+        "ja": "- **jointTests が検定するところで emmeans の joint_tests が止まる** (1.47.0): `regrid` (どの変換でも) と順序のある応答の確率のモード (cum.prob・exc.prob・prob・mean.class) で R は \"numbers of columns of arguments do not match\"、`nesting` を与えると \"Nonexistent variables specified in 'nesting'\" で止まります。rStats.js は項を検定します。experiments/fuzz1351-gaps-emm.R。"
+      },
+      "functions": [
+        "jointTests"
+      ],
+      "rFunctions": [
+        "joint_tests"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "pkg:ordinal",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1545",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means (1.23.0)"
+        ],
+        "ja": [
+          "推定周辺平均 (1.23.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The static offset of a reference grid** (`refGrid` of a glm with an `offset` argument; 1.47.0): R's summary of the grid has a column `.static.offset.`; rStats.js's summary does not (its predictions include the offset, as R's).",
+        "ja": "- **参照グリッドの固定の offset** (`offset` 引数を付けた glm の `refGrid`; 1.47.0): R のグリッドの summary には `.static.offset.` の列がありますが、rStats.js の summary にはありません (予測値は R と同じく offset を含みます)。"
+      },
+      "functions": [
+        "refGrid"
+      ],
+      "rFunctions": [
+        "ref_grid"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-emm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "pkg:emmeans",
+        "topic:interface"
+      ]
+    },
+    {
       "id": "D1044",
       "kind": "item",
       "section": {

@@ -144,7 +144,7 @@ export interface RmaControl {
   stepadj?: number;
   /** The relative tolerance of the root search of the PM and PMM estimators (default 1e-14). */
   tol?: number;
-  /** The upper end of the root search for tau^2 of the EB, PM and PMM estimators. */
+  /** The upper end of the root search for tau^2 of the PM and PMM estimators (not EB's, as metafor). */
   tau2Max?: number;
 }
 /** A moderator matrix with optional column and row names.
@@ -682,7 +682,10 @@ function tauEstimate(
   // (before 1.20.0 the root search returned NaN here)
   if ((method === "EB" || method === "PM") && qFunction(0) <= 0) return 0;
   if (method === "EB") {
-    const hi = control.tau2Max ?? Math.max(100, (10 * raw) / k);
+    // (tau2Max bounds the search of PM, PMM and GENQM only, as metafor's (its EB is a Fisher scoring): the interval
+    // is widened as PM's; 1.47.0 W4, fuzz1351-gaps-meta: EB's root beyond a given tau2Max was NaN)
+    let hi = Math.max(100, (10 * raw) / k);
+    while (qFunction(hi) > 0 && hi < Number.MAX_VALUE / 4) hi *= 2;
     return Math.max(0, root(qFunction, 0, hi, 1e-14));
   }
   if (method === "PM") {

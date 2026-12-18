@@ -1526,8 +1526,9 @@ function survregArraysAsIs(
     warnings: [
       ...dataWarnings,
       ...(model.warn || nullFit.warn ? ["Ran out of iterations and did not converge"] : []),
-      ...(d === "exponential" && options.scale !== undefined && options.scale > 0
-        ? ["Exponential has a fixed scale, user specified value ignored"]
+      // (R warns for rayleigh as for exponential: experiments/w147/w4/07-survreg-fixed-scale.txt, 1.47.0 W4)
+      ...((d === "exponential" || d === "rayleigh") && options.scale !== undefined && options.scale > 0
+        ? [`${d === "exponential" ? "Exponential" : "Rayleigh"} has a fixed scale, user specified value ignored`]
         : []),
     ],
   };
