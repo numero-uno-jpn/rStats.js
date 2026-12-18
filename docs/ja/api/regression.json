@@ -5452,7 +5452,7 @@
   "cvGlmnet(0)#summary": {
     "hash": "557e4be1ca2a",
     "en": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
-    "ja": "カテゴリ応答を持つペナルティ付き一般化線形モデルの交差検証を行います。"
+    "ja": "ペナルティ付き一般化線形モデルの交差検証を行います。R の `cv.glmnet()` と同等です。"
   },
   "cvGlmnet(1)#@param options": {
     "hash": "48e3740d331c",
@@ -5472,8 +5472,7 @@
   "cvGlmnet(1)#summary": {
     "hash": "316f58934f25",
     "en": "Cross-validate a penalized generalized linear model with a categorical response.",
-    "ja": "ペナルティ付き一般化線形モデルの交差検証を行います。R の `cv.glmnet()` と同等です。",
-    "stale": true
+    "ja": "カテゴリ応答を持つペナルティ付き一般化線形モデルの交差検証を行います。"
   },
   "geeAnova#@param fit": {
     "hash": "f30e2e1e8eac",
@@ -6528,7 +6527,7 @@
   "rqAnova(0)#summary": {
     "hash": "ed6d5a0b508f",
     "en": "Test equality of slopes across quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.",
-    "ja": "複数の分位点を当てはめたモデルで、分位点間の傾きが等しいかを検定します。"
+    "ja": "複数の分位点を当てはめたモデルで、分位点間の傾きが等しいかを検定します。R の `anova.rq()` と同等です。"
   },
   "rqAnova(1)#@param fit": {
     "hash": "92ec060ebe86",
