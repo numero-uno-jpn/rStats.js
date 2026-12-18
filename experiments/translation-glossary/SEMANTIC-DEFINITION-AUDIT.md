@@ -444,3 +444,12 @@ A source review of `src/htest/chisqTest.ts` refined the glossary's generic descr
 - **N−1 option:** Campbell's statistic, Pearson's uncorrected statistic multiplied by (N − 1)/N, for contingency tables only; it cannot be combined with Yates correction.
 
 The glossary now records the distinct null setups, expected-count formulas, degrees of freedom, and option-specific inference procedures. No locale values or runtime source changed.
+
+
+## McNemar test: symmetry, marginal homogeneity, and continuity correction
+
+A source review of `src/htest/mcnemarTest.ts` made the distinction between the 2 × 2 and larger square-table cases explicit.
+
+For an r × r table, the null is full symmetry of the off-diagonal counts, nᵢⱼ = nⱼᵢ for every i < j. The statistic sums (nᵢⱼ − nⱼᵢ)²/(nᵢⱼ + nⱼᵢ) over unordered category pairs and uses r(r − 1)/2 degrees of freedom. For 2 × 2 tables this is the usual McNemar test of marginal homogeneity for paired binary outcomes; the continuity-corrected statistic replaces |b − c| by max(0, |b − c| − 1) before squaring and dividing by b + c. The correction is only used for 2 × 2 tables and defaults to true, except that a perfectly symmetric table remains at statistic zero. The p-value is asymptotic chi-squared; there is no exact binomial method in this implementation.
+
+The glossary now states the full symmetry null for multi-category tables and the special 2 × 2 interpretation separately.
