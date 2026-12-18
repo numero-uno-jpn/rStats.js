@@ -1460,7 +1460,7 @@
             "ko": "평균의 차이",
             "ptBR": "diferença de médias"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Pluralized result wording for the contrast between two means; the direction of the contrast is determined by the surrounding comparison or group order."
         },
         {
           "source": {
@@ -1489,7 +1489,7 @@
             "ko": "평균 차이 (x - y)",
             "ptBR": "diferença de médias (x - y)"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Explicitly defines the signed contrast as mean(x) minus mean(y); reversing the sample order reverses the sign."
         },
         {
           "source": {
@@ -1518,7 +1518,7 @@
             "ko": "{a} 집단과 {b} 집단의 평균의 차이",
             "ptBR": "diferença de médias entre o grupo {a} e o grupo {b}"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Explicitly identifies an ordered group contrast: mean in group {a} minus mean in group {b}; the placeholders are data-derived group labels."
         }
       ]
     },
@@ -1583,7 +1583,7 @@
             "ko": "x의 평균",
             "ptBR": "média de x"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Arithmetic mean of the first sample or variable x in a two-sample result; the x label distinguishes it from the second sample's mean."
         },
         {
           "source": {
@@ -1612,7 +1612,7 @@
             "ko": "y의 평균",
             "ptBR": "média de y"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Arithmetic mean of the second sample or variable y in a two-sample result; the y label distinguishes it from the first sample's mean."
         }
       ]
     },
@@ -2051,7 +2051,7 @@
             "ko": "비율의 차이",
             "ptBR": "diferença de proporções"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Singular-wording variant for the difference between two proportions; it does not denote a one-sample proportion."
         }
       ]
     },
@@ -2116,7 +2116,7 @@
             "ko": "AUC 차이",
             "ptBR": "diferença de AUC"
           },
-          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+          "context": "Alternate wording for the numerical difference between the areas under the two ROC curves being compared."
         }
       ]
     },
@@ -3234,7 +3234,7 @@
             "ko": "로그 변환 Welch 2표본 t 검정",
             "ptBR": "Teste t de Welch para duas amostras com transformação logarítmica"
           },
-          "context": "Welch two-sample t test applied after log-transforming the data."
+          "context": "Welch unequal-variance two-sample t procedure applied to log-transformed observations; the tested mean contrast is on the log scale, not the original measurement scale."
         },
         {
           "source": {
@@ -3263,7 +3263,7 @@
             "ko": "부트스트랩 Welch 2표본 t 검정",
             "ptBR": "Teste t de Welch para duas amostras com bootstrap"
           },
-          "context": "Welch two-sample t test with a bootstrap p-value."
+          "context": "Welch unequal-variance two-sample t procedure whose p-value is obtained using a bootstrap reference calculation rather than only the usual parametric t reference distribution."
         }
       ]
     },
@@ -3327,7 +3327,7 @@
             "ko": "1표본 t 검정",
             "ptBR": "Teste t para uma amostra"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Hyphenation/capitalization variant naming the one-sample Student t procedure: a sample mean is tested against a specified null value."
         }
       ]
     },
@@ -3686,7 +3686,7 @@
             "ko": "Wilcoxon 순위합 정확 검정",
             "ptBR": "Teste exato da soma de postos de Wilcoxon"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Wilcoxon rank-sum procedure with an exact p-value calculation; this specifies the tail probability method, not a different rank statistic."
         },
         {
           "source": {
@@ -3715,7 +3715,7 @@
             "ko": "Wilcoxon 순위합 검정 (연속성 보정)",
             "ptBR": "Teste da soma de postos de Wilcoxon com correção de continuidade"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Wilcoxon rank-sum procedure using a continuity-corrected normal approximation for its p-value; distinguish from the exact p-value variant."
         }
       ]
     },
@@ -3779,7 +3779,7 @@
             "ko": "Wilcoxon 부호순위 정확 검정",
             "ptBR": "Teste exato dos postos sinalizados de Wilcoxon"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Wilcoxon signed-rank procedure with an exact p-value calculation; this specifies the tail probability method, not a different signed-rank statistic."
         },
         {
           "source": {
@@ -3808,7 +3808,7 @@
             "ko": "Wilcoxon 부호순위 검정 (연속성 보정)",
             "ptBR": "Teste dos postos sinalizados de Wilcoxon com correção de continuidade"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Wilcoxon signed-rank procedure using a continuity-corrected normal approximation for its p-value; distinguish from the exact p-value variant."
         }
       ]
     },
@@ -7147,8 +7147,8 @@
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "A two-one-sided-tests procedure for assessing equivalence: both one-sided tests must reject for the effect to lie within prespecified equivalence bounds.",
-      "context": "Equivalence testing for two independent sample means; one-sample, paired, and Welch variants use distinct designs.",
-      "note": "The sourceVariants field records one-sample, paired, and unequal-variance two-sample renderings.",
+      "context": "Equivalence testing for two independent sample means using the pooled-variance two-sample procedure.",
+      "note": "The leading-space source variant is the pooled-variance two-sample method string. One-sample, paired, and Welch unequal-variance TOSTs are separate design/method concepts.",
       "translations": {
         "en": "Two Sample TOST",
         "ja": "2 標本 TOST",
@@ -7161,93 +7161,6 @@
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
-        {
-          "source": {
-            "path": "src/format/locale.ts",
-            "key": "FormatLocale.terms",
-            "displayText": "One Sample TOST",
-            "translationKey": "One Sample TOST",
-            "translationPaths": {
-              "ja": "src/format/ja.ts",
-              "fr": "src/format/fr.ts",
-              "de": "src/format/de.ts",
-              "es": "src/format/es.ts",
-              "zhHans": "src/format/zh.ts",
-              "ko": "src/format/ko.ts",
-              "ptBR": "src/format/pt.ts"
-            },
-            "kind": "English source phrase is the map key; English locale uses identity fallback."
-          },
-          "translations": {
-            "en": "One Sample TOST",
-            "ja": "1 標本 TOST",
-            "fr": "TOST pour un échantillon",
-            "de": "TOST für eine Stichprobe",
-            "es": "TOST para una muestra",
-            "zhHans": "单样本 TOST",
-            "ko": "1표본 TOST",
-            "ptBR": "TOST para uma amostra"
-          },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
-        },
-        {
-          "source": {
-            "path": "src/format/locale.ts",
-            "key": "FormatLocale.terms",
-            "displayText": "Paired TOST",
-            "translationKey": "Paired TOST",
-            "translationPaths": {
-              "ja": "src/format/ja.ts",
-              "fr": "src/format/fr.ts",
-              "de": "src/format/de.ts",
-              "es": "src/format/es.ts",
-              "zhHans": "src/format/zh.ts",
-              "ko": "src/format/ko.ts",
-              "ptBR": "src/format/pt.ts"
-            },
-            "kind": "English source phrase is the map key; English locale uses identity fallback."
-          },
-          "translations": {
-            "en": "Paired TOST",
-            "ja": "対応のある TOST",
-            "fr": "TOST pour données appariées",
-            "de": "TOST für verbundene Stichproben",
-            "es": "TOST pareado",
-            "zhHans": "配对 TOST",
-            "ko": "대응표본 TOST",
-            "ptBR": "TOST pareado"
-          },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
-        },
-        {
-          "source": {
-            "path": "src/format/locale.ts",
-            "key": "FormatLocale.terms",
-            "displayText": "Welch Two Sample TOST",
-            "translationKey": "Welch Two Sample TOST",
-            "translationPaths": {
-              "ja": "src/format/ja.ts",
-              "fr": "src/format/fr.ts",
-              "de": "src/format/de.ts",
-              "es": "src/format/es.ts",
-              "zhHans": "src/format/zh.ts",
-              "ko": "src/format/ko.ts",
-              "ptBR": "src/format/pt.ts"
-            },
-            "kind": "English source phrase is the map key; English locale uses identity fallback."
-          },
-          "translations": {
-            "en": "Welch Two Sample TOST",
-            "ja": "Welch の 2 標本 TOST",
-            "fr": "TOST de Welch pour deux échantillons",
-            "de": "TOST für zwei Stichproben nach Welch",
-            "es": "TOST de Welch para dos muestras",
-            "zhHans": "Welch 两样本 TOST",
-            "ko": "Welch 2표본 TOST",
-            "ptBR": "TOST de Welch para duas amostras"
-          },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
-        },
         {
           "source": {
             "path": "src/format/locale.ts",
@@ -7434,7 +7347,7 @@
             "ko": "평균의 일원배치 분석 (등분산을 가정하지 않음)",
             "ptBR": "Análise de médias de um fator (sem assumir variâncias iguais)"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Welch-type one-way comparison of independent group means that does not impose a common population variance; distinguish it from the classical pooled-variance one-way F procedure."
         }
       ]
     },
@@ -7499,7 +7412,7 @@
             "ko": "계수의 z 검정",
             "ptBR": "Teste z dos coeficientes"
           },
-          "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+          "context": "Normal-reference test of fitted regression coefficients against their null values; distinguish its reference distribution from the t-reference coefficient test."
         }
       ]
     },
@@ -8440,6 +8353,105 @@
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
       "context": "Standalone coefficient-symbol label associated with Kendall rank correlation output. The symbol denotes the rank-correlation coefficient, not a generic parameter named tau."
+    },
+    {
+      "id": "oneSampleTost",
+      "concept": "one-sample TOST",
+      "definition": "A two-one-sided-tests procedure for assessing whether one population mean lies within prespecified lower and upper equivalence bounds around a reference value.",
+      "context": "One-sample equivalence inference for a mean relative to a fixed reference value; both one-sided null hypotheses at the equivalence bounds must be rejected.",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "One Sample TOST",
+        "translationKey": "One Sample TOST",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "translations": {
+        "en": "One Sample TOST",
+        "ja": "1 標本 TOST",
+        "fr": "TOST pour un échantillon",
+        "de": "TOST für eine Stichprobe",
+        "es": "TOST para una muestra",
+        "zhHans": "单样本 TOST",
+        "ko": "1표본 TOST",
+        "ptBR": "TOST para uma amostra"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pairedTost",
+      "concept": "paired TOST",
+      "definition": "A two-one-sided-tests procedure for assessing equivalence of the population mean paired difference to a prespecified equivalence interval.",
+      "context": "Paired or matched observations; the equivalence target is the mean within-pair difference, not two unrelated group means.",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Paired TOST",
+        "translationKey": "Paired TOST",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "translations": {
+        "en": "Paired TOST",
+        "ja": "対応のある TOST",
+        "fr": "TOST pour données appariées",
+        "de": "TOST für verbundene Stichproben",
+        "es": "TOST pareado",
+        "zhHans": "配对 TOST",
+        "ko": "대응표본 TOST",
+        "ptBR": "TOST pareado"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "welchTwoSampleTost",
+      "concept": "Welch two-sample TOST",
+      "definition": "A two-one-sided-tests procedure for assessing equivalence of two independent population means without assuming equal variances.",
+      "context": "Independent two-sample equivalence inference using the unequal-variance Welch approach; distinct from the pooled-variance two-sample TOST.",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Welch Two Sample TOST",
+        "translationKey": "Welch Two Sample TOST",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "translations": {
+        "en": "Welch Two Sample TOST",
+        "ja": "Welch の 2 標本 TOST",
+        "fr": "TOST de Welch pour deux échantillons",
+        "de": "TOST für zwei Stichproben nach Welch",
+        "es": "TOST de Welch para dos muestras",
+        "zhHans": "Welch 两样本 TOST",
+        "ko": "Welch 2표본 TOST",
+        "ptBR": "TOST de Welch para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
