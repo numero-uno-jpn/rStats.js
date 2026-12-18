@@ -215,3 +215,19 @@ At the previous verified checkpoint, HEAD was `060c4916d03e49de82bac212d875269e3
 - Compared with `chatgpt/w147-c1`: 242 commits ahead / 3 behind; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - Compare output lists only the existing glossary/API documentation and audit/tooling files on this branch; no runtime implementation, locale dictionary, generated file, or test changes.
 - Do not merge/rebase; preserve the current branch-only scope.
+
+
+## Semantic source-variant audit checkpoint (2026-12-18)
+
+- Added `experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md`: all 49 variants classified with exact source phrase, relationship class, and semantic rationale.
+- Corrected English definitions/notes for Fisher mid-p, regression coefficient inference (t/z), Welch two-sample t, one-way analysis of means (equal variance vs Welch), and the interpretation of fixed-coordinate ROC method names.
+- Documented source text defects without changing keys: `arctangh` typo, irregular `methods of moment`, leading spaces, and case differences.
+- Current glossary count remains 227 entries / 49 variants. All seven non-English translation values remain unchanged. No runtime files, locale dictionaries, or tests changed.
+- These are semantic data-definition improvements, not independent native-speaker validation. Existing `reviewStatus` values were not promoted.
+- JSON was parsed and counts checked; the project validator and tests remain unexecuted because no repository checkout was available.
+
+### Next tasks
+1. Source-call-site audit of all 32 unselected term keys.
+2. Independent, language-by-language translation review in coherent statistical concept batches.
+3. Deepen network-meta-analysis terminology review (`treatment`, `TE`, direct/indirect estimates, reference treatment) against source implementation and API docs.
+4. Reassess validator hardening only after classifying every metadata pattern; preserve current schema until a tested migration is available.
