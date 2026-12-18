@@ -5610,12 +5610,13 @@
     },
     {
       "id": "cephes_doubledoc",
-      "type": "webpage",
+      "type": "software",
       "title": "Cephes Mathematical Library: Double Precision Special Functions",
       "authors": [
         "Moshier SL"
       ],
       "year": 2000,
+      "version": "Cephes 2.8",
       "publication": {
         "publisher": "Netlib"
       },
@@ -5633,12 +5634,13 @@
     },
     {
       "id": "scipy_xsf_c6a3afe",
-      "type": "webpage",
+      "type": "software",
       "title": "SciPy XSF special-functions source snapshot c6a3afe",
       "authors": [
         "SciPy Developers"
       ],
       "year": 2026,
+      "version": "commit c6a3afef194c58892c67266c28d52773e7a61389",
       "publication": {
         "publisher": "SciPy"
       },
@@ -5652,7 +5654,7 @@
     },
     {
       "id": "boost_math_bessel_0a0fb4e",
-      "type": "webpage",
+      "type": "software",
       "title": "Boost.Math Bessel-function implementation source snapshot 0a0fb4e",
       "authors": [
         "Zhang X",
@@ -5660,6 +5662,7 @@
         "Borland M"
       ],
       "year": 2026,
+      "version": "commit 0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b",
       "publication": {
         "publisher": "Boost C++ Libraries"
       },
@@ -5757,14 +5760,14 @@
     },
     {
       "id": "dwass1960",
-      "type": "article",
+      "type": "chapter",
       "title": "Some k-Sample Rank-Order Tests",
       "authors": [
         "Dwass M"
       ],
       "year": 1960,
       "publication": {
-        "journal": "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling",
+        "containerTitle": "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling",
         "publisher": "Stanford University Press",
         "pages": "198-202"
       },
@@ -5863,12 +5866,13 @@
     },
     {
       "id": "lapack3121_source",
-      "type": "webpage",
+      "type": "software",
       "title": "LAPACK Reference Source, Release v3.12.1",
       "authors": [
         "Reference-LAPACK Developers"
       ],
       "year": 2025,
+      "version": "3.12.1",
       "publication": {
         "publisher": "Reference-LAPACK"
       },
@@ -5906,12 +5910,13 @@
     },
     {
       "id": "lapack3120_source",
-      "type": "webpage",
+      "type": "software",
       "title": "LAPACK Reference Source, Release v3.12.0",
       "authors": [
         "Reference-LAPACK Developers"
       ],
       "year": 2023,
+      "version": "3.12.0",
       "publication": {
         "publisher": "Reference-LAPACK"
       },
