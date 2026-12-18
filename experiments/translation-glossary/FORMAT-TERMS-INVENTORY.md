@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The glossary currently contains 159 selected, definition-backed primary term concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 49 separately tracked source-phrase variants. Thus 208 keys are represented and 33 remain unselected. The one-sample, paired, and Welch two-sample TOST phrases are separate concepts, not variants of the pooled-variance two-sample TOST. The remaining keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 160 selected, definition-backed primary term concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 49 separately tracked source-phrase variants. Thus 209 keys are represented and 32 remain unselected. The one-sample, paired, and Welch two-sample TOST phrases are separate concepts, not variants of the pooled-variance two-sample TOST. The `anova` key is a separate ANOVA result-family concept, grounded in `reported("anova", ...)` for ANOVA model tables. The remaining keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
@@ -285,4 +285,4 @@ This preserves the distinction between dictionary provenance and concept identit
 
 ### Current coverage after the latest audit
 
-The complete English-key inventory above remains exactly **241 keys**. The glossary currently covers **205** term keys: 154 primary term concepts plus 51 source variants. **36 keys remain unselected**. The decision bullets below this inventory are explanatory annotations, not additional inventory keys.
+The complete English-key inventory above remains exactly **241 keys**. The glossary currently covers **209** term keys: 160 primary term concepts plus 49 source variants. **32 keys remain unselected**. The decision bullets below this inventory are explanatory annotations, not additional inventory keys.
