@@ -56,17 +56,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Response values, one per block-by-group combination.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "groups",
@@ -76,17 +75,16 @@
             "tsType": "readonly GroupLabel[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Group label for each response.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "blocks",
@@ -96,17 +94,16 @@
             "tsType": "readonly GroupLabel[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Block label for each response; each group/block combination occurs once.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[]): PMCMRResult",

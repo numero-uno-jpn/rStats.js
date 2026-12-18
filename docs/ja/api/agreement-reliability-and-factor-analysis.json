@@ -1434,6 +1434,11 @@
     "en": "The number of factors.",
     "ja": "因子の数です。"
   },
+  "factanal#@param options": {
+    "hash": "37a406bceeb2",
+    "en": "See {@link FactanalOptions}.",
+    "ja": ""
+  },
   "factanal#@param x": {
     "hash": "b79a8c1ee488",
     "en": "The data matrix (array of rows), or `null` with `options.covmat`.",

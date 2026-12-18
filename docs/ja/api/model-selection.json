@@ -254,6 +254,11 @@
     "en": "A fit of {@link lm} or {@link glm} with a formula.",
     "ja": "式で当てはめた {@link lm} または {@link glm} です。"
   },
+  "add1#@param options": {
+    "hash": "3a53a5ddb099",
+    "en": "See {@link AddDropOptions}.",
+    "ja": ""
+  },
   "add1#summary": {
     "hash": "49fba54499cc",
     "en": "The models with one term added, for lm and glm. Equivalent to R's `add1()`. With the change of the residual sum of squares or the\ndeviance, the criterion of {@link extractAIC} (edf the rank) and optionally a test. The terms are those of `scope`\nthat can be added respecting marginality. Every model is refitted on the rows complete in the variables of the\nmodel and of all the terms; when these are fewer than the fit's rows the current model is refitted on them too,\nwith R's warning \"using the m/n rows from a combined fit\".",
@@ -274,6 +279,11 @@
     "en": "A fit of {@link lm} or {@link glm} with a formula.",
     "ja": "式で当てはめた {@link lm} または {@link glm} です。"
   },
+  "drop1#@param options": {
+    "hash": "3a53a5ddb099",
+    "en": "See {@link AddDropOptions}.",
+    "ja": ""
+  },
   "drop1#summary": {
     "hash": "28eba24a8fa0",
     "en": "The models with one term dropped, for lm and glm. Equivalent to R's `drop1()`. With the change of the residual sum of squares or\nthe deviance, the criterion of {@link extractAIC} (edf the rank) and optionally a test. As in R, each model is the\nfit's model matrix without the columns of the term, on the rows of `fit` (not a refit of a formula). By default\nonly the terms not contained in another term of the model are dropped (marginality).",
@@ -288,6 +298,11 @@
     "hash": "7b165c8e5f05",
     "en": "A fit of {@link lm} or {@link glm} with a formula.",
     "ja": "式で当てはめた {@link lm} または {@link glm} です。"
+  },
+  "extractAIC#@param options": {
+    "hash": "83446b06efe6",
+    "en": "See {@link ExtractAicOptions}.",
+    "ja": ""
   },
   "extractAIC#summary": {
     "hash": "2304ae26faa7",
@@ -309,6 +324,11 @@
     "en": "The start model: a fit of {@link lm} or {@link glm} with a formula.",
     "ja": "開始モデルです: 式で当てはめた {@link lm} または {@link glm} です。"
   },
+  "step#@param options": {
+    "hash": "23e88ef1fa6f",
+    "en": "See {@link StepOptions}.",
+    "ja": ""
+  },
   "step#summary": {
     "hash": "a398a7512008",
     "en": "Stepwise selection of the terms of a linear or generalized linear model by AIC. Equivalent to R's `step()`. From the start model,\neach step examines the models with one term dropped (respecting marginality, keeping the lower scope) and, with an\nupper scope, one term added, and moves to the one with the smallest criterion of {@link extractAIC} when it is\nstrictly below the current model's; it stops when no move improves it, or after `steps` moves. `k = Math.log(n)`\ngives BIC. Terms whose columns are all aliased are removed first, when moving backward is allowed and the term is\nnot in the lower scope. The result holds the selected fit, the path (R's `$anova`) and every table examined (R's\nprinted trace).\n\nAs in R, the models are refitted on their own rows: when a move changes the number of rows used (a variable with\nmissing values dropped or added) the search stops with an error, and the table of adds is computed on the rows\ncomplete in all the candidates' variables (with a warning when those are fewer).",
@@ -328,6 +348,11 @@
     "hash": "16b8e8a1b1e3",
     "en": "The start model: a fit of {@link lm} or {@link glm} with a formula.",
     "ja": "開始モデルです: 式で当てはめた {@link lm} または {@link glm} です。"
+  },
+  "stepAIC#@param options": {
+    "hash": "23e88ef1fa6f",
+    "en": "See {@link StepOptions}.",
+    "ja": ""
   },
   "stepAIC#summary": {
     "hash": "d68ab0cfa800",

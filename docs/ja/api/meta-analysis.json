@@ -3254,6 +3254,21 @@
     "en": "The generalised Q interval for tau2 (Jackson 2013) with study weights a: Q_a = sum a (y - mu_a)^2 follows\nsum lambda chi2_1 with lambda the eigenvalues of S^(1/2) (A - a a' / sum a) S^(1/2), S = diag(v + tau2); the bounds\nsolve P(Q_a <= q_obs) = 1 - alpha/2 and alpha/2 (0 when not reached).\nNot an R function.",
     "ja": "研究の重み a を用いた tau2 の一般化 Q 区間です (Jackson 2013): Q_a = sum a (y - mu_a)^2 は、S^(1/2) (A - a a' / sum a) S^(1/2) の固有値 lambda を用いる sum lambda chi2_1 に従います。S = diag(v + tau2) です。上下限は P(Q_a <= q_obs) = 1 - alpha/2 および alpha/2 を解いて求めます (到達しない場合は 0)。\nR の関数ではありません。"
   },
+  "heterogeneityIntervals#@param Q": {
+    "hash": "3d5e8ec69094",
+    "en": "Cochran's Q statistic for heterogeneity.",
+    "ja": ""
+  },
+  "heterogeneityIntervals#@param k": {
+    "hash": "bf47ba72ceaa",
+    "en": "Number of studies.",
+    "ja": ""
+  },
+  "heterogeneityIntervals#@param level": {
+    "hash": "48d29b37aa4c",
+    "en": "Confidence level for the intervals, between 0 and 1.",
+    "ja": ""
+  },
   "heterogeneityIntervals#summary": {
     "hash": "1b709bdc08a1",
     "en": "H and I2 with Higgins and Thompson's (2002) intervals (H at least 1, as meta). Not an R function.",

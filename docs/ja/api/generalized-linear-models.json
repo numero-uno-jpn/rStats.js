@@ -929,6 +929,11 @@
     "en": "One fit, or an array of fits to compare.",
     "ja": "1 つの当てはめ、または比較する当てはめの配列です。"
   },
+  "glmAnova#@param options": {
+    "hash": "87514e460c07",
+    "en": "See {@link GlmAnovaOptions}.",
+    "ja": ""
+  },
   "glmAnova#summary": {
     "hash": "750551923762",
     "en": "Analysis of deviance, for one `glm` fit (the sequential table, each column of `x` added in order) or for several\nfits of the same data (`anova(fit1, fit2, ...)`). Equivalent to R's `anova()`.",
@@ -1253,6 +1258,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "glmRstandard#@param given": {
+    "hash": "54126252ee3c",
+    "en": "The fitted generalized linear model.",
+    "ja": ""
+  },
+  "glmRstandard#@param options": {
+    "hash": "8c3292295982",
+    "en": "See {@link GlmRstandardOptions}.",
+    "ja": ""
   },
   "glmRstandard#summary": {
     "hash": "2e663834b3aa",

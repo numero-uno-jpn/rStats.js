@@ -29,6 +29,11 @@
     "en": "A fit from {@link lm} with a formula.",
     "ja": "式を指定した {@link lm} の当てはめです。"
   },
+  "Anova#@param options": {
+    "hash": "358db0998ad8",
+    "en": "See {@link AnovaOptions}.",
+    "ja": ""
+  },
   "Anova#summary": {
     "hash": "91fdabfc517c",
     "en": "Type II or type III tests of the terms of a linear model. Equivalent to `car::Anova()` in R. As\n`car::Anova(fit, type = 2)` or `type = 3` for an `lm` fit: columns `Sum Sq`, `Df`, `F value`, `Pr(>F)`; rows the terms (type III: `(Intercept)` first when the\nmodel has one) and `Residuals`.\n\nType II tests each term after all the others except the terms that contain it (car's marginality; it does not\ndepend on the contrasts). Type III tests each column set of the model's own matrix after all the other columns, so\nit depends on the contrasts (`contr.sum` is the usual choice).\n\nErrors as car: `residual df = 0`, `residual sum of squares is 0 (within rounding error)`, and for type III `there\nare aliased coefficients in the model`. Type II of a model with only an intercept gives the type III table with a\nwarning.",
@@ -1324,6 +1329,11 @@
     "en": "A formula such as `\"y ~ A * B\"`.",
     "ja": "`\"y ~ A * B\"` などの式です。"
   },
+  "aov(1)#@param options": {
+    "hash": "aa26b8e03269",
+    "en": "See {@link LmFormulaOptions}.",
+    "ja": ""
+  },
   "aov(1)#summary": {
     "hash": "ca95c3c14030",
     "en": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm} with a formula; {@link aovSummary} gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary} returns, one per stratum.",
@@ -1338,6 +1348,11 @@
     "hash": "38ae74afbb26",
     "en": "Long data: one row per observation.",
     "ja": "縦長のデータです: 観測値ごとに 1 行です。"
+  },
+  "aovEz#@param options": {
+    "hash": "58e7c4b220b7",
+    "en": "See {@link AovEzOptions}.",
+    "ja": ""
   },
   "aovEz#summary": {
     "hash": "936db8f0ce69",
@@ -1359,35 +1374,17 @@
     "en": "The table of an analysis of variance fitted by {@link aov}. Equivalent to R's `summary()`. As R's\n`summary(aov(formula, data))` for a fit without `Error()`: the rows of {@link anova}'s\nsequential table, except that without residual degrees of freedom there is no `Residuals` row and no `F value` and\n`Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`), without the intercept stratum. As R 4.6, `warnings` has \"essentially perfect\nfit for ‘1’: summary may be unreliable\" where the residual variance of the fit (or of a stratum) is below 1e-30\ntimes the mean square of its fitted values.",
     "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。"
   },
-  "aovSummary(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
-  "aovSummary(1)#@param fit": {
-    "hash": "942d6639e819",
-    "en": "A fit from {@link aov} (or {@link lm}) with a formula.",
-    "ja": "式を指定した {@link aov} (または {@link lm}) の当てはめです。"
-  },
   "aovSummary(1)#summary": {
-    "hash": "c29d32d7d888",
-    "en": "The table of an analysis of variance fitted by {@link aov}. Equivalent to R's `summary()`. As R's\n`summary(aov(formula, data))` for a fit without `Error()`: the rows of {@link anova}'s\nsequential table, except that without residual degrees of freedom there is no `Residuals` row and no `F value` and\n`Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`), without the intercept stratum. As R 4.6, `warnings` has \"essentially perfect\nfit for ‘1’: summary may be unreliable\" where the residual variance of the fit (or of a stratum) is below 1e-30\ntimes the mean square of its fitted values.",
-    "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。"
-  },
-  "aovSummary(2)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
-  "aovSummary(2)#@param fit": {
-    "hash": "942d6639e819",
-    "en": "A fit from {@link aov} (or {@link lm}) with a formula.",
-    "ja": "式を指定した {@link aov} (または {@link lm}) の当てはめです。"
+    "hash": "e004b093e671",
+    "en": "The ANOVA table for a formula-based fit without error strata.",
+    "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。",
+    "stale": true
   },
   "aovSummary(2)#summary": {
-    "hash": "c29d32d7d888",
-    "en": "The table of an analysis of variance fitted by {@link aov}. Equivalent to R's `summary()`. As R's\n`summary(aov(formula, data))` for a fit without `Error()`: the rows of {@link anova}'s\nsequential table, except that without residual degrees of freedom there is no `Residuals` row and no `F value` and\n`Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`), without the intercept stratum. As R 4.6, `warnings` has \"essentially perfect\nfit for ‘1’: summary may be unreliable\" where the residual variance of the fit (or of a stratum) is below 1e-30\ntimes the mean square of its fitted values.",
-    "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。"
+    "hash": "3a59471bf32d",
+    "en": "Summarize either a formula-based ANOVA fit or a fit with error strata.",
+    "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。",
+    "stale": true
   },
   "coefci#@example": {
     "hash": "f2167be5edf2",
@@ -1398,6 +1395,11 @@
     "hash": "5958007168cf",
     "en": "The result of {@link lm} or {@link glm}.",
     "ja": "{@link lm} または {@link glm} の結果です。"
+  },
+  "coefci#@param options": {
+    "hash": "d4b4af9a00aa",
+    "en": "See {@link CoefciOptions}.",
+    "ja": ""
   },
   "coefci#summary": {
     "hash": "300ecc805fbe",
@@ -1413,6 +1415,11 @@
     "hash": "5958007168cf",
     "en": "The result of {@link lm} or {@link glm}.",
     "ja": "{@link lm} または {@link glm} の結果です。"
+  },
+  "coeftest#@param options": {
+    "hash": "68e2493da236",
+    "en": "See {@link CoeftestOptions}.",
+    "ja": ""
   },
   "coeftest#summary": {
     "hash": "71307bc244be",
@@ -1694,6 +1701,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "mauchlyTest#@param options": {
+    "hash": "8caa366f1bc6",
+    "en": "See {@link MauchlyTestOptions}.",
+    "ja": ""
+  },
   "mauchlyTest#@param y": {
     "hash": "50f3b6f77fdd",
     "en": "One row per subject, one column per measurement.",
@@ -1934,6 +1946,11 @@
     "en": "The result of {@link lm} or {@link glm}.",
     "ja": "{@link lm} または {@link glm} の結果です。"
   },
+  "vcovCL#@param options": {
+    "hash": "36fcd9c16488",
+    "en": "See {@link VcovCLOptions}.",
+    "ja": ""
+  },
   "vcovCL#summary": {
     "hash": "84faf3896384",
     "en": "Clustered covariance matrix of the coefficients of an `lm` or `glm` fit. Equivalent to R's\n`sandwich::vcovCL()`.\n\nThe meat sums the estimating functions within each cluster (Zeileis, Köll and Graham 2020), times G / (G - 1) with\n`cadjust`; HC1 multiplies by (n - 1) / (n - k). Several clustering dimensions are combined by inclusion and exclusion\nover all their intersections, each term with its own G (Cameron, Gelbach and Miller 2011); `multi0` uses clusters of\none observation for the full intersection, without the adjustments G / (G - 1) and (n - 1) / (n - k) (with one\ndimension, as R, the clusters are kept and only the adjustments are dropped). HC2 and HC3 adjust each cluster's residuals by (I - H_gg)^-1/2 or\n(I - H_gg)^-1 in the symmetric form of Bell and McCaffrey (2002) (for HC3 the leave-one-cluster-out jackknife),\nwhich is sandwich's for an unweighted lm; sandwich transposes the adjustment for a weighted lm or a glm. A singular\nblock (cluster fixed effects) is an error. `fix` sets negative eigenvalues to 0.\n\nThe default type is HC1 for an lm and HC0 for a glm, as sandwich. Without `cluster` each observation is its own\ncluster. G is the number of distinct labels among the rows used (labels are compared as text, numbers with 15\nsignificant digits as R's `as.character`: 1 and 1 + 2^-52, or 0.1 + 0.2 and 0.3, are one label); intersections of\ndimensions are tuples of labels; at least two clusters are needed. Rows of prior weight 0 are left out. HC1 needs\nmore observations than coefficients. Data far from 1 as {@link vcovHC} (the same record of the units, lost by a copy\nof the matrix); with `fix`, a negative eigenvalue is set to 0 in the units of the largest coefficient's variance, so\nthat coefficients whose scale is about 2^537 or more below it then get variance 0. See docs/differences-from-r.md.",
@@ -1948,6 +1965,11 @@
     "hash": "5958007168cf",
     "en": "The result of {@link lm} or {@link glm}.",
     "ja": "{@link lm} または {@link glm} の結果です。"
+  },
+  "vcovHC#@param options": {
+    "hash": "e6ea5b81f39a",
+    "en": "See {@link VcovHCOptions}.",
+    "ja": ""
   },
   "vcovHC#summary": {
     "hash": "c9177e348f8a",

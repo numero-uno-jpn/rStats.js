@@ -243,17 +243,16 @@
                 }
               }
             ],
+            "description": "See {@link LmFormulaOptions}.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LmFormulaOptions): AovStrataFit | LmFormulaResult",

@@ -170,18 +170,17 @@
                 ]
               }
             ],
+            "description": "See {@link StepOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "<F extends StepModel>(fit: F, data: DataFrame, options?: StepOptions): StepResult<F>",

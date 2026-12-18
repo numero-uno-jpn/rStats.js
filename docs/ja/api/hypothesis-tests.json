@@ -4729,6 +4729,11 @@
     "en": "Group labels, parallel to `x`, in the order of the alternative.",
     "ja": "`x` と対応する群のラベルです。対立仮説の順序で並べます。"
   },
+  "jonckheereTest#@param options": {
+    "hash": "aece2a9459dc",
+    "en": "See {@link JonckheereTestOptions}.",
+    "ja": ""
+  },
   "jonckheereTest#@param x": {
     "hash": "9d001da736e7",
     "en": "The values.",
