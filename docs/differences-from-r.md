@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (132)
 - [Where R fails and rStats.js returns a value](#r-fails) (405)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (233)
 - [Deliberate differences](#design-choice) (647)
 - [Behaviour matched to R](#matched) (62)
 - [Not supported](#unsupported) (34)
@@ -1058,6 +1058,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1002 | 1.34.1 | Asymptotic Kolmogorov-Smirnov p-values (`ks.test(exact = FALSE)`, one and two samples, and the default for large samples; `psmirnov(exact = FALSE)`) where z = √n D (two samples: n = m n / (m + n)) is just below 1 | **R:** up to 1.1e-4 relative from Kolmogorov's limiting distribution (z = 0.99; 3.7e-5 at 0.95, 7.9e-6 at 0.9, 1.7e-7 at 0.8, below 1e-9 under 0.7; exact again from z = 1)<br>**rStats.js:** the limit, its series summed until the terms vanish (both textbook series agree to 1e-16) | Distributions; R: base R |
 | D1322 | 1.35.1 | free1way's optimiser warnings and likelihood-ratio and Rao limits | (`free1way`, 1.35.1): R warns ("NA/NaN function evaluation", "unsuccessful optimisation in free1way") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots. | R: base R |
 | D1523 | 1.47.0 | Venkatraman's permutation tests and exact ties of E | (`rocTest` with `method: "venkatraman"`; 1.47.0): E is a sum of steps of the curves, so a permutation's E can equal the observed E exactly (heavily tied predictors). rStats.js counts every such tie as at least as extreme (a comparison up to 64 ulp); pROC's sums put the ties a bit either side, so that its p-value counts some and misses others (case 222 of the 1.35.1 arrays: two exact ties, one counted, p 0.50 for 0.52; a fixture case: p 0.60 for 0.61). Before 1.47.0 rStats.js's own rounding decided too (it missed one tie of case 185 where pROC counted it). experiments/w147/w3/c28-venk-mp.mts. | R: pROC |
+| D1547 | 1.47.0 | Grubbs' test, type 10: the p-value in the far tail | (`grubbsTest`; issue #551): outliers' `grubbs.test` (type 10) forms the tail from t² = n(n − 2)G² / ((n − 1)² − nG²) and loses digits to cancellation; rStats.js evaluates the same probability directly as a beta tail, p = (n / 2) I_x((n − 2) / 2, 1 / 2) with x = ((n − 1)² − nG²) / (n − 1)², which agrees with an 80-digit evaluation: 1.5013193410354187e-7 where R gives 1.50131933551734e-7 (3.7e-9 relative) and, for n = 200, 6.4406587212188423e-5 where R gives 6.4406587219068e-5 (1.1e-10). The statistic itself agrees. The tests keep R's values and compare the p-value with an absolute tolerance of 1e-14 (test/grubbsTest.test.ts). | R: outliers |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 

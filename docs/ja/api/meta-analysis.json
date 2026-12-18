@@ -1400,9 +1400,10 @@
     "ja": "反復推定量 (ML、REML) における tau^2 の初期値です (既定は Hedges 推定量)。"
   },
   "RmaControl.tau2Max#summary": {
-    "hash": "55d1285bd31f",
-    "en": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
-    "ja": "EB、PM、PMM 推定量の tau^2 の求根探索の上端です。"
+    "hash": "0c710a8bfc25",
+    "en": "The upper end of the root search for tau^2 of the PM and PMM estimators (not EB's, as metafor).",
+    "ja": "EB、PM、PMM 推定量の tau^2 の求根探索の上端です。",
+    "stale": true
   },
   "RmaControl.threshold#summary": {
     "hash": "e27fcfdd7f95",

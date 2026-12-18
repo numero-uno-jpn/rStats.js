@@ -40,14 +40,16 @@
     "ja": "trt.vs.ctrl・trt.vs.ctrl1・trt.vs.ctrlk・dunnett の参照水準です (1 始まりの位置または水準の名前)。与えると、emmeans と同じく\ntrt.vs.ctrl1 の最初の水準と trt.vs.ctrlk の最後の水準に代わります。既定は 1 (trt.vs.ctrlk では最後) です。"
   },
   "ContrastOptions.reverse#summary": {
-    "hash": "c28bc5ac7c38",
-    "en": "Reverse the order of pairwise differences (pairs and pairwise only).",
-    "ja": "対比較の差の順序を逆にします (pairs と pairwise のみ)。"
+    "hash": "f94c669e6f63",
+    "en": "Reverse the direction of the comparisons: pairwise differences (pairs, and also pairwise and revpairwise here,\nwhere emmeans' contrast ignores it), the control minus each treatment (trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk,\ndunnett), each level minus the next (consec), the mean changes negated (mean_chg), as emmeans. Ignored by eff,\ndel.eff, poly and identity, as in emmeans.",
+    "ja": "対比較の差の順序を逆にします (pairs と pairwise のみ)。",
+    "stale": true
   },
   "ContrastOptions.simple#summary": {
-    "hash": "3682b3131e55",
-    "en": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
-    "ja": "単純な対比です: 対比する変数を指定し、残りの変数は `by` の変数になります。"
+    "hash": "c6c409f0463a",
+    "en": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables. emmeans' `\"each\"` and `\"all\"`\nare not supported (an error).",
+    "ja": "単純な対比です: 対比する変数を指定し、残りの変数は `by` の変数になります。",
+    "stale": true
   },
   "CovReduce#summary": {
     "hash": "0db1c553a5cc",
@@ -148,6 +150,11 @@
     "hash": "00add8bedaa5",
     "en": "R's messages (notes) to report with the summaries.",
     "ja": "要約とともに報告する R のメッセージ (注記) です。"
+  },
+  "EmmGrid.nuisance#summary": {
+    "hash": "9129e9575e9f",
+    "en": "The nuisance factors among them (R's `nuisance`; its summaries count them, \"1 nuisance factors\").",
+    "ja": ""
   },
   "EmmGrid.offset#summary": {
     "hash": "274745d7090c",

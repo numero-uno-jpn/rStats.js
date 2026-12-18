@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (132)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (405)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (233)
 - [意図的な違い](#design-choice) (647)
 - [R に合わせた挙動](#matched) (62)
 - [対応していないもの](#unsupported) (34)
@@ -1059,6 +1059,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1002 | 1.34.1 | Kolmogorov-Smirnov の漸近 p 値 (`ks.test(exact = FALSE)` の 1 標本と 2 標本、大きな標本での既定、`psmirnov(exact = FALSE)`) で z = √n D (2 標本では n = m n / (m + n)) が 1 のすぐ下のとき | **R:** Kolmogorov の極限分布から相対 1.1e-4 までずれる (z = 0.99。0.95 で 3.7e-5、0.9 で 7.9e-6、0.8 で 1.7e-7、0.7 未満で 1e-9 未満。z = 1 からは正確)<br>**rStats.js:** 極限分布 (級数を項が消えるまで足す。教科書の 2 つの級数は 1e-16 まで一致) | 確率分布; R: R 本体 |
 | D1322 | 1.35.1 | free1way の最適化の警告と、尤度比および Rao の限界 | (`free1way`, 1.35.1): R は rStats.js と一致する推定値で警告します ("NA/NaN function evaluation"、"unsuccessful optimisation in free1way")。R の尤度比と Rao の限界は rStats.js のものから約 1e-6 離れており、rStats.js のほうが根に近いです。 | R: R 本体 |
 | D1523 | 1.47.0 | Venkatraman の並べ替え検定と E のちょうどの同順位 | (`rocTest` の `method: "venkatraman"`; 1.47.0): E は曲線の段差の和なので、並べ替えの E が観測された E とちょうど等しくなることがあります (同順位の多い予測値)。rStats.js はそのような同順位をすべて「観測値以上」と数えます (64 ulp までの比較)。pROC の和は同順位をわずかにどちらかにずらすため、p 値はあるものを数え、あるものを数えません (1.35.1 の配列の例 222: ちょうどの同順位 2 つのうち 1 つだけを数え、p は 0.50、rStats.js は 0.52。fixture の例では 0.60 と 0.61)。1.47.0 より前は rStats.js でも自身の丸めが決めていました (例 185 の同順位を数えず、pROC は数えた)。experiments/w147/w3/c28-venk-mp.mts。 | R: pROC |
+| D1547 | 1.47.0 | Grubbs の検定 (type 10) の裾の p 値 | (`grubbsTest`、issue #551): outliers の `grubbs.test` (type 10) は裾をt² = n(n − 2)G² / ((n − 1)² − nG²) から作り、桁落ちで桁を失います。rStats.js は同じ確率をベータ分布の裾として直接p = (n / 2) I_x((n − 2) / 2, 1 / 2)、x = ((n − 1)² − nG²) / (n − 1)² で求め、80 桁の計算と一致します: R の1.50131933551734e-7 に対して 1.5013193410354187e-7 (相対 3.7e-9)、n = 200 では R の 6.4406587219068e-5 に対して6.4406587212188423e-5 (1.1e-10)。統計量そのものは一致します。試験は R の値を残し、p 値を絶対の許容差 1e-14 で比べます(test/grubbsTest.test.ts)。 | R: outliers |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 
