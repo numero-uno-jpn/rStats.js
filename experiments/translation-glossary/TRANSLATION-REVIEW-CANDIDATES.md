@@ -134,3 +134,12 @@ Both English label keys currently display as “random effects”. In six locale
 | ptBR | efeitos aleatórios | variâncias e correlações dos efeitos aleatórios | efeitos aleatórios | modos condicionais / estimativas dos efeitos aleatórios |
 
 Added separate glossary concepts `randomEffectsVarianceComponents` and `randomEffectsConditionalModes` using the exact source keys. The current locale values remain unchanged; proposed phrases are candidates for statistical-language review.
+
+
+### Meta-analysis study labels — `studlab`
+
+**Context:** `src/meta/studlab.ts` attaches a `studlab` string array to meta-analysis results. In network meta-analysis, the same study label may repeat across multiple treatment contrasts from one multi-arm study. This field contains labels/identifiers, not a study count.
+
+All seven non-English dictionaries currently translate the key as the generic word “studies” (ja 「研究」, fr `études`, de `Studien`, es `estudios`, zh 「研究」, ko `연구`, pt `estudos`). Candidate direction is to make the label/identifier sense explicit: ja 「研究ラベル」/「研究識別子」, fr `étiquettes des études`, de `Studienbezeichnungen`, es `etiquetas de los estudios`, zh 「研究标签」, ko 「연구 라벨」, pt `rótulos dos estudos`.
+
+The separate legacy label key `k.all` also displays as “studies”, but a search of the current source found no built-in result producer for it; it is not promoted as a glossary concept. The new `studyLabels` entry records the active `studlab` field. Current locale values remain unchanged.
