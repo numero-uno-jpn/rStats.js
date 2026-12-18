@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 454 records: 152 imported records and 302 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 456 records: 152 imported records and 304 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 499 functions have verified reference links (1,026 links), 393 remain `needs-method-review`, and 31 I/O/format/locale functions are `not-statistical-method`. The 499 mapped functions are only the verified subset; the remaining 393 are deliberately not filled by inference. The current normalized JSON index is not synchronized with the YAML: it contains 322 rows (321 unique IDs), omits 133 YAML records, and has a duplicate `cochran1954` ID. The API map's 418 links that are absent from the JSON index do resolve against the YAML. Regenerate and validate the index before relying on it for lookup. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 514 functions have verified reference links (1,046 links), 378 remain `needs-method-review`, and 31 I/O/format/locale functions are `not-statistical-method`. The 514 mapped functions are only the verified subset; the remaining 378 are deliberately not filled by inference. The current normalized JSON index is not synchronized with the YAML: it contains 322 rows (321 unique IDs), omits 135 YAML records, and has a duplicate `cochran1954` ID. The API map's 438 links that are absent from the JSON index do resolve against the YAML. Regenerate and validate the index before relying on it for lookup. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
