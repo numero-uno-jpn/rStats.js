@@ -1719,3 +1719,8 @@ Updated `sampleSize` to describe a planned/calculated design quantity and `nobs`
 A source cross-check of `src/htest/twoByTwo.ts` found that `medianUnbiasedMidPInterval` had been incorrectly described as a binomial-proportion estimate/interval. The label `median-unbiased estimate & mid-p exact CI` is the default `method: "midp"` of `oddsRatio()` for a 2 × 2 table.
 
 The median-unbiased odds-ratio estimate is the noncentrality ψ of the conditional noncentral hypergeometric distribution for the (1, 1) cell that equalizes the lower and upper mid-p tails. The mid-p interval limits solve the corresponding opposite-tail equations at α/2. The result separately reports mid-p, Fisher exact probability-ordering, and Pearson chi-squared p-values. Corrected the glossary concept/definition/context/note and recorded the error in the semantic audit. No locale values or runtime source changed.
+
+
+### Locale source parity for the median-unbiased mid-p method label
+
+After correcting the concept's statistical referent to the 2 × 2 odds ratio, rechecked the seven non-English values against the exact `FormatLocale.terms` key in each locale source. All seven values match exactly. This confirms transcription fidelity only, not independent linguistic review.
