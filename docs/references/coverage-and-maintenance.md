@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 546 records: 152 imported records and 394 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 557 records: 152 imported records and 405 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 709 functions have verified reference links (1,386 links), 105 remain `needs-method-review`, and 109 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 709 mapped functions are only the verified subset; the remaining 105 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 554 records have unique IDs, 456 records carry API backlinks, and all 1,386 API-map links resolve. The index counts 428 DOI, 98 PMID, and 68 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 720 functions have verified reference links (1,484 links), 94 remain `needs-method-review`, and 109 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 720 mapped functions are only the verified subset; the remaining 94 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 557 records have unique IDs, 459 records carry API backlinks, and all 1,484 API-map links resolve. The index counts 431 DOI, 98 PMID, and 68 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -50,6 +50,10 @@ A later coverage pass should compare the exported API inventory with the bibliog
 ## Causal-inference sources added in the current audit
 
 The current API-level pass added method-scoped sources for matching (Sekhon, 2011), covariate-balance diagnostics (Austin, 2009; Yang & Dalton, 2012), simple slopes and Johnson–Neyman intervals (Bauer & Curran, 2005), Sobel's indirect-effect test (Sobel, 1982), Monte Carlo mediation intervals (MacKinnon et al., 2004), moderated mediation (Hayes, 2015), inverse-probability weight truncation (Cole & Hernán, 2008), and Kish's effective sample size (Kish, 1965). The links intentionally distinguish the method supported from implementation-specific choices such as type-3 quantiles and type-7 interval endpoints.
+
+## Estimated marginal means and contrast sources added in the current audit
+
+The `./emmeans` public area now has function-level links for all 11 functions. Lenth (2016), `lenth2016_lsmeans`, is used as the package/software-lineage source for reference grids, estimated marginal means, contrasts, trend estimates, summaries and tests. Searle, Speed & Milliken (1980), `searle_population_1980`, is scoped to population marginal means and estimable contrasts in linear models. Existing Tukey, Scheffé, Dunnett, Holm, Hochberg, Hommel, BH, BY and Genz–Bretz records are linked only to the corresponding `adjust` choices. Oehlert (1992), `oehlert1992_delta`, supports the delta-method covariance transformation in `regrid`; Viechtbauer (2010), `viechtbauer2010`, supports the `metafor::emmprep` integration. Kenward–Roger references are attached only to lmer grids using that df method.
 
 ## Adding or correcting a record
 
