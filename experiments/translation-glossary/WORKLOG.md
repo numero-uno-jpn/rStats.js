@@ -1448,3 +1448,21 @@ Found and corrected stale operational documentation that still described the ini
 - Updated `FORMAT-TERMS-INVENTORY.md` and `HANDOFF.md` so the resolved `complete`, `rejected`, and `not rejected` concepts are no longer incorrectly described as unresolved; the remaining 26 keys are retained unless new producer evidence appears.
 
 No glossary translations or runtime code changed.
+
+
+## 2026-12-19 — Final consistency pass for this continuation
+
+Additional definition work:
+- `differenceInProportions` now states the usual signed first-group-minus-second-group contrast.
+- `differenceInLocation` now identifies the Wilcoxon rank-sum Hodges-Lehmann estimate as the median of pairwise `x_i - y_j` differences, not a difference between sample means/medians.
+- Rechecked `differenceInPseudoMedian`, `rankBiserialCorrelation`, and their relationship to the Brunner-Munzel relative effect.
+
+Documentation consistency work:
+- Rewrote `PROCEDURE.md` to remove the obsolete 227/160/32 dataset checkpoint, clarify current source/validation limits, and give accurate next actions.
+- Corrected the label inventory's selected-concept count (67 = 48 explicit English labels + 19 identity-fallback labels).
+- Updated the unselected-term audit and term inventory so resolved keys are not described as open; the 26 current exclusions remain documented with source rationale.
+- Updated HANDOFF after the focused producer recheck.
+
+The custom structural recount remains clean: 233 concepts, 67 labels, 166 primary terms, 49 variants, 215 selected term keys, 26 unselected keys; no duplicate IDs/keys or primary/variant overlap; all definitions, contexts, language maps, and locale source paths present. The exact glossary-to-source translation comparison previously recorded 0 missing values and 0 mismatches; this continuation did not change any locale translation values.
+
+No runtime source, locale dictionary, API translation JSON, generated file, or test changed. The repository validator, TypeScript compiler, and test suite were not executed in a real checkout.
