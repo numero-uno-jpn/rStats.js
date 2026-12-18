@@ -1110,3 +1110,24 @@ Current branch HEAD at this work-log checkpoint: `369dbaca2e1a91d186a4ac95e15b1e
 3. Continue concept-level review of the 49 source variants and the 32 unselected term keys using call-site evidence. Do not add entries mechanically.
 4. Update the glossary overview, inventories, work log, and handoff consistently after each coherent batch.
 5. Keep implementation changes out of this branch unless the owner explicitly authorizes a separate scoped change.
+
+
+## 2026-12-18 — Warning/report parity and locale fallback audit
+
+Completed the next read-only audit batch:
+
+- All eight warning dictionaries contain exactly 402 stable IDs; no missing, extra, or duplicate IDs were found. `warningCatalog.ts` already checks the complete ID set against `warningTemplates` at module initialization and rejects duplicate English templates. Pattern warnings also validate unique matching and placeholder kinds before substitution.
+- All eight report dictionaries contain exactly 18 keys; no missing or extra keys were found. A static comparison found zero placeholder-set mismatches against English.
+- `completeLocale` fills missing `labels`, `messages`, and `terms` with empty objects only when needed; it does not fill `explain`. Explain lookup falls back per family/property to English and then to an empty string.
+- `report()` selects its own dictionary by the first locale-tag subtag and uses English for unsupported tags. Warning lookup instead uses the full BCP-47 tag. These are different, deliberate lookup paths and must not be flattened.
+
+These checks were static comparisons of the checked-in source files; they were not runtime tests. No runtime source, dictionaries, tests, generated files, or API translation JSON were changed. The audit document now records the measured counts and the implications.
+
+The result reinforces selective commonality: warning parity already has a runtime invariant, and report parity currently holds without sharing its dictionary with FormatLocale. There is no evidence that a single runtime registry would improve maintainability.
+
+### Next exact steps
+
+1. Inspect existing tests for report locale behavior and identify whether the 18-key / placeholder parity is already asserted; only propose a small test if a real gap remains.
+2. Inspect tests for custom FormatLocale partial dictionaries and explain fallback; preserve the current partial-override capability.
+3. Review the glossary validator for actual schema assumptions and false-positive risks.
+4. Resume semantic review of source variants and unselected term keys with real call-site evidence.
