@@ -4684,6 +4684,11 @@
           "id": "fox2019_book",
           "role": "theoretical-background",
           "appliesTo": "One-way and factorial ANOVA as linear models; formula fits with Error() strata are separately supported by Maxwell & Delaney (2004)"
+        },
+        {
+          "id": "maxwell_delaney2004_book",
+          "role": "theoretical-background",
+          "appliesTo": "Formula fits with Error() strata and repeated-measures error terms; the book's within-subject design chapters support this branch"
         }
       ],
       "evidence": [
