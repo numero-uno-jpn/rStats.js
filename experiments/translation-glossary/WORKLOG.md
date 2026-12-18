@@ -1507,3 +1507,14 @@ A source-context audit found two different English `FormatLocale.labels` keys wi
 The existing translations for `freq` duplicate the count-sense wording (ja `度数`, fr `effectif`, de `Häufigkeit`, zh `频数`, ko `도수`), which is misleading for a frequency-domain coordinate. Added a distinct `spectralFrequency` glossary concept with the exact `FormatLocale.labels.freq` source key and direct source translations. Scoped the existing `frequency` concept to occurrence counts. Added locale-specific candidate wording to `TRANSLATION-REVIEW-CANDIDATES.md`; no runtime locale values changed.
 
 This raises the glossary to 234 concepts: 68 labels (49 explicit English labels + 19 identity-fallback labels) and 166 terms, with the same 49 term variants and 26 unselected term keys. The new `freq` label was checked against all seven non-English source files and matched exactly.
+
+
+## 2026-12-19 — Split mixed-model random-effects label concepts
+
+A duplicate-English-label audit found that `FormatLocale.labels.varCorr` and `FormatLocale.labels.ranef` both display “random effects”, but their result properties are not synonyms:
+- `varCorr` contains random-effects variance/correlation parameters (standard deviations and correlation matrices), corresponding to `VarCorr()`;
+- `ranef` contains group-level conditional modes/estimates, corresponding to `ranef()`.
+
+Added separate `randomEffectsVarianceComponents` and `randomEffectsConditionalModes` glossary concepts. Their eight-language values were checked directly against all locale source files (zero mismatches). Added candidate locale wording; Chinese already distinguishes the variance-covariance structure, while six locales currently use the same generic label for both.
+
+The dataset now contains 236 concepts: 70 labels (51 explicit English labels + 19 identity-fallback labels) and 166 terms, plus 49 term variants and 26 unselected term keys. The term-key accounting is unchanged.
