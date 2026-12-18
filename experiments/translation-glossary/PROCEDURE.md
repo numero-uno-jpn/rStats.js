@@ -318,3 +318,22 @@ The `Brunner-Munzel Test Statistic` source phrase is tracked under the Brunner-M
 ## 28. Distinguish labels from terms even when the English key is identical
 
 The same English key may occur in both `FormatLocale.labels` and `FormatLocale.terms` with different translations and different functions. The key `p` is a concrete example: `labels.p` is translated as p-value, while `terms.p` is the observed sample-proportion estimate name in one-sample `propTest` results. Multi-sample `propTest` results use `prop 1`, `prop 2`, or the `prop {n}` pattern for group-specific observed proportions. Never infer a term-map translation or concept from a same-spelled label-map entry; inspect the correct map and its actual result-string call site independently.
+## 7. Multilingual foundation design constraint
+
+The owner has explicitly required a cautious design: excessive centralization that makes translation editing less usable is a failure, and broad edits to the existing implementation have a high change cost.
+
+Before changing any translation architecture, read:
+- `I18N-FOUNDATION-DESIGN.ja.md`
+- `I18N-ARCHITECTURE-AUDIT.ja.md`
+
+Default to preserving independent feature structures. The shared glossary is for concept definitions, provenance, comparison, and terminology review; it is not a runtime dictionary or a master locale. Common language metadata and static validation may be shared if this reduces actual work without coupling unrelated features.
+
+A proposed implementation change must include:
+1. the concrete maintenance or correctness problem;
+2. the exact affected files and dependency path;
+3. evidence that the change makes adding/editing translations easier;
+4. preservation checks for public APIs, locale selection, fallback, placeholders, and output;
+5. a focused test plan and rollback strategy;
+6. an explicit distinction between documentation-only and runtime changes.
+
+Do not perform mass dictionary moves, broad API changes, or runtime refactors in this glossary branch. Such changes require a separate proposal and explicit owner approval.
