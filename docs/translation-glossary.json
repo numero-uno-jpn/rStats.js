@@ -1753,6 +1753,39 @@
       "context": "Displayed in descriptive and categorical summaries as the count of occurrences; in time-series/model contexts, frequency may instead denote observations per cycle."
     },
     {
+      "id": "spectralFrequency",
+      "concept": "spectral frequency",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "freq",
+        "displayText": "frequency",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The frequency coordinate of a spectrum or cumulative periodogram, measured in cycles per unit time.",
+      "translations": {
+        "en": "frequency",
+        "ja": "度数",
+        "fr": "effectif",
+        "de": "Häufigkeit",
+        "es": "frecuencia",
+        "zhHans": "频数",
+        "ko": "도수",
+        "ptBR": "frequência"
+      },
+      "note": "This is not a frequency count. The separate `frequency` label is used for counts of occurrences. Current ja/fr/de/zhHans/ko values translate the count sense; see TRANSLATION-REVIEW-CANDIDATES.md for candidates.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Property label for the `freq` array returned by `spectrum()` and `cpgram()`. In `spectrum()`, values are Fourier frequencies scaled by the observations-per-unit-time option."
+    },
+    {
       "id": "rank",
       "concept": "rank (rank-based statistic)",
       "source": {
