@@ -1405,3 +1405,17 @@ A targeted review of `src/htest/tostExtra.ts` exposed two further concept-defini
 The same pass strengthened basic definitions for the median (0.5 quantile), variance (expected squared deviation from the mean), and number of successes (count of trials producing the designated outcome).
 
 Implementation evidence is recorded in `SEMANTIC-DEFINITION-AUDIT.md`. No locale translation or runtime code changed; all entries retain their existing transcription-only review status.
+
+
+## 2026-12-19 — Core model definitions and GLM family semantics
+
+Continued the semantic audit of commonly displayed model quantities and family labels.
+
+- Refined `mean`, `F statistic`, and `degrees of freedom` to state their mathematical role and procedure-specific limits.
+- Clarified `RSS` as the sum of squared observed-minus-fitted residuals, allowing model weights.
+- Clarified GLM `deviance`: the saturated-versus-fitted log-likelihood difference for likelihood-based GLMs, while keeping quasi-deviance distinct.
+- Refined covariance (centered cross-products and product units), correlation (Pearson linear versus rank/monotonic coefficients), and p-value (explicitly not the probability that the null is true).
+- Distinguished event count from exposure-adjusted event rate.
+- Replaced circular/underspecified family definitions with the variance-function semantics from `src/models/glmFamily.ts`: Gaussian constant variance, binomial `μ(1−μ)`, Poisson `μ`, Gamma `μ²`, inverse Gaussian `μ³`, quasi-binomial/quasi-Poisson dispersion functions, and negative-binomial `μ + μ²/θ`.
+
+The semantic evidence is recorded in `SEMANTIC-DEFINITION-AUDIT.md`. No locale translations, runtime code, or tests changed.
