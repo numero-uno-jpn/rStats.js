@@ -7690,3 +7690,20 @@ references:
       Google Books: "https://books.google.com/books?id=sqZfQgAACAAJ"
     note_ja: |
       <p>不等式制約下の最尤推定と order-restricted inference、isotonic regression を体系化した教科書。src/htest/iccPsych.ts の非負分散成分推定における重み付き isotonic regression の根拠。</p>
+
+
+  welch1951:
+    type: article
+    authors: [Welch BL]
+    year: 1951
+    title: "On the Comparison of Several Mean Values: An Alternative Approach"
+    journal: "Biometrika"
+    volume: 38
+    issue: "3-4"
+    pages: "330-336"
+    doi: "10.1093/biomet/38.3-4.330"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/38.3-4.330"
+      Oxford Academic: "https://academic.oup.com/biomet/article-abstract/38/3-4/330/257875"
+    note_ja: |
+      <p>分散が等しいと仮定しない一元配置の平均値比較に対する Welch の近似 F 検定を導く原著。src/htest/onewayTest.ts の Welch 統計量と自由度の根拠。</p>
