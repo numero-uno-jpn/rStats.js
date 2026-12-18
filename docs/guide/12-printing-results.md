@@ -393,7 +393,7 @@ format(r, { locale: localeJa() });
 	Spearman の順位相関 rho
 
 S = 6.691, p 値 = 0.05133
-対立仮説: 真のrhoは 0 と等しくない
+対立仮説: 真の rho は 0 と等しくない
 推定値:
 rho  0.8088
 n = 6 (除外なし)
