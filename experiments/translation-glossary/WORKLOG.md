@@ -1546,3 +1546,6 @@ Current dataset: 237 concepts (71 labels + 166 terms), 49 term variants, 26 unse
 The mixed-model source inspection showed `fixef` contains the estimated fixed-effect coefficients β; `fixefNames` contains design-matrix column names and `coefTable` contains the coefficient table. Added a `fixedEffects` glossary concept with the exact `fixef` source key and source translations. Documented the related fields without treating their different data representations as separate statistical concepts.
 
 The glossary now contains 238 concepts: 72 labels (53 explicit English labels + 19 identity-fallback labels) and 166 terms, plus 49 term variants and 26 unselected term keys. The eight `fixef` locale values were read directly from the source dictionaries.
+
+
+The glossary concept name for `differenceInPseudoMedian` was also changed to **Hodges-Lehmann location estimate** while preserving the exact source display text/key. The translation-review candidates now prefer the established local-language name for the Hodges-Lehmann estimator over wording that can imply subtracting two sample medians.
