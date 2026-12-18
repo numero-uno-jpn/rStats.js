@@ -1957,8 +1957,7 @@
   "psmirnov(1)#@param q": {
     "hash": "22aded1cce31",
     "en": "Observed two-sample Smirnov statistics.",
-    "ja": "観測された 2 標本の Smirnov 統計量。スカラーまたはベクトルです。",
-    "stale": true
+    "ja": "観測された 2 標本 Smirnov 統計量のベクトルです。"
   },
   "psmirnov(1)#@param sizes": {
     "hash": "38abc8763eeb",
@@ -1968,8 +1967,7 @@
   "psmirnov(1)#summary": {
     "hash": "e9f558345dd9",
     "en": "Vector form: evaluate the distribution function at each observed two-sample Smirnov statistic.",
-    "ja": "標本サイズ m と n の 2 標本 Smirnov 統計量の分布関数です。P(D < q) を返します (`lowerTail: false` なら P(D >= q))。R の `psmirnov()` と同等です。既定では厳密 (格子経路) で、同順位がある場合は合わせたデータ `z` を与えます。各裾はそれぞれの項から和をとるため、小さい確率も精度が保たれます。",
-    "stale": true
+    "ja": "ベクトル形式: 観測された 2 標本 Smirnov 統計量ごとに分布関数を評価します。"
   },
   "pt#@example": {
     "hash": "f2167be5edf2",
@@ -2854,8 +2852,7 @@
   "qsmirnov(1)#@param p": {
     "hash": "3b283c9a960c",
     "en": "Cumulative probabilities.",
-    "ja": "累積確率です。スカラーまたは値のベクトルです。",
-    "stale": true
+    "ja": "累積確率のベクトルです。"
   },
   "qsmirnov(1)#@param sizes": {
     "hash": "38abc8763eeb",
@@ -2865,8 +2862,7 @@
   "qsmirnov(1)#summary": {
     "hash": "693c0e865444",
     "en": "Vector form: return the quantile for each cumulative probability.",
-    "ja": "厳密な 2 標本 Smirnov 統計量の分位関数で、R の定義による {@link psmirnov} の下側確率の逆関数です。P(D < q) >= p を満たす、台の最小の値 q です。R の `qsmirnov()` と同等です。厳密です。p = 1 では台の最大値、p = 0 では最小値を返します (R では、1 で Inf、片側統計量の 0 で -1)。",
-    "stale": true
+    "ja": "ベクトル形式: 各累積確率に対応する分位点を返します。"
   },
   "qt#@example": {
     "hash": "f2167be5edf2",
