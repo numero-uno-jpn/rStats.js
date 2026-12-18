@@ -105,7 +105,7 @@ for (const entry of glossary.entries ?? []) {
   if (source.key === "FormatLocale.terms") {
     mapKind = "terms";
     key = source.translationKey;
-  } else if (source.key === "FormatLocale.labels") {
+  } else if (source.key === "FormatLocale.labels (English identity fallback)") {
     key = source.translationKey;
     if (Object.hasOwn(localeMaps.en.labels, key)) fail(`Glossary entry ${entry.id}: fallback label unexpectedly exists in English labels map`);
   } else {
