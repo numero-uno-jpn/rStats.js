@@ -976,6 +976,7 @@
 | self-starting model | 自己開始モデル | 1.31.0。`SSlogis` など、`getInitial` |
 | profile (of a likelihood) | プロファイル | 1.31.0。`mleProfile`・`mleConfint` |
 | periodogram / cumulative periodogram | ピリオドグラム / 累積ピリオドグラム | 1.32.0。`specPgram`・`cpgram` |
+| frequency (spectral coordinate) | 周波数 | 1.32.0。`spectrum().freq`・`cpgram().freq`。度数表の frequency (度数) と区別 |
 | taper | テーパー | 1.32.0。`specTaper` |
 | (squared) coherency / phase | (2 乗) コヒーレンス / 位相 | 1.32.0。`specPgram` |
 | state-space model / Kalman filter | 状態空間モデル / Kalman フィルタ | 1.32.0。`makeArima`・`kalmanLike` など |
