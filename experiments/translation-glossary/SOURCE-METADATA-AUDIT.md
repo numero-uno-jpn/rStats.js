@@ -20,7 +20,7 @@ All 236 primary entries now include:
 - a locale-specific `translationPaths` entry for each of ja, fr, de, es, zhHans, ko, and ptBR;
 - a `source.kind` that identifies the explicit-label, identity-fallback-label, or term-key source pattern.
 
-The 49 explicit label entries now include locale-specific translation paths and an explanatory `kind`. These metadata fields have now been added. The translation values themselves were not changed.
+All 51 explicit label entries now include locale-specific translation paths and an explanatory `kind`. The original 48 entries received these metadata fields earlier; the later `freq`, `varCorr`, and `ranef` concepts were added with exact source paths and translations copied directly from their locale files. No existing locale dictionary value was changed.
 
 ## Source-variant patterns
 
@@ -39,7 +39,7 @@ Both describe the same structural lookup mechanism. A future validator may accep
 
 ## Exact inventory checks
 
-- 233 unique primary concept IDs.
+- 236 unique primary concept IDs.
 - 70 label concepts (51 explicit labels + 19 English identity-fallback labels).
 - 166 primary term concepts.
 - 49 unique source variants, all attached to existing concepts.
