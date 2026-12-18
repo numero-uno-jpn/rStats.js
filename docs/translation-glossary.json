@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "title": "Statistical terminology across the eight rStats.js languages",
   "purpose": "A concept-based, source-grounded glossary for translation and terminology audits. English is the primary development language and the source language for API terminology; the seven non-English library locales are equal-status translations, with no locale designated as the preferred translation.",
   "languages": {
@@ -6028,5 +6028,8 @@
     "rule": "English is the source language because rStats.js development and API terminology are English-first. Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese are equal-status library locales. No non-English locale is a master translation or subordinate to another."
   },
   "termSourcePolicy": "For FormatLocale.terms, the English source phrase is the dictionary key itself. The English locale has an empty terms map and uses identity fallback; each of the seven non-English locale files provides its own translation under that exact English key. No non-English locale is a pivot.",
-  "labelSourcePolicy": "Some labels are absent from the English labels map and therefore fall back to the English property key itself. The seven non-English locale maps supply translations under those keys. Their values are copied independently from each locale; the Japanese dictionary is not a source or pivot."
+  "labelSourcePolicy": "Some labels are absent from the English labels map and therefore fall back to the English property key itself. The seven non-English locale maps supply translations under those keys. Their values are copied independently from each locale; the Japanese dictionary is not a source or pivot.",
+  "schemaHistory": [
+    "Version 2 adds explicit source metadata for English identity-fallback labels and sourceVariants for alternate exact result phrases attached to a shared concept."
+  ]
 }
