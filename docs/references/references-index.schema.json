@@ -76,6 +76,7 @@
             "enum": [
               "article",
               "book",
+              "book_chapter",
               "chapter",
               "report",
               "software",
