@@ -51,6 +51,7 @@ The reproducible validator is [`validate.mjs`](../experiments/translation-glossa
 - [Source-variant semantic review](../experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md)
 - [Statistical definition audit](../experiments/translation-glossary/SEMANTIC-DEFINITION-AUDIT.md)
 - [Translation review candidates](../experiments/translation-glossary/TRANSLATION-REVIEW-CANDIDATES.md)
+- [Source metadata audit](../experiments/translation-glossary/SOURCE-METADATA-AUDIT.md)
 - [Unselected-term audit](../experiments/translation-glossary/UNSELECTED-TERM-AUDIT.md)
 - [Japanese API terminology audit](../experiments/translation-glossary/JAPANESE-TERM-AUDIT.md)
 - [Network-meta-analysis terminology audit](../experiments/translation-glossary/NETWORK-META-TERMINOLOGY-AUDIT.md)
