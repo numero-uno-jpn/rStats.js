@@ -1,0 +1,15 @@
+{
+ "text": {
+  "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation; and the QR of a numerically rank-deficient matrix (`qr`, `qrQty`; 1.47.0): with the same rank and pivot as R, the columns beyond the rank hold the rounding noise of a zero column, so their Householder vectors (`qr`, `qraux`, the rows of Q'y beyond the rank) differ. experiments/w147/w3/09-qr-scaled.R.",
+  "ja": "- **線形代数の端での丸め** (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 \"exactly singular\" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。数値的に階数が落ちた行列の QR (`qr`、`qrQty`; 1.47.0) では、階数とピボットは R と同じでも、階数より後の列は 0 の列の丸めの誤差なので、その Householder ベクトル (`qr`、`qraux`、階数より後の Q'y の行) が異なります。experiments/w147/w3/09-qr-scaled.R。"
+ },
+ "evidence+": [
+  "experiments/w147/w3/09-qr-scaled.txt",
+  "test/fuzz1351-linalg-fns.test.ts"
+ ],
+ "review": {
+  "status": "reviewed",
+  "by": "claude",
+  "date": "2026-12-18"
+ }
+}

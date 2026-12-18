@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (126)
-- [Where R fails and rStats.js returns a value](#r-fails) (399)
+- [Where R fails and rStats.js returns a value](#r-fails) (400)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
 - [Deliberate differences](#design-choice) (634)
 - [Behaviour matched to R](#matched) (60)
@@ -819,6 +819,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0308 |  | `matrix(c(1e308, 1e308), 1) %*% matrix(c(1e308, -1e308))`, and the off-diagonal entries of `crossprod(x)`, `tcrossprod(x)` for `x <- matrix(c(1e200, 1e200, 1e200, -1e200), 2)` (the products overflow, the sum does not); `matrix(c(1e308, 1e308, 1e-308), 1) %*% c(1e308, -1e308, 1e308)` (the large products cancel; issue #208) | **R:** NaN<br>**rStats.js:** 0; 0.9999999999999999 (the double 1e-308 * 1e308). Such entries are summed again exactly: each product as an integer times a power of 2, summed in BigInt and rounded once (only where the plain sum is not finite) |  |
 | D1155 | 1.35.1 | kappa's estimate of a matrix with NA | (`kappa`, 1.35.1): R stops ("NA/NaN/Inf in foreign function call"); rStats.js gives NaN or a number. | R: base R |
 | D1156 | 1.35.1 | prcomp where tol leaves no component | (`prcomp`, 1.35.1): of a one-column or rank-0 matrix R stops ("length of 'dimnames' [2] not equal to array extent"); rStats.js gives the components it keeps. | R: base R |
+| D1512 | 1.47.0 | qr of a rank-deficient matrix of entries near 1e-300 | (`qr`, `qrQ`, `qrX`, `kappa`; 1.47.0): R's LINPACK QR leaves Inf or NaN in qraux beyond the rank (the norm of a column of rounding noise divided into), and qr.Q, qr.X and kappa then stop ("NA/NaN/Inf in foreign function call"). rStats.js's results equal R's on the matrix rescaled by a power of 2 (to 1e-15; kappa Inf). experiments/w147/w3/09-qr-scaled.R. | R: base R |
 
 <a id="r-fails-numerical-methods"></a>
 
@@ -2545,7 +2546,7 @@ Background, not a difference by itself.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D1154 | 1.35.1 | Rounding at the edges of linear algebra | (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning "exactly singular", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation. | R: base R |
+| D1154 | 1.35.1 | Rounding at the edges of linear algebra | (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning "exactly singular", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation; and the QR of a numerically rank-deficient matrix (`qr`, `qrQty`; 1.47.0): with the same rank and pivot as R, the columns beyond the rank hold the rounding noise of a zero column, so their Householder vectors (`qr`, `qraux`, the rows of Q'y beyond the rank) differ. experiments/w147/w3/09-qr-scaled.R. | R: base R |
 
 <a id="note-numerical-methods"></a>
 

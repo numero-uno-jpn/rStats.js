@@ -139,3 +139,17 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   positive-definite" (a new error text). The 92 chol-dependent test files (clm, clmm, polr, rlm, aovEz, qcc, linalg,
   wishart, precleanroom): only that KNOWN and precleanroomBits G5 (the spline cases of num-2, NaN -> values; a
   decidedPattern added) changed.
+
+## linalg-2: qr at 1e+-300 (2026-12-18)
+
+- The cases: qr 411, 422, 432, qr.qty 651 (values differ), qr.Q 468, qr.X 543, 552, kappa 1263, 1393 (R errors
+  "NA/NaN/Inf in foreign function call"). A first probe read the recorded matrices column-major and gave nonsense
+  (full rank); the record is row-major (the test's matOf). 09-gen.py / 09-qr-scaled.R (row-major; each as recorded and
+  rescaled by 2^-floor(log2 max|x|)):
+  - qr 411 (rounding-perturbed integers, c3 = c1 + c2), 422 (1e300), 432 (tol 1e-10): R's rank 2 and pivot as
+    recorded and rescaled alike, and so are ours; the differences are only in the third column and qraux[3], the
+    Householder vector of a column of rounding noise. qr.qty 651 (LAPACK, column 2 = 2 column 1): the first row
+    agrees, the rows beyond the numerical rank differ. Both rounding: D1154 extended; the KNOWN checks the rank, the
+    pivot and the columns (rows) before the rank.
+  - At 1e-300 R's qraux holds Inf or NaN beyond the rank, and qr.Q, qr.X, kappa stop; on the rescaled matrices R gives
+    values, and ours equal them (qr.Q 2e-16, qr.X 1e-15 of the largest; kappa Inf): D1512 (r-fails).

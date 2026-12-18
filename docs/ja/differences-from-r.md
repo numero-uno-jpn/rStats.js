@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (126)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (399)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (400)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
 - [意図的な違い](#design-choice) (634)
 - [R に合わせた挙動](#matched) (60)
@@ -820,6 +820,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0308 |  | `matrix(c(1e308, 1e308), 1) %*% matrix(c(1e308, -1e308))` と、`x <- matrix(c(1e200, 1e200, 1e200, -1e200), 2)` の `crossprod(x)`・`tcrossprod(x)` の非対角 (積は溢れるが和は溢れない)、`matrix(c(1e308, 1e308, 1e-308), 1) %*% c(1e308, -1e308, 1e308)` (大きな積が打ち消す。Issue #208) | **R:** NaN<br>**rStats.js:** 0、0.9999999999999999 (double の 1e-308 * 1e308)。そうした要素は、各積を「整数 × 2 の冪」として BigInt で厳密に足し、1 回だけ丸めて取り直す (素朴な和が有限でないときだけ) |  |
 | D1155 | 1.35.1 | NA を含む行列の kappa の推定 | (`kappa`, 1.35.1): R は停止します ("NA/NaN/Inf in foreign function call")。rStats.js は NaN または数値を返します。 | R: R 本体 |
 | D1156 | 1.35.1 | tol により成分が残らない prcomp | (`prcomp`, 1.35.1): 1 列またはランク 0 の行列では R は停止します ("length of 'dimnames' [2] not equal to array extent")。rStats.js は残した成分を返します。 | R: R 本体 |
+| D1512 | 1.47.0 | 要素が 1e-300 程度の階数が落ちた行列の qr | (`qr`、`qrQ`、`qrX`、`kappa`; 1.47.0): R の LINPACK の QR は階数より後の qraux に Inf か NaN を残し (丸めの誤差の列のノルムで割るため)、qr.Q・qr.X・kappa はそこで止まります ("NA/NaN/Inf in foreign function call")。rStats.js の結果は、2 の冪で尺度を変えた行列での R の結果と一致します (1e-15 まで。kappa は Inf)。experiments/w147/w3/09-qr-scaled.R。 | R: R 本体 |
 
 <a id="r-fails-numerical-methods"></a>
 
@@ -2546,7 +2547,7 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D1154 | 1.35.1 | 線形代数の端での丸め | (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 "exactly singular" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。 | R: R 本体 |
+| D1154 | 1.35.1 | 線形代数の端での丸め | (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 "exactly singular" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。数値的に階数が落ちた行列の QR (`qr`、`qrQty`; 1.47.0) では、階数とピボットは R と同じでも、階数より後の列は 0 の列の丸めの誤差なので、その Householder ベクトル (`qr`、`qraux`、階数より後の Q'y の行) が異なります。experiments/w147/w3/09-qr-scaled.R。 | R: R 本体 |
 
 <a id="note-numerical-methods"></a>
 

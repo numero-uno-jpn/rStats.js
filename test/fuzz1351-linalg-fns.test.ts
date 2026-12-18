@@ -307,6 +307,38 @@ const lev = (c: FuzzCase, k: string): string => c.factors?.[k] ?? "default";
 const rWarned = (c: FuzzCase): boolean => c.r.warnings.length > 0;
 const rError = (c: FuzzCase, re: RegExp): boolean => c.r.error !== undefined && re.test(c.r.error);
 const rv1 = (c: FuzzCase): number => nums((c.r.value as { v?: unknown } | undefined)?.v)[0] ?? NaN;
+
+/**
+ * A numerically rank-deficient matrix whose results agree with R's up to its rank (D1154): qr's rank and pivot equal R's
+ * and the columns of qr (and qraux) before the rank within TOL of the largest; qr.qty's rows before the numerical rank
+ * (singular values above 1e-13 of the largest) likewise
+ */
+function beyondRank(c: FuzzCase): boolean {
+  const x = matOf(c.input.x);
+  const ncol = x[0]?.length ?? 0;
+  const r = c.r.value as Record<string, unknown> | undefined;
+  if (r === undefined || c.r.error !== undefined) return false;
+  const near = (a: number[], b: number[]): boolean => {
+    const s = Math.max(1e-300, ...b.filter(Number.isFinite).map(Math.abs));
+    return a.length === b.length && a.every((v, k) => Math.abs(v - b[k]!) <= TOL * s);
+  };
+  if (c.fn === "qr") {
+    const q = qr(x, c.opts.tol === undefined ? {} : { tol: Number(c.opts.tol) });
+    const rank = nums(r.rank)[0]!;
+    if (!(rank < ncol) || q.rank !== rank || !q.pivot.every((p, k) => p + 1 === nums(r.pivot)[k])) return false;
+    const rq = nums(r.qr);
+    const cols = (m: number[]): number[] => m.filter((_, k) => k % ncol < rank);
+    return near(cols(q.qr.flat()), cols(rq)) && near(q.qraux.slice(0, rank), nums(r.qraux).slice(0, rank));
+  }
+  const d = svd(x).d;
+  const rank = d.filter((v) => v > 1e-13 * d[0]!).length;
+  if (!(rank < ncol)) return false;
+  const js = qrQty(qr(x, { lapack: c.input.lapack === true }), op(c.input.y) as number[]) as number[] | number[][];
+  const rows = (Array.isArray(js[0]) ? (js as number[][]) : (js as number[]).map((v) => [v])).slice(0, rank);
+  const rm = nums(r.m), w = rows[0]!.length;
+  return near(rows.flat(), rm.slice(0, rank * w));
+}
+
 const NA_FNS = ["solve", "det", "determinant", "chol", "chol2inv", "qr", "qr.coef", "qr.qty", "qr.qy"];
 
 const KNOWN: KnownFuzz[] = [
@@ -334,7 +366,7 @@ const KNOWN: KnownFuzz[] = [
   // R's errors and failures
   { fn: "kappa", when: (c) => c.opts.exact === true && c.opts.norm !== "2" && rError(c, /singular/), reason: "D0290: kappa(exact = TRUE) of an exactly singular matrix with a norm other than 2 stops in R; rStats.js gives Inf" },
   { fn: "kappa", when: (c) => has(c, "na") && c.opts.exact === true && c.opts.norm !== undefined && c.opts.norm !== "2", reason: "D0571, D0572: kappa(exact = TRUE) with a norm other than 2 goes through solve, whose results with NaN are not defined (R NA, rStats.js Inf where its solve finds the matrix exactly singular)" },
-  { fn: "kappa", when: (c) => !has(c, "na") && (has(c, "constant") || has(c, "singular")) && has(c, "scaleTiny") && rError(c, /foreign function call/), reason: "UNRESOLVED-linalg-2 (r-fails): R's QR of a rank-deficient matrix of entries near 1e-300 gives NaN, and the estimate then stops (\"NA/NaN/Inf in foreign function call\"); rStats.js scales the matrix first" },
+  { fn: "kappa", when: (c) => !has(c, "na") && (has(c, "constant") || has(c, "singular")) && has(c, "scaleTiny") && rError(c, /foreign function call/), reason: "D1512 (r-fails, was UNRESOLVED-linalg-2): R's QR of a rank-deficient matrix of entries near 1e-300 has Inf or NaN in qraux beyond the rank, and the estimate then stops (\"NA/NaN/Inf in foreign function call\"); rStats.js gives R's value on the matrix rescaled by a power of 2 (Inf; experiments/w147/w3/09-qr-scaled.R)" },
   { fn: "kappa", when: (c) => has(c, "na") && rError(c, /foreign function call/), reason: "D1155 (NEW-linalg-7, r-fails): kappa's estimate on a matrix with NA stops in R (\"NA/NaN/Inf in foreign function call\"); rStats.js gives NaN or a number" },
   { fn: "kappa", when: (c) => (has(c, "singular") || has(c, "constant")) && (rv1(c) >= 1e15 || rv1(c) === Infinity), reason: "D1154 (NEW-linalg-6, r-inaccurate, both): the condition number of a numerically singular matrix (1e15 and above) is rounding noise; R and rStats.js both report it as singular (above 1/eps)" },
   { fn: "rcond", when: (c) => has(c, "singular") && rv1(c) < 1e-16, reason: "D1154 (NEW-linalg-6): the reciprocal condition number of a numerically singular matrix (below 1e-16) is rounding noise" },
@@ -355,10 +387,15 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1154 (NEW-linalg-8, both): where a sum of products overflows, Inf or NaN (Inf - Inf) depends on the order of the summation (R's BLAS; test/linalg.test.ts treats it the same way)",
   })),
   // numerically singular matrices: decisions by rounding
-  ...["qr", "qr.qty", "qr.X", "qr.Q"].map((fn): KnownFuzz => ({
+  ...["qr.X", "qr.Q"].map((fn): KnownFuzz => ({
     fn,
-    when: (c) => (has(c, "singular") || has(c, "constant")) && (has(c, "scaleHuge") || has(c, "scaleTiny")),
-    reason: "UNRESOLVED-linalg-2: qr of a numerically singular matrix scaled by 1e300 or 1e-300: LINPACK's limited pivoting and R's qr.X/qr.Q (NaN, \"NA/NaN/Inf in foreign function call\") decide the rank differently (not examined further)",
+    when: (c) => (has(c, "singular") || has(c, "constant")) && has(c, "scaleTiny") && rError(c, /foreign function call/),
+    reason: "D1512 (r-fails, was UNRESOLVED-linalg-2): R's qr of a rank-deficient matrix of entries near 1e-300 has Inf or NaN in qraux beyond the rank, and qr.Q and qr.X stop (\"NA/NaN/Inf in foreign function call\"); rStats.js's equal R's on the matrix rescaled by a power of 2 (to 1e-15; experiments/w147/w3/09-qr-scaled.R)",
+  })),
+  ...["qr", "qr.qty"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => beyondRank(c),
+    reason: "D1154 (note, rounding; was UNRESOLVED-linalg-2): a numerically rank-deficient matrix: the rank, the pivot and the columns (or rows of Q'y) up to the rank agree; the columns beyond the rank hold the rounding noise of a zero column, whose Householder vectors (qr, qraux) differ (R's on the matrix rescaled by a power of 2 are its own at 1e+-300: experiments/w147/w3/09-qr-scaled.R)",
   })),
 ];
 
