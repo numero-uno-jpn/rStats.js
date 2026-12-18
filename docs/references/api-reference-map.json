@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 709,
-    "needsMethodReview": 105,
+    "linked": 720,
+    "needsMethodReview": 94,
     "notStatisticalMethod": 109
   },
   "entries": [
@@ -4426,9 +4426,77 @@
       "area": "emmeans",
       "spec": "functions/emmeans/contrast.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "emmeans/lsmeans contrast API and supported linear-contrast framework"
+        },
+        {
+          "id": "searle_population_1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "linear-model population marginal means and their estimable linear contrasts"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.emm-confint",
@@ -4436,9 +4504,72 @@
       "area": "emmeans",
       "spec": "functions/emmeans/emm-confint.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "confidence-interval summaries of estimated marginal means and contrasts"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.emm-summary",
@@ -4446,9 +4577,72 @@
       "area": "emmeans",
       "spec": "functions/emmeans/emm-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "summary, inference and multiplicity-adjustment API for estimated marginal means"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.emm-test",
@@ -4456,9 +4650,72 @@
       "area": "emmeans",
       "spec": "functions/emmeans/emm-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "row-wise and joint inference API for estimated marginal means"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.emmeans",
@@ -4466,9 +4723,78 @@
       "area": "emmeans",
       "spec": "functions/emmeans/emmeans.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "estimated-marginal-means and contrast package framework"
+        },
+        {
+          "id": "searle_population_1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "population marginal means for linear-model fits; does not cover non-linear model extensions"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts",
+        "src/models/emmGrid.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.emmprep",
@@ -4476,9 +4802,17 @@
       "area": "emmeans",
       "spec": "functions/emmeans/emmprep.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "viechtbauer2010",
+          "role": "software-lineage",
+          "appliesTo": "metafor model preparation for estimated-marginal-means reference grids via emmprep"
+        }
+      ],
+      "evidence": [
+        "src/models/emmRma.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.emtrends",
@@ -4486,9 +4820,78 @@
       "area": "emmeans",
       "spec": "functions/emmeans/emtrends.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "estimated trends and contrasts of fitted-model predictions"
+        },
+        {
+          "id": "searle_population_1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "linear-model marginal means and linear contrasts; method scope limited to linear models"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts",
+        "src/models/emmGrid.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.joint-tests",
@@ -4496,9 +4899,33 @@
       "area": "emmeans",
       "spec": "functions/emmeans/joint-tests.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "joint tests of terms expressed as contrasts among estimated marginal means"
+        },
+        {
+          "id": "searle_population_1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Type III-style tests expressed through population marginal means for linear models"
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts",
+        "src/models/emmGrid.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.kenward-roger",
@@ -4529,9 +4956,77 @@
       "area": "emmeans",
       "spec": "functions/emmeans/pairs.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "pairwise comparisons of estimated marginal means"
+        },
+        {
+          "id": "searle_population_1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "linear-model population marginal means and their contrasts"
+        },
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"tukey\"; also the default for pairs and pairwise contrasts"
+        },
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"scheffe\" for simultaneous inference over all contrasts"
+        },
+        {
+          "id": "dunnett1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"dunnettx\" and the trt.vs.ctrl / dunnett control-comparison families; the implementation uses the documented approximation"
+        },
+        {
+          "id": "genz_bretz2009_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"mvt\" multivariate-t adjustment"
+        },
+        {
+          "id": "holm1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"holm\""
+        },
+        {
+          "id": "hochberg1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hochberg\""
+        },
+        {
+          "id": "hommel1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"hommel\""
+        },
+        {
+          "id": "benjamini_hochberg1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BH\" or \"fdr\""
+        },
+        {
+          "id": "benjamini_yekutieli2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adjust: \"BY\""
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.ref-grid",
@@ -4539,9 +5034,32 @@
       "area": "emmeans",
       "spec": "functions/emmeans/ref-grid.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lenth2016_lsmeans",
+          "role": "software-lineage",
+          "appliesTo": "reference-grid construction and least-squares-means package framework"
+        },
+        {
+          "id": "searle_population_1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "population marginal means for linear-model fits; does not cover non-linear model extensions"
+        },
+        {
+          "id": "kenward_roger1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; adjusted covariance and denominator degrees of freedom"
+        },
+        {
+          "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+        }
+      ],
+      "evidence": [
+        "src/models/emmGrid.ts"
+      ]
     },
     {
       "id": "rstats.emmeans.regrid",
@@ -4549,9 +5067,17 @@
       "area": "emmeans",
       "spec": "functions/emmeans/regrid.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "oehlert1992_delta",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "delta-method covariance propagation when transforming the grid to the response, log or logit scale"
+        }
+      ],
+      "evidence": [
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "rstats.format.format",
