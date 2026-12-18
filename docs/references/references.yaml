@@ -9608,3 +9608,133 @@ references:
       PDF: "https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf"
     note_ja: |
       <p>説明変数の非直交性に対する L2 ペナルティによる ridge 推定を提案する。src/models/multinom.ts の decay が係数二乗和を尤度から差し引く正則化を行う分岐の方法論的背景。多項ロジットへの適用は nnet の実装系譜と区別する。</p>
+
+  # ─── ロバスト回帰・分位点回帰 ───────────────────────────────
+
+  huber1964:
+    type: article
+    authors: [Huber PJ]
+    year: 1964
+    title: "Robust Estimation of a Location Parameter"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 35
+    issue: 1
+    pages: "73-101"
+    doi: "10.1214/aoms/1177703732"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177703732"
+      Project Euclid: "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-35/issue-1/Robust-Estimation-of-a-Location-Parameter/10.1214/aoms/1177703732.full"
+    note_ja: |
+      <p>汚染正規分布の下で位置推定を行い、標本平均と中央値の間に位置する Huber 型 M 推定量とその影響関数を導入する。src/models/rlm.ts の psiHuber のクリップ型スコア関数の原著。</p>
+
+  hampel1974:
+    type: article
+    authors: [Hampel FR]
+    year: 1974
+    title: "The Influence Curve and Its Role in Robust Estimation"
+    journal: "Journal of the American Statistical Association"
+    volume: 69
+    issue: 346
+    pages: "383-393"
+    doi: "10.1080/01621459.1974.10482962"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1974.10482962"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10482962"
+    note_ja: |
+      <p>影響曲線をロバスト推定の局所安定性を評価する道具として定式化し、Hampel の三分割 redescending ψ 関数を含む M 推定を論じる。src/models/rlm.ts の psiHampel の三段階スコア関数の原著。</p>
+
+  beaton_tukey1974:
+    type: article
+    authors: [Beaton AE, Tukey JW]
+    year: 1974
+    title: "The Fitting of Power Series, Meaning Polynomials, Illustrated on Band-Spectroscopic Data"
+    journal: "Technometrics"
+    volume: 16
+    issue: 2
+    pages: "147-185"
+    doi: "10.1080/00401706.1974.10489171"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1974.10489171"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/00401706.1974.10489171"
+    note_ja: |
+      <p>多項式回帰における robust/resistant fitting を扱い、Tukey の biweight（bisquare）型重みを用いる実務的手法を示す。src/models/rlm.ts の psiBisquare の redescending 重み関数の方法論的出典。</p>
+
+  yohai1987:
+    type: article
+    authors: [Yohai VJ]
+    year: 1987
+    title: "High Breakdown-Point and High Efficiency Robust Estimates for Regression"
+    journal: "The Annals of Statistics"
+    volume: 15
+    issue: 2
+    pages: "642-656"
+    doi: "10.1214/aos/1176350366"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1176350366"
+      JSTOR: "https://www.jstor.org/stable/2241331"
+    note_ja: |
+      <p>高い破綻点を持つ初期推定、ロバスト尺度推定、redescending M 推定を組み合わせる MM 推定量を導入する。src/models/rlm.ts の method = "MM" の三段階推定の原著。</p>
+
+  koenker2005_book:
+    type: book
+    authors: [Koenker R]
+    year: 2005
+    title: "Quantile Regression"
+    publisher: "Cambridge University Press"
+    series: "Econometric Society Monographs"
+    doi: "10.1017/CBO9780511754098"
+    isbn: "9780521845731"
+    links:
+      DOI: "https://doi.org/10.1017/CBO9780511754098"
+      Publisher: "https://www.cambridge.org/core/books/quantile-regression/C18AE7BCF3EC43C16937390D44A328B1"
+    note_ja: |
+      <p>分位点回帰の推定、漸近理論、標準誤差、検定、予測と複数分位点にわたる推論を体系化する標準書。src/models/rq.ts の summary、Wald 検定、予測値と区間推定の総合的な理論的根拠。</p>
+
+  hall_sheather1988:
+    type: article
+    authors: [Hall P, Sheather SJ]
+    year: 1988
+    title: "On the Distribution of a Studentized Quantile"
+    journal: "Journal of the Royal Statistical Society. Series B (Methodological)"
+    volume: 50
+    issue: 3
+    pages: "381-391"
+    doi: "10.1111/j.2517-6161.1988.tb01735.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2517-6161.1988.tb01735.x"
+      Publisher: "https://academic.oup.com/jrsssb/article/50/3/381/7027843"
+    note_ja: |
+      <p>標本分位点の studentized 分布を導き、分位点回帰の漸近分散推定に用いる Hall–Sheather bandwidth の理論的根拠を与える。src/models/rq.ts の rqBandwidth と nid sandwich covariance の帯域幅選択の出典。</p>
+
+  koenker_machado1999:
+    type: article
+    authors: [Koenker R, Machado JAF]
+    year: 1999
+    title: "Goodness of Fit and Related Inference Processes for Quantile Regression"
+    journal: "Journal of the American Statistical Association"
+    volume: 94
+    issue: 448
+    pages: "1296-1310"
+    doi: "10.1080/01621459.1999.10473882"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1999.10473882"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10473882"
+      PDF: "https://www.maths.usyd.edu.au/u/jchan/GLM/Koenker%26Machado1999InferenceQuantileReg.pdf"
+    note_ja: |
+      <p>分位点回帰の適合度過程と、条件付き分位点関数全体にわたる複合仮説の推論過程を導く。src/models/rq.ts の複数 τ に対する joint Wald inference とモデル比較の理論的背景。</p>
+
+  gutenbrunner1993:
+    type: article
+    authors: [Gutenbrunner C, Jurečková J, Koenker R, Portnoy S]
+    year: 1993
+    title: "Tests of Linear Hypotheses Based on Regression Rank Scores"
+    journal: "Journal of Nonparametric Statistics"
+    volume: 2
+    issue: 4
+    pages: "307-331"
+    doi: "10.1080/10485259308832561"
+    links:
+      DOI: "https://doi.org/10.1080/10485259308832561"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/10485259308832561"
+    note_ja: |
+      <p>回帰ランクスコアに基づく線形仮説検定を提案する。src/models/rq.ts の se = "rank" による rank-inversion 区間と分位点係数のランクベース推論の理論的背景。</p>
