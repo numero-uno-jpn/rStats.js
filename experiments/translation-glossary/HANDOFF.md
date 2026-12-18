@@ -240,3 +240,12 @@ At the previous verified checkpoint, HEAD was `060c4916d03e49de82bac212d875269e3
 - Glossary overview and inventories link both audits.
 
 Next: verify actual term-resolution call paths for the nine unresolved keys; then review core locale translations in coherent statistical batches. Keep proposed corrections separate from current dictionary values and preserve the no-runtime-change boundary.
+
+
+## Equivalence decision terminology resolved (2026-12-18)
+
+- Source tracing in `src/htest/equivalence.ts` confirmed that `rejected` / `not rejected` are result states for TOST and binomial-difference equivalence tests.
+- Added `equivalenceDecisionRejected` and `equivalenceDecisionNotRejected` to the glossary. Definitions explicitly state that the null is non-equivalence: rejection supports equivalence; non-rejection means equivalence was not demonstrated, not that treatments are necessarily different.
+- `src/format/generic.ts` confirms scalar result strings are resolved through the term dictionary.
+- Exact current translations copied for all seven non-English locales; no runtime locale value changed. Both entries retain the unreviewed translation status.
+- Glossary now has 229 entries / 49 variants; 30 unselected term keys remain. Seven term keys still need exact producer/render-path tracing: `complete`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, `package`.
