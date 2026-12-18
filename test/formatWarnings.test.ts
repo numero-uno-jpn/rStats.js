@@ -837,6 +837,12 @@ describe("translateWarning", () => {
   });
 
 
+  it("only translates variable-prefixed warnings when the suffix is catalogued", () => {
+    const unknown = "x1: this suffix is not in the warning catalog";
+    for (const locale of locales) expect(translateWarning(unknown, locale)).toBe(unknown);
+    expect(translateWarning("glm.fit: algorithm did not converge", localeJa())).toBe("glm.fit: アルゴリズムが収束しませんでした");
+  });
+
   it("translates HC covariance warnings and preserves observation lists", () => {
     const messages = [
       "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 1, 2",
