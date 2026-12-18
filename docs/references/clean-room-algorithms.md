@@ -49,6 +49,8 @@ The following references were identified from rStats.js source comments, method 
 | Weighted chi-square quadratic-form integration | Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
 | REML variance-component theory | Harville (1977), `harville1977` | [src/meta/rmaMv.ts](../../src/meta/rmaMv.ts) |
 | LAPACK linear solves and reciprocal-condition estimates | LAPACK 3.12.0 `dgetf2`, `dgetrs`, `dgecon`, `dtrcon`, `dlacn2`, `lapack3120_source` | [src/linalg/solve.ts](../../src/linalg/solve.ts) |
+| Triangular backsolve / forwardsolve | LAPACK 3.12.0 BLAS `dtrsm`, `lapack3120_source` | [src/linalg/basic.ts](../../src/linalg/basic.ts) |
+| Matrix one / infinity / Frobenius / maximum norms | LAPACK 3.12.0 `dlange` and scaled sum-of-squares `dlassq`, `lapack3120_source`; spectral norm via SVD, Golub & Reinsch (1970), `golub_reinsch1970` | [src/linalg/norm.ts](../../src/linalg/norm.ts), [src/linalg/svd.ts](../../src/linalg/svd.ts) |
 | LINPACK triangular reciprocal-condition estimate | Dongarra et al. (1979), `linpack1979_book` | [src/linalg/kappa.ts](../../src/linalg/kappa.ts) |
 | Smoothing-spline roughness penalty | Green & Silverman (1994), `green_silverman1994_book` | [src/smoothing/smoothSpline.ts](../../src/smoothing/smoothSpline.ts) |
 | Generalized Q confidence interval for between-study variance | Jackson (2013), `jackson2013`; Imhof (1961), `imhof1961` | [src/meta/metagen.ts](../../src/meta/metagen.ts) |
