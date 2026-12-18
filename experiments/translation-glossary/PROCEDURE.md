@@ -49,9 +49,9 @@ Any architecture proposal must identify the concrete maintenance/correctness pro
 | Deliberately unselected `FormatLocale.terms` keys | 26 |
 | Total `FormatLocale.terms` keys | 241 |
 
-The 67 label concepts comprise 49 explicit English `FormatLocale.labels` values and 19 selected identity-fallback label keys. The seven non-English label dictionaries each contain 715 keys; the English label dictionary contains 698. There are 9 English-only keys and 26 keys present in all seven non-English dictionaries but absent from English. Do not infer omissions solely from these asymmetries.
+The 68 label concepts comprise 49 explicit English `FormatLocale.labels` values and 19 selected identity-fallback label keys. The seven non-English label dictionaries each contain 715 keys; the English label dictionary contains 698. There are 9 English-only keys and 26 keys present in all seven non-English dictionaries but absent from English. Do not infer omissions solely from these asymmetries.
 
-All 233 primary entries and all 49 variants have:
+All 234 primary entries and all 49 variants have:
 - an exact source path in `src/format/locale.ts`;
 - complete eight-language translation maps;
 - all seven non-English translation source paths;
@@ -121,7 +121,7 @@ The Japanese API docs mix 「処理」 and 「治療」 for network-meta-analysi
 - `FORMAT-LABELS-INVENTORY.md` records the label key-set asymmetry and selected/unselected fallback cases.
 - `SOURCE-METADATA-AUDIT.md` classifies all current source metadata patterns and lists validator hardening candidates.
 - `DATASET-COVERAGE-VALIDATION.md` records the static comparison of selected glossary translations with the seven non-English dictionaries: 0 missing values and 0 source-value mismatches.
-- A fresh custom structural recount found 233 entries, 166 primary terms, 67 labels, 49 variants, 215 selected term keys, and 26 unselected keys, with no duplicate IDs/term keys, no primary/variant overlap, and no missing definitions, contexts, language values, or locale source paths.
+- A fresh custom structural recount found 234 entries, 166 primary terms, 68 labels, 49 variants, 215 selected term keys, and 26 unselected keys, with no duplicate IDs/term keys, no primary/variant overlap, and no missing definitions, contexts, language values, or locale source paths.
 
 These checks are not equivalent:
 - Static source comparison verifies transcription fidelity, not translation quality.
