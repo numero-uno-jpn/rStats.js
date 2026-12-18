@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 477,
-    "withDOI": 370,
-    "withPMID": 62,
-    "withISBN": 51,
-    "withJapaneseNotes": 477,
-    "linkedToApi": 361
+    "records": 485,
+    "withDOI": 377,
+    "withPMID": 67,
+    "withISBN": 53,
+    "withJapaneseNotes": 485,
+    "linkedToApi": 376
   },
   "records": [
     {
@@ -1262,9 +1262,20 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>打ち切りと競合リスクがある生存時間データに対する\n時変 AUC (time-dependent ROC/AUC) の推定・比較手法を提案した論文。</p>\n<p>バイオマーカーや予測モデルの識別能力を特定の時点で評価する場合、\n通常の ROC 解析ではなく時変 ROC が必要となる。</p>\n<p>本論文では逆確率重み付け (IPW) を用いた推定量を定式化し、\n信頼区間の構成と群間比較のための検定統計量を提案している。</p>\n<p>R の timeROC パッケージがこの手法を実装している。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "seSpPPVNPV",
+        "timeROC",
+        "timeROCAucCurve",
+        "timeROCAucDiff",
+        "timeROCCompare",
+        "timeROCConfint"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "liang1986",
@@ -1866,9 +1877,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>R の pROC パッケージの設計・実装を解説した論文であり、\nROC 曲線の解析・比較を行う際の標準的な引用文献。</p>\n<p>AUC の推定・信頼区間の計算・2つの ROC 曲線の統計的比較など、\n診断精度研究で必要な一連の解析を提供する。</p>\n<p>DeLong 法・bootstrap 法・Venkatraman 法など\n複数の AUC 比較検定に対応しており、\n部分 AUC の計算や最適カットオフ点の選択機能も実装している。</p>\n<p>BMC オープンアクセス誌での公開のため全文が無料で入手可能。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "rocTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/rocTest.ts"
+      ]
     },
     {
       "id": "balduzzi2019",
@@ -2705,9 +2722,19 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>DeLong 法の原著論文。</p>\n<p>2つ以上の相関する ROC 曲線の AUC を比較するノンパラメトリック手法を提案した。</p>\n<p>同一被験者で複数の検査を行った場合など、AUC に相関がある状況での\n検定方法を与える。R の pROC パッケージの roc.test() 関数がこの手法を実装しており、\n診断精度研究での2モデル比較の標準的手法として広く使用されている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "ciAuc",
+        "covRoc",
+        "rocTest",
+        "varRoc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/rocTest.ts",
+        "src/htest/rocVar.ts"
+      ]
     },
     {
       "id": "youden1950",
@@ -3107,9 +3134,15 @@
       },
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Deming 回帰の理論的基礎となる書籍。</p>\n<p>両変数に測定誤差がある場合の回帰直線の推定法 (直交回帰・エラー変数モデル) を扱う。</p>\n<p>通常の最小二乗回帰は従属変数のみに誤差があると仮定するが、\nDeming 回帰は独立変数にも測定誤差を許容するため、\n臨床化学における測定方法の比較研究 (Bland-Altman 法との組み合わせなど) で\n広く使われている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "mcreg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcreg.ts"
+      ]
     },
     {
       "id": "passing1983",
@@ -3139,9 +3172,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Passing-Bablok 回帰の原著論文。</p>\n<p>2つの測定方法の一致性を評価するノンパラメトリック回帰手法を提案した。</p>\n<p>順位に基づく推定量を用いるため、外れ値や正規性からの乖離に対して頑健であり、\n臨床検査における測定方法の比較研究の標準的手法として広く使われている。</p>\n<p>傾きが 1・切片が 0 かどうかの検定により、\n比例誤差・一定誤差の有無を評価できる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "mcreg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcreg.ts"
+      ]
     },
     {
       "id": "bland1986",
@@ -3213,9 +3252,16 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>一致限界の信頼区間・比例誤差への対処・反復測定の扱いなどを整理した総説。本アプリの信頼区間はこの近似式による。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "blandAltmanRegression",
+        "blandAltmanRepeated"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/blandAltmanMore.ts"
+      ]
     },
     {
       "id": "mauchly1940",
@@ -5126,9 +5172,16 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>二項正規 ROC モデルに基づく AUC・部分 AUC・固定 FPR での感度の標本サイズ設計を扱い、ROC パラメータの分散・共分散近似を導出した論文。rStats.js の Obuchowski 法の分散・共分散の研究記録が参照する一次資料。標本サイズ設計の式と観測データに対する区間推定を混同しないこと。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "covRoc",
+        "varRoc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/rocVar.ts"
+      ]
     },
     {
       "id": "ahrens_dieter1982_gamma",
@@ -18299,6 +18352,339 @@
       ],
       "sourceFiles": [
         "src/htest/onewayTest.ts"
+      ]
+    },
+    {
+      "id": "heagerty2000",
+      "citationKey": "heagerty2000",
+      "type": "article",
+      "title": "Time-Dependent ROC Curves for Censored Survival Data and a Diagnostic Marker",
+      "authors": [
+        "Heagerty PJ",
+        "Lumley T",
+        "Pepe MS"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 56,
+        "issue": 2,
+        "pages": "337-344"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.0006-341X.2000.00337.x",
+        "PMID": "10877287"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.0006-341X.2000.00337.x",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/10877287/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.0006-341X.2000.00337.x"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10877287/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>打ち切り生存データに対する時点依存 ROC(t) 曲線を定義し、Kaplan–Meier 型と nearest-neighbor 型の推定量を提案した原著。src/htest/timeROC.ts の生存時間 ROC の背景資料。</p>",
+      "apiFunctions": [
+        "survivalROC",
+        "timeROC"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/timeROC.ts"
+      ]
+    },
+    {
+      "id": "obuchowski_lieber_wians2004",
+      "citationKey": "obuchowski_lieber_wians2004",
+      "type": "article",
+      "title": "ROC Curves in Clinical Chemistry: Uses, Misuses, and Possible Solutions",
+      "authors": [
+        "Obuchowski NA",
+        "Lieber ML",
+        "Wians FH"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Clinical Chemistry",
+        "volume": 50,
+        "issue": 7,
+        "pages": "1118-1125"
+      },
+      "identifiers": {
+        "DOI": "10.1373/clinchem.2004.031823",
+        "PMID": "15142978"
+      },
+      "canonicalDOI": "https://doi.org/10.1373/clinchem.2004.031823",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/15142978/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1373/clinchem.2004.031823"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15142978/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>臨床化学における ROC 曲線の設計、比較、検出力と標本数、よくある誤用を整理したレビュー。src/htest/rocVar.ts の ROC 検定・検出力計算の設計根拠。</p>",
+      "apiFunctions": [
+        "powerRocTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/rocVar.ts"
+      ]
+    },
+    {
+      "id": "sun_xu2014",
+      "citationKey": "sun_xu2014",
+      "type": "article",
+      "title": "Fast Implementation of DeLong's Algorithm for Comparing the Areas under Correlated Receiver Operating Characteristic Curves",
+      "authors": [
+        "Sun X",
+        "Xu W"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "IEEE Signal Processing Letters",
+        "volume": 21,
+        "issue": 11,
+        "pages": "1389-1393"
+      },
+      "identifiers": {
+        "DOI": "10.1109/LSP.2014.2337313"
+      },
+      "canonicalDOI": "https://doi.org/10.1109/LSP.2014.2337313",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1109/LSP.2014.2337313"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>相関した ROC 曲線の AUC 比較に用いる DeLong 法を高速に計算するアルゴリズムを示す論文。src/htest/rocTest.ts の mid-rank placement と共分散計算の実装根拠。</p>",
+      "apiFunctions": [
+        "rocTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/rocTest.ts"
+      ]
+    },
+    {
+      "id": "bland_altman2007",
+      "citationKey": "bland_altman2007",
+      "type": "article",
+      "title": "Agreement between Methods of Measurement with Multiple Observations per Individual",
+      "authors": [
+        "Bland JM",
+        "Altman DG"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Journal of Biopharmaceutical Statistics",
+        "volume": 17,
+        "issue": 4,
+        "pages": "571-582"
+      },
+      "identifiers": {
+        "DOI": "10.1080/10543400701329422",
+        "PMID": "17613642"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/10543400701329422",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/17613642/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/10543400701329422"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17613642/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>同一個人から複数回得た測定値に対する一致限界の解析を、真値が変化する場合と一定の場合に分けて扱う論文。src/htest/blandAltmanMore.ts の反復測定対応の根拠。</p>",
+      "apiFunctions": [
+        "blandAltmanRepeated"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/blandAltmanMore.ts"
+      ]
+    },
+    {
+      "id": "linnet1990",
+      "citationKey": "linnet1990",
+      "type": "article",
+      "title": "Estimation of the Linear Relationship between the Measurements of Two Methods with Proportional Errors",
+      "authors": [
+        "Linnet K"
+      ],
+      "year": 1990,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 9,
+        "issue": 12,
+        "pages": "1463-1473"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4780091210",
+        "PMID": "2281234"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4780091210",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/2281234/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4780091210"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2281234/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>測定誤差の標準偏差が測定値に比例する場合の重み付き errors-in-variables 回帰を導く論文。src/htest/mcreg.ts の proportional error モデルの根拠。</p>",
+      "apiFunctions": [
+        "mcreg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcreg.ts"
+      ]
+    },
+    {
+      "id": "linnet1993",
+      "citationKey": "linnet1993",
+      "type": "article",
+      "title": "Evaluation of Regression Procedures for Methods Comparison Studies",
+      "authors": [
+        "Linnet K"
+      ],
+      "year": 1993,
+      "publication": {
+        "journal": "Clinical Chemistry",
+        "volume": 39,
+        "issue": 3,
+        "pages": "424-432"
+      },
+      "identifiers": {
+        "DOI": "10.1093/clinchem/39.3.424",
+        "PMID": "8448852"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/clinchem/39.3.424",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/8448852/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/clinchem/39.3.424"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8448852/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>測定法比較に用いる OLS、WLS、Deming、weighted Deming、rank 回帰をシミュレーションで比較した論文。src/htest/mcreg.ts の回帰法の選択と性能比較の根拠。</p>",
+      "apiFunctions": [
+        "mcreg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcreg.ts"
+      ]
+    },
+    {
+      "id": "efron_tibshirani1993_book",
+      "citationKey": "efron_tibshirani1993_book",
+      "type": "book",
+      "title": "An Introduction to the Bootstrap",
+      "authors": [
+        "Efron B",
+        "Tibshirani RJ"
+      ],
+      "year": 1993,
+      "publication": {
+        "publisher": "Chapman & Hall",
+        "series": "Monographs on Statistics and Applied Probability"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-1-4899-4541-9",
+        "ISBN": "0-412-04231-2"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-1-4899-4541-9",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-1-4899-4541-9"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780429246593"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ブートストラップ標準誤差、信頼区間、BCa 法などの理論と実装を体系化した教科書。src/htest/mcreg.ts の bootstrap 信頼区間の根拠。</p>",
+      "apiFunctions": [
+        "mcreg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcreg.ts"
+      ]
+    },
+    {
+      "id": "strike1991_book",
+      "citationKey": "strike1991_book",
+      "type": "book",
+      "title": "Statistical Methods in Laboratory Medicine",
+      "authors": [
+        "Strike PW"
+      ],
+      "year": 1991,
+      "publication": {
+        "publisher": "Butterworth-Heinemann"
+      },
+      "identifiers": {
+        "ISBN": "0-7506-1345-9"
+      },
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://shop.elsevier.com/books/statistical-methods-in-laboratory-medicine/strike/978-0-7506-1345-3"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>臨床検査法の比較、分析誤差、測定法間の回帰と標準誤差を扱う専門書。src/htest/mcreg.ts の分析法比較における解析的標準誤差の根拠。</p>",
+      "apiFunctions": [
+        "mcreg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcreg.ts"
       ]
     }
   ]
