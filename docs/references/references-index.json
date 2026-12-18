@@ -2728,6 +2728,8 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>定常時系列の自己回帰予測、線形フィルタ、スペクトル推定、状態空間表現と Kalman 再帰を体系的に扱う第2版。src/timeseries/kernel.ts のスペクトル平滑化カーネル、statsTs.ts の AR 予測、arima.ts の予測分散・状態空間計算の基礎文献。</p>",
       "apiFunctions": [
+        "bandwidthKernel",
+        "dfKernel",
         "kernapply",
         "kernel",
         "predictAr",
