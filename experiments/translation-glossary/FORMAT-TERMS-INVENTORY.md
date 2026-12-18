@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The glossary currently contains 152 selected, definition-backed concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 45 separately tracked source-phrase variants. The remaining 44 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 155 selected, definition-backed concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 46 separately tracked source-phrase variants. The remaining 40 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
@@ -260,3 +260,12 @@ The following four remaining keys are now represented as exact source variants r
 - `denom df` → `denominator df`: abbreviated denominator degrees-of-freedom label.
 
 The remaining 44 keys were not added mechanically. They include generic method/options, explanatory sample-size text, group-indexed proportion labels, hypothesis-direction values, fit-status/error messages, and generic parameter/variable descriptors. Continue to inspect call sites before treating any of these as stable reusable concepts.
+
+
+### Additional coefficient and probability labels
+
+- `rho` is a standalone label for Spearman's rank-correlation coefficient (Spearman's rho, ρ), not a generic Greek-letter parameter. It is represented by the `spearmanRho` concept.
+- `tau` is a standalone label for Kendall's rank-correlation coefficient (Kendall's tau, τ), based on concordant and discordant pairs. It is represented by the `kendallTau` concept.
+- `p` is translated as a p-value in all seven locales, so it is recorded as a source variant of the existing `pValue` concept rather than as generic probability.
+
+The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The `p` locale values are `p 値`, `valeur p`, `p-Wert`, `valor p`, `p 值`, `p 값`, and `valor-p` (ja, fr, de, es, zh-Hans, ko, pt-BR).
