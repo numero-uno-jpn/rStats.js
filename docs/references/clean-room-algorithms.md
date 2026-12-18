@@ -177,6 +177,10 @@ The following references were identified from rStats.js source comments, method 
 | Hotelling T-squared multivariate quality-control chart | Hotelling (1947), `hotelling1947` | [src/descriptive/qccTools.ts](../../src/descriptive/qccTools.ts) |
 | Process capability indices and confidence limits | Chou, Owen & Borrego (1990), `chou_owen_borrego1990`; Bissell (1990), `bissell1990`; Boyles (1991), `boyles1991` | [src/descriptive/qccTools.ts](../../src/descriptive/qccTools.ts) |
 | Nelson tests for special causes on Shewhart charts | Nelson (1984), `nelson1984` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
+| ROC AUC and partial AUC | Hanley & McNeil (1982), `hanley_mcneil1982`; McClish (1989), `mcclish1989` | [src/htest/roc.ts](../../src/htest/roc.ts) |
+| Bland–Altman limits of agreement and exact confidence intervals | Bland & Altman (1986), `bland1986`; Carkeet (2015), `carkeet2015` | [src/htest/blandAltman.ts](../../src/htest/blandAltman.ts) |
+| Stuart–Maxwell marginal homogeneity and Goodman–Kruskal gamma | Stuart (1955), `stuart1955`; Maxwell (1970), `maxwell1970`; Goodman & Kruskal (1954), `goodman1954`; Agresti (2010), `agresti_ordinal2010_book` | [src/htest/tableTests.ts](../../src/htest/tableTests.ts) |
+| Linear-by-linear association for ordinal tables | Mantel (1963), `mantel1963`; Agresti (2013), `agresti2012` | [src/htest/tableTests.ts](../../src/htest/tableTests.ts) |
 | Sample quantiles (types 1–9) | Hyndman & Fan (1996), `hyndman_fan1996` | [src/descriptive/quantile.ts](../../src/descriptive/quantile.ts) |
 | Sample skewness and kurtosis estimators | Joanes & Gill (1998), `joanes_gill1998` | [src/descriptive/moments.ts](../../src/descriptive/moments.ts) |
 | Histogram class-count and bin-width rules | Sturges (1926), `sturges1926`; Scott (1979), `scott1979`; Freedman & Diaconis (1981), `freedman_diaconis1981` | [src/descriptive/hist.ts](../../src/descriptive/hist.ts) |
