@@ -7981,3 +7981,100 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/6354290/"
     note_ja: |
       <p>Cox 比例ハザードモデルで共変量を含む検定に必要な標本数を導く論文。src/htest/gsdesign.ts と src/htest/sampleSize.ts の必要イベント数の根拠。</p>
+
+
+  chow_shao_wang2003_book:
+    type: book
+    authors: [Chow SC, Shao J, Wang H]
+    year: 2003
+    title: "Sample Size Calculations in Clinical Research"
+    publisher: "Chapman & Hall/CRC"
+    series: "Chapman & Hall/CRC Biostatistics Series"
+    isbn: "0-8247-4823-9"
+    links:
+      Google Books: "https://books.google.com/books?id=UlFU5cyFJvwC"
+      CRC Press: "https://www.routledge.com/Sample-Size-Calculations-in-Clinical-Research/Chow-Shao-Wang/p/book/9780824748234"
+    note_ja: |
+      <p>臨床研究の平均値・比率・生存時間・Cox モデル・同等性・非劣性試験に対する標本数計算を体系化した専門書。src/htest/trialSize.ts の各計算式が参照する初版第3・4・7章の根拠。</p>
+
+  freedman1982:
+    type: article
+    authors: [Freedman LS]
+    year: 1982
+    title: "Tables of the Number of Patients Required in Clinical Trials Using the Logrank Test"
+    journal: "Statistics in Medicine"
+    volume: 1
+    issue: 2
+    pages: "121-129"
+    doi: "10.1002/sim.4780010204"
+    pmid: "7187087"
+    links:
+      DOI: "https://doi.org/10.1002/sim.4780010204"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/7187087/"
+    note_ja: |
+      <p>ログランク検定を用いる臨床試験の必要患者数を、イベント発生率と追跡期間に基づいて表と式で示した論文。src/htest/sampleSize.ts の Freedman 型生存試験 power/sample-size 計算の根拠。</p>
+
+  rosner2006_book:
+    type: book
+    authors: [Rosner B]
+    year: 2006
+    title: "Fundamentals of Biostatistics"
+    publisher: "Thomson-Brooks/Cole"
+    edition: "6th"
+    isbn: "0-534-41820-1"
+    links:
+      WorldCat: "https://search.worldcat.org/title/58918467"
+      CiNii: "https://ci.nii.ac.jp/ncid/BA80534010"
+    note_ja: |
+      <p>第6版第14章の生命表・生存解析の例を含む生物統計学教科書。src/htest/sampleSize.ts の pilot life-table に基づく Freedman 型標本数計算（§14.12）の根拠。</p>
+
+  latouche2004:
+    type: article
+    authors: [Latouche A, Porcher R, Chevret S]
+    year: 2004
+    title: "Sample Size Formula for Proportional Hazards Modelling of Competing Risks"
+    journal: "Statistics in Medicine"
+    volume: 23
+    issue: 21
+    pages: "3263-3274"
+    doi: "10.1002/sim.1915"
+    pmid: "15490425"
+    links:
+      DOI: "https://doi.org/10.1002/sim.1915"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/15490425/"
+    note_ja: |
+      <p>競合リスクの subdistribution hazard を比例ハザードモデルで解析する際の標本数近似式を導く論文。src/htest/sampleSize.ts の Schoenfeld/Latouche Cox-model power と必要イベント数の根拠。</p>
+
+  simon1989:
+    type: article
+    authors: [Simon R]
+    year: 1989
+    title: "Optimal Two-Stage Designs for Phase II Clinical Trials"
+    journal: "Controlled Clinical Trials"
+    volume: 10
+    issue: 1
+    pages: "1-10"
+    doi: "10.1016/0197-2456(89)90015-9"
+    pmid: "2702835"
+    links:
+      DOI: "https://doi.org/10.1016/0197-2456(89)90015-9"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/2702835/"
+    note_ja: |
+      <p>第II相臨床試験の minimax と optimal の二段階デザインを導き、期待標本数または最大標本数を最小化する方法を示した原著。src/htest/sampleSize.ts の ph2simon の根拠。</p>
+
+  fleming1982:
+    type: article
+    authors: [Fleming TR]
+    year: 1982
+    title: "One-Sample Multiple Testing Procedure for Phase II Clinical Trials"
+    journal: "Biometrics"
+    volume: 38
+    issue: 1
+    pages: "143-151"
+    doi: "10.2307/2530297"
+    pmid: "7082756"
+    links:
+      DOI: "https://doi.org/10.2307/2530297"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/7082756/"
+    note_ja: |
+      <p>単群第II相試験において、治療効果が低い場合・高い場合の双方で早期中止できる逐次多重検定手順を提案した原著。src/htest/sampleSize.ts の phase-II design family の理論的背景。</p>
