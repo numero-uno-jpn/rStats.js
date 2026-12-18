@@ -113,3 +113,5 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 
 - Regression residuals and influence diagnostics: `residuals` now explicitly describes model- and type-specific discrepancies. The audit distinguishes OLS response residuals; GLM response, working, Pearson, and signed deviance residuals; and Cox score/DFBETA residuals. It also records leverage, Cook's distance, DFBETA/DFBETAS, DFFITS, COVRATIO, GLM's final-IRLS-step basis, and the one-step approximate nature of GLM DFBETA. See the latest regression diagnostics section in `SEMANTIC-DEFINITION-AUDIT.md`. No new glossary concepts or locale changes were made.
 
+- GLM analysis of deviance: the audit now distinguishes sequential one-fit term tests from multi-fit nested-model comparisons, records the family/link/response/weight compatibility requirements and the negative-binomial theta exception, and explains the distinct Chisq/LRT, F, Rao score, and Cp outputs. The `fStatistic` definition now clarifies that a GLM F test need not be a classical mean-square ratio. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entry.
+
