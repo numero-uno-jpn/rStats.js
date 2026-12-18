@@ -531,3 +531,16 @@ From da53e8f5b.
   profile very flat there); with maxsteps 200 it crosses -1.645 between -0.4290 and -0.4457 and -1.96 between -0.3952
   and -0.4100: rStats.js's limits. As models-1: D1534 extended to polrConfint (r-fails); the KNOWN checks each NA
   limit against 2 zmax standard errors.
+
+## reg-4 (and reg-3): tobit where R stops after a cut-back step (narrowed, not resolved)
+
+- 36-tobit-iter.R / c51-tobit-iter.mts: AER's tobit (survreg) on cases 998 and 1041 at maxiter 1, 2, 3, 4, 30 with
+  rel.tolerance 1e-12, with and without the weights: R's iterates and rStats.js's agree to 8 digits at every maxiter.
+  With the cases' rel.tolerance 0.5 both null fits stop at the same worse first trial (-99.6536). The full fit of
+  998 (scratch/tobit-rt.mts with a temporary trace): trial 1 at -328.3 (0.70 from the last accepted -98.74) is cut
+  back to -92.77 (0.064): rStats.js stops there; R goes on to -80.893 at iteration 3 (rel.tolerance 0.1 too: R
+  iteration 4; 0.01 and 1e-3 agree).
+- Two rules that give R's 998 at 0.5 and 0.1 (the test against the last evaluated log-likelihood; no test on the
+  trial after a cut-back) were tried and reverted: survreg.fixture case 21 (rel.tolerance 0, R 6 iterations) then
+  takes 12 or 27 iterations (its coefficients 1.5e-11 off R's with the first). Left (d), the reason rewritten.
+  c52-tobit-cases.mts: 259 and 632 (reg-3) and 1041 remain different with and without contr.sum; not taken further.
