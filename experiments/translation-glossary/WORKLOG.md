@@ -1661,3 +1661,13 @@ Updated the glossary definition/context/note to record the actual result familie
 A line-by-line review of the QM calculation in `src/models/metaAnalysis.ts` found that the initial glossary wording “tests moderator coefficients, excluding the intercept” was too absolute. For multiple coefficients, the implementation excludes the intercept and jointly tests the moderator coefficients. For a one-coefficient model (`p === 1`), it tests that sole coefficient; with an intercept-only model, this is the overall intercept/effect test. The reference distribution is chi-squared for z tests and F for t/Knapp–Hartung tests.
 
 Corrected the `moderatorOmnibusStatisticQM` definition, context, and note and documented the exception in the semantic audit. No translations or runtime code changed.
+
+
+## 2026-12-19 — Clarified two-sided exact-test conventions
+
+Reviewed `src/htest/binomTest.ts` and `src/htest/fisherTest.ts`.
+
+- The exact binomial test uses exact one-sided binomial tails and a probability-ordering two-sided p-value: sum probabilities of all outcomes no more likely than the observed outcome, with a relative tolerance for equal-probability outcomes. Its interval is the equal-tailed Clopper–Pearson interval.
+- Fisher's exact test conditions on fixed margins; the ordinary two-sided p-value uses probability ordering over tables. The optional 2 × 2 mid-p procedure instead uses half-mass mid-p tails and the central two-sided rule (twice the smaller tail, capped at 1).
+
+Updated both glossary entries and recorded the distinctions in the semantic audit. This avoids treating every “two-sided exact” test as the same tail construction. No translations or runtime code changed.
