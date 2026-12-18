@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (127)
+- [R の誤り](#r-bug) (128)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (400)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
 - [意図的な違い](#design-choice) (634)
@@ -102,6 +102,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1328 | 1.35.1 | 段階的減少の傾向検定での最初の用量の置換 p 値 | : PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js は両側の正規 p 値 2Φ(−\|z\|) を返します (文書化済み)。 | R: PMCMRplus; R の誤り: 疑い |
 | D1353 | 1.35.1 | ブートストラップを使った 2 つの ROC 曲線の検出力 | (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は "NaNs produced" とともに NaN)。rStats.js は var、var、cov をブートストラップします。 | R: pROC; R の誤り: 疑い |
 | D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): DescTools は x や群に NA のある観測を除きます(p 値はそれを除いたデータの p 値と同じ)。rStats.js も同じです。網羅の配列で見た負の p 値 (-1.74、-0.17) は D0263 (R 4.6 での正確な p 値、報告 R015) のもので、欠測がなくても起きます (同順位のない 3 個ずつの 3 群で -0.196。並べ替えの正確な p 値は 0.0036)。experiments/na143-chatgpt-check2.R、experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 確定 |
+| D1514 | 1.47.0 | glass を指定した boot_t_TOST の SMD の境界 | (`bootTTOST`; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 SD (var.equal) か平均 SD で生の尺度に変換します。一方 t_TOST は glass が指す群の SD (glass1 なら第 1 群) を使います。rStats.js の bootTTOST は tTOST・t_TOST と同じく変換するので、glass と SMD の境界では生の境界 (とそれによる検定) が boot_t_TOST と異なります。欠測がなく大きさが等しいと TOSTER の二つの SD が一致し、違いは見えませんでした。experiments/w147/w3/12-boottost-glass.R、12b-ttost-glass.R。 | R: TOSTER; R の誤り: 疑い |
 
 <a id="r-bug-multiple-comparisons"></a>
 

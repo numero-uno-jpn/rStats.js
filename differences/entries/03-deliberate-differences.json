@@ -8559,6 +8559,57 @@
       ]
     },
     {
+      "id": "D1514",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **boot_t_TOST's SMD bounds with glass** (`bootTTOST`; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the SMD scale to raw ones with the pooled SD (var.equal) or the average SD whatever glass says, while its t_TOST uses the SD of the group glass names (glass1: the first). rStats.js's bootTTOST converts as tTOST and t_TOST do, so with glass and SMD bounds its raw bounds (and the tests on them) differ from boot_t_TOST's; without a missing value and with equal sizes TOSTER's two SDs coincide, which hid it. experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R.",
+        "ja": "- **glass を指定した boot_t_TOST の SMD の境界** (`bootTTOST`; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 SD (var.equal) か平均 SD で生の尺度に変換します。一方 t_TOST は glass が指す群の SD (glass1 なら第 1 群) を使います。rStats.js の bootTTOST は tTOST・t_TOST と同じく変換するので、glass と SMD の境界では生の境界 (とそれによる検定) が boot_t_TOST と異なります。欠測がなく大きさが等しいと TOSTER の二つの SD が一致し、違いは見えませんでした。experiments/w147/w3/12-boottost-glass.R、12b-ttost-glass.R。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "TOSTER's own t_TOST converts with the glass SD; boot_t_TOST with the pooled or average SD whatever glass says (experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/12-boottost-glass.txt",
+        "experiments/w147/w3/12b-ttost-glass.txt",
+        "test/fuzz1351-tests-boottost.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1316",
       "kind": "item",
       "section": {

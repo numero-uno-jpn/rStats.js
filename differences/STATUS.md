@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1513 entries (1071 list items, 442 table rows) and 79 reports.
+1514 entries (1072 list items, 442 table rows) and 79 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 227 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 400 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 127 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 128 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 634 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 60 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1374 | not a question of a bug in R |
-| `suspected` | 78 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 79 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1513 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1514 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 302 | 11 | 27 | 15 | 235 | 5 |  | 9 |
+| Deliberate differences | 303 | 11 | 27 | 16 | 235 | 5 |  | 9 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 | 1 |  | 1 | 15 |  | 11 |  |
 | Competing risks | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -84,7 +84,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Descriptive statistics (`descriptive-statistics`) | 65 | 7 | 21 | 3 | 28 | 5 |  | 1 |
 | Data frames (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 180 | 37 | 46 | 20 | 64 | 10 | 1 | 2 |
+| Hypothesis tests (`hypothesis-tests`) | 181 | 37 | 46 | 21 | 64 | 10 | 1 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 30 | 4 | 7 | 1 | 16 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
@@ -129,10 +129,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
+| `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
-| `TOSTER` | 12 | 1 | 4 | 2 | 5 |  |  |  |
 | `forecast` | 11 |  |  | 3 | 5 | 1 |  | 2 |
 | `lmerTest` | 11 |  | 4 | 1 | 5 |  | 1 |  |
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
@@ -205,7 +205,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `scale` | 167 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 99 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
 | `degenerate` | 234 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 61 | 19 | 115 | 9 | 1 | 12 |
-| `missing` | 154 | missing values (NA, NaN in data) | 1 | 57 | 14 | 68 | 10 | 2 | 2 |
+| `missing` | 155 | missing values (NA, NaN in data) | 1 | 57 | 15 | 68 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
 | `convergence` | 232 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 17 | 95 | 10 | 3 | 12 |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 26 | 2 | 6 | 7 | 4 | 7 |  |  |
+| 1.47.0 | 27 | 2 | 6 | 8 | 4 | 7 |  |  |
 
 ## Reports to R and package authors
 
@@ -401,6 +401,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1082 | suspected | TOSTER | R067 | bootTTOST (TOSTER's boot_t_TOST, 1.35.0) studentizes each resample by its own standard error (Efron and … |
 | D1087 | confirmed | mcr |  | mcreg with "TS" and slopes in the thousands: mcr's default quasilinear algorithm (methodlarge = TRUE) can … |
 | D1069 | suspected | mcr |  | mcreg with "PaBaLarge" and too few points (1.35.0): where Passing-Bablok's rank interval is not defined … |
+| D1514 | suspected | TOSTER |  | boot_t_TOST's SMD bounds with glass (bootTTOST; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the … |
 | D1317 | suspected | TOSTER |  | Paired summary statistics with n1 ≠ n2 (the TOSTER-style tests, 1.35.1): TOSTER's t test uses the smaller n … |
 | D1263 | suspected | geepack |  | geeglm with scaleFix true (geeglm, 1.35.1): geepack's scale.fix = TRUE holds the scale at the starting glm's … |
 | D1274 | suspected | glmnet |  | glmnet with coefficient limits of 0, and cv.glmnet on short fold paths (glmnet, cvGlmnet; 1.35.1): with a … |
@@ -575,6 +576,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1479 r-bug (suspected) without a report: - **uniroot with a fractional `maxiter`** (1.45.0 check): R's `uniroot(function(
 - D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's
+- D1514 r-bug (suspected) without a report: - **boot_t_TOST's SMD bounds with glass** (`bootTTOST`; 1.47.0): TOSTER's boot_t
 - D1317 r-bug (suspected) without a report: - **Paired summary statistics with n1 ≠ n2** (the TOSTER-style tests, 1.35.1): T
 - D1263 r-bug (suspected) without a report: - **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE h
 - D1274 r-bug (suspected) without a report: - **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`g

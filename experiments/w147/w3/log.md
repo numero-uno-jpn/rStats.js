@@ -175,3 +175,13 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
 - FINDING for the maintainer: experiments/fuzz1351-descriptive-qcc.R's with_run_length never reaches qcc (5257 qcc
   cases carry a run.length, most of them 0 or fractions, which the test leaves out); setting the option at top level
   (or evaluating qcc.options in the global environment) and making the fixture again would test qcc's runLength.
+
+## boottost-1: SMD bounds with a missing value (2026-12-18)
+
+- The one case (359; the other glass + SMD cases of the arrays are errors in R): glass1, var.equal, x with an NA. R's
+  raw bound / eqb = 5.0396e-5 = the pooled SD of the complete values; ours 6.4830e-5 = sd(x) (glass1).
+- 12-boottost-glass.R: boot_t_TOST's raw bounds are eqb times the pooled SD (var.equal) or the average SD, the same
+  for glass1, glass2 and none; without an NA and with equal sizes the two coincide (so the NA only showed it). 12b:
+  t_TOST converts with sd(x) for glass1 and sd(y) for glass2, as rStats.js's tTOST and bootTTOST. TOSTER's two
+  functions disagree; rStats.js kept consistent: D1514 (r-bug, suspected); the KNOWN checks R's bound against the
+  pooled/average SD.

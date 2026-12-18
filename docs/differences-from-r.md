@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (127)
+- [Where R is in error](#r-bug) (128)
 - [Where R fails and rStats.js returns a value](#r-fails) (400)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
 - [Deliberate differences](#design-choice) (634)
@@ -101,6 +101,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1328 | 1.35.1 | The permutation p-value of the first dose in the step-down trend tests | : PMCMRplus takes min(1, 2 P(Z ≥ z)), 1 for every negative statistic, whatever the alternative; rStats.js gives the two-sided normal p-value 2Φ(−\|z\|) (documented). | R: PMCMRplus; error of R: suspected |
 | D1353 | 1.35.1 | The power of two ROC curves with the bootstrap | (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with "NaNs produced"); rStats.js bootstraps var, var and cov. | R: pROC; error of R: suspected |
 | D1431 | 1.35.1 | DescTools' JonckheereTerpstraTest with a missing value | (`jonckheereTest`, 1.43.0): DescTools leaves out an observation with an NA in x or in the groups (its p-value equals that of the data without it), as rStats.js does. The negative p-values seen in the covering arrays (-1.74, -0.17) are those of D0263 (the exact p-value on R 4.6, report R015): they occur without any missing value too (-0.196 for three groups of three with no ties, where the exact permutation p-value is 0.0036). experiments/na143-chatgpt-check2.R; experiments/fuzz1351-na-group.R (1.43.0). | R: DescTools; error of R: confirmed |
+| D1514 | 1.47.0 | boot_t_TOST's SMD bounds with glass | (`bootTTOST`; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the SMD scale to raw ones with the pooled SD (var.equal) or the average SD whatever glass says, while its t_TOST uses the SD of the group glass names (glass1: the first). rStats.js's bootTTOST converts as tTOST and t_TOST do, so with glass and SMD bounds its raw bounds (and the tests on them) differ from boot_t_TOST's; without a missing value and with equal sizes TOSTER's two SDs coincide, which hid it. experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R. | R: TOSTER; error of R: suspected |
 
 <a id="r-bug-multiple-comparisons"></a>
 
