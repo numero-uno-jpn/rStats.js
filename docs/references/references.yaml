@@ -4049,3 +4049,26 @@ references:
       DOI: "https://doi.org/10.1198/1061860031365"
     note_ja: |
       <p>Cox モデルにおける penalized likelihood と gamma / Gaussian frailty の計算方法を扱う論文。src/models/coxme.ts の Gaussian frailty、penalized partial likelihood と Laplace 近似の背景資料。</p>
+
+  lapack3120_source:
+    type: webpage
+    authors: [Reference-LAPACK Developers]
+    year: 2023
+    title: "LAPACK Reference Source, Release v3.12.0"
+    publisher: "Reference-LAPACK"
+    links:
+      Release: "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.0"
+      Source tag: "https://github.com/Reference-LAPACK/lapack/tree/v3.12.0"
+      dpotf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpotf2.f"
+      dpstf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpstf2.f"
+      dpotri: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpotri.f"
+      dgetf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgetf2.f"
+      dgetrs: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgetrs.f"
+      dgecon: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgecon.f"
+      dtrcon: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrcon.f"
+      dlacn2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlacn2.f"
+      dgebal: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebal.f"
+      dgebak: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebak.f"
+      dlanv2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
+    note_ja: |
+      <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>
