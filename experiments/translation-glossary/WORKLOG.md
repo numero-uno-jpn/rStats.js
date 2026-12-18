@@ -614,3 +614,25 @@ Definitions include the design and comparison target. The glossary now contains 
 4. Continue cross-locale review of treatment/TE, spectral phase, and other terminology concerns.
 5. Run `validate.mjs` in a repository checkout; it remains unexecuted here.
 6. Refresh the handoff branch tip after the next substantial batch.
+
+
+## ROC bootstrap and fixed-coordinate test terminology
+
+Added three concepts and three correlated-curve source variants after tracing the actual implementation in `src/htest/rocTest.ts` and `src/htest/roc.ts`:
+- Bootstrap test for two ROC curves: compares full or partial AUCs; correlated curves use shared resamples, unpaired curves separate resamples.
+- Specificity test for two ROC curves: fixes a specificity coordinate and compares sensitivity at that coordinate.
+- Sensitivity test for two ROC curves: fixes a sensitivity coordinate and compares specificity at that coordinate.
+- Each concept has a correlated/paired source variant.
+
+Important naming caveat: the source method names “Specificity test” and “Sensitivity test” name the fixed coordinate, not the statistic being compared. The definition notes make this explicit to prevent a false interpretation across all locales.
+
+The glossary now contains **215 concepts** (67 labels + 148 terms) and **32 source variants** attached to 22 concepts. Of the 241 `FormatLocale.terms` keys, 180 are represented (148 primary keys + 32 variants); **61 remain unselected**. Manual source extraction validated 247 source phrases across eight languages: 0 mismatches, 0 placeholder mismatches, 215 unique IDs, no duplicate source keys, and no missing definitions or contexts.
+
+## Current restart point
+
+1. Review the ROC coordinate-test definitions against the implementation, especially the fixed-coordinate interpretation and paired/unpaired resampling.
+2. Review the 32 source variants and their contexts for design specificity.
+3. Continue through the 61 unselected term keys selectively; do not add generic display labels or unverified variants.
+4. Continue cross-locale semantic review of treatment/TE, spectral phase, and ROC labels.
+5. Run `validate.mjs` in a repository checkout; it remains unexecuted.
+6. Update `HANDOFF.md` with the current branch tip and counts after the next batch.
