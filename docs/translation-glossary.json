@@ -9501,6 +9501,204 @@
       "note": "This adjusts the ordinary model R² for model rank/residual degrees of freedom; it is distinct from pseudo-R-squared measures, which have model-specific definitions.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "context": "The `adjRSquared` field returned by `lm()` and its formula interface. The implementation uses the intercept indicator and residual degrees of freedom; with an intercept-only model it returns 0, as in R."
+    },
+    {
+      "id": "metaAnalysisI2",
+      "concept": "I-squared heterogeneity statistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "I2",
+        "displayText": "I²",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "A measure of the proportion of variability in study estimates attributable to between-study heterogeneity rather than sampling error. Its numerical scale and estimator are result-family specific: `metagen()` reports a proportion in [0, 1], whereas `rma()` reports a percentage in [0, 100] and uses a method-dependent estimator.",
+      "translations": {
+        "en": "I²",
+        "ja": "I²",
+        "fr": "I²",
+        "de": "I²",
+        "es": "I²",
+        "zhHans": "I²",
+        "ko": "I²",
+        "ptBR": "I²"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Meta-analysis heterogeneity summaries. In `MetaResult` from `metagen()`, I² is max(0, (Q − (k − 1)) / Q) as a proportion. In `RmaResult`, it is reported in percent; fixed/equal-effects and random-effects fits use different calculations.",
+      "note": "Do not compare `metagen()` and `rma()` I² values without accounting for the proportion-versus-percent scale. With one study the `metagen()` value is NaN; `rma()` has its own zero-degrees-of-freedom convention."
+    },
+    {
+      "id": "betweenStudyVarianceTau2",
+      "concept": "between-study variance (tau-squared)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "tau2",
+        "displayText": "tau²",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The variance of the distribution of true study effects around the meta-analytic mean or regression surface. It is expressed in the squared units of the study-effect measure and is estimated by a selected between-study variance estimator.",
+      "translations": {
+        "en": "tau²",
+        "ja": "tau²",
+        "fr": "tau²",
+        "de": "tau²",
+        "es": "tau²",
+        "zhHans": "tau²",
+        "ko": "tau²",
+        "ptBR": "tau²"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `tau2` field in inverse-variance meta-analysis and meta-regression results, including `MetaResult` and `RmaResult`. The estimator is selected by `methodTau`; `tau` is the corresponding between-study standard deviation, sqrt(tau²).",
+      "note": "Distinguish tau² (between-study variance) from tau (between-study standard deviation), within-study sampling variances (`vi`), and the I² heterogeneity statistic."
+    },
+    {
+      "id": "residualHeterogeneityStatisticQE",
+      "concept": "residual heterogeneity statistic (QE)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "QE",
+        "displayText": "QE",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The test statistic for residual between-study heterogeneity after the moderators in a meta-regression model have been fitted. In `rma()`, it is evaluated against a chi-squared reference distribution with k − p degrees of freedom, where k is the number of study estimates and p is the number of fitted coefficients.",
+      "translations": {
+        "en": "QE",
+        "ja": "QE",
+        "fr": "QE",
+        "de": "QE",
+        "es": "QE",
+        "zhHans": "QE",
+        "ko": "QE",
+        "ptBR": "QE"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `QE` field of `RmaResult` from `rma()` and related meta-regression fits. `QEp` is its upper-tail p-value; `QE` itself is the statistic, not the p-value.",
+      "note": "Do not confuse residual heterogeneity QE with QM, the omnibus test of moderator coefficients, or with Q in `metagen()`'s no-moderator pooled heterogeneity summary."
+    },
+    {
+      "id": "moderatorOmnibusStatisticQM",
+      "concept": "moderator omnibus test statistic (QM)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "QM",
+        "displayText": "QM",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The omnibus Wald test statistic for the moderator coefficients in a meta-regression model, testing the joint null that the tested moderator coefficients are zero. Its reference distribution depends on the selected coefficient-test method: chi-squared for z tests and F for t or Knapp–Hartung tests.",
+      "translations": {
+        "en": "QM",
+        "ja": "QM",
+        "fr": "QM",
+        "de": "QM",
+        "es": "QM",
+        "zhHans": "QM",
+        "ko": "QM",
+        "ptBR": "QM"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `QM` field of `RmaResult` from `rma()`. `QMp` is the corresponding p-value; `QM` is the statistic. The intercept is not included among the moderator coefficients tested.",
+      "note": "Keep separate from QE: QM tests moderator effects, whereas QE tests residual heterogeneity remaining after fitting the moderators."
+    },
+    {
+      "id": "studyEffectEstimatesYi",
+      "concept": "study-level effect estimates (yi)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "yi",
+        "displayText": "effect sizes",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The study-level estimates of the effect measure used in a meta-analysis. Depending on the selected measure, an estimate may be a raw difference, a standardized effect, a log odds ratio, a log risk ratio, or another transformed contrast; it is not necessarily a standardized effect size.",
+      "translations": {
+        "en": "effect sizes",
+        "ja": "効果量",
+        "fr": "tailles d'effet",
+        "de": "Effektstärken",
+        "es": "tamaños del efecto",
+        "zhHans": "效应量",
+        "ko": "효과크기",
+        "ptBR": "tamanhos de efeito"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `yi` vector returned by `escalc()` and retained by meta-analysis fits such as `rma()`. For ratio measures, the estimates are stored on the log scale; `measure` determines the effect metric and its scale.",
+      "note": "The locale label “effect sizes” is broader than standardized effect size. Interpret yi using its measure and transformation, not the label alone."
+    },
+    {
+      "id": "samplingVariancesVi",
+      "concept": "sampling variances (vi)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "vi",
+        "displayText": "sampling variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The estimated sampling variance of each study-level effect estimate yi. It quantifies the within-study sampling uncertainty of that estimate and is used in inverse-variance weighting; it is not the variance of the raw outcome observations.",
+      "translations": {
+        "en": "sampling variances",
+        "ja": "標本分散",
+        "fr": "variances d'échantillonnage",
+        "de": "Stichprobenvarianzen",
+        "es": "varianzas de muestreo",
+        "zhHans": "抽样方差",
+        "ko": "표집분산",
+        "ptBR": "variâncias de amostragem"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `vi` vector returned by `escalc()` and consumed by inverse-variance meta-analysis procedures such as `rma()`. It is paired element-by-element with `yi`.",
+      "note": "Distinguish sampling variance vi from between-study variance tau² and from the standard error seTE or sqrt(vi)."
     }
   ],
   "languagePolicy": {
