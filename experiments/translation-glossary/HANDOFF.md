@@ -26,7 +26,7 @@ This file is the compact restart point for continuing the glossary work. Read th
 `docs/translation-glossary.json` is schema version 2.
 
 - **219 concepts** total: 67 result-property labels and 152 statistical/model-output terms and procedure concepts.
-- **41 source variants** are attached to 23 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **41 source variants** are attached to 28 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
