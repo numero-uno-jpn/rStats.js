@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 179,
-    "needsMethodReview": 719,
+    "linked": 184,
+    "needsMethodReview": 714,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -4496,6 +4496,26 @@
           "id": "tarone1985",
           "role": "algorithm-or-method-source",
           "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
+        },
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+        },
+        {
+          "id": "sato_greenland_robins1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
+        },
+        {
+          "id": "breslow_day1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+        },
+        {
+          "id": "rothman_greenland_lash2008_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH/Peto epidemiologic effect measures and stratified analysis"
         }
       ],
       "evidence": [
@@ -4587,9 +4607,47 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metabin.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+        },
+        {
+          "id": "sato_greenland_robins1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
+        },
+        {
+          "id": "breslow_day1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+        },
+        {
+          "id": "rothman_greenland_lash2008_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH/Peto epidemiologic effect measures and stratified analysis"
+        },
+        {
+          "id": "yusuf_peto_lewis_collins_sleight1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+        },
+        {
+          "id": "tarone1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Tarone efficient-score heterogeneity test"
+        },
+        {
+          "id": "robins_breslow_greenland1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Robins–Breslow–Greenland variance estimator"
+        }
+      ],
+      "evidence": [
+        "src/meta/metabin.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metacont",
@@ -4617,9 +4675,37 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metacum.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+        },
+        {
+          "id": "sato_greenland_robins1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
+        },
+        {
+          "id": "breslow_day1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+        },
+        {
+          "id": "rothman_greenland_lash2008_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH/Peto epidemiologic effect measures and stratified analysis"
+        },
+        {
+          "id": "yusuf_peto_lewis_collins_sleight1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaextra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metagen",
@@ -4637,9 +4723,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metainc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+        },
+        {
+          "id": "sato_greenland_robins1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
+        },
+        {
+          "id": "breslow_day1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metainf",
@@ -4647,9 +4751,37 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metainf.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+        },
+        {
+          "id": "sato_greenland_robins1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
+        },
+        {
+          "id": "breslow_day1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+        },
+        {
+          "id": "rothman_greenland_lash2008_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH/Peto epidemiologic effect measures and stratified analysis"
+        },
+        {
+          "id": "yusuf_peto_lewis_collins_sleight1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaextra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metamean",
@@ -5455,6 +5587,26 @@
           "id": "tarone1985",
           "role": "algorithm-or-method-source",
           "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
+        },
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
+        },
+        {
+          "id": "sato_greenland_robins1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
+        },
+        {
+          "id": "breslow_day1980_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
+        },
+        {
+          "id": "rothman_greenland_lash2008_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH/Peto epidemiologic effect measures and stratified analysis"
         }
       ],
       "evidence": [
@@ -5503,9 +5655,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/rma-peto.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "yusuf_peto_lewis_collins_sleight1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+        }
+      ],
+      "evidence": [
+        "src/meta/rmaMh.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.rma",
