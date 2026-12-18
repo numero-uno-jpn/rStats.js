@@ -9,8 +9,8 @@
   "counts": {
     "apiFunctions": 923,
     "linked": 514,
-    "needsMethodReview": 378,
-    "notStatisticalMethod": 31
+    "needsMethodReview": 319,
+    "notStatisticalMethod": 90
   },
   "entries": [
     {
@@ -159,7 +159,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/sum.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -209,7 +209,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/range.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -219,7 +219,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/prod.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -229,7 +229,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cumsum.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -239,7 +239,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/diff.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1734,7 +1734,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/addmargins.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1744,7 +1744,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/aggregate.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1813,7 +1813,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/complete-cases.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1823,7 +1823,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cummax.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1833,7 +1833,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cummin.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1843,7 +1843,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cumprod.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1871,7 +1871,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cut.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1960,7 +1960,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/find-interval.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1970,7 +1970,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/from-rows.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -1980,7 +1980,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/ftable.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2069,7 +2069,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/margin-table.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2099,7 +2099,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/merge.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2119,7 +2119,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/na-omit.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2149,7 +2149,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/pivot-longer.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2159,7 +2159,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/pivot-wider.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2179,7 +2179,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/pretty.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2199,7 +2199,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/prop-table.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2209,7 +2209,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/qcc-groups.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2305,7 +2305,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/split.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2315,7 +2315,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/subset.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2325,7 +2325,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/table.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2335,7 +2335,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/tabulate.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2345,7 +2345,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/tapply.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2355,7 +2355,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/to-rows.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2365,7 +2365,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/unique.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -2385,7 +2385,7 @@
       "area": "descriptive",
       "spec": "functions/descriptive/xtabs.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12519,7 +12519,7 @@
       "area": "plot",
       "spec": "functions/plot/acf-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12529,7 +12529,7 @@
       "area": "plot",
       "spec": "functions/plot/baujat-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12539,7 +12539,7 @@
       "area": "plot",
       "spec": "functions/plot/biplot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12549,7 +12549,7 @@
       "area": "plot",
       "spec": "functions/plot/bland-altman-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12559,7 +12559,7 @@
       "area": "plot",
       "spec": "functions/plot/boxplot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12569,7 +12569,7 @@
       "area": "plot",
       "spec": "functions/plot/coef-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12579,7 +12579,7 @@
       "area": "plot",
       "spec": "functions/plot/coxph-forest-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12612,7 +12612,7 @@
       "area": "plot",
       "spec": "functions/plot/cusum-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12622,7 +12622,7 @@
       "area": "plot",
       "spec": "functions/plot/dendrogram-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12632,7 +12632,7 @@
       "area": "plot",
       "spec": "functions/plot/density-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12642,7 +12642,7 @@
       "area": "plot",
       "spec": "functions/plot/ecdf-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12652,7 +12652,7 @@
       "area": "plot",
       "spec": "functions/plot/emm-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12662,7 +12662,7 @@
       "area": "plot",
       "spec": "functions/plot/emmip-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12672,7 +12672,7 @@
       "area": "plot",
       "spec": "functions/plot/ewma-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12682,7 +12682,7 @@
       "area": "plot",
       "spec": "functions/plot/forecast-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12692,7 +12692,7 @@
       "area": "plot",
       "spec": "functions/plot/forest-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12702,7 +12702,7 @@
       "area": "plot",
       "spec": "functions/plot/funnel-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12712,7 +12712,7 @@
       "area": "plot",
       "spec": "functions/plot/hist-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12722,7 +12722,7 @@
       "area": "plot",
       "spec": "functions/plot/labbe-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12732,7 +12732,7 @@
       "area": "plot",
       "spec": "functions/plot/lm-diagnostics-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12742,7 +12742,7 @@
       "area": "plot",
       "spec": "functions/plot/netgraph-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12752,7 +12752,7 @@
       "area": "plot",
       "spec": "functions/plot/ordinal-prob-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12762,7 +12762,7 @@
       "area": "plot",
       "spec": "functions/plot/prediction-band-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12772,7 +12772,7 @@
       "area": "plot",
       "spec": "functions/plot/qcc-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12782,7 +12782,7 @@
       "area": "plot",
       "spec": "functions/plot/qq-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12792,7 +12792,7 @@
       "area": "plot",
       "spec": "functions/plot/roc-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12802,7 +12802,7 @@
       "area": "plot",
       "spec": "functions/plot/surv-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
@@ -12812,7 +12812,7 @@
       "area": "plot",
       "spec": "functions/plot/surv-table-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
       "evidence": []
     },
