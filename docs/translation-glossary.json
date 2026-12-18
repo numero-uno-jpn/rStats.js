@@ -2346,7 +2346,7 @@
         "ko": "단계",
         "ptBR": "fase"
       },
-      "note": "The Japanese locale currently says 「段階」, but the API describes the phase of each pair in spectral analysis; 「位相」 is a candidate correction. Do not change runtime text as part of glossary work.",
+      "note": "The source context is spectral phase (phase angle), not a stage. The current Japanese locale says 「段階」, Simplified Chinese says 「阶段」, and Korean says 「단계」; these mean stage/step and may be semantically inappropriate. Candidate renderings are Japanese 「位相」, Chinese 「相位」, and Korean 「위상」. Record as a potential multi-locale translation issue; do not change runtime dictionaries in this glossary branch.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
