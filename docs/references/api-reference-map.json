@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 736,
-    "needsMethodReview": 76,
-    "notStatisticalMethod": 111
+    "linked": 748,
+    "needsMethodReview": 60,
+    "notStatisticalMethod": 115
   },
   "entries": [
     {
@@ -17500,9 +17500,17 @@
       "area": "timeseries",
       "spec": "functions/timeseries/bandwidth-kernel.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bloomfield1976_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "bandwidth formula for Daniell/modified-Daniell spectral windows"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/kernel.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.bizdays",
@@ -17695,9 +17703,37 @@
       "area": "timeseries",
       "spec": "functions/timeseries/cv-lm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "allen1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "PRESS / leave-one-out cross-validation prediction error"
+        },
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "AIC model-selection criterion"
+        },
+        {
+          "id": "hurvich_tsai1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "AICc small-sample correction"
+        },
+        {
+          "id": "schwarz1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "BIC model-selection criterion"
+        },
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "adjusted R-squared summary for linear models"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/forecastUtils.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.decompose",
@@ -17723,9 +17759,17 @@
       "area": "timeseries",
       "spec": "functions/timeseries/df-kernel.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bloomfield1976_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "effective degrees-of-freedom calculation for spectral smoothing kernels"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/kernel.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.diffinv",
@@ -17733,9 +17777,12 @@
       "area": "timeseries",
       "spec": "functions/timeseries/diffinv.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/timeseries/statsTs.ts"
+      ],
+      "reviewNote": "Applies the inverse of differencing operators to a sequence; this is a generic time-series data transformation, not an independent statistical estimator or inference method."
     },
     {
       "id": "rstats.timeseries.dm-test",
@@ -18254,9 +18301,22 @@
       "area": "timeseries",
       "spec": "functions/timeseries/kernapply.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bloomfield1976_book",
+          "role": "theoretical-background",
+          "appliesTo": "convolution with finite spectral smoothing windows"
+        },
+        {
+          "id": "brockwell_davis1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "linear filtering and spectral smoothing of time series"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/kernel.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.kernel-coefficients",
@@ -18264,9 +18324,12 @@
       "area": "timeseries",
       "spec": "functions/timeseries/kernel-coefficients.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/timeseries/kernel.ts"
+      ],
+      "reviewNote": "Returns the coefficient vector already defined by a kernel object; this is an accessor/serialization helper, not a separate smoothing method."
     },
     {
       "id": "rstats.timeseries.kernel-value",
@@ -18274,9 +18337,12 @@
       "area": "timeseries",
       "spec": "functions/timeseries/kernel-value.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/timeseries/kernel.ts"
+      ],
+      "reviewNote": "Evaluates a previously selected kernel window at a supplied lag; this is a low-level accessor/evaluation helper, not a distinct estimator."
     },
     {
       "id": "rstats.timeseries.kernel",
@@ -18284,9 +18350,22 @@
       "area": "timeseries",
       "spec": "functions/timeseries/kernel.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bloomfield1976_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Daniell and modified-Daniell spectral smoothing kernels and bandwidth conventions"
+        },
+        {
+          "id": "brockwell_davis1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "spectral window and kernel smoothing definitions including Dirichlet/Fejér families"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/kernel.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.kpss-p-value",
@@ -18499,9 +18578,27 @@
       "area": "timeseries",
       "spec": "functions/timeseries/na-interp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bandara_hyndman_bergmeir2021",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "MSTL decomposition for multiple seasonal periods before interpolation"
+        },
+        {
+          "id": "cleveland1990_stl",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "STL decomposition for single-seasonal time series"
+        },
+        {
+          "id": "hyndman_khandakar2008",
+          "role": "software-lineage",
+          "appliesTo": "forecast-package missing-value interpolation behavior and seasonal decomposition integration"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/forecastUtils.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.naive",
@@ -18687,8 +18784,14 @@
       "area": "timeseries",
       "spec": "functions/timeseries/predict-ar.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "brockwell_davis1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "linear minimum-mean-square-error forecasts and forecast variance for autoregressive models"
+        }
+      ],
       "evidence": [
         "src/timeseries/statsTs.ts"
       ]
@@ -18699,9 +18802,32 @@
       "area": "timeseries",
       "spec": "functions/timeseries/predict-arima.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "brockwell_davis1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "ARIMA forecasting equations and forecast-error variance"
+        },
+        {
+          "id": "gardner_harvey_phillips1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "exact maximum-likelihood ARMA estimation using Kalman filtering"
+        },
+        {
+          "id": "jones1980_arma",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "state-space likelihood and exact ARMA estimation"
+        },
+        {
+          "id": "durbin_koopman2001_book",
+          "role": "theoretical-background",
+          "appliesTo": "state-space prediction and Kalman filtering for ARIMA models"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/arima.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.predict-holt-winters",
@@ -19070,9 +19196,22 @@
       "area": "timeseries",
       "spec": "functions/timeseries/struct-ts.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "harvey1989_book",
+          "role": "theoretical-background",
+          "appliesTo": "structural time-series decomposition into trend, seasonal and irregular state components"
+        },
+        {
+          "id": "durbin_koopman2001_book",
+          "role": "theoretical-background",
+          "appliesTo": "state-space representation and Kalman filtering/smoothing"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/structTS.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.supsmu",
@@ -19180,9 +19319,12 @@
       "area": "timeseries",
       "spec": "functions/timeseries/ts-filter.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/timeseries/statsTs.ts"
+      ],
+      "reviewNote": "Applies a user-supplied linear filter to a series; this is a generic signal/data transformation rather than a particular statistical filtering method."
     },
     {
       "id": "rstats.timeseries.ts-smooth",
@@ -19190,9 +19332,22 @@
       "area": "timeseries",
       "spec": "functions/timeseries/ts-smooth.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "harvey1989_book",
+          "role": "theoretical-background",
+          "appliesTo": "state-space smoothing of structural time-series components"
+        },
+        {
+          "id": "durbin_koopman2001_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kalman smoother and state disturbance smoothing"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/structTS.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.tsclean",
@@ -19200,9 +19355,37 @@
       "area": "timeseries",
       "spec": "functions/timeseries/tsclean.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bandara_hyndman_bergmeir2021",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "MSTL multiple-seasonal decomposition used before outlier identification"
+        },
+        {
+          "id": "cleveland1990_stl",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "robust STL decomposition for seasonal-trend separation"
+        },
+        {
+          "id": "hyndman_khandakar2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "forecast-package tsclean/tsoutliers method lineage"
+        },
+        {
+          "id": "friedman1984_report",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "SUPSMU variable-span smoother for trend/remainder estimation"
+        },
+        {
+          "id": "tukey1977_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "outer-fence/IQR rule for identifying extreme remainder observations"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/forecastUtils.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.tsdiag",
@@ -19257,9 +19440,37 @@
       "area": "timeseries",
       "spec": "functions/timeseries/tsoutliers.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bandara_hyndman_bergmeir2021",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "MSTL multiple-seasonal decomposition used before outlier identification"
+        },
+        {
+          "id": "cleveland1990_stl",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "robust STL decomposition for seasonal-trend separation"
+        },
+        {
+          "id": "hyndman_khandakar2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "forecast-package tsoutliers method lineage"
+        },
+        {
+          "id": "friedman1984_report",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "SUPSMU variable-span smoother for trend/remainder estimation"
+        },
+        {
+          "id": "tukey1977_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "outer-fence/IQR rule for identifying extreme remainder observations"
+        }
+      ],
+      "evidence": [
+        "src/timeseries/forecastUtils.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.white-test",
