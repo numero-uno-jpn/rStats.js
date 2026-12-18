@@ -3257,17 +3257,17 @@
   "heterogeneityIntervals#@param Q": {
     "hash": "3d5e8ec69094",
     "en": "Cochran's Q statistic for heterogeneity.",
-    "ja": ""
+    "ja": "異質性に対する Cochran の Q 統計量です。"
   },
   "heterogeneityIntervals#@param k": {
     "hash": "bf47ba72ceaa",
     "en": "Number of studies.",
-    "ja": ""
+    "ja": "研究数です。"
   },
   "heterogeneityIntervals#@param level": {
     "hash": "48d29b37aa4c",
     "en": "Confidence level for the intervals, between 0 and 1.",
-    "ja": ""
+    "ja": "区間の信頼水準です。0 より大きく 1 未満の値を指定します。"
   },
   "heterogeneityIntervals#summary": {
     "hash": "1b709bdc08a1",
