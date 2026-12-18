@@ -134,6 +134,7 @@ function halfNoncentralChisq(shape: number, ncp: number): number {
  * @param shape1 First shape parameter.
  * @param shape2 Second shape parameter.
  * @param options.ncp Non-centrality parameter. If omitted, the central distribution is used.
+ * @param options Non-centrality settings; omit `ncp` for the central distribution.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -144,7 +145,7 @@ function halfNoncentralChisq(shape: number, ncp: number): number {
  *
  * @category Random numbers
  */
-export function rbeta(n: number, shape1: number, shape2: number, options: { ncp?: number } = {}): number[] {
+export function rbeta(n: number, shape1: number, shape2: number, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: number } = {}): number[] {
   checkOptions(options, RBETA_KEYS, "rbeta"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   shape1 = naNumber(shape1); // generated: na-normalize.mjs
