@@ -175,3 +175,19 @@ describe("powerRocTest of binormal parameters with some of the four FPR limits (
     expect(powerRocTest(p, { ncases: 30 }).power).toBeGreaterThan(0);
   });
 });
+
+describe("density with a bandwidth near 1e-306 or 1e300 (UNRESOLVED-roc-2, D1524)", () => {
+  it("is the density of the data times 2^k brought back: finite and independent of the units", () => {
+    const x = [0, 0, -1.9073486328125e-306, 1.9073486328125e-306, 0, 3.8146972656250001e-306];
+    const d = density(x, { kernel: "epanechnikov", adjust: 2 });
+    const k = 2 ** 1017;
+    const e = density(x.map((v) => v * k), { kernel: "epanechnikov", adjust: 2 });
+    expect(d.y.every(Number.isFinite)).toBe(true); // (NaN before: the kernel's 1 / bw overflowed the sums)
+    expect(d.bw * k).toBe(e.bw);
+    d.y.forEach((v, i) => expect(v / k).toBeCloseTo(e.y[i]!, 12));
+    d.x.forEach((v, i) => expect(v * k).toBe(e.x[i]));
+  });
+});
+
+// (Venkatraman's exact ties, UNRESOLVED-roc-5 / D1523: fuzz1351-tests-roc case 185 agrees with R only with the ties
+// counted, and test/rocTest.test.ts's case 16 is the known difference the other way)

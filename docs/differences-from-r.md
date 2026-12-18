@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (129)
 - [Where R fails and rStats.js returns a value](#r-fails) (403)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (228)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (230)
 - [Deliberate differences](#design-choice) (636)
 - [Behaviour matched to R](#matched) (60)
 - [Not supported](#unsupported) (34)
@@ -1007,6 +1007,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0118 |  | `skewness`, `kurtosis` and `cv` of data with a large mean and small spread | **R:** e1071 subtracts a mean rounded to double: skewness off by 8e-5, kurtosis by 2e-6 relative (1e8 + noise of 1e-3)<br>**rStats.js:** deviations from the double-double mean; agree with 60-digit values | R: e1071 |
 | D1024 | 1.34.1 | `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (three points that the local lines fit exactly; the default iter = 3) | **R:** 4.998, 2.548, 2.548 (the robustness weights come from rounding residues and drop the point at 4.807)<br>**Truth (Rmpfr):** 4.998, 3.62, 2.548 (the data)<br>**rStats.js:** the data (1.34.1: the iterations stop when every residual is rounding residue of the scale of y) | R: base R |
 | D1394 | 1.38.1 | `geometricMean` | (R's `exp(mean(log(x)))`, 1.38.1): the logarithms and their mean are rounded before `exp`, which turns a rounding of the mean into a relative error up to its size times the logarithm: R gives 9.999999999999763e+299 for `c(1e300, 1e300)`, 2.4e-14 below the exact 1e300. rStats.js rounds once and returns 1e300 (the clean-room rewrite of the descriptive statistics, experiments/precleanroom-log.md 9). | R: base R |
+| D1524 | 1.47.0 | Density smoothing of ROC curves at the ends of the double range | (`smoothRoc` with `method: "density"`, and `density`; 1.47.0): with a bandwidth outside [2^−100, 2^100] rStats.js computes the density of the data times 2^k and brings it back exactly, so that the result does not depend on the units (before 1.47.0 the kernel's 1/bw near 1e306 overflowed to NaN). R's smoothed curves of ties near 1e−306 are off: its sensitivities on the data times 2^k are rStats.js's to all digits (cases 34 and 65 of the 1.35.1 arrays). With values 1e8 beside 1e294 to 1e296 and n = 20 the grid is coarser than the kernel, and the densities at the grid points are the transform's round-off (1e−312 against 1e−296) in both. experiments/w147/w3/25-smooth-density-scaled.R, 25b-density-case63.R. | Hypothesis tests; R: base R |
 
 <a id="r-inaccurate-hypothesis-tests"></a>
 
@@ -1051,6 +1052,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0947 | 1.33.0 | powerFree1wayTest | uses the exact expected (Fisher) information at the true shifts (from the design's class probabilities, the steps profiled out); R's power.free1way.test approximates it by `nsim` simulated data sets, so R's power varies with the seed by about 1 % (nsim 100) and approaches rStats.js's as nsim grows (within 0.1 % at 3000 for every design tried). R fails to bracket the shift for some powers ("did not succeed extending the interval endpoints"); rStats.js solves it. | R: base R |
 | D1002 | 1.34.1 | Asymptotic Kolmogorov-Smirnov p-values (`ks.test(exact = FALSE)`, one and two samples, and the default for large samples; `psmirnov(exact = FALSE)`) where z = √n D (two samples: n = m n / (m + n)) is just below 1 | **R:** up to 1.1e-4 relative from Kolmogorov's limiting distribution (z = 0.99; 3.7e-5 at 0.95, 7.9e-6 at 0.9, 1.7e-7 at 0.8, below 1e-9 under 0.7; exact again from z = 1)<br>**rStats.js:** the limit, its series summed until the terms vanish (both textbook series agree to 1e-16) | Distributions; R: base R |
 | D1322 | 1.35.1 | free1way's optimiser warnings and likelihood-ratio and Rao limits | (`free1way`, 1.35.1): R warns ("NA/NaN function evaluation", "unsuccessful optimisation in free1way") at an estimate that agrees with rStats.js's; R's likelihood-ratio and Rao limits are about 1e-6 from rStats.js's, which are closer to the roots. | R: base R |
+| D1523 | 1.47.0 | Venkatraman's permutation tests and exact ties of E | (`rocTest` with `method: "venkatraman"`; 1.47.0): E is a sum of steps of the curves, so a permutation's E can equal the observed E exactly (heavily tied predictors). rStats.js counts every such tie as at least as extreme (a comparison up to 64 ulp); pROC's sums put the ties a bit either side, so that its p-value counts some and misses others (case 222 of the 1.35.1 arrays: two exact ties, one counted, p 0.50 for 0.52; a fixture case: p 0.60 for 0.61). Before 1.47.0 rStats.js's own rounding decided too (it missed one tie of case 185 where pROC counted it). experiments/w147/w3/c28-venk-mp.mts. | R: pROC |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 

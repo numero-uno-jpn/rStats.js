@@ -176,6 +176,10 @@ htestSuite({
     const t = rocTest(r1, r2, { method: "venkatraman", ...options(a) });
     return { ...t, next: runif(1)[0]! };
   },
+  // 1.47.0 (D1523): a permutation whose E ties the observed one exactly counts as at least as extreme; pROC's sums
+  // put such a tie a bit either side (case 16: its p 0.60 misses one tie, rStats.js 0.61)
+  knownDifference: (args, field, expected, actual) =>
+    field === "pValue" && Math.abs(actual - expected - 1 / arg.num(args.bootN)!) < 1e-12 ? "D1523: an exact tie of E counted by rStats.js, not by pROC's rounding" : undefined,
   tolerance: 1e-13,
 });
 

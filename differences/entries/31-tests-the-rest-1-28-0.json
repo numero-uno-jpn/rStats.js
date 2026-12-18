@@ -545,6 +545,112 @@
       ]
     },
     {
+      "id": "D1523",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Venkatraman's permutation tests and exact ties of E** (`rocTest` with `method: \"venkatraman\"`; 1.47.0): E is a sum of steps of the curves, so a permutation's E can equal the observed E exactly (heavily tied predictors). rStats.js counts every such tie as at least as extreme (a comparison up to 64 ulp); pROC's sums put the ties a bit either side, so that its p-value counts some and misses others (case 222 of the 1.35.1 arrays: two exact ties, one counted, p 0.50 for 0.52; a fixture case: p 0.60 for 0.61). Before 1.47.0 rStats.js's own rounding decided too (it missed one tie of case 185 where pROC counted it). experiments/w147/w3/c28-venk-mp.mts.",
+        "ja": "- **Venkatraman の並べ替え検定と E のちょうどの同順位** (`rocTest` の `method: \"venkatraman\"`; 1.47.0): E は曲線の段差の和なので、並べ替えの E が観測された E とちょうど等しくなることがあります (同順位の多い予測値)。rStats.js はそのような同順位をすべて「観測値以上」と数えます (64 ulp までの比較)。pROC の和は同順位をわずかにどちらかにずらすため、p 値はあるものを数え、あるものを数えません (1.35.1 の配列の例 222: ちょうどの同順位 2 つのうち 1 つだけを数え、p は 0.50、rStats.js は 0.52。fixture の例では 0.60 と 0.61)。1.47.0 より前は rStats.js でも自身の丸めが決めていました (例 185 の同順位を数えず、pROC は数えた)。experiments/w147/w3/c28-venk-mp.mts。"
+      },
+      "functions": [
+        "rocTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/c28-venk-mp.mts",
+        "test/fuzz1351-tests-roc.test.ts",
+        "test/rocTest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:pROC",
+        "topic:p-values",
+        "topic:r-version",
+        "topic:random",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1524",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Tests, the rest (1.28.0)"
+        ],
+        "ja": [
+          "検定の残り (1.28.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Density smoothing of ROC curves at the ends of the double range** (`smoothRoc` with `method: \"density\"`, and `density`; 1.47.0): with a bandwidth outside [2^−100, 2^100] rStats.js computes the density of the data times 2^k and brings it back exactly, so that the result does not depend on the units (before 1.47.0 the kernel's 1/bw near 1e306 overflowed to NaN). R's smoothed curves of ties near 1e−306 are off: its sensitivities on the data times 2^k are rStats.js's to all digits (cases 34 and 65 of the 1.35.1 arrays). With values 1e8 beside 1e294 to 1e296 and n = 20 the grid is coarser than the kernel, and the densities at the grid points are the transform's round-off (1e−312 against 1e−296) in both. experiments/w147/w3/25-smooth-density-scaled.R, 25b-density-case63.R.",
+        "ja": "- **倍精度の範囲の端での ROC 曲線の密度による平滑化** (`smoothRoc` の `method: \"density\"`、および `density`; 1.47.0): 帯域幅が [2^−100, 2^100] の外のとき、rStats.js はデータを 2^k 倍した密度を求めて厳密に戻すので、結果は単位に依存しません (1.47.0 より前は 1e306 近いカーネルの 1/bw が溢れて NaN でした)。1e−306 付近の同順位のデータでの R の平滑化した曲線はずれています。データを 2^k 倍したときの R の感度は rStats.js のものと全桁で一致します (1.35.1 の配列の例 34 と 65)。1e8 と 1e294〜1e296 が混ざり n = 20 のときは格子がカーネルより粗く、格子点での密度は両方とも変換の丸め誤差 (1e−296 に対し 1e−312) です。experiments/w147/w3/25-smooth-density-scaled.R、25b-density-case63.R。"
+      },
+      "functions": [
+        "density",
+        "smoothRoc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/25-smooth-density-scaled.txt",
+        "experiments/w147/w3/25b-density-case63.txt",
+        "test/fuzz1351-tests-roc.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:exact",
+        "topic:overflow",
+        "topic:scale",
+        "topic:ties"
+      ]
+    },
+    {
       "id": "D1068",
       "kind": "item",
       "section": {

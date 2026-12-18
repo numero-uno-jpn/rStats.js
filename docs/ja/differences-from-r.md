@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (129)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (403)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (228)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (230)
 - [意図的な違い](#design-choice) (636)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
@@ -1008,6 +1008,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0118 |  | 平均が大きくばらつきの小さいデータの `skewness`・`kurtosis`・`cv` | **R:** e1071 は double に丸めた平均を引くので、歪度が相対 8e-5、尖度が 2e-6 ずれる (1e8 + 1e-3 のノイズ)<br>**rStats.js:** double-double の平均からの偏差。60 桁の値と一致 | R: e1071 |
 | D1024 | 1.34.1 | `lowess(c(4.807, 5.816, 1.83), c(3.62, 2.548, 4.998), f = 1)` (局所直線が厳密に通る 3 点。既定の iter = 3) | **R:** 4.998, 2.548, 2.548 (頑健化の重みが丸めの残りで決まり、4.807 の点を落とす)<br>**真値 (Rmpfr):** 4.998, 3.62, 2.548 (データそのもの)<br>**rStats.js:** データそのもの (1.34.1: 残差がすべて y の尺度の丸めの残りなら反復を止める) | R: R 本体 |
 | D1394 | 1.38.1 | `geometricMean` | (R の `exp(mean(log(x)))`、1.38.1): 対数とその平均を丸めてから `exp` を取るので、平均の丸めが対数の大きさを掛けた相対誤差になります。R は `c(1e300, 1e300)` に 9.999999999999763e+299 を返し、正しい 1e300 より 2.4e-14 小さくなります。rStats.js は丸めを 1 回にして 1e300 を返します (記述統計のクリーンルームでの書き直し、experiments/precleanroom-log.md 9)。 | R: R 本体 |
+| D1524 | 1.47.0 | 倍精度の範囲の端での ROC 曲線の密度による平滑化 | (`smoothRoc` の `method: "density"`、および `density`; 1.47.0): 帯域幅が [2^−100, 2^100] の外のとき、rStats.js はデータを 2^k 倍した密度を求めて厳密に戻すので、結果は単位に依存しません (1.47.0 より前は 1e306 近いカーネルの 1/bw が溢れて NaN でした)。1e−306 付近の同順位のデータでの R の平滑化した曲線はずれています。データを 2^k 倍したときの R の感度は rStats.js のものと全桁で一致します (1.35.1 の配列の例 34 と 65)。1e8 と 1e294〜1e296 が混ざり n = 20 のときは格子がカーネルより粗く、格子点での密度は両方とも変換の丸め誤差 (1e−296 に対し 1e−312) です。experiments/w147/w3/25-smooth-density-scaled.R、25b-density-case63.R。 | 検定; R: R 本体 |
 
 <a id="r-inaccurate-hypothesis-tests"></a>
 
@@ -1052,6 +1053,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0947 | 1.33.0 | powerFree1wayTest | は、真のずれでの期待 (Fisher) 情報量を、計画の区分の確率から正確に求めます (段は縮約して除く)。R のpower.free1way.test はこれを `nsim` 個の模擬データで近似するので、R の検出力は種によって約 1 % (nsim 100) 揺らぎ、nsim を増やすと rStats.js の値に近づきます (試した計画すべてで 3000 のとき 0.1 % 以内)。R はある検出力でずれの区間を広げられずに失敗します ("did not succeed extending the interval endpoints")。rStats.js は解きます。 | R: R 本体 |
 | D1002 | 1.34.1 | Kolmogorov-Smirnov の漸近 p 値 (`ks.test(exact = FALSE)` の 1 標本と 2 標本、大きな標本での既定、`psmirnov(exact = FALSE)`) で z = √n D (2 標本では n = m n / (m + n)) が 1 のすぐ下のとき | **R:** Kolmogorov の極限分布から相対 1.1e-4 までずれる (z = 0.99。0.95 で 3.7e-5、0.9 で 7.9e-6、0.8 で 1.7e-7、0.7 未満で 1e-9 未満。z = 1 からは正確)<br>**rStats.js:** 極限分布 (級数を項が消えるまで足す。教科書の 2 つの級数は 1e-16 まで一致) | 確率分布; R: R 本体 |
 | D1322 | 1.35.1 | free1way の最適化の警告と、尤度比および Rao の限界 | (`free1way`, 1.35.1): R は rStats.js と一致する推定値で警告します ("NA/NaN function evaluation"、"unsuccessful optimisation in free1way")。R の尤度比と Rao の限界は rStats.js のものから約 1e-6 離れており、rStats.js のほうが根に近いです。 | R: R 本体 |
+| D1523 | 1.47.0 | Venkatraman の並べ替え検定と E のちょうどの同順位 | (`rocTest` の `method: "venkatraman"`; 1.47.0): E は曲線の段差の和なので、並べ替えの E が観測された E とちょうど等しくなることがあります (同順位の多い予測値)。rStats.js はそのような同順位をすべて「観測値以上」と数えます (64 ulp までの比較)。pROC の和は同順位をわずかにどちらかにずらすため、p 値はあるものを数え、あるものを数えません (1.35.1 の配列の例 222: ちょうどの同順位 2 つのうち 1 つだけを数え、p は 0.50、rStats.js は 0.52。fixture の例では 0.60 と 0.61)。1.47.0 より前は rStats.js でも自身の丸めが決めていました (例 185 の同順位を数えず、pROC は数えた)。experiments/w147/w3/c28-venk-mp.mts。 | R: pROC |
 
 <a id="r-inaccurate-multiple-comparisons"></a>
 
