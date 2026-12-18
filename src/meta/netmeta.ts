@@ -381,7 +381,7 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
  * @param options Selects common or random effects and whether smaller or larger values are desirable.
  * @category Meta-analysis
  */
-export function netrank(fit: NetmetaResult, options: { random?: boolean; smallValues?: "desirable" | "undesirable" } = {}): Record<string, number> {
+export function netrank(fit: NetmetaResult, options: { /** Use random-effects estimates; default `true` (set `false` for common effects). */ random?: boolean; /** Whether smaller or larger treatment values are desirable; default `"desirable"`. */ smallValues?: "desirable" | "undesirable" } = {}): Record<string, number> {
   checkOptions(options, NETRANK_KEYS, "netrank"); // generated: option-keys.mjs
   const T = options.random === false ? fit["TE.common"] : fit["TE.random"]; const S = options.random === false ? fit["seTE.common"] : fit["seTE.random"];
   const sign = (options.smallValues ?? "desirable") === "desirable" ? 1 : -1; const n = fit.trts.length; const out: Record<string, number> = {};
@@ -584,7 +584,7 @@ export function decompDesign(fit: NetmetaResult): DecompDesignResult {
  * @param options Selects random effects (default) or common effects.
  * @category Meta-analysis
  */
-export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = {}): {
+export function netmeasures(fit: NetmetaResult, options: { /** Use the random-effects model; default `true` (set `false` for common effects). */ random?: boolean } = {}): {
   /** The direct evidence proportion of each comparison "treatment:treatment" (0 without direct evidence). */
   proportion: Record<string, number>;
   /**
@@ -618,7 +618,7 @@ export function netmeasures(fit: NetmetaResult, options: { random?: boolean } = 
  * @param options Selects the effect measure for binary or continuous outcomes and the continuity correction for zero cells.
  * @category Meta-analysis
  */
-export function pairwise(data: { treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[] }, options: { sm?: "OR" | "RR" | "RD" | "MD"; incr?: number } = {}): {
+export function pairwise(data: { treat: readonly string[]; studlab: readonly string[]; n: readonly number[]; event?: readonly number[]; mean?: readonly number[]; sd?: readonly number[] }, options: { /** Effect measure: `"RR"` by default for binary outcomes, `"MD"` for continuous outcomes; `"OR"` and `"RD"` are also available for binary outcomes. */ sm?: "OR" | "RR" | "RD" | "MD"; /** Continuity correction for zero or all-event cells; default `0.5`. */ incr?: number } = {}): {
   /** The contrast estimates (treat1 versus treat2): log odds ratio, log risk ratio, risk difference or mean difference. */
   TE: number[];
   /** The standard errors of the contrasts. */
@@ -798,7 +798,7 @@ export function discomb(TE: readonly number[], seTE: readonly number[], treat1: 
  * @param options Controls the display of inactive treatments and comparison labels.
  * @category Meta-analysis
  */
-export function netcomb(fit: NetmetaResult, options: { inactive?: string; sep?: string } = {}): NetcombResult {
+export function netcomb(fit: NetmetaResult, options: { /** Treatment label whose component is treated as inactive and omitted from the component estimates. */ inactive?: string; /** Separator used to split combination-treatment labels into component names; default `"+"`. */ sep?: string } = {}): NetcombResult {
   checkOptions(options, NETCOMB_KEYS, "netcomb"); // generated: option-keys.mjs
   return reported("netcomb", unreported(() => discomb(fit.TE, fit.seTE, fit.treat1, fit.treat2, fit.studlab, options)), fit);
 }
