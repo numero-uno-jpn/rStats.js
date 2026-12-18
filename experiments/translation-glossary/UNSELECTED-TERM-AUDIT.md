@@ -47,11 +47,11 @@ The audit uses source call sites and the formatter's rendering rules. A word app
 
 ### 1. Track the `complete` label-path finding separately
 
-The `alias()` API explicitly distinguishes the Complete part (exact linear dependencies among coefficients) from the Partial part (correlations among estimates). This is a meaningful statistical/model-diagnostic concept. The next step is to trace how `AliasResult.complete` is rendered by `format()` and whether the English key is presented as a term or a property label. If it is a visible heading, promote it to a dedicated concept entry with a definition tied to aliasing; do not leave it as a context-free adjective.
+The `alias()` API explicitly distinguishes the Complete part (exact linear dependencies among coefficients) from the Partial part (correlations among estimates). The source field is an object property, and `generic()` renders property names with label lookup while terms are applied to scalar string values. `complete` is absent from the English labels map and is present only in locale term maps. Therefore `terms.complete` does not translate this property name; it is likely misplaced/unused as a term. Record a narrow possible missing-label issue for a separate runtime proposal. Do not promote it to a concept entry or change runtime code in this glossary branch.
 
 ### 2. Verify the remaining data/method descriptors
 
-Locate actual result producers for `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`. If they are not emitted as term values, document that the keys are legacy/unreached by current result rendering rather than inventing a glossary definition.
+The producers for `analytical`, `right`, and `package` have now been found and documented as context-specific concepts: mcreg analytical intervals, upper-sided binomial confidence intervals, and the BlandAltmanLeh interval method. The remaining data/method descriptors to trace are `categorical`, `numeric`, and `interpolate`. If no result-term producer is found, document them as legacy/unreached rather than inventing a glossary definition.
 
 ### 3. Preserve the note/message boundary
 
@@ -60,8 +60,9 @@ The five sample-size/design strings and four convergence/fit strings have direct
 ## Review status
 
 - Producer or source-role references were identified for most key groups, but this does not mean that the exact `FormatLocale.terms` rendering path has been verified for every key.
-- Exact producer/render-path tracing remains open for `complete`, `rejected`, `not rejected`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`.
-- In particular, the `alias()` result's `complete` field is a property name; that alone does not prove the `terms.complete` value is rendered. The trim-and-fill `right` value is currently emitted through a label node, not a term node.
+- A source scan covered 176 TypeScript modules under `src/htest/`, `src/models/`, and `src/format/` for exact producers of the remaining keys.
+- Exact producer/render-path tracing remains open for `complete`, `categorical`, `numeric`, and `interpolate`.
+- `complete` is likely a label-path issue, not a term concept: `AliasResult.complete` is a property name and generic rendering uses labels for property names. The locale term key does not translate that field.
 - Five formerly unselected keys (`rejected`, `not rejected`, `right`, `package`, `analytical`) were added as context-specific concepts; 27 unselected keys remain.
 - No locale dictionary, runtime source, generated file, or test has been changed.
 - This audit is source-structure work, not an independent translation review.
