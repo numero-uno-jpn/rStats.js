@@ -126,3 +126,4 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 - Current review status remains transcription-only for all 248 concepts. No independent linguistic review has been represented as complete.
 - Executable validation remains outstanding: attempts to obtain a real checkout were blocked by unavailable GitHub network/DNS from the execution environment. Do not claim `validate.mjs`, TypeScript, or tests passed.
 - Latest verified base comparison: 632 ahead / 3 behind `chatgpt/w147-c1`, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Sample-moment and test-result definitions: `statistic` and `estimate` now distinguish the observed test statistic from its name/null parameters and the reported parameter estimate from the estimator rule. `skewness` and `kurtosis` now state the e1071 type 3 defaults and the alternative type 1/2 estimators, with excess kurtosis explicit. See the latest section in `SEMANTIC-DEFINITION-AUDIT.md`.
