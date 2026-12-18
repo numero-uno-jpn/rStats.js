@@ -742,17 +742,17 @@
   "frdAllPairsNemenyiTest(1)#@param blocks": {
     "hash": "8ae68637a8ad",
     "en": "Block label for each response; each group/block combination occurs once.",
-    "ja": ""
+    "ja": "各応答に対応するブロックのラベルです。各群とブロックの組み合わせは 1 回ずつ現れます。"
   },
   "frdAllPairsNemenyiTest(1)#@param groups": {
     "hash": "2aff0e493733",
     "en": "Group label for each response.",
-    "ja": ""
+    "ja": "各応答に対応する群のラベルです。"
   },
   "frdAllPairsNemenyiTest(1)#@param y": {
     "hash": "4f0f0df39413",
     "en": "Response values, one per block-by-group combination.",
-    "ja": ""
+    "ja": "ブロックと群の組み合わせごとに 1 つずつの応答値です。"
   },
   "frdAllPairsNemenyiTest(1)#summary": {
     "hash": "3a7d8f4d689f",
@@ -892,7 +892,7 @@
   "kwAllPairsDunnTest#@param options": {
     "hash": "a742cd1f2a07",
     "en": "See {@link KwAllPairsDunnTestOptions}.",
-    "ja": ""
+    "ja": "{@link KwAllPairsDunnTestOptions} を参照してください。"
   },
   "kwAllPairsDunnTest#@param x": {
     "hash": "740ef4cf6e31",
@@ -992,7 +992,7 @@
   "manyOneUTest#@param options": {
     "hash": "b4f7d0fa9397",
     "en": "See {@link ManyOneTestOptions}.",
-    "ja": ""
+    "ja": "{@link ManyOneTestOptions} を参照してください。"
   },
   "manyOneUTest#@param x": {
     "hash": "740ef4cf6e31",
