@@ -8,6 +8,7 @@ This directory is a standalone, API-independent reference library for the statis
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
 - [clean-room-algorithms.md](./clean-room-algorithms.md) — numerical algorithm citations extracted from source comments and linked to implementation files.
 - [coverage-and-maintenance.md](./coverage-and-maintenance.md) — scope, coverage boundaries, and rules for adding references.
+- [api-coverage-audit.md](./api-coverage-audit.md) — public package entry-point inventory, reference-coverage assessment, and prioritized literature gaps.
 
 ## Imported bibliography
 
