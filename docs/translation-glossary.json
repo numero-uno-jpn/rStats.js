@@ -1960,6 +1960,652 @@
       },
       "note": "The English source key uses a dot between the words.",
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "evaluationTimes",
+      "concept": "times",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "times",
+        "translationKey": "times",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "Evaluation times at which curves, tables, or time-dependent measures are evaluated.",
+      "context": "Survival analysis and time-dependent ROC results.",
+      "translations": {
+        "en": "times",
+        "ja": "時点",
+        "fr": "instants",
+        "de": "Zeitpunkte",
+        "es": "tiempos",
+        "zhHans": "时间点",
+        "ko": "시점",
+        "ptBR": "tempos"
+      },
+      "note": "The key is an English identity-fallback label; the Japanese dictionary uses 「時点」.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "strataPlural",
+      "concept": "strata",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "strata",
+        "translationKey": "strata",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "Labels identifying multiple strata, with a separate baseline or model contribution for each stratum.",
+      "context": "Stratified survival and analysis-of-variance results.",
+      "translations": {
+        "en": "strata",
+        "ja": "層",
+        "fr": "strates",
+        "de": "Schichten",
+        "es": "estratos",
+        "zhHans": "分层",
+        "ko": "층",
+        "ptBR": "estratos"
+      },
+      "note": "Plural source key; Japanese uses 「層」 for both singular and plural.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "stratumSingular",
+      "concept": "stratum",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "stratum",
+        "translationKey": "stratum",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "One stratum or layer in a stratified analysis.",
+      "context": "Survival and stratified model results.",
+      "translations": {
+        "en": "stratum",
+        "ja": "層",
+        "fr": "strate",
+        "de": "Schicht",
+        "es": "estrato",
+        "zhHans": "层",
+        "ko": "층",
+        "ptBR": "estrato"
+      },
+      "note": "Singular source key; Japanese uses 「層」.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "seasonalComponent",
+      "concept": "seasonal",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "seasonal",
+        "translationKey": "seasonal",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "Seasonal component or seasonal part of a time-series model.",
+      "context": "Time-series decomposition and forecasting.",
+      "translations": {
+        "en": "seasonal",
+        "ja": "季節",
+        "fr": "composante saisonnière",
+        "de": "saisonal",
+        "es": "estacional",
+        "zhHans": "季节性",
+        "ko": "계절성",
+        "ptBR": "sazonal"
+      },
+      "note": "The result label is abbreviated; API descriptions call this the seasonal component.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "trendComponent",
+      "concept": "trend",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "trend",
+        "translationKey": "trend",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "Trend component of a time series, often estimated by smoothing or decomposition.",
+      "context": "Time-series decomposition.",
+      "translations": {
+        "en": "trend",
+        "ja": "傾向",
+        "fr": "tendance",
+        "de": "Trend",
+        "es": "tendencia",
+        "zhHans": "趋势",
+        "ko": "추세",
+        "ptBR": "tendência"
+      },
+      "note": "The Japanese result label 「傾向」 differs from the API documentation's common 「トレンド」; retain the exact locale value and review consistency.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mdsStress",
+      "concept": "stress",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "stress",
+        "translationKey": "stress",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "A stress criterion measuring the discrepancy between original dissimilarities and low-dimensional distances in multidimensional scaling.",
+      "context": "Classical and non-metric multidimensional scaling.",
+      "translations": {
+        "en": "stress",
+        "ja": "ストレス",
+        "fr": "stress",
+        "de": "Stress",
+        "es": "estrés",
+        "zhHans": "应力",
+        "ko": "스트레스",
+        "ptBR": "estresse"
+      },
+      "note": "This is the MDS stress statistic, not mechanical stress.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "confidenceBand",
+      "concept": "band",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "band",
+        "translationKey": "band",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "A band of lower and upper limits across a range of predictor or time values.",
+      "context": "Plot data and simultaneous confidence intervals.",
+      "translations": {
+        "en": "band",
+        "ja": "帯",
+        "fr": "bande",
+        "de": "Band",
+        "es": "banda",
+        "zhHans": "带",
+        "ko": "밴드",
+        "ptBR": "faixa"
+      },
+      "note": "The key is an English identity-fallback label; context identifies the band.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "timeSeriesLag",
+      "concept": "lag",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "lag",
+        "translationKey": "lag",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "An integer displacement between observations used in an autocorrelation or related time-series calculation.",
+      "context": "Time-series analysis.",
+      "translations": {
+        "en": "lag",
+        "ja": "ラグ",
+        "fr": "retard",
+        "de": "Lag",
+        "es": "retardo",
+        "zhHans": "滞后",
+        "ko": "시차",
+        "ptBR": "defasagem"
+      },
+      "note": "Distinct from a delay in a general process.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "statisticalComponent",
+      "concept": "component",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "component",
+        "translationKey": "component",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "A component of a statistical model, decomposition, or multivariate result.",
+      "context": "Model and decomposition results.",
+      "translations": {
+        "en": "component",
+        "ja": "成分",
+        "fr": "composante",
+        "de": "Komponente",
+        "es": "componente",
+        "zhHans": "成分",
+        "ko": "성분",
+        "ptBR": "componente"
+      },
+      "note": "The term is context-sensitive; this entry covers statistical components, not software components.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "spectralPhase",
+      "concept": "phase",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "phase",
+        "translationKey": "phase",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "The phase angle associated with a spectral or cross-spectral quantity.",
+      "context": "Spectral analysis.",
+      "translations": {
+        "en": "phase",
+        "ja": "段階",
+        "fr": "phase",
+        "de": "Phase",
+        "es": "fase",
+        "zhHans": "阶段",
+        "ko": "단계",
+        "ptBR": "fase"
+      },
+      "note": "The Japanese locale currently says 「段階」, but the API describes the phase of each pair in spectral analysis; 「位相」 is a candidate correction. Do not change runtime text as part of glossary work.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "proportionLabel",
+      "concept": "proportion",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "proportion",
+        "translationKey": "proportion",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "A proportion or share of a total, such as the proportion of variance explained by a component.",
+      "context": "Proportion tests and multivariate results.",
+      "translations": {
+        "en": "proportion",
+        "ja": "割合",
+        "fr": "proportion",
+        "de": "Anteil",
+        "es": "proporción",
+        "zhHans": "比例",
+        "ko": "비율",
+        "ptBR": "proporção"
+      },
+      "note": "Do not conflate a proportion with an event rate.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "timeSeries",
+      "concept": "series",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "series",
+        "translationKey": "series",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "An ordered sequence of observations indexed by time.",
+      "context": "Time-series analysis and forecasting.",
+      "translations": {
+        "en": "series",
+        "ja": "系列",
+        "fr": "série",
+        "de": "Reihe",
+        "es": "serie",
+        "zhHans": "序列",
+        "ko": "계열",
+        "ptBR": "série"
+      },
+      "note": "The Japanese locale uses 「系列」.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "periodicity",
+      "concept": "period",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "period",
+        "translationKey": "period",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "The period of a periodic or seasonal series.",
+      "context": "Periodic splines and time-series models.",
+      "translations": {
+        "en": "period",
+        "ja": "周期",
+        "fr": "période",
+        "de": "Periode",
+        "es": "periodo",
+        "zhHans": "周期",
+        "ko": "주기",
+        "ptBR": "período"
+      },
+      "note": "Do not confuse with an arbitrary time interval.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "modelDeviation",
+      "concept": "deviation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "deviation",
+        "translationKey": "deviation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "A deviation value reported by a fitted model, such as the last-iteration deviation in log-linear fitting.",
+      "context": "Log-linear models.",
+      "translations": {
+        "en": "deviation",
+        "ja": "偏差",
+        "fr": "écart",
+        "de": "Abweichung",
+        "es": "desviación",
+        "zhHans": "离差",
+        "ko": "편차",
+        "ptBR": "desvio"
+      },
+      "note": "This is not standard deviation.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "remainderComponent",
+      "concept": "remainder",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "remainder",
+        "translationKey": "remainder",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "The remainder component left after trend and seasonal components are removed from a time series.",
+      "context": "Time-series decomposition.",
+      "translations": {
+        "en": "remainder",
+        "ja": "残り",
+        "fr": "reste",
+        "de": "Rest",
+        "es": "resto",
+        "zhHans": "余项",
+        "ko": "나머지",
+        "ptBR": "resto"
+      },
+      "note": "The Japanese locale currently says 「残り」; API documentation describes it as a residual component. Review whether 「残差成分」 is preferable.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "coordinatePoints",
+      "concept": "points",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "points",
+        "translationKey": "points",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "Coordinates of observations in a retained or fitted low-dimensional configuration.",
+      "context": "Multidimensional scaling and principal-coordinate analysis.",
+      "translations": {
+        "en": "points",
+        "ja": "点",
+        "fr": "points",
+        "de": "Punkte",
+        "es": "puntos",
+        "zhHans": "点",
+        "ko": "점",
+        "ptBR": "pontos"
+      },
+      "note": "The Japanese locale uses 「点」.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "modelError",
+      "concept": "error",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "error",
+        "translationKey": "error",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "The error component or error type in a statistical model.",
+      "context": "Exponential-smoothing and model specification results.",
+      "translations": {
+        "en": "error",
+        "ja": "誤差",
+        "fr": "erreur",
+        "de": "Fehler",
+        "es": "error",
+        "zhHans": "误差",
+        "ko": "오차",
+        "ptBR": "erro"
+      },
+      "note": "Context-specific; not a generic software error message.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "iteration",
+      "concept": "iteration",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "iteration",
+        "translationKey": "iteration",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "One repeated step of an iterative numerical or statistical algorithm.",
+      "context": "Optimization and iterative fitting results.",
+      "translations": {
+        "en": "iteration",
+        "ja": "反復",
+        "fr": "itération",
+        "de": "Iteration",
+        "es": "iteración",
+        "zhHans": "迭代",
+        "ko": "반복",
+        "ptBR": "iteração"
+      },
+      "note": "The Japanese locale uses 「反復」.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "modelTerm",
+      "concept": "term",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.labels (English identity fallback)",
+        "displayText": "term",
+        "translationKey": "term",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label falls back to the property key because locale.ts has no explicit value for this key."
+      },
+      "definition": "A term in a statistical model formula or a term represented by a coefficient row.",
+      "context": "Model selection and regression results.",
+      "translations": {
+        "en": "term",
+        "ja": "項",
+        "fr": "terme",
+        "de": "Term",
+        "es": "término",
+        "zhHans": "项",
+        "ko": "항",
+        "ptBR": "termo"
+      },
+      "note": "The Japanese locale uses 「項」.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
@@ -1976,5 +2622,6 @@
     ],
     "rule": "English is the source language because rStats.js development and API terminology are English-first. Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese are equal-status library locales. No non-English locale is a master translation or subordinate to another."
   },
-  "termSourcePolicy": "For FormatLocale.terms, the English source phrase is the dictionary key itself. The English locale has an empty terms map and uses identity fallback; each of the seven non-English locale files provides its own translation under that exact English key. No non-English locale is a pivot."
+  "termSourcePolicy": "For FormatLocale.terms, the English source phrase is the dictionary key itself. The English locale has an empty terms map and uses identity fallback; each of the seven non-English locale files provides its own translation under that exact English key. No non-English locale is a pivot.",
+  "labelSourcePolicy": "Some labels are absent from the English labels map and therefore fall back to the English property key itself. The seven non-English locale maps supply translations under those keys. Their values are copied independently from each locale; the Japanese dictionary is not a source or pivot."
 }
