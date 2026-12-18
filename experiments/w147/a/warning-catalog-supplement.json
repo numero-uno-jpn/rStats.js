@@ -1,5 +1,5 @@
 {
-  "recordCount": 13,
+  "recordCount": 111,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -156,6 +156,1182 @@
         "causal.weightit.too-many-trim-units"
       ],
       "rationale": "The fit overload uses the shared generic warning when the requested trim count is too large."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 320,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{term}: Model failed to converge with max|grad| = {value} (tol = {ratio})",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.clm.scale-gradient-nonconvergence"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 321,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.levels.unknown-key"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 322,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Chi-squared approximation may be incorrect",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.chisq.approximation-may-be-incorrect"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 323,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Mean relative difference: {value}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.fisher.mean-relative-difference"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 324,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Mean absolute difference: {value}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.fisher.mean-absolute-difference"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 325,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "some bootstrap runs failed ({count}/{total})",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.mixed.bootstrap-runs-failed"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 326,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "LAPACK routine '{method}': matrix is exactly singular, U[i,i]={value}, i={iteration}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.lu.exact-singular-matrix"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 254,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{count} warning(s): {message}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.warning.counted"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 255,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.mixed.predictor-scale-warning"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 327,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "data length [{value}] is not a sub-multiple or multiple of the number of rows [{count}]",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.matrix.length-rows"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 328,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "data length [{value}] is not a sub-multiple or multiple of the number of columns [{count}]",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.matrix.length-columns"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 329,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "data length differs from size of matrix: [{value} != {count} x {total}]",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.matrix.length-dimensions"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 330,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "number of rows of result is not a multiple of vector length (arg {iteration})",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.bind.rows-length-mismatch"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 331,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "number of columns of result is not a multiple of vector length (arg {iteration})",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.bind.columns-length-mismatch"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 332,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "variable '{parameter}' is absent, its contrast will be ignored",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.contrasts.variable-absent"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 333,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{variable}: {message}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.warning.prefixed"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 334,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Model failed to converge with max|grad| = {value} (tol = {ratio})",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.clm.gradient-nonconvergence"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 335,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Model failed to converge: degenerate Hessian with negative eigenvalues",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.clm.degenerate-hessian"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 336,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.sandwich.hc-singular-hat-values"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 337,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.sandwich.hc-unstable-hat-values"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 338,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Model may not have converged with {count} eigenvalues close to zero: {message}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.lmer.zero-eigenvalues"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 339,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Model may not have converged with {count} eigenvalue close to zero: {message}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.lmer.zero-eigenvalue"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 340,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{count} non-positive fis",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.rq.non-positive-fis"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 341,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "deterministic S search examined {fields} of {total} elemental subsets; a high-breakdown start is not certified",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.rlm.deterministic-search-incomplete"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 342,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{count} observation(s) dropped due to missing values",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.observations-dropped-missing"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 343,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "the matrix is either rank-deficient or not positive definite",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.chol.rank-deficient-not-positive"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 344,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "jittering in bclust",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "multivariate.class-intervals.jittering"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 345,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.netmeta.missing-te"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 346,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "NAs introduced by coercion",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "multivariate.dist.na-coercion"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 347,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.ets.frequency-too-high"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 348,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Not enough data to use damping",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.ets.not-enough-data-for-damping"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 349,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "p-value greater than printed p-value",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.pvalue-greater-than-printed"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 350,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "p-value smaller than printed p-value",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.pvalue-smaller-than-printed"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 351,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "essentially perfect fit: test may be unreliable",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.essentially-perfect-fit"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 352,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "failed to compute confidence interval in confint.free1way",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.free1way.confidence-interval-failed"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 353,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "observations with zero weight not used for calculating dispersion",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.glm.zero-weight-dispersion"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 354,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "using 1-norm approximation for approximate 2-norm",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.kappa.one-norm-approximation"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 355,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "p-value will be approximate in the presence of ties",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.ks.approximate-pvalue-ties"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 356,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "ties should not be present for the one-sample Kolmogorov-Smirnov test",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.ks.ties-not-allowed-one-sample"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 357,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Ties are present. Quantiles were corrected for ties.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.conover.ties-quantiles-corrected"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 358,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Ties are present, p-values are not corrected.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.nemenyi.ties-pvalues-uncorrected"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 359,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Ties are present. Chi-sq was corrected for ties.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.nemenyi.ties-chisq-corrected"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 360,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.mcreg.resampling-x-identical"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 361,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.mcreg.resampling-x-or-y-identical"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 362,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.mcreg.analytical-intercept-undefined"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 363,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.mcreg.analytical-slope-undefined"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 364,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.tost.standardized-difference-undefined"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 365,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "algorithm did not converge",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.loglin.nonconvergence"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 366,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Ties are present. z-quantiles were corrected for ties.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.multiple-comparisons.ties-z-quantiles-corrected"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 367,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "group {group} is empty",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "multivariate.lda.empty-group"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 368,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "non-empty data for zero-extent matrix",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.matrix.nonempty-zero-extent"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 369,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "The error SSP matrix of {term} is {value} (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.aov-ez.singular-error-ssp"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 370,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Damped Holt's method requires optimal initialization",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.holt.damped-requires-optimal-init"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 371,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "norm=\"{norm}\" not available here; using norm=\"1\"",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.kappa.norm-fallback"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 372,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.aov-ez.multiple-observations-aggregated"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 373,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "NA/NaN function evaluation",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "optim.nlminb.na-function-evaluation"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 374,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "possible convergence problem: '{method}' gave code = {code} and message ‘{message}’",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.structts.optim-convergence-problem"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 375,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "An ultra-Heywood case was detected.  Examine the results carefully",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "descriptive.omega.ultra-heywood"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 376,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Omega_h and Omega_asymptotic are not meaningful with one factor",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "descriptive.omega.one-factor-not-meaningful"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 377,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Zero values in seTE replaced by NAs.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.metagen.zero-seTE-replaced"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 378,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "number of iterations exceeded; nonlinear fit did not converge",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.nls.iteration-limit"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 379,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "step factor reduced below minFactor",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.nls.step-factor-minimum"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 380,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "both '{first}' and '{second}' were supplied: '{ignored}' will be ignored",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "multivariate.princomp.x-and-covmat"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 381,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "design appears to be rank-deficient, so dropping some coefs",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.polr.rank-deficient-design"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 382,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "'{matrix}' appears to be not positive definite.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.rma.mv.v-not-positive-definite"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 383,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Exponential has a fixed scale, user specified value ignored",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.survreg.exponential-fixed-scale"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 384,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "both '{first}' and '{second}' specified: ignoring '{ignored}'",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "distributions.multivariate.corr-and-sigma"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 385,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "y has fewer than {count} levels",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.polyserial.y-fewer-than-two-levels"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 386,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "io.sasxpt.trailing-blanks-padding"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 387,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "'{argument}' must be at least {value} and has been ignored",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.rlm.minimum-c"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 388,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "Argument '{argument}' not relevant for this outcome measure.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.rma-glmm.model-not-relevant"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 389,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "The use of this '{measure}' is experimental - treat results with caution.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.rma-glmm.experimental-measure"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 390,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "medpolish() did not converge in {count} iteration",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "descriptive.medpolish.nonconvergence-one-iteration"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 391,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "medpolish() did not converge in {count} iterations",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "descriptive.medpolish.nonconvergence-iterations"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 392,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Redundant predictors dropped from the model.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.rma.redundant-predictors-dropped"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 393,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.rma.intercept-coerced"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 394,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.cronbach.items-negatively-correlated"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 395,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Equivalence interval does not include 1.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.logtost.equivalence-interval-excludes-one"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 396,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "NAs present: setting 'delta' to -1",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.arima.na-delta-disabled"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 397,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "timeseries.nsdiffs.frequency-too-low"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 398,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "1 observation with NA, NaN or Inf deleted",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "smoothing.supsmu.nonfinite-observation-deleted"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 399,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "only {count} of the first {total} eigenvalues are > {value}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "multivariate.cmdscale.insufficient-positive-eigenvalues"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 400,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "The following components are not uniquely identifiable: {names}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.discomb.components-not-identifiable"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 401,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "NA/NaN replaced by maximum positive value",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "numerics.integrate.nan-replaced-positive"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 402,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Inf replaced by maximum positive value",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "numerics.integrate.inf-replaced-positive"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 403,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "-Inf replaced by maximally negative value",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "numerics.integrate.neg-inf-replaced-negative"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 404,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "_NOT_ converged in {count} iteration",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "numerics.integrate.not-converged-one-iteration"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 405,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "_NOT_ converged in {count} iterations",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "numerics.integrate.not-converged-iterations"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 406,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{function}: first and last y values differ - using y[{index}] for both",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "smoothing.spline.endpoint-y-mismatch"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 407,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "probable complete loss of accuracy in modulus",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.lm.complete-loss-accuracy-modulus"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 408,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "no non-missing arguments to max; returning -Inf",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.diagnostic.no-nonmissing-max"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 409,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{token}",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "tests.some-test.single-letter-token"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 410,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "linalg.cov2cor.nonfinite-diagonal"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 411,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "the true difference is on the null side: no sample size reaches the power",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.equivalence.true-difference-null-side"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 412,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "meta.escalc.large-smd"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 413,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "Coefficient may be incorrect due to ties",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "htest.kendallw.coefficient-ties"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 414,
+      "function": "warningTemplates",
+      "kind": "literal",
+      "text": "ANOVA F-tests on an essentially perfect fit are unreliable",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.anova.perfect-fit-unreliable"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/format/warningCatalog.ts",
+      "line": 415,
+      "function": "warningTemplates",
+      "kind": "template",
+      "text": "{count} observations with NAs, NaNs and/or Infs deleted",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "smoothing.supsmu.nonfinite-observations-deleted"
+      ],
+      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
     }
   ]
 }
