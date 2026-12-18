@@ -843,3 +843,19 @@ Manual checks: 264 unique source phrases (219 primary entries include labels as 
 - HEAD after this increment: `11a2c9ec91213de56114ba83f1d92f4f2ef4e23c` before this count-correction commit.
 - Latest inventory decision: four source variants added; 44 unselected term keys retained for contextual review.
 - Next: continue the 44-key call-site audit, then audit the 45 source variants for semantic/context precision. Continue the cross-locale semantic review flags and Japanese API glossary audit. Run the validator only in an actual checkout and record its real output.
+
+
+## Coefficient-symbol and p-value label review
+
+Reviewed three further unselected keys by checking their exact values in all seven locale dictionaries:
+
+- `p` is rendered as a p-value in every locale (`p 値`, `valeur p`, `p-Wert`, `valor p`, `p 值`, `p 값`, `valor-p`). It is therefore a compact source variant of the existing `pValue` concept, not a generic probability parameter.
+- `rho` is retained as the standalone coefficient symbol for Spearman's rank correlation coefficient (Spearman's rho, ρ). Added the `spearmanRho` concept.
+- `tau` is retained as the standalone coefficient symbol for Kendall's rank correlation coefficient (Kendall's tau, τ), based on concordant/discordant pairs. Added the `kendallTau` concept.
+
+All seven locale dictionaries render `rho` and `tau` unchanged, as expected for these mathematical symbols. The concepts distinguish them by their statistical definitions and output context; they are not generic Greek-letter parameters. No runtime locale files were modified.
+
+The inventory now has 222 concepts: 67 labels and 155 primary term concepts, plus 46 source variants. Thus 201 of 241 term keys are represented (155 + 46); **40 remain unselected**. The three decisions above are evidence-backed and do not imply that the other generic method/status/option labels should be added.
+
+Manual audit: 267 unique source phrases (222 primary entries + 45? Correction: 222 primary entries + 46 variants = 268 source phrases; the total is 268). No duplicate IDs or source keys were introduced. Validator execution remains pending a repository checkout.
+
