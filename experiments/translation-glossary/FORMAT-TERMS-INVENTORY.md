@@ -316,7 +316,7 @@ The exact source keys and all seven non-English dictionary values remain unchang
 
 ## Unselected-term source audit
 
-The 26 unselected keys have a separate source-call-site audit in [UNSELECTED-TERM-AUDIT.md](UNSELECTED-TERM-AUDIT.md). Do not add them mechanically: several are power-calculation notes, fit-status messages, option values, or generic descriptors rather than reusable statistical concepts. The exact term-render path is still unresolved for a small set, including `complete`, `rejected`, and `not rejected`.
+The 26 unselected keys have a separate source-call-site audit in [UNSELECTED-TERM-AUDIT.md](UNSELECTED-TERM-AUDIT.md). Do not add them mechanically: several are power-calculation notes, fit-status messages, option values, or generic descriptors rather than reusable statistical concepts. The former uncertainties around `complete`, `rejected`, and `not rejected` are resolved as context-specific terms; the remaining `categorical`, `numeric`, and `interpolate` keys have been rechecked with no built-in scalar result producer found.
 
 The network-meta-analysis `treatment` and `TE` concepts are already selected glossary entries. Their implementation meaning and API translation inconsistency are documented in [NETWORK-META-TERMINOLOGY-AUDIT.md](NETWORK-META-TERMINOLOGY-AUDIT.md).
 
