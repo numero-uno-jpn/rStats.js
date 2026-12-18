@@ -35,7 +35,7 @@ The Japanese API-reference glossary at [`docs/ja/api-glossary.md`](ja/api-glossa
 4. For every proposed correction, identify the exact source key, producer/result field, current values in all locales, and the statistical or linguistic rationale.
 5. Do not change locale dictionaries, API translation JSON, runtime code, generated files, or tests as a side effect of glossary work. Runtime changes require a separately scoped proposal.
 
-The same English display text does not guarantee the same concept: the label key `frequency` is a count of occurrences, while `freq` is a spectral-frequency coordinate. Keep them as separate glossary concepts and review their locale values in their own result contexts.
+The same English display text does not guarantee the same concept: `frequency` is a count of occurrences while `freq` is a spectral-frequency coordinate; `varCorr` is a random-effects variance/correlation structure while `ranef` is a set of group-level conditional estimates. Keep these as separate glossary concepts and review their locale values in their own result contexts.
 
 ## Validation status and limitations
 
