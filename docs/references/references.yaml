@@ -5859,3 +5859,18 @@ references:
       DOI: "https://doi.org/10.1057/palgrave.jors.2602031"
     note_ja: |
       <p>Poisson 到着過程を仮定した断続需要の不偏平均推定量を導く論文。src/timeseries/forecastSimple.ts の croston(type="sbj") の補正係数の根拠。</p>
+
+  harvey_leybourne_newbold1997:
+    type: article
+    authors: [Harvey D, Leybourne S, Newbold P]
+    year: 1997
+    title: "Testing the Equality of Prediction Mean Squared Errors"
+    journal: "International Journal of Forecasting"
+    volume: 13
+    issue: 2
+    pages: "281-291"
+    doi: "10.1016/S0169-2070(96)00719-4"
+    links:
+      DOI: "https://doi.org/10.1016/S0169-2070(96)00719-4"
+    note_ja: |
+      <p>Diebold–Mariano 予測精度検定の小標本補正を提案した論文。src/timeseries/forecastUtils.ts の dmTest の Harvey–Leybourne–Newbold 補正の根拠。</p>
