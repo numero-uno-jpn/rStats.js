@@ -4203,8 +4203,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of the sphericity assumption for within-subject contrasts in repeated-measures analysis; its null hypothesis is that the contrast variances are equal.",
-      "context": "Repeated-measures analysis of variance. A small p-value is evidence against the sphericity assumption.",
+      "definition": "A test of the sphericity assumption for a specified within-subject contrast space. Under the null hypothesis, the covariance matrix of the tested orthonormal contrasts is proportional to the identity matrix: the contrasts have equal variances and zero covariances. Mauchly's W is the determinant of their covariance matrix divided by the p-th power of its mean eigenvalue (equivalently, det(U) / (trace(U) / p)^p for the p-dimensional contrast covariance matrix U).",
+      "context": "The `mauchlyTest()` result in repeated-measures analysis and the sphericity table of `aovEz()`. The tested space is spanned by `M` after projecting out the space spanned by `X`; `group` removes between-subject group means before forming the within-subject residual cross-products. A small p-value is evidence against sphericity for that tested contrast space.",
       "translations": {
         "en": "Mauchly's test of sphericity",
         "ja": "球面性の Mauchly 検定",
