@@ -7578,3 +7578,115 @@ references:
       University of Adelaide archive: "https://digital.library.adelaide.edu.au/items/40fa0ae6-b451-4f9a-b63d-531001bc8d0d"
     note_ja: |
       <p>Fisher の F 分布を含む統計量の分布を扱う原著。src/htest/varTest.ts の二標本分散比に対する F 検定と信頼区間の分布論的根拠。</p>
+
+
+  shrout_fleiss1979:
+    type: article
+    authors: [Shrout PE, Fleiss JL]
+    year: 1979
+    title: "Intraclass Correlations: Uses in Assessing Rater Reliability"
+    journal: "Psychological Bulletin"
+    volume: 86
+    issue: 2
+    pages: "420-428"
+    doi: "10.1037/0033-2909.86.2.420"
+    pmid: "18839484"
+    links:
+      DOI: "https://doi.org/10.1037/0033-2909.86.2.420"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/18839484/"
+    note_ja: |
+      <p>一元配置・二元配置、単一測定・平均測定、固定・ランダム評価者の6種類の ICC と信頼区間を整理した原著。src/htest/agreement.ts および src/htest/iccPsych.ts の ICC 分類と推定の基礎。</p>
+
+  mcgraw_wong1996:
+    type: article
+    authors: [McGraw KO, Wong SP]
+    year: 1996
+    title: "Forming Inferences about Some Intraclass Correlation Coefficients"
+    journal: "Psychological Methods"
+    volume: 1
+    issue: 1
+    pages: "30-46"
+    doi: "10.1037/1082-989X.1.1.30"
+    links:
+      DOI: "https://doi.org/10.1037/1082-989X.1.1.30"
+      National Diet Library: "https://ndlsearch.ndl.go.jp/books/R100000136-I1364233270249604480"
+    note_ja: |
+      <p>各種 ICC の区別、検定および信頼区間の推論手順を整理した論文。src/htest/agreement.ts と src/htest/iccPsych.ts の ICC 推論の根拠。</p>
+
+  cronbach1951:
+    type: article
+    authors: [Cronbach LJ]
+    year: 1951
+    title: "Coefficient Alpha and the Internal Structure of Tests"
+    journal: "Psychometrika"
+    volume: 16
+    issue: 3
+    pages: "297-334"
+    doi: "10.1007/BF02310555"
+    links:
+      DOI: "https://doi.org/10.1007/BF02310555"
+      Cambridge Core: "https://www.cambridge.org/core/journals/psychometrika/article/abs/coefficient-alpha-and-the-internal-structure-of-tests/81D0CB193FA731FF5220FEB678FC4FAA"
+    note_ja: |
+      <p>係数 alpha を全ての折半信頼性係数の平均として定式化し、内的一貫性とテスト構造との関係を示した原著。src/htest/agreement.ts の Cronbach alpha の根拠。</p>
+
+  guttman1945:
+    type: article
+    authors: [Guttman L]
+    year: 1945
+    title: "A Basis for Analyzing Test-Retest Reliability"
+    journal: "Psychometrika"
+    volume: 10
+    issue: 4
+    pages: "255-282"
+    doi: "10.1007/BF02288892"
+    pmid: "21007983"
+    links:
+      DOI: "https://doi.org/10.1007/BF02288892"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/21007983/"
+    note_ja: |
+      <p>単一試行から得られる信頼性係数の下限を含む Guttman の信頼性理論を示した原著。src/htest/agreement.ts の Guttman lambda 6 の理論的根拠。</p>
+
+  kendall_babington_smith1939:
+    type: article
+    authors: [Kendall MG, Babington Smith B]
+    year: 1939
+    title: "The Problem of m Rankings"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 10
+    issue: 3
+    pages: "275-287"
+    doi: "10.1214/aoms/1177732186"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177732186"
+      Project Euclid: "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-10/issue-3/The-Problem-of-m-Rankings/10.1214/aoms/1177732186.full"
+    note_ja: |
+      <p>複数評価者による順位付けの一致度と Kendall の一致係数 W を扱う原著。src/htest/scheffe.ts の kendallW の根拠。</p>
+
+  conger1980:
+    type: article
+    authors: [Conger AJ]
+    year: 1980
+    title: "Integration and Generalization of Kappas for Multiple Raters"
+    journal: "Psychological Bulletin"
+    volume: 88
+    issue: 2
+    pages: "322-328"
+    doi: "10.1037/0033-2909.88.2.322"
+    links:
+      DOI: "https://doi.org/10.1037/0033-2909.88.2.322"
+    note_ja: |
+      <p>複数評価者の kappa を一般化し、評価者ペア間の一致に基づく指標を整理した論文。src/htest/agreement.ts の Conger exact variant の根拠。</p>
+
+  robertson_wright_dykstra1988_book:
+    type: book
+    authors: [Robertson T, Wright FT, Dykstra RL]
+    year: 1988
+    title: "Order Restricted Statistical Inference"
+    publisher: "Wiley"
+    series: "Wiley Series in Probability and Mathematical Statistics"
+    isbn: "0-471-91787-7"
+    links:
+      National Diet Library: "https://ci.nii.ac.jp/ncid/BA03873521"
+      Google Books: "https://books.google.com/books?id=sqZfQgAACAAJ"
+    note_ja: |
+      <p>不等式制約下の最尤推定と order-restricted inference、isotonic regression を体系化した教科書。src/htest/iccPsych.ts の非負分散成分推定における重み付き isotonic regression の根拠。</p>
