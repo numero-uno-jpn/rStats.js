@@ -4145,3 +4145,474 @@ references:
       ACM: "https://dl.acm.org/doi/10.1145/355744.355749"
     note_ja: |
       <p>任意の離散分布から定数時間で標本を生成する alias 法の原著。src/random/sample.ts の重み付き復元抽出で、大きな重み候補集合に用いる Walker alias method の根拠。</p>
+
+  # ─── 回帰・混合モデル・GEE ─────────────────────────────────────
+
+  pinheiro_bates1995:
+    type: article
+    authors: [Pinheiro JC, Bates DM]
+    year: 1995
+    title: "Approximations to the Log-Likelihood Function in the Nonlinear Mixed-Effects Model"
+    journal: "Journal of Computational and Graphical Statistics"
+    volume: 4
+    issue: 1
+    pages: "12-35"
+    doi: "10.1080/10618600.1995.10474663"
+    links:
+      DOI: "https://doi.org/10.1080/10618600.1995.10474663"
+      CiNii: "https://cir.nii.ac.jp/crid/1360292618668994816"
+    note_ja: |
+      <p>非線形混合効果モデルの尤度近似、Laplace 近似および適応的 Gauss–Hermite 求積を扱う論文。src/models/clmm.ts の積分近似オプションの理論的根拠。</p>
+
+  mccullagh1980:
+    type: article
+    authors: [McCullagh P]
+    year: 1980
+    title: "Regression Models for Ordinal Data"
+    journal: "Journal of the Royal Statistical Society: Series B (Methodological)"
+    volume: 42
+    issue: 2
+    pages: "109-127"
+    doi: "10.1111/j.2517-6161.1980.tb01109.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2517-6161.1980.tb01109.x"
+    note_ja: |
+      <p>比例オッズモデルを含む順序カテゴリ回帰モデルの原著。src/models/polr.ts、clm.ts、clmm.ts の累積リンクモデルの理論的根拠。</p>
+
+  ferrari_cribari_neto2004:
+    type: article
+    authors: [Ferrari SLP, Cribari-Neto F]
+    year: 2004
+    title: "Beta Regression for Modelling Rates and Proportions"
+    journal: "Journal of Applied Statistics"
+    volume: 31
+    issue: 7
+    pages: "799-815"
+    doi: "10.1080/0266476042000214501"
+    links:
+      DOI: "https://doi.org/10.1080/0266476042000214501"
+    note_ja: |
+      <p>平均・精度パラメータ化に基づくベータ回帰モデルの原著。src/models/betareg.ts の平均・分散回帰と最尤推定の理論的根拠。</p>
+
+  cribari_neto_zeileis2010:
+    type: article
+    authors: [Cribari-Neto F, Zeileis A]
+    year: 2010
+    title: "Beta Regression in R"
+    journal: "Journal of Statistical Software"
+    volume: 34
+    issue: 2
+    pages: "1-24"
+    doi: "10.18637/jss.v034.i02"
+    links:
+      DOI: "https://doi.org/10.18637/jss.v034.i02"
+    note_ja: |
+      <p>R の betareg 実装とベータ回帰の推定・診断を説明する論文。src/models/betareg.ts の実装比較・API 仕様の参照資料。</p>
+
+  bates_watts1988_book:
+    type: book
+    authors: [Bates DM, Watts DG]
+    year: 1988
+    title: "Nonlinear Regression Analysis and Its Applications"
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Statistics"
+    isbn: "978-0-471-81643-0"
+    doi: "10.1002/9780470316757"
+    links:
+      DOI: "https://doi.org/10.1002/9780470316757"
+    note_ja: |
+      <p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定の理論的背景。</p>
+
+  golub_pereyra1973:
+    type: article
+    authors: [Golub GH, Pereyra V]
+    year: 1973
+    title: "The Differentiation of Pseudo-Inverses and Nonlinear Least Squares Problems Whose Variables Separate"
+    journal: "SIAM Journal on Numerical Analysis"
+    volume: 10
+    issue: 2
+    pages: "413-432"
+    doi: "10.1137/0710036"
+    links:
+      DOI: "https://doi.org/10.1137/0710036"
+    note_ja: |
+      <p>変数分離可能な非線形最小二乗と Moore–Penrose 逆行列の微分を扱う原著。src/models/nls.ts の separable nonlinear least squares 経路の根拠。</p>
+
+  prentice1988:
+    type: article
+    authors: [Prentice RL]
+    year: 1988
+    title: "Correlated Binary Regression with Covariates Specific to Each Binary Observation"
+    journal: "Biometrics"
+    volume: 44
+    issue: 4
+    pages: "1033-1048"
+    doi: "10.2307/2531733"
+    pmid: 3233244
+    links:
+      DOI: "https://doi.org/10.2307/2531733"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/3233244/"
+    note_ja: |
+      <p>各二値観測に固有の共変量を許す相関二値回帰と GEE による周辺推論を扱う論文。src/models/gee.ts の Prentice 型相関二値モデルの根拠。</p>
+
+  # ─── ロバスト分散・メタ解析 ───────────────────────────────────
+
+  bell_mccaffrey2002_report:
+    type: report
+    authors: [Bell RM, McCaffrey DF]
+    year: 2002
+    title: "Bias Reduction in Standard Errors for Linear Regression with Multi-Stage Samples"
+    publisher: "Statistics Canada"
+    series: "Survey Methodology"
+    volume: 28
+    issue: 2
+    pages: "169-181"
+    links:
+      Official report: "https://www150.statcan.gc.ca/n1/en/pub/12-001-x/2002002/article/9058-eng.pdf"
+    note_ja: |
+      <p>多段抽出における回帰係数の分散推定量を補正する bias-reduced linearization (BRL) の原著。src/meta/rmaRobust.ts の CR2 型小標本補正の背景資料。</p>
+
+  hedges_tipton_johnson2010:
+    type: article
+    authors: [Hedges LV, Tipton E, Johnson MC]
+    year: 2010
+    title: "Robust Variance Estimation in Meta-Regression with Dependent Effect Size Estimates"
+    journal: "Research Synthesis Methods"
+    volume: 1
+    issue: 1
+    pages: "39-65"
+    doi: "10.1002/jrsm.5"
+    pmid: 26056092
+    links:
+      DOI: "https://doi.org/10.1002/jrsm.5"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26056092/"
+    note_ja: |
+      <p>依存する効果量を含むメタ回帰の robust variance estimation (RVE) の原著。src/meta/rmaRobust.ts のロバスト分散推定の根拠。</p>
+
+  cameron_miller2015:
+    type: article
+    authors: [Cameron AC, Miller DL]
+    year: 2015
+    title: "A Practitioner's Guide to Cluster-Robust Inference"
+    journal: "Journal of Human Resources"
+    volume: 50
+    issue: 2
+    pages: "317-372"
+    doi: "10.3368/jhr.50.2.317"
+    links:
+      DOI: "https://doi.org/10.3368/jhr.50.2.317"
+      Author copy: "https://escholarship.org/uc/item/1jq5d0pq"
+    note_ja: |
+      <p>クラスタ頑健分散推定と小クラスタ数での推論を実務的・理論的に整理した論文。src/meta/rmaRobust.ts の CRVE と小標本補正の背景資料。</p>
+
+  pustejovsky_tipton2018:
+    type: article
+    authors: [Pustejovsky JE, Tipton E]
+    year: 2018
+    title: "Small-Sample Methods for Cluster-Robust Variance Estimation and Hypothesis Testing in Fixed Effects Models"
+    journal: "Journal of Business & Economic Statistics"
+    volume: 36
+    issue: 4
+    pages: "672-683"
+    doi: "10.1080/07350015.2016.1247004"
+    links:
+      DOI: "https://doi.org/10.1080/07350015.2016.1247004"
+    note_ja: |
+      <p>固定効果モデルに対する cluster-robust variance の小標本補正と仮説検定を扱う論文。src/meta/rmaRobust.ts の CR2 と小標本推論の根拠。</p>
+
+  tipton_pustejovsky2015:
+    type: article
+    authors: [Tipton E, Pustejovsky JE]
+    year: 2015
+    title: "Small-Sample Adjustments for Tests of Moderators and Model Fit Using Robust Variance Estimation in Meta-Regression"
+    journal: "Journal of Educational and Behavioral Statistics"
+    volume: 40
+    issue: 6
+    pages: "604-634"
+    doi: "10.3102/1076998615606099"
+    links:
+      DOI: "https://doi.org/10.3102/1076998615606099"
+    note_ja: |
+      <p>メタ回帰の robust variance estimation における moderator 検定・モデル適合度検定の小標本補正を扱う論文。src/meta/rmaRobust.ts の小標本 F 検定の根拠。</p>
+
+  stijnen_hamza_ozdemir2010:
+    type: article
+    authors: [Stijnen T, Hamza TH, Ozdemir P]
+    year: 2010
+    title: "Random-Effects Meta-Analysis of Event Outcome in the Framework of the Generalized Linear Mixed Model with Applications in Sparse Data"
+    journal: "Statistics in Medicine"
+    volume: 29
+    issue: 29
+    pages: "3046-3067"
+    doi: "10.1002/sim.4040"
+    pmid: 20827667
+    links:
+      DOI: "https://doi.org/10.1002/sim.4040"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/20827667/"
+    note_ja: |
+      <p>希少事象を含む二値アウトカムのランダム効果メタ解析を GLMM で推定する方法。src/meta/rmaGlmm.ts の GLMM メタ解析の根拠。</p>
+
+  jackson_law_stijnen_viechtbauer_white2018:
+    type: article
+    authors: [Jackson D, Law M, Stijnen T, Viechtbauer W, White IR]
+    year: 2018
+    title: "A Comparison of Seven Random-Effects Models for Meta-Analyses That Estimate the Summary Odds Ratio"
+    journal: "Statistics in Medicine"
+    volume: 37
+    issue: 7
+    pages: "1059-1085"
+    doi: "10.1002/sim.7588"
+    links:
+      DOI: "https://doi.org/10.1002/sim.7588"
+    note_ja: |
+      <p>要約オッズ比を推定するランダム効果メタ解析モデルを比較した論文。src/meta/rmaGlmm.ts の GLMM モデル選択・比較の根拠。</p>
+
+  searle_casella_mcculloch1992_book:
+    type: book
+    authors: [Searle SR, Casella G, McCulloch CE]
+    year: 1992
+    title: "Variance Components"
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Statistics"
+    isbn: "978-0-471-62162-1"
+    doi: "10.1002/9780470316856"
+    links:
+      DOI: "https://doi.org/10.1002/9780470316856"
+    note_ja: |
+      <p>分散成分の ML / REML 推定、階層モデルと分散成分の計算を体系的に扱う教科書。src/meta/rmaMv.ts の分散成分推定の背景資料。</p>
+
+  # ─── 生存時間解析・競合リスク ─────────────────────────────────
+
+  tobin1958:
+    type: article
+    authors: [Tobin J]
+    year: 1958
+    title: "Estimation of Relationships for Limited Dependent Variables"
+    journal: "Econometrica"
+    volume: 26
+    issue: 1
+    pages: "24-36"
+    doi: "10.2307/1907382"
+    links:
+      DOI: "https://doi.org/10.2307/1907382"
+    note_ja: |
+      <p>打ち切り・制限従属変数に対する Tobit 回帰モデルの原著。src/models/tobit.ts の censored-normal likelihood の理論的根拠。</p>
+
+  greenwood1926_report:
+    type: report
+    authors: [Greenwood M]
+    year: 1926
+    title: "A Report on the Natural Duration of Cancer"
+    publisher: "H.M. Stationery Office"
+    series: "Reports on Public Health and Medical Subjects"
+    issue: 33
+    links:
+      Wellcome Collection: "https://wellcomecollection.org/works/dyw3nj4k"
+      Google Books: "https://books.google.com/books?id=EhVAGwAACAAJ"
+    note_ja: |
+      <p>生存時間表の標本誤差と Greenwood 分散公式を含む公的報告。src/models/survival.ts の Kaplan–Meier 推定量の Greenwood 分散の原典。</p>
+
+  harrington_fleming1982:
+    type: article
+    authors: [Harrington DP, Fleming TR]
+    year: 1982
+    title: "A Class of Rank Test Procedures for Censored Survival Data"
+    journal: "Biometrika"
+    volume: 69
+    issue: 3
+    pages: "553-566"
+    doi: "10.1093/biomet/69.3.553"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/69.3.553"
+    note_ja: |
+      <p>右打ち切り生存データに対する一般化線形順位検定を扱う論文。src/models/survival.ts の log-rank / Fleming–Harrington 型検定の根拠。</p>
+
+  brookmeyer_crowley1982:
+    type: article
+    authors: [Brookmeyer R, Crowley J]
+    year: 1982
+    title: "A Confidence Interval for the Median Survival Time"
+    journal: "Biometrics"
+    volume: 38
+    issue: 1
+    pages: "29-41"
+    doi: "10.2307/2530286"
+    links:
+      DOI: "https://doi.org/10.2307/2530286"
+    note_ja: |
+      <p>Kaplan–Meier 曲線に基づく中央値生存時間の信頼区間の原著。src/models/survival.ts の中央値と信頼区間の計算根拠。</p>
+
+  peto_peto1972:
+    type: article
+    authors: [Peto R, Peto J]
+    year: 1972
+    title: "Asymptotically Efficient Rank Invariant Test Procedures"
+    journal: "Journal of the Royal Statistical Society: Series A (General)"
+    volume: 135
+    issue: 2
+    pages: "185-198"
+    doi: "10.2307/2344317"
+    links:
+      DOI: "https://doi.org/10.2307/2344317"
+    note_ja: |
+      <p>打ち切り観測を含む群間比較に拡張した順位不変検定の原著。src/models/survival.ts の Peto–Peto 型検定の根拠。</p>
+
+  tsiatis1981:
+    type: article
+    authors: [Tsiatis AA]
+    year: 1981
+    title: "The Asymptotic Joint Distribution of the Efficient Scores Test for the Proportional Hazards Model Calculated over Time"
+    journal: "Biometrika"
+    volume: 68
+    issue: 1
+    pages: "311-315"
+    doi: "10.1093/biomet/68.1.311"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/68.1.311"
+    note_ja: |
+      <p>時点ごとの Cox 比例ハザードモデルの効率スコア過程の漸近分布を導く論文。src/models/survfitCoxph.ts の累積スコア・ベースライン推定の漸近論の背景資料。</p>
+
+  kalbfleisch_prentice2002_book:
+    type: book
+    authors: [Kalbfleisch JD, Prentice RL]
+    year: 2002
+    title: "The Statistical Analysis of Failure Time Data"
+    edition: 2
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Statistics"
+    isbn: "978-0-471-36357-6"
+    doi: "10.1002/9781118032985"
+    links:
+      DOI: "https://doi.org/10.1002/9781118032985"
+    note_ja: |
+      <p>打ち切り・左切断・計数過程・Cox モデル・パラメトリック生存回帰を体系的に扱う教科書。src/models/survfitCoxph.ts と survreg.ts の生存回帰推定の理論的背景。</p>
+
+  escobar_meeker1992:
+    type: article
+    authors: [Escobar LA, Meeker WQ]
+    year: 1992
+    title: "Assessing Influence in Regression Analysis with Censored Data"
+    journal: "Biometrics"
+    volume: 48
+    issue: 2
+    pages: "507-528"
+    doi: "10.2307/2532306"
+    pmid: 1637975
+    links:
+      DOI: "https://doi.org/10.2307/2532306"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/1637975/"
+    note_ja: |
+      <p>打ち切りデータの回帰モデルに対する case-deletion と local influence の診断法。src/models/survreg.ts の影響診断オプションの根拠。</p>
+
+  cain_lange1984:
+    type: article
+    authors: [Cain KC, Lange NT]
+    year: 1984
+    title: "Approximate Case Influence for the Proportional Hazards Regression Model with Censored Data"
+    journal: "Biometrics"
+    volume: 40
+    issue: 2
+    pages: "493-499"
+    doi: "10.2307/2531402"
+    pmid: 6386066
+    links:
+      DOI: "https://doi.org/10.2307/2531402"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/6386066/"
+    note_ja: |
+      <p>Cox 比例ハザード回帰に対する近似的な case influence の原著。src/models/coxphResiduals.ts の影響診断の根拠。</p>
+
+  tian_zhao_wei2014:
+    type: article
+    authors: [Tian L, Zhao L, Wei LJ]
+    year: 2014
+    title: "Predicting the Restricted Mean Event Time with the Subject's Baseline Covariates in Survival Analysis"
+    journal: "Biostatistics"
+    volume: 15
+    issue: 2
+    pages: "222-233"
+    doi: "10.1093/biostatistics/kxt050"
+    pmid: 24292992
+    links:
+      DOI: "https://doi.org/10.1093/biostatistics/kxt050"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/24292992/"
+    note_ja: |
+      <p>共変量を用いた restricted mean event time の予測と推論を扱う論文。src/models/rmst2.ts の RMST 回帰・予測機能の根拠。</p>
+
+  klein_moeschberger2003_book:
+    type: book
+    authors: [Klein JP, Moeschberger ML]
+    year: 2003
+    title: "Survival Analysis: Techniques for Censored and Truncated Data"
+    edition: 2
+    publisher: "Springer"
+    series: "Statistics for Biology and Health"
+    isbn: "978-0-387-95399-1"
+    doi: "10.1007/b97377"
+    links:
+      DOI: "https://doi.org/10.1007/b97377"
+    note_ja: |
+      <p>Kaplan–Meier 推定、Cox 回帰、競合リスク、打ち切り・切断データの体系的教科書。src/models/rmst2.ts の RMST と生存曲線積分の背景資料。</p>
+
+  # ─── Mantel–Haenszel と多層分散推定 ────────────────────────────
+
+  mantel_haenszel1959:
+    type: article
+    authors: [Mantel N, Haenszel W]
+    year: 1959
+    title: "Statistical Aspects of the Analysis of Data from Retrospective Studies of Disease"
+    journal: "Journal of the National Cancer Institute"
+    volume: 22
+    issue: 4
+    pages: "719-748"
+    doi: "10.1093/jnci/22.4.719"
+    pmid: 13655060
+    links:
+      DOI: "https://doi.org/10.1093/jnci/22.4.719"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/13655060/"
+    note_ja: |
+      <p>層別 2×2 表における共通オッズ比の Mantel–Haenszel 推定量の原著。src/meta/rmaMh.ts の Mantel–Haenszel 推定の根拠。</p>
+
+  robins_breslow_greenland1986:
+    type: article
+    authors: [Robins J, Breslow N, Greenland S]
+    year: 1986
+    title: "Estimators of the Mantel-Haenszel Variance Consistent in Both Sparse Data and Large-Strata Limiting Models"
+    journal: "Biometrics"
+    volume: 42
+    issue: 2
+    pages: "311-323"
+    pmid: 3741973
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/3741973/"
+    note_ja: |
+      <p>疎データと大層化極限の双方で整合的な Mantel–Haenszel 分散推定量の原著。src/meta/rmaMh.ts の分散推定量の根拠。</p>
+
+  tarone1985:
+    type: article
+    authors: [Tarone RE]
+    year: 1985
+    title: "On Heterogeneity Tests Based on Efficient Scores"
+    journal: "Biometrika"
+    volume: 72
+    issue: 1
+    pages: "91-95"
+    doi: "10.1093/biomet/72.1.91"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/72.1.91"
+    note_ja: |
+      <p>効率スコアに基づく層間異質性検定を扱う論文。src/meta/rmaMh.ts の Tarone 異質性検定の根拠。</p>
+
+  fine_gray1999:
+    type: article
+    authors: [Fine JP, Gray RJ]
+    year: 1999
+    title: "A Proportional Hazards Model for the Subdistribution of a Competing Risk"
+    journal: "Journal of the American Statistical Association"
+    volume: 94
+    issue: 446
+    pages: "496-509"
+    doi: "10.1080/01621459.1999.10474144"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1999.10474144"
+    note_ja: |
+      <p>競合リスクの subdistribution hazard に対する比例ハザードモデルの原著。src/models/competingRisks.ts の Fine–Gray 回帰の根拠。</p>
