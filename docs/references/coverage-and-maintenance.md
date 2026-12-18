@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 699 functions have verified reference links (1,374 links), 116 remain `needs-method-review`, and 108 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 699 mapped functions are only the verified subset; the remaining 116 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 546 records have unique IDs, 447 records carry API backlinks, and all 1,374 API-map links resolve. The index counts 422 DOI, 93 PMID, and 67 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 709 functions have verified reference links (1,386 links), 105 remain `needs-method-review`, and 109 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 709 mapped functions are only the verified subset; the remaining 105 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 554 records have unique IDs, 456 records carry API backlinks, and all 1,386 API-map links resolve. The index counts 428 DOI, 98 PMID, and 68 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -46,6 +46,10 @@ A later coverage pass should compare the exported API inventory with the bibliog
 - implementation-specific numerical algorithms requiring a separate numerical-analysis reference;
 - options/variants whose evidence differs from the base method;
 - methods with no adequate source yet.
+
+## Causal-inference sources added in the current audit
+
+The current API-level pass added method-scoped sources for matching (Sekhon, 2011), covariate-balance diagnostics (Austin, 2009; Yang & Dalton, 2012), simple slopes and Johnson–Neyman intervals (Bauer & Curran, 2005), Sobel's indirect-effect test (Sobel, 1982), Monte Carlo mediation intervals (MacKinnon et al., 2004), moderated mediation (Hayes, 2015), inverse-probability weight truncation (Cole & Hernán, 2008), and Kish's effective sample size (Kish, 1965). The links intentionally distinguish the method supported from implementation-specific choices such as type-3 quantiles and type-7 interval endpoints.
 
 ## Adding or correcting a record
 
