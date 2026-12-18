@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 94 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 123 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -46,6 +46,9 @@ The JSON includes a selected subset of `FormatLocale.terms` entries, beyond the 
 For these entries, the English phrase is the exact dictionary key. `src/format/locale.ts` documents that `terms` translates English strings carried by results; the English locale leaves `terms` empty and therefore uses the key unchanged. Each of the seven non-English locale dictionaries contains the corresponding value under the same English key. This source structure is recorded explicitly in each JSON entry. It does not imply that one non-English locale is a source for another.
 
 The selected 27 additions have concise concept definitions and context notes. They remain marked `transcribed-not-independently-reviewed`: exact extraction and complete locale coverage do not replace independent statistical and linguistic review. Similar-looking keys are retained as separate source phrases until their result contexts establish whether they are true synonyms or distinct reporting labels.
+
+A further 29 entries cover commonly reported statistical tests and procedures, including t tests, variance-homogeneity tests, rank-based tests, normality tests, contingency-table tests, correlation tests, ROC comparisons, and time-series stationarity/diagnostic tests. Each has a concise definition and domain context. Their translations are exact values from the seven locale `terms` maps; all remain marked unreviewed independently. Definitions summarize the statistical purpose and should be checked before any translation is promoted to a preferred term.
+
 
 A further 19 entries come from property labels whose English locale value is not explicitly present in `locale.ts`; English therefore falls back to the property key itself. Their seven non-English values are copied from the matching key in each locale dictionary. These include time points, strata, seasonal/trend components, MDS stress, confidence bands, lags, proportions, series, periods, deviations, remainders, coordinate points, model errors, iterations, and model terms. Context notes identify the relevant result families. The Japanese locale's `phase` label currently says 「段階」 although the API context is spectral phase; the glossary records 「位相」 as a candidate without changing runtime text.
 
