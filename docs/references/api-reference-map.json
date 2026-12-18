@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 545,
-    "needsMethodReview": 288,
+    "linked": 560,
+    "needsMethodReview": 273,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4631,9 +4631,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/bland-altman-regression.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bland1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Regression-based assessment of proportional bias and agreement limits"
+        }
+      ],
+      "evidence": [
+        "src/htest/blandAltmanMore.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.bland-altman-repeated",
@@ -4641,9 +4649,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/bland-altman-repeated.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bland1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Agreement limits for repeated measurements with within- and between-subject variation"
+        },
+        {
+          "id": "bland_altman2007",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Agreement analysis for multiple observations per individual, including changing and constant underlying quantities"
+        }
+      ],
+      "evidence": [
+        "src/htest/blandAltmanMore.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.bland-altman",
@@ -4721,9 +4742,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ci-auc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "delong1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nonparametric variance and confidence interval for empirical AUC"
+        }
+      ],
+      "evidence": [
+        "src/htest/rocTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ci-coords",
@@ -4863,9 +4892,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cov-roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "delong1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Covariance between correlated ROC AUC estimates"
+        },
+        {
+          "id": "obuchowski1997",
+          "role": "theoretical-background",
+          "appliesTo": "Covariance and inference for partial ROC areas"
+        }
+      ],
+      "evidence": [
+        "src/htest/rocVar.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cox-equality",
@@ -6352,9 +6394,42 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/mcreg.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "deming1943",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Errors-in-variables Deming regression"
+        },
+        {
+          "id": "passing1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nonparametric Passing–Bablok regression for method comparison"
+        },
+        {
+          "id": "linnet1990",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Weighted errors-in-variables regression under proportional measurement errors"
+        },
+        {
+          "id": "linnet1993",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Comparative evaluation of OLS, WLS, Deming and rank procedures for method comparison"
+        },
+        {
+          "id": "efron_tibshirani1993_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Bootstrap confidence intervals and resampling for regression estimates"
+        },
+        {
+          "id": "strike1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "Analytical standard errors and method-comparison regression in laboratory medicine"
+        }
+      ],
+      "evidence": [
+        "src/htest/mcreg.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.meta-subgroup",
@@ -7283,9 +7358,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-roc-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "obuchowski_lieber_wians2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "ROC comparison study design, sample-size and power considerations"
+        }
+      ],
+      "evidence": [
+        "src/htest/rocVar.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-stratify",
@@ -7906,9 +7989,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/roc-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "delong1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "DeLong test for comparing correlated ROC AUCs"
+        },
+        {
+          "id": "robin2011",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Paired ROC comparison and pROC implementation conventions"
+        },
+        {
+          "id": "sun_xu2014",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fast DeLong covariance computation using mid-rank placements"
+        }
+      ],
+      "evidence": [
+        "src/htest/rocTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.roc",
@@ -7970,9 +8071,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/se-sp-ppvnpv.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blanche2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Time-dependent sensitivity, specificity, PPV and NPV under censoring"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.selection-design",
@@ -8233,9 +8342,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/survival-roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "heagerty2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kaplan–Meier and nearest-neighbor estimators of time-dependent ROC curves for censored survival data"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.survreg-predict",
@@ -8353,9 +8470,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/time-roc-auc-curve.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blanche2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Time-dependent AUC curve derived from the IPCW ROC estimator"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.time-roc-auc-diff",
@@ -8363,9 +8488,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/time-roc-auc-diff.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blanche2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Difference of time-dependent AUC curves and iid-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.time-roc-compare",
@@ -8373,9 +8506,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/time-roc-compare.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blanche2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Comparison of time-dependent ROC curves under censoring"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.time-roc-confint",
@@ -8383,9 +8524,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/time-roc-confint.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blanche2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pointwise confidence intervals from iid representations for time-dependent ROC/AUC"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.time-roc",
@@ -8393,9 +8542,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/time-roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blanche2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Inverse-probability-of-censoring-weighted time-dependent ROC estimator and iid inference"
+        },
+        {
+          "id": "heagerty2000",
+          "role": "theoretical-background",
+          "appliesTo": "Time-dependent ROC(t) curves for censored survival data"
+        }
+      ],
+      "evidence": [
+        "src/htest/timeROC.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.timepoints",
@@ -8702,9 +8864,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/var-roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "delong1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nonparametric covariance estimation for correlated empirical AUCs"
+        },
+        {
+          "id": "obuchowski1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Variance estimation for partial AUC and ROC summaries"
+        }
+      ],
+      "evidence": [
+        "src/htest/rocVar.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.var-test",
