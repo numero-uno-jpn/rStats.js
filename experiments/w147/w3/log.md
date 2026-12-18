@@ -201,3 +201,14 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   6, 6, 8: 1.155 no; 10, 10, 13: 1.140 no; 10, 10, 14: 1.183 yes; 6, 6, 7 at 1.5 yes). Tried as one rule: the SE
   ratio alone, the coefficient of variation of the SEs, its product with that of the sizes: none fits all. Left as
   UNRESOLVED (d), the reason rewritten with these facts; rStats.js gives no such warning.
+
+## cicoords-1: replicates lacking a class (2026-12-18)
+
+- The case (59): 4 controls and 2 cases near 1e-292, 200 non-stratified replicates, specificity at two thresholds;
+  ours 0.698 (with "NA value(s) ... ignored"), R 0.669 silently. A scratch replaying our draws: dropping the replicates
+  lacking a class gives ours; keeping those without cases with the specificity of their controls gives R's to the
+  last digit.
+- 15-cicoords-oneclass.R: pROC keeps replicates without cases (every coordinate computed, NaN ones left out quietly)
+  and stops on a replicate without controls ("missing value where TRUE/FALSE needed", sort_roc). rStats.js's
+  replicates stay ROC curves of both classes: D1516 (design-choice); the KNOWN replays the draws and checks R's
+  limits (specificity/sensitivity only; the other coordinates' one-class formulas are not checked).

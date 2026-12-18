@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (128)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (401)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
-- [意図的な違い](#design-choice) (634)
+- [意図的な違い](#design-choice) (635)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (31)
@@ -1468,6 +1468,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1464 | 1.44.3 | 予測変数に欠測値がある 1 つの応答の 2 つの曲線の `powerRocTest(roc1, roc2)` | は、`rocTest` や `covRoc` と同じく対にした曲線 (どちらの予測変数も欠けていない観測で作り直したもの) の分散・共分散・大きさを使います (1.44.3。それより前は分散が与えた曲線のもの、共分散が対にした曲線のものでした)。pROC の `power.roc.test` は曲線をそのまま取ります:完全な症例での値が rStats.js の 0.03166 のところ、検出力 0.0351 です (共分散は D1352 も参照)。experiments/review1443-tests4-fix1.R (1.44.3)。 | R: pROC |
 | D1474 | 1.44.6 | powerFree1wayTest の n は正の整数 | : R の `power.free1way.test` は `n = 10.5` を受け、10 と 11 の間の検出力を返します(`delta = 0.5` で 0.1000)。そのときの既定の `prob` は 1 / 10.5 の 10 区分で、和が 1 になりません。rStats.js は止まります("powerFree1wayTest: 'n' must be a positive integer"、`rfree1way` と同じ)。以前は配列の長さの誤りで失敗していました(experiments/posnan1446/probe2.out)。n = NA はどちらもエラーです。 | R: R 本体 |
 | D1477 | 1.45.0 | R が無視し rStats.js が検査する引数 | : オブジェクトでない `contrasts` (文字列や配列) は、式をとるどのモデル(`lm`・`glm`・`multinom`・`polr` など) でもエラーです。R の lm と multinom は "non-list contrasts argument ignored" と警告して無視し、polr は失敗します ("variable lengths differ")。rStats.js は文字列の文字を変数名として読んでいました。`powerRocTest`の未知の `focus` はどの形でもエラーです。pROC は部分 AUC を計算しないところでは無視します(`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` は 0.98785; experiments/cs145-lib/p3-tests-power.txt、p4-models-numerics-ts.txt)。 | 一般化線形モデル, 線形モデルと分散分析, 回帰; R: MASS, nnet, pROC |
+| D1516 | 1.47.0 | 一方の群を欠く複製のある ci.coords の層別しないブートストラップ | (`ciCoords` の `bootStratified: false`; 1.47.0): pROC はケースのない複製を残し、対照が決める座標 (specificity・tn・fp。ほかは NaN で、分位点から黙って除く) を使います。対照のない複製では止まります ("missing value where TRUE/FALSE needed")。rStats.js の複製は両方の群の ROC 曲線で、どちらかを欠く複製は警告 "NA value(s) produced during bootstrap were ignored." とともに除きます。小さな標本では限界が異なります (6 個の値で 0.698、pROC は 0.669)。experiments/w147/w3/15-cicoords-oneclass.R。 | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 

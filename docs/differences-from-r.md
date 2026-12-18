@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (128)
 - [Where R fails and rStats.js returns a value](#r-fails) (401)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
-- [Deliberate differences](#design-choice) (634)
+- [Deliberate differences](#design-choice) (635)
 - [Behaviour matched to R](#matched) (60)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (31)
@@ -1467,6 +1467,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1464 | 1.44.3 | `powerRocTest(roc1, roc2)` of two curves of one response with a missing predictor value | uses the variances, the covariance and the sizes of the curves paired as `rocTest` and `covRoc` pair them: rebuilt on the observations where neither predictor is missing (1.44.3; before, the variances were of the curves as given and the covariance of the paired ones). pROC's `power.roc.test` takes the curves as they are: power 0.0351 where its value on the complete cases is rStats.js's 0.03166 (see also D1352 for the covariance). experiments/review1443-tests4-fix1.R (1.44.3). | R: pROC |
 | D1474 | 1.44.6 | powerFree1wayTest's n must be a positive whole number | : R's `power.free1way.test` takes `n = 10.5` and gives a power between those of 10 and 11 (0.1000 for `delta = 0.5`), its default `prob` then 10 classes of 1 / 10.5 that do not sum to 1; rStats.js stops ("powerFree1wayTest: 'n' must be a positive integer", as `rfree1way`). It failed with an invalid array length before (experiments/posnan1446/probe2.out). n = NA is an error in both. | R: base R |
 | D1477 | 1.45.0 | Arguments R ignores that rStats.js checks | : `contrasts` that is not an object (a string or an array) is an error in every model with a formula (`lm`, `glm`, `multinom`, `polr`, ...): R's lm and multinom ignore it with the warning "non-list contrasts argument ignored" and polr fails ("variable lengths differ"); rStats.js read the characters of a string as variable names. An unknown `focus` of `powerRocTest` is an error in every form: pROC ignores it where no partial AUC is computed (`power.roc.test(auc = 0.8, ncontrols = 30, ncases = 25, focus = "bad")` is 0.98785; experiments/cs145-lib/p3-tests-power.txt, p4-models-numerics-ts.txt). | Generalized linear models, Linear models and ANOVA, Regression; R: MASS, nnet, pROC |
+| D1516 | 1.47.0 | ci.coords' non-stratified bootstrap with a replicate lacking a class | (`ciCoords` with `bootStratified: false`; 1.47.0): pROC keeps a replicate without cases, with the coordinates the controls define (specificity, tn, fp; the others NaN and left out of the quantiles silently), and stops ("missing value where TRUE/FALSE needed") on a replicate without controls. rStats.js's replicates are ROC curves of both classes: a replicate lacking either is left out, with the warning "NA value(s) produced during bootstrap were ignored.". On small samples the limits differ (6 values: 0.698 for pROC's 0.669). experiments/w147/w3/15-cicoords-oneclass.R. | R: pROC |
 
 <a id="design-choice-multiple-comparisons"></a>
 
