@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 683,
-    "needsMethodReview": 150,
+    "linked": 686,
+    "needsMethodReview": 147,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -5628,9 +5628,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epsilon-squared.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kelley1935",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kelley's epsilon-squared estimator for a simple fixed-effects one-way ANOVA in the non-partial form (partial=false or a single effect); not the partial or repeated-measures extensions"
+        }
+      ],
+      "evidence": [
+        "src/htest/effectSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.es-h",
@@ -8007,9 +8015,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/omega.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schmid_leiman1957",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Schmid–Leiman transformation of an oblique factor solution into general and group-factor loadings"
+        },
+        {
+          "id": "mcdonald1999_book",
+          "role": "theoretical-background",
+          "appliesTo": "McDonald's omega hierarchical and total reliability coefficients derived from a hierarchical factor model"
+        },
+        {
+          "id": "revelle_zinbarg2009",
+          "role": "theoretical-background",
+          "appliesTo": "Interpretation and distinction between omega total and omega hierarchical reliability coefficients"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/omega.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.oneway-test",
@@ -9382,9 +9408,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/sf-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shapiro_francia1972",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Shapiro–Francia W' statistic based on expected normal order statistics and the squared correlation with ordered observations"
+        },
+        {
+          "id": "royston1993",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Log(1−W') normal approximation and p-value coefficients for sample sizes 5–5000"
+        }
+      ],
+      "evidence": [
+        "src/htest/normalityTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.shirley-williams-test",

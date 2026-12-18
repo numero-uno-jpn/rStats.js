@@ -8556,3 +8556,95 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/4023479/"
     note_ja: |
       <p>二つの率の差・比・オッズ比を比較するための制約付き推定と score chi-square 法を論じた原著。オッズ比の score 統計量は Cornfield の非層別 2×2 表の効率的 score に基づく。src/htest/core/twoProportions.ts と src/htest/twoByTwo.ts の method="score" に直接対応する。</p>
+
+  kelley1935:
+    type: article
+    authors: [Kelley TL]
+    year: 1935
+    title: "An Unbiased Correlation Ratio Measure"
+    journal: "Proceedings of the National Academy of Sciences of the United States of America"
+    volume: 21
+    issue: 9
+    pages: "554-559"
+    doi: "10.1073/pnas.21.9.554"
+    pmid: 16577689
+    links:
+      DOI: "https://doi.org/10.1073/pnas.21.9.554"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16577689/"
+    note_ja: |
+      <p>相関比のバイアスを補正する推定量を導いた原著。単純な固定効果一元配置 ANOVA における epsilon-squared の式の原典であり、src/htest/effectSize.ts の非 partial 形式 (partial=false、単一効果) に対応する。partial および反復測定デザインへの拡張までを原著に帰属させない。</p>
+
+  mcdonald1999_book:
+    type: book
+    authors: [McDonald RP]
+    year: 1999
+    title: "Test Theory: A Unified Treatment"
+    publisher: "Lawrence Erlbaum Associates"
+    isbn: "0-8058-3075-8"
+    links:
+      Routledge: "https://www.routledge.com/Test-Theory-A-Unified-Treatment-1st-Edition/McDonald/p/book/9781410601087"
+      Google Books: "https://books.google.com/books?id=BF-ymAEACAAJ"
+    note_ja: |
+      <p>心理測定・テスト理論の専門書。因子モデルに基づく信頼性係数、とくに McDonald's omega の理論的背景として参照する。src/descriptive/omega.ts の omegaH・omegaTot の定義と解釈に対応する。</p>
+
+  revelle_zinbarg2009:
+    type: article
+    authors: [Revelle W, Zinbarg RE]
+    year: 2009
+    title: "Coefficients Alpha, Beta, Omega, and the glb: Comments on Sijtsma"
+    journal: "Psychometrika"
+    volume: 74
+    issue: 1
+    pages: "145-154"
+    doi: "10.1007/s11336-008-9102-z"
+    links:
+      DOI: "https://doi.org/10.1007/s11336-008-9102-z"
+    note_ja: |
+      <p>α、β、ω、greatest lower bound の関係を論じ、ω total と ω hierarchical の解釈を整理した論文。src/descriptive/omega.ts が返す omegaTot と omegaH の信頼性解釈に対応する。</p>
+
+  royston1993:
+    type: article
+    authors: [Royston P]
+    year: 1993
+    title: "A pocket-calculator algorithm for the Shapiro-Francia test for non-normality: An application to medicine"
+    journal: "Statistics in Medicine"
+    volume: 12
+    issue: 2
+    pages: "181-184"
+    doi: "10.1002/sim.4780120209"
+    pmid: 8446812
+    links:
+      DOI: "https://doi.org/10.1002/sim.4780120209"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/8446812/"
+    note_ja: |
+      <p>Shapiro–Francia W' 統計量の実用的な計算と p 値近似を提示した論文。src/htest/normalityTests.ts の sfTest が用いる log(1−W') の正規近似パラメータと p 値計算に直接対応する。</p>
+
+  schmid_leiman1957:
+    type: article
+    authors: [Schmid J, Leiman JM]
+    year: 1957
+    title: "The Development of Hierarchical Factor Solutions"
+    journal: "Psychometrika"
+    volume: 22
+    issue: 1
+    pages: "53-61"
+    doi: "10.1007/BF02289209"
+    links:
+      DOI: "https://doi.org/10.1007/BF02289209"
+    note_ja: |
+      <p>斜交因子解を階層構造を明示する直交解へ変換する Schmid–Leiman 変換の原著。src/descriptive/omega.ts の一般因子・群因子負荷量を構成する変換手順に直接対応する。</p>
+
+  shapiro_francia1972:
+    type: article
+    authors: [Shapiro SS, Francia RS]
+    year: 1972
+    title: "An Approximate Analysis of Variance Test for Normality"
+    journal: "Journal of the American Statistical Association"
+    volume: 67
+    issue: 337
+    pages: "215-216"
+    doi: "10.1080/01621459.1972.10481232"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1972.10481232"
+    note_ja: |
+      <p>Shapiro–Francia W' 正規性検定を提案した原著。正規順序統計量の期待値に基づく係数と、順序標本との相関を用いる統計量の理論的根拠。src/htest/normalityTests.ts の sfTest に直接対応する。</p>

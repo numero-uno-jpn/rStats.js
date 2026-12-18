@@ -56,14 +56,14 @@ At the audited 1.46.0 snapshot:
 
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
-| `linked` | 683 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 150 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `linked` | 686 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
+| `needs-method-review` | 147 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
 | `not-statistical-method` | 90 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 683 linked functions carry 1,344 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 150 pending functions are not claimed to lack literature.
+The 686 linked functions carry 1,350 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 147 pending functions are not claimed to lack literature.
 
-The YAML source contains **531 unique record IDs** (152 imported plus 379 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 531 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,344 API-map links resolve. The index has 428 records with API backlinks, 409 DOI identifiers, 87 PMID identifiers and 63 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **537 unique record IDs** (152 imported plus 385 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 537 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,350 API-map links resolve. The index has 434 records with API backlinks, 414 DOI identifiers, 89 PMID identifiers and 64 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -99,7 +99,7 @@ The following grouped list shows representative sources added for public source 
 - **Causal inference and weighting:** `imai_keele_tingley2010`, `imai_ratkovic2014`, `graham_pinto_egel2012`, `hainmueller2012`, `li_morgan_zaslavsky2018`.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **531 records: 152 imported records and 379 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **537 records: 152 imported records and 385 rStats.js-specific additions**.
 
 
 The descriptive-statistics pass has now verified two additional function-level relationships: `ecdf` links to Donsker (1952) for empirical-process asymptotics, and `cv` links to Sokal & Braumann (1980) for the finite-sample expectation expansion underlying its small-sample adjustment. The latter is deliberately described as theoretical background; the map does not label the implementation's `unbiased` option as an exact unbiased estimator. The core summary functions `mean`, `variance`, `sd`, `median`, `geometricMean`, `modes`, `meanAD`, `weightedMean`, and `scale` are linked to the specific descriptive-statistics sections of Sokal & Rohlf (1995); `rank` is linked to Conover (1999), with implementation-specific tie-ordering options explicitly excluded from the citation scope.
@@ -115,6 +115,8 @@ The margin-based epiR comparison pass now maps `epiSsequb` to Dunnett & Gent (19
 The hypothesis-test audit also linked `poissonTest` to Garwood (1936) for exact one-sample Poisson limits, Przyborowski & Wilenski (1940) for the conditional two-Poisson test, and Clopper & Pearson (1934) for the two-sample conditional interval. `pairwisePropTest` is linked to Agresti (2012) for the pairwise two-proportion Pearson tests; its adjustment procedures remain cross-referenced through `pAdjust`.
 
 The 2 x 2 odds-ratio API now has option-scoped sources: Agresti (2012) for the Wald/log-Wald and Pearson background, Fisher (1935) for the conditional exact p-value, Fay (2010) for mid-p inference, and Miettinen & Nurminen (1985) for the constrained-score interval. The map explicitly avoids attributing the score method to Fisher or the mid-p interval to the original Fisher paper.
+
+The next verified hypothesis-test methods are Shapiro–Francia normality (`sfTest` → Shapiro & Francia 1972 for W' and Royston 1993 for its p-value approximation), and ANOVA epsilon-squared (`epsilonSquared` → Kelley 1935 for the plain one-way estimator only). McDonald's omega (`omega`) is mapped to McDonald (1999), Schmid & Leiman (1957), and Revelle & Zinbarg (2009), separating the hierarchical transformation from coefficient definitions and interpretation.
 
 ## Explicit coverage gaps and next references to verify
 

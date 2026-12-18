@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 531,
-    "withDOI": 409,
-    "withPMID": 87,
+    "records": 537,
+    "withDOI": 414,
+    "withPMID": 89,
     "withISBN": 63,
-    "withJapaneseNotes": 531,
-    "linkedToApi": 428
+    "withJapaneseNotes": 537,
+    "linkedToApi": 434
   },
   "records": [
     {
@@ -11118,6 +11118,49 @@
       "sourceFiles": []
     },
     {
+      "id": "kelley1935",
+      "citationKey": "kelley1935",
+      "type": "article",
+      "title": "An Unbiased Correlation Ratio Measure",
+      "authors": [
+        "Kelley TL"
+      ],
+      "year": 1935,
+      "publication": {
+        "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+        "volume": 21,
+        "issue": 9,
+        "pages": "554-559"
+      },
+      "identifiers": {
+        "DOI": "10.1073/pnas.21.9.554",
+        "PMID": "16577689"
+      },
+      "canonicalDOI": "https://doi.org/10.1073/pnas.21.9.554",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16577689/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1073/pnas.21.9.554"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16577689/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>相関比のバイアスを補正する推定量を導いた原著。単純な固定効果一元配置 ANOVA における epsilon-squared の式の原典であり、src/htest/effectSize.ts の非 partial 形式 (partial=false、単一効果) に対応する。partial および反復測定デザインへの拡張までを原著に帰属させない。</p>",
+      "apiFunctions": [
+        "epsilonSquared"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/effectSize.ts"
+      ]
+    },
+    {
       "id": "kendall_babington_smith1939",
       "citationKey": "kendall_babington_smith1939",
       "type": "article",
@@ -13802,6 +13845,40 @@
       ]
     },
     {
+      "id": "mcdonald1999_book",
+      "citationKey": "mcdonald1999_book",
+      "type": "book",
+      "title": "Test Theory: A Unified Treatment",
+      "authors": [
+        "McDonald RP"
+      ],
+      "year": 1999,
+      "publication": {
+        "publisher": "Lawrence Erlbaum Associates"
+      },
+      "links": [
+        {
+          "label": "Routledge",
+          "url": "https://www.routledge.com/Test-Theory-A-Unified-Treatment-1st-Edition/McDonald/p/book/9781410601087"
+        },
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=BF-ymAEACAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>心理測定・テスト理論の専門書。因子モデルに基づく信頼性係数、とくに McDonald's omega の理論的背景として参照する。src/descriptive/omega.ts の omegaH・omegaTot の定義と解釈に対応する。</p>",
+      "apiFunctions": [
+        "omega"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/omega.ts"
+      ]
+    },
+    {
       "id": "mcgraw_wong1996",
       "citationKey": "mcgraw_wong1996",
       "type": "article",
@@ -16043,6 +16120,44 @@
       ]
     },
     {
+      "id": "revelle_zinbarg2009",
+      "citationKey": "revelle_zinbarg2009",
+      "type": "article",
+      "title": "Coefficients Alpha, Beta, Omega, and the glb: Comments on Sijtsma",
+      "authors": [
+        "Revelle W",
+        "Zinbarg RE"
+      ],
+      "year": 2009,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 74,
+        "issue": 1,
+        "pages": "145-154"
+      },
+      "identifiers": {
+        "DOI": "10.1007/s11336-008-9102-z"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/s11336-008-9102-z",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/s11336-008-9102-z"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>α、β、ω、greatest lower bound の関係を論じ、ω total と ω hierarchical の解釈を整理した論文。src/descriptive/omega.ts が返す omegaTot と omegaH の信頼性解釈に対応する。</p>",
+      "apiFunctions": [
+        "omega"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/omega.ts"
+      ]
+    },
+    {
       "id": "richardson1911",
       "citationKey": "richardson1911",
       "type": "article",
@@ -16619,6 +16734,49 @@
       ]
     },
     {
+      "id": "royston1993",
+      "citationKey": "royston1993",
+      "type": "article",
+      "title": "A pocket-calculator algorithm for the Shapiro-Francia test for non-normality: An application to medicine",
+      "authors": [
+        "Royston P"
+      ],
+      "year": 1993,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 12,
+        "issue": 2,
+        "pages": "181-184"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4780120209",
+        "PMID": "8446812"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4780120209",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/8446812/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4780120209"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8446812/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Shapiro–Francia W' 統計量の実用的な計算と p 値近似を提示した論文。src/htest/normalityTests.ts の sfTest が用いる log(1−W') の正規近似パラメータと p 値計算に直接対応。</p>",
+      "apiFunctions": [
+        "sfTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/normalityTests.ts"
+      ]
+    },
+    {
       "id": "royston1995",
       "citationKey": "royston1995",
       "type": "article",
@@ -17022,6 +17180,44 @@
       ],
       "sourceFiles": [
         "src/htest/scheffe.ts"
+      ]
+    },
+    {
+      "id": "schmid_leiman1957",
+      "citationKey": "schmid_leiman1957",
+      "type": "article",
+      "title": "The Development of Hierarchical Factor Solutions",
+      "authors": [
+        "Schmid J",
+        "Leiman JM"
+      ],
+      "year": 1957,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 22,
+        "issue": 1,
+        "pages": "53-61"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02289209"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02289209",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02289209"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>斜交因子解を階層構造を明示する直交解へ変換する Schmid–Leiman 変換の原著。src/descriptive/omega.ts の一般因子・群因子負荷量を構成する変換手順に直接対応。</p>",
+      "apiFunctions": [
+        "omega"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/omega.ts"
       ]
     },
     {
@@ -17497,6 +17693,44 @@
       ],
       "sourceFiles": [
         "src/optim/optim.ts"
+      ]
+    },
+    {
+      "id": "shapiro_francia1972",
+      "citationKey": "shapiro_francia1972",
+      "type": "article",
+      "title": "An Approximate Analysis of Variance Test for Normality",
+      "authors": [
+        "Shapiro SS",
+        "Francia RS"
+      ],
+      "year": 1972,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 67,
+        "issue": 337,
+        "pages": "215-216"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1972.10481232"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1972.10481232",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1972.10481232"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Shapiro–Francia W' 正規性検定を提案した原著。正規順序統計量の期待値に基づく係数と、順序標本との相関を用いる統計量の理論的根拠。src/htest/normalityTests.ts の sfTest に直接対応する。</p>",
+      "apiFunctions": [
+        "sfTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/normalityTests.ts"
       ]
     },
     {
