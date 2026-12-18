@@ -13872,7 +13872,7 @@
         }
       ],
       "evidence": [
-        "src/special/log1mexp.ts"
+        "src/special/log1p.ts"
       ]
     },
     {
@@ -13895,7 +13895,7 @@
         }
       ],
       "evidence": [
-        "src/special/log1pexp.ts"
+        "src/special/log1p.ts"
       ]
     },
     {
