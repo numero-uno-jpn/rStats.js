@@ -129,7 +129,7 @@ The repository also has `FormatLocale.terms`, separate from the `labels` map:
 - Each of the seven non-English locale files contains translations under the same English keys.
 - Current inventory: `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md` records all 241 English keys and confirms that the seven non-English dictionaries have identical key sets.
 - When adding one of these terms, copy the exact value independently from all seven locale files. Record the exact English key and all seven source paths in `source.translationKey` / `source.translationPaths`. Do not designate `ja.ts` as a master source.
-- The current glossary contains 159 primary `terms` concepts and 67 `labels` concepts (226 total), with 49 exact source variants attached to existing concepts. Of the 241 `FormatLocale.terms` keys, 208 are represented and 33 remain unselected. The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
+- The current glossary contains 160 primary `terms` concepts and 67 `labels` concepts (227 total), with 49 exact source variants attached to existing concepts. Of the 241 `FormatLocale.terms` keys, 209 are represented and 32 remain unselected. The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
 - Keep exact transcription distinct from linguistic/statistical review. In particular, do not merge near-synonymous keys such as `mean difference` and `difference in means` solely because their translations are similar.
 
 
