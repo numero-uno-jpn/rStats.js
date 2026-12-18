@@ -2468,8 +2468,7 @@ references:
       <p>非計量多次元尺度法とストレス値 (Stress-1) の原典。ストレス値による適合度の
       慣用基準 (0.20=poor, 0.10=fair, 0.05=good, 0.025=excellent, 0.00=perfect) の出典。</p>
 
-  venables2002_book:
-    type: book
+
     authors: [Venables WN, Ripley BD]
     year: 2002
     title: "Modern Applied Statistics with S"
@@ -7169,6 +7168,21 @@ references:
     isbn: "978-0-387-95457-8"
     links:
       DOI: "https://doi.org/10.1007/978-0-387-21706-2"
+      Springer: "https://link.springer.com/book/10.1007/978-0-387-21706-2"
+      MASS 4 manual: "https://www.stats.ox.ac.uk/pub/MASS4/"
+    note_ja: |
+      <p>R/S における時系列スペクトル解析、回帰、統計計算の実装と使用例をまとめた第4版。src/timeseries/spectrum.ts の互換仕様に加え、MASS の glm.nb と theta.ml / theta.md / theta.mm、nnet の multinom などの実装系譜・使用法を確認する資料。負の二項回帰の理論は Lawless (1987) と Cameron & Trivedi (1986) を併記する。</p>
+
+    authors: [Venables WN, Ripley BD]
+    year: 2002
+    title: "Modern Applied Statistics with S"
+    edition: 4
+    publisher: "Springer"
+    series: "Statistics and Computing"
+    doi: "10.1007/978-0-387-21706-2"
+    isbn: "978-0-387-95457-8"
+    links:
+      DOI: "https://doi.org/10.1007/978-0-387-21706-2"
     note_ja: |
       <p>R/S における時系列スペクトル解析、回帰、統計計算の実装と使用例をまとめた教科書。src/timeseries/spectrum.ts の互換仕様と実装背景。</p>
 
@@ -9350,3 +9364,166 @@ references:
       R release stats reference: "https://cran.r-project.org/doc/manuals/r-release/packages/stats/refman/stats.html"
     note_ja: |
       <p>R stats の cov.wt の公式リファレンス。正規化重み、weighted mean、method = "unbiased" の 1 − Σw² による補正、method = "ML" のスケーリングを定義する。src/multivariate/princomp.ts の covWt はこの仕様に対応する。独立した理論論文ではなく、実装互換性を確認するための公式ソフトウェアマニュアル。</p>
+
+  # ─── Bradley–Terry・準分散・対数線形・負の二項回帰 ──────────
+
+  bradley_terry1952:
+    type: article
+    authors: [Bradley RA, Terry ME]
+    year: 1952
+    title: "Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons"
+    journal: "Biometrika"
+    volume: 39
+    issue: "3-4"
+    pages: "324-345"
+    doi: "10.1093/biomet/39.3-4.324"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/39.3-4.324"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/39/3-4/324/326091"
+    note_ja: |
+      <p>不完全ブロック計画のペア比較から、勝敗確率を能力パラメータの差のロジットで表す Bradley–Terry モデルを導入する。src/models/bradleyterry.ts の btm の基本モデル（link^-1(lambda_i − lambda_j)）の原著。</p>
+
+  turner_firth2012:
+    type: article
+    authors: [Turner H, Firth D]
+    year: 2012
+    title: "Bradley-Terry Models in R: The BradleyTerry2 Package"
+    journal: "Journal of Statistical Software"
+    volume: 48
+    issue: 9
+    pages: "1-21"
+    doi: "10.18637/jss.v048.i09"
+    links:
+      DOI: "https://doi.org/10.18637/jss.v048.i09"
+      Journal: "https://www.jstatsoft.org/article/view/v048i09"
+      PDF: "https://www.jstatsoft.org/index.php/jss/article/view/v048i09/v48i09.pdf"
+    note_ja: |
+      <p>BradleyTerry2 パッケージのモデル指定と推定を説明し、共変量・home advantage・contest-specific effects、ランダム効果に対する penalized quasi-likelihood、bias-reduced maximum likelihood を扱う。src/models/bradleyterry.ts の btm / btAbilities の実装系譜とオプション範囲の出典。</p>
+
+  breslow_clayton1993:
+    type: article
+    authors: [Breslow NE, Clayton DG]
+    year: 1993
+    title: "Approximate Inference in Generalized Linear Mixed Models"
+    journal: "Journal of the American Statistical Association"
+    volume: 88
+    issue: 421
+    pages: "9-25"
+    doi: "10.1080/01621459.1993.10594284"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1993.10594284"
+      Publisher: "https://www.tandfonline.com/doi/full/10.1080/01621459.1993.10594284"
+    note_ja: |
+      <p>一般化線形混合モデルにおけるランダム効果の近似推論を定式化し、penalized quasi-likelihood (PQL) を導く。src/models/bradleyterry.ts の Bradley–Terry モデルでランダム効果を指定した場合の PQL 推定の方法論的出典。</p>
+
+  firth2003:
+    type: article
+    authors: [Firth D]
+    year: 2003
+    title: "Overcoming the Reference Category Problem in the Presentation of Statistical Models"
+    journal: "Sociological Methodology"
+    volume: 33
+    issue: 1
+    pages: "1-18"
+    doi: "10.1111/j.0081-1750.2003.t01-1-00125.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.0081-1750.2003.t01-1-00125.x"
+      Publisher: "https://journals.sagepub.com/doi/10.1111/j.0081-1750.2003.t01-1-00125.x"
+      Repository: "https://wrap.warwick.ac.uk/id/eprint/63430/"
+    note_ja: |
+      <p>参照カテゴリに依存しないカテゴリ効果の表示方法として quasi-standard errors / quasi-variances を提案する。src/models/bradleyterry.ts の qvcalc が能力パラメータの全対比較分散を少数の quasi-variances で近似する方法の原著。</p>
+
+  firth_menezes2004:
+    type: article
+    authors: [Firth D, De Menezes RX]
+    year: 2004
+    title: "Quasi-variances"
+    journal: "Biometrika"
+    volume: 91
+    issue: 1
+    pages: "65-80"
+    doi: "10.1093/biomet/91.1.65"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/91.1.65"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/91/1/65/218766"
+      Repository: "https://wrap.warwick.ac.uk/id/eprint/63431/"
+    note_ja: |
+      <p>準分散の一般化、推定方法、近似誤差の上界と精度評価を詳述する。src/models/bradleyterry.ts の qvcalc と worstErrors が返す quasi-standard errors および全コントラストに対する相対誤差評価の直接的な根拠。</p>
+
+  haberman1972:
+    type: article
+    authors: [Haberman SJ]
+    year: 1972
+    title: "Log-Linear Fit for Contingency Tables"
+    journal: "Journal of the Royal Statistical Society. Series C (Applied Statistics)"
+    volume: 21
+    issue: 2
+    pages: "218-225"
+    doi: "10.2307/2346506"
+    links:
+      DOI: "https://doi.org/10.2307/2346506"
+      Publisher: "https://academic.oup.com/jrsssc/article/21/2/218/6882644"
+    note_ja: |
+      <p>分割表の階層対数線形モデルを iterative proportional fitting (IPF) で適合する方法を扱う。src/models/loglin.ts の loglin と loglm のモデル適合および周辺度数制約の出典。</p>
+
+  deming_stephan1940:
+    type: article
+    authors: [Deming WE, Stephan FF]
+    year: 1940
+    title: "On a Least Squares Adjustment of a Sampled Frequency Table When the Expected Marginal Totals Are Known"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 11
+    issue: 4
+    pages: "427-444"
+    doi: "10.1214/aoms/1177731829"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177731829"
+      Project Euclid: "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-11/issue-4/On-a-Least-Squares-Adjustment-of-a-Sampled-Frequency-Table-When-the/10.1214/aoms/1177731829.full"
+      JSTOR: "https://www.jstor.org/stable/2235722"
+    note_ja: |
+      <p>既知の周辺度数に合わせて標本分割表を調整する方法を提案し、周辺制約に対する反復比例調整（raking）の初期の方法論的背景を与える。src/models/loglin.ts の IPF と周辺度数への逐次調整の歴史的出典。対数線形モデルの一般的な適合は Haberman (1972) を併記する。</p>
+
+  bishop_fienberg_holland1975:
+    type: book
+    authors: [Bishop YMM, Fienberg SE, Holland PW]
+    year: 1975
+    title: "Discrete Multivariate Analysis: Theory and Practice"
+    publisher: "MIT Press"
+    isbn: "0262021137"
+    links:
+      MIT Press: "https://mitpress.mit.edu/9780262021135/discrete-multivariate-analysis/"
+      Springer reprint: "https://link.springer.com/book/10.1007/978-0-387-72806-3"
+    note_ja: |
+      <p>分割表の対数線形モデル、階層モデル、適合度、残差、モデル比較を体系的に扱う標準書。src/models/loglin.ts の loglm / loglmAnova / loglmResiduals のモデル構造と推論の背景。</p>
+
+  cameron_trivedi1986:
+    type: article
+    authors: [Cameron AC, Trivedi PK]
+    year: 1986
+    title: "Econometric Models Based on Count Data: Comparisons and Applications of Some Estimators and Tests"
+    journal: "Journal of Applied Econometrics"
+    volume: 1
+    issue: 1
+    pages: "29-53"
+    doi: "10.1002/jae.3950010104"
+    links:
+      DOI: "https://doi.org/10.1002/jae.3950010104"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/jae.3950010104"
+    note_ja: |
+      <p>Poisson・複合 Poisson・負の二項など計数データ回帰モデルの分布仮定、推定量と検定を比較する。src/models/glmNb.ts の Var(Y) = μ + μ²/θ という NB2 分散関数と負の二項回帰の位置付けの方法論的背景。</p>
+
+  lawless1987:
+    type: article
+    authors: [Lawless JF]
+    year: 1987
+    title: "Negative Binomial and Mixed Poisson Regression"
+    journal: "The Canadian Journal of Statistics"
+    volume: 15
+    issue: 3
+    pages: "209-225"
+    doi: "10.2307/3314912"
+    links:
+      DOI: "https://doi.org/10.2307/3314912"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.2307/3314912"
+    note_ja: |
+      <p>過分散を持つ計数データに対する負の二項回帰と混合 Poisson 回帰を扱い、推定と推論の効率・頑健性を比較する。src/models/glmNb.ts の θ 推定、負の二項回帰とモデル間尤度比検定の理論的出典。</p>
