@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 523,
-    "withDOI": 404,
-    "withPMID": 83,
-    "withISBN": 61,
-    "withJapaneseNotes": 523,
-    "linkedToApi": 419
+    "records": 526,
+    "withDOI": 405,
+    "withPMID": 84,
+    "withISBN": 63,
+    "withJapaneseNotes": 526,
+    "linkedToApi": 422
   },
   "records": [
     {
@@ -3184,6 +3184,42 @@
         "src/htest/tTest.ts",
         "src/htest/tostExtra.ts",
         "src/htest/trialSize.ts"
+      ]
+    },
+    {
+      "id": "chow_wang_shao2003_book",
+      "citationKey": "chow_wang_shao2003_book",
+      "type": "book",
+      "title": "Sample Size Calculations in Clinical Research",
+      "authors": [
+        "Chow SC",
+        "Wang H",
+        "Shao J"
+      ],
+      "year": 2003,
+      "publication": {
+        "publisher": "Chapman & Hall/CRC"
+      },
+      "identifiers": {
+        "ISBN": "9780203911341"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=CBh0D6bMFTIC"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>臨床研究の標本サイズ計算を体系化した専門書。第 3 章で平均値の比較、第 4 章で大標本比率検定、第 10 章で生物学的同等性を扱う。src/htest/sampleSize.ts の二群平均・二群比率の等価性／同等性設計に対する理論的背景として使用する。epiR 互換の具体的な近似式・丸め規則すべてをこの書籍に帰属させるものではない。</p>",
+      "apiFunctions": [
+        "epiSsequb",
+        "epiSsequc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts"
       ]
     },
     {
@@ -9322,6 +9358,51 @@
       "sourceFiles": []
     },
     {
+      "id": "humphry_cameron_gunn2004",
+      "citationKey": "humphry_cameron_gunn2004",
+      "type": "article",
+      "title": "A practical approach to calculate sample size for herd prevalence surveys",
+      "authors": [
+        "Humphry RW",
+        "Cameron A",
+        "Gunn GJ"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Preventive Veterinary Medicine",
+        "volume": 65,
+        "issue": "3-4",
+        "pages": "173-188"
+      },
+      "identifiers": {
+        "DOI": "10.1016/j.prevetmed.2004.07.003",
+        "PMID": "15488269"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/j.prevetmed.2004.07.003",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/15488269/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/j.prevetmed.2004.07.003"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15488269/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>感度・特異度が完全ではない診断検査を用いる herd prevalence 調査について、真の有病割合と見かけの有病割合を区別した標本サイズ式を提案する。src/htest/sampleSizeExtra.ts の epiSssimpleestb が用いる感度・特異度補正項の直接の根拠。</p>",
+      "apiFunctions": [
+        "epiSssimpleestb"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
       "id": "huynh1976",
       "citationKey": "huynh1976",
       "type": "article",
@@ -12314,6 +12395,41 @@
       ],
       "sourceFiles": [
         "src/htest/leveneTest.ts"
+      ]
+    },
+    {
+      "id": "levy_lemeshow1999_book",
+      "citationKey": "levy_lemeshow1999_book",
+      "type": "book",
+      "title": "Sampling of Populations: Methods and Applications",
+      "authors": [
+        "Levy PS",
+        "Lemeshow S"
+      ],
+      "year": 1999,
+      "publication": {
+        "publisher": "Wiley-Interscience",
+        "edition": 3
+      },
+      "identifiers": {
+        "ISBN": "0-471-15575-6"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=7vcYAQAAIAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>単純無作為抽出を含む標本調査設計、母平均・母比率の推定、有限母集団補正を扱う標準的専門書。src/htest/sampleSizeExtra.ts の epiSssimpleestc における母平均推定の標本サイズ式と有限母集団補正の根拠。</p>",
+      "apiFunctions": [
+        "epiSssimpleestc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSizeExtra.ts"
       ]
     },
     {

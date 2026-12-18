@@ -8434,3 +8434,45 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/10694729/"
     note_ja: |
       <p>Cox 比例ハザードモデルで予後因子を評価する研究の標本サイズ・検出力式を提示した原著。相関する共変量を調整する場合の効果、および二つの二値共変量の交互作用を検出するための近似式を導く。src/htest/sampleSizeExtra.ts の powerEpiInt・ssizeEpiInt に直接対応。</p>
+
+  chow_wang_shao2003_book:
+    type: book
+    authors: [Chow SC, Wang H, Shao J]
+    year: 2003
+    title: "Sample Size Calculations in Clinical Research"
+    publisher: "Chapman & Hall/CRC"
+    isbn: "9780203911341"
+    links:
+      Google Books: "https://books.google.com/books?id=CBh0D6bMFTIC"
+    note_ja: |
+      <p>臨床研究の標本サイズ計算を体系化した専門書。第 3 章で平均値の比較、第 4 章で大標本比率検定、第 10 章で生物学的同等性を扱う。src/htest/sampleSize.ts の二群平均・二群比率の等価性／同等性設計に対する理論的背景として使用する。epiR 互換の具体的な近似式・丸め規則すべてをこの書籍に帰属させるものではない。</p>
+
+  humphry_cameron_gunn2004:
+    type: article
+    authors: [Humphry RW, Cameron A, Gunn GJ]
+    year: 2004
+    title: "A practical approach to calculate sample size for herd prevalence surveys"
+    journal: "Preventive Veterinary Medicine"
+    volume: 65
+    issue: 3-4
+    pages: "173-188"
+    doi: "10.1016/j.prevetmed.2004.07.003"
+    pmid: 15488269
+    links:
+      DOI: "https://doi.org/10.1016/j.prevetmed.2004.07.003"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/15488269/"
+    note_ja: |
+      <p>感度・特異度が完全ではない診断検査を用いる herd prevalence 調査について、真の有病割合と見かけの有病割合を区別した標本サイズ式を提案する。src/htest/sampleSizeExtra.ts の epiSssimpleestb が用いる感度・特異度補正項の直接の根拠。</p>
+
+  levy_lemeshow1999_book:
+    type: book
+    authors: [Levy PS, Lemeshow S]
+    year: 1999
+    title: "Sampling of Populations: Methods and Applications"
+    edition: 3
+    publisher: "Wiley-Interscience"
+    isbn: "0-471-15575-6"
+    links:
+      Google Books: "https://books.google.com/books?id=7vcYAQAAIAAJ"
+    note_ja: |
+      <p>単純無作為抽出を含む標本調査設計、母平均・母比率の推定、有限母集団補正を扱う標準的専門書。src/htest/sampleSizeExtra.ts の epiSssimpleestc における母平均推定の標本サイズ式と有限母集団補正の根拠。</p>

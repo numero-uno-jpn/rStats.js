@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 672,
-    "needsMethodReview": 161,
+    "linked": 676,
+    "needsMethodReview": 157,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -5484,9 +5484,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-ssequb.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_wang_shao2003_book",
+          "role": "theoretical-background",
+          "appliesTo": "Large-sample two-group binary-outcome equality/equivalence design and sample-size framework; the epiR-compatible formula and power inversion are implementation-specific"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-ssequc",
@@ -5494,9 +5502,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-ssequc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_wang_shao2003_book",
+          "role": "theoretical-background",
+          "appliesTo": "Two-group mean equality/equivalence design and sample-size framework; the epiR-compatible formula and power inversion are implementation-specific"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-ssninfb",
@@ -5524,9 +5540,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-sssimpleestb.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "humphry_cameron_gunn2004",
+          "role": "theoretical-background",
+          "appliesTo": "Sample size for estimating herd prevalence with an imperfect diagnostic test, incorporating sensitivity and specificity into apparent prevalence and precision"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-sssimpleestc",
@@ -5534,9 +5558,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-sssimpleestc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "levy_lemeshow1999_book",
+          "role": "theoretical-background",
+          "appliesTo": "Sample size for estimating a population mean by simple random sampling, including the finite-population correction"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSizeExtra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-sssupb",
