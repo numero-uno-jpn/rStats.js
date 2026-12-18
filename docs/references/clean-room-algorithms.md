@@ -145,6 +145,21 @@ The following references were identified directly in rStats.js source comments a
 | Cubic smoothing splines | Reinsch (1967), `reinsch1967`; Green & Silverman (1994), `green_silverman1994_book`; Eilers & Marx (1996), `eilers_marx1996` | [src/smoothing/smoothSpline.ts](../../src/smoothing/smoothSpline.ts) |
 | B-spline bases, interpolation and periodic splines | de Boor (1978), `de_boor1978_book`; Hastie & Tibshirani (1990), `hastie_tibshirani1990_book`; Green & Silverman (1994), `green_silverman1994_book` | [src/models/splines.ts](../../src/models/splines.ts) |
 
+| Nelder–Mead / simplex optimization | Nelder & Mead (1965), `nelder_mead1965`; Nash (1990), `nash1990_book` | [src/optim/optim.ts](../../src/optim/optim.ts) |
+| BFGS variable-metric optimization | Broyden (1970), `broyden1970`; Fletcher (1970), `fletcher1970`; Goldfarb (1970), `goldfarb1970`; Shanno (1970), `shanno1970` | [src/optim/optim.ts](../../src/optim/optim.ts) |
+| Conjugate-gradient optimization | Fletcher & Reeves (1964), `fletcher_reeves1964`; Polak & Ribiere (1969), `polak_ribiere1969` | [src/optim/optim.ts](../../src/optim/optim.ts) |
+| L-BFGS-B bound-constrained optimization | Byrd et al. (1995), `byrd_lu_nocedal_zhu1995`; Zhu et al. (1997), `zhu_byrd_lu_nocedal1997` | [src/optim/lbfgsb.ts](../../src/optim/lbfgsb.ts) |
+| SANN simulated annealing | Bélisle (1992), `belisle1992` | [src/optim/optim.ts](../../src/optim/optim.ts) |
+| Newton-type nonlinear minimization | Dennis & Schnabel (1983), `dennis_schnabel1983_book` | [src/optim/nlm.ts](../../src/optim/nlm.ts) |
+| PORT trust-region reference semantics for nlminb | Gay (1983), `gay1983`; actual rStats.js engine is L-BFGS-B, not PORT | [src/optim/nlminb.ts](../../src/optim/nlminb.ts) |
+| Adaptive Gauss–Kronrod integration | QUADPACK (1983), `quadpack1983_book` | [src/integrate/quadpack.ts](../../src/integrate/quadpack.ts) |
+| Brent minimization and root finding | Brent (1973), `brent1973_book` | [src/numerics/integrate.ts](../../src/numerics/integrate.ts), [src/optim/localmin.ts](../../src/optim/localmin.ts) |
+| Richardson-extrapolated numerical derivatives | Richardson (1911), `richardson1911`; Bates & Watts (1988), `bates_watts1988_book` | [src/numerics/deriv.ts](../../src/numerics/deriv.ts) |
+| ODE Euler / Heun / Runge–Kutta integration | Butcher (2008), `butcher2008_book`; Hairer, Nørsett & Wanner (1993), `hairer_noersett_wanner1993_book` | [src/numerics/ode.ts](../../src/numerics/ode.ts) |
+| Polynomial roots by companion-matrix eigenvalues | Golub & Van Loan (2013), `golub_van_loan2013_book`; Jenkins & Traub (1970), `jenkins_traub1970` (R reference algorithm, not the rStats.js implementation) | [src/numerics/polyroot.ts](../../src/numerics/polyroot.ts) |
+| Monotone cubic interpolation | Hyman (1983), `hyman1983`; Fritsch & Carlson (1980), `fritsch_carlson1980` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
+| Barycentric Lagrange interpolation | Berrut & Trefethen (2004), `berrut_trefethen2004` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
 The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
