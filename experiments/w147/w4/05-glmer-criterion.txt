@@ -1,0 +1,22 @@
+case 95 (binomial/cauchit): lme4's fit 120.52293754 ; one evaluation at lme4's estimates 120.524348015  at rStats.js's 120.524354656  difference (rStats.js - lme4) 6.64e-06 
+   theta R 2.2677746  rStats.js 2.2697388 ; -2 logLik R 120.52293754  rStats.js 120.523511522
+case 68 (Gamma/identity): lme4's fit 284.875106215 ; one evaluation at lme4's estimates 284.875114307  at rStats.js's 284.875114311  difference (rStats.js - lme4) 3.08e-09 
+   theta R 0.57850652  rStats.js 0.57843913 ; -2 logLik R 284.875106215  rStats.js 284.875162622
+case 98 (Gamma/identity): lme4's fit 211.873490031 ; one evaluation at lme4's estimates 211.873460388  at rStats.js's 211.873469322  difference (rStats.js - lme4) 8.93e-06 
+   theta R 0.67156098  rStats.js 0.67178157 ; -2 logLik R 211.873490031  rStats.js 211.873771872
+case 117 (inverse.gaussian/log): lme4's fit 227.768109665 ; one evaluation at lme4's estimates 227.767983177  at rStats.js's 227.767984285  difference (rStats.js - lme4) 1.11e-06 
+   theta R 0.79558133  rStats.js 0.79733342 ; -2 logLik R 227.768109665  rStats.js 227.768377885
+case 85 (inverse.gaussian/log): lme4's fit 226.038011203 ; one evaluation at lme4's estimates 226.038029005  at rStats.js's 226.038030153  difference (rStats.js - lme4) 1.15e-06 
+   theta R 0.60009986  rStats.js 0.60028506 ; -2 logLik R 226.038011203  rStats.js 226.038339359
+case 90 (inverse.gaussian/log): lme4's fit 151.112006081 ; one evaluation at lme4's estimates 151.111991996  at rStats.js's 151.111992051  difference (rStats.js - lme4) 5.57e-08 
+   theta R 0.52992318  rStats.js 0.52997473 ; -2 logLik R 151.112006081  rStats.js 151.112079217
+case 35 (Gamma/log): lme4's fit 442.879162515 ; one evaluation at lme4's estimates 442.879163993  at rStats.js's 442.879164565  difference (rStats.js - lme4) 5.72e-07 
+   theta R 0.41699005  rStats.js 0.41709035 ; -2 logLik R 442.879162515  rStats.js 442.879635405
+boundary (singular) fit: see help('isSingular')
+case 39 (gaussian/inverse): lme4's fit 421.241064964  theta 0  fixef 0.079728028 0.016707406 0.097669465 -0.094355214 
+case 52 (gaussian/inverse): lme4's fit 555.449041838  theta 0.21678372  fixef 0.56568963 -0.03800664 -0.045767346 
+Warning message:
+In checkConv(attr(opt, "derivs"), opt$par, ctrl = control$checkConv,  :
+  Model failed to converge with max|grad| = 0.0140533 (tol = 0.002, component 1)
+  See ?lme4::convergence and ?lme4::troubleshooting.
+case 88 (gaussian/inverse): lme4's fit 554.721004951  theta 0.37320641  fixef -0.19236743 0.074569097 -0.10849836 

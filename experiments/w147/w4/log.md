@@ -72,3 +72,31 @@ The 502 items by function and where they go (the experiment, or an exemption wit
   svyglm's quasi family (D0732). No change to src.
 - glmRstandard's dispersion exempt (R's rstandard.glm has none).
 - todo.json: options 224 -> 200, values 257 -> 209, functions 1 -> 0 (naResid).
+
+## 4. mixed (2026-12-18)
+
+- fuzz1351-gaps-mixed (189 cases, 79 s in R): lmerTest's lmer with contrasts and levels (reversed, without the first
+  level, with a level that does not occur), glmer of binomial (logit, cauchit), poisson (sqrt, identity), Gamma (log,
+  inverse, identity), inverse.gaussian (1/mu^2, log) and gaussian (log, inverse) with weights and offset (arrays or
+  columns), start (theta 0.8, fixef from glm), contrasts and levels; lmerTest's anova with type 1, 2, 3; lme4's
+  comparison with model.names and refit; predict of lmer fits with random.only and type. The first run lost the
+  weights column of the "string" cases (fixed in the experiment, run again).
+- lmer, anova, predict: equal but one bobyqa warning of the ML refit (D0556) and one theta on the boundary (D0542).
+- glmer: 72 of 99 cases differ. m1-glmer-cases.mts tabulates them (rStats.js's -2 log L minus R's per case):
+  - R stops with "PIRLS loop resulted in NaN value" or "Downdated VtV is not positive definite" where rStats.js fits
+    (Gamma inverse and identity, poisson identity, inverse.gaussian 1/mu^2, gaussian inverse): a step taking a mean
+    out of range, halved by rStats.js. New D1536 (design-choice). Where both stop, both errors (messages differ).
+  - rStats.js lower by more than 1e-8 relative (binomial logit and cauchit, gaussian log at theta 0 where lme4's is
+    0.398, -11.9 in -2 log L): D0555, lme4 stops short.
+  - rStats.js not lower, within 1e-5 relative (binomial cauchit, Gamma, inverse.gaussian log): 05-glmer-criterion.R
+    (lme4's criterion by a refit started at each point with one evaluation, as check1351-mpost-probe3.R) differs by
+    6e-8 to 9e-6 between the two points, while the same evaluation at lme4's own estimates is 1.4e-3 off its fit's
+    value (case 95): the probe cannot tell them apart. m4-refit.mts: rStats.js reaches the same point from lme4's
+    estimates, the case's start and its own (cases 95, 68, 98, 117, 35). D0555 says lme4's deviance takes its log
+    determinant from the weights before PIRLS's last update (off by up to about 1e-5): the KNOWN cites it.
+    (A probe with glmer(devFunOnly = TRUE) was written and refused by scripts/r-experiment-check.mjs; not run.)
+  - rStats.js fails, R fits (3 cases): gaussian with the inverse link and an offset whose linear predictor crosses
+    0. m2-ginv.mts and m3-ginv2.mts: rStats.js's PIRLS "did not converge" for nAGQ 0 and 1, from lme4's estimates
+    too; glm's IRLS converges (eta from -0.45 to 0.95); without the offset glmer fits (theta 0). Left as
+    UNRESOLVED-W4-1 (2 experiments): the fit there has means passing through infinity between rows.
+- todo.json: options 200 -> 188, values 209 -> 195.

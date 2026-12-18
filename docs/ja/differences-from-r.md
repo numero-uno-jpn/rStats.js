@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (131)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
-- [意図的な違い](#design-choice) (640)
+- [意図的な違い](#design-choice) (641)
 - [R に合わせた挙動](#matched) (61)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (33)
@@ -1732,6 +1732,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1095 | 1.35.1 | 推定値が溢れる 2^±500 を超える変量効果の列 | (`lmer`、1.35.1。限界): θ は Z の列を 2 のべきで縮尺し直して最小化し、1.47.0 からは θ̂ での解 (基準、変量効果、分散成分) もそこで計算します (データの単位では 1e-301 の列の Z'Z が θ² の 1e600 に対して 0 になり、x が定数 2^-1000 のとき REML 基準は 19.909 の所で 19.56、ML 逸脱度は 19.80 の所で 71.13、傾きの SD は Infinity でした)。データの単位での θ の要素の 2 乗がそれでも溢れるとき (x が 4e-306 付近の定数の y ~ x + (x \| S): 定数の列の変量の傾きは変量切片の繰り返しで θ は識別されず、見つかる尾根の点は 2^1015 付近) は、当てはめを受け取る関数がデータの単位で計算するため、`lmer` は "the estimate of theta overflows in the units of the data ... rescale that predictor" で止まります。lme4 は "Hessian is numerically singular: parameters are not uniquely determined" とともに尾根の別の点を返します (experiments/w147/w1num/05-const-slope.R)。1e300 付近の列も同じエラーです。 | R: lme4 |
 | D1102 | 1.35.1 | 1 つか 2 つの行の群からなる少数の 2 値または二項の行の glmer | (`glmer` とそのブートストラップの再当てはめ、1.35.1): lme4 が当てはめを返す所で、rStats.js の逸脱度の最小化は終わりません ("did not converge"。ブートストラップの反復は失敗します)。確かめた失敗の当てはめ (照合の 10 件、1.47.0) はすべて固定効果の部分が分離しており (成功だけ、または失敗だけの水準や x の片側。glm はデータが分離している可能性を警告します)、有限の最大点はありません。lme4 は最適化が止まった所を返します (係数は ±20 付近、標準誤差は 1e3 付近。"Hessian is numerically singular" が出ることもあります)。experiments/w147/w1num/c5-sep.mts。 | R: lme4 |
 | D1108 | 1.35.1 | θ が大きくなるにつれ基準が際限なく減少する lmer の当てはめのブートストラップ | (method が boot の `confintLmer`; 1.35.1; D0988 と同じ): 再当てはめには推定値がなく、rStats.js では失敗しますが、lme4 の再当てはめは sd/sigma が 6500 付近で収束の警告つきで停止します。 | R: lme4 |
+| D1536 | 1.47.0 | lme4 の penalised IRLS が NaN で止まる `glmer` | (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと "PIRLS loop resulted in NaN value" (または "Downdated VtV is not positive definite") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。 | R: lme4 |
 
 <a id="design-choice-survival-analysis"></a>
 

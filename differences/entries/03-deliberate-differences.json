@@ -14195,6 +14195,59 @@
       ]
     },
     {
+      "id": "D1536",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmer` where lme4's penalised IRLS ends in NaN** (`glmer`; 1.47.0): with links whose means can leave the family's range in a step (the identity link of Gamma and poisson, Gamma's inverse link, inverse.gaussian's `1/mu^2`, gaussian's inverse link with an offset), lme4 stops with \"PIRLS loop resulted in NaN value\" (or \"Downdated VtV is not positive definite\") where a step of its penalised IRLS takes a mean out of range; rStats.js halves such a step (as `glm` does) and fits. Where neither iteration finds a valid step both stop with an error (the messages may differ). experiments/fuzz1351-gaps-mixed.R (1.47.0 W4).",
+        "ja": "- **lme4 の penalised IRLS が NaN で止まる `glmer`** (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと \"PIRLS loop resulted in NaN value\" (または \"Downdated VtV is not positive definite\") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [
+        "glmer"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-gaps-mixed.json",
+        "test/fuzz1351-gaps-mixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0561",
       "kind": "item",
       "section": {
