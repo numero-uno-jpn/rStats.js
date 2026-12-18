@@ -334,3 +334,18 @@ The glossary now contains **143 entries**. A fresh extraction from all eight loc
 3. Trace remaining translation-only label keys and review the nine English-only labels.
 4. Run the validator in a repository checkout and reconcile any script/runtime differences.
 5. Review glossary concepts and Japanese API terminology for domain consistency; do not alter API translation JSON or runtime locales on this branch.
+
+
+## Core glossary context completion
+
+A structural review found that the original 48 result-label entries had definitions but no explicit context field, while the 95 later entries did. Added a context sentence to each of the original 48 entries, describing the result family and how the label is used. This makes the JSON schema consistent and allows the validator's required-context check to apply to every entry.
+
+Current structural check:
+- 143 entries.
+- 143 unique IDs.
+- 143 non-empty definitions.
+- 143 non-empty contexts.
+- All eight language values are present and non-empty for every entry.
+- No missing source or language fields detected in this structural pass.
+
+The contexts are descriptive, not specialist approval. In particular, context-sensitive labels such as `scale`, `frequency`, `rank`, `lower`, and `upper` explicitly retain their ambiguity and direct reviewers to the result context.
