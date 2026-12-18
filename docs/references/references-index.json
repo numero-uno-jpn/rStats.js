@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 593,
-    "withDOI": 463,
+    "records": 601,
+    "withDOI": 471,
     "withPMID": 105,
-    "withISBN": 73,
-    "withJapaneseNotes": 593,
-    "linkedToApi": 500
+    "withISBN": 74,
+    "withJapaneseNotes": 601,
+    "linkedToApi": 508
   },
   "records": [
     {
@@ -1537,6 +1537,48 @@
       ],
       "sourceFiles": [
         "src/meta/metaextra.ts"
+      ]
+    },
+    {
+      "id": "beaton_tukey1974",
+      "citationKey": "beaton_tukey1974",
+      "type": "article",
+      "title": "The Fitting of Power Series, Meaning Polynomials, Illustrated on Band-Spectroscopic Data",
+      "authors": [
+        "Beaton AE",
+        "Tukey JW"
+      ],
+      "year": 1974,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 16,
+        "issue": 2,
+        "pages": "147-185"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1974.10489171"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1974.10489171",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1974.10489171"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1974.10489171"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>多項式回帰における robust/resistant fitting を扱い、Tukey の biweight（bisquare）型重みを用いる実務的手法を示す。src/models/rlm.ts の psiBisquare の redescending 重み関数の方法論的出典。</p>",
+      "apiFunctions": [
+        "psiBisquare"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rlm.ts"
       ]
     },
     {
@@ -9101,6 +9143,50 @@
       ]
     },
     {
+      "id": "gutenbrunner1993",
+      "citationKey": "gutenbrunner1993",
+      "type": "article",
+      "title": "Tests of Linear Hypotheses Based on Regression Rank Scores",
+      "authors": [
+        "Gutenbrunner C",
+        "Jurečková J",
+        "Koenker R",
+        "Portnoy S"
+      ],
+      "year": 1993,
+      "publication": {
+        "journal": "Journal of Nonparametric Statistics",
+        "volume": 2,
+        "issue": 4,
+        "pages": "307-331"
+      },
+      "identifiers": {
+        "DOI": "10.1080/10485259308832561"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/10485259308832561",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/10485259308832561"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/10485259308832561"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>回帰ランクスコアに基づく線形仮説検定を提案する。src/models/rq.ts の se = \"rank\" による rank-inversion 区間と分位点係数のランクベース推論の理論的背景。</p>",
+      "apiFunctions": [
+        "rqSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rq.ts"
+      ]
+    },
+    {
       "id": "guttman1945",
       "citationKey": "guttman1945",
       "type": "article",
@@ -9379,6 +9465,91 @@
       ]
     },
     {
+      "id": "hall_sheather1988",
+      "citationKey": "hall_sheather1988",
+      "type": "article",
+      "title": "On the Distribution of a Studentized Quantile",
+      "authors": [
+        "Hall P",
+        "Sheather SJ"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society. Series B (Methodological)",
+        "volume": 50,
+        "issue": 3,
+        "pages": "381-391"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.2517-6161.1988.tb01735.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.2517-6161.1988.tb01735.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.2517-6161.1988.tb01735.x"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/jrsssb/article/50/3/381/7027843"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>標本分位点の studentized 分布を導き、分位点回帰の漸近分散推定に用いる Hall–Sheather bandwidth の理論的根拠を与える。src/models/rq.ts の rqBandwidth と nid sandwich covariance の帯域幅選択の出典。</p>",
+      "apiFunctions": [
+        "rqAnova",
+        "rqPredictInterval",
+        "rqSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rq.ts"
+      ]
+    },
+    {
+      "id": "hampel1974",
+      "citationKey": "hampel1974",
+      "type": "article",
+      "title": "The Influence Curve and Its Role in Robust Estimation",
+      "authors": [
+        "Hampel FR"
+      ],
+      "year": 1974,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 69,
+        "issue": 346,
+        "pages": "383-393"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1974.10482962"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1974.10482962",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1974.10482962"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10482962"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>影響曲線をロバスト推定の局所安定性を評価する道具として定式化し、Hampel の三分割 redescending ψ 関数を含む M 推定を論じる。src/models/rlm.ts の psiHampel の三段階スコア関数の原著。</p>",
+      "apiFunctions": [
+        "psiHampel"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rlm.ts"
+      ]
+    },
+    {
       "id": "hampel1986_book",
       "citationKey": "hampel1986_book",
       "type": "book",
@@ -9400,7 +9571,10 @@
       "noteJa": "<p>影響関数・ロバスト推定・尺度・回帰の体系的教科書。src/models/rlm.ts のロバスト M 推定と影響関数の理論的根拠。</p>",
       "apiFunctions": [
         "mad",
-        "rlm"
+        "psiHampel",
+        "rlm",
+        "rlmSummary",
+        "rlmVcov"
       ],
       "apiAreas": [
         "descriptive",
@@ -10808,6 +10982,47 @@
       "sourceFiles": []
     },
     {
+      "id": "huber1964",
+      "citationKey": "huber1964",
+      "type": "article",
+      "title": "Robust Estimation of a Location Parameter",
+      "authors": [
+        "Huber PJ"
+      ],
+      "year": 1964,
+      "publication": {
+        "journal": "The Annals of Mathematical Statistics",
+        "volume": 35,
+        "issue": 1,
+        "pages": "73-101"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177703732"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177703732",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177703732"
+        },
+        {
+          "label": "Project Euclid",
+          "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-35/issue-1/Robust-Estimation-of-a-Location-Parameter/10.1214/aoms/1177703732.full"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>汚染正規分布の下で位置推定を行い、標本平均と中央値の間に位置する Huber 型 M 推定量とその影響関数を導入する。src/models/rlm.ts の psiHuber のクリップ型スコア関数の原著。</p>",
+      "apiFunctions": [
+        "psiHuber"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rlm.ts"
+      ]
+    },
+    {
       "id": "huber1981_book",
       "citationKey": "huber1981_book",
       "type": "book",
@@ -10825,7 +11040,11 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>M 推定、影響関数、ロバスト共分散推定などの理論を体系化した教科書。src/models/rlm.ts の Huber 型 M 推定・共分散の背景資料。</p>",
       "apiFunctions": [
-        "rlm"
+        "psiBisquare",
+        "psiHuber",
+        "rlm",
+        "rlmSummary",
+        "rlmVcov"
       ],
       "apiAreas": [
         "regression"
@@ -13035,7 +13254,99 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>条件付き分位点を線形計画問題として推定する分位点回帰の原著。src/models/rq.ts の最適化問題の定式化の根拠。</p>",
       "apiFunctions": [
-        "rq"
+        "rq",
+        "rqPredict",
+        "rqSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rq.ts"
+      ]
+    },
+    {
+      "id": "koenker_machado1999",
+      "citationKey": "koenker_machado1999",
+      "type": "article",
+      "title": "Goodness of Fit and Related Inference Processes for Quantile Regression",
+      "authors": [
+        "Koenker R",
+        "Machado JAF"
+      ],
+      "year": 1999,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 94,
+        "issue": 448,
+        "pages": "1296-1310"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1999.10473882"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1999.10473882",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1999.10473882"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10473882"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.maths.usyd.edu.au/u/jchan/GLM/Koenker%26Machado1999InferenceQuantileReg.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>分位点回帰の適合度過程と、条件付き分位点関数全体にわたる複合仮説の推論過程を導く。src/models/rq.ts の複数 τ に対する joint Wald inference とモデル比較の理論的背景。</p>",
+      "apiFunctions": [
+        "rqAnova",
+        "rqSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rq.ts"
+      ]
+    },
+    {
+      "id": "koenker2005_book",
+      "citationKey": "koenker2005_book",
+      "type": "book",
+      "title": "Quantile Regression",
+      "authors": [
+        "Koenker R"
+      ],
+      "year": 2005,
+      "publication": {
+        "publisher": "Cambridge University Press",
+        "series": "Econometric Society Monographs"
+      },
+      "identifiers": {
+        "DOI": "10.1017/CBO9780511754098",
+        "ISBN": "9780521845731"
+      },
+      "canonicalDOI": "https://doi.org/10.1017/CBO9780511754098",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1017/CBO9780511754098"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.cambridge.org/core/books/quantile-regression/C18AE7BCF3EC43C16937390D44A328B1"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>分位点回帰の推定、漸近理論、標準誤差、検定、予測と複数分位点にわたる推論を体系化する標準書。src/models/rq.ts の summary、Wald 検定、予測値と区間推定の総合的な理論的根拠。</p>",
+      "apiFunctions": [
+        "rqAnova",
+        "rqPredict",
+        "rqPredictInterval",
+        "rqSummary"
       ],
       "apiAreas": [
         "regression"
@@ -17807,7 +18118,8 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>二乗誤差推定と絶対誤差推定の計算可能性・アルゴリズムを比較する論文。src/models/rq.ts の primal-dual interior-point 法の実装背景。</p>",
       "apiFunctions": [
-        "rq"
+        "rq",
+        "rqSummary"
       ],
       "apiAreas": [
         "regression"
@@ -23384,6 +23696,48 @@
       ],
       "sourceFiles": [
         "src/htest/tableTests.ts"
+      ]
+    },
+    {
+      "id": "yohai1987",
+      "citationKey": "yohai1987",
+      "type": "article",
+      "title": "High Breakdown-Point and High Efficiency Robust Estimates for Regression",
+      "authors": [
+        "Yohai VJ"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "The Annals of Statistics",
+        "volume": 15,
+        "issue": 2,
+        "pages": "642-656"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aos/1176350366"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aos/1176350366",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aos/1176350366"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2241331"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>高い破綻点を持つ初期推定、ロバスト尺度推定、redescending M 推定を組み合わせる MM 推定量を導入する。src/models/rlm.ts の method = \"MM\" の三段階推定の原著。</p>",
+      "apiFunctions": [
+        "rlmSummary",
+        "rlmVcov"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rlm.ts"
       ]
     },
     {
