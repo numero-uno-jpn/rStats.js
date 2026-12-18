@@ -241,3 +241,8 @@ The English label map contains two distinct keys with the same display text:
 `src/timeseries/spectrum.ts` returns `freq` as Fourier frequencies and documents them as cycles per unit time; `cpgram()` returns the plotted frequencies as well. The glossary previously treated the label `frequency` as both a count and a time-series frequency concept. It now separates the two concepts: `frequency` is the occurrence count, and `spectralFrequency` is the spectral coordinate.
 
 The existing translations for `FormatLocale.labels.freq` duplicate the count-sense translations. This is flagged for language-specific review in `TRANSLATION-REVIEW-CANDIDATES.md`; the locale dictionaries were not changed.
+
+
+## Meta-analysis study labels versus study counts
+
+The `studlab` property is an array of study labels/identifiers attached to meta-analysis results. `src/meta/studlab.ts` validates a non-empty string for each study/contrast record and intentionally permits duplicate labels; in network meta-analysis, repeated labels group contrasts from the same multi-arm study. The English property label is simply “studies”, which can be mistaken for a count. A separate `studyLabels` concept now records the actual field meaning. The legacy label key `k.all` also displays as “studies”, but no active built-in producer was identified and it remains unselected.
