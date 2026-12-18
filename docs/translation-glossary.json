@@ -3564,6 +3564,666 @@
         "ptBR": "Teste KPSS de estacionariedade em nível"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "shapiroFranciaTest",
+      "concept": "Shapiro-Francia normality test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Shapiro-Francia normality test",
+        "translationKey": "Shapiro-Francia normality test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A normality test based on the correlation between ordered sample values and expected normal scores.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Shapiro-Francia normality test",
+        "ja": "Shapiro-Francia の正規性検定",
+        "fr": "test de normalité de Shapiro-Francia",
+        "de": "Shapiro-Francia-Normalverteilungstest",
+        "es": "Prueba de normalidad de Shapiro-Francia",
+        "zhHans": "Shapiro-Francia 正态性检验",
+        "ko": "Shapiro-Francia 정규성 검정",
+        "ptBR": "Teste de normalidade de Shapiro-Francia"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "cramerVonMisesTest",
+      "concept": "Cramer-von Mises normality test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Cramer-von Mises normality test",
+        "translationKey": "Cramer-von Mises normality test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An empirical-distribution-function test of the null hypothesis that the sample follows a normal distribution.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Cramer-von Mises normality test",
+        "ja": "Cramer-von Mises の正規性検定",
+        "fr": "test de normalité de Cramér-von Mises",
+        "de": "Cramer-von-Mises-Normalverteilungstest",
+        "es": "Prueba de normalidad de Cramer-von Mises",
+        "zhHans": "Cramer-von Mises 正态性检验",
+        "ko": "Cramér-von Mises 정규성 검정",
+        "ptBR": "Teste de normalidade de Cramer-von Mises"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "lillieforsNormalityTest",
+      "concept": "Lilliefors (Kolmogorov-Smirnov) normality test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Lilliefors (Kolmogorov-Smirnov) normality test",
+        "translationKey": "Lilliefors (Kolmogorov-Smirnov) normality test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A Kolmogorov-Smirnov-type normality test that accounts for estimating the normal distribution's parameters from the sample.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
+        "ja": "Lilliefors (Kolmogorov-Smirnov) の正規性検定",
+        "fr": "test de normalité de Lilliefors (Kolmogorov-Smirnov)",
+        "de": "Lilliefors-(Kolmogorov-Smirnov)-Normalverteilungstest",
+        "es": "Prueba de normalidad de Lilliefors (Kolmogorov-Smirnov)",
+        "zhHans": "Lilliefors (Kolmogorov-Smirnov) 正态性检验",
+        "ko": "Lilliefors (Kolmogorov-Smirnov) 정규성 검정",
+        "ptBR": "Teste de normalidade de Lilliefors (Kolmogorov-Smirnov)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pearsonChiSquareNormalityTest",
+      "concept": "Pearson chi-square normality test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Pearson chi-square normality test",
+        "translationKey": "Pearson chi-square normality test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A chi-square goodness-of-fit test for normality based on grouped frequency counts.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Pearson chi-square normality test",
+        "ja": "Pearson のカイ二乗正規性検定",
+        "fr": "test de normalité du khi-deux de Pearson",
+        "de": "Pearson-Chi-Quadrat-Normalverteilungstest",
+        "es": "Prueba de normalidad chi-cuadrado de Pearson",
+        "zhHans": "Pearson 卡方正态性检验",
+        "ko": "Pearson 카이제곱 정규성 검정",
+        "ptBR": "Teste de normalidade qui-quadrado de Pearson"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "jarqueBeraTest",
+      "concept": "Jarque Bera Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Jarque Bera Test",
+        "translationKey": "Jarque Bera Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A normality test based on sample skewness and kurtosis.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Jarque Bera Test",
+        "ja": "Jarque-Bera 検定",
+        "fr": "test de Jarque-Bera",
+        "de": "Jarque-Bera-Test",
+        "es": "Prueba de Jarque-Bera",
+        "zhHans": "Jarque-Bera 检验",
+        "ko": "Jarque-Bera 검정",
+        "ptBR": "Teste de Jarque-Bera"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "grubbsOutlierTest",
+      "concept": "Grubbs test for one outlier",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Grubbs test for one outlier",
+        "translationKey": "Grubbs test for one outlier",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test for a single outlier in a univariate sample under a normality assumption.",
+      "context": "Outlier detection.",
+      "translations": {
+        "en": "Grubbs test for one outlier",
+        "ja": "1 つの外れ値の Grubbs 検定",
+        "fr": "test de Grubbs pour une valeur aberrante",
+        "de": "Grubbs-Test auf einen Ausreißer",
+        "es": "Prueba de Grubbs para un valor atípico",
+        "zhHans": "单个异常值的 Grubbs 检验",
+        "ko": "이상치 하나에 대한 Grubbs 검정",
+        "ptBR": "Teste de Grubbs para um valor atípico"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "boschlooExactTest",
+      "concept": "Boschloo's Exact Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Boschloo's Exact Test",
+        "translationKey": "Boschloo's Exact Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An unconditional exact test for association in a 2-by-2 table, commonly used as an alternative to Fisher's exact test.",
+      "context": "Two independent proportions / 2-by-2 tables.",
+      "translations": {
+        "en": "Boschloo's Exact Test",
+        "ja": "Boschloo の正確検定",
+        "fr": "test exact de Boschloo",
+        "de": "Boschloo-Exakttest",
+        "es": "Prueba exacta de Boschloo",
+        "zhHans": "Boschloo 精确检验",
+        "ko": "Boschloo 정확 검정",
+        "ptBR": "Teste exato de Boschloo"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "cochranMantelHaenszelTest",
+      "concept": "Cochran-Mantel-Haenszel test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Cochran-Mantel-Haenszel test",
+        "translationKey": "Cochran-Mantel-Haenszel test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A stratified test of association between two categorical variables across multiple 2-by-2 strata.",
+      "context": "Stratified categorical data.",
+      "translations": {
+        "en": "Cochran-Mantel-Haenszel test",
+        "ja": "Cochran-Mantel-Haenszel 検定",
+        "fr": "test de Cochran-Mantel-Haenszel",
+        "de": "Cochran-Mantel-Haenszel-Test",
+        "es": "Prueba de Cochran-Mantel-Haenszel",
+        "zhHans": "Cochran-Mantel-Haenszel 检验",
+        "ko": "Cochran-Mantel-Haenszel 검정",
+        "ptBR": "Teste de Cochran-Mantel-Haenszel"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "stuartMaxwellTest",
+      "concept": "Stuart-Maxwell test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Stuart-Maxwell test",
+        "translationKey": "Stuart-Maxwell test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of marginal homogeneity for paired multinomial outcomes in a square contingency table.",
+      "context": "Paired categorical outcomes with more than two categories.",
+      "translations": {
+        "en": "Stuart-Maxwell test",
+        "ja": "Stuart-Maxwell 検定",
+        "fr": "test de Stuart-Maxwell",
+        "de": "Stuart-Maxwell-Test",
+        "es": "Prueba de Stuart-Maxwell",
+        "zhHans": "Stuart-Maxwell 检验",
+        "ko": "Stuart-Maxwell 검정",
+        "ptBR": "Teste de Stuart-Maxwell"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "linearByLinearAssociationTest",
+      "concept": "Linear-by-Linear Association Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Linear-by-Linear Association Test",
+        "translationKey": "Linear-by-Linear Association Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test for linear association or trend between two ordinal categorical variables.",
+      "context": "Ordinal contingency tables.",
+      "translations": {
+        "en": "Linear-by-Linear Association Test",
+        "ja": "線形と線形の連関の検定",
+        "fr": "test d'association linéaire par linéaire",
+        "de": "Test auf lineare Assoziation (Linear-by-Linear)",
+        "es": "Prueba de asociación lineal por lineal",
+        "zhHans": "线性-线性关联检验",
+        "ko": "선형-선형 연관성 검정",
+        "ptBR": "Teste de associação linear por linear"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "delongCorrelatedRocTest",
+      "concept": "DeLong's test for two correlated ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "DeLong's test for two correlated ROC curves",
+        "translationKey": "DeLong's test for two correlated ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test comparing areas under two correlated ROC curves using DeLong's covariance estimate.",
+      "context": "Paired/correlated ROC curves.",
+      "translations": {
+        "en": "DeLong's test for two correlated ROC curves",
+        "ja": "相関のある 2 つの ROC 曲線の DeLong 検定",
+        "fr": "test de DeLong pour deux courbes ROC corrélées",
+        "de": "DeLong-Test für zwei korrelierte ROC-Kurven",
+        "es": "Prueba de DeLong para dos curvas ROC correlacionadas",
+        "zhHans": "两条相关 ROC 曲线的 DeLong 检验",
+        "ko": "상관된 두 ROC 곡선에 대한 DeLong 검정",
+        "ptBR": "Teste de DeLong para duas curvas ROC correlacionadas"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "venkatramanPairedRocTest",
+      "concept": "Venkatraman's test for two paired ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Venkatraman's test for two paired ROC curves",
+        "translationKey": "Venkatraman's test for two paired ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A permutation-based test comparing the shapes of two paired ROC curves, rather than only their areas.",
+      "context": "Paired ROC curves.",
+      "translations": {
+        "en": "Venkatraman's test for two paired ROC curves",
+        "ja": "対応のある 2 つの ROC 曲線の Venkatraman 検定",
+        "fr": "test de Venkatraman pour deux courbes ROC appariées",
+        "de": "Venkatraman-Test für zwei gepaarte ROC-Kurven",
+        "es": "Prueba de Venkatraman para dos curvas ROC emparejadas",
+        "zhHans": "两条配对 ROC 曲线的 Venkatraman 检验",
+        "ko": "대응되는 두 ROC 곡선에 대한 Venkatraman 검정",
+        "ptBR": "Teste de Venkatraman para duas curvas ROC pareadas"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "venkatramanUnpairedRocTest",
+      "concept": "Venkatraman's test for two unpaired ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Venkatraman's test for two unpaired ROC curves",
+        "translationKey": "Venkatraman's test for two unpaired ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A permutation-based test comparing the shapes of two independent ROC curves.",
+      "context": "Independent ROC curves.",
+      "translations": {
+        "en": "Venkatraman's test for two unpaired ROC curves",
+        "ja": "対応のない 2 つの ROC 曲線の Venkatraman 検定",
+        "fr": "test de Venkatraman pour deux courbes ROC non appariées",
+        "de": "Venkatraman-Test für zwei ungepaarte ROC-Kurven",
+        "es": "Prueba de Venkatraman para dos curvas ROC no emparejadas",
+        "zhHans": "两条非配对 ROC 曲线的 Venkatraman 检验",
+        "ko": "대응되지 않는 두 ROC 곡선에 대한 Venkatraman 검정",
+        "ptBR": "Teste de Venkatraman para duas curvas ROC não pareadas"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "boxPierceTest",
+      "concept": "Box-Pierce test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Box-Pierce test",
+        "translationKey": "Box-Pierce test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A portmanteau test of the joint null hypothesis that autocorrelations through a specified lag are zero.",
+      "context": "Time-series residual diagnostics.",
+      "translations": {
+        "en": "Box-Pierce test",
+        "ja": "Box-Pierce 検定",
+        "fr": "test de Box-Pierce",
+        "de": "Box-Pierce-Test",
+        "es": "Prueba de Box-Pierce",
+        "zhHans": "Box-Pierce 检验",
+        "ko": "Box-Pierce 검정",
+        "ptBR": "Teste de Box-Pierce"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "phillipsPerronTest",
+      "concept": "Phillips-Perron Unit Root Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Phillips-Perron Unit Root Test",
+        "translationKey": "Phillips-Perron Unit Root Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A unit-root test using a nonparametric correction for serial correlation and heteroskedasticity.",
+      "context": "Time-series stationarity testing.",
+      "translations": {
+        "en": "Phillips-Perron Unit Root Test",
+        "ja": "Phillips-Perron の単位根検定",
+        "fr": "test de racine unitaire de Phillips-Perron",
+        "de": "Phillips-Perron-Einheitswurzeltest",
+        "es": "Prueba de raíz unitaria de Phillips-Perron",
+        "zhHans": "Phillips-Perron 单位根检验",
+        "ko": "Phillips-Perron 단위근 검정",
+        "ptBR": "Teste de raiz unitária de Phillips-Perron"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "phillipsOuliarisTest",
+      "concept": "Phillips-Ouliaris Cointegration Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Phillips-Ouliaris Cointegration Test",
+        "translationKey": "Phillips-Ouliaris Cointegration Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A residual-based test of the null hypothesis of no cointegration among time series.",
+      "context": "Cointegration analysis.",
+      "translations": {
+        "en": "Phillips-Ouliaris Cointegration Test",
+        "ja": "Phillips-Ouliaris の共和分検定",
+        "fr": "test de cointégration de Phillips-Ouliaris",
+        "de": "Phillips-Ouliaris-Kointegrationstest",
+        "es": "Prueba de cointegración de Phillips-Ouliaris",
+        "zhHans": "Phillips-Ouliaris 协整检验",
+        "ko": "Phillips-Ouliaris 공적분 검정",
+        "ptBR": "Teste de cointegração de Phillips-Ouliaris"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "kpssTrendStationarityTest",
+      "concept": "KPSS Test for Trend Stationarity",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "KPSS Test for Trend Stationarity",
+        "translationKey": "KPSS Test for Trend Stationarity",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A KPSS test whose null hypothesis is stationarity around a deterministic trend.",
+      "context": "Time-series stationarity testing.",
+      "translations": {
+        "en": "KPSS Test for Trend Stationarity",
+        "ja": "傾向の定常性の KPSS 検定",
+        "fr": "test KPSS de stationnarité en tendance",
+        "de": "KPSS-Test auf Trendstationarität",
+        "es": "Prueba KPSS de estacionariedad en tendencia",
+        "zhHans": "趋势平稳性的 KPSS 检验",
+        "ko": "추세 정상성에 대한 KPSS 검정",
+        "ptBR": "Teste KPSS de estacionariedade em tendência"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "funnelLinearRegressionTest",
+      "concept": "Linear regression test of funnel plot asymmetry",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Linear regression test of funnel plot asymmetry",
+        "translationKey": "Linear regression test of funnel plot asymmetry",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A regression-based test for funnel-plot asymmetry, commonly used to assess small-study effects in meta-analysis.",
+      "context": "Meta-analysis bias/small-study-effect diagnostics.",
+      "translations": {
+        "en": "Linear regression test of funnel plot asymmetry",
+        "ja": "漏斗図の非対称性の線形回帰検定",
+        "fr": "test de régression linéaire de l'asymétrie du graphique en entonnoir",
+        "de": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots",
+        "es": "Prueba de regresión lineal de la asimetría del gráfico de embudo",
+        "zhHans": "漏斗图不对称性的线性回归检验",
+        "ko": "깔때기 그림 비대칭성에 대한 선형회귀 검정",
+        "ptBR": "Teste de regressão linear para assimetria do gráfico de funil"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "funnelRankCorrelationTest",
+      "concept": "Rank correlation test of funnel plot asymmetry",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Rank correlation test of funnel plot asymmetry",
+        "translationKey": "Rank correlation test of funnel plot asymmetry",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-correlation test for funnel-plot asymmetry, commonly used to assess small-study effects in meta-analysis.",
+      "context": "Meta-analysis bias/small-study-effect diagnostics.",
+      "translations": {
+        "en": "Rank correlation test of funnel plot asymmetry",
+        "ja": "漏斗図の非対称性の順位相関検定",
+        "fr": "test de corrélation des rangs de l'asymétrie du graphique en entonnoir",
+        "de": "Rangkorrelationstest auf Asymmetrie des Funnel-Plots",
+        "es": "Prueba de correlación de rangos de la asimetría del gráfico de embudo",
+        "zhHans": "漏斗图不对称性的秩相关检验",
+        "ko": "깔때기 그림 비대칭성에 대한 순위상관 검정",
+        "ptBR": "Teste de correlação de postos para assimetria do gráfico de funil"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "exactTwoSampleKsTest",
+      "concept": "Exact two-sample Kolmogorov-Smirnov test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Exact two-sample Kolmogorov-Smirnov test",
+        "translationKey": "Exact two-sample Kolmogorov-Smirnov test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The exact two-sample Kolmogorov-Smirnov test based on the null distribution of the two-sample maximum empirical-CDF difference.",
+      "context": "Two-sample distribution comparison.",
+      "translations": {
+        "en": "Exact two-sample Kolmogorov-Smirnov test",
+        "ja": "2 標本 Kolmogorov-Smirnov 検定 (正確)",
+        "fr": "test exact de Kolmogorov-Smirnov à deux échantillons",
+        "de": "Exakter Zweistichproben-Kolmogorov-Smirnov-Test",
+        "es": "Prueba exacta de Kolmogorov-Smirnov para dos muestras",
+        "zhHans": "双样本 Kolmogorov-Smirnov 精确检验",
+        "ko": "정확 이표본 Kolmogorov-Smirnov 검정",
+        "ptBR": "Teste exato de Kolmogorov-Smirnov para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
