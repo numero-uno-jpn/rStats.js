@@ -48,11 +48,11 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 
 ## Important open findings
 
-1. Trace the last three unselected keys `categorical`, `numeric`, and `interpolate` through actual producers and formatter paths. Keep them unselected unless a real user-facing result-term producer is demonstrated.
-2. Reproduce the possible `AliasResult.complete` label gap in a real checkout; inspect `partial` at the same time. Do not fix runtime code on this branch.
-3. Continue semantic audits in small, evidence-based batches. Prioritize statistical distinctions that can change interpretation: effect direction, estimand, null hypothesis, sampling design, assumptions, exact/asymptotic methods, and interval construction.
-4. Review current translations as candidate terminology only. Record evidence and proposed corrections separately; do not silently alter locale values or claim native-speaker approval.
-5. Classify all schema/source metadata patterns before hardening `validate.mjs`. Do not add speculative validation rules.
+1. Continue systematic definition review, prioritizing effect-size/estimand and design-specific test definitions that remain generic or ambiguous.
+2. Work through `TRANSLATION-REVIEW-CANDIDATES.md` in small, language-specific batches. Keep candidate corrections separate from exact current values; do not use pivot translations or promote review status without independent review.
+3. Keep the 26 unselected term keys excluded unless new evidence identifies a built-in result producer and term-render path. The focused recheck of `categorical`, `numeric`, and `interpolate` found no such producer; see `UNSELECTED-TERM-AUDIT.md`.
+4. Reproduce the possible `AliasResult.complete` label gap in a real checkout; inspect `partial` at the same time. Do not fix runtime code on this branch.
+5. Keep validator hardening as a separate, testable tooling change; source metadata patterns and current validator gaps are documented in `SOURCE-METADATA-AUDIT.md`.
 6. Obtain a real repository checkout before claiming that the validator, TypeScript compiler, or test suite has run successfully.
 
 ## Key reference files
@@ -76,8 +76,9 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 
 ## Next working sequence
 
-1. Continue the three unresolved term producer traces.
-2. Audit high-risk definitions and variant contexts against the implementation and independent statistical references, recording exact evidence.
-3. Continue language-specific semantic review without pivot translations or unsupported status promotion.
-4. Reconcile coverage/inventory counts whenever the dataset changes.
-5. Append the WORKLOG and refresh this handoff after each substantial batch.
+1. Continue source-grounded definition review and resolve the highest-impact remaining ambiguities.
+2. Review the translation candidates independently by locale; do not use a pivot language or change runtime values without separate approval.
+3. Preserve the 26 unselected keys unless new built-in producer/render-path evidence justifies promotion.
+4. Reproduce the AliasResult label gap in a real checkout; no runtime fix on this branch.
+5. Obtain a real checkout before running or hardening the validator; do not claim unrun tests.
+6. Reconcile counts and update WORKLOG/HANDOFF after each substantial batch.
