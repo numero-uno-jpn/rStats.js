@@ -19,7 +19,7 @@ The term inventory is fully partitioned:
 
 `166 primary term keys + 49 source-variant keys + 26 unselected keys = 241 term keys`.
 
-The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 234 unique concept IDs.
+The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 236 unique concept IDs.
 
 ## Static source comparison
 
