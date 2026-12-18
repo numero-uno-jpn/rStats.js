@@ -9,8 +9,8 @@
   "counts": {
     "apiFunctions": 923,
     "linked": 696,
-    "needsMethodReview": 134,
-    "notStatisticalMethod": 93
+    "needsMethodReview": 122,
+    "notStatisticalMethod": 105
   },
   "entries": [
     {
@@ -10783,9 +10783,12 @@
       "area": "linalg",
       "spec": "functions/linalg/add.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.backsolve",
@@ -10803,9 +10806,12 @@
       "area": "linalg",
       "spec": "functions/linalg/cbind.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.chol",
@@ -10905,9 +10911,12 @@
       "area": "linalg",
       "spec": "functions/linalg/diag.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.divide",
@@ -10915,9 +10924,12 @@
       "area": "linalg",
       "spec": "functions/linalg/divide.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.eigen",
@@ -11037,9 +11049,12 @@
       "area": "linalg",
       "spec": "functions/linalg/kronecker.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.lu",
@@ -11075,9 +11090,12 @@
       "area": "linalg",
       "spec": "functions/linalg/matrix.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.multiply",
@@ -11085,9 +11103,12 @@
       "area": "linalg",
       "spec": "functions/linalg/multiply.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.norm",
@@ -11105,9 +11126,12 @@
       "area": "linalg",
       "spec": "functions/linalg/outer.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.prcomp",
@@ -11369,9 +11393,12 @@
       "area": "linalg",
       "spec": "functions/linalg/rbind.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.rcond",
@@ -11426,9 +11453,12 @@
       "area": "linalg",
       "spec": "functions/linalg/seq.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.solve",
@@ -11454,9 +11484,12 @@
       "area": "linalg",
       "spec": "functions/linalg/subtract.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.svd",
@@ -11487,9 +11520,12 @@
       "area": "linalg",
       "spec": "functions/linalg/t.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose element-wise arithmetic, matrix construction/manipulation, or sequence generation; this API does not itself implement a statistical estimator or inferential procedure. Source inspected to confirm scope."
     },
     {
       "id": "rstats.linalg.tcrossprod",
