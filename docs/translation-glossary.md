@@ -1,5 +1,10 @@
 # Statistical translation glossary
 
+
+## Multilingual foundation design
+
+This glossary is an audit and terminology-reference layer, not a runtime master dictionary. The project deliberately uses selective commonality: share concept definitions and useful validation rules, while preserving feature-specific translation structures where they make maintenance easier. See the [design principles](../experiments/translation-glossary/I18N-FOUNDATION-DESIGN.ja.md) and the [current architecture audit](../experiments/translation-glossary/I18N-ARCHITECTURE-AUDIT.ja.md) before proposing changes to the multilingual implementation.
+
 This reference starts from translations that are already present in rStats.js. It supports future translations and terminology audits. It follows the project's language policy: English is the primary development and source language; Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese are equal-status library locales. No non-English locale is the master translation, and the Japanese documentation glossary does not make Japanese the preferred runtime language.
 
 ## Sources and scope
