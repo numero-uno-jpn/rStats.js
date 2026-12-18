@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 514,
-    "needsMethodReview": 319,
+    "linked": 527,
+    "needsMethodReview": 306,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -343,9 +343,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cov.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1895",
+          "role": "theoretical-background",
+          "appliesTo": "Product-moment covariance used by the Pearson covariance and correlation family"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/cov.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.cor",
@@ -353,9 +361,27 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cor.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1895",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pearson product-moment correlation (method=pearson)"
+        },
+        {
+          "id": "spearman1904",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Spearman rank-order correlation (method=spearman)"
+        },
+        {
+          "id": "kendall1938",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kendall tau-b rank correlation (method=kendall)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/cov.ts"
+      ]
     },
     {
       "id": "rstats.distribution.pnorm",
@@ -2059,9 +2085,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/mad.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hampel1986_book",
+          "role": "theoretical-background",
+          "appliesTo": "Median absolute deviation as a robust scale estimator; the API's default normal-consistency constant remains specified by its own contract"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/quantile.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.margin-table",
@@ -2089,9 +2123,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/medpolish.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "tukey1977_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey median polish for two-way tables"
+        }
+      ],
+      "evidence": [
+        "src/models/tukeyEda.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.merge",
@@ -2109,9 +2151,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/mqcc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hotelling1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hotelling T-squared multivariate quality-control chart and phase-I limits"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.na-omit",
@@ -2129,9 +2179,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/oc-curves.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shewhart1931_book",
+          "role": "theoretical-background",
+          "appliesTo": "Operating-characteristic probability for classical Shewhart control charts; the implementation's chart-specific distributions are stated in source"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.pareto-chart",
@@ -2139,9 +2197,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/pareto-chart.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "juran1951_book",
+          "role": "theoretical-background",
+          "appliesTo": "Pareto analysis and cumulative-frequency presentation in quality control"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.pivot-longer",
@@ -2169,9 +2235,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/ppoints.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blom1958_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Blom plotting-position approximation for order statistics; R's small-sample offset is documented separately in the implementation"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qq.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.pretty",
@@ -2189,9 +2263,27 @@
       "area": "descriptive",
       "spec": "functions/descriptive/process-capability.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chou_owen_borrego1990",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Chou et al. lower confidence limits for Cp and one-sided Cpu/Cpl indices"
+        },
+        {
+          "id": "bissell1990",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Bissell approximate confidence limits for Cpk (implemented as Cp_k)"
+        },
+        {
+          "id": "boyles1991",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Boyles Taguchi Cpm index and its confidence limits"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.prop-table",
@@ -2247,9 +2339,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/qqline.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hyndman_fan1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample quantile definition selected for the two data quantiles defining the reference line"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qq.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.qqnorm",
@@ -2257,9 +2357,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/qqnorm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "blom1958_book",
+          "role": "theoretical-background",
+          "appliesTo": "Normal order-statistic plotting positions underlying the theoretical normal scores"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qq.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.scale",
@@ -2277,9 +2385,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/shewhart-rules.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nelson1984",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nelson tests for special causes on Shewhart control charts"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qcc.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.skewness",
@@ -10544,9 +10660,22 @@
       "area": "regression",
       "spec": "functions/models/line.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "tukey1977_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey's resistant line based on medians of the outer thirds"
+        },
+        {
+          "id": "velleman_hoaglin1981_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Computational and practical treatment of resistant lines in exploratory data analysis"
+        }
+      ],
+      "evidence": [
+        "src/models/tukeyEda.ts"
+      ]
     },
     {
       "id": "rstats.models.loglin",
