@@ -190,3 +190,17 @@ The current glossary includes additional normality, outlier, categorical-associa
 - For stationarity tests, state the null hypothesis explicitly (KPSS level vs trend stationarity; ADF/Phillips-Perron unit-root null).
 - For funnel-plot tests, state that they assess asymmetry/small-study effects, not publication bias as a proven cause.
 - For goodness-of-fit tests, identify the fitted/estimated parameters and any relevant assumptions when known.
+
+
+## 14. Label fallback and scope exclusions
+
+Before classifying a missing locale label as untranslated, inspect `src/format/render.ts`:
+1. selected-locale exact key;
+2. English exact key;
+3. selected-locale trimmed key;
+4. English trimmed key;
+5. raw property name.
+
+This means English-only keys may correctly fall back to an English abbreviation, while a key absent from English may fall back to its property name. Do not treat either case as a defect without checking the displayed output.
+
+Generic property names such as `start`, `adjusted`, `note`, `notes`, `exact`, `length`, and result-grouping `inference` may not merit glossary entries. Record deliberate exclusions with API property context so future sessions do not re-audit them unnecessarily.
