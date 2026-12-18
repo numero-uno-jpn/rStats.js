@@ -6,15 +6,15 @@ This report classifies the complete source-metadata patterns in `docs/translatio
 
 ## Primary entry patterns
 
-The current 236 glossary entries fall into three source patterns:
+The current 237 glossary entries fall into three source patterns:
 
 | Pattern | Count | `source.key` | English value |
 |---|---:|---|---|
-| Explicit FormatLocale label | 51 | Exact label key (for example `pValue`, `confInt`) | `displayText` is the explicit value in `FormatLocale.labels` |
+| Explicit FormatLocale label | 52 | Exact label key (for example `pValue`, `confInt`) | `displayText` is the explicit value in `FormatLocale.labels` |
 | English identity-fallback label | 19 | `FormatLocale.labels (English identity fallback)` | `translationKey` is the property key and `displayText` is that same key |
 | FormatLocale term | 166 | `FormatLocale.terms` | `translationKey` is the exact English term key and `displayText` is the key itself |
 
-All 236 primary entries now include:
+All 237 primary entries now include:
 - `source.path = "src/format/locale.ts"`;
 - a non-empty source key and English display text;
 - a locale-specific `translationPaths` entry for each of ja, fr, de, es, zhHans, ko, and ptBR;
@@ -40,7 +40,7 @@ Both describe the same structural lookup mechanism. A future validator may accep
 ## Exact inventory checks
 
 - 236 unique primary concept IDs.
-- 70 label concepts (51 explicit labels + 19 English identity-fallback labels).
+- 71 label concepts (52 explicit labels + 19 English identity-fallback labels).
 - 166 primary term concepts.
 - 49 unique source variants, all attached to existing concepts.
 - 241 term keys partitioned as 166 primary + 49 variants + 26 unselected.
