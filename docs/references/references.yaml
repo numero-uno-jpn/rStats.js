@@ -5005,6 +5005,7 @@ references:
       <p>競合リスク、累積発生率、打ち切り生存データと比例ハザードモデルの基礎を扱う初版教科書。src/models/competingRisks.ts の競合リスク理論の出典。2002 年第2版とは別レコード。</p>
 
 
+  cochran_estimates1954:
     type: article
     authors: [Cochran WG]
     year: 1954
@@ -5421,5 +5422,3 @@ references:
       DOI: "https://doi.org/10.1111/j.2044-8317.1964.tb00244.x"
     note_ja: |
       <p>直交回転後の負荷量をべき乗した目標行列に合わせて斜交回転する Promax 法の原著。src/multivariate/promax.ts の Promax 回転の根拠。</p>
-
-  cochran_estimates1954:
