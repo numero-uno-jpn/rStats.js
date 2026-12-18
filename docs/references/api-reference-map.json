@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 682,
-    "needsMethodReview": 151,
+    "linked": 683,
+    "needsMethodReview": 150,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -7950,9 +7950,33 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/odds-ratio.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "Wald odds-ratio estimate and log-Wald confidence interval, plus Pearson chi-square comparison for a 2 x 2 table; not the score interval"
+        },
+        {
+          "id": "fisher1935",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Conditional exact test of independence in a 2 x 2 table using the hypergeometric distribution; this supports the Fisher p-value, not the conditional MLE interval"
+        },
+        {
+          "id": "fay2010",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Two-sided mid-p exact tests and matching confidence intervals for discrete data; supports method='midp'"
+        },
+        {
+          "id": "miettinen_nurminen1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Constrained-MLE score statistic and score confidence limits for the odds ratio in an unstratified 2 x 2 table; supports method='score'"
+        }
+      ],
+      "evidence": [
+        "src/htest/twoByTwo.ts",
+        "src/htest/core/twoProportions.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.omega-squared",

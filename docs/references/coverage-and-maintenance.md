@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 530 records: 152 imported records and 378 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 531 records: 152 imported records and 379 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 682 functions have verified reference links (1,340 links), 151 remain `needs-method-review`, and 90 I/O, formatting, locale, data-wrangling, or plot-data utility functions are `not-statistical-method`. The 682 mapped functions are only the verified subset; the remaining 151 statistical functions are deliberately not filled by inference. The normalized JSON index has been regenerated from the YAML and API map: all 530 records have unique IDs, 426 records carry API backlinks, and all 1,340 API-map links resolve. The index counts 408 DOI, 86 PMID, and 63 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 683 functions have verified reference links (1,344 links), 150 remain `needs-method-review`, and 90 I/O, formatting, locale, data-wrangling, or plot-data utility functions are `not-statistical-method`. The 683 mapped functions are only the verified subset; the remaining 150 statistical functions are deliberately not filled by inference. The normalized JSON index has been regenerated from the YAML and API map: all 531 records have unique IDs, 428 records carry API backlinks, and all 1,344 API-map links resolve. The index counts 409 DOI, 87 PMID, and 63 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;

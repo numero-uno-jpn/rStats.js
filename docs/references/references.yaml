@@ -8539,3 +8539,20 @@ references:
       DOI: "https://doi.org/10.1093/biomet/31.3-4.313"
     note_ja: |
       <p>二つの Poisson 系列の均質性検定を扱う原著。二標本の合計イベント数に条件付けると二項分布に帰着する正確検定の理論的背景であり、src/htest/poissonTest.ts の二標本 Poisson 率比較に対応する。</p>
+
+  miettinen_nurminen1985:
+    type: article
+    authors: [Miettinen O, Nurminen M]
+    year: 1985
+    title: "Comparative analysis of two rates"
+    journal: "Statistics in Medicine"
+    volume: 4
+    issue: 2
+    pages: "213-226"
+    doi: "10.1002/sim.4780040211"
+    pmid: 4023479
+    links:
+      DOI: "https://doi.org/10.1002/sim.4780040211"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/4023479/"
+    note_ja: |
+      <p>二つの率の差・比・オッズ比を比較するための制約付き推定と score chi-square 法を論じた原著。オッズ比の score 統計量は Cornfield の非層別 2×2 表の効率的 score に基づく。src/htest/core/twoProportions.ts と src/htest/twoByTwo.ts の method="score" に直接対応する。</p>

@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 530,
-    "withDOI": 408,
-    "withPMID": 86,
+    "records": 531,
+    "withDOI": 409,
+    "withPMID": 87,
     "withISBN": 63,
-    "withJapaneseNotes": 530,
-    "linkedToApi": 426
+    "withJapaneseNotes": 531,
+    "linkedToApi": 428
   },
   "records": [
     {
@@ -246,14 +246,16 @@
       "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>\n<p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや\nベイズ的アプローチなど、より現代的な手法が追加されている。</p>\n<p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>",
       "apiFunctions": [
         "lblTest",
-        "pairwisePropTest"
+        "pairwisePropTest",
+        "oddsRatio"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/htest/tableTests.ts",
-        "src/htest/pairwise.ts"
+        "src/htest/pairwise.ts",
+        "src/htest/twoByTwo.ts"
       ]
     },
     {
@@ -5776,9 +5778,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>離散データの両側正確検定と整合する信頼区間を扱う exact2x2 パッケージの解説論文。mid-p 法などに使用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "oddsRatio"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/twoByTwo.ts"
+      ]
     },
     {
       "id": "feller1968_book",
@@ -6094,14 +6102,16 @@
       "noteJa": "<p>周辺度数を固定した条件のもとで 2×2 分割表の正確な確率を求める考え方 (Fisher の正確確率検定) を論じた論文。</p>\n<p>同時期に Irwin (1935) も同じ検定を独立に示しており、両者の名を取って Fisher-Irwin 検定とも呼ばれる。</p>",
       "apiFunctions": [
         "chisqTest",
-        "fisherTest"
+        "fisherTest",
+        "oddsRatio"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/htest/fisherTest.ts",
-        "src/htest/tableTests.ts"
+        "src/htest/tableTests.ts",
+        "src/htest/twoByTwo.ts"
       ]
     },
     {
@@ -13905,6 +13915,51 @@
         "src/htest/mcnemarTest.ts",
         "src/htest/sampleSize.ts",
         "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "miettinen_nurminen1985",
+      "citationKey": "miettinen_nurminen1985",
+      "type": "article",
+      "title": "Comparative analysis of two rates",
+      "authors": [
+        "Miettinen O",
+        "Nurminen M"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 4,
+        "issue": 2,
+        "pages": "213-226"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4780040211",
+        "PMID": "4023479"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4780040211",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/4023479/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4780040211"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4023479/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二つの率の差・比・オッズ比を比較するための制約付き推定と score chi-square 法を論じた原著。オッズ比の score 統計量は Cornfield の非層別 2×2 表の効率的 score に基づく。src/htest/core/twoProportions.ts と src/htest/twoByTwo.ts の method=\"score\" に直接対応する。</p>",
+      "apiFunctions": [
+        "oddsRatio"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/core/twoProportions.ts",
+        "src/htest/twoByTwo.ts"
       ]
     },
     {
