@@ -238,3 +238,24 @@ Added `experiments/translation-glossary/FORMAT-LABELS-INVENTORY.md` after inspec
 3. Select additional high-value concepts from the 241 `terms` keys and 715 non-English label keys, keeping definitions and domain context explicit.
 4. Re-run source-exact validation for all 75 glossary entries after any edits; keep all seven non-English locales equal.
 5. Consider a reproducible validator once the source mapping schema is stable, then continue the Japanese term audit and treatment terminology review.
+
+
+## Further expansion from property-label fallback keys
+
+Added 19 definition-backed entries from keys that exist in all seven non-English `labels` maps but not in the English `labels` object. For these, English falls back to the property key itself; the JSON records `FormatLocale.labels`, the exact property key, and the seven translation source paths. Added terms include evaluation times, strata/stratum, seasonal and trend components, MDS stress, confidence band, time-series lag, statistical component, spectral phase, proportion, time series, period, deviation, remainder component, coordinate points, model error, iteration, and model term.
+
+Important contextual findings:
+- `phase` in `time-series.json` (`SpecResult.phase#summary`) is spectral phase, but the current Japanese format label is 「段階」. 「位相」 is the semantically appropriate candidate; runtime locale text remains untouched.
+- `trend` is 「傾向」 in the format locale, while API prose often uses 「トレンド」.
+- `remainder` is 「残り」 in the format locale, while API descriptions explain it as a residual component.
+- These are evidence-backed review flags, not silent corrections.
+
+The glossary now has **94 entries** (48 initial labels + 27 result terms + 19 fallback property labels). Re-extracted all source maps and compared all eight language values for all 94 entries: 0 mismatches; 94 unique IDs; all eight translations are non-empty.
+
+## Current restart point
+
+1. Continue tracing the remaining translation-only label keys in `FORMAT-LABELS-INVENTORY.md` to their API property definitions; do not infer generic meanings from key names alone.
+2. Audit the nine English-only keys for intended identity fallback and capitalization.
+3. Review the 94 entries for conceptual precision, especially `phase`, `trend`, `remainder`, `seasonal`, and `inactive treatment` wording.
+4. Continue selecting high-value concepts from the remaining `FormatLocale.terms` keys and API property labels, with source context and independent locale extraction.
+5. Add reproducible validation only after deciding whether the current JSON schema is stable enough.
