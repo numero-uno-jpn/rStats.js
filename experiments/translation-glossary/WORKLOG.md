@@ -1654,3 +1654,10 @@ Updated the `rSquared` definition, context, and note to make the linear-model co
 A source scan of model result types found three active result contexts for `FormatLocale.labels.scale`: `SurvregResult.scale` is the parametric survival/AFT error-distribution scale (per stratum where stratified); `TobitSummaryResult.scale` is the Tobit error-distribution scale; and `RlmResult.scale` is the estimated robust residual scale, using the selected MAD/Huber/proposal-2 estimator. The earlier suggestion that this result label might denote a nominal/ordinal measurement scale was unsupported by these producers.
 
 Updated the glossary definition/context/note to record the actual result families and distinguish their meanings. Added a locale-specific review candidate for the existing translations (ja 「尺度」, fr `échelle`, de `Skala`, es `escala`, zhHans 「尺度」, ko 「척도」, ptBR `escala`) without proposing unreviewed replacements. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Corrected the QM single-coefficient interpretation
+
+A line-by-line review of the QM calculation in `src/models/metaAnalysis.ts` found that the initial glossary wording “tests moderator coefficients, excluding the intercept” was too absolute. For multiple coefficients, the implementation excludes the intercept and jointly tests the moderator coefficients. For a one-coefficient model (`p === 1`), it tests that sole coefficient; with an intercept-only model, this is the overall intercept/effect test. The reference distribution is chi-squared for z tests and F for t/Knapp–Hartung tests.
+
+Corrected the `moderatorOmnibusStatisticQM` definition, context, and note and documented the exception in the semantic audit. No translations or runtime code changed.
