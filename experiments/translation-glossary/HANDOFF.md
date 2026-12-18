@@ -38,6 +38,8 @@ Do not treat the static source comparison as semantic review, runtime verificati
 
 ## Latest semantic corrections
 
+- Linear mixed-model degrees of freedom: `df` now warns that `lmerSummary()`/`lmerAnova()` use contrast-specific Satterthwaite approximations, not necessarily integer residual df; the coefficient formula and joint-test handling are documented in `SEMANTIC-DEFINITION-AUDIT.md` and WORKLOG.
+
 - Repeated-measures corrections: Greenhouse–Geisser epsilon `tr(A)^2 / (p tr(A^2))`, Huynh–Feldt estimate and its cap/fallback, and the distinct computability conditions for epsilon corrections versus Mauchly's W are now recorded in `SEMANTIC-DEFINITION-AUDIT.md` and WORKLOG. No GG/HF glossary concept was added because the current selected source-key inventory does not establish a separate term entry.
 
 - Mauchly's test of sphericity: the covariance null on the specified orthonormal contrast space, normalized-determinant W statistic, general M/X subspace, optional between-group residualization, asymptotic corrected p-value, and distinction from Greenhouse–Geisser/Huynh–Feldt degrees-of-freedom corrections are now explicit. See the latest WORKLOG entry and `SEMANTIC-DEFINITION-AUDIT.md`.
