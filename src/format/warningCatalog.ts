@@ -1101,6 +1101,7 @@ function translatePatternWithPatterns(
     if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
     if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding" || placeholder.kind === "warning") && value.length === 0) return message;
     const replacement = placeholder.kind === "warning" ? translatePatternWithPatterns(value, dictionary, patterns) : value;
+    if (pattern.id === "models.warning.prefixed" && placeholder.kind === "warning" && replacement === value) return message;
     translated = translated.split(`{${placeholder.name}}`).join(replacement);
   }
   return translated;
