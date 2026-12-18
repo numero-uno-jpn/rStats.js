@@ -1591,3 +1591,8 @@ Reviewed `src/htest/rankTests.ts` and `src/htest/ansariTest.ts`.
 - Ansari–Bradley uses symmetric pooled-rank scores `min(r, N + 1 - r)` and sums the first sample's scores. Its optional estimate/interval concerns the first-to-second scale ratio with locations taken as zero; limits can be undefined when the samples differ in location.
 
 Updated both glossary definitions and contexts and recorded the implementation evidence in `SEMANTIC-DEFINITION-AUDIT.md`. No translations, runtime code, API translation JSON, generated files, or tests changed.
+
+
+### Translation source parity check for the variance/scale-test batch
+
+Directly compared the current glossary values with the exact keys in each locale's `src/format/{ja,fr,de,es,zh,ko,pt}.ts` dictionary for `bartlettTest`, `flignerKilleenTest`, `leveneTest`, `moodScaleTest`, and `ansariBradleyTest`: all 35 locale/source pairs matched. This verifies transcription fidelity only; it is not an independent linguistic review.
