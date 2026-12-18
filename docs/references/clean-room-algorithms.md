@@ -19,11 +19,28 @@ The following references were identified directly in rStats.js source comments a
 | Benjamini–Hochberg FDR adjustment | Benjamini & Hochberg (1995), `benjamini_hochberg1995` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
 | Benjamini–Yekutieli FDR adjustment under dependency | Benjamini & Yekutieli (2001), `benjamini_yekutieli2001` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
 | Adjusted p-value interpretation | Wright (1992), `wright1992` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
+| Optimal one-dimensional k-means by dynamic programming | Wang & Song (2011), `ckmeans2011` | [src/multivariate/ckmeans.ts](../../src/multivariate/ckmeans.ts) |
+| Fisher / Jenks optimal class intervals | Fisher (1958), `fisher1958`; Jenks (1977), `jenks1977` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Head/tail breaks | Jiang (2013), `jiang2013` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Bagged clustering for class intervals | Leisch (1999), `leisch1999` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Data-based histogram bin width (dpih) | Wand (1997), `wand1997` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Kenward–Roger small-sample inference | Kenward & Roger (1997), `kenward_roger1997`; Halekoh & Højsgaard (2014), `halekoh_hojsgaard2014` | [src/models/kenwardRoger.ts](../../src/models/kenwardRoger.ts) |
+| QUADPACK adaptive quadrature | Piessens et al. (1983), `quadpack1983_book` | [src/integrate/quadpack.ts](../../src/integrate/quadpack.ts), [src/numerics/integrate.ts](../../src/numerics/integrate.ts) |
+| L-BFGS-B bound-constrained optimization | Byrd et al. (1995), `byrd_lu_nocedal_zhu1995`; Zhu et al. (1997), `zhu_byrd_lu_nocedal1997` | [src/optim/lbfgsb.ts](../../src/optim/lbfgsb.ts) |
+| Nelder–Mead, BFGS and conjugate-gradient methods | Nash (1990), `nash1990_book` | [src/optim/optim.ts](../../src/optim/optim.ts) |
+| Nonlinear optimization / nonlinear equations | Dennis & Schnabel (1983), `dennis_schnabel1983_book` | [src/optim/nlm.ts](../../src/optim/nlm.ts) |
+| Brent minimization and root finding | Brent (1973), `brent1973_book` | [src/numerics/integrate.ts](../../src/numerics/integrate.ts) |
+| Simulated annealing (SANN) | Bélisle (1992), `belisle1992` | [src/optim/optim.ts](../../src/optim/optim.ts) |
+| STL seasonal-trend decomposition | Cleveland et al. (1990), `cleveland1990_stl` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
+| SUPSMU variable-span smoothing | Friedman (1984), `friedman1984_report` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
+| ETS state-space exponential smoothing | Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
+| ARIMA / state-space likelihood | Brockwell & Davis (1996), `brockwell_davis1996_book`; Durbin & Koopman (2001), `durbin_koopman2001_book`; Gardner et al. (1980), `gardner_harvey_phillips1980`; Jones (1980), `jones1980_arma` | [src/timeseries/arima.ts](../../src/timeseries/arima.ts) |
+| Cox mixed-effects / multivariate frailty | Ripatti & Palmgren (2000), `ripatti_palmgren2000`; Therneau & Grambsch (2000), `therneau2000_book` | [src/models/coxme.ts](../../src/models/coxme.ts) |
 
 ## Additional algorithm citations already visible in source comments
 
-These source-comment citations now have records in `references.yaml`. Hommel (1988) was also added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
+The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
 
 ## Scope note
 
-This is a curated extraction of explicit citations found in the inspected source files, not a complete survey of all numerical algorithms in the package. Other methods rely on textbook results, R documentation, standard statistical theory, or dedicated oracle behavior specifications. Those need a systematic inventory before claiming complete per-method coverage.
+This is a curated extraction of explicit citations found in the inspected source files, not a complete survey of all numerical algorithms in the package. The source mapping is now substantially broader, but other methods still rely on general textbooks, R documentation, standard statistical theory, or dedicated oracle behavior specifications; the package-wide gap list remains in `api-coverage-audit.md`.
