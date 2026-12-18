@@ -205,6 +205,7 @@ function optimalRuns(x: readonly number[], k: number): number[] {
  *
  * @param x - the values
  * @param n - the number of classes (default: Sturges' rule); styles "fixed", "headtails" and "box" do not use it
+ * @param options - classing method and method-specific settings, such as fixed breakpoints
  * @category Multivariate analysis
  * @example
  * ```ts
