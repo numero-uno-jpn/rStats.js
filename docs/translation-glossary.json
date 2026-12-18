@@ -7478,7 +7478,7 @@
     },
     {
       "id": "differenceInPseudoMedian",
-      "concept": "difference in (pseudo)median",
+      "concept": "Hodges-Lehmann location estimate",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
