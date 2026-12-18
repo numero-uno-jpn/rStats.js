@@ -1059,3 +1059,19 @@ The 32 remaining unselected `FormatLocale.terms` keys were triaged by function r
 The detailed exact-key grouping and rationale are now recorded in `FORMAT-TERMS-INVENTORY.md`. This is a conservative triage, not a claim that every one of the 32 call sites has been traced. The remaining meaningful candidates (`rejected`/`not rejected`, `exact`, `analytical`, etc.) should only be promoted after the source result field that emits them is confirmed. The already-resolved `p`/`prop {n}`/`prop 1`/`prop 2` and `anova` keys are excluded from this remainder.
 
 Totals after the ANOVA addition: **227 concepts** (67 labels + 160 primary term concepts), **49 variants** attached to 36 concepts; **209/241** term keys represented and **32 remain unselected**. The new `anova` source phrase was added without changing any runtime source or locale dictionary. The latest full direct locale comparison should be rerun after this new entry before claiming updated all-entry validation.
+
+
+### Full source audit after ANOVA addition
+
+The all-entry comparison was rerun after adding `analysisOfVariance`; the prior audit count is superseded. Results:
+
+- 227 unique concept IDs; 160 primary term concepts and 67 result-label concepts.
+- 49 source variants attached to 36 concepts; 276 primary/variant source records.
+- **1,932 locale source comparisons (276 × 7), zero mismatches.**
+- **1,932 placeholder-set comparisons, zero mismatches.**
+- Zero duplicate source keys within either source map when using the exact `translationKey`.
+- Zero missing definitions, contexts, or locale translations.
+- Each of the seven locale dictionaries has exactly 241 term keys and 715 label keys.
+- The 241-key inventory has 209 selected keys (160 primary + 49 variants) and 32 unselected keys.
+
+This is a complete manual/programmatic source comparison over the connector-fetched files, not execution of the repository's `validate.mjs`. The validator remains unexecuted in a checkout. Independent specialist-language review also remains outstanding.
