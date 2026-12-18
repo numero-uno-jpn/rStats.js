@@ -340,9 +340,9 @@
         "ko": "자유도",
         "ptBR": "gl"
       },
-      "note": "The English display label is abbreviated as 'df'.",
+      "note": "The English display label is abbreviated as 'df'. Do not assume a reported denominator df is an integer or the residual df: for example, `lmerSummary()` uses Satterthwaite's approximation for each fixed-effect coefficient, and `lmerAnova()` uses it for term-level F tests. In the implementation, a coefficient contrast with estimated variance v and gradient g in the variance parameters has df = 2v² / (g′Ag), where A is the asymptotic covariance of those variance-parameter estimates. The degrees of freedom depend on the tested contrast.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in test and model summaries. A result may report one degree of freedom or separate numerator, denominator, and residual degrees of freedom."
+      "context": "Displayed in test and model summaries. A result may report one degree of freedom or separate numerator, denominator, and residual degrees of freedom. In linear mixed-model inference, denominator degrees of freedom can be contrast-specific Satterthwaite approximations that account for uncertainty in estimated variance components, rather than integer residual degrees of freedom."
     },
     {
       "id": "nobs",
