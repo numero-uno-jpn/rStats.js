@@ -1816,3 +1816,12 @@ For a tested orthonormal contrast space of dimension p, the covariance/cross-pro
 The source permits a general contrast space: M spans the tested space and X spans the subspace projected out. Optional group labels remove between-group means before the within-subject cross-products. The p-value is an asymptotic chi-squared approximation with a finite-sample correction expansion, not an exact test. Zero/one-dimensional tested spaces and insufficient residual degrees of freedom are rejected. In aovEz, Greenhouse–Geisser and Huynh–Feldt epsilons correct the univariate F-test degrees of freedom; they are distinct from Mauchly's W and may remain defined when the error SSP matrix is singular and Mauchly's test is unavailable.
 
 Updated the English definition/context and added the source-grounded distinctions to SEMANTIC-DEFINITION-AUDIT.md. No locale strings, runtime code, API translations, generated files, or tests changed. Review status remains transcription-only. Validator/compiler/tests remain unrun in a real checkout.
+
+
+## 2026-12-19 — Specified Greenhouse–Geisser and Huynh–Feldt epsilon corrections
+
+Followed the Mauchly review into `src/models/aovEz.ts`. For a within-subject term with p contrast columns, the implementation computes GG epsilon as tr(A)^2 / [p tr(A²)], where A is the error cross-product matrix in the term's contrast coordinates. Both numerator and denominator degrees of freedom of the univariate F test are multiplied by this epsilon.
+
+The HF estimate is ((d + 1) p GG − 2) / [p(d − p GG)], with d the between-subject residual degrees of freedom. The p-value calculation caps HF epsilon at 1. If d − p GG is not positive, HF is undefined; requesting HF then falls back to GG and warns. GG can be defined for a nonzero singular error matrix, whereas Mauchly's W requires a nonsingular matrix. A zero/rounding-level error matrix yields no sphericity corrections. These are degrees-of-freedom corrections, not alternative tests of sphericity.
+
+Added the formulae, bounds/conditions, fallback, and distinction from Mauchly's test to SEMANTIC-DEFINITION-AUDIT.md. No locale values, runtime source, API translations, or tests changed. No new glossary concept was added because the GG/HF table headings are not currently selected source concepts; any promotion requires a separate source-key/inventory review.
