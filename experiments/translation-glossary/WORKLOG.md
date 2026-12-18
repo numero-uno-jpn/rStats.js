@@ -8,6 +8,18 @@
 - Scope: documentation and glossary data only. No locale dictionaries, API translations, implementation code, or tests have been changed.
 - No pull request has been opened.
 
+## Language-policy clarification
+
+The project's language model is now stated explicitly in both glossary files:
+
+- English is the primary development language and the source language for API terminology.
+- Japanese documentation is provided because the maintainers are Japanese; this does not make Japanese the preferred runtime locale or the translation pivot.
+- Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese are seven equal-status library locales.
+- Each locale's established translation must be collected from its own repository source and compared directly with the shared concept definition. Do not translate the other six locales via Japanese, and do not treat the Japanese API glossary as authoritative for them.
+- English is recorded as the source-language term; the seven translated locales are explicitly listed as peers in the JSON metadata.
+
+This corrects the earlier wording that suggested the Japanese API glossary should be the source of established terminology choices generally. It is evidence for Japanese documentation terminology only.
+
 ## Completed
 
 ### 1. Reuse the existing Japanese API glossary
