@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The glossary currently contains 158 selected, definition-backed primary term concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 47 separately tracked source-phrase variants. Thus 205 keys are represented and 36 remain unselected. The one-sample, paired, and Welch two-sample TOST phrases are separate concepts, not variants of the pooled-variance two-sample TOST. The remaining keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 159 selected, definition-backed primary term concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 49 separately tracked source-phrase variants. Thus 208 keys are represented and 33 remain unselected. The one-sample, paired, and Welch two-sample TOST phrases are separate concepts, not variants of the pooled-variance two-sample TOST. The remaining keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
@@ -268,7 +268,7 @@ The remaining 44 keys were not added mechanically. They include generic method/o
 - **`tau`** is a standalone label for Kendall's rank-correlation coefficient (Kendall's tau, τ), based on concordant and discordant pairs. It is represented by the `kendallTau` concept.
 - **`p`** is translated as a p-value in all seven locales, so it is recorded as a source variant of the existing `pValue` concept rather than as generic probability.
 
-The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The seven `terms.p` values are all exactly `p`; the p-value translations belong to the separate `labels.p` key.
+The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The seven `terms.p` values are all exactly `p`, as appropriate for the sample-proportion symbol; the p-value translations belong to the separate `labels.p` key.
 
 
 ### Term keys shared with result-property labels
