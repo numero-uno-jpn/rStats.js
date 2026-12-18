@@ -3861,9 +3861,10 @@ references:
       <p>非 stiff 常微分方程式の数値解法を扱う教科書。Runge–Kutta 法を含む ODE 数値積分の理論的背景。src/numerics/ode.ts の固定刻み Euler・Heun (rk2)・古典的 RK4 の一般的な参考資料であり、各係数の直接の実装出典とまでは主張しない。</p>
 
   cephes_doubledoc:
-    type: webpage
+    type: software
     authors: [Moshier SL]
     year: 2000
+    version: "Cephes 2.8"
     title: "Cephes Mathematical Library: Double Precision Special Functions"
     publisher: "Netlib"
     links:
@@ -3873,9 +3874,10 @@ references:
       <p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/ndtri.ts および erf.ts が Cephes 由来の近似式・有理関数を含むことを示すアルゴリズム系譜の資料。個々の実装は SciPy xsf の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>
 
   scipy_xsf_c6a3afe:
-    type: webpage
+    type: software
     authors: [SciPy Developers]
     year: 2026
+    version: "commit c6a3afef194c58892c67266c28d52773e7a61389"
     title: "SciPy XSF special-functions source snapshot c6a3afe"
     publisher: "SciPy"
     links:
@@ -3884,9 +3886,10 @@ references:
       <p>src/special/ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>
 
   boost_math_bessel_0a0fb4e:
-    type: webpage
+    type: software
     authors: [Zhang X, Maddock J, Borland M]
     year: 2026
+    version: "commit 0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b"
     title: "Boost.Math Bessel-function implementation source snapshot 0a0fb4e"
     publisher: "Boost C++ Libraries"
     links:
@@ -3943,11 +3946,11 @@ references:
       <p>順位和に基づき複数処置群を対照群と比較する Steel 法の原著。src/htest/multipleComparisons.ts の Steel many-to-one 法の根拠。Steel (1960) の全ペア比較論文とは別文献。</p>
 
   dwass1960:
-    type: article
+    type: chapter
     authors: [Dwass M]
     year: 1960
     title: "Some k-Sample Rank-Order Tests"
-    journal: "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling"
+    booktitle: "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling"
     publisher: "Stanford University Press"
     pages: "198-202"
     note_ja: |
@@ -4001,9 +4004,10 @@ references:
       <p>一般化 Cochran Q 統計量とそのモーメントをメタ回帰へ拡張する方法を提示した論文。src/meta/genq.ts の moderators を含む GENQM 系の根拠。Jackson (2013) の単純メタ解析における Q-profile 区間とは区別する。</p>
 
   lapack3121_source:
-    type: webpage
+    type: software
     authors: [Reference-LAPACK Developers]
     year: 2025
+    version: "3.12.1"
     title: "LAPACK Reference Source, Release v3.12.1"
     publisher: "Reference-LAPACK"
     links:
@@ -4018,9 +4022,10 @@ references:
       <p>src/linalg/qr.ts が lapack:true の分岐で明記する LAPACK 3.12.1 の列ピボット QR 参照実装。dgeqp3/dlaqp2/dlarfg/dlarf1f/dorm2r の版を固定して参照する。Cholesky、balancing、Schur、solve の各実装は LAPACK 3.12.0 と明記されているため、別レコードに分けた。</p>
 
   lapack3120_source:
-    type: webpage
+    type: software
     authors: [Reference-LAPACK Developers]
     year: 2023
+    version: "3.12.0"
     title: "LAPACK Reference Source, Release v3.12.0"
     publisher: "Reference-LAPACK"
     links:
