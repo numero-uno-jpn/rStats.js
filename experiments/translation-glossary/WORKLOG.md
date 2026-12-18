@@ -1156,3 +1156,12 @@ Reviewed `experiments/translation-glossary/validate.mjs` without executing it. I
 Potential hardening items were identified: validate primary `source.path`; clarify whether primary `translationPaths` are required; validate `source.kind`, review status, and glossary metadata against the configured locale/source inventory. These are not yet changed because the full set of source metadata variants must be classified first. Do not tighten the schema based on a few examples, and do not claim the validator passes: it remains unexecuted in a repository checkout.
 
 Updated `docs/translation-glossary.md` to link the design principles and architecture audit. This makes the non-centralization decision visible to future glossary maintainers.
+
+
+## Final checkpoint for continuation — 2026-12-18
+
+- Refreshed `experiments/translation-glossary/HANDOFF.md` with the design decision, architecture audit measurements, existing test coverage, validator caveats, and exact next tasks.
+- Latest preceding HEAD before this work-log update: `3865e10ea932bb43cb8a30449f7f605d604ec6b2`.
+- The branch remains documentation/reference-only; no runtime or test changes were made.
+- Live branch comparison immediately before the handoff refresh: 240 ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Recheck after this commit.
+- The validator remains unexecuted. Static comparisons performed in this session: warning dictionaries 402 keys × 8 locales with full parity; report dictionaries 18 keys × 8 locales with full key and placeholder parity. These are source inspections, not runtime test results.
