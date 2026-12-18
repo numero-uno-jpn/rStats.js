@@ -115,3 +115,6 @@ The coefficient-symbol keys `rho` and `tau` are represented as separate concepts
 
 
 Five additional term-map keys (`mean`, `correlation`, `variance`, `standard deviation`, and `statistic`) have the same wording and seven locale values as existing result-property label concepts. They are preserved as term-map source variants under those concepts, so the glossary records both dictionary contexts without duplicating the underlying statistical concepts.
+
+
+See [SOURCE-VARIANT-REVIEW.md](../experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md) for the semantic audit of all 49 exact source variants. The review distinguishes lexical/display variants from method, design, and alternative-hypothesis variants; it also records source-string defects without silently changing runtime keys.
