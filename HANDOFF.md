@@ -16,12 +16,18 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
 W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
 
-**動いているもの (セッション 88 の終わりの時点、2026-12-18):** (1) **ChatGPT w9 = W9 の外部の読み手** は答えまで済み (ブランチ
-chatgpt/w147-w9、答え experiments/w147/w9/precheck-answer.md を dev/w-1.47 に取り込み済み)。(2) **R-devel のイメージの作り直し** (rstats-rdevel-amd64、
-oracle/Dockerfile.rdevel) → `node scripts/differences.mjs report repro R045 R046 R047 R048 R050 R051 R052 R053 R054 R055 R056 R058 R059 R060 R061 R062
-R077 R078 R070` で答えの主張 (「r91108 でも残る」「R045 は NaN に変わった」) を R 4.6.2 と R-devel で確かめる → 送る・直して送る・送らないの表をユーザーに。
+**セッション 88 の終わり (2026-12-18、token の都合で止めた) — 次のセッションはここから:**
+1. **W9 の再現の結果を見る:** 止めた時点で `node scripts/differences.mjs report repro R045 … R070` (19 件、R 4.6.2 と R-devel r91079) を後ろで流していた。
+   結果は differences/reports.json の bugReport.reproduction と experiments/repro/ (dev/w-1.47 の作業ツリーに**未コミット**)。終わっていなければ同じ
+   コマンドで流し直す。ChatGPT w9 の答え (experiments/w147/w9/precheck-answer.md: 送る 6・直して送る 6・送らない 7) と突き合わせて、送る・直して送る・
+   送らないの表をユーザーに出す (R045 は「R-devel で NaN に変わった」という答えの主張を確かめる)。D1548 (emmeans の emtrends) も報告の候補。
+2. **ChatGPT c2** (結果の欄の TSDoc 39 種類と日本語の API の訳、ブランチ chatgpt/w147-c2、依頼文 experiments/w147/request-c2.ja.md) をユーザーが送ったか確かめ、
+   SHA が来たら `zsh experiments/w147/tools/check-branch.sh chatgpt/w147-c2 experiments/w147/c2` で検査。
+3. **エージェント (W3 の残り 8 件と forecast 9.1.0) を起動し直す:** 依頼文 experiments/w147/request-agent-w3b.ja.md (起動してすぐ止めた。w147num に途中の
+   未追跡のファイルあり)。先に `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`。
 セッション 88 で済んだこと: W5 の llm-fill (haiku $0.1346) と警告の when (haiku $0.0296)、W4 (todo の網羅 0、エージェント 2 回、simple each と emtrends の
-順序のモードまで)、W6 (ChatGPT ui-030 完了)、往復の試験が見つけた抽出の誤り 2 種 (条件つき・式の既定値) の直し、D0616・D1547 (#551 閉)・forecast 9.1.0 の記録。
+順序のモードまで、全体の試験 13602 通過)、W6 (ChatGPT ui-030 完了)、往復の試験が見つけた抽出の誤り 2 種 (条件つき・式の既定値) の直し、D0616・D1547
+(#551 閉)・forecast 9.1.0 の記録、W9 の外部の読み手の答え。
 **ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
 
 **残りの作業 (W ごと):**
