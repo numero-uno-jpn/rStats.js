@@ -859,3 +859,21 @@ The inventory now has 221 concepts: 67 labels and 154 primary term concepts, plu
 
 Manual audit: 267 unique source phrases (221 primary entries + 46 source variants). No duplicate IDs or source keys were introduced. Validator execution remains pending a repository checkout.
 
+
+
+## Cross-map label/term key reconciliation
+
+The remaining-key audit identified five term keys whose display wording is also represented by an existing result-property label concept: `mean`, `correlation`, `variance`, `standard deviation`, and `statistic`. These are not new statistical concepts, but they are real, distinct keys in `FormatLocale.terms`. I fetched the seven locale dictionaries and compared each term-map value directly with the corresponding existing label concept translation. All five matched exactly in all seven locales.
+
+Added each term-map key as a source variant under its existing concept:
+- `mean` → `mean`
+- `correlation` → `correlation`
+- `variance` → `variance`
+- `standard deviation` → `sd`
+- `statistic` → `statistic`
+
+The `statistic` term-map key coexists with the `test statistic` variant on the same concept; the host primary `statistic` comes from the label dictionary, while both variants are exact term-map keys. This is a cross-map provenance distinction, not a duplicate within one map.
+
+The glossary now has 221 concepts (67 labels + 154 primary term concepts) and 51 source variants attached to 37 concepts. It represents 205 of 241 term keys (154 + 51), leaving **36** unselected. There are 272 primary/variant source records (221 concepts + 51 variants); 271 distinct English display strings because the term-map `statistic` key shares its spelling with the label-map host. No duplicate concept IDs or duplicate keys within the same source map were introduced.
+
+Manual source checks compared all five new term-map values against the corresponding seven locale dictionaries and the host translations; all 35 comparisons matched. Validator execution remains pending a repository checkout.
