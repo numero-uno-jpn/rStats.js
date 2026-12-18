@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 720,
-    "needsMethodReview": 94,
-    "notStatisticalMethod": 109
+    "linked": 736,
+    "needsMethodReview": 76,
+    "notStatisticalMethod": 111
   },
   "entries": [
     {
@@ -5361,9 +5361,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/baujat.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "baujat2002",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "study-level contribution to Cochran Q and influence on the pooled estimate in the Baujat plot"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaextra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.binom-ci",
@@ -5664,9 +5672,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/coefci.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "zeileis2002",
+          "role": "software-lineage",
+          "appliesTo": "coefficient confidence intervals with a user-supplied covariance estimator; package behavior lineage"
+        },
+        {
+          "id": "zeileis2004",
+          "role": "theoretical-background",
+          "appliesTo": "only when the supplied covariance estimator is HC/HAC; not a citation for the generic CI formula"
+        }
+      ],
+      "evidence": [
+        "src/models/sandwich.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.coeftest",
@@ -5674,9 +5695,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/coeftest.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "zeileis2002",
+          "role": "software-lineage",
+          "appliesTo": "coefficient Wald/t/z tests with a user-supplied covariance estimator; package behavior lineage"
+        },
+        {
+          "id": "zeileis2004",
+          "role": "theoretical-background",
+          "appliesTo": "only when the supplied covariance estimator is HC/HAC; not a citation for the generic test formula"
+        }
+      ],
+      "evidence": [
+        "src/models/sandwich.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cohen-es",
@@ -5772,9 +5806,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/confint.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "t-based confidence intervals for coefficients of ordinary least-squares linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/lm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.coords",
@@ -5782,9 +5824,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/coords.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "youden1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "bestMethod = \"youden\": maximise sensitivity + specificity − 1"
+        },
+        {
+          "id": "perkins_schisterman2006",
+          "role": "theoretical-background",
+          "appliesTo": "distinction between Youden and closest-to-top-left ROC cutpoint criteria"
+        },
+        {
+          "id": "zweig_campbell1993",
+          "role": "theoretical-background",
+          "appliesTo": "cost- and prevalence-weighted threshold selection and ROC decision context"
+        }
+      ],
+      "evidence": [
+        "src/htest/roc.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cov-roc",
@@ -6083,9 +6143,37 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/diagnostic-tests.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "clopper_pearson1934",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method = \"exact\": equal-tailed Clopper–Pearson interval for binomial proportions"
+        },
+        {
+          "id": "wilson1927",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method = \"wilson\": Wilson score interval for binomial proportions"
+        },
+        {
+          "id": "brown_cai_dasgupta2001",
+          "role": "theoretical-background",
+          "appliesTo": "coverage and comparison of Wilson and Jeffreys intervals for binomial proportions"
+        },
+        {
+          "id": "simel_samsa_matchar1991",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "log confidence intervals for positive and negative likelihood ratios"
+        },
+        {
+          "id": "woolf1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "log-odds-ratio confidence interval for the diagnostic odds ratio"
+        }
+      ],
+      "evidence": [
+        "src/htest/diagnosticTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.discomb",
@@ -6479,9 +6567,37 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/factanal.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lawley1940",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "maximum-likelihood estimation of common-factor loadings and uniquenesses"
+        },
+        {
+          "id": "kaiser1958",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "rotation = \"varimax\" (normalised varimax criterion)"
+        },
+        {
+          "id": "hendrickson_white1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "rotation = \"promax\" (oblique promax rotation)"
+        },
+        {
+          "id": "thomson1938",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "scores = \"regression\": Thomson regression factor scores"
+        },
+        {
+          "id": "bartlett_mental_factors1937",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "scores = \"Bartlett\": Bartlett weighted factor scores"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/factanal.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.fligner-test",
@@ -6725,9 +6841,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "theoretical-background",
+          "appliesTo": "analysis of deviance, likelihood-ratio and score tests for nested generalized linear models"
+        }
+      ],
+      "evidence": [
+        "src/models/glmAnova.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-confint",
@@ -6735,9 +6859,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/glm-confint.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mccullagh1989_book",
+          "role": "theoretical-background",
+          "appliesTo": "signed-root likelihood-ratio and score statistics for GLM coefficient inference"
+        },
+        {
+          "id": "venzon_moolgavkar1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "profile-likelihood confidence-interval endpoint computation by repeated constrained maximisation"
+        }
+      ],
+      "evidence": [
+        "src/models/glmConfint.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.glm-cooks-distance",
@@ -7837,9 +7974,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "ordinary and weighted least-squares linear-model estimation and t/F inference"
+        }
+      ],
+      "evidence": [
+        "src/models/lm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.log-tost",
@@ -8448,9 +8593,12 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/model-matrix.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/models/modelMatrix.ts"
+      ],
+      "reviewNote": "Constructs the formula design matrix and factor contrasts used by model fits; it is a model-input encoding utility, not an estimator or inferential procedure."
     },
     {
       "id": "rstats.hypothesis.mood-test",
@@ -8494,9 +8642,12 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/na-resid.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/models/naAction.ts"
+      ],
+      "reviewNote": "Pads row-level residual-like outputs back to the original input rows after NA omission; it is a data-alignment utility, not a statistical method."
     },
     {
       "id": "rstats.hypothesis.netcomb",
@@ -9361,9 +9512,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fox2019_book",
+          "role": "theoretical-background",
+          "appliesTo": "fitted values and confidence/prediction intervals for linear-model predictions"
+        }
+      ],
+      "evidence": [
+        "src/models/lm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.profile-rma-mv",
@@ -10799,9 +10958,42 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/tsum-tost.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided tests procedure for equivalence"
+        },
+        {
+          "id": "lakens2017",
+          "role": "theoretical-background",
+          "appliesTo": "TOST and minimal-effect tests with raw or standardised equivalence bounds"
+        },
+        {
+          "id": "hedges1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "small-sample bias correction J(df) for standardised mean differences"
+        },
+        {
+          "id": "steiger_fouladi1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "noncentral-t interval for the standardised mean difference"
+        },
+        {
+          "id": "bonett2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "standard error and interval method for standardised linear contrasts using average variance"
+        },
+        {
+          "id": "goulet_pelletier_cousineau2018",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Goulet interval based on quantiles of the noncentral t distribution at the observed noncentrality"
+        }
+      ],
+      "evidence": [
+        "src/htest/tTOST.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.tukey-hsd",
@@ -11145,9 +11337,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/vcalc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "viechtbauer2010",
+          "role": "software-lineage",
+          "appliesTo": "metafor package lineage for the V matrix of dependent effect sizes"
+        },
+        {
+          "id": "viechtbauer2010",
+          "role": "manual",
+          "appliesTo": "exact public vcalc argument semantics and covariance-structure options as documented by the metafor help page"
+        }
+      ],
+      "evidence": [
+        "src/meta/vcalc.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.vcov-cl",
@@ -11242,9 +11447,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/wp-correlation.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "zhang2018_book",
+          "role": "software-lineage",
+          "appliesTo": "WebPower correlation power analysis, using Fisher's z with finite-sample terms"
+        }
+      ],
+      "evidence": [
+        "src/htest/webPower.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.wp-rmanova",
@@ -11252,9 +11465,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/wp-rmanova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "zhang2018_book",
+          "role": "software-lineage",
+          "appliesTo": "WebPower repeated-measures ANOVA power analysis, including group, measurement and nonsphericity correction options"
+        }
+      ],
+      "evidence": [
+        "src/htest/webPower.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.z-test",
@@ -11262,9 +11483,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/z-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "one- and two-sample z tests when the population standard deviation is known"
+        }
+      ],
+      "evidence": [
+        "src/htest/aov.ts"
+      ]
     },
     {
       "id": "rstats.io.as-factor",
