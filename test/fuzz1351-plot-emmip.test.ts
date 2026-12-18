@@ -163,7 +163,7 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "emmip", when: (c) => axis(c, "smallN") || (axis(c, "na") && (axis(c, "scaleHuge") || axis(c, "scaleTiny"))),
-    reason: "UNRESOLVED-plot-3 (not examined, time): fits of 8 to 10 rows (separated glm, an lmer of few groups, an mlm of rank 0) or with a missing row near 1e±300: the values or warnings differ (8 cases)",
+    reason: "UNRESOLVED-plot-3 (sorted in 1.47.0, not examined further): fits of 8 to 10 rows or with a missing row near 1e±300, 8 cases of these kinds: an offset with regrid or bias.adjust (#33, #179, #269: the response-scale values differ, #269 NaN for R's 3.25; #264, regrid log and offset 2: rStats.js 1 where R has 7.389 = e^2, R's values carrying the offset), standard errors at the extremes of the double range (#153: 4.8e-311 for R's 0.0022; #299: 3.5e306 for R's Inf), a separated glm whose warnings differ (#20), an mlm whose residuals have rank 0 (#204: rStats.js stops, R gives NA); the offset kind first in a next batch",
   },
 ];
 

@@ -1879,6 +1879,69 @@
       ]
     },
     {
+      "id": "D1528",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **metareg on effects far larger than their standard errors** (`metareg`; 1.47.0): with equal effects near 1e293 and standard errors near 1e−7 (k 10, case 95 of the random-input comparisons) R's slope is 1.77e277, rounding noise of the constant 3.09e293 (5.7e−17 relative), so that its z (1.6e284), p (0) and QM (Inf) are noise as well; rStats.js takes the effects relative to their common value where one scale for the effects and the standard errors would make the variances underflow, adds it back to the intercept, and gives the slope 0 and QM 0 with R's intercept, standard errors and se(tau2). Where the effects themselves differ by more than about 2^1000 times their standard errors (QE and tau2 beyond the doubles) R stops with \"singular matrix 'a' in solve\" and rStats.js with \"metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented\" (it gave an error about non-positive sampling variances before).",
+        "ja": "- **標準誤差よりはるかに大きい効果での metareg** (`metareg`; 1.47.0): 1e293 付近の等しい効果と 1e−7 付近の標準誤差 (k 10、乱数入力の照合の case 95) では、R の傾きは 1.77e277 で、定数 3.09e293 の丸めの雑音 (相対 5.7e−17) です。そのため z (1.6e284)・p (0)・QM (Inf) も雑音です。rStats.js は、効果と標準誤差に 1 つの尺度を使うと分散がアンダーフローする場合に効果を共通の値からの差として扱い、その値を切片に足し戻します。傾き 0・QM 0 と、R と同じ切片・標準誤差・se(tau2) を返します。効果そのものが標準誤差の約 2^1000 倍を超えて異なる場合 (QE と tau2 が倍精度の範囲を超える)、R は \"singular matrix 'a' in solve\" で止まり、rStats.js は \"metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented\" で止まります (以前は標本分散が正でないという誤りでした)。"
+      },
+      "functions": [
+        "metareg"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-tests-Cmeta.test.ts",
+        "test/unresolved147.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:meta",
+        "pkg:metafor",
+        "topic:cancellation",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:meta",
+          "pkg:metafor",
+          "topic:cancellation"
+        ],
+        "remove": [
+          "pkg:base-r",
+          "topic:random"
+        ]
+      }
+    },
+    {
       "id": "D1337",
       "kind": "item",
       "section": {

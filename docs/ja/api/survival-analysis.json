@@ -1400,9 +1400,9 @@
     "ja": "時点ごとの感度 (真陽性率) です。"
   },
   "SeSpPPVNPVResult.warnings#summary": {
-    "hash": "727197ce410b",
-    "en": "R's warnings, each once, in R's order (an empty array when there are none). With `iid`, R's \"no non-missing\narguments to max; returning -Inf\" and \"NAs introduced by coercion to integer range\" when an evaluation time has no\ncase, or when there is a single time (R adds the time 0, which has none; experiments/check134-C2-roc2.json); the\nresults here are those of the times given.",
-    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): `iid` を指定したとき、評価時点に症例がない場合、または時点が 1 つだけの場合 (R は症例のない時点 0 を加えます。experiments/check134-C2-roc2.json) の、R の \"no non-missing arguments to max; returning -Inf\" と \"NAs introduced by coercion to integer range\" です。ここでの結果は、指定した時点のものです。"
+    "hash": "28f247202831",
+    "en": "R's warnings, each once, in R's order (an empty array when there are none). With `iid`, R's \"no non-missing\narguments to max; returning -Inf\" and \"NAs introduced by coercion to integer range\" when an evaluation time is\nbefore every observed time, or when there is a single time (R adds the time 0; experiments/check134-C2-roc2.json,\nexperiments/w147/w3/31-timeroc-small.R); the results here are those of the times given.",
+    "ja": "R の警告です。各警告は 1 回ずつ、R と同じ順序で並びます (なければ空の配列): `iid` を指定したとき、評価時点がすべての観測時点より前にある場合、または時点が 1 つだけの場合 (R は時点 0 を加えます。experiments/check134-C2-roc2.json、experiments/w147/w3/31-timeroc-small.R) の、R の \"no non-missing arguments to max; returning -Inf\" と \"NAs introduced by coercion to integer range\" です。ここでの結果は、指定した時点のものです。"
   },
   "SeSpPPVNPVResult.weights#summary": {
     "hash": "76484e76a389",

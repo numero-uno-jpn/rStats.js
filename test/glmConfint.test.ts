@@ -124,11 +124,26 @@ describe("glmConfint: every limit a root of the profile (1.47.0, D1500)", () => 
     expect(Math.abs(mid - fit.coefficients[1]!)).toBeLessThan(1e-15);
     expect(c.upper[0]! - c.lower[0]!).toBeLessThan(1e-14);
   });
-  it("a jump of the computed profile over the cutoff gives NaN (separated poisson data far out)", () => {
+  it("a profile that levels off before the cutoff gives an infinite limit (separated poisson data far out)", () => {
     const c = glmConfint(glm("y ~ x", { y: [0, 0, 0, 0, 0, 3], x: [1, 2, 3, 4, 5, 6] }, { family: "poisson" }));
-    // were -4.7e14 and 8.2e13, where z is -2.14 and 1.27 for the cutoffs -1.96 and 1.96
-    expect(c.lower[0]).toBeNaN();
-    expect(c.upper[1]).toBeNaN();
+    // were -4.7e14 and 8.2e13, where z is -2.14 and 1.27 for the cutoffs -1.96 and 1.96, then NaN (a jump of the
+    // computed profile); from 1.47.0 (W3, UNRESOLVED-models-1) the profile's level stretch is seen before the fits
+    // leave the double range: the zeros fitted ever closer as the slope grows, the limits infinite
+    expect(c.lower[0]).toBe(-Infinity);
+    expect(c.upper[1]).toBe(Infinity);
     expect(c.lower[1]).toBeCloseTo(0.7355939413096605, 10);
+    expect(c.upper[0]).toBeCloseTo(-3.8781473235691966, 10);
+  });
+
+  it("a profile that levels off below the cutoff gives an infinite limit (inverse Gaussian, log link, a group)", () => {
+    // fuzz135-models case 1875 (experiments/w147/w3/33-confint-glm.R): the profile of gb stays at 1.27 < 1.96 as the
+    // group's mean grows (its deviance tends to sum 1/y); it was 1178 standard errors out, where the means overflow
+    const y = [4.822, 2.725, 3.728, 1.538, 0.282, 0.342, 0.594, 0.564, 1.45, 7.311, 1.194, 0.349, 1.473, 3.265, 0.426, 0.931, 9.415, 1.57, 2.019, 2.687,
+      1.05, 1.742, 1.188, 2.787, 1.21, 1.462, 3.026, 0.354, 1.691, 2.531, 0.833, 3.061, 0.269, 1.31, 2.449, 3.544, 0.239, 1.408, 0.941, 1.679];
+    const g = "bbbaabaaabaabaabbbaababaaabaaaaaabaabaab".split("");
+    const h = "ppqqpqpppqpppqqqqqqpqpqqqpqqqqpqpqqqqppq".split("");
+    const c = glmConfint(glm("y ~ g * h", { y, g, h }, { family: { family: "inverse.gaussian", link: "log" } }));
+    expect(c.upper[1]).toBe(Infinity);
+    expect(Number.isFinite(c.lower[1]!)).toBe(true);
   });
 });

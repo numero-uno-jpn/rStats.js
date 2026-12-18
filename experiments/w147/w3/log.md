@@ -401,3 +401,172 @@ editing the test.
   studies with NAs omitted from model fitting." (the catalog's meta.rma-mh templates), and rmaGlmm adds "Some yi/vi
   values are NA." (the catalog's meta.rma-mh.some-yi-vi-na); the catalog key meta.rma-glmm.na-studies-omitted is no
   longer emitted. No line of experiments/w147/a/warning-catalog-supplement.json moved (its files untouched).
+
+# Batch 3 (2026-12-18: the 12 not taken up, Cmeta-1, mv-3, Ctd-2's rest)
+
+From da53e8f5b.
+
+## Cmeta-1: metareg of effects near 1e294 with standard errors near 1e-7
+
+- c34-cmeta.mts (the scaleHuge cases, rStats.js beside R) and scratch/cmeta-c.mts (rma of TE / c, (seTE / c)^2 at c =
+  2^0 .. 2^500): no single scale serves case 95: (TE / seTE)^2 is 2^1996 at any c, so the weighted sums overflow (NaN)
+  wherever the variances stay positive, and above 2^488 (seTE / c)^2 underflows. The effects are equal, so the overflow
+  is of the common value only.
+- Fixed (a, in metareg only; extremeEffectScale and rescaleRma unchanged for meta and netmeta): where the effects'
+  scale would push a positive variance below 2^-1022, the effects are taken relative to a common value (the first when
+  all are equal, else shiftReference's), the scale chosen on their deviations, and the value added back to the
+  intercept (addToIntercept: its z, p, limits, and QM where the intercept is the only coefficient). Case 95: R's
+  intercept, se (1e-14) and se.tau2; slope 0 and QM 0 where R's slope 1.77e277 is rounding noise of the constant and
+  its QM Inf: D1528 (r-inaccurate); the KNOWN checks R's slopes below 1e-14 of the intercept and ours 0. Case 68 (one
+  study 9.5e295) now R's values (QM Inf, z 8.6e302).
+- Effects that differ by more than 2^1000 times their standard errors (84, 106, 116: QE and tau2 beyond the doubles):
+  R "singular matrix 'a' in solve"; rStats.js now "metareg: the effects and their standard errors are too far apart in
+  scale (more than 2^1000) for the variances to be represented" (new error text; it was rma's about non-positive
+  variances). In D1528.
+- Tests: unresolved147 (case 95's fit, the same se and tau2 as on effects 1; the new error); the 6 metareg test files pass.
+
+## mv-3: mjca's colcor under the adjusted lambda; the supplementary categories
+
+- c35-mjca.mts (the 4 cases): case 519 (5 rows, 3 variables): R's colcor of v1:a1 = colpcoord^2 / 0.171875; that is
+  its share of the off-diagonal Burt tables, (0.075 with v2 + 0.2 with v3) / (Q (Q - 1)) = 0.0458, over its mass 4/15.
+  rStats.js's denominator, Q / (Q - 1) times the sum over the dimensions of the standard coordinates squared times
+  (lambda - 1/Q)^2, equals that only where the indicator has all J - Q dimensions: here 3 of 4 (scratch/mjca-dims.mts:
+  the fourth singular value 0, not kept, D1216). Fixed (a): the direct rule from the Burt cross-tables. 519 and 604
+  then agree in every field; 30-mjca-supcol.R's G (four active variables, 10 rows): all 30 colcor values R's
+  (c36-mjca-probe.mts). The subset analysis (subsetcat) keeps the old sum: the wg93 subset fixture of test/mjca.test.ts
+  is R's with it and not with the new rule (UNRESOLVED-mv-2 for the rest of subsetcat).
+- The supplementary categories (522: adjusted, supcol 2; 594: Burt, supcol 1 and 3): R's coordinates are reproduced
+  (sup.py search, then the rule in the test) by taking the first J columns of each supplementary row of the Burt
+  matrix (the categories in table order, the supplementary ones among them) as its cross-counts with the J active
+  categories, divided by their sum. 30-mjca-supcol.R: the same data with the supplementary variables last give
+  rStats.js's coordinates (B, F); with lambda "indicator" R's are the same in both orders (C, D). D1529 (r-bug,
+  suspected, b); the KNOWN recomputes R's coordinates by that rule from rStats.js's active ones.
+- Tests: unresolved147 (519's colcor, the supplementary coordinates in either order); the 4 mjca test files pass.
+
+## Ctd-2: the five cases left (timeROC)
+
+- c37-ctd2.mts (the cases), c38-ctd-warn.mts, c39-ctd-cr.mts (rules tried on the arrays), 31-timeroc-small.R and
+  31b-timeroc-tie.R (designed: a censoring at 1.5, a cause-2 event at 1.8, cause-1 events from 2.5; one cause-2 event
+  at 5 for the competing-risks form), c40-ctd-probe.mts (rStats.js on the same designs).
+- 86 (SeSpPPVNPV, iid): R's two warnings ("no non-missing arguments to max", "NAs introduced by coercion to integer
+  range") come with a time before every observed time (none at or before it) or a single time (R adds 0), not with
+  every time without a case: none after a censoring (W2, W6, W8, W10), after a cause-2 event (W3) or at the first
+  observed time (T1, T2); the arrays' 14 iid cases fit this rule, rStats.js's (a time without a case) missed 2. Fixed
+  (a): every one of the 14 designs then has R's warnings.
+- 97: R's PPV is NA wherever its TP is NA (no case by the time; P1-P4, whatever the positive subjects); rStats.js's PPV
+  is the weighted share of cases among the positive subjects, 0 there (NaN without positives). D1530 (design-choice).
+- 120: R gives the competing-risks form only when an event of another cause falls strictly before the largest time
+  (C: event at 5; times (3, 5), 4.5, 5 without; (3, 6), (6, 3), 5.5, (5, 7) with); the arrays' 52 such cases all fit.
+  rStats.js takes competing risks from the data; there FP_1 = FP_2 and NPV_1 = NPV_2 are R's FP and NPV. D1531
+  (design-choice).
+- 198 (confint, every AUC NaN: no case of cause 1) and 286 (plotAUCcurve, two of three AUCs NaN): R leaves the times
+  whose AUC is NA out of the intervals and the band (198: empty, C.alpha -Inf with "no non-missing arguments to max");
+  rStats.js keeps a row per time, NaN there; its cAlpha is over the other times (-Inf, no warning, with none). D1532
+  (design-choice). The three KNOWN check that rStats.js's fields so changed agree with R's in every field.
+- Tests: unresolved147 (the warning rule); the 8 timeROC test files pass.
+
+## Cnet-1: netmeta's Q.inconsistency with a three-arm study that does not close
+
+- Case 130: the study "multi" (A-B 0.373, A-C 0.634, B-C 0.262: the loop 0.001, within tol.multiarm). c42-cnet.mts:
+  rStats.js's design-level network (A:B and A:C pooled) gives Q 2.145494 = Q - Q.het; the multi study's own Q
+  (2.4e-6) does not explain R's 2.145476. c43-cnet-gls.py (GLS of the design-level network, the multi study as two
+  contrasts with the covariance of its arm variances): baseline A 2.145476188328764 (R's), B 2.140823, C 2.150293; and
+  rStats.js's netmeta with B-C replaced by (A-C) - (A-B) gives Q.inc 2.1454761883287627.
+- 32-netmeta-qinc.R: R's Q.inc is the same for any order or orientation of the rows, and with A renamed Z it is
+  2.140822561342536 (baseline B): netmeta closes the study on its alphabetically first treatment; Q and Q.het do not
+  change. rStats.js keeps Q.inc = Q - Q.het (names-free, adds up): D1533 (design-choice), comment in netmeta.ts; the
+  KNOWN checks that rStats.js's Q.inc with the study closed on the first treatment is R's.
+
+## models-1: confint of a glm where R's limit is NA
+
+- With the KNOWN off: 1868 (cauchit, five binomial counts, level 0.99: rStats.js's upper limits 18.3, 17.7, 16.7
+  standard errors out), 1893 (logit, x1 near 1e-8 and its square: 6.6) and 1875 (inverse Gaussian, log link, y near
+  1e8: 1178 standard errors, and the other limits 2e-3 to 3e-2 off).
+- 33-confint-glm.R: R's default profile ends at z 1.69 to 1.74 (1868) and 1.55 (1893), short of the cutoff, after
+  maxsteps 10 steps of del = zmax / 5 (?profile.glm); profile(maxsteps = 200) gives rStats.js's z to 1e-4 (18.347,
+  17.720, 16.675; 6.598; x1 times 1e8 the same). D1534 (r-fails); the KNOWN checks that every NA limit lies beyond
+  2 zmax standard errors.
+- 1875: R on y / 1e8 gives rStats.js's other limits (to the 5e-4 of R's spline, D0514; the original's are D1012's
+  tiny units) and NA for gb's upper limit with maxsteps 200 too. c45-ig-profile.mts (rStats.js's profile of gb on
+  y / 1e8): z 1.22, 1.68, 1.769, 1.7743 at 2, 5, 10, 20 standard errors, 1.774289 at 50, then 4.18 from 100 on, where
+  the group's mean (e^80 and more) overflows the fits; the doubling took that jump and its root check passed. The
+  profile levels off below 1.96 (the group's deviance tends to sum 1/y), so the limit is infinite. Fixed (a): a
+  profile with the same signed root (to 1e-9 of the cutoff) at a point and at twice its distance, from 4 standard
+  errors out, gives an infinite limit (not for exact fits, whose Wald path stays: degenerate134's gauss_perfect).
+  glmConfint.test's separated poisson data now give -Inf and Inf where NaN was expected (a jump at -4.7e14): the
+  zeros fitted ever closer, the profile level at 0, so infinite as D1500's flat profiles; the test changed. D1500's
+  text extended; 1875 falls under its KNOWN now.
+- Tests: glmConfint.test (the inverse Gaussian profile, the poisson case); the 16 glmConfint test files pass.
+
+## mv-1: isoMDS is optim's BFGS (and D0709's early stops)
+
+- Cases left with the KNOWN off: 146 (tol 1e-4: rStats.js 3.2603 after 11 iterations, R 3.2155) and 176 (p 0.5, tol
+  1e-10, maxit 50: 0.947, R 0.410).
+- 34-isomds-bfgs.R: MASS's isoMDS's printed trace (case 146, the same data rescaled, eurodist) is, line by line,
+  optim(method = "BFGS", reltol = tol, maxit) on an R stress (the disparities by isoreg in the order of the
+  dissimilarities, the gradient with them held fixed) from cmdscale's start; the final values agree to 1e-15. So
+  isoMDS now calls rStats.js's own variableMetric (optim's BFGS, exported internally with a report callback for the
+  trace; the scaled-objective type widened to f and g) on its stress and gradient, in place of its own BFGS loop with
+  the quirks found before (all of them vmmin's: the reset and extra steepest-descent step, maxit counting gradients,
+  the "iter" lines repeated at a stall). A zero configuration distance gives a NaN gradient (R does not move there).
+  146 then R's (3.2154594454090244 for ...275, the trace line by line).
+- 34c-isomds-early.R (cases 109, 113, 129, under D0709: rStats.js below R's stress): R's optim on the R stress goes on
+  as rStats.js (0, 0.0017, 1e-4) where isoMDS stops "converged" at 0.00194, 0.00627, 0.00578. 34d: optim with abstol
+  0.01 stops as isoMDS (109 exactly, 113 to 1.7e-8): a stress of 0.01 per cent counts as a perfect fit. ABSTOL 0.01
+  in isoMDS: 109 R's; the isoMDS.test fixtures grid_ties, small_k1 and tight eurodist (D0709's examples) now agree in
+  full (points and trace), so the test compares them as the others. D0709 rewritten (matched).
+- Left (rounding): 113 (1.5e-8 in the stress at 0.006), 129 and 176: R's isoMDS and R's optim on the same stress part
+  after 25 and 15 iterations (0.00578 / 0.00687; 0.4095 / 0.5784), and c48-mds-sens.mts: rStats.js's start times
+  1 + 2^-50 moves its result as much (129: 0.0058 to 0.0076; 176: 0.317 to 0.709). D1535 (note); the KNOWN checks
+  that sensitivity.
+- Tests: unresolved147 (146's stress and trace; 109's stop); isoMDS.test (the three fixtures in full); the 8 isoMDS
+  and the optim test files pass.
+
+## reg-5: confint of polr where R's lower limit is NA
+
+- With the KNOWN off: 1501 (level 0.9) and 1607 (0.95), x1 with an outlier near 248 (c49-polr.mts): rStats.js's
+  lower limits of x1 -0.4366 and -0.3989, 11 and 12 standard errors out; R's NA, its other limits 1e-4 to 2e-3 of the
+  width off (its spline).
+- 35-polr-profile.R: MASS's default profile of x1 reaches z -0.95 and -1.13 below the estimate in its 10 steps (the
+  profile very flat there); with maxsteps 200 it crosses -1.645 between -0.4290 and -0.4457 and -1.96 between -0.3952
+  and -0.4100: rStats.js's limits. As models-1: D1534 extended to polrConfint (r-fails); the KNOWN checks each NA
+  limit against 2 zmax standard errors.
+
+## reg-4 (and reg-3): tobit where R stops after a cut-back step (narrowed, not resolved)
+
+- 36-tobit-iter.R / c51-tobit-iter.mts: AER's tobit (survreg) on cases 998 and 1041 at maxiter 1, 2, 3, 4, 30 with
+  rel.tolerance 1e-12, with and without the weights: R's iterates and rStats.js's agree to 8 digits at every maxiter.
+  With the cases' rel.tolerance 0.5 both null fits stop at the same worse first trial (-99.6536). The full fit of
+  998 (scratch/tobit-rt.mts with a temporary trace): trial 1 at -328.3 (0.70 from the last accepted -98.74) is cut
+  back to -92.77 (0.064): rStats.js stops there; R goes on to -80.893 at iteration 3 (rel.tolerance 0.1 too: R
+  iteration 4; 0.01 and 1e-3 agree).
+- Two rules that give R's 998 at 0.5 and 0.1 (the test against the last evaluated log-likelihood; no test on the
+  trial after a cut-back) were tried and reverted: survreg.fixture case 21 (rel.tolerance 0, R 6 iterations) then
+  takes 12 or 27 iterations (its coefficients 1.5e-11 off R's with the first). Left (d), the reason rewritten.
+  c52-tobit-cases.mts: 259 and 632 (reg-3) and 1041 remain different with and without contr.sum; not taken further.
+
+## plot-3: sorted only
+
+- FUZZ_SKIP_KNOWN on it: 8 cases of four kinds (an offset with regrid or bias.adjust: 33, 179, 264, 269, where 264's
+  R value e^2 for rStats.js's 1 suggests that R's response-scale values carry the offset; standard errors at the ends
+  of the double range: 153, 299; a separated glm's warnings: 20; an mlm with residuals of rank 0: 204). The reason
+  lists them; the offset kind is the first to examine next.
+
+## Where batch 3 stopped (2026-12-18)
+
+Resolved or decided: Cmeta-1 (a, D1528), mv-3 (a, D1529), Ctd-2 (a for the warnings; D1530-D1532), Cnet-1 (D1533),
+models-1 (D1534; glmConfint's levelling-off profile, D1500), mv-1 (a: isoMDS is optim's BFGS; D0709 matched, D1535),
+reg-5 (D1534). Narrowed, still UNRESOLVED: reg-4 (the iterates are R's; R's stop after a cut-back step), plot-3
+(sorted by kind). Not taken up (reasons unchanged): mv-2, plot-2, reg-1, reg-2, reg-3, reg-6 (and from before:
+agree-1, mv-4, num-11, htestA-9).
+
+## The whole suite (Node 24, batch 3, at 2441f37ca + glmConfint's doc)
+
+- 1153 files (1 skipped), 13602 tests (36 skipped), 629 s: all pass (experiments/w147/w3/suite-batch3.log). tsc
+  --noEmit clean; differences check ok (1535 entries); api-ja-extract: 2 stale entries of this batch
+  (glmConfint#summary, SeSpPPVNPVResult.warnings#summary) translated; the 58 untranslated and 29 stale left are W5's
+  (before this batch, assigned to the ChatGPT conversation). docs/r-functions.md (en, ja) unchanged.
+- New error text: metareg "metareg: the effects and their standard errors are too far apart in scale (more than
+  2^1000) for the variances to be represented". No warning text added or changed; seSpPPVNPV's two R warnings now
+  come under R's condition (a time before every observed time). No line of the warning catalog supplement moved (none
+  of its records is in a file changed here).

@@ -433,7 +433,7 @@ const KNOWN: KnownFuzz[] = [
       const k = (c.opts.control ?? {}) as In;
       return k["rel.tolerance"] !== undefined && nums(k["rel.tolerance"])[0]! >= 0.5 && c.opts.weights !== undefined && c.r.error === undefined && tobitFit(c) !== undefined;
     },
-    reason: "UNRESOLVED-reg-4 (was NEW-reg-77): rel.tolerance 0.5 with weights given: both stop after one or two iterations (|1 - loglik_old / loglik_new| <= 0.5) at different points of their paths, the null fit too in two of the four cases (seed 1351007: #998, #1007, #1027, #1041; the log-likelihoods either side, e.g. R -80.89 and rStats.js -92.77 for a maximum of -80.05); with the default rel.tolerance the fits converge. Where rStats.js's first iterations leave R's path is not settled (seeds 1351001-06 had no such case)",
+    reason: "UNRESOLVED-reg-4 (was NEW-reg-77; narrowed in 1.47.0): rel.tolerance 0.5 with weights given: the iterates themselves are R's (experiments/w147/w3/36-tobit-iter.R: cases 998 and 1041 at maxiter 1 to 30, with and without the weights, to 8 digits) and so is the null fit stopped at a worse first trial; the difference is where R stops after a cut-back step: #998's first trial (-328) is cut back to -92.77, within 0.5 of the last accepted -98.74, where rStats.js stops and R goes on to -80.89 (iteration 3). Comparing with the last evaluated log-likelihood, or skipping the test after a cut-back, gives R's path here but not R's 6 iterations of survreg.fixture case 21 (rel.tolerance 0: 12 or 27), so R's rule is not determined (#886, #1041: toler.chol 2 or contr.sum, ignored by R, on top)",
   },
   {
     fn: "tobit",

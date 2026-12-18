@@ -166,7 +166,8 @@ export function scoreStatistic(x: number[][], r: number[], v: number[], intercep
  * columns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double
  * precision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Every limit is checked to be
  * a root of the profile (1.47.0): where the profile is flat up to where its fits leave the double range (separated or
- * saturated binomial data) the limit is infinite; where the computed profile jumps over the cutoff (restricted fits
+ * saturated binomial data), or levels off below the cutoff (an inverse Gaussian group whose mean grows), the limit is
+ * infinite; where the computed profile jumps over the cutoff (restricted fits
  * that reach other maxima) NaN; for an exact fit (an estimated dispersion of rounding residue) the Wald limit, which
  * the profile's tends to. Equivalent to R's `confint()`. With
  * the exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and
@@ -305,6 +306,8 @@ export function glmConfint(
     let near = B[j]!;
     let zNear = 0;
     let recovered = false;
+    // the signed roots at the last two doublings (a profile that has levelled off below the cutoff, see below)
+    let zPrev = NaN;
     for (let e = 0; e <= 30; e++) {
       let b = B[j]! + dir * 2 ** e * se[j]!;
       let z = zStat(j, b);
@@ -327,6 +330,14 @@ export function glmConfint(
         near = b;
         zNear = z;
       }
+      // 1.47.0 (W3, UNRESOLVED-models-1): a profile that has levelled off below the cutoff (the same signed root to
+      // 1e-9 of the cutoff at b and at twice its distance, from 4 standard errors out): the rows the column moves have
+      // reached their limiting means (an inverse Gaussian with a log link and a group indicator: the deviance of the
+      // group tends to sum 1/y as its mean grows), so the cutoff is never reached and the limit is infinite. The
+      // doubling went on to where the fits leave the double range (means near e^690) and returned a "root" there
+      // (1178 standard errors for experiments/w147/w3/33-confint-glm.R's 1875, whose profile stays at 1.27 < 1.96)
+      if (zScale === 0 && !exactFit && e >= 2 && !recovered && Math.abs(z - zPrev) <= 1e-9 * Math.abs(c)) return dir * Infinity;
+      zPrev = z;
     }
     if (Number.isNaN(far) || unconverged) return NaN;
     const f = (b: number) => (b === B[j] ? -c : zStat(j, b) - c);

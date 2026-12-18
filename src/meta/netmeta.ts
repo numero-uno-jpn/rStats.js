@@ -363,6 +363,9 @@ export function netmeta(TE: readonly number[], seTE: readonly number[], treat1: 
     tau2: options.tau2 === undefined && dfQ <= 0 ? NaN : tau2,
     I2: het.I2, "lower.I2": het.lI2, "upper.I2": het.uI2,
     // (a network of one design has no decomposition: NaN, as netmeta's NA; 1.35.1 P3, experiments/check1351-cnet-probe4.json)
+    // Q.inconsistency is Q - Q.heterogeneity. Deliberately not R's where a multi-arm study's contrasts do not close
+    // (within tol.multiarm): netmeta then closes them on the alphabetically first treatment for the between-designs Q,
+    // which changes with the names and no longer adds up to Q (1.47.0, D1533, experiments/w147/w3/32-netmeta-qinc.R)
     ...(oneDesign
       ? { "Q.heterogeneity": NaN, "df.Q.heterogeneity": NaN, "Q.inconsistency": NaN, "df.Q.inconsistency": NaN }
       : { "Q.heterogeneity": qHet, "df.Q.heterogeneity": dfHet, "Q.inconsistency": fitC.Q - qHet, "df.Q.inconsistency": dfQ - dfHet }),

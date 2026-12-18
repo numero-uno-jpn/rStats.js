@@ -437,6 +437,181 @@
       ]
     },
     {
+      "id": "D1530",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **SeSpPPVNPV's PPV at a time without a case** (`seSpPPVNPV`; 1.47.0): where no subject has had the event of interest by the time, R's PPV is NA whatever the positive subjects (its TP is NA there, and its PPV is computed from TP); rStats.js's PPV is the weighted share of cases among the positive subjects, 0 when there are positive subjects (all of them controls) and NaN when there are none. experiments/w147/w3/31-timeroc-small.R (P1–P4).",
+        "ja": "- **症例のない時点での SeSpPPVNPV の PPV** (`seSpPPVNPV`; 1.47.0): その時点までに対象の事象を起こした人がいないと、R の PPV は陽性の人の有無によらず NA です (そこでは TP が NA で、PPV は TP から計算されます)。rStats.js の PPV は陽性の人のうち症例の重みつきの割合で、陽性の人がいれば (全員が対照なので) 0、いなければ NaN です。experiments/w147/w3/31-timeroc-small.R (P1〜P4)。"
+      },
+      "functions": [
+        "seSpPPVNPV"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/31-timeroc-small.txt",
+        "test/fuzz1351-tests-Ctdroc.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:degenerate",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:timeROC",
+          "topic:degenerate"
+        ]
+      }
+    },
+    {
+      "id": "D1531",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **When the time-dependent ROC takes competing risks** (`timeROC`, `seSpPPVNPV`; 1.47.0): R gives the competing-risks form (AUC_1 and AUC_2, FP_1 and FP_2, NPV_1 and NPV_2, the Stats with the other events) only when an event of another cause falls strictly before the largest evaluation time; with such events only at or after it, R gives the form without competing risks (event at 5: times (3, 5) and the single time 5 without, (3, 6) and 5.5 with). rStats.js takes competing risks from the data (any event of another cause), whatever the times; where R's form has none, its FP, NPV and AUC are rStats.js's FP_1 = FP_2, NPV_1 = NPV_2 and AUC_1 = AUC_2. experiments/w147/w3/31-timeroc-small.R (C).",
+        "ja": "- **時間依存 ROC が競合リスクとみなす条件** (`timeROC`・`seSpPPVNPV`; 1.47.0): R は、別の原因の事象が最大の評価時点より厳密に前にある場合だけ競合リスクの形 (AUC_1 と AUC_2、FP_1 と FP_2、NPV_1 と NPV_2、他の事象を含む Stats) を返します。そのような事象がその時点以後にしかないと、競合リスクのない形を返します (事象が 5 のとき、時点 (3, 5) と単一の時点 5 ではなし、(3, 6) と 5.5 ではあり)。rStats.js は時点によらず、データ (別の原因の事象があるか) から競合リスクを判断します。R の形が競合リスクなしのとき、その FP・NPV・AUC は rStats.js の FP_1 = FP_2、NPV_1 = NPV_2、AUC_1 = AUC_2 です。experiments/w147/w3/31-timeroc-small.R (C)。"
+      },
+      "functions": [
+        "seSpPPVNPV",
+        "timeROC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/31-timeroc-small.txt",
+        "test/fuzz1351-tests-Ctdroc.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:output"
+        ]
+      }
+    },
+    {
+      "id": "D1532",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`timeROC`, `timeROCConfint`, `timeROCCompare`, `seSpPPVNPV`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`timeROC`・`timeROCConfint`・`timeROCCompare`・`seSpPPVNPV`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The intervals of a time whose AUC is NA** (`timeROCConfint`, `timeROCAucCurve`; 1.47.0): R's confint and plotAUCcurve leave the times whose AUC is NA out of the intervals and the band (one row for three times in case 286), and where every AUC is NA give empty intervals, C.alpha −Inf and the warning \"no non-missing arguments to max; returning -Inf\" (case 198); rStats.js keeps one row per time, NaN where the AUC is NaN (C.alpha over the other times, as R; −Inf without the warning when there is none).",
+        "ja": "- **AUC が NA の時点の区間** (`timeROCConfint`・`timeROCAucCurve`; 1.47.0): R の confint と plotAUCcurve は AUC が NA の時点を区間と信頼帯から除き (case 286 では 3 時点に対して 1 行)、すべての AUC が NA だと空の区間、C.alpha −Inf と警告 \"no non-missing arguments to max; returning -Inf\" を返します (case 198)。rStats.js は時点ごとに 1 行を保ち、AUC が NaN の行は NaN です (C.alpha は R と同じく他の時点から。時点が 1 つもなければ警告なしで −Inf)。"
+      },
+      "functions": [
+        "timeROCAucCurve",
+        "timeROCConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-tests-Ctdroc.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:timeROC",
+        "topic:degenerate",
+        "topic:interface",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:timeROC"
+        ],
+        "remove": [
+          "pkg:base-r"
+        ]
+      }
+    },
+    {
       "id": "D0794",
       "kind": "item",
       "section": {

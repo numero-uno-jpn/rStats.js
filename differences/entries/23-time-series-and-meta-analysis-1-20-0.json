@@ -938,6 +938,65 @@
       ]
     },
     {
+      "id": "D1533",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **netmeta's Q.inconsistency with a multi-arm study whose contrasts do not close** (`netmeta`, `decompDesign`; 1.47.0): where a three-arm study's contrasts are inconsistent within `tol.multiarm` (A−B 0.373, A−C 0.634, B−C 0.262, case 130), R's Q.inconsistency is the between-designs Q with the study's contrasts closed on its alphabetically first treatment (B−C replaced by (A−C) − (A−B)): it changes with the treatments' names (2.145476 as recorded, 2.140823 with A renamed Z) and Q.heterogeneity + Q.inconsistency is not Q (2.145494 = Q − Q.heterogeneity). rStats.js's Q.inconsistency is Q − Q.heterogeneity, which does not depend on the names. experiments/w147/w3/32-netmeta-qinc.R.",
+        "ja": "- **対比が閉じない多群試験での netmeta の Q.inconsistency** (`netmeta`・`decompDesign`; 1.47.0): 3 群試験の対比が `tol.multiarm` の範囲で整合しないとき (A−B 0.373、A−C 0.634、B−C 0.262、case 130)、R の Q.inconsistency は、その試験の対比をアルファベット順で最初の治療を基準に閉じた (B−C を (A−C) − (A−B) に置き換えた) デザイン間の Q です。治療の名前で値が変わり (記録のまま 2.145476、A を Z に改名すると 2.140823)、Q.heterogeneity + Q.inconsistency は Q になりません (Q − Q.heterogeneity は 2.145494)。rStats.js の Q.inconsistency は Q − Q.heterogeneity で、名前によりません。experiments/w147/w3/32-netmeta-qinc.R。"
+      },
+      "functions": [
+        "decompDesign",
+        "netmeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/32-netmeta-qinc.txt",
+        "test/fuzz1351-tests-Cnet.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:output"
+        ],
+        "remove": [
+          "topic:interface"
+        ]
+      }
+    },
+    {
       "id": "D1348",
       "kind": "item",
       "section": {

@@ -4,7 +4,7 @@
 // given) on the Euclidean distances of a data matrix. The comparison is normwise (FuzzCall.normTol: each field within
 // 1e-8 of its largest absolute value: iterative fits that stop by a relative tolerance on the stress).
 import { describe, expect, it } from "vitest";
-import { dist, isoMDS, sammon } from "../src/entries/multivariate.js";
+import { cmdscale, dist, isoMDS, sammon } from "../src/entries/multivariate.js";
 import { camelOptions, checkFuzz, nums, rows, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-multivariate-mds";
@@ -104,19 +104,16 @@ const KNOWN: KnownFuzz[] = [
   })),
   {
     fn: "isoMDS",
+    // checked: the start perturbed at the rounding level (cmdscale's times 1 + 2^-50) moves rStats.js's stress by at
+    // least a third of its difference from R's
     when: (c) => {
       const [r, j] = stresses(c);
-      return j < r * (1 - 1e-9);
+      if (!(Math.abs(j - r) > 1e-9 * r)) return false;
+      const d = dist(matOf(c.input)), o = optionsOf(c.opts), y0 = cmdscale(d, { k: o.k ?? 2 }).points.values;
+      const moved = isoMDS(d, { ...o, y: y0.map((row) => row.map((v) => v * (1 + 2 ** -50))) }).stress;
+      return Math.abs(moved - j) >= Math.abs(j - r) / 3;
     },
-    reason: "D0709: R's isoMDS stops away from a minimum (\"converged\" with tol 1e-10 at 0.0063 where rStats.js goes on to 0.0017; experiments/check1351-p2g-mdstrace1), rStats.js goes on to a lower stress",
-  },
-  {
-    fn: "isoMDS",
-    when: (c) => {
-      const [r, j] = stresses(c);
-      return j > r * (1 + 1e-9) && (j < r * 1.05 || has(c, "offset"));
-    },
-    reason: "UNRESOLVED-mv-1: isoMDS ends above R's stress: it stops at a tol test where R goes on (11 iterations at 3.2603 where R reaches 3.2155 after more than 20; R's iterates agree to 10; experiments/check1351-p2g-mdstrace1, case 106), or on data on an offset of 1e8 its iterates part from R's (0.947 at maxit where R has 0.410): R's stopping rule and line search there are not found",
+    reason: "D1535 (note; UNRESOLVED-mv-1 until 1.47.0): isoMDS is R's optimizer now (optim's BFGS with reltol = tol and abstol 0.01, D0709), but on these data its path depends on the last bits of the stress's arithmetic: R's isoMDS and R's optim(method = \"BFGS\") on the same stress written in R part after 15 to 25 iterations (0.4095 and 0.5784 for case 176; 0.00578 and 0.00687 for 129; experiments/w147/w3/34b-isomds-p.R, 34c, 34d), and rStats.js's result moves as much with its start perturbed by 2^-50",
   },
   {
     fn: "isoMDS",

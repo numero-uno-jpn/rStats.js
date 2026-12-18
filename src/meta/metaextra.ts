@@ -8,6 +8,8 @@ import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
+import { pf } from "../distributions/f.js";
+import { shiftReference } from "../timeseries/scale.js";
 import { lm } from "../models/lm.js";
 import { extremeEffectScale, rescaleRma, rma, type MetaMethod, type RmaResult } from "../models/metaAnalysis.js";
 import { metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
@@ -321,16 +323,45 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
   // column was dropped before); an infinite one stops in rma with metafor's message
   const idx = finiteIdx(m).filter((i) => !mods[i]!.some(Number.isNaN));
   // TE and seTE divided by a power of two beyond 2^+-200 before squaring, the fit mapped back (log 110)
-  const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!); const c = extremeEffectScale(te, se);
-  const r = unreported(() => rma(te.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: idx.map((i) => [...mods[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}) }));
+  const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!);
+  // 1.47.0 (W3, UNRESOLVED-Cmeta-1): effects near 1e294 beside standard errors near 1e-7 gave one scale from both
+  // (2^975), under which (seTE / c)^2 fell to 0 and rma refused the "zero" variances. Where the effects' scale would
+  // push a positive variance below the normal range, the effects are taken relative to a common value first (the
+  // first effect when all are equal, else shiftReference's), so that their scale is that of their deviations, and the
+  // value is added back to the intercept (metareg's model always has one): constant effects 3.09e293 then fit with
+  // R's standard errors (R's slope 1.8e277 is rounding noise of the constant, D1528). Ordinary data keep the fit as it was.
+  const underflows = (c: number): boolean => c !== 1 && se.some((s) => s > 0 && (s / c) ** 2 < 2 ** -1022);
+  const t0 = underflows(extremeEffectScale(te, se)) ? (te.every((t) => t === te[0]) ? te[0]! : shiftReference(te)) : 0;
+  const ted = t0 === 0 ? te : te.map((t) => t - t0); const c = extremeEffectScale(ted, se);
+  // effects that differ by more than 2^1000 times their standard errors (QE and tau2 beyond the doubles; R stops with
+  // "singular matrix 'a' in solve"): a plain error instead of rma's about the variances that fell to 0 here
+  if (c !== 1 && se.some((s) => s > 0 && (s / c) ** 2 === 0))
+    throw new RangeError("metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented");
+  const r0 = unreported(() => rma(ted.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: idx.map((i) => [...mods[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}) }));
+  const scaled = rescaleRma(r0, c, te, se.map((s) => s * s));
   // metafor's note on the studies left out, before the fit's own warnings (experiments/check134-meta-log.md, 3-4)
-  const n = m.TE.length - idx.length; const res = rescaleRma(r, c, te, se.map((s) => s * s));
+  const n = m.TE.length - idx.length; const res = t0 === 0 ? scaled : addToIntercept(c === 1 ? { ...scaled, yi: [...te] } : scaled, t0);
   if (n > 0) res.warnings = [`${n} ${n === 1 ? "study" : "studies"} with NAs omitted from model fitting.`, ...res.warnings];
   // (dataUsage, 1.46.0: the studies without weight in m, and those with a missing moderator)
   const usage = new Usage("study", m.TE.length);
   for (const d of usageOf(withStudies({ TE: m.TE, seTE: m.seTE }))!.dropped) for (const i of d.rows) usage.drop(i, d.reason, d.variable);
   mods.forEach((row, i) => { if (row.some(Number.isNaN)) usage.drop(i, "missing", "mods"); });
   return reported("metareg", attachUsage(res, usage));
+}
+
+/** The fit of y - t0 (with an intercept) expressed on y: t0 added to the intercept, its test redone (metareg, 1.47.0). */
+function addToIntercept(r: RmaResult, t0: number): RmaResult {
+  const list = (z: number | number[]): number[] => (Array.isArray(z) ? [...z] : [z]);
+  const one = (z: number[]): number | number[] => (z.length === 1 ? z[0]! : z);
+  const se = list(r.se), zval = list(r.zval), pval = list(r.pval), lb = list(r["ci.lb"]), ub = list(r["ci.ub"]);
+  const rows = (r.beta.rows as number[][]).map((row) => [...row]);
+  const df = r.k - r.p, b0 = rows[0]![0]! + t0, z = b0 / se[0]!;
+  rows[0]![0] = b0; zval[0] = z; lb[0] = lb[0]! + t0; ub[0] = ub[0]! + t0;
+  pval[0] = 2 * (r.test === "z" ? pnorm(-Math.abs(z)) : pt1(-Math.abs(z), df, true, false));
+  // with the intercept alone (the moderators dropped as redundant) QM tests the intercept
+  const qm = r.p === 1 ? z * z : r.QM;
+  const qmp = r.p === 1 ? (r.test === "z" ? pchisq(qm, 1, { lowerTail: false }) : pf(qm, 1, df, { lowerTail: false })) : r.QMp;
+  return { ...r, beta: { ...r.beta, rows }, zval: one(zval), pval: one(pval), "ci.lb": one(lb), "ci.ub": one(ub), QM: qm, QMp: qmp };
 }
 
 /**
