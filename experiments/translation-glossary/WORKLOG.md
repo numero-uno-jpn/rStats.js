@@ -453,3 +453,44 @@ The glossary now contains **181 entries** (67 labels + 114 result terms/procedur
 3. Review the 181 entries for cross-locale semantic issues and document candidates without modifying runtime locale dictionaries.
 4. Run the validator from a real repository checkout and record its actual output.
 5. Keep the API inventory, procedure, and work log synchronized.
+
+
+## Treatment, effect, and source-phrase variant audit
+
+Added eight concepts from the shared `FormatLocale.terms` dictionaries:
+- `treatment` in network meta-analysis (intervention/treatment arm);
+- `TE` as a direct treatment-effect contrast;
+- distribution `location` parameter;
+- the Brunner-Munzel relative-effect quantity (P(X<Y)+P(X=Y)/2);
+- `AUC of {roc}`;
+- difference in (pseudo)medians;
+- t and z statistic values.
+
+Attached seven exact source-phrase variants to existing concepts instead of duplicating concepts:
+- `mean difference`: `difference in means`, `mean difference (x - y)`, and `difference in means between group {a} and group {b}`;
+- `mean in group {a}`: `mean of x` and `mean of y`;
+- `AUC difference`: `difference in AUC`;
+- `difference in proportions`: `difference in proportion`.
+
+The validator was extended to check every `sourceVariants` entry against its exact English key and all seven locale dictionaries, including placeholder parity and exact source paths. Manual validation checked 189 concept entries plus 7 variants: 196 source phrases, 0 source-value mismatches, 0 placeholder mismatches, 189 unique IDs, and no missing definitions/contexts.
+
+### Network meta-analysis terminology finding
+
+The API source confirms:
+- `netmeta#@param TE` is “Direct treatment-effect estimates” comparing `treat1` with `treat2`.
+- `pairwise.treat1` and `pairwise.treat2` are explicitly described as treatments.
+- Japanese API descriptions mix 「処理」 and 「治療」 for the same network-meta-analysis concept.
+- The runtime `terms` dictionary uses Japanese 「処理」 for `treatment`, while `TE` is translated 「効果量」; API prose translates TE as 「処理効果」. Simplified Chinese `TE` is 「效应量」 and Korean is 「효과 크기」, both closer to generic effect size than treatment effect.
+
+These are potentially material semantic inconsistencies. The glossary records the source evidence and leaves the terms marked for review; no API JSON or runtime locale dictionary was changed.
+
+The glossary now contains **189 concepts** (67 labels + 122 terms), with 7 source-phrase variants attached to existing concepts. The `FormatLocale.terms` inventory has 119 keys not yet selected.
+
+## Current restart point
+
+1. Review the new treatment/TE/relative-effect entries and the seven source variants; decide whether the source-variant representation is sufficiently clear.
+2. Review the 49 test/procedure and 19 power/design definitions for assumptions and terminology.
+3. Continue with the 119 unselected `FormatLocale.terms` keys, prioritizing concepts not just method-name variations.
+4. Recheck cross-locale flags: treatment/TE, spectral phase, trend/remainder, and any new discrepancies.
+5. Run `validate.mjs` in a repository checkout; it now includes source-variant validation but remains unexecuted.
+6. Update this work log and procedure after the next review batch; keep the branch documentation-only.
