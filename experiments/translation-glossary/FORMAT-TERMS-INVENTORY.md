@@ -321,3 +321,14 @@ The exact source keys and all seven non-English dictionary values remain unchang
 The 32 unselected keys have a separate source-call-site audit in [UNSELECTED-TERM-AUDIT.md](UNSELECTED-TERM-AUDIT.md). Do not add them mechanically: several are power-calculation notes, fit-status messages, option values, or generic descriptors rather than reusable statistical concepts. The exact term-render path is still unresolved for a small set, including `complete`, `rejected`, and `not rejected`.
 
 The network-meta-analysis `treatment` and `TE` concepts are already selected glossary entries. Their implementation meaning and API translation inconsistency are documented in [NETWORK-META-TERMINOLOGY-AUDIT.md](NETWORK-META-TERMINOLOGY-AUDIT.md).
+
+
+## Equivalence decision terms added to the glossary
+
+Source-call-site tracing resolved the former unselected keys `rejected` and `not rejected`. Both are values of the `result` field in `src/htest/equivalence.ts` (TOST and binomial-difference equivalence testing), and generic formatting resolves scalar strings through the locale term dictionary.
+
+They are now represented by:
+- `equivalenceDecisionRejected`: rejects the null hypothesis of non-equivalence; equivalence is demonstrated within the specified margin.
+- `equivalenceDecisionNotRejected`: the null of non-equivalence is not rejected; equivalence has not been demonstrated. This does not prove that the treatments differ or that there is no effect.
+
+These meanings are deliberately context-specific. Do not reuse the definitions as generic interpretations of every “rejected” or “not rejected” label in all hypothesis tests. The unselected-term audit now tracks 30 remaining keys.
