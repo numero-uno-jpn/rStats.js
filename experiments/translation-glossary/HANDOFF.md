@@ -182,3 +182,28 @@ The architecture audit confirmed distinct fallback semantics:
 Do not flatten these into one generic fallback without proving equivalence. Do not change runtime files, locale dictionaries, API translation JSON, generated files, or tests on this branch.
 
 Latest verified HEAD after the two design/audit documents: `369dbaca2e1a91d186a4ac95e15b1efdd83c05a4`. Branch comparison: 230 ahead / 3 behind `chatgpt/w147-c1`, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge/rebase or PR.
+
+
+## Latest continuation checkpoint (2026-12-18)
+
+The latest architecture audit now also records:
+- warning dictionaries: 402 IDs in each of eight locales, with 0 key mismatches; `warningCatalog.ts` already enforces ID-set parity at module initialization;
+- report dictionaries: 18 keys in each of eight locales, with 0 key mismatches and 0 placeholder-set mismatches in static source comparison;
+- partial custom FormatLocale is an intentional supported workflow; missing labels/messages/terms fall back to English, and explain falls back per family/property to English then empty;
+- report uses first-subtag locale lookup; warnings use exact BCP-47 tag lookup. Do not conflate them.
+
+Existing tests reviewed: `format.test.ts`, `format1442.test.ts`, `formatLocales.test.ts`, `formatDictionaries.test.ts`, and `report-w147.test.ts`. Partial custom locale behavior is already tested. Report's 8-language output is tested; the complete key/placeholder parity was additionally checked statically.
+
+The glossary validator was reviewed statically but not run. Candidate hardening: verify primary source paths, clarify required translationPaths, and validate source kind/review status/metadata only after classifying every schema pattern. Do not change validator until this classification is complete and an execution checkout is available.
+
+The glossary overview now links the design and architecture documents. No runtime implementation, locale dictionaries, API translation JSON, generated files, or tests were changed.
+
+At the previous verified checkpoint, HEAD was `060c4916d03e49de82bac212d875269e3028f5e2`; comparison to `chatgpt/w147-c1` was 240 ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Recheck live HEAD before writing. No merge, rebase, or PR.
+
+### Exact next work
+
+1. Classify all glossary entry/variant source metadata shapes before changing validator rules.
+2. Review the remaining 49 source variants in semantic clusters, not by string similarity alone.
+3. Inspect call sites for the 32 unselected term keys; add only terms with a stable statistical concept and clear reusable context.
+4. Continue API terminology review, particularly unresolved network-meta-analysis treatment / TE and other domain-specific polysemy.
+5. Keep the branch documentation/reference-only.
