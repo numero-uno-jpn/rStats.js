@@ -534,7 +534,13 @@ export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
  * @param options Power, sample-size, significance-level, and variance settings for the calculation.
  */
 export function powerRocTest(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
-/** Two paired curves from {@link roc}. */
+/**
+ * Two paired curves from {@link roc}.
+ *
+ * @param roc1 Reference ROC curve in the paired comparison.
+ * @param roc2 Second ROC curve compared with the reference.
+ * @param options Power, sample-size, significance-level, and variance settings for the comparison.
+ */
 export function powerRocTest(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
 /** Two curves from their binormal parameters. */
 export function powerRocTest(parameters: BinormalPairParameters, options: PowerRocTestOptions): PowerRocTestResult;
