@@ -162,3 +162,19 @@ Further definition checks tightened several commonly displayed result labels:
 - `numberOfEvents` is distinguished from an exposure-adjusted event rate.
 
 These definitions are intentionally general where the same display label is reused across model families. No source translation or runtime implementation changed.
+
+
+## Generalized linear model families clarified from their variance functions
+
+The model-family entries had been defined largely by repeating their names. They now distinguish the response support and the variance specification implemented in `src/models/glmFamily.ts`:
+
+- Gaussian: continuous normal response with constant variance function.
+- Binomial: binary or success/trial response with variance function proportional to `μ(1 − μ)`.
+- Poisson: nonnegative count response with mean and variance `μ` before exposure offsets; dispersion fixed at 1.
+- Gamma: positive continuous response with variance proportional to `μ²`.
+- Inverse Gaussian: positive continuous response with variance proportional to `μ³`.
+- Quasi-binomial: quasi-likelihood variance `φ μ(1 − μ)`, allowing non-fixed dispersion and not specifying a full probability distribution.
+- Quasi-Poisson: quasi-likelihood variance `φ μ`, allowing estimated dispersion and not specifying a full probability distribution.
+- Negative binomial: count response with mean `μ`, shape `θ`, and variance `μ + μ²/θ`; it approaches the Poisson limit as `θ` tends to infinity.
+
+The definitions distinguish quasi-likelihood families from full probability distributions and avoid describing quasi-Poisson/quasi-binomial as ordinary distributions. No locale translations changed.
