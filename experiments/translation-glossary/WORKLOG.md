@@ -89,7 +89,7 @@ Compared the six terms marked `(要確認)` in the 1.47.0 section with the actua
 - **matched set**: `clogit#summary` uses 「マッチした組」. Updated the candidate to that wording but retained `(要確認)` pending terminology review.
 - **training prefix**: `tsCV#@param forecastFun` uses 「訓練用の前半部分」. Updated the candidate to that wording but retained `(要確認)` pending review of established Japanese terminology.
 
-The remaining `wave (column)` entry has not yet been located in the checked API descriptions and remains unresolved. No API translation JSON or implementation file was changed; only the glossary row text was aligned with existing translations.
+The `wave` entry was then located in `regression.json`: `geeglm#@param data` calls the data-frame column 「ウェーブ列」, while `GeeOptions.waves` and `GeeResult.waves` describe within-cluster order or wave values as 「時点」. Updated the glossary to distinguish the column from its values and retained `(要確認)` for terminology review. No API translation JSON or implementation file was changed; only glossary row text was aligned with existing translations.
 
 ## Next work
 
