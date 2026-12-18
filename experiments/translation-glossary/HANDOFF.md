@@ -25,12 +25,12 @@ This file is the compact restart point for continuing the glossary work. Read th
 
 `docs/translation-glossary.json` is schema version 2.
 
-- **224 concepts** total: 67 result-property labels and 157 statistical/model-output terms and procedure concepts.
-- **48 source variants** are attached to 37 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **225 concepts** total: 67 result-property labels and 158 statistical/model-output terms and procedure concepts.
+- **47 source variants** are attached to 37 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
-- Of the 241 `FormatLocale.terms` keys, 205 are represented by 157 primary concepts plus 48 source variants; **36 remain unselected**. Do not add the remaining keys mechanically.
+- Of the 241 `FormatLocale.terms` keys, 205 are represented by 158 primary concepts plus 47 source variants; **36 remain unselected**. Do not add the remaining keys mechanically.
 
 ### Recent terminology decision
 
@@ -38,9 +38,10 @@ This file is the compact restart point for continuing the glossary work. Read th
 
 ## Manual validation status
 
-- 224 unique concept IDs.
-- 48 source variants.
-- 272 primary/variant source records (224 concepts + 48 variants); one term-map key shares its display spelling with a label-map key.
+- 225 unique concept IDs.
+- 47 source variants.
+- 272 primary/variant source records (225 concepts + 47 variants); one term-map key shares its display spelling with a label-map key.
+- The Brunner-Munzel test statistic is a separate concept from the Brunner-Munzel test procedure and from its relative-effect estimate; its seven locale values were directly checked (7/7).
 - The three TOST design/method phrases promoted in the latest review match their seven source dictionaries exactly (21/21 locale comparisons).
 - 0 source mismatches and 0 placeholder mismatches in the manual checks.
 - No duplicate concept IDs or duplicate keys within the same source map; no missing definitions/contexts.
@@ -80,7 +81,7 @@ It checks schema v2, exact locale source values, source variants, placeholder pa
 
 ## Next actions
 
-1. Review all 48 remaining source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
+1. Review all 47 remaining source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
 2. Review the 36 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
 3. Continue the Japanese API glossary audit and cross-locale semantic review, recording evidence and candidate terms without changing runtime/API translations.
 4. Run the validator only in a real repository checkout and record its actual output.
@@ -133,5 +134,10 @@ Five `FormatLocale.terms` keys share their exact wording and all seven locale tr
 - The source phrases `One Sample TOST`, `Paired TOST`, and `Welch Two Sample TOST` were promoted from variants of `Two Sample TOST` to separate concepts. Their inferential targets/designs differ: a one-sample mean versus a reference, a paired mean difference, and two independent means under unequal variances. The remaining leading-space ` Two Sample TOST` key is explicitly the pooled-variance two-sample method label.
 - The three promoted entries retain their exact source metadata and locale strings. Direct comparison against the seven locale dictionaries passed for all 21 values.
 - Sixteen source-variant contexts were rewritten to state the relevant contrast direction, sample/design, exact-versus-approximate p-value method, or model/reference-distribution distinction. The generic boilerplate variant-context count is now zero.
-- Current totals: 224 concepts (67 labels + 157 primary terms), 48 source variants attached to 37 concepts; 205 of 241 term keys represented (157 + 48), 36 unselected. The 272 source records and 271 distinct English display strings are unchanged.
+- Current totals: 225 concepts (67 labels + 158 primary terms), 47 source variants attached to 37 concepts; 205 of 241 term keys represented (158 + 47), 36 unselected. The 272 source records and 271 distinct English display strings are unchanged.
 - No runtime source, locale dictionary, API translation JSON, generated file, or test was changed. The validator remains unexecuted because this connector workflow does not provide a repository checkout.
+
+
+### Brunner-Munzel test/statistic distinction
+
+The exact result label `Brunner-Munzel Test Statistic` is now a separate concept (`brunnerMunzelStatistic`), not a variant of the test procedure. The test procedure's inferential target is the relative effect P(X<Y)+.5*P(X=Y), whereas the reported statistic is the studentized W statistic evaluated against a t reference distribution with Satterthwaite degrees of freedom. The separate `relativeEffect` concept already represents the estimate itself. The seven locale values for the statistic label were directly compared with their own dictionaries (7/7 matched).
