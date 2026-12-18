@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (121)
+- [Where R is in error](#r-bug) (122)
 - [Where R fails and rStats.js returns a value](#r-fails) (397)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (225)
 - [Deliberate differences](#design-choice) (636)
 - [Behaviour matched to R](#matched) (54)
 - [Not supported](#unsupported) (34)
-- [Notes](#note) (32)
+- [Notes](#note) (31)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -253,6 +253,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1441 | 1.35.1 | fft of data with a missing value | (`fft`, 1.43.0): R's `fft` gives finite values at some frequencies (two of 48, -7.524) and NA at the others, although every coefficient of the discrete Fourier transform depends on every value; rStats.js returns NaN for all. experiments/fuzz1351-na-ts.R (1.43.0). | R: base R; error of R: suspected |
 | D1442 | 1.35.1 | dm.test with a missing error at an end | (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0). | R: forecast; error of R: confirmed |
 | D1472 | 1.44.4 | cpgram's ordinates | (`cpgram`, 1.44.4): R's plot drops the last periodogram ordinate when the number of ordinates (n %/% 2 + 1) is even. For n = 3 (mod 4) that drops a Fourier frequency ((n - 1) / 2n, e.g. 3/7 for n = 7), and for n = 0 (mod 4) it keeps the Nyquist frequency (e.g. 4/8 for n = 8); the band's m (the points kept less one) follows. rStats.js leaves out the Nyquist ordinate when n is even and keeps every Fourier frequency when n is odd (the user's decision of 2026-12-14; before 1.44.4 it followed R). The two agree for n = 1, 2 (mod 4). For lh (n = 48): R 25 points, m = 24, crit 0.269; rStats.js 24 points, m = 23, crit 0.275. | R: base R; error of R: suspected; reports: R078 |
+| D1444 | 1.47.0 | na.interp with missing values on series of even length | (`naInterp`, `tsclean`, `tsoutliers`, `nsdiffs`; 1.43.0, resolved in 1.47.0): forecast's na.interp fills the missing values by a regression (Fourier terms K = min(5, floor(m/2)) and a time polynomial of degree min(6, max(1, floor(n/10)))), takes the seasonal component of the robust stl (s.window 11) of that filling, interpolates the seasonally adjusted series linearly and adds the seasonal component back, and falls back to the linear interpolation when the result leaves [min - r/2, max + r/2] of the observed values (r their range); with at most two periods observed it interpolates linearly. Checked step by step on R's output, rStats.js does the same (1.47.0: the degree at least 1, a cycle position never observed counted 0 as R's prediction from a rank-deficient fit, the range check, the observed values kept as given). The remaining difference is R's stl: on some series of even length its robustness scale is a wrong order statistic of \|remainder\| at some passes (D0800, R Bugzilla 19370; on the regression filling of a 48-value series of the fixture 3 (s_25 + s_18) at the first pass where 6 median is 3 (s_24 + s_25)), so na.interp, and tsclean and nsdiffs through it, can differ by up to 1e-3 relative there; on series of odd length they agree to 1e-12. Also in 1.47.0: tsoutliers' passes work on the series interpolated by the pass before (the outliers and the missing values), so that a second pass can find outliers where the first found none, and its replacements are the last interpolated values, as forecast's; nsdiffs keeps the missing values in place (it dropped them, which moved the later values to other seasons). experiments/fuzz1351-na-ts.R (1.43.0), experiments/w147/w1num2/02-nainterp-steps.R, 02b-nainterp-cases.R, 02c-tsoutliers.R, 02d-nainterp-range.R, 02e-even-fill.R (1.47.0). | R: forecast, outliers; error of R: confirmed; reports: R002 |
 
 <a id="r-bug-smoothing"></a>
 
@@ -2511,7 +2512,6 @@ Background, not a difference by itself.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D1444 |  | na.interp with several missing values, or one at an end | (`naInterp`, `tsclean`, `nsdiffs`; 1.43.0, unresolved): with one missing value inside the series rStats.js's interpolation agrees with forecast's, but with three in a row, three apart or one at an end it is up to 1e-3 relative from it, and `tsclean` (which replaces outliers found on the interpolated series) and `nsdiffs` (whose seasonal strength comes from it) can then decide otherwise (a value replaced or not; 0 or 1 seasonal difference). Not explained from R's outputs. experiments/fuzz1351-na-ts.R (1.43.0). | R: forecast, outliers |
 | D0972 | 1.34.0 | `tsoutliers` and `tsclean` in seasonal series | the series is seasonally adjusted only when the strength of seasonality of its robust MSTL, 1 − Var(remainder) / Var(data − trend), is at least 0.6, and smoothed as it is otherwise, as forecast does (from 1.34.1; before, rStats.js always adjusted and flagged points that R, rightly, does not: USAccDeaths with months 10, 40 and 41 scaled, where the strength is 0.41 to 0.50). Still unresolved: with months 10 and 40 flagged the replacements are 7e-8 and 8.3e-6 relative from R's (to 1e-12 with 10, 40 and 41), and `tsclean` of that series with missing values (`replaceMissing: false`) is 3.3e-3 relative from R's. | R: forecast |
 | D0995 | 1.34.0 | `boxCoxLambda` of a constant series with `method: "loglik"` | the residual sums of squares are rounding residue, so the maximum on the grid is an accident (R −0.6, rStats.js −0.8). | R: forecast |
 | D1202 | 1.35.1 | A perfect fit of sammon or isoMDS | : R's stress is its rounding (1e-14 where rStats.js has 0); the configurations agree to 1e-6. | R: base R |

@@ -10,19 +10,19 @@
 |---|---|---|
 | `r-inaccurate` | 225 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 397 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 121 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 122 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 636 | rStats.js の設計上の選択 |
 | `matched` | 54 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
-| `note` | 32 | 背景の説明 |
+| `note` | 31 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1366 | 該当しない |
+| `n/a` | 1365 | 該当しない |
 | `suspected` | 73 | 疑い |
-| `confirmed` | 52 | 確定 |
+| `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 298 | 10 | 26 | 12 | 237 | 3 |  | 10 |
+| 意図的な違い | 298 | 10 | 26 | 13 | 237 | 3 |  | 9 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 | 1 |  | 1 | 15 |  | 11 |  |
 | 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -98,7 +98,7 @@
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
-| 時系列 (`time-series`) | 80 | 7 | 8 | 20 | 36 | 1 |  | 8 |
+| 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 36 | 1 |  | 7 |
 | 平滑化 (`smoothing`) | 39 |  | 5 | 10 | 21 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
@@ -137,7 +137,7 @@
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
-| `forecast` | 10 |  |  | 2 | 5 |  |  | 3 |
+| `forecast` | 10 |  |  | 3 | 5 |  |  | 2 |
 | `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
@@ -179,7 +179,7 @@
 | `BSDA` | 2 |  | 1 |  | 1 |  |  |  |
 | `coin` | 2 | 1 |  |  | 1 |  |  |  |
 | `multcomp` | 2 | 1 |  |  | 1 |  |  |  |
-| `outliers` | 2 |  |  |  | 1 |  |  | 1 |
+| `outliers` | 2 |  |  | 1 | 1 |  |  |  |
 | `quantreg` | 2 |  |  |  |  |  |  | 2 |
 | `readxl` | 2 |  |  |  | 2 |  |  |  |
 | `survey` | 2 |  |  |  | 1 |  | 1 |  |
@@ -204,14 +204,14 @@
 | `overflow` | 312 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 165 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 97 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 229 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 17 | 113 | 9 | 1 | 12 |
-| `missing` | 153 | 欠測値 (データの NA・NaN) | 1 | 56 | 12 | 73 | 6 | 2 | 3 |
+| `degenerate` | 230 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 18 | 113 | 9 | 1 | 12 |
+| `missing` | 153 | 欠測値 (データの NA・NaN) | 1 | 56 | 13 | 73 | 6 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 157 | 10 | 1 | 1 |
+| `validation` | 215 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 13 | 157 | 10 | 1 | 1 |
 | `convergence` | 228 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 16 | 93 | 9 | 3 | 12 |
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
-| `large` | 68 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 39 | 1 |  |  |
+| `large` | 69 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 10 | 39 | 1 |  |  |
 | `interface` | 99 | 入出力: 名前、引数、オプション、結果の形 | 1 | 18 | 5 | 68 | 4 | 3 |  |
 | `output` | 206 | メッセージ、警告、表示、ラベル | 7 | 40 | 16 | 126 | 8 | 1 | 8 |
 | `intervals` | 140 | 信頼区間と予測区間 | 16 | 35 | 17 | 58 | 7 | 5 | 2 |
@@ -270,14 +270,14 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 6 |  | 3 | 1 | 1 | 1 |  |  |
+| 1.47.0 | 7 |  | 3 | 2 | 1 | 1 |  |  |
 
 ## R やパッケージの作者への報告
 
 | 番号 | パッケージ | 表題 | 状態 | 送付 | 最後の確認 | 項目 |
 |---|---|---|---|---|---|---|
 | [R001](https://bugs.r-project.org/show_bug.cgi?id=19369) | R (stats) | Incorrect coefficient indexing for prediction intervals in multiplicative seasonal models | 送付済み | 2026-11-27 | 2026-12-15 | D0799 |
-| [R002](https://bugs.r-project.org/show_bug.cgi?id=19370) | R (stats) | Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls | 送付済み | 2026-11-27 | 2026-12-15 | D0800 |
+| [R002](https://bugs.r-project.org/show_bug.cgi?id=19370) | R (stats) | Incorrect median calculation in robustness weights for even-length series due to consecutive psort calls | 送付済み | 2026-11-27 | 2026-12-15 | D0800, D1444 |
 | [R003](https://github.com/rvlenth/emmeans/issues/598) | emmeans | mvt adjustment for equivalence tests (delta > 0, side 0) uses the wrong correlation of the statistics | 修正済み | 2026-11-29 | 2026-12-15 | D0845 |
 | R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | 送付済み | 2026-11-29 | 2026-12-15 | D0866 |
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | 修正しない | 2026-11-30 | 2026-12-15 | D0890 |
@@ -393,6 +393,7 @@
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
 | D1010 | 疑い | survival |  | x2 が定数 (またはリスク集合の中で情報がない) の coxph(Surv(t, s) ~ x1 + x2) で、fit が反復切れになるとき (x1 が事象を順に並べる) — x2 の係数を 0 … |
 | D1014 | 疑い | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
+| D1444 | 確定 | forecast, outliers | R002 | 偶数の長さの系列の欠測と na.interp (naInterp・tsclean・tsoutliers・nsdiffs、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 … |
 | D1449 | 疑い | MASS | R076 | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠測があると、lda(x, grouping, na.action = na.omit) と … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
 | D1479 | 疑い | base-r |  | 小数の maxiter の uniroot (1.45.0 の点検): R の uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5) は "invalid … |

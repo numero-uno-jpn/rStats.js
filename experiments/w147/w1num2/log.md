@@ -56,3 +56,50 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   se.tau2 ones are D1336's. D1335's text updated (the meta functions no longer stop).
 - Differences: D1425 rewritten (matched), D1496 (r-bug, suspected), D1497 (r-fails), D1498 (design-choice), D1499
   (r-fails); all reviewed (claude). D1335's text.
+
+## 2. D1444: na.interp, tsoutliers, tsclean, nsdiffs (2026-12-18)
+
+- Fixture first (c2-fixture.mts on fuzz1351-na-ts's 48-value series): naInterp agreed in 6 of 10 (1e-16), 1e-4 .. 8e-4
+  in the others, not by the number or place of the missing values; c2-linear.mts: R's values are not the linear
+  interpolation either.
+- 02-nainterp-steps.R: the outside reader's procedure (experiments/na143-chatgpt-answer.md, 1) rebuilt from public
+  calls (fourier K = 5, poly degree 4, lm, predict, stl(robust, s.window 11) and mstl(robust) of the filling, approx
+  rule 2 of x - s, + s) gives R's na.interp to the last digit in all 10. c2-steps.mts: rStats.js's filling equals R's
+  to 1e-14; its stl seasonal on R's filling differs by 1e-3 in the series that differ. That is D0800 (R's stl takes a
+  wrong order statistic as the median of |remainder| on some even lengths): 02b's last part, the implied scale
+  |R| / sqrt(1 - sqrt(w)) of R's weights at each pass on the filling of fixture series 1: 3 (s_25 + s_18) at pass 1,
+  3 (s_25 + s_6) at pass 3, 3 (s_25 + s_12) at pass 7, the true 6 median at the other 12 passes.
+- 02b-nainterp-cases.R (designed: odd lengths 47, 49, 61 with one, three in a row, scattered, first, last, first two
+  and last; quarterly; non-seasonal; short; 24 or 25 observed of 30): naInterp equal to 1e-15 on every odd length and
+  the linear cases; R uses the linear interpolation when the observed count is at most 2m (24 of 30: linear; 25 of 30:
+  seasonal). Found: "30 of 12, 5 missing" (cycle positions 7 and 11 never observed) ran out of stack: the regression
+  is rank-deficient, its NaN coefficient made the filling NaN, and mstlFit called naInterp again without end. R's
+  predict of a rank-deficient fit uses the estimable terms (the aliased one 0): done so (02d: equal to 6e-16).
+- The degree: min(6, max(1, floor(n/10))) (was without the max: 0 below n = 10); 02d's n = 9 at frequency 2: equal.
+- 02d-nainterp-range.R: the range check could not be reached with trends, spikes, half the series missing (out FALSE
+  in 30 designs: the robust stl absorbs a wild filling). Reached with an alternating component (-1)^t and one cycle
+  position missing in every cycle: the Fourier terms with K = 5 leave out the period-2 harmonic, so the regression
+  puts minus the alternating sum of the observed values there; R's result is then exactly the linear interpolation,
+  in every case where the rebuilt seasonal interpolation leaves [min - r/2, max + r/2] and only there (5 of 5, and 1
+  case inside: the seasonal one). Implemented.
+- The observed values: rStats.js returned (x - s) + s (1 ulp off at some points); R returns x there. Kept as given.
+- Remaining after these: 02d's "alternating 0.3 one kept" (60 values) 1.5e-3, "quarterly rank-deficient" (40)
+  2.9e-4, 02b's "30 of 12, 5 missing" (30) 1.2e-2: 02e-even-fill.R: R's filling equals ours to 1e-14 (c2-even.mts) and
+  R's stl takes a scale other than 6 median at 2, 1 and 12 of its 15 passes: D0800 again.
+- tsclean differed on odd lengths where naInterp agreed (1e-2 .. 0.4). 02c-tsoutliers.R (iterate 2 and 1, complete
+  and with missing values): R's second pass finds outliers where the first found none (n 47 with 17:19 missing:
+  index 44), and its replacements are not naInterp of x with the outliers removed. c2-tsclean2.mts: they are the
+  values of naInterp(x1 with the outliers so far removed), x1 = naInterp(x with pass 1's outliers removed): each pass
+  works on the series the pass before interpolated (missing values included), and the second pass's residuals at the
+  formerly missing positions count in the quartiles. (Tried first: naInterp of x without them; of naInterp(x) without
+  them; one extra outlier; the linear interpolation of x, of the interpolated series and of the seasonally adjusted
+  series: none.) Done so; tsoutliers and tsclean then equal R in all 8 + 20 cases.
+- nsdiffs dropped the missing values (input.filter(Number.isFinite)), moving the later values to other seasons:
+  R 1 / ours 0 in 3 of 10 fixture cases and 8 of 30 designed. Now the missing values stay; mstl decomposes the series
+  interpolated by naInterp (as before) and the strength's variances leave out the positions where the remainder is
+  missing: the decisions equal R's in all 40 cases (the strength itself is not observable from R's output; that the
+  variances leave out the missing positions rather than use the interpolated ones is not shown by these cases).
+- Tests: test/naInterp147.test.ts (new: 8 naInterp, 8 tsoutliers, 2 tsclean, nsdiffs); fuzz1351-na-ts's KNOWN for
+  na.interp and tsclean now D0800's (even length with missing values), nsdiffs's removed. 14 time-series test files
+  pass.
+- D1444 rewritten: r-bug (confirmed through D0800, linked to R002).

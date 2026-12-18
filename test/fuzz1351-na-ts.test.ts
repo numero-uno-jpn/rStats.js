@@ -125,8 +125,15 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => A.holt(series(c), { h: 3 }).model.loglik >= nums((c.r.value as Any)?.ll)[0]! - 1e-8,
     reason: "D0802: R's optimiser stops at a worse point (rStats.js's log-likelihood of the same model is higher)",
   },
-  ...["na.interp", "tsclean", "nsdiffs"].map((fn): KnownFuzz => ({
-    fn, when: (c) => place(c) !== "default" || fn !== "na.interp", reason: "D1444 (unresolved): na.interp with several missing values or one at an end is up to 1e-3 from forecast's; tsclean and nsdiffs follow it",
+  ...["na.interp", "tsclean"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => {
+      // checked: the regression filling is R's (the steps of experiments/w147/w1num2/02-nainterp-steps.R); R's stl on
+      // it takes, at some robustness passes, a wrong order statistic as the median of |remainder| (48 values: even)
+      const x = series(c);
+      return x.length % 2 === 0 && x.some(Number.isNaN);
+    },
+    reason: "D1444 (D0800): forecast's na.interp follows the robust stl of a regression filling; R's stl takes a wrong order statistic for the robustness scale on some series of even length (R bug 19370), up to 1e-3 relative here; tsclean follows it",
   })),
 ];
 

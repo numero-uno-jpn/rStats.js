@@ -574,7 +574,9 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
   const m = options.frequency; const maxD = options.maxD ?? 1; const test = options.test ?? "seas";
   // the tests do not depend on the scale: the series divided by a power of two (exact), so that 1e+-300 works
   const input = tsInput(x, "nsdiffs", { missing: "allow" });
-  let y = standardise(centred(input.filter(Number.isFinite)));
+  // missing values kept in place (1.47.0; they were dropped, which moved the later values to other seasons): mstl
+  // decomposes the series interpolated by naInterp, and the strength is taken over the observed positions (D1444)
+  let y = standardise(centred(input));
   // as forecast: a constant series (without missing values) needs none; a frequency of 1 is an error and one below 1
   // a warning (experiments/fuzz1351-timeseries-urtest.json)
   // "constant" as all.equal's comparison with the first value (tolerance 1.5e-8, relative): R gives 0 for 1e8 plus
@@ -592,8 +594,10 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
     if (test === "seas") {
       const dec = mstlFit(v, { frequency: m });
       if (!dec.seasonal) return false;
-      const sr = dec.seasonal.map((s, i) => s + dec.remainder[i]!);
-      return Math.max(0, 1 - variance(dec.remainder) / variance(sr)) > 0.64;
+      // (the remainder is NaN where the series is missing: those positions left out of both variances)
+      const rem = dec.remainder.filter((r) => !Number.isNaN(r));
+      const sr = dec.seasonal.map((s, i) => s + dec.remainder[i]!).filter((r) => !Number.isNaN(r));
+      return Math.max(0, 1 - variance(rem) / variance(sr)) > 0.64;
     }
     // R's nsdiffs calls ocsb.test with lag.method "AIC" and maxlag 3, which fails (and nsdiffs returns 0) when the
     // series has at most m + 5 values. The lag is chosen correctly here, unlike R's off-by-one (ocsbTest, log 89-90)
