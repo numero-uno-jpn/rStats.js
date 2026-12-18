@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 313,
-    "needsMethodReview": 580,
+    "linked": 329,
+    "needsMethodReview": 564,
     "notStatisticalMethod": 30
   },
   "entries": [
@@ -10264,9 +10264,17 @@
       "area": "numerics",
       "spec": "functions/numerics/approx.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "forsythe_malcolm_moler1977_book",
+          "role": "theoretical-background",
+          "appliesTo": "linear and step interpolation between sorted knots"
+        }
+      ],
+      "evidence": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "rstats.numerics.barylag",
@@ -10274,9 +10282,17 @@
       "area": "numerics",
       "spec": "functions/numerics/barylag.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "berrut_trefethen2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "barycentric Lagrange polynomial interpolation formula"
+        }
+      ],
+      "evidence": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "rstats.numerics.constr-optim",
@@ -10284,9 +10300,22 @@
       "area": "numerics",
       "spec": "functions/numerics/constr-optim.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lange1999_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adaptive log-barrier method for linear inequality constraints"
+        },
+        {
+          "id": "nocedal_wright2006_book",
+          "role": "theoretical-background",
+          "appliesTo": "barrier methods and constrained nonlinear optimization theory"
+        }
+      ],
+      "evidence": [
+        "src/optim/constrOptim.ts"
+      ]
     },
     {
       "id": "rstats.numerics.grad",
@@ -10294,9 +10323,22 @@
       "area": "numerics",
       "spec": "functions/numerics/grad.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "richardson1911",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Richardson extrapolation of finite-difference derivative approximations"
+        },
+        {
+          "id": "bates_watts1988_book",
+          "role": "theoretical-background",
+          "appliesTo": "finite-difference derivative and Hessian calculations in nonlinear regression"
+        }
+      ],
+      "evidence": [
+        "src/numerics/deriv.ts"
+      ]
     },
     {
       "id": "rstats.numerics.hermite-interp",
@@ -10304,9 +10346,22 @@
       "area": "numerics",
       "spec": "functions/numerics/hermite-interp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fritsch_carlson1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "monotone cubic Hermite interpolation and slope selection"
+        },
+        {
+          "id": "hyman1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "monotonicity-preserving cubic Hermite slope limiter"
+        }
+      ],
+      "evidence": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "rstats.numerics.hessian",
@@ -10314,9 +10369,22 @@
       "area": "numerics",
       "spec": "functions/numerics/hessian.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "richardson1911",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Richardson extrapolation of second finite differences"
+        },
+        {
+          "id": "bates_watts1988_book",
+          "role": "theoretical-background",
+          "appliesTo": "finite-difference derivative and Hessian calculations in nonlinear regression"
+        }
+      ],
+      "evidence": [
+        "src/numerics/deriv.ts"
+      ]
     },
     {
       "id": "rstats.numerics.integrate",
@@ -10324,9 +10392,23 @@
       "area": "numerics",
       "spec": "functions/numerics/integrate.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "quadpack1983_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "QUADPACK dqags/dqagi adaptive Gauss–Kronrod quadrature"
+        },
+        {
+          "id": "brent1973_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Brent parabolic/golden-section minimization and safeguarded zero finding"
+        }
+      ],
+      "evidence": [
+        "src/integrate/quadpack.ts",
+        "src/numerics/integrate.ts"
+      ]
     },
     {
       "id": "rstats.numerics.jacobian",
@@ -10334,9 +10416,22 @@
       "area": "numerics",
       "spec": "functions/numerics/jacobian.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "richardson1911",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Richardson extrapolation of central-difference Jacobian approximations"
+        },
+        {
+          "id": "bates_watts1988_book",
+          "role": "theoretical-background",
+          "appliesTo": "finite-difference derivative and Hessian calculations in nonlinear regression"
+        }
+      ],
+      "evidence": [
+        "src/numerics/deriv.ts"
+      ]
     },
     {
       "id": "rstats.numerics.nlm",
@@ -10344,9 +10439,17 @@
       "area": "numerics",
       "spec": "functions/numerics/nlm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "dennis_schnabel1983_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Newton-type minimization, line search, BFGS Hessian update and finite-difference Hessian"
+        }
+      ],
+      "evidence": [
+        "src/optim/nlm.ts"
+      ]
     },
     {
       "id": "rstats.numerics.nlminb",
@@ -10354,9 +10457,28 @@
       "area": "numerics",
       "spec": "functions/numerics/nlminb.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "gay1983",
+          "role": "software-lineage",
+          "appliesTo": "R PORT reference implementation and trust-region quasi-Newton convergence/message semantics; not the engine used by rStats.js"
+        },
+        {
+          "id": "byrd_lu_nocedal_zhu1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "actual rStats.js bound-constrained limited-memory quasi-Newton minimizer"
+        },
+        {
+          "id": "zhu_byrd_lu_nocedal1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "L-BFGS-B 2.1 implementation and task/status codes"
+        }
+      ],
+      "evidence": [
+        "src/optim/nlminb.ts",
+        "src/optim/lbfgsb.ts"
+      ]
     },
     {
       "id": "rstats.numerics.ode",
@@ -10370,6 +10492,11 @@
           "id": "hairer_noersett_wanner1993_book",
           "role": "theoretical-background",
           "appliesTo": "general ODE / Runge–Kutta theoretical background; source itself describes Euler, Heun and classical RK4 formulas"
+        },
+        {
+          "id": "butcher2008_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Euler, Heun and classical fourth-order Runge–Kutta methods"
         }
       ],
       "evidence": [
@@ -10382,9 +10509,57 @@
       "area": "numerics",
       "spec": "functions/numerics/optim-hess.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nash1990_book",
+          "role": "theoretical-background",
+          "appliesTo": "Nelder–Mead, BFGS and conjugate-gradient algorithms as documented in Nash Algorithms 19/21/22"
+        },
+        {
+          "id": "nelder_mead1965",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Nelder-Mead; simplex reflection/expansion/contraction"
+        },
+        {
+          "id": "broyden1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "fletcher1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "goldfarb1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "shanno1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "nocedal_wright2006_book",
+          "role": "theoretical-background",
+          "appliesTo": "BFGS and line-search quasi-Newton convergence and implementation theory"
+        },
+        {
+          "id": "fletcher_reeves1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=CG, type=Fletcher-Reeves"
+        },
+        {
+          "id": "polak_ribiere1969",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=CG, type=Polak-Ribiere"
+        }
+      ],
+      "evidence": [
+        "src/optim/optim.ts"
+      ]
     },
     {
       "id": "rstats.numerics.optim",
@@ -10392,9 +10567,57 @@
       "area": "numerics",
       "spec": "functions/numerics/optim.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nash1990_book",
+          "role": "theoretical-background",
+          "appliesTo": "Nelder–Mead, BFGS and conjugate-gradient algorithms as documented in Nash Algorithms 19/21/22"
+        },
+        {
+          "id": "nelder_mead1965",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Nelder-Mead; simplex reflection/expansion/contraction"
+        },
+        {
+          "id": "broyden1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "fletcher1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "goldfarb1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "shanno1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
+        },
+        {
+          "id": "nocedal_wright2006_book",
+          "role": "theoretical-background",
+          "appliesTo": "BFGS and line-search quasi-Newton convergence and implementation theory"
+        },
+        {
+          "id": "fletcher_reeves1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=CG, type=Fletcher-Reeves"
+        },
+        {
+          "id": "polak_ribiere1969",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=CG, type=Polak-Ribiere"
+        }
+      ],
+      "evidence": [
+        "src/optim/optim.ts"
+      ]
     },
     {
       "id": "rstats.numerics.optimize",
@@ -10402,9 +10625,17 @@
       "area": "numerics",
       "spec": "functions/numerics/optimize.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "brent1973_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Brent parabolic/golden-section minimization and safeguarded zero finding"
+        }
+      ],
+      "evidence": [
+        "src/numerics/integrate.ts"
+      ]
     },
     {
       "id": "rstats.numerics.polyroot",
@@ -10412,9 +10643,22 @@
       "area": "numerics",
       "spec": "functions/numerics/polyroot.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "jenkins_traub1970",
+          "role": "software-lineage",
+          "appliesTo": "R reference algorithm for polynomial roots; rStats.js implementation deliberately uses companion-matrix eigenvalues instead"
+        },
+        {
+          "id": "golub_van_loan2013_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "actual companion-matrix eigenvalue method used by rStats.js"
+        }
+      ],
+      "evidence": [
+        "src/numerics/polyroot.ts"
+      ]
     },
     {
       "id": "rstats.numerics.spline",
@@ -10450,9 +10694,22 @@
       "area": "numerics",
       "spec": "functions/numerics/splinefun-h.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fritsch_carlson1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "monotone cubic Hermite interpolation and slope selection"
+        },
+        {
+          "id": "hyman1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "monotonicity-preserving cubic Hermite slope limiter"
+        }
+      ],
+      "evidence": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "rstats.numerics.splinefun",
@@ -10488,9 +10745,17 @@
       "area": "numerics",
       "spec": "functions/numerics/uniroot.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "brent1973_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Brent parabolic/golden-section minimization and safeguarded zero finding"
+        }
+      ],
+      "evidence": [
+        "src/numerics/integrate.ts"
+      ]
     },
     {
       "id": "rstats.plot.acf-plot-data",
