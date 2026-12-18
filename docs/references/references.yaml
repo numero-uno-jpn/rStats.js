@@ -6004,7 +6004,7 @@ references:
     links:
       Library catalogue: "https://discover.library.unt.edu/catalog/b1229161"
     note_ja: |
-      <p>running median、3RS3R などの Tukey smoother と探索的データ解析を体系化した教科書。src/smoothing/runmed.ts と tukeySmooth.ts の根拠。</p>
+      <p>探索的データ解析の原典書。五数要約・hinge と箱ひげ図、median polish など Tukey の抵抗性手法の基礎資料。src/descriptive/quantile.ts、src/descriptive/boxplotStats.ts、src/models/tukeyEda.ts の根拠。</p>
 
   reinsch1967:
     type: article
@@ -7383,3 +7383,100 @@ references:
       DOI: "https://doi.org/10.1080/01621459.1926.10502161"
     note_ja: |
       <p>度数分布表の階級数・階級幅を選ぶ Sturges の経験則を提示した短報。src/descriptive/hist.ts のヒストグラムの既定階級数ルールの原著。</p>
+
+
+  hotelling1947:
+    type: chapter
+    authors: [Hotelling H]
+    year: 1947
+    title: "Multivariate Quality Control, Illustrated by the Air Testing of Sample Bombsights"
+    booktitle: "Techniques of Statistical Analysis"
+    publisher: "McGraw-Hill"
+    pages: "111-184"
+    note_ja: |
+      <p>多変量品質管理に Hotelling の T² 統計量を導入した章。src/descriptive/qccTools.ts の mqcc による多変量管理図の原典。</p>
+
+  velleman_hoaglin1981_book:
+    type: book
+    authors: [Velleman PF, Hoaglin DC]
+    year: 1981
+    title: "Applications, Basics, and Computing of Exploratory Data Analysis"
+    publisher: "Duxbury Press"
+    isbn: "0-87150-409-X"
+    links:
+      Cornell archive: "https://hdl.handle.net/1813/78"
+    note_ja: |
+      <p>Tukey の探索的データ解析手法を導出・実装例とともに解説する書籍。抵抗性直線など src/models/tukeyEda.ts の line の根拠。</p>
+
+  blom1958_book:
+    type: book
+    authors: [Blom G]
+    year: 1958
+    title: "Statistical Estimates and Transformed Beta-Variables"
+    publisher: "Wiley; Almqvist & Wiksell"
+    isbn: "n/a"
+    links:
+      CiNii: "https://ci.nii.ac.jp/ncid/BA11380858"
+      Google Books: "https://books.google.com/books?id=rWoGAQAAIAAJ"
+    note_ja: |
+      <p>順序統計量と正規確率プロットの plotting positions に関する理論的資料。src/descriptive/qq.ts の ppoints と qqnorm の位置付けの根拠。</p>
+
+  bissell1990:
+    type: article
+    authors: [Bissell AF]
+    year: 1990
+    title: "How Reliable is Your Capability Index?"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 39
+    issue: 3
+    pages: "331-340"
+    doi: "10.2307/2347383"
+    links:
+      DOI: "https://doi.org/10.2307/2347383"
+    note_ja: |
+      <p>工程能力指数の標本誤差、標準誤差と信頼限界の近似を導く論文。src/descriptive/qccTools.ts の processCapability における Bissell の Cp_k 信頼限界の根拠。</p>
+
+  boyles1991:
+    type: article
+    authors: [Boyles RA]
+    year: 1991
+    title: "The Taguchi Capability Index"
+    journal: "Journal of Quality Technology"
+    volume: 23
+    issue: 1
+    pages: "17-26"
+    doi: "10.1080/00224065.1991.11979279"
+    links:
+      DOI: "https://doi.org/10.1080/00224065.1991.11979279"
+    note_ja: |
+      <p>Taguchi の損失関数に基づく C_pm 指数とその統計的性質を扱う論文。src/descriptive/qccTools.ts の processCapability における Boyles の C_pm 信頼限界の根拠。</p>
+
+  chou_owen_borrego1990:
+    type: article
+    authors: [Chou YM, Owen DB, Borrego SA]
+    year: 1990
+    title: "Lower Confidence Limits on Process Capability Indices"
+    journal: "Journal of Quality Technology"
+    volume: 22
+    issue: 3
+    pages: "223-229"
+    doi: "10.1080/00224065.1990.11979242"
+    links:
+      DOI: "https://doi.org/10.1080/00224065.1990.11979242"
+    note_ja: |
+      <p>C_p、C_pl、C_pu、C_pk の下側信頼限界を導く論文。src/descriptive/qccTools.ts の processCapability における Chou の信頼限界の根拠。</p>
+
+  nelson1984:
+    type: article
+    authors: [Nelson LS]
+    year: 1984
+    title: "The Shewhart Control Chart—Tests for Special Causes"
+    journal: "Journal of Quality Technology"
+    volume: 16
+    issue: 4
+    pages: "237-239"
+    doi: "10.1080/00224065.1984.11978921"
+    links:
+      DOI: "https://doi.org/10.1080/00224065.1984.11978921"
+    note_ja: |
+      <p>Shewhart 管理図における特殊原因の検出規則を整理した論文。src/descriptive/qcc.ts の shewhartRules の根拠。</p>
