@@ -7480,3 +7480,55 @@ references:
       DOI: "https://doi.org/10.1080/00224065.1984.11978921"
     note_ja: |
       <p>Shewhart 管理図における特殊原因の検出規則を整理した論文。src/descriptive/qcc.ts の shewhartRules の根拠。</p>
+
+
+  hanley_mcneil1982:
+    type: article
+    authors: [Hanley JA, McNeil BJ]
+    year: 1982
+    title: "The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve"
+    journal: "Radiology"
+    volume: 143
+    issue: 1
+    pages: "29-36"
+    doi: "10.1148/radiology.143.1.7063747"
+    pmid: "7063747"
+    links:
+      DOI: "https://doi.org/10.1148/radiology.143.1.7063747"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/7063747/"
+    note_ja: |
+      <p>ROC 曲線下面積を、無作為に選んだ陽性例が陰性例より高く順位付けされる確率、すなわち Mann–Whitney 統計量と結び付けて説明し、AUC の標準誤差と検出力を論じる原著。src/htest/roc.ts の AUC 定義の根拠。</p>
+
+  mcclish1989:
+    type: article
+    authors: [McClish DK]
+    year: 1989
+    title: "Analyzing a Portion of the ROC Curve"
+    journal: "Medical Decision Making"
+    volume: 9
+    issue: 3
+    pages: "190-195"
+    doi: "10.1177/0272989X8900900307"
+    pmid: "2668680"
+    links:
+      DOI: "https://doi.org/10.1177/0272989X8900900307"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/2668680/"
+    note_ja: |
+      <p>ROC 曲線の一部分の面積を数値積分で評価し、分散推定を与える論文。src/htest/roc.ts の partial AUC と McClish 標準化の根拠。</p>
+
+  carkeet2015:
+    type: article
+    authors: [Carkeet A]
+    year: 2015
+    title: "Exact Parametric Confidence Intervals for Bland-Altman Limits of Agreement"
+    journal: "Optometry and Vision Science"
+    volume: 92
+    issue: 3
+    pages: "e71-e80"
+    doi: "10.1097/OPX.0000000000000513"
+    pmid: "25650900"
+    links:
+      DOI: "https://doi.org/10.1097/OPX.0000000000000513"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/25650900/"
+    note_ja: |
+      <p>Bland–Altman の一致限界について、差の正規性を仮定した厳密なパラメトリック信頼区間を導く論文。src/htest/blandAltman.ts の exact interval の根拠。</p>
