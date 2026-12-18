@@ -5,7 +5,7 @@
 - Union of keys: **724**.
 - All seven non-English dictionaries have the same **715** keys.
 - The English dictionary has 9 keys not present in the non-English dictionaries; the non-English dictionaries have 26 additional keys not present in the English dictionary.
-- The current glossary contains 73 selected label concepts: 54 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
+- The current glossary contains 74 selected label concepts: 55 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
 
 ## English-only keys (present in `locale.ts`, absent from all seven translated maps)
 
@@ -115,3 +115,8 @@ A source-based audit found that `AliasResult.complete` and `AliasResult.partial`
 ## Beta-regression pseudo R-squared
 
 The explicit English label `pseudoRSquared: "pseudo R-squared"` is used by `BetaregResult` and `BetaregSummaryResult`. The glossary now records it as a model-specific concept: `src/models/betareg.ts` computes the squared weighted correlation between the mean-model linear predictor and the response transformed by the selected mean link. This must not be conflated with McFadden's likelihood-based R-squared or treated as a universal formula for pseudo R-squared. The seven locale values were read directly from their own `FormatLocale.labels.pseudoRSquared` entries.
+
+
+## Adjusted R-squared
+
+The explicit label `adjRSquared: "adjusted R-squared"` is the `LmResult.adjRSquared` field returned by `lm()`. The glossary records the implementation's degrees-of-freedom adjustment and its dependence on the intercept indicator and residual degrees of freedom. It is distinct from the model-specific pseudo-R-squared entry.
