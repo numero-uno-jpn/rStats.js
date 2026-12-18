@@ -1,6 +1,6 @@
 # Numerical algorithms cited by the clean-room implementation
 
-The following references were identified directly in rStats.js source comments and added to [references.yaml](./references.yaml). The links below connect each bibliographic source to the implementation area that names it. These are source-to-paper provenance links, not an assertion that the paper is the only evidence needed for every edge case.
+The following references were identified from rStats.js source comments, method documentation, and verified definitions, and added to [references.yaml](./references.yaml). The links below connect each bibliographic source to the implementation area that uses it. These are source-to-method provenance links, not an assertion that a paper is the only evidence needed for every edge case.
 
 | Method / algorithm | Primary source | rStats.js source |
 |---|---|---|
@@ -171,6 +171,12 @@ The following references were identified directly in rStats.js source comments a
 | Exact Wilcoxon signed-rank distribution | Wilcoxon (1945), `wilcoxon1945`; Pratt (1959), `pratt1959` | [src/distributions/signrank.ts](../../src/distributions/signrank.ts) |
 | Birthday coincidence probabilities | Feller (1968), `feller1968_book`; Diaconis & Mosteller (1989), `diaconis_mosteller1989` | [src/distributions/birthday.ts](../../src/distributions/birthday.ts) |
 | Wishart random matrix generation (Bartlett decomposition) | Wishart (1928), `wishart1928`; Mardia, Kent & Bibby (1979), `mardia_kent_bibby1979_book`; Muirhead (1982), `muirhead1982_book` | [src/random/wishart.ts](../../src/random/wishart.ts) |
+| Pearson, Spearman and Kendall correlation methods | Pearson (1895), `pearson1895`; Spearman (1904), `spearman1904`; Kendall (1938), `kendall1938` | [src/descriptive/cov.ts](../../src/descriptive/cov.ts) |
+| Blom normal plotting positions | Blom (1958), `blom1958_book` | [src/descriptive/qq.ts](../../src/descriptive/qq.ts) |
+| Tukey median polish and resistant line | Tukey (1977), `tukey1977_book`; Velleman & Hoaglin (1981), `velleman_hoaglin1981_book` | [src/models/tukeyEda.ts](../../src/models/tukeyEda.ts) |
+| Hotelling T-squared multivariate quality-control chart | Hotelling (1947), `hotelling1947` | [src/descriptive/qccTools.ts](../../src/descriptive/qccTools.ts) |
+| Process capability indices and confidence limits | Chou, Owen & Borrego (1990), `chou_owen_borrego1990`; Bissell (1990), `bissell1990`; Boyles (1991), `boyles1991` | [src/descriptive/qccTools.ts](../../src/descriptive/qccTools.ts) |
+| Nelson tests for special causes on Shewhart charts | Nelson (1984), `nelson1984` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
 | Sample quantiles (types 1–9) | Hyndman & Fan (1996), `hyndman_fan1996` | [src/descriptive/quantile.ts](../../src/descriptive/quantile.ts) |
 | Sample skewness and kurtosis estimators | Joanes & Gill (1998), `joanes_gill1998` | [src/descriptive/moments.ts](../../src/descriptive/moments.ts) |
 | Histogram class-count and bin-width rules | Sturges (1926), `sturges1926`; Scott (1979), `scott1979`; Freedman & Diaconis (1981), `freedman_diaconis1981` | [src/descriptive/hist.ts](../../src/descriptive/hist.ts) |
