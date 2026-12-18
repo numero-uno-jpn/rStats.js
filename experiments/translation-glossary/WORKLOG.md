@@ -1671,3 +1671,8 @@ Reviewed `src/htest/binomTest.ts` and `src/htest/fisherTest.ts`.
 - Fisher's exact test conditions on fixed margins; the ordinary two-sided p-value uses probability ordering over tables. The optional 2 × 2 mid-p procedure instead uses half-mass mid-p tails and the central two-sided rule (twice the smaller tail, capped at 1).
 
 Updated both glossary entries and recorded the distinctions in the semantic audit. This avoids treating every “two-sided exact” test as the same tail construction. No translations or runtime code changed.
+
+
+## 2026-12-19 — Refreshed the semantic-audit queue
+
+Updated the follow-up queue to distinguish completed source-grounded topics from the remaining work. The exact binomial and Fisher two-sided tail conventions, QM single-coefficient case, major effect-measure ordering, standard-error/standard-deviation distinction, and principal meta-analysis fields are now covered. Remaining priorities are procedure-specific bootstrap/permutation/Monte Carlo and mid-p conventions, model-comparison tests, design-specific assumptions, independent locale review of the recorded candidates, and a real-checkout execution of the validator and tests.
