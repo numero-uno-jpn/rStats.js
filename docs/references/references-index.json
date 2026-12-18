@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 519,
+    "records": 520,
     "withDOI": 401,
     "withPMID": 80,
-    "withISBN": 60,
-    "withJapaneseNotes": 519,
-    "linkedToApi": 413
+    "withISBN": 61,
+    "withJapaneseNotes": 520,
+    "linkedToApi": 414
   },
   "records": [
     {
@@ -3946,14 +3946,17 @@
         "frdAllPairsConoverTest",
         "kwAllPairsConoverTest",
         "kwManyOneConoverTest",
-        "pairwiseWilcoxTest"
+        "pairwiseWilcoxTest",
+        "rank"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "descriptive"
       ],
       "sourceFiles": [
         "src/htest/multipleComparisons.ts",
-        "src/htest/pairwise.ts"
+        "src/htest/pairwise.ts",
+        "src/descriptive/rank.ts"
       ]
     },
     {
@@ -17444,6 +17447,49 @@
         "descriptive"
       ],
       "sourceFiles": [
+        "src/descriptive/moments.ts"
+      ]
+    },
+    {
+      "id": "sokal_rohlf1995_book",
+      "citationKey": "sokal_rohlf1995_book",
+      "type": "book",
+      "title": "Biometry: The Principles and Practice of Statistics in Biological Research",
+      "authors": [
+        "Sokal RR",
+        "Rohlf FJ"
+      ],
+      "year": 1995,
+      "publication": {
+        "publisher": "W. H. Freeman and Company",
+        "edition": 3
+      },
+      "identifiers": {
+        "ISBN": "0-7167-2411-1"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books/about/Biometry.html?id=R0H4zQEACAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>第 4 章 (pp. 39–57) で算術平均、幾何平均・調和平均、中央値、最頻値、平均偏差、標準偏差、加重平均を説明し、4.7 節・8.1 節で標本統計量と分散を扱う。src/descriptive/basic.ts と src/descriptive/moments.ts の基本記述統計の理論的根拠。トリム平均や meanAD の中央値・任意中心オプションまでを直接裏付けるものではない。</p>",
+      "apiFunctions": [
+        "mean",
+        "variance",
+        "sd",
+        "median",
+        "geometricMean",
+        "modes",
+        "meanAD",
+        "weightedMean"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/basic.ts",
         "src/descriptive/moments.ts"
       ]
     },

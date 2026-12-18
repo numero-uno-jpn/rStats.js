@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 651,
-    "needsMethodReview": 182,
+    "linked": 660,
+    "needsMethodReview": 173,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -182,9 +182,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/mean.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Untrimmed arithmetic sample mean; the trim>0 option is outside this citation's scope (Biometry, ch. 4.1)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/basic.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.variance",
@@ -192,9 +200,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/variance.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Sample variance and the distinction between sample statistics and population parameters (Biometry, §§4.7 and 8.1)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/basic.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.sd",
@@ -202,9 +218,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/sd.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Sample standard deviation as a descriptive measure of dispersion (Biometry, §4.6)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/basic.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.median",
@@ -212,9 +236,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/median.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Order-statistic median, including the midpoint convention for even sample sizes (Biometry, §4.3)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/basic.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.range",
@@ -316,9 +348,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/rank.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "conover1999_book",
+          "role": "theoretical-background",
+          "appliesTo": "Rank transformations and tied-rank treatment in nonparametric procedures; the API's first/last/random tie-order options are implementation conventions not attributed to this source"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/rank.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.geometric-mean",
@@ -326,9 +366,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/geometricMean.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Geometric mean as the antilogarithm of the arithmetic mean of log-transformed positive observations (Biometry, §4.2)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.modes",
@@ -336,9 +384,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/modes.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Mode as the most frequent value of a distribution; the API's multiple-mode return convention is implementation-specific (Biometry, §4.4)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.mean-ad",
@@ -346,9 +402,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/meanAD.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Mean absolute deviation about the arithmetic mean only; median/custom-center variants are outside this citation's scope (Biometry, §4.5)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.cov",
@@ -2536,9 +2600,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/weighted-mean.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Weighted arithmetic mean, including weighting group means by their sample sizes (Biometry, §4.2)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/basic.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.xtabs",

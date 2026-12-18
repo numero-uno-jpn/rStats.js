@@ -8370,3 +8370,16 @@ references:
       DOI: "https://doi.org/10.1093/sysbio/29.1.50"
     note_ja: |
       <p>標本変動係数の分布、期待値、標準誤差を解析し、係数の比較・変動プロファイルの検定を扱う論文。p. 51 の期待値近似は、src/descriptive/moments.ts の cv における小標本補正の理論的背景として参照する。期待値近似と、その逆変換による不偏補正を同一視しないこと。</p>
+
+  sokal_rohlf1995_book:
+    type: book
+    authors: [Sokal RR, Rohlf FJ]
+    year: 1995
+    title: "Biometry: The Principles and Practice of Statistics in Biological Research"
+    edition: 3
+    publisher: "W. H. Freeman and Company"
+    isbn: "0-7167-2411-1"
+    links:
+      Google Books: "https://books.google.com/books/about/Biometry.html?id=R0H4zQEACAAJ"
+    note_ja: |
+      <p>第 4 章 (pp. 39–57) で算術平均、幾何平均・調和平均、中央値、最頻値、平均偏差、標準偏差、加重平均を説明し、4.7 節・8.1 節で標本統計量と分散を扱う。src/descriptive/basic.ts と src/descriptive/moments.ts の基本記述統計の理論的根拠。トリム平均や meanAD の中央値・任意中心オプションまでを直接裏付けるものではない。</p>
