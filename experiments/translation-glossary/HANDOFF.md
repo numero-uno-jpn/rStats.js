@@ -4,7 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Latest verified base comparison: 297 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Latest verified HEAD: `dd3e1c01a91eb62d54eab791f7202680f58eefd9`.
+- Latest verified base comparison: 315 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
@@ -33,10 +34,15 @@
 
 Do not treat the static source comparison as semantic review, runtime verification, or a successful execution of `validate.mjs`.
 
-## Latest semantic correction
+## Latest semantic corrections
 
-The glossary definition for `relativeEffect` had the inequality direction reversed. The source formula is
-`P(X < Y) + 0.5 P(X = Y)`, where X is the first sample and Y is the second. It is therefore the probability that Y exceeds X, plus half the tie probability. The definition and context were corrected; the locale strings and runtime code were not changed. See the latest WORKLOG entry.
+The latest source-grounded audits corrected or clarified:
+- `relativeEffect`: the source formula `P(X < Y) + 0.5 P(X = Y)` means Y exceeds X, plus half the tie probability; the previous prose reversed the inequality.
+- `meanDifference` and `aucDifference`: the sign/order is explicit (x minus y; roc1 minus roc2).
+- confidence interval/level, standard error/deviation, residual standard error, odds ratio, event rate, and rate ratio: definitions now distinguish coverage, sampling uncertainty, data dispersion, odds, exposure, and numerator/denominator order.
+- `pseudomedian`: defined through the median of Walsh averages used by the signed-rank implementation.
+
+The locale strings, source code, and tests were not changed. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entries.
 
 ## Important open findings
 
