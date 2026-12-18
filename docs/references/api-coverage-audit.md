@@ -50,7 +50,7 @@ The historical inventory is still useful evidence that the public surface is muc
 
 ## Verified bibliography additions made in this audit
 
-Seven new records were added to `references.yaml` after checking the source citations and bibliographic metadata against authoritative publisher, R manual, or original-report pages:
+Thirty new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -62,7 +62,15 @@ Seven new records were added to `references.yaml` after checking the source cita
 | `benjamini_yekutieli2001` | Benjamini & Yekutieli (2001), *The control of the false discovery rate in multiple testing under dependency* | `pAdjust(method: "BY")`. |
 | `wright1992` | Wright (1992), *Adjusted P-values for simultaneous inference* | Interpretation/background for adjusted p-values; not a replacement for each procedure's original paper. |
 
-The existing three clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight source-cited random-number/SVD papers remain in the corpus. The resulting bibliography has 170 records: 152 imported records and 18 rStats.js-specific additions.
+The remaining 23 additions close additional gaps found in public source comments and algorithm files:
+
+- **Clustering and class intervals:** `ckmeans2011` (Wang & Song 2011), `fisher1958`, `jenks1977`, `jiang2013`, `leisch1999`, `wand1997`.
+- **Mixed-model inference:** `kenward_roger1997`, `halekoh_hojsgaard2014`.
+- **Numerical integration and optimization:** `quadpack1983_book`, `byrd_lu_nocedal_zhu1995`, `zhu_byrd_lu_nocedal1997`, `dennis_schnabel1983_book`, `brent1973_book`, `nash1990_book`, `belisle1992`.
+- **Time series and smoothing:** `cleveland1990_stl`, `friedman1984_report`, `hyndman2008_book`, `brockwell_davis1996_book`, `durbin_koopman2001_book`, `gardner_harvey_phillips1980`, `jones1980_arma`.
+- **Cox frailty models:** `ripatti_palmgren2000`.
+
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **193 records: 152 imported records and 41 rStats.js-specific additions**.
 
 ## Explicit coverage gaps and next references to verify
 
@@ -81,14 +89,14 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 
 7. **Mixed models and inference** — distinguish ML/REML estimation, Laplace vs quadrature, KR vs Satterthwaite degrees of freedom, profile likelihood and bootstrap intervals.
 8. **Regression** — verify robust MM regression, quantile regression, beta regression, ordinal cumulative-link models, GEE, penalized Cox/GLM, Tobit and nonlinear least squares against their exact estimators.
-9. **Multivariate analysis** — verify LDA, canonical correlation, MANOVA statistics, CA/MCA, Sammon mapping, non-metric MDS, silhouette and each clustering linkage.
-10. **Smoothing and splines** — verify LOWESS/LOESS, PPR, kernel smoothers, isotonic regression, smoothing splines and basis construction separately.
+9. **Multivariate analysis** — Ckmeans and several class-interval styles now have primary references. Verify LDA, canonical correlation, MANOVA statistics, CA/MCA, Sammon mapping, non-metric MDS, silhouette and each clustering linkage.
+10. **Smoothing and splines** — SUPSMU now has its technical report; verify LOWESS/LOESS, PPR, kernel smoothers, isotonic regression, smoothing splines and basis construction separately.
 11. **Causal inference** — distinguish matching algorithm, estimand, weight construction, trimming, balance measures, mediation identification and sensitivity assumptions.
 12. **Meta-analysis** — cross-check all `metagen`, `metabin`, `metacont`, `rma*`, network meta-analysis, robust variance, GLMM and publication-bias variants against primary sources; the broad meta-analysis section is not sufficient evidence for every estimator.
 
 ## Audit status and interpretation
 
-- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; explicit source citations in Loader and `pAdjust` were added and mapped; known gaps are recorded above.
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 30 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
 - **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
 - **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
 
