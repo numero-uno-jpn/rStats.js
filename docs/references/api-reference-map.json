@@ -11472,7 +11472,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/armaTools.ts"
+        "src/timeseries/statsTs.ts"
       ]
     },
     {
@@ -11576,7 +11576,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/armaTools.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -11765,7 +11765,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/statsTs.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -11855,7 +11855,9 @@
       "status": "scaffold",
       "referenceStatus": "needs-method-review",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/timeseries/statsTs.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.df-kernel",
@@ -12090,8 +12092,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/forecastSimple.ts",
-        "src/timeseries/stl.ts"
+        "src/timeseries/stl.ts",
+        "src/timeseries/forecastDispatch.ts"
       ]
     },
     {
@@ -12109,7 +12111,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/forecastSimple.ts"
+        "src/timeseries/forecastDispatch.ts"
       ]
     },
     {
@@ -12127,7 +12129,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/forecastSimple.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -12183,7 +12185,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/holtWinters.ts"
+        "src/timeseries/holtWinters.ts",
+        "src/timeseries/forecastSimple.ts"
       ]
     },
     {
@@ -12211,7 +12214,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/holtWinters.ts"
+        "src/timeseries/holtWinters.ts",
+        "src/timeseries/forecastSimple.ts"
       ]
     },
     {
@@ -12441,7 +12445,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/tseries.ts"
+        "src/timeseries/tseries.ts",
+        "src/timeseries/forecastArima.ts"
       ]
     },
     {
@@ -12459,7 +12464,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/tseries.ts"
+        "src/timeseries/tseries.ts",
+        "src/timeseries/forecastArima.ts"
       ]
     },
     {
@@ -12495,7 +12501,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/armaTools.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -12677,7 +12683,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/tseries.ts"
+        "src/timeseries/forecastArima.ts"
       ]
     },
     {
@@ -12723,7 +12729,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/stl.ts"
+        "src/timeseries/stl.ts",
+        "src/timeseries/ocsbCritical.ts"
       ]
     },
     {
@@ -12800,7 +12807,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/tseries.ts"
+        "src/timeseries/tseries.ts",
+        "src/timeseries/forecastArima.ts"
       ]
     },
     {
@@ -12811,7 +12819,9 @@
       "status": "scaffold",
       "referenceStatus": "needs-method-review",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/timeseries/statsTs.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.predict-arima",
@@ -12871,7 +12881,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/stl.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -12953,7 +12963,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/stl.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -12971,7 +12981,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/forecastSimple.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -12999,7 +13009,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/holtWinters.ts"
+        "src/timeseries/holtWinters.ts",
+        "src/timeseries/forecastSimple.ts"
       ]
     },
     {
@@ -13040,7 +13051,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/spectrum.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -13174,8 +13185,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/forecastSimple.ts",
-        "src/timeseries/stl.ts"
+        "src/timeseries/stl.ts",
+        "src/timeseries/forecastDispatch.ts"
       ]
     },
     {
@@ -13267,7 +13278,7 @@
         }
       ],
       "evidence": [
-        "src/timeseries/stl.ts"
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -13338,7 +13349,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/statsTs.ts"
+        "src/timeseries/statsTs.ts",
+        "src/timeseries/arima.ts"
       ]
     },
     {
