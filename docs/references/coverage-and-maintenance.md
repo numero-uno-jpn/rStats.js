@@ -2,7 +2,7 @@
 
 ## What is covered now
 
-The imported ReactiveStat bibliography has 152 records in 35 topical sections. The current sections cover:
+The imported ReactiveStat bibliography has 152 records in 35 topical sections. Eleven additional rStats.js-specific records have been added (three method papers from preserved research notes and eight numerical-algorithm papers cited in source comments), for 163 records total. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
