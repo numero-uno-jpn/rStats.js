@@ -2694,25 +2694,23 @@
     "en": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer}, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.\n\nFor one fit: for each term of the fixed effects (in the order of the columns, the intercept left out), the\nsequential Wald sum of squares, the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of\nR_X'R_X at the conditional mode), its number of columns (`npar`), the mean square and F = mean square / σ² (σ = 1\nfor binomial and poisson). As in lme4, there are no p-values (the statistics need not be F distributed).\n\nFor several fits: fits of {@link glmer}, {@link lmer} and {@link glm} together (at least one of glmer or lmer). The\nglmer and lmer fits must be fitted to the same data object with the same rows and the same response (the left-hand\nside of the formula); a glm fit must have the same number of observations and the same response values; all must\nhave the same prior weights. lmer's REML fits are refitted by maximum likelihood (unless `refit: false`); the models\nare sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test\nwhere that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),\nits fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger\nfit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see\n{@link glmer}), so that it can be compared with the Laplace fit and with glm.",
     "ja": "{@link glmer} で当てはめた一般化線形混合モデルの、固定効果の項の分散分析表です。または、\n当てはめの配列を与えた場合は、モデルの尤度比による比較です。R の `lme4::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項について (列の順で、切片は除きます)、逐次的な Wald 平方和 (R_X β̂ のうち、\nその項の部分の長さの二乗。R_X は条件付きモードでの R_X'R_X の Cholesky 因子)、\n列の数 (`npar`)、平均平方、そして F = 平均平方 / σ² (binomial と poisson では σ = 1) を示します。\nlme4 と同じく、p 値はありません (統計量は F 分布に従うとは限らないためです)。\n\n複数の当てはめの場合: {@link glmer}、{@link lmer}、{@link glm} の当てはめを混ぜて使えます (glmer か lmer の少なくとも一方を含む必要があります)。\nglmer と lmer の当てはめは、同じデータオブジェクト、\n同じ行、同じ応答 (式の左辺) で当てはめたものでなければなりません。glm の当てはめは、観測数と応答の値が同じでなければなりません。\nすべての当てはめで、事前の重みが同じである必要があります。lmer の REML の当てはめは、\n(`refit: false` でない限り) 最尤法で当てはめ直します。モデルはパラメータの数で並べ替えられ、各モデルは、1 つ前のモデルがそれに含まれる (ネストしている) 場合に限り、\n1 つ前のモデルと尤度比検定で比べられます。ネストとは、族、リンク、\nオフセットが同じこと (lmer の当てはめは恒等リンクの gaussian とみなします)、1 つ前のモデルの固定効果の列が、より大きい当てはめの列空間に含まれること、\n変量効果の項が、より大きい当てはめの中にあることです。R と違い、`nAGQ > 1` の glmer の当てはめの対数尤度は、\n飽和モデルの定数を含みます ({@link glmer} を参照)。そのため、Laplace の当てはめや glm と比較できます。"
   },
-  "glmerAnova(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "glmerAnova(1)#@param fits": {
-    "hash": "018ee652d983",
-    "en": "An array of at least two original results of glmer, lmer and glm, including at least one glmer or lmer fit. Mixed-model fits must share the data object, rows and response; all fits must share prior weights. A likelihood-ratio test is given only for nested models.",
-    "ja": "glmer、lmer、glm の元の結果からなる配列で、2 つ以上必要です。少なくとも 1 つは glmer または lmer の当てはめを含みます。混合モデルの当てはめは、データオブジェクト、行、応答を共有している必要があります。すべての当てはめは事前の重みを共有している必要があります。尤度比検定は、ネストしたモデルの場合にのみ行われます。"
+    "hash": "5d9f3dfe17b6",
+    "en": "At least two original fits of {@link glmer}, {@link lmer}, or {@link glm}, including at least one mixed-model fit.",
+    "ja": "glmer、lmer、glm の元の結果からなる配列で、2 つ以上必要です。少なくとも 1 つは glmer または lmer の当てはめを含みます。混合モデルの当てはめは、データオブジェクト、行、応答を共有している必要があります。すべての当てはめは事前の重みを共有している必要があります。尤度比検定は、ネストしたモデルの場合にのみ行われます。",
+    "stale": true
   },
   "glmerAnova(1)#@param options": {
-    "hash": "73783cde1b36",
-    "en": "For one fit none; for several `refit` and `names` (see {@link LmerCompareOptions}).",
-    "ja": "1 つの当てはめの場合は指定がなく、複数の場合は `refit` と `names` です ({@link LmerCompareOptions} を参照)。"
+    "hash": "6c9b830f3175",
+    "en": "See {@link LmerCompareOptions}; controls refitting and model names.",
+    "ja": "1 つの当てはめの場合は指定がなく、複数の場合は `refit` と `names` です ({@link LmerCompareOptions} を参照)。",
+    "stale": true
   },
   "glmerAnova(1)#summary": {
-    "hash": "9d9b658e6855",
-    "en": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer}, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.\n\nFor one fit: for each term of the fixed effects (in the order of the columns, the intercept left out), the\nsequential Wald sum of squares, the squared length of the term's part of R_X β̂ (R_X the Cholesky factor of\nR_X'R_X at the conditional mode), its number of columns (`npar`), the mean square and F = mean square / σ² (σ = 1\nfor binomial and poisson). As in lme4, there are no p-values (the statistics need not be F distributed).\n\nFor several fits: fits of {@link glmer}, {@link lmer} and {@link glm} together (at least one of glmer or lmer). The\nglmer and lmer fits must be fitted to the same data object with the same rows and the same response (the left-hand\nside of the formula); a glm fit must have the same number of observations and the same response values; all must\nhave the same prior weights. lmer's REML fits are refitted by maximum likelihood (unless `refit: false`); the models\nare sorted by their number of parameters, and each is compared with the one before by the likelihood-ratio test\nwhere that one is nested in it: the same family, link and offset (an lmer fit is gaussian with the identity link),\nits fixed-effects columns in the column space of the larger fit's and its random-effects terms within the larger\nfit's. Unlike R's, the log-likelihood of a glmer fit with `nAGQ > 1` includes the saturated model's constant (see\n{@link glmer}), so that it can be compared with the Laplace fit and with glm.",
-    "ja": "{@link glmer} で当てはめた一般化線形混合モデルの、固定効果の項の分散分析表です。または、\n当てはめの配列を与えた場合は、モデルの尤度比による比較です。R の `lme4::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項について (列の順で、切片は除きます)、逐次的な Wald 平方和 (R_X β̂ のうち、\nその項の部分の長さの二乗。R_X は条件付きモードでの R_X'R_X の Cholesky 因子)、\n列の数 (`npar`)、平均平方、そして F = 平均平方 / σ² (binomial と poisson では σ = 1) を示します。\nlme4 と同じく、p 値はありません (統計量は F 分布に従うとは限らないためです)。\n\n複数の当てはめの場合: {@link glmer}、{@link lmer}、{@link glm} の当てはめを混ぜて使えます (glmer か lmer の少なくとも一方を含む必要があります)。\nglmer と lmer の当てはめは、同じデータオブジェクト、\n同じ行、同じ応答 (式の左辺) で当てはめたものでなければなりません。glm の当てはめは、観測数と応答の値が同じでなければなりません。\nすべての当てはめで、事前の重みが同じである必要があります。lmer の REML の当てはめは、\n(`refit: false` でない限り) 最尤法で当てはめ直します。モデルはパラメータの数で並べ替えられ、各モデルは、1 つ前のモデルがそれに含まれる (ネストしている) 場合に限り、\n1 つ前のモデルと尤度比検定で比べられます。ネストとは、族、リンク、\nオフセットが同じこと (lmer の当てはめは恒等リンクの gaussian とみなします)、1 つ前のモデルの固定効果の列が、より大きい当てはめの列空間に含まれること、\n変量効果の項が、より大きい当てはめの中にあることです。R と違い、`nAGQ > 1` の glmer の当てはめの対数尤度は、\n飽和モデルの定数を含みます ({@link glmer} を参照)。そのため、Laplace の当てはめや glm と比較できます。"
+    "hash": "e9e3a548609b",
+    "en": "Compare a set of generalized or linear mixed-model fits by likelihood-ratio tests.",
+    "ja": "{@link glmer} で当てはめた一般化線形混合モデルの、固定効果の項の分散分析表です。または、\n当てはめの配列を与えた場合は、モデルの尤度比による比較です。R の `lme4::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項について (列の順で、切片は除きます)、逐次的な Wald 平方和 (R_X β̂ のうち、\nその項の部分の長さの二乗。R_X は条件付きモードでの R_X'R_X の Cholesky 因子)、\n列の数 (`npar`)、平均平方、そして F = 平均平方 / σ² (binomial と poisson では σ = 1) を示します。\nlme4 と同じく、p 値はありません (統計量は F 分布に従うとは限らないためです)。\n\n複数の当てはめの場合: {@link glmer}、{@link lmer}、{@link glm} の当てはめを混ぜて使えます (glmer か lmer の少なくとも一方を含む必要があります)。\nglmer と lmer の当てはめは、同じデータオブジェクト、\n同じ行、同じ応答 (式の左辺) で当てはめたものでなければなりません。glm の当てはめは、観測数と応答の値が同じでなければなりません。\nすべての当てはめで、事前の重みが同じである必要があります。lmer の REML の当てはめは、\n(`refit: false` でない限り) 最尤法で当てはめ直します。モデルはパラメータの数で並べ替えられ、各モデルは、1 つ前のモデルがそれに含まれる (ネストしている) 場合に限り、\n1 つ前のモデルと尤度比検定で比べられます。ネストとは、族、リンク、\nオフセットが同じこと (lmer の当てはめは恒等リンクの gaussian とみなします)、1 つ前のモデルの固定効果の列が、より大きい当てはめの列空間に含まれること、\n変量効果の項が、より大きい当てはめの中にあることです。R と違い、`nAGQ > 1` の glmer の当てはめの対数尤度は、\n飽和モデルの定数を含みます ({@link glmer} を参照)。そのため、Laplace の当てはめや glm と比較できます。",
+    "stale": true
   },
   "glmerPredict#@example": {
     "hash": "f2167be5edf2",
@@ -2799,25 +2797,23 @@
     "en": "The ANOVA table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest} for the test). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.",
     "ja": "{@link lmer} で当てはめた線形混合モデルの分散分析表です。\n分母の自由度は Satterthwaite のものです (lmerTest の `anova()`)。または、当てはめの配列を与えた場合は、\nモデルの尤度比による比較です (複数の当てはめに対する lme4 の `anova()`)。R の `lmerTest::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項は同時に検定されます (その仮説行列の F 検定です。既定は Type III で、\nlmerTest と同じく II または I を指定できます。検定の内容は {@link lmerContest} を参照)。Type III で交互作用に空のセルがある場合は、\nメッセージ `Missing cells for: ...` を出します。検定のない項は最後に並び、NaN になります。\n\n複数の当てはめの場合 (同じデータオブジェクトで、同じ行を使って当てはめたもの): REML の当てはめは、\nまず最尤法で当てはめ直します (`refit: false` でない限り)。\nモデルはパラメータの数で並べ替えられ、それぞれ 1 つ前のモデルと尤度比検定で比べられます。"
   },
-  "lmerAnova(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
-  },
   "lmerAnova(1)#@param fits": {
-    "hash": "fa03f244b2b1",
-    "en": "An array of at least two original results of {@link lmer}, fitted to the same data object and rows. Fixed effects and random-effects terms must be nested for the likelihood-ratio test.",
-    "ja": "同じデータオブジェクトと行に当てはめた、{@link lmer} の元の結果からなる配列で、2 つ以上必要です。尤度比検定では、固定効果と変量効果の項がネストしている必要があります。"
+    "hash": "653c8fbc48a2",
+    "en": "At least two original {@link lmer} fits, fitted to the same data object and rows.",
+    "ja": "同じデータオブジェクトと行に当てはめた、{@link lmer} の元の結果からなる配列で、2 つ以上必要です。尤度比検定では、固定効果と変量効果の項がネストしている必要があります。",
+    "stale": true
   },
   "lmerAnova(1)#@param options": {
-    "hash": "8c8adc64295f",
-    "en": "For one fit `type`; for several `refit` and `names`.",
-    "ja": "1 つの当てはめの場合は `type`、複数の場合は `refit` と `names` です。"
+    "hash": "6c9b830f3175",
+    "en": "See {@link LmerCompareOptions}; controls refitting and model names.",
+    "ja": "1 つの当てはめの場合は `type`、複数の場合は `refit` と `names` です。",
+    "stale": true
   },
   "lmerAnova(1)#summary": {
-    "hash": "5715021f5c68",
-    "en": "The ANOVA table of a linear mixed model fitted by {@link lmer}, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest} for the test). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.",
-    "ja": "{@link lmer} で当てはめた線形混合モデルの分散分析表です。\n分母の自由度は Satterthwaite のものです (lmerTest の `anova()`)。または、当てはめの配列を与えた場合は、\nモデルの尤度比による比較です (複数の当てはめに対する lme4 の `anova()`)。R の `lmerTest::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項は同時に検定されます (その仮説行列の F 検定です。既定は Type III で、\nlmerTest と同じく II または I を指定できます。検定の内容は {@link lmerContest} を参照)。Type III で交互作用に空のセルがある場合は、\nメッセージ `Missing cells for: ...` を出します。検定のない項は最後に並び、NaN になります。\n\n複数の当てはめの場合 (同じデータオブジェクトで、同じ行を使って当てはめたもの): REML の当てはめは、\nまず最尤法で当てはめ直します (`refit: false` でない限り)。\nモデルはパラメータの数で並べ替えられ、それぞれ 1 つ前のモデルと尤度比検定で比べられます。"
+    "hash": "bcff8ad108e1",
+    "en": "Compare a set of linear mixed-model fits by likelihood-ratio tests.",
+    "ja": "{@link lmer} で当てはめた線形混合モデルの分散分析表です。\n分母の自由度は Satterthwaite のものです (lmerTest の `anova()`)。または、当てはめの配列を与えた場合は、\nモデルの尤度比による比較です (複数の当てはめに対する lme4 の `anova()`)。R の `lmerTest::anova()` と同等です。\n\n1 つの当てはめの場合: 固定効果の各項は同時に検定されます (その仮説行列の F 検定です。既定は Type III で、\nlmerTest と同じく II または I を指定できます。検定の内容は {@link lmerContest} を参照)。Type III で交互作用に空のセルがある場合は、\nメッセージ `Missing cells for: ...` を出します。検定のない項は最後に並び、NaN になります。\n\n複数の当てはめの場合 (同じデータオブジェクトで、同じ行を使って当てはめたもの): REML の当てはめは、\nまず最尤法で当てはめ直します (`refit: false` でない限り)。\nモデルはパラメータの数で並べ替えられ、それぞれ 1 つ前のモデルと尤度比検定で比べられます。",
+    "stale": true
   },
   "lmerContest(0)#@example": {
     "hash": "f2167be5edf2",
@@ -2855,9 +2851,15 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerContest(1)#@param options": {
-    "hash": "e744e6ef8301",
-    "en": "See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.",
-    "ja": "{@link LmerContestOptions} を参照してください。このオーバーロードでは、同時検定の設定を固定するか既定値にします。"
+    "hash": "3cd008b1d0d2",
+    "en": "See {@link LmerContestOptions}; `joint` is fixed to `false`.",
+    "ja": "{@link LmerContestOptions} を参照してください。このオーバーロードでは、同時検定の設定を固定するか既定値にします。",
+    "stale": true
+  },
+  "lmerContest(1)#summary": {
+    "hash": "49c2f377b451",
+    "en": "Test the contrasts separately, one t-test per row, with optional confidence intervals.",
+    "ja": ""
   },
   "lmerContest(2)#@param L": {
     "hash": "7150a5de7a06",
@@ -2870,9 +2872,15 @@
     "ja": "{@link lmer} の結果です (返されたオブジェクトそのもので、コピーではありません)。"
   },
   "lmerContest(2)#@param options": {
-    "hash": "e744e6ef8301",
-    "en": "See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.",
-    "ja": "{@link LmerContestOptions} を参照してください。このオーバーロードでは、同時検定の設定を固定するか既定値にします。"
+    "hash": "1e8ba3b463f0",
+    "en": "See {@link LmerContestOptions}; `joint` defaults to `true`.",
+    "ja": "{@link LmerContestOptions} を参照してください。このオーバーロードでは、同時検定の設定を固定するか既定値にします。",
+    "stale": true
+  },
+  "lmerContest(2)#summary": {
+    "hash": "2723219f7995",
+    "en": "Test the contrasts jointly by an F-test, or separately by t-tests according to the options.",
+    "ja": ""
   },
   "lmerPredict#@example": {
     "hash": "f2167be5edf2",

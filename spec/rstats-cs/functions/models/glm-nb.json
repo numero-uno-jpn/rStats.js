@@ -270,17 +270,16 @@
                 ]
               }
             ],
+            "description": "See {@link GlmNbFormulaOptions}; controls the formula fit and theta estimation.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: GlmNbFormulaOptions): GlmNbFormulaResult",
@@ -578,17 +577,16 @@
                 ]
               }
             ],
+            "description": "See {@link GlmNbOptions}; controls the matrix-form fit and theta estimation.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions): GlmNbResult",

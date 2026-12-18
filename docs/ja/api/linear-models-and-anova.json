@@ -1274,6 +1274,16 @@
     "en": "The aliasing of a linear model: the coefficients that are exact linear combinations of others (Complete) and,\noptionally, the correlations of the estimates (Partial). Equivalent to R's `alias()`. R prints Complete as\nfractions; these are the numbers.",
     "ja": "線形モデルの別名関係です: 他の係数の厳密な線形結合になっている係数 (Complete)、および任意で推定値の相関 (Partial) を返します。R の `alias()` と同等です。R は Complete を分数で表示しますが、ここでは数値で返します。"
   },
+  "alias.options.complete#summary": {
+    "hash": "4800d5e6a8d1",
+    "en": "Whether to compute `complete`. Default `true` (it is still absent without aliasing).",
+    "ja": ""
+  },
+  "alias.options.partial#summary": {
+    "hash": "d004d1f28571",
+    "en": "Whether to compute `partial`. Default `false`.",
+    "ja": ""
+  },
   "anova#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
@@ -1885,9 +1895,10 @@
     "ja": "{@link ProjOptions} を参照してください。"
   },
   "proj(1)#summary": {
-    "hash": "3fbbe90ea429",
-    "en": "Projections for an ANOVA fit with multiple error strata.",
-    "ja": "誤差層が複数ある ANOVA の当てはめに対する射影。"
+    "hash": "1dadba3e0b5c",
+    "en": "Project the response onto the terms of an ANOVA fit with multiple error strata (one table per stratum).\nThe columns across all strata add up to the response.",
+    "ja": "誤差層が複数ある ANOVA の当てはめに対する射影。",
+    "stale": true
   },
   "replications#@example": {
     "hash": "f2167be5edf2",

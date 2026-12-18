@@ -23,17 +23,16 @@
             "tsType": "RqResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "A fitted quantile-regression model returned by {@link rq}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newdata",
@@ -43,17 +42,16 @@
             "tsType": "DataFrame",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Data frame of predictor values for the observations to predict.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RqResult, newdata: DataFrame): number[] | number[][]",

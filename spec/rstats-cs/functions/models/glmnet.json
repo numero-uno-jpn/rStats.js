@@ -23,17 +23,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix, with one observation per row.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Numeric response for the Gaussian, binomial, or Poisson family.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -682,17 +680,16 @@
                 }
               }
             ],
+            "description": "See {@link GlmnetOptions}; the overload constrains the response family.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }): GlmnetScalarResult",
@@ -716,17 +713,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix, with one observation per row.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -736,17 +732,16 @@
             "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Binary response values or class labels.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -1373,17 +1368,16 @@
                 }
               }
             ],
+            "description": "See {@link GlmnetOptions}; `family` is fixed to `\"binomial\"`.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"binomial\"; }): GlmnetScalarResult",
@@ -1407,17 +1401,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix, with one observation per row.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -1427,17 +1420,16 @@
             "tsType": "readonly (boolean | null | number | string)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Response class labels.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -2066,17 +2058,16 @@
                 }
               }
             ],
+            "description": "See {@link GlmnetOptions}; `family` is fixed to `\"multinomial\"`.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
@@ -2092,7 +2083,7 @@
     ]
   },
   "semantics": {
-    "summary": "Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.",
+    "summary": "Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.\nFit a penalized generalized linear model with a binomial response.\nFit a penalized generalized linear model with a multinomial response.",
     "details": [
       "The validation lines accept numeric y for gaussian and poisson fits and numeric or labelled y for binomial fits; labels with a family other than binomial or multinomial throw a TypeError. Labelled y for binomial requires exactly two classes.",
       "The y constraint depends on the family: values must be in [0, 1] for binomial and non-negative for poisson; gaussian y only has to be finite and non-constant. These bounds are not expressible in one constraint object, so the constraint is left open.",

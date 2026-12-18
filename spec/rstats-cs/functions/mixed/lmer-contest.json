@@ -238,7 +238,7 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "LmerContestOptions & { joint: false; }",
-            "description": "See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.",
+            "description": "See {@link LmerContestOptions}; `joint` is fixed to `false`.",
             "options": [
               {
                 "id": "rhs",
@@ -417,7 +417,7 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "LmerContestOptions | undefined",
-            "description": "See {@link LmerContestOptions}; the overload fixes or defaults the joint-test setting.",
+            "description": "See {@link LmerContestOptions}; `joint` defaults to `true`.",
             "options": [
               {
                 "id": "rhs",
@@ -552,7 +552,7 @@
     ]
   },
   "semantics": {
-    "summary": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).",
+    "summary": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.\n\n`L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are\ntested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count\nonce; a row set of rank 0 gives an empty table). With `joint: false` each row has its own t-test, with a confidence\ninterval at `level` unless `confint` is false. The degrees of freedom come from the analytic derivatives at the exact\noptimum (see {@link lmerSummary}).\nTest the contrasts separately, one t-test per row, with optional confidence intervals.\nTest the contrasts jointly by an F-test, or separately by t-tests according to the options.",
     "details": [
       "A single vector L is treated as one contrast row; a row set of rank 0 gives an empty table rather than an error.",
       "The length of rhs is checked against the number of rows of L, so a single number applies to every row.",

@@ -154,17 +154,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "At least two original {@link lmer } fits, fitted to the same data object and rows.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -214,17 +213,16 @@
                 }
               }
             ],
+            "description": "See {@link LmerCompareOptions}; controls refitting and model names.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fits: readonly LmerResult[], options?: LmerCompareOptions): LmerCompareTable",
@@ -240,7 +238,7 @@
     ]
   },
   "semantics": {
-    "summary": "The ANOVA table of a linear mixed model fitted by {@link lmer }, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest } for the test). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.",
+    "summary": "The ANOVA table of a linear mixed model fitted by {@link lmer }, with Satterthwaite's denominator degrees of freedom\n(lmerTest's `anova()`), or, given an array of fits, the likelihood-ratio comparison of the models (lme4's\n`anova()` of several fits). Equivalent to `lmerTest::anova()` in R.\n\nFor one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by\ndefault, II or I as in lmerTest; see {@link lmerContest } for the test). Type III with an empty cell of an\ninteraction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.\n\nFor several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum\nlikelihood (unless `refit: false`), the models are sorted by their number of parameters, and each is compared with\nthe one before by the likelihood-ratio test.\nCompare a set of linear mixed-model fits by likelihood-ratio tests.",
     "details": [
       "With one fit, the table tests each fixed-effect term jointly with an F-test, using Satterthwaite denominator degrees of freedom; the default type is III.",
       "With an array of fits, REML fits are refitted by maximum likelihood unless refit is false, the models are sorted by number of parameters, and each is compared with the previous one by a likelihood-ratio test.",
