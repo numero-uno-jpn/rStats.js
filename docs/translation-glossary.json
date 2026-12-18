@@ -2725,8 +2725,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The Gaussian (normal) distribution family.",
-      "context": "Model-family labels.",
+      "definition": "The normal distribution family, used in a generalized linear model for a continuous response with constant variance (up to the model's dispersion parameter).",
+      "context": "GLM family label; the implemented variance function is constant and the usual link is identity.",
       "translations": {
         "en": "gaussian",
         "ja": "正規",
@@ -2759,8 +2759,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The binomial distribution family.",
-      "context": "Model-family labels.",
+      "definition": "The binomial response family for binary outcomes or counts of successes out of a specified number of trials, with mean proportion μ and variance proportional to μ(1 − μ).",
+      "context": "GLM family label; supports binary responses, success/failure counts, or proportions with trial counts supplied as weights.",
       "translations": {
         "en": "binomial",
         "ja": "二項",
@@ -2793,8 +2793,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The Poisson distribution family.",
-      "context": "Model-family labels.",
+      "definition": "The Poisson count family for nonnegative event counts, with conditional mean and variance both equal to μ before any exposure offset.",
+      "context": "GLM family label for count responses; an offset can account for differing exposure amounts. Dispersion is fixed at 1 in the standard Poisson family.",
       "translations": {
         "en": "poisson",
         "ja": "Poisson",
@@ -2827,8 +2827,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The gamma distribution family.",
-      "context": "Model-family labels.",
+      "definition": "The Gamma response family for positive continuous outcomes, with variance proportional to the square of the mean (μ²) in the GLM variance specification.",
+      "context": "GLM family label for positive continuous responses; the dispersion parameter scales the variance function.",
       "translations": {
         "en": "Gamma",
         "ja": "ガンマ",
@@ -2861,8 +2861,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The inverse Gaussian distribution family.",
-      "context": "Model-family labels.",
+      "definition": "The inverse Gaussian response family for positive continuous outcomes, with variance proportional to the cube of the mean (μ³) in the GLM variance specification.",
+      "context": "GLM family label for positive continuous responses; the dispersion parameter scales the variance function.",
       "translations": {
         "en": "inverse.gaussian",
         "ja": "逆ガウス",
@@ -2895,8 +2895,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The quasi-binomial model family, allowing dispersion beyond the binomial variance specification.",
-      "context": "Generalized linear model family labels.",
+      "definition": "A quasi-likelihood binomial family with variance function φ μ(1 − μ), allowing dispersion to differ from the fixed-dispersion binomial model; it does not specify a full probability distribution.",
+      "context": "Generalized linear model family label for binary/proportion responses when over- or under-dispersion relative to the binomial variance is modeled.",
       "translations": {
         "en": "quasibinomial",
         "ja": "準二項",
@@ -2929,8 +2929,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The quasi-Poisson model family, allowing an estimated dispersion parameter.",
-      "context": "Generalized linear model family labels.",
+      "definition": "A quasi-likelihood Poisson family with variance function φ μ, allowing an estimated dispersion parameter rather than fixing it at 1; it does not specify a full probability distribution.",
+      "context": "Generalized linear model family label for count responses when dispersion may differ from the Poisson variance.",
       "translations": {
         "en": "quasipoisson",
         "ja": "準 Poisson",
@@ -2963,8 +2963,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The negative binomial distribution family.",
-      "context": "Model-family labels.",
+      "definition": "A count distribution with mean μ and shape parameter θ, with variance μ + μ²/θ; it accommodates overdispersion relative to the Poisson model and approaches Poisson as θ tends to infinity.",
+      "context": "Negative-binomial generalized linear model family. In rStats.js, θ may be supplied or estimated by `glmNb`.",
       "translations": {
         "en": "negative.binomial",
         "ja": "負の二項",
