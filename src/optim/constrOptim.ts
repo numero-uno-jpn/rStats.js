@@ -64,6 +64,11 @@ export interface ConstrOptimResult extends OptimResult {
  * around optim. Equivalent to R's `constrOptim()`. The starting value must be strictly inside the feasible region.
  * `value` is f at the solution; the barrier keeps the solution slightly inside the region (about mu away).
  *
+ * @param theta The initial parameter vector, which must lie strictly inside the feasible region.
+ * @param f The objective function to minimize.
+ * @param ui The constraint matrix; each row defines one linear inequality in `theta`.
+ * @param ci The constraint bounds corresponding to the rows of `ui`.
+ * @param options Gradient, optimization method, barrier, and outer-iteration settings.
  * @example
  * ```ts
  * const fr = (x: number[]) => 100 * (x[1] - x[0] * x[0]) ** 2 + (1 - x[0]) ** 2;
