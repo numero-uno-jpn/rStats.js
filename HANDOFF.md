@@ -34,8 +34,9 @@ SHA が来たら `zsh experiments/w147/tools/check-ui-branch.sh chatgpt/ui-030` 
 - W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
 - W5: 道具の分・説明の TSDoc・llm-fill の判断の欄・警告の when (fill-warning-when.mjs → warning-when.json、401 ID) は済み。残り: 結果の欄の
   説明 112 (src の TSDoc、ChatGPT か haiku)・警告の欄 86 (証拠が決めきれない関数)・zTest の y.sigmaY の conditional 1・カタログにない警告の when 2。
-- W6 (rstats-ui): ChatGPT ui-030 が作業中 (上)。言語のファイルはすでに言語ごと・分野ごとなので判断は不要。0.3.0 の公開のときに Claude が
-  版・依存 (^1.47.0)・メタデータ (1.47.0 から、説明のない 149 欄が埋まる) を作り直す。
+- W6 (rstats-ui): ChatGPT ui-030 で完了 (rstats-ui のブランチ chatgpt/ui-030、check-6 = 2c503b0 で全部通過、ui-147 を含む)。0.3.0 の公開のときに Claude が
+  ui-030 を取り込み、版・依存 (^1.47.0)・メタデータ (1.47.0 から、説明のない 149 欄が埋まる) を作り直し、test/roundtrip.test.ts の KNOWN_FAILURES から
+  1.46.0 のメタデータの誤りの 9 関数を外す。
 - W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、
   report の層の照合 (RB2)、RC4-1 (R の 17 桁の係数で厳しい照合)、D1418 (svyglm の負の二項)、D1493、「対応しない」35 件のうち入れる約 28 件 (表)。
 - W8: 決定で外した小さな機能 約 20 件 (表と計画。照合のイメージ rstats-oracle-amd64:4.6.2-w147 に statmod・sp・clubSandwich・logcondens を足した)。

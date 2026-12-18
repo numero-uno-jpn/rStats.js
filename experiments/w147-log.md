@@ -207,3 +207,7 @@
 - 同じ往復 (ui-030 の check-5) で 2 つ目の抽出の誤り: 「Default 2^-39」を 2、「default 1/2」を 1 と読んでいた (数の後に式が続く)。数の後に
   [\w^*/(] が続くなら既定値と読まない規則を足した。消えた誤った既定値 6: coxph・survfitCoxph の control.tolerChol (2)、escalc・rmaMh・rmaPeto の add (1)。
   契約 4 を更新 (escalc は実装の 0.5 が契約にあった)、保留の既定値 0 のまま、spec:validate 通過。
+- **ChatGPT ui-030 (W6) 完了**: check-6 (2c503b0) で型 0・試験 0/196・ブラウザ通過。T1 サンプルの結果の表を 8 言語に (警告の一覧に class result-warnings)、
+  T2 README の節、T3 calls-extra.json (79 関数・82 呼び出し、既定値を明示。lmerAnova・glmerAnova は同じデータの物を共有できず外した)、T4 CHANGELOG の
+  Unreleased (0.3.0)。KNOWN_FAILURES に 1.46.0 のメタデータの誤り 9 (metabin・metacont・metainc・metagen・stl・rmaMh・rmaPeto・coxph・survfitCoxph):
+  **0.3.0 でメタデータを 1.47.0 から作り直したら外す (Claude)**。往復で rStats.js の抽出の誤り 2 種 (条件つきの既定値・式の既定値) を見つけて直した。
