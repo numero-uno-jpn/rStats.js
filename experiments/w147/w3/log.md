@@ -368,3 +368,14 @@ editing the test.
   Left (d), the reason rewritten: SeSpPPVNPV's PPV (R NA from its NA TP where PPV is 0 / (0 + positive controls) = 0,
   case 97), R's iid warnings not at every time without a case (86), R's taking case 120 as without competing risks,
   and confint / plotAUCcurve giving intervals for fewer times (198, 286).
+
+## qcc's run length: the fixture made again (finding i, done)
+
+- The experiment run alone (cat lib + experiment | Rscript, 20 min): 2200 of the 9477 cases changed, all qcc; with
+  FUZZ_FROM_EXPERIMENTS the test then showed 64 new differences, all run lengths below 1 where qcc now stops ("NA/NaN
+  argument": R reads the option) and rStats.js (the run length left out, D0401's rule) gives the chart: RUN_LENGTH's
+  KNOWN extended to them; the D1513 KNOWN (case 665) became stale and is gone (665 now agrees with run length 16).
+  Of the array's qcc cases with a run.length only 5 are positive integers (the levels are mostly invalid ones).
+- FUZZ1351_ONLY='^fuzz1351-descriptive-' (the whole area: the oracle refuses part of one; about 55 min):
+  scripts/fuzz-fixture-check.mjs: the 4 descriptive experiments "same"; the DIFF lines are the other areas' known
+  ones (untouched). The 4 descriptive fuzz test files pass on the fixture. D1513's text says the experiment is fixed.
