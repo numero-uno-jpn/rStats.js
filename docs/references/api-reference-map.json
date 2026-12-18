@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 329,
-    "needsMethodReview": 564,
+    "linked": 347,
+    "needsMethodReview": 546,
     "notStatisticalMethod": 30
   },
   "entries": [
@@ -11697,6 +11697,26 @@
           "id": "boost_math_bessel_0a0fb4e",
           "role": "algorithm-or-method-source",
           "appliesTo": "Boost.Math modified Bessel I/K source snapshot"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Bessel function definitions, recurrence relations, series and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "classical Bessel function identities and numerical tables"
+        },
+        {
+          "id": "amos1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
+        },
+        {
+          "id": "temme1975_bessel",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "small-argument modified Bessel K / related I-K recurrence expansion"
         }
       ],
       "evidence": [
@@ -11715,10 +11735,31 @@
           "id": "boost_math_bessel_0a0fb4e",
           "role": "algorithm-or-method-source",
           "appliesTo": "Boost.Math Bessel J/Y source snapshot"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Bessel function definitions, recurrence relations, series and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "classical Bessel function identities and numerical tables"
+        },
+        {
+          "id": "amos1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
+        },
+        {
+          "id": "temme1976_bessel",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "small-argument ordinary Bessel Y and stable recurrence direction"
         }
       ],
       "evidence": [
-        "src/special/besselJY.ts"
+        "src/special/besselJY.ts",
+        "src/special/besselIK.ts"
       ]
     },
     {
@@ -11733,6 +11774,26 @@
           "id": "boost_math_bessel_0a0fb4e",
           "role": "algorithm-or-method-source",
           "appliesTo": "Boost.Math modified Bessel I/K source snapshot"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Bessel function definitions, recurrence relations, series and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "classical Bessel function identities and numerical tables"
+        },
+        {
+          "id": "amos1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
+        },
+        {
+          "id": "temme1975_bessel",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "small-argument modified Bessel K / related I-K recurrence expansion"
         }
       ],
       "evidence": [
@@ -11751,10 +11812,31 @@
           "id": "boost_math_bessel_0a0fb4e",
           "role": "algorithm-or-method-source",
           "appliesTo": "Boost.Math Bessel J/Y source snapshot"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Bessel function definitions, recurrence relations, series and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "classical Bessel function identities and numerical tables"
+        },
+        {
+          "id": "amos1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
+        },
+        {
+          "id": "temme1976_bessel",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "small-argument ordinary Bessel Y and stable recurrence direction"
         }
       ],
       "evidence": [
-        "src/special/besselJY.ts"
+        "src/special/besselJY.ts",
+        "src/special/besselIK.ts"
       ]
     },
     {
@@ -11763,9 +11845,34 @@
       "area": "special",
       "spec": "functions/special/beta.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "beta and incomplete beta identities, logarithmic forms and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "beta/gamma identities and classical special-function formulas"
+        },
+        {
+          "id": "didonato_morris1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "incomplete beta ratios and high-accuracy computation used by beta-tail implementation"
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "large-parameter incomplete beta uniform asymptotic expansion"
+        }
+      ],
+      "evidence": [
+        "src/special/beta.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetTemme.ts"
+      ]
     },
     {
       "id": "rstats.special.choose",
@@ -11773,9 +11880,22 @@
       "area": "special",
       "spec": "functions/special/choose.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "factorial, binomial coefficient and gamma-function identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "factorial and binomial coefficient identities via Gamma"
+        }
+      ],
+      "evidence": [
+        "src/special/choose.ts"
+      ]
     },
     {
       "id": "rstats.special.digamma",
@@ -11783,9 +11903,22 @@
       "area": "special",
       "spec": "functions/special/digamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "polygamma recurrence, reflection, series and asymptotic expansions"
+        },
+        {
+          "id": "temme1996_book",
+          "role": "theoretical-background",
+          "appliesTo": "numerical evaluation of gamma derivatives and polygamma functions"
+        }
+      ],
+      "evidence": [
+        "src/special/psigamma.ts"
+      ]
     },
     {
       "id": "rstats.special.erf",
@@ -11804,6 +11937,16 @@
           "id": "scipy_xsf_c6a3afe",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cephes-derived error-function rational approximations"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "error function, complementary error function and inverse identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "error-function rational approximations and classical tables"
         }
       ],
       "evidence": [
@@ -11827,6 +11970,16 @@
           "id": "scipy_xsf_c6a3afe",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cephes-derived error-function rational approximations"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "error function, complementary error function and inverse identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "error-function rational approximations and classical tables"
         }
       ],
       "evidence": [
@@ -11839,9 +11992,28 @@
       "area": "special",
       "spec": "functions/special/erfcinv.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "error function, complementary error function and inverse identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "error-function rational approximations and classical tables"
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "inverse normal quantile approximation used through the erf/normal transformation"
+        }
+      ],
+      "evidence": [
+        "src/special/erf.ts",
+        "src/special/ndtri.ts"
+      ]
     },
     {
       "id": "rstats.special.erfinv",
@@ -11849,9 +12021,28 @@
       "area": "special",
       "spec": "functions/special/erfinv.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "error function, complementary error function and inverse identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "error-function rational approximations and classical tables"
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "inverse normal quantile approximation used through the erf/normal transformation"
+        }
+      ],
+      "evidence": [
+        "src/special/erf.ts",
+        "src/special/ndtri.ts"
+      ]
     },
     {
       "id": "rstats.special.factorial",
@@ -11859,9 +12050,22 @@
       "area": "special",
       "spec": "functions/special/factorial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "factorial, binomial coefficient and gamma-function identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "factorial and binomial coefficient identities via Gamma"
+        }
+      ],
+      "evidence": [
+        "src/special/choose.ts"
+      ]
     },
     {
       "id": "rstats.special.gamma",
@@ -11869,9 +12073,22 @@
       "area": "special",
       "spec": "functions/special/gamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "gamma/log-gamma identities, reflection, recurrence and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "gamma function approximations and classical formulas"
+        }
+      ],
+      "evidence": [
+        "src/special/gamma.ts"
+      ]
     },
     {
       "id": "rstats.special.gammainc",
@@ -11890,6 +12107,21 @@
           "id": "scipy_xsf_c6a3afe",
           "role": "algorithm-or-method-source",
           "appliesTo": "regularized incomplete gamma series / continued fraction"
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "incomplete gamma series, continued fractions, uniform asymptotics and inverse functions"
+        },
+        {
+          "id": "didonato_morris1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "incomplete gamma ratios P/Q and inverse computation"
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "uniform asymptotic expansion in the large-parameter regime"
         }
       ],
       "evidence": [
@@ -11902,9 +12134,22 @@
       "area": "special",
       "spec": "functions/special/lbeta.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "beta and incomplete beta identities, logarithmic forms and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "beta/gamma identities and classical special-function formulas"
+        }
+      ],
+      "evidence": [
+        "src/special/beta.ts"
+      ]
     },
     {
       "id": "rstats.special.lchoose",
@@ -11912,9 +12157,22 @@
       "area": "special",
       "spec": "functions/special/lchoose.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "factorial, binomial coefficient and gamma-function identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "factorial and binomial coefficient identities via Gamma"
+        }
+      ],
+      "evidence": [
+        "src/special/choose.ts"
+      ]
     },
     {
       "id": "rstats.special.lfactorial",
@@ -11922,9 +12180,22 @@
       "area": "special",
       "spec": "functions/special/lfactorial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "factorial, binomial coefficient and gamma-function identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "factorial and binomial coefficient identities via Gamma"
+        }
+      ],
+      "evidence": [
+        "src/special/choose.ts"
+      ]
     },
     {
       "id": "rstats.special.lgamma",
@@ -11932,9 +12203,22 @@
       "area": "special",
       "spec": "functions/special/lgamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "gamma/log-gamma identities, reflection, recurrence and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "gamma function approximations and classical formulas"
+        }
+      ],
+      "evidence": [
+        "src/special/gamma.ts"
+      ]
     },
     {
       "id": "rstats.special.lgamma1p",
@@ -11942,9 +12226,22 @@
       "area": "special",
       "spec": "functions/special/lgamma1p.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "gamma/log-gamma identities, reflection, recurrence and asymptotic expansions"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "gamma function approximations and classical formulas"
+        }
+      ],
+      "evidence": [
+        "src/special/gamma.ts"
+      ]
     },
     {
       "id": "rstats.special.log1mexp",
@@ -11952,9 +12249,22 @@
       "area": "special",
       "spec": "functions/special/log1mexp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "goldberg1991",
+          "role": "theoretical-background",
+          "appliesTo": "cancellation-resistant elementary functions and floating-point error analysis"
+        },
+        {
+          "id": "higham2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "stable evaluation of elementary functions, relative error and rounding"
+        }
+      ],
+      "evidence": [
+        "src/special/log1p.ts"
+      ]
     },
     {
       "id": "rstats.special.log1pexp",
@@ -11962,9 +12272,22 @@
       "area": "special",
       "spec": "functions/special/log1pexp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "goldberg1991",
+          "role": "theoretical-background",
+          "appliesTo": "cancellation-resistant elementary functions and floating-point error analysis"
+        },
+        {
+          "id": "higham2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "stable evaluation of elementary functions, relative error and rounding"
+        }
+      ],
+      "evidence": [
+        "src/special/log1p.ts"
+      ]
     },
     {
       "id": "rstats.special.log1pmx",
@@ -11972,9 +12295,22 @@
       "area": "special",
       "spec": "functions/special/log1pmx.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "goldberg1991",
+          "role": "theoretical-background",
+          "appliesTo": "cancellation-resistant elementary functions and floating-point error analysis"
+        },
+        {
+          "id": "higham2002_book",
+          "role": "theoretical-background",
+          "appliesTo": "stable evaluation of elementary functions, relative error and rounding"
+        }
+      ],
+      "evidence": [
+        "src/special/log1p.ts"
+      ]
     },
     {
       "id": "rstats.special.perm",
@@ -11982,9 +12318,22 @@
       "area": "special",
       "spec": "functions/special/perm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "factorial, binomial coefficient and gamma-function identities"
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "theoretical-background",
+          "appliesTo": "factorial and binomial coefficient identities via Gamma"
+        }
+      ],
+      "evidence": [
+        "src/special/choose.ts"
+      ]
     },
     {
       "id": "rstats.special.psigamma",
@@ -11992,9 +12341,22 @@
       "area": "special",
       "spec": "functions/special/psigamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "polygamma recurrence, reflection, series and asymptotic expansions"
+        },
+        {
+          "id": "temme1996_book",
+          "role": "theoretical-background",
+          "appliesTo": "numerical evaluation of gamma derivatives and polygamma functions"
+        }
+      ],
+      "evidence": [
+        "src/special/psigamma.ts"
+      ]
     },
     {
       "id": "rstats.special.trigamma",
@@ -12002,9 +12364,22 @@
       "area": "special",
       "spec": "functions/special/trigamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "polygamma recurrence, reflection, series and asymptotic expansions"
+        },
+        {
+          "id": "temme1996_book",
+          "role": "theoretical-background",
+          "appliesTo": "numerical evaluation of gamma derivatives and polygamma functions"
+        }
+      ],
+      "evidence": [
+        "src/special/psigamma.ts"
+      ]
     },
     {
       "id": "rstats.timeseries.accuracy",
