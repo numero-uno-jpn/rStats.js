@@ -43,16 +43,16 @@ No locale translation, runtime source, API JSON, generated file, or test was cha
 
 ## Follow-up audit queue
 
-Continue checking definitions where the mathematical meaning can be reversed or conflated:
-- direction and ordering of two-sample contrasts and effect measures;
-- odds ratio, risk ratio, rate ratio, and hazard ratio;
-- standard error versus standard deviation;
-- confidence level versus confidence interval and interval coverage;
-- rank-based relative effects versus medians/location shifts;
-- exact, mid-p, asymptotic, bootstrap, and permutation inference;
-- model coefficient tests versus omnibus/model-comparison tests.
+The first major definition pass has now addressed contrast ordering, odds/rate/variance/scale ratios, confidence intervals and levels, standard error versus standard deviation, rank-based relative effects and Hodges–Lehmann estimates, several test null hypotheses, model coefficients versus QR effects, model-family variance assumptions, and the key meta-analysis estimands/statistics recorded below. Continue with the remaining high-risk areas rather than repeating completed checks.
 
-Do not mark a definition reviewed merely because its wording sounds plausible. Record the exact implementation/API evidence and any assumptions required for the interpretation.
+1. **Procedure-specific inference conventions:** continue checking exact, mid-p, asymptotic, bootstrap, permutation, and Monte Carlo procedures. The exact binomial and Fisher probability-ordering conventions are now documented; continue with other procedures where the two-sided tail rule, conditioning, continuity correction, or resampling unit materially changes interpretation.
+2. **Model and omnibus tests:** inspect likelihood-ratio, score, Wald, and model-comparison statistics, including their tested nulls, degrees of freedom, and special cases. The QM single-coefficient exception is now documented.
+3. **Design-specific assumptions:** continue reviewing tests whose validity depends on pairing, independence, common shape, normality, censoring, or stratification; do not infer assumptions from a test name alone.
+4. **Translation candidates:** review each language independently, prioritizing spectralPhase, binomCIUpperSided, treatmentEffectTE, differenceInPseudoMedian, effects, yi, and scale. Keep proposals separate from current strings and do not promote review status without independent review.
+5. **Unselected labels:** continue checking whether high-value labels have an active built-in producer and a stable concept before adding them. Preserve the 26 unselected term keys unless producer/render-path evidence justifies promotion.
+6. **Executable validation:** obtain a real checkout and run the glossary validator, TypeScript compiler, and relevant tests before claiming executable validation. Static source comparisons and structural recounts are not substitutes.
+
+Do not mark a definition reviewed merely because its wording sounds plausible. Record exact implementation/API evidence and any assumptions required for the interpretation.
 
 
 ## Core inferential and effect-measure definitions refined
