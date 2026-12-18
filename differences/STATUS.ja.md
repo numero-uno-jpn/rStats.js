@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1504 件 (箇条書き 1062、表の行 442)、報告 79 件。
+項目 1505 件 (箇条書き 1063、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 226 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 399 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 123 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 124 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 633 | rStats.js の設計上の選択 |
 | `matched` | 58 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1369 | 該当しない |
-| `suspected` | 74 | 疑い |
+| `suspected` | 75 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1504 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1505 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 300 | 11 | 26 | 14 | 235 | 5 |  | 9 |
+| 意図的な違い | 301 | 11 | 26 | 15 | 235 | 5 |  | 9 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 | 1 |  | 1 | 15 |  | 11 |  |
 | 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -102,7 +102,7 @@
 | 平滑化 (`smoothing`) | 39 |  | 5 | 11 | 20 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
-| 数値計算 (`numerical-methods`) | 69 | 2 | 34 | 12 | 12 | 6 | 2 | 1 |
+| 数値計算 (`numerical-methods`) | 70 | 2 | 34 | 13 | 12 | 6 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | 全般 (ライブラリ全体) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 451 | 57 | 112 | 37 | 219 | 12 | 6 | 8 |
+| `base-r` | 452 | 57 | 112 | 38 | 219 | 12 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
@@ -201,10 +201,10 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 104 | 遠い裾と非常に小さい確率 | 53 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 84 | 引き算や近い値による桁落ち | 37 | 16 | 3 | 20 | 3 |  | 5 |
-| `overflow` | 315 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 48 | 193 | 5 | 64 | 1 |  | 4 |
+| `overflow` | 316 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 48 | 193 | 6 | 64 | 1 |  | 4 |
 | `scale` | 166 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 98 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 231 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 17 | 115 | 9 | 1 | 12 |
+| `degenerate` | 232 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 18 | 115 | 9 | 1 | 12 |
 | `missing` | 154 | 欠測値 (データの NA・NaN) | 1 | 57 | 14 | 68 | 10 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
@@ -213,8 +213,8 @@
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 68 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 39 | 1 |  |  |
 | `interface` | 99 | 入出力: 名前、引数、オプション、結果の形 | 1 | 18 | 5 | 68 | 4 | 3 |  |
-| `output` | 207 | メッセージ、警告、表示、ラベル | 7 | 40 | 16 | 126 | 9 | 1 | 8 |
-| `intervals` | 142 | 信頼区間と予測区間 | 16 | 35 | 17 | 59 | 8 | 5 | 2 |
+| `output` | 208 | メッセージ、警告、表示、ラベル | 7 | 40 | 17 | 126 | 9 | 1 | 8 |
+| `intervals` | 143 | 信頼区間と予測区間 | 16 | 35 | 18 | 59 | 8 | 5 | 2 |
 | `p-values` | 98 | p 値と検定統計量 | 18 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 68 | R やパッケージの版による | 25 | 11 | 15 | 12 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 17 | 1 | 5 | 3 | 3 | 5 |  |  |
+| 1.47.0 | 18 | 1 | 5 | 4 | 3 | 5 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -407,6 +407,7 @@
 | D1296 | 疑い |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
 | D1093 | 疑い | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
+| D1505 | 疑い | base-r |  | QUADPACK が早く止まる所の integrate のメッセージ (integrate; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = … |
 | D0631 | 確定 | survival |  | id のある区切りの時刻と survival 3.8-12 より前の版: 計数過程データで id を指定したとき、同じ被験者の次の行が始まる時刻で終わる行は、打ち切りでも曲線の時刻でもありません。survival … |
 | D0644 | 疑い | cmprsk |  | cengroup のある crr の分散 (1.35.0。それまでは cengroup を拒否): cmprsk は打ち切りの群の項で、微分するリスク集合の平均にその群自身の失敗だけを数えます (群の q を、時点 u … |
 | D0658 | 確定 | epiR | R038 | 同等性の検出力 (epiSsequb・epiSsequc): epiR の検出力は負になることがあり (epi.ssequc(0.3, 0.3, sigma = 0.25, delta = 0.05, n = 40) … |
@@ -576,6 +577,7 @@
 - D1274 r-bug (suspected) without a report: - **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`g
 - D1296 r-bug (suspected) without a report: - **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the 
 - D1093 r-bug (suspected) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
+- D1505 r-bug (suspected) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
 - D0644 r-bug (suspected) without a report: - **crr with cengroup, the variance** (1.35.0; before it `cengroup` was refused)
 - D1076 r-bug (suspected) without a report: - **powerCT and ssizeCT with pilot data** (1.35.0): powerSurvEpi's lambda at the

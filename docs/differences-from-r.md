@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (123)
+- [Where R is in error](#r-bug) (124)
 - [Where R fails and rStats.js returns a value](#r-fails) (399)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (226)
 - [Deliberate differences](#design-choice) (633)
@@ -297,6 +297,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1168 | 1.35.1 | L-BFGS-B with gradients above 1e154 | (`optim`, 1.35.1): R's line search ends after another number of evaluations than on the same problem scaled below 1e150 (112 against 132), where products of the gradients overflow; rStats.js counts 132 at every scale, with R's par, value, convergence and message. | R: base R; error of R: suspected |
 | D1169 | 1.35.1 | SANN with a negative maxit | (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0. | error of R: suspected |
 | D1479 | 1.45.0 | uniroot with a fractional `maxiter` | (1.45.0 check): R's `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` stops with "invalid format '%d'; use format %f, %e, %g or %a for numeric objects" (the message of its non-convergence warning cannot be formatted). rStats.js truncates maxiter (1) and returns the root of that iteration with the warning "_NOT_ converged in 1 iteration" (experiments/cs145-lib/p4-models-numerics-ts.txt). | R: base R; error of R: suspected |
+| D1505 | 1.47.0 | integrate's message where QUADPACK stops early | (`integrate`; 1.47.0): with the same subintervals, value, error estimate and count as R, rStats.js reports QUADPACK's code 3 "extremely bad integrand behaviour" where a subinterval has reached the resolution of the doubles at a singularity or a jump (1/sqrt\|x - c\|, 1/\|x - c\|, log\|x - c\| and a step at c = 1e8 or 1e4), and code 4 "roundoff error is detected in the extrapolation table" where the extrapolation stops improving (1/\|x\| over (-1.76, 1.79) with 200 subdivisions). R's integrate reports these one code higher: "roundoff error is detected in the extrapolation table" and "the integral is probably divergent". QUADPACK's documentation (Piessens et al. 1983) gives code 3 for the first condition (the extrapolation cannot have stopped there: it improved at the step before), so R's labels are taken as an error of its mapping (suspected, from the output). On an integrand of 1e300 over the whole line the sums overflow (the area Inf, the error sum NaN) from the 13th subdivision on; from there the two follow different subdivisions (R to its 100, rStats.js stops when its roundoff count reaches 10 and its divergence test applies), with the same value and error estimate (the extrapolation's, from before the overflow): R "maximum number of subdivisions reached", rStats.js "the integral is probably divergent". experiments/w147/w3/02-integrate-codes.R. | R: base R; error of R: suspected |
 
 <a id="r-fails"></a>
 

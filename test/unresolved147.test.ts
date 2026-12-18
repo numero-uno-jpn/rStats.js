@@ -1,7 +1,7 @@
 // The unexplained differences from R of the randomized comparisons (the UNRESOLVED-* of the fuzz tests' known lists),
 // resolved in 1.47.0 (W3 of briefs/w147/completion-plan.ja.md; experiments/w147/w3/log.md): the behaviour changes.
 import { describe, expect, it } from "vitest";
-import { spline, splinefun } from "../src/entries/numerics.js";
+import { integrate, spline, splinefun } from "../src/entries/numerics.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -34,5 +34,17 @@ describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () =>
 
   it("keeps ranges inside [2^-100, 2^100] as before", () => {
     expect(spline([0, 1, 2, 3], [0, 1, 4, 9], { xout: [1.5] }).y).toEqual([2.25]);
+  });
+});
+
+describe("integrate's QUADPACK codes (UNRESOLVED-num-1, D1505)", () => {
+  it("reports a subinterval at the resolution of the doubles as QUADPACK's code 3 (R: one code higher)", () => {
+    // experiments/w147/w3/02-integrate-codes.R: R has the same value, error and 25 subintervals, with "roundoff error is
+    // detected in the extrapolation table"
+    const r = integrate((x) => 1 / Math.sqrt(Math.abs(x - 1e8)), 1e8 - 1.762, 1e8 + 1.786, { stopOnError: false });
+    expect(r.value).toBe(5.326697648325518);
+    expect(r.absError).toBe(0.00108811919783669);
+    expect(r.subdivisions).toBe(25);
+    expect([r.ier, r.message]).toEqual([3, "extremely bad integrand behaviour"]);
   });
 });

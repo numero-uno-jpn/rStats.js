@@ -1,0 +1,131 @@
+sqrt c=1e+08 rev=FALSE tol=0.0001 sub=100 | 5.326697648325518 0.00108811919783669 25 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=FALSE tol=0.0001 sub=200 | 5.326697648325518 0.00108811919783669 25 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=FALSE tol=1e-10 sub=100 | 5.3266973337742973 0.0011303911512571055 51 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=FALSE tol=1e-10 sub=200 | 5.3266973337742973 0.0011303911512571055 51 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=TRUE tol=0.0001 sub=100 | -5.326697648325518 0.00108811919783669 25 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=TRUE tol=0.0001 sub=200 | -5.326697648325518 0.00108811919783669 25 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=TRUE tol=1e-10 sub=100 | -5.3266973337742973 0.0011303911512571055 51 | roundoff error is detected in the extrapolation table 
+sqrt c=1e+08 rev=TRUE tol=1e-10 sub=200 | -5.3266973337742973 0.0011303911512571055 51 | roundoff error is detected in the extrapolation table 
+sqrt c=10000 rev=FALSE tol=0.0001 sub=100 | 5.3267418866678735 0.00049114623533430546 24 | OK 
+sqrt c=10000 rev=FALSE tol=0.0001 sub=200 | 5.3267418866678735 0.00049114623533430546 24 | OK 
+sqrt c=10000 rev=FALSE tol=1e-10 sub=100 | 5.3276225952555816 4.2763168108092805e-06 72 | roundoff error is detected in the extrapolation table 
+sqrt c=10000 rev=FALSE tol=1e-10 sub=200 | 5.3276225952555816 4.2763168108092805e-06 72 | roundoff error is detected in the extrapolation table 
+sqrt c=10000 rev=TRUE tol=0.0001 sub=100 | -5.3267418866678735 0.00049114623533430546 24 | OK 
+sqrt c=10000 rev=TRUE tol=0.0001 sub=200 | -5.3267418866678735 0.00049114623533430546 24 | OK 
+sqrt c=10000 rev=TRUE tol=1e-10 sub=100 | -5.3276225952555816 4.2763168108092805e-06 72 | roundoff error is detected in the extrapolation table 
+sqrt c=10000 rev=TRUE tol=1e-10 sub=200 | -5.3276225952555816 4.2763168108092805e-06 72 | roundoff error is detected in the extrapolation table 
+sqrt c=1 rev=FALSE tol=0.0001 sub=100 | 5.3267418849276424 0.00049113081524421176 24 | OK 
+sqrt c=1 rev=FALSE tol=0.0001 sub=200 | 5.3267418849276424 0.00049113081524421176 24 | OK 
+sqrt c=1 rev=FALSE tol=1e-10 sub=100 | ERROR non-finite function value 
+sqrt c=1 rev=FALSE tol=1e-10 sub=200 | ERROR non-finite function value 
+sqrt c=1 rev=TRUE tol=0.0001 sub=100 | -5.3267418849276424 0.00049113081524421176 24 | OK 
+sqrt c=1 rev=TRUE tol=0.0001 sub=200 | -5.3267418849276424 0.00049113081524421176 24 | OK 
+sqrt c=1 rev=TRUE tol=1e-10 sub=100 | ERROR non-finite function value 
+sqrt c=1 rev=TRUE tol=1e-10 sub=200 | ERROR non-finite function value 
+sqrt c=0 rev=FALSE tol=0.0001 sub=100 | 5.3267418849279773 0.00049113081512874857 24 | OK 
+sqrt c=0 rev=FALSE tol=0.0001 sub=200 | 5.3267418849279773 0.00049113081512874857 24 | OK 
+sqrt c=0 rev=FALSE tol=1e-10 sub=100 | 5.3276331802904879 3.8924419243357988e-10 83 | OK 
+sqrt c=0 rev=FALSE tol=1e-10 sub=200 | 5.3276331802904879 3.8924419243357988e-10 83 | OK 
+sqrt c=0 rev=TRUE tol=0.0001 sub=100 | -5.3267418849279773 0.00049113081512874857 24 | OK 
+sqrt c=0 rev=TRUE tol=0.0001 sub=200 | -5.3267418849279773 0.00049113081512874857 24 | OK 
+sqrt c=0 rev=TRUE tol=1e-10 sub=100 | -5.3276331802904879 3.8924419243357988e-10 83 | OK 
+sqrt c=0 rev=TRUE tol=1e-10 sub=200 | -5.3276331802904879 3.8924419243357988e-10 83 | OK 
+inv c=1e+08 rev=FALSE tol=0.0001 sub=100 | 29.859600501893667 3.141402917187829 32 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=FALSE tol=0.0001 sub=200 | 29.859600501893667 3.141402917187829 32 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=FALSE tol=1e-10 sub=100 | 29.859532766904671 3.1420679811593182 50 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=FALSE tol=1e-10 sub=200 | 29.859532766904671 3.1420679811593182 50 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=TRUE tol=0.0001 sub=100 | -29.859600501893667 3.141402917187829 32 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=TRUE tol=0.0001 sub=200 | -29.859600501893667 3.141402917187829 32 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=TRUE tol=1e-10 sub=100 | -29.859532766904671 3.1420679811593182 50 | roundoff error is detected in the extrapolation table 
+inv c=1e+08 rev=TRUE tol=1e-10 sub=200 | -29.859532766904671 3.1420679811593182 50 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=FALSE tol=0.0001 sub=100 | 32.853236895678187 2.0869553932897915 48 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=FALSE tol=0.0001 sub=200 | 32.853236895678187 2.0869553932897915 48 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=FALSE tol=1e-10 sub=100 | 32.853236826483112 2.08695570641793 68 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=FALSE tol=1e-10 sub=200 | 32.853236826483112 2.08695570641793 68 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=TRUE tol=0.0001 sub=100 | -32.853236895678187 2.0869553932897915 48 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=TRUE tol=0.0001 sub=200 | -32.853236895678187 2.0869553932897915 48 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=TRUE tol=1e-10 sub=100 | -32.853236826483112 2.08695570641793 68 | roundoff error is detected in the extrapolation table 
+inv c=10000 rev=TRUE tol=1e-10 sub=200 | -32.853236826483112 2.08695570641793 68 | roundoff error is detected in the extrapolation table 
+inv c=1 rev=FALSE tol=0.0001 sub=100 | ERROR non-finite function value 
+inv c=1 rev=FALSE tol=0.0001 sub=200 | ERROR non-finite function value 
+inv c=1 rev=FALSE tol=1e-10 sub=100 | ERROR non-finite function value 
+inv c=1 rev=FALSE tol=1e-10 sub=200 | ERROR non-finite function value 
+inv c=1 rev=TRUE tol=0.0001 sub=100 | ERROR non-finite function value 
+inv c=1 rev=TRUE tol=0.0001 sub=200 | ERROR non-finite function value 
+inv c=1 rev=TRUE tol=1e-10 sub=100 | ERROR non-finite function value 
+inv c=1 rev=TRUE tol=1e-10 sub=200 | ERROR non-finite function value 
+inv c=0 rev=FALSE tol=0.0001 sub=100 | 89.423009099173726 0.51007262812107967 100 | maximum number of subdivisions reached 
+inv c=0 rev=FALSE tol=0.0001 sub=200 | 131.37414671836004 0.22268931081683263 195 | the integral is probably divergent 
+inv c=0 rev=FALSE tol=1e-10 sub=100 | 51.326132712421519 1.6088218817270956 100 | maximum number of subdivisions reached 
+inv c=0 rev=FALSE tol=1e-10 sub=200 | 131.37414671136108 0.22268931102806278 200 | maximum number of subdivisions reached 
+inv c=0 rev=TRUE tol=0.0001 sub=100 | -89.423009099173726 0.51007262812107967 100 | maximum number of subdivisions reached 
+inv c=0 rev=TRUE tol=0.0001 sub=200 | -131.37414671836004 0.22268931081683263 195 | the integral is probably divergent 
+inv c=0 rev=TRUE tol=1e-10 sub=100 | -51.326132712421519 1.6088218817270956 100 | maximum number of subdivisions reached 
+inv c=0 rev=TRUE tol=1e-10 sub=200 | -131.37414671136108 0.22268931102806278 200 | maximum number of subdivisions reached 
+jump c=1e+08 rev=FALSE tol=0.0001 sub=100 | 0.023990054828003551 9.6248795677190968e-05 15 | OK 
+jump c=1e+08 rev=FALSE tol=0.0001 sub=200 | 0.023990054828003551 9.6248795677190968e-05 15 | OK 
+jump c=1e+08 rev=FALSE tol=1e-10 sub=100 | 0.024000014558560601 3.1972639845745531e-07 22 | roundoff error is detected in the extrapolation table 
+jump c=1e+08 rev=FALSE tol=1e-10 sub=200 | 0.024000014558560601 3.1972639845745531e-07 22 | roundoff error is detected in the extrapolation table 
+jump c=1e+08 rev=TRUE tol=0.0001 sub=100 | -0.023990054828003551 9.6248795677190968e-05 15 | OK 
+jump c=1e+08 rev=TRUE tol=0.0001 sub=200 | -0.023990054828003551 9.6248795677190968e-05 15 | OK 
+jump c=1e+08 rev=TRUE tol=1e-10 sub=100 | -0.024000014558560601 3.1972639845745531e-07 22 | roundoff error is detected in the extrapolation table 
+jump c=1e+08 rev=TRUE tol=1e-10 sub=200 | -0.024000014558560601 3.1972639845745531e-07 22 | roundoff error is detected in the extrapolation table 
+jump c=10000 rev=FALSE tol=0.0001 sub=100 | 0.02399003604983042 9.6232512606569953e-05 15 | OK 
+jump c=10000 rev=FALSE tol=0.0001 sub=200 | 0.02399003604983042 9.6232512606569953e-05 15 | OK 
+jump c=10000 rev=FALSE tol=1e-10 sub=100 | 0.024000000112630669 9.9983788609536717e-11 33 | OK 
+jump c=10000 rev=FALSE tol=1e-10 sub=200 | 0.024000000112630669 9.9983788609536717e-11 33 | OK 
+jump c=10000 rev=TRUE tol=0.0001 sub=100 | -0.02399003604983042 9.6232512606569953e-05 15 | OK 
+jump c=10000 rev=TRUE tol=0.0001 sub=200 | -0.02399003604983042 9.6232512606569953e-05 15 | OK 
+jump c=10000 rev=TRUE tol=1e-10 sub=100 | -0.024000000112630669 9.9983788609536717e-11 33 | OK 
+jump c=10000 rev=TRUE tol=1e-10 sub=200 | -0.024000000112630669 9.9983788609536717e-11 33 | OK 
+jump c=1 rev=FALSE tol=0.0001 sub=100 | 0.02399003604560478 9.6232515935375934e-05 15 | OK 
+jump c=1 rev=FALSE tol=0.0001 sub=200 | 0.02399003604560478 9.6232515935375934e-05 15 | OK 
+jump c=1 rev=FALSE tol=1e-10 sub=100 | 0.024000000109256601 9.6402018312513604e-11 33 | OK 
+jump c=1 rev=FALSE tol=1e-10 sub=200 | 0.024000000109256601 9.6402018312513604e-11 33 | OK 
+jump c=1 rev=TRUE tol=0.0001 sub=100 | -0.02399003604560478 9.6232515935375934e-05 15 | OK 
+jump c=1 rev=TRUE tol=0.0001 sub=200 | -0.02399003604560478 9.6232515935375934e-05 15 | OK 
+jump c=1 rev=TRUE tol=1e-10 sub=100 | -0.024000000109256601 9.6402018312513604e-11 33 | OK 
+jump c=1 rev=TRUE tol=1e-10 sub=200 | -0.024000000109256601 9.6402018312513604e-11 33 | OK 
+jump c=0 rev=FALSE tol=0.0001 sub=100 | 0.023990036045604752 9.623251593533777e-05 15 | OK 
+jump c=0 rev=FALSE tol=0.0001 sub=200 | 0.023990036045604752 9.623251593533777e-05 15 | OK 
+jump c=0 rev=FALSE tol=1e-10 sub=100 | 0.024000000109256518 9.6402271582141097e-11 33 | OK 
+jump c=0 rev=FALSE tol=1e-10 sub=200 | 0.024000000109256518 9.6402271582141097e-11 33 | OK 
+jump c=0 rev=TRUE tol=0.0001 sub=100 | -0.023990036045604752 9.623251593533777e-05 15 | OK 
+jump c=0 rev=TRUE tol=0.0001 sub=200 | -0.023990036045604752 9.623251593533777e-05 15 | OK 
+jump c=0 rev=TRUE tol=1e-10 sub=100 | -0.024000000109256518 9.6402271582141097e-11 33 | OK 
+jump c=0 rev=TRUE tol=1e-10 sub=200 | -0.024000000109256518 9.6402271582141097e-11 33 | OK 
+log c=1e+08 rev=FALSE tol=0.0001 sub=100 | -1.5140727557119518 0.00010535781977606348 19 | OK 
+log c=1e+08 rev=FALSE tol=0.0001 sub=200 | -1.5140727557119518 0.00010535781977606348 19 | OK 
+log c=1e+08 rev=FALSE tol=1e-10 sub=100 | -1.5140739575695519 1.035217866595975e-06 56 | roundoff error is detected in the extrapolation table 
+log c=1e+08 rev=FALSE tol=1e-10 sub=200 | -1.5140739575695519 1.035217866595975e-06 56 | roundoff error is detected in the extrapolation table 
+log c=1e+08 rev=TRUE tol=0.0001 sub=100 | 1.5140727557119518 0.00010535781977606348 19 | OK 
+log c=1e+08 rev=TRUE tol=0.0001 sub=200 | 1.5140727557119518 0.00010535781977606348 19 | OK 
+log c=1e+08 rev=TRUE tol=1e-10 sub=100 | 1.5140739575695519 1.035217866595975e-06 56 | roundoff error is detected in the extrapolation table 
+log c=1e+08 rev=TRUE tol=1e-10 sub=200 | 1.5140739575695519 1.035217866595975e-06 56 | roundoff error is detected in the extrapolation table 
+log c=10000 rev=FALSE tol=0.0001 sub=100 | -1.5140727652697896 0.00010537541825008035 19 | OK 
+log c=10000 rev=FALSE tol=0.0001 sub=200 | -1.5140727652697896 0.00010537541825008035 19 | OK 
+log c=10000 rev=FALSE tol=1e-10 sub=100 | -1.5140743628131699 2.9192426254098791e-11 42 | OK 
+log c=10000 rev=FALSE tol=1e-10 sub=200 | -1.5140743628131699 2.9192426254098791e-11 42 | OK 
+log c=10000 rev=TRUE tol=0.0001 sub=100 | 1.5140727652697896 0.00010537541825008035 19 | OK 
+log c=10000 rev=TRUE tol=0.0001 sub=200 | 1.5140727652697896 0.00010537541825008035 19 | OK 
+log c=10000 rev=TRUE tol=1e-10 sub=100 | 1.5140743628131699 2.9192426254098791e-11 42 | OK 
+log c=10000 rev=TRUE tol=1e-10 sub=200 | 1.5140743628131699 2.9192426254098791e-11 42 | OK 
+log c=1 rev=FALSE tol=0.0001 sub=100 | -1.5140727652771815 0.00010537543232516368 19 | OK 
+log c=1 rev=FALSE tol=0.0001 sub=200 | -1.5140727652771815 0.00010537543232516368 19 | OK 
+log c=1 rev=FALSE tol=1e-10 sub=100 | -1.5140743628625792 1.3687873057222077e-10 42 | OK 
+log c=1 rev=FALSE tol=1e-10 sub=200 | -1.5140743628625792 1.3687873057222077e-10 42 | OK 
+log c=1 rev=TRUE tol=0.0001 sub=100 | 1.5140727652771815 0.00010537543232516368 19 | OK 
+log c=1 rev=TRUE tol=0.0001 sub=200 | 1.5140727652771815 0.00010537543232516368 19 | OK 
+log c=1 rev=TRUE tol=1e-10 sub=100 | 1.5140743628625792 1.3687873057222077e-10 42 | OK 
+log c=1 rev=TRUE tol=1e-10 sub=200 | 1.5140743628625792 1.3687873057222077e-10 42 | OK 
+log c=0 rev=FALSE tol=0.0001 sub=100 | -1.5140727652771826 0.00010537543232668316 19 | OK 
+log c=0 rev=FALSE tol=0.0001 sub=200 | -1.5140727652771826 0.00010537543232668316 19 | OK 
+log c=0 rev=FALSE tol=1e-10 sub=100 | -1.5140743628625799 1.3688183919668973e-10 42 | OK 
+log c=0 rev=FALSE tol=1e-10 sub=200 | -1.5140743628625799 1.3688183919668973e-10 42 | OK 
+log c=0 rev=TRUE tol=0.0001 sub=100 | 1.5140727652771826 0.00010537543232668316 19 | OK 
+log c=0 rev=TRUE tol=0.0001 sub=200 | 1.5140727652771826 0.00010537543232668316 19 | OK 
+log c=0 rev=TRUE tol=1e-10 sub=100 | 1.5140743628625799 1.3688183919668973e-10 42 | OK 
+log c=0 rev=TRUE tol=1e-10 sub=200 | 1.5140743628625799 1.3688183919668973e-10 42 | OK 
+osc s=1e+300 | -3.4762332964920268e+302 8.7228260436536919e+303 100 | maximum number of subdivisions reached 
+osc s=1e+200 | -4.5685925419004221e+202 3.8724816973480266e+202 100 | the integral is probably divergent 
+osc s=1 | -456.85925419002393 387.24816973481421 100 | the integral is probably divergent 
