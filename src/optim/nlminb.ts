@@ -119,6 +119,9 @@ const recycle = (v: number | readonly number[] | undefined, n: number, d: number
  * R's to R's tolerances (relTol 1e-10, xTol 1.5e-8); the method (L-BFGS-B, with projected Newton steps when a hessian
  * is given) and its counts are rStats.js's own, and the message names the same kinds of ending as R's PORT messages.
  *
+ * @param start The initial parameter vector.
+ * @param objective The objective function to minimize.
+ * @param options Parameter bounds, scaling, optional derivatives, and optimization controls.
  * @example
  * ```ts
  * const fr = (x: number[]) => 100 * (x[1]! - x[0]! * x[0]!) ** 2 + (1 - x[0]!) ** 2;
