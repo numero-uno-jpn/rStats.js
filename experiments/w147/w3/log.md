@@ -442,3 +442,25 @@ From da53e8f5b.
   rStats.js's coordinates (B, F); with lambda "indicator" R's are the same in both orders (C, D). D1529 (r-bug,
   suspected, b); the KNOWN recomputes R's coordinates by that rule from rStats.js's active ones.
 - Tests: unresolved147 (519's colcor, the supplementary coordinates in either order); the 4 mjca test files pass.
+
+## Ctd-2: the five cases left (timeROC)
+
+- c37-ctd2.mts (the cases), c38-ctd-warn.mts, c39-ctd-cr.mts (rules tried on the arrays), 31-timeroc-small.R and
+  31b-timeroc-tie.R (designed: a censoring at 1.5, a cause-2 event at 1.8, cause-1 events from 2.5; one cause-2 event
+  at 5 for the competing-risks form), c40-ctd-probe.mts (rStats.js on the same designs).
+- 86 (SeSpPPVNPV, iid): R's two warnings ("no non-missing arguments to max", "NAs introduced by coercion to integer
+  range") come with a time before every observed time (none at or before it) or a single time (R adds 0), not with
+  every time without a case: none after a censoring (W2, W6, W8, W10), after a cause-2 event (W3) or at the first
+  observed time (T1, T2); the arrays' 14 iid cases fit this rule, rStats.js's (a time without a case) missed 2. Fixed
+  (a): every one of the 14 designs then has R's warnings.
+- 97: R's PPV is NA wherever its TP is NA (no case by the time; P1-P4, whatever the positive subjects); rStats.js's PPV
+  is the weighted share of cases among the positive subjects, 0 there (NaN without positives). D1530 (design-choice).
+- 120: R gives the competing-risks form only when an event of another cause falls strictly before the largest time
+  (C: event at 5; times (3, 5), 4.5, 5 without; (3, 6), (6, 3), 5.5, (5, 7) with); the arrays' 52 such cases all fit.
+  rStats.js takes competing risks from the data; there FP_1 = FP_2 and NPV_1 = NPV_2 are R's FP and NPV. D1531
+  (design-choice).
+- 198 (confint, every AUC NaN: no case of cause 1) and 286 (plotAUCcurve, two of three AUCs NaN): R leaves the times
+  whose AUC is NA out of the intervals and the band (198: empty, C.alpha -Inf with "no non-missing arguments to max");
+  rStats.js keeps a row per time, NaN there; its cAlpha is over the other times (-Inf, no warning, with none). D1532
+  (design-choice). The three KNOWN check that rStats.js's fields so changed agree with R's in every field.
+- Tests: unresolved147 (the warning rule); the 8 timeROC test files pass.

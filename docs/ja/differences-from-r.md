@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (131)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
-- [意図的な違い](#design-choice) (636)
+- [意図的な違い](#design-choice) (639)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (32)
@@ -1803,6 +1803,9 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1483 | 1.45.1 | 1/2 で符号化した status での survivalROC | (`survivalROC`、1.45.1): rStats.js は status を R の `Surv()` と同じく読みます (0/1、2 をイベントとする 1/2、または true/false)。R の `survivalROC` は 0/1 の status を受け、符号化によらず 1 をイベントとして読むので、1/2 のデータでの結果は status を反転したものの結果になります (同じデータの 0/1 と論理値の符号化で AUC 0.2073 のところ 0.8787。experiments/levels/03-functions.txt・04-more.txt)。 | R: survivalROC |
 | D1488 | 1.46.0 | `levels` を与えたときの空文字 | (`levels` オプションを持つすべての関数、1.46.0): 入力や列に `levels` を与えたとき、空文字 `""` は null・undefined・NaN と同じく欠測で、水準として並べることもできません。R の `factor(x, levels = ...)` は `""` をふつうの値として扱います (並べれば水準、並べなければ NA)。ユーザーの決定 (a)-1 (2026-12-16。rStats Studio はデータファイルの空のセルを `""` として読むため) です。`levels` を与えないときは何も変わりません: 文字の列の `""` は R と同じく、それだけで 1 つの水準です。 | R: R 本体 |
 | D1489 | 1.46.0 | 配列の形で、並びにない値 | (`survfit`・`survdiff`・`coxph`・`survfitCoxph`・`survreg`・`rmst2`・`survivalROC`・`clogit`・`glm`・`svyglm`・`glmnet`・`cvGlmnet`・`btm`・`match`・`weightit`・`balTab`・`trimWeights`・`cochranQTest`・`ssizeCT`・`powerCT`・`ssizeEpi`・`powerEpi`・`numDEpi`・`cuminc`・`dunnettTest` などの群の検定・`chisqTest`・`mcnemarTest`・`kappa2`・`naiveBayes`・`lda`・`tableOneSmd`・`tapply`・`split`・`aggregate`、1.46.0): 引数に `levels` を与えたとき、欠測でも並びにもない値は、見つかった値とその行の数を示すエラーです (名前が LevelsError の RangeError。翻訳のためのメッセージの識別子つき)。R の `factor(x, levels = ...)` はそのような値を NA にし、関数はその行を落とします (`Surv(time, status == "dead")` のようにすれば、もう一方の値として数えます)。式は R の規則のまま (その行は欠測) です。配列では、書き漏らしたラベルが黙ってデータを変えないように、rStats.js の規則にしました (briefs/levels/design-a-levels.ja.md)。 | 一致度・信頼性・因子分析, 因果推論, データフレーム, 効果量・検出力・標本サイズ, 一般化線形モデル, 検定, 多重比較, 多変量解析, 回帰; R: glmnet, survivalROC |
+| D1530 | 1.47.0 | 症例のない時点での SeSpPPVNPV の PPV | (`seSpPPVNPV`; 1.47.0): その時点までに対象の事象を起こした人がいないと、R の PPV は陽性の人の有無によらず NA です (そこでは TP が NA で、PPV は TP から計算されます)。rStats.js の PPV は陽性の人のうち症例の重みつきの割合で、陽性の人がいれば (全員が対照なので) 0、いなければ NaN です。experiments/w147/w3/31-timeroc-small.R (P1〜P4)。 | R: timeROC |
+| D1531 | 1.47.0 | 時間依存 ROC が競合リスクとみなす条件 | (`timeROC`・`seSpPPVNPV`; 1.47.0): R は、別の原因の事象が最大の評価時点より厳密に前にある場合だけ競合リスクの形 (AUC_1 と AUC_2、FP_1 と FP_2、NPV_1 と NPV_2、他の事象を含む Stats) を返します。そのような事象がその時点以後にしかないと、競合リスクのない形を返します (事象が 5 のとき、時点 (3, 5) と単一の時点 5 ではなし、(3, 6) と 5.5 ではあり)。rStats.js は時点によらず、データ (別の原因の事象があるか) から競合リスクを判断します。R の形が競合リスクなしのとき、その FP・NPV・AUC は rStats.js の FP_1 = FP_2、NPV_1 = NPV_2、AUC_1 = AUC_2 です。experiments/w147/w3/31-timeroc-small.R (C)。 | R: timeROC |
+| D1532 | 1.47.0 | AUC が NA の時点の区間 | (`timeROCConfint`・`timeROCAucCurve`; 1.47.0): R の confint と plotAUCcurve は AUC が NA の時点を区間と信頼帯から除き (case 286 では 3 時点に対して 1 行)、すべての AUC が NA だと空の区間、C.alpha −Inf と警告 "no non-missing arguments to max; returning -Inf" を返します (case 198)。rStats.js は時点ごとに 1 行を保ち、AUC が NaN の行は NaN です (C.alpha は R と同じく他の時点から。時点が 1 つもなければ警告なしで −Inf)。 | R: timeROC |
 
 <a id="design-choice-meta-analysis"></a>
 

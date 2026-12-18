@@ -5,7 +5,7 @@ import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/n
 import { chol, density, metagen, metareg, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
 import { mjca } from "../src/entries/multivariate.js";
-import { powerRocTest, rmaGlmm, rmaMv, timeROC } from "../src/entries/tests.js";
+import { powerRocTest, rmaGlmm, rmaMv, seSpPPVNPV, timeROC } from "../src/entries/tests.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -244,5 +244,18 @@ describe("mjca's colcor under the adjusted lambda on small data (UNRESOLVED-mv-3
     // R with v2 last: v2:b1 (-0.2113249, 0.1195732), b2 (-0.1220085, 0.5773503), b3 (0.5, -1.0453851) up to the signs
     [3, 4, 5].forEach((i, m) => mid[i]!.forEach((v, k) => expect(Math.abs(v - last[6 + m]![k]!)).toBeLessThan(1e-12)));
     expect(Math.abs(Math.abs(mid[3]![1]!) - 0.1195732)).toBeLessThan(1e-7);
+  });
+});
+
+describe("SeSpPPVNPV's warnings with iid at a time before every observed time (UNRESOLVED-Ctd-2)", () => {
+  // experiments/w147/w3/31-timeroc-small.R: a censoring at 1.5, a cause-2 event at 1.8, cause-1 events from 2.5
+  const T = [1.5, 1.8, 2.5, 3, 4, 5, 6, 7], d = [0, 2, 1, 0, 1, 1, 0, 1], mk = [0.3, 0.9, 0.1, 0.7, 0.5, 0.8, 0.2, 0.6];
+  const warns = (times: number[], delta = d): number => seSpPPVNPV(0.4, T, delta, mk, { times, iid: true }).warnings.length;
+  it("warns as R where a time precedes every observed time, not at every time without a case", () => {
+    expect(warns([1, 4])).toBe(2);
+    expect(warns([1.6, 4])).toBe(0); // after a censoring, no case yet (R: none)
+    expect(warns([2, 4])).toBe(0); // after the cause-2 event, no case yet (R: none)
+    expect(warns([1.5, 4], [1, 0, 1, 0, 1, 1, 0, 1])).toBe(0); // at the first observed time (R: none)
+    expect(warns([4])).toBe(2); // a single time (R adds 0)
   });
 });

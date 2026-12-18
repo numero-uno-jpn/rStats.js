@@ -1,0 +1,10 @@
+T1 first time censored, times 1.5, 4 
+  times 1.5 4 | TP NA 0 | FP 0.71428571 0.66666667 | PPV NA 0 | NPV 1 0.55555556 
+T2 first time an event, times 1.5, 4 
+  times 1.5 4 | TP NA 0 | FP 0.71428571 0.66666667 | PPV NA 0 | NPV 1 0.40229885 
+T3 first time an event, times 1.4, 4 
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: NAs introduced by coercion to integer range 
+  times 1.4 4 | TP NA 0 | FP 0.625 0.66666667 | PPV NA 0 | NPV 1 0.40229885 
+N1 no case at 1.6 (positives exist) 
+  times 1.6 4 | TP NA 0 | FP 0.71428571 0.66666667 | PPV NA 0 | NPV 1 0.55555556 

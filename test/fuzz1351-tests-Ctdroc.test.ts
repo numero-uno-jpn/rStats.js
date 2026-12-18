@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { seSpPPVNPV, timeROC, timeROCAucCurve, timeROCCompare, timeROCConfint, type TimeROCResult } from "../src/entries/tests.js";
 import { runif, setSeed } from "../src/entries/distributions.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
-import type { Fields, RCall } from "./helpers/degenerate.js";
+import { compareCall, type Fields, type RCall } from "./helpers/degenerate.js";
 
 const EXP = "fuzz1351-tests-Ctdroc";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -161,6 +161,18 @@ function differing(c: FuzzCase): string[] | undefined {
   return Object.keys(r).filter((k) => JSON.stringify(nums(r[k]).map((x) => +x.toPrecision(5))) !== JSON.stringify(nums(v[k]).map((x) => +x.toPrecision(5))));
 }
 
+/**
+ * Whether rStats.js's fields, changed by `patch` (given R's record as prepared; undefined: not this kind), agree with
+ * R's record in every field (and warning)
+ */
+function samePatched(c: FuzzCase, patch: (v: Fields, r: Fields) => Fields | undefined, fieldTol: Record<string, number> = {}): boolean {
+  const v = js(c);
+  if (typeof v === "string" || c.r.value === undefined) return false;
+  const prepared = CALLS[c.fn]!.prepareR?.(c) ?? c.r;
+  const p = patch(v, prepared.value as Fields);
+  return p !== undefined && compareCall(prepared, () => p, { fieldTol }).length === 0;
+}
+
 /** A fit time whose AUC is 0 or 1 (the marker separates the cases from the controls) with a standard error of 0 up to rounding */
 function perfectAt(c: FuzzCase): boolean {
   try {
@@ -219,10 +231,40 @@ const KNOWN: KnownFuzz[] = [
     when: (c: FuzzCase) => constantMarker(c),
     reason: "D1362 (NEW-Ctd-4, R inaccurate, degenerate): a constant marker gives AUCs of 0.5 with standard errors of 0 up to rounding, so the band's quantile C.alpha (a maximum of 0/0 ratios) and the intervals are rounding noise in R and in rStats.js",
   })),
-  ...(["SeSpPPVNPV", "confint.timeROC", "plotAUCcurve"] as const).map((fn) => ({
+  {
+    fn: "SeSpPPVNPV",
+    // checked: rStats.js with its PPV made NA where R's TP is NA agrees with R in every field
+    when: (c) => samePatched(c, (v, r) => {
+      const tp = nums(r.TP), ppv = (v.PPV as number[]).map((x, k) => (Number.isNaN(tp[k]!) ? NaN : x));
+      return (v.PPV as number[]).some((x, k) => x === 0 && Number.isNaN(tp[k]!)) ? { ...v, PPV: ppv } : undefined;
+    }),
+    reason: "D1530 (design; UNRESOLVED-Ctd-2 until 1.47.0): at a time without a case R's PPV is NA (its TP is NA) where rStats.js's is the weighted share of cases among the positive subjects, 0 (case 97)",
+  },
+  {
+    fn: "SeSpPPVNPV",
+    // checked: rStats.js's competing-risks fields where FP_1 = FP_2 and NPV_1 = NPV_2, as R's form without them
+    when: (c) => samePatched(c, (v, r) => {
+      if (r.FP_1 !== undefined || v.FP_1 === undefined) return undefined;
+      const same = (a: unknown, b: unknown): boolean => nums(a).every((x, k) => Math.abs(x - nums(b)[k]!) <= 1e-12 || (Number.isNaN(x) && Number.isNaN(nums(b)[k]!)));
+      if (!same(v.FP_1, v.FP_2) || !same(v.NPV_1, v.NPV_2)) return undefined;
+      const { FP_1, FP_2, NPV_1, NPV_2, ...rest } = v;
+      void FP_2; void NPV_2;
+      return { ...rest, FP: FP_1, NPV: NPV_1, stats: (v.stats as number[][]).map((row) => [...row.slice(0, 2), ...row.slice(3)]) };
+    }),
+    reason: "D1531 (design; UNRESOLVED-Ctd-2 until 1.47.0): R takes competing risks only from an event of another cause strictly before the largest time (case 120: a cause-2 event after the time, so R's form has FP, NPV and Stats without the other events); rStats.js takes them from the data, its FP_1 = FP_2 and NPV_1 = NPV_2 being R's FP and NPV (experiments/w147/w3/31-timeroc-small.R)",
+  },
+  ...(["confint.timeROC", "plotAUCcurve"] as const).map((fn) => ({
     fn,
-    when: (c: FuzzCase) => nums(c.input.T).length <= 5 && (nums(c.input.marker).some(Number.isNaN) || constantMarker(c) || nums(c.input.delta).filter((d) => d === 1).length === 0),
-    reason: "UNRESOLVED-Ctd-2 (narrowed in 1.47.0: the TP and FP at the bottom cut of an empty group are NaN as R's NA now): 4 or 5 subjects with a missing or constant marker or no event of the cause: R's PPV NA where its TP is NA (no case) though PPV = 0 / (0 + controls positive) = 0 (case 97); with iid R's warnings \"no non-missing arguments to max\" are not given at every time without a case (case 86: rStats.js's rule gives them); R takes case 120 (a cause-2 event after the time) as one without competing risks (its Stats without the counts of the controls); confint and plotAUCcurve give R's intervals for fewer times or none (cases 198, 286); the rules behind these are not determined from R's output",
+    // checked: rStats.js's rows of the times whose AUC is NaN left out (and, with none left, R's warning) agree with R
+    when: (c: FuzzCase) => samePatched(c, (v) => {
+      const keys = Object.keys(v).filter((k) => /^(CI_AUC|CB_AUC|ci$|band$)/.test(k));
+      if (!keys.some((k) => (v[k] as number[][]).some((row) => row.some(Number.isNaN)))) return undefined;
+      const out: Fields = { ...v };
+      for (const k of keys) out[k] = (v[k] as number[][]).filter((row) => !row.some(Number.isNaN));
+      if (keys.every((k) => (out[k] as number[][]).length === 0)) out.warnings = [...(v.warnings as string[]), "no non-missing arguments to max; returning -Inf"];
+      return out;
+    }, { CI_AUC: 1e-3, CB_AUC: 1e-3, CI_AUC_1: 1e-3, CB_AUC_1: 1e-3, CI_AUC_2: 1e-3, CB_AUC_2: 1e-3, ci: 1e-3, band: 1e-3 }),
+    reason: "D1532 (design; UNRESOLVED-Ctd-2 until 1.47.0): R's confint and plotAUCcurve leave the times whose AUC is NA out of the intervals and the band (and with none left warn \"no non-missing arguments to max\", C.alpha -Inf); rStats.js keeps a row per time, NaN there (cases 198, 286)",
   })),
 ];
 
