@@ -6028,8 +6028,8 @@
         },
         {
           "id": "lapack3121_source",
-          "role": "software-lineage",
-          "appliesTo": "LAPACK 3.12.1 dgetrf routine lineage"
+          "role": "algorithm-or-method-source",
+          "appliesTo": "independently written partial-pivoting LU; follows dgetrf pivot/multiplier conventions, not a source port"
         }
       ],
       "evidence": [
