@@ -2129,9 +2129,9 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "iso8258_1991",
+          "id": "jis_z9021_1998",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Shewhart median-and-range chart; A4, D3 and D4 control-limit constants for subgroup sizes 2–10 (ISO 8258:1991, §5.3 and Table 4)"
+          "appliesTo": "Shewhart median-and-range chart; JIS A4, D3 and D4 control-limit constants for subgroup sizes 2–10 (JIS Z 9021:1998)"
         }
       ],
       "evidence": [

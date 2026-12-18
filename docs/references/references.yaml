@@ -8330,17 +8330,17 @@ references:
     note_ja: |
       <p>分布の連続性や正規性を仮定せず、独立群・反復測定・不均衡デザインを含む factorial designs の相対効果と rank-based 推測を統一的に整理した論文。src/htest/free1way.ts の一元配置ノンパラメトリック推測と検出力計算の根拠。</p>
 
-  iso8258_1991:
+  jis_z9021_1998:
     type: report
-    authors: [International Organization for Standardization]
-    year: 1991
+    authors: [Japanese Industrial Standards Committee]
+    year: 1998
     title: "Shewhart Control Charts"
-    publisher: "International Organization for Standardization"
-    version: "ISO 8258:1991"
+    publisher: "Japanese Standards Association"
+    version: "JIS Z 9021:1998"
     links:
-      ISO catalogue: "https://www.iso.org/standard/15366.html"
+      JSA catalogue: "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+9021%3A1998"
     note_ja: |
-      <p>Shewhart 管理図の国際規格。第 5.3 節・表 4 に中央値管理図の管理限界係数 A4 を、範囲管理図の係数とともに規定する。src/descriptive/qccTools.ts の medianChart は、この規格の A4・D3・D4 の数値と一致する。規格は廃止され ISO 7870-2 に置き換えられているが、実装定数の出典として旧版を明示する。</p>
+      <p>JIS Z 9021:1998「シューハート管理図」。src/descriptive/qccTools.ts は中央値管理図の係数を JIS と明記し、A4・D3・D4 の表値を使用するため、その規格を直接の出典として登録する。JSA の規格情報では 2016 年に廃止され、後継は JIS Z 9020-2 系列である。現行規格の存在と改訂履歴は JSA カタログで確認できる。</p>
 
   wetherill_brown1991_book:
     type: book
