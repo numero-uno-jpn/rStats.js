@@ -5217,7 +5217,7 @@
   "btm#@param options": {
     "hash": "ed7208f42627",
     "en": "See {@link BtmOptions}; specifies the player columns, outcome, and model terms.",
-    "ja": ""
+    "ja": "{@link BtmOptions} を参照してください。プレイヤー列、アウトカム、モデルの項を指定します。"
   },
   "btm#summary": {
     "hash": "4b14f65e4847",
@@ -5437,37 +5437,37 @@
   "cvGlmnet(0)#@param options": {
     "hash": "abfb428268e5",
     "en": "See {@link CvGlmnetOptions}; supplies the family and cross-validation settings.",
-    "ja": ""
+    "ja": "{@link CvGlmnetOptions} を参照してください。分布族と交差検証の設定を指定します。"
   },
   "cvGlmnet(0)#@param x": {
     "hash": "76a5728aa5e3",
     "en": "Predictor matrix, with one observation per row.",
-    "ja": ""
+    "ja": "観測値を 1 行ずつ格納した説明変数行列です。"
   },
   "cvGlmnet(0)#@param y": {
     "hash": "70b1d499541d",
     "en": "Numeric response values.",
-    "ja": ""
+    "ja": "数値の応答値です。"
   },
   "cvGlmnet(0)#summary": {
     "hash": "557e4be1ca2a",
     "en": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
-    "ja": "ペナルティ付き一般化線形モデルの交差検証を行います。R の `cv.glmnet()` と同等です。"
+    "ja": "カテゴリ応答を持つペナルティ付き一般化線形モデルの交差検証を行います。"
   },
   "cvGlmnet(1)#@param options": {
     "hash": "48e3740d331c",
     "en": "See {@link CvGlmnetOptions}; `family` must be `\"binomial\"` or `\"multinomial\"`.",
-    "ja": ""
+    "ja": "{@link CvGlmnetOptions} を参照してください。`family` は `\"binomial\"` または `\"multinomial\"` である必要があります。"
   },
   "cvGlmnet(1)#@param x": {
     "hash": "76a5728aa5e3",
     "en": "Predictor matrix, with one observation per row.",
-    "ja": ""
+    "ja": "観測値を 1 行ずつ格納した説明変数行列です。"
   },
   "cvGlmnet(1)#@param y": {
     "hash": "639cd76e385b",
     "en": "Binary or multinomial response labels.",
-    "ja": ""
+    "ja": "二値または多項の応答ラベルです。"
   },
   "cvGlmnet(1)#summary": {
     "hash": "316f58934f25",
@@ -5593,17 +5593,17 @@
   "glmnet(0)#@param options": {
     "hash": "c64432e03a32",
     "en": "See {@link GlmnetOptions}; the overload constrains the response family.",
-    "ja": ""
+    "ja": "{@link GlmnetOptions} を参照してください。このオーバーロードでは応答の分布族に制約があります。"
   },
   "glmnet(0)#@param x": {
     "hash": "76a5728aa5e3",
     "en": "Predictor matrix, with one observation per row.",
-    "ja": ""
+    "ja": "観測値を 1 行ずつ格納した説明変数行列です。"
   },
   "glmnet(0)#@param y": {
     "hash": "91b8d46f9183",
     "en": "Numeric response for the Gaussian, binomial, or Poisson family.",
-    "ja": ""
+    "ja": "ガウス、二項、またはポアソン分布族の数値応答です。"
   },
   "glmnet(0)#summary": {
     "hash": "692d4eef9734",
@@ -5613,54 +5613,52 @@
   "glmnet(1)#@param options": {
     "hash": "b96a3da90a4f",
     "en": "See {@link GlmnetOptions}; `family` is fixed to `\"binomial\"`.",
-    "ja": ""
+    "ja": "{@link GlmnetOptions} を参照してください。`family` は `\"binomial\"` に固定されます。"
   },
   "glmnet(1)#@param x": {
     "hash": "76a5728aa5e3",
     "en": "Predictor matrix, with one observation per row.",
-    "ja": ""
+    "ja": "観測値を 1 行ずつ格納した説明変数行列です。"
   },
   "glmnet(1)#@param y": {
     "hash": "5873248d17c6",
     "en": "Binary response values or class labels.",
-    "ja": ""
+    "ja": "二値の応答値またはクラスラベルです。"
   },
   "glmnet(1)#summary": {
     "hash": "c6c21e29add8",
     "en": "Fit a penalized generalized linear model with a binomial response.",
-    "ja": "ペナルティ付き一般化線形モデルのパスを当てはめます。R の `glmnet::glmnet()` と同等です。",
-    "stale": true
+    "ja": "二項応答を持つペナルティ付き一般化線形モデルのパスを当てはめます。"
   },
   "glmnet(2)#@param options": {
     "hash": "d5e35203c519",
     "en": "See {@link GlmnetOptions}; `family` is fixed to `\"multinomial\"`.",
-    "ja": ""
+    "ja": "{@link GlmnetOptions} を参照してください。`family` は `\"multinomial\"` に固定されます。"
   },
   "glmnet(2)#@param x": {
     "hash": "76a5728aa5e3",
     "en": "Predictor matrix, with one observation per row.",
-    "ja": ""
+    "ja": "観測値を 1 行ずつ格納した説明変数行列です。"
   },
   "glmnet(2)#@param y": {
     "hash": "537325d1739a",
     "en": "Response class labels.",
-    "ja": ""
+    "ja": "応答クラスのラベルです。"
   },
   "glmnet(2)#summary": {
     "hash": "4287ce933a03",
     "en": "Fit a penalized generalized linear model with a multinomial response.",
-    "ja": "ペナルティ付き一般化線形モデルのパスを当てはめます。R の `glmnet::glmnet()` と同等です。",
-    "stale": true
+    "ja": "多項応答を持つペナルティ付き一般化線形モデルのパスを当てはめます。"
   },
   "glmnetCoef(0)#@param fit": {
     "hash": "6cfc7c05060a",
     "en": "Fitted penalized model returned by {@link glmnet}.",
-    "ja": ""
+    "ja": "{@link glmnet} が返した、当てはめ済みのペナルティ付きモデルです。"
   },
   "glmnetCoef(0)#@param s": {
     "hash": "2eff03ebd5bb",
     "en": "Positive penalty value(s) at which to extract coefficients; omitted to use the fitted lambda sequence.",
-    "ja": ""
+    "ja": "係数を取り出す正のペナルティ値です。省略すると、当てはめ時の lambda の系列を使用します。"
   },
   "glmnetCoef(0)#summary": {
     "hash": "cc6bacebf439",
@@ -5670,33 +5668,32 @@
   "glmnetCoef(1)#@param fit": {
     "hash": "3285bc9f22ca",
     "en": "Fitted multinomial model returned by {@link glmnet}.",
-    "ja": ""
+    "ja": "{@link glmnet} が返した、当てはめ済みの多項モデルです。"
   },
   "glmnetCoef(1)#@param s": {
     "hash": "2eff03ebd5bb",
     "en": "Positive penalty value(s) at which to extract coefficients; omitted to use the fitted lambda sequence.",
-    "ja": ""
+    "ja": "係数を取り出す正のペナルティ値です。省略すると、当てはめ時の lambda の系列を使用します。"
   },
   "glmnetCoef(1)#summary": {
     "hash": "a39fe038050b",
     "en": "Extract coefficients for each class of a multinomial penalized model.",
-    "ja": "選択したペナルティ値における係数を抽出します。R の `coef.glmnet()` と同等です。",
-    "stale": true
+    "ja": "多項ペナルティ付きモデルの各クラスについて、係数を取り出します。"
   },
   "glmnetPredict(0)#@param fit": {
     "hash": "6cfc7c05060a",
     "en": "Fitted penalized model returned by {@link glmnet}.",
-    "ja": ""
+    "ja": "{@link glmnet} が返した、当てはめ済みのペナルティ付きモデルです。"
   },
   "glmnetPredict(0)#@param newx": {
     "hash": "71a235fd940e",
     "en": "Predictor matrix for the new observations, with one row per observation.",
-    "ja": ""
+    "ja": "新しい観測値の説明変数行列です。観測値ごとに 1 行を指定します。"
   },
   "glmnetPredict(0)#@param options": {
     "hash": "54a7db18624a",
     "en": "See {@link GlmnetPredictOptions}; selects the penalty value and prediction type.",
-    "ja": ""
+    "ja": "{@link GlmnetPredictOptions} を参照してください。ペナルティ値と予測の種類を選択します。"
   },
   "glmnetPredict(0)#summary": {
     "hash": "f95fa91f356b",
@@ -5706,44 +5703,42 @@
   "glmnetPredict(1)#@param fit": {
     "hash": "3285bc9f22ca",
     "en": "Fitted multinomial model returned by {@link glmnet}.",
-    "ja": ""
+    "ja": "{@link glmnet} が返した、当てはめ済みの多項モデルです。"
   },
   "glmnetPredict(1)#@param newx": {
     "hash": "71a235fd940e",
     "en": "Predictor matrix for the new observations, with one row per observation.",
-    "ja": ""
+    "ja": "新しい観測値の説明変数行列です。観測値ごとに 1 行を指定します。"
   },
   "glmnetPredict(1)#@param options": {
     "hash": "b835bf8a1ecc",
     "en": "See {@link GlmnetPredictOptions}; `type` is `\"class\"`.",
-    "ja": ""
+    "ja": "{@link GlmnetPredictOptions} を参照してください。`type` は `\"class\"` です。"
   },
   "glmnetPredict(1)#summary": {
     "hash": "81f11c015a2d",
     "en": "Predict class labels from a multinomial penalized model.",
-    "ja": "ペナルティ付き一般化線形モデルから予測します。R の `predict.glmnet()` と同等です。",
-    "stale": true
+    "ja": "多項ペナルティ付きモデルからクラスラベルを予測します。"
   },
   "glmnetPredict(2)#@param fit": {
     "hash": "3285bc9f22ca",
     "en": "Fitted multinomial model returned by {@link glmnet}.",
-    "ja": ""
+    "ja": "{@link glmnet} が返した、当てはめ済みの多項モデルです。"
   },
   "glmnetPredict(2)#@param newx": {
     "hash": "71a235fd940e",
     "en": "Predictor matrix for the new observations, with one row per observation.",
-    "ja": ""
+    "ja": "新しい観測値の説明変数行列です。観測値ごとに 1 行を指定します。"
   },
   "glmnetPredict(2)#@param options": {
     "hash": "375743cb60e3",
     "en": "See {@link GlmnetPredictOptions}; `type` selects the returned values.",
-    "ja": ""
+    "ja": "{@link GlmnetPredictOptions} を参照してください。`type` で返す値を選択します。"
   },
   "glmnetPredict(2)#summary": {
     "hash": "86b5ad1562f0",
     "en": "Predict links, responses, or nonzero coefficients for a multinomial penalized model.",
-    "ja": "ペナルティ付き一般化線形モデルから予測します。R の `predict.glmnet()` と同等です。",
-    "stale": true
+    "ja": "多項ペナルティ付きモデルから、リンク関数の値、応答値、または非ゼロ係数を予測します。"
   },
   "line#@example": {
     "hash": "f2167be5edf2",
@@ -5778,7 +5773,7 @@
   "line.options.iter#summary": {
     "hash": "12a52d9ddf42",
     "en": "The number of fits: 1 is the resistant line itself, each further one corrects the slope by the residuals' medians. Default `1`. A positive integer.",
-    "ja": ""
+    "ja": "当てはめの回数です。1 は抵抗性のある直線そのもので、それ以降は残差の中央値を使って傾きを補正します。正の整数です。既定: `1`。"
   },
   "loglin#@example": {
     "hash": "f2167be5edf2",
@@ -6528,87 +6523,82 @@
   "rqAnova(0)#@param fit": {
     "hash": "fff5247e5af9",
     "en": "A fitted quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、当てはめ済みの分位点回帰モデルです。"
   },
   "rqAnova(0)#summary": {
     "hash": "ed6d5a0b508f",
     "en": "Test equality of slopes across quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.",
-    "ja": "入れ子モデル、または複数の分位点にわたる傾きを Wald 検定で比較します。R の `anova.rq()` と同等です。",
-    "stale": true
+    "ja": "複数の分位点を当てはめたモデルで、分位点間の傾きが等しいかを検定します。"
   },
   "rqAnova(1)#@param fit": {
     "hash": "92ec060ebe86",
     "en": "A fitted multiple-tau quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、複数の分位点を当てはめた分位点回帰モデルです。"
   },
   "rqAnova(1)#@param joint": {
     "hash": "a7a53e8984d1",
     "en": "Set to `true` to request the joint test.",
-    "ja": ""
+    "ja": "同時検定を行う場合は `true` を指定します。"
   },
   "rqAnova(1)#summary": {
     "hash": "fbaf942cebc6",
     "en": "Return the joint Wald test of equality of slopes across quantiles.",
-    "ja": "入れ子モデル、または複数の分位点にわたる傾きを Wald 検定で比較します。R の `anova.rq()` と同等です。",
-    "stale": true
+    "ja": "分位点間の傾きが等しいという仮説を、同時 Wald 検定で検定します。"
   },
   "rqAnova(2)#@param fit": {
     "hash": "92ec060ebe86",
     "en": "A fitted multiple-tau quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、複数の分位点を当てはめた分位点回帰モデルです。"
   },
   "rqAnova(2)#@param joint": {
     "hash": "9ecefe30dfa0",
     "en": "Set to `false` to request separate tests.",
-    "ja": ""
+    "ja": "個別検定を行う場合は `false` を指定します。"
   },
   "rqAnova(2)#summary": {
     "hash": "58dcef958be4",
     "en": "Return a separate Wald test for each quantile slope.",
-    "ja": "入れ子モデル、または複数の分位点にわたる傾きを Wald 検定で比較します。R の `anova.rq()` と同等です。",
-    "stale": true
+    "ja": "分位点ごとに、傾きの Wald 検定を個別に行います。"
   },
   "rqAnova(3)#@param fit": {
     "hash": "92ec060ebe86",
     "en": "A fitted multiple-tau quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、複数の分位点を当てはめた分位点回帰モデルです。"
   },
   "rqAnova(3)#@param joint": {
     "hash": "09cecfc2dd42",
     "en": "Whether to test the slopes jointly or separately.",
-    "ja": ""
+    "ja": "傾きを同時に検定するか、個別に検定するかを指定します。"
   },
   "rqAnova(3)#summary": {
     "hash": "95e5cae1aa10",
     "en": "Select joint or separate Wald tests at runtime.",
-    "ja": "入れ子モデル、または複数の分位点にわたる傾きを Wald 検定で比較します。R の `anova.rq()` と同等です。",
-    "stale": true
+    "ja": "実行時に、同時 Wald 検定と個別 Wald 検定のいずれかを選択します。"
   },
   "rqAnova(4)#@param fit": {
     "hash": "8da7534075f1",
     "en": "The larger fitted quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、より大きい分位点回帰モデルの当てはめ結果です。"
   },
   "rqAnova(4)#@param reduced": {
     "hash": "c644acc86836",
     "en": "The nested reduced model, fitted to the same observations and weights.",
-    "ja": ""
+    "ja": "同じ観測値と重みを使って当てはめた、ネストした縮小モデルです。"
   },
   "rqAnova(4)#summary": {
     "hash": "2de4812efff5",
     "en": "Compare nested single-quantile models with a Wald test.",
-    "ja": "入れ子モデル、または複数の分位点にわたる傾きを Wald 検定で比較します。R の `anova.rq()` と同等です。",
-    "stale": true
+    "ja": "単一分位点のネストしたモデルを、Wald 検定で比較します。"
   },
   "rqPredict#@param fit": {
     "hash": "fff5247e5af9",
     "en": "A fitted quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、当てはめ済みの分位点回帰モデルです。"
   },
   "rqPredict#@param newdata": {
     "hash": "87424a0bec2d",
     "en": "Data frame of predictor values for the observations to predict.",
-    "ja": ""
+    "ja": "予測対象の観測値について、説明変数の値を格納したデータフレームです。"
   },
   "rqPredict#summary": {
     "hash": "9bbd637758e6",
@@ -6618,17 +6608,17 @@
   "rqPredictInterval#@param fit": {
     "hash": "fff5247e5af9",
     "en": "A fitted quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、当てはめ済みの分位点回帰モデルです。"
   },
   "rqPredictInterval#@param newdata": {
     "hash": "87424a0bec2d",
     "en": "Data frame of predictor values for the observations to predict.",
-    "ja": ""
+    "ja": "予測対象の観測値について、説明変数の値を格納したデータフレームです。"
   },
   "rqPredictInterval#@param options": {
     "hash": "21844596e8c4",
     "en": "See {@link RqPredictOptions}; controls interval type and confidence level.",
-    "ja": ""
+    "ja": "{@link RqPredictOptions} を参照してください。区間の種類と信頼水準を制御します。"
   },
   "rqPredictInterval#summary": {
     "hash": "f27ef87d0263",
@@ -6638,12 +6628,12 @@
   "rqSummary#@param fit": {
     "hash": "fff5247e5af9",
     "en": "A fitted quantile-regression model returned by {@link rq}.",
-    "ja": ""
+    "ja": "{@link rq} が返した、当てはめ済みの分位点回帰モデルです。"
   },
   "rqSummary#@param options": {
     "hash": "6bb9a14369ea",
     "en": "See {@link RqSummaryOptions}; selects the standard-error method and confidence level.",
-    "ja": ""
+    "ja": "{@link RqSummaryOptions} を参照してください。標準誤差の方法と信頼水準を選択します。"
   },
   "rqSummary#summary": {
     "hash": "72ee9977deaf",
