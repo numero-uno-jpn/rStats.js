@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 693,
-    "needsMethodReview": 137,
+    "linked": 696,
+    "needsMethodReview": 134,
     "notStatisticalMethod": 93
   },
   "entries": [
@@ -4976,9 +4976,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ci-coords.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "carpenter_bithell2000",
+          "role": "theoretical-background",
+          "appliesTo": "Stratified bootstrap resampling and percentile confidence intervals for ROC coordinates at fixed thresholds or selected best thresholds"
+        }
+      ],
+      "evidence": [
+        "src/htest/ciCoords.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.clogit",
@@ -7849,9 +7857,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/multiclass-roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hand_till2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pairwise class AUC averaged over all unordered class pairs; for class-score input, the mean of the two directional AUCs per pair"
+        }
+      ],
+      "evidence": [
+        "src/htest/multiclassRoc.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.na-resid",
@@ -9542,9 +9558,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/smooth-roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hanley1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Binormal ROC smoothing by least-squares fitting of qnorm(specificity) on qnorm(sensitivity)"
+        },
+        {
+          "id": "zou_hall_shapiro1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nonparametric ROC smoothing using kernel-density estimates of the continuous diagnostic distributions"
+        }
+      ],
+      "evidence": [
+        "src/htest/smoothRoc.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ssize-ct",

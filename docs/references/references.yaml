@@ -8721,3 +8721,68 @@ references:
       Springer: "https://link.springer.com/book/10.1007/978-1-4757-3294-8"
     note_ja: |
       <p>Cox 回帰の拡張、条件付き尤度、Newton–Raphson 推定、時間依存共変量、残差、頑健分散を体系的に扱う専門書。src/models/clogit.ts の exact/Breslow likelihood と反復推定の実装背景。</p>
+
+  carpenter_bithell2000:
+    type: article
+    authors: [Carpenter J, Bithell J]
+    year: 2000
+    title: "Bootstrap confidence intervals: when, which, what? A practical guide for medical statisticians"
+    journal: "Statistics in Medicine"
+    volume: 19
+    issue: 9
+    pages: "1141-1164"
+    doi: "10.1002/(SICI)1097-0258(20000515)19:9<1141::AID-SIM479>3.0.CO;2-F"
+    pmid: 10797513
+    links:
+      DOI: "https://doi.org/10.1002/%28SICI%291097-0258%2820000515%2919%3A9%3C1141%3A%3AAID-SIM479%3E3.0.CO%3B2-F"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/10797513/"
+    note_ja: |
+      <p>パーセンタイル法を含むブートストラップ信頼区間の構成法、再標本化の方法、区間法の選択と実装を比較した実務的・方法論的論文。src/htest/ciCoords.ts の層別再標本化と type-7 percentile interval の理論的背景。</p>
+
+  hanley1988:
+    type: article
+    authors: [Hanley JA]
+    year: 1988
+    title: "The robustness of the 'binormal' assumptions used in fitting ROC curves"
+    journal: "Medical Decision Making"
+    volume: 8
+    issue: 3
+    pages: "197-203"
+    doi: "10.1177/0272989X8800800308"
+    pmid: 3398748
+    links:
+      DOI: "https://doi.org/10.1177/0272989X8800800308"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/3398748/"
+    note_ja: |
+      <p>ROC 曲線の binormal モデルの仮定とその頑健性を検討した論文。src/htest/smoothRoc.ts の正規偏差尺度上で直線を当てはめる binormal smoothing の理論的背景。</p>
+
+  hand_till2001:
+    type: article
+    authors: [Hand DJ, Till RJ]
+    year: 2001
+    title: "A Simple Generalisation of the Area Under the ROC Curve for Multiple Class Classification Problems"
+    journal: "Machine Learning"
+    volume: 45
+    pages: "171-186"
+    doi: "10.1023/A:1010920819831"
+    links:
+      DOI: "https://doi.org/10.1023/A:1010920819831"
+    note_ja: |
+      <p>多クラス分類に対する AUC の一般化を提案し、クラス対ごとの二値 AUC を平均する定義を導いた原著。src/htest/multiclassRoc.ts の一予測子・クラス別スコア双方の multi-class AUC に直接対応する。</p>
+
+  zou_hall_shapiro1997:
+    type: article
+    authors: [Zou KH, Hall WJ, Shapiro DE]
+    year: 1997
+    title: "Smooth non-parametric receiver operating characteristic (ROC) curves for continuous diagnostic tests"
+    journal: "Statistics in Medicine"
+    volume: 16
+    issue: 19
+    pages: "2143-2156"
+    doi: "10.1002/(SICI)1097-0258(19971015)16:19<2143::AID-SIM655>3.0.CO;2-3"
+    pmid: 9330425
+    links:
+      DOI: "https://doi.org/10.1002/%28SICI%291097-0258%2819971015%2916%3A19%3C2143%3A%3AAID-SIM655%3E3.0.CO%3B2-3"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9330425/"
+    note_ja: |
+      <p>連続診断検査の ROC 曲線に対する平滑化ノンパラメトリック推定法を提案した原著。src/htest/smoothRoc.ts の kernel-density smoothing の方法論的根拠。</p>

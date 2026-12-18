@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 542,
-    "withDOI": 418,
-    "withPMID": 90,
+    "records": 546,
+    "withDOI": 422,
+    "withPMID": 93,
     "withISBN": 67,
-    "withJapaneseNotes": 542,
-    "linkedToApi": 443
+    "withJapaneseNotes": 546,
+    "linkedToApi": 447
   },
   "records": [
     {
@@ -2958,6 +2958,50 @@
       ],
       "sourceFiles": [
         "src/htest/blandAltman.ts"
+      ]
+    },
+    {
+      "id": "carpenter_bithell2000",
+      "citationKey": "carpenter_bithell2000",
+      "type": "article",
+      "title": "Bootstrap confidence intervals: when, which, what? A practical guide for medical statisticians",
+      "authors": [
+        "Carpenter J",
+        "Bithell J"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 19,
+        "issue": 9,
+        "pages": "1141-1164"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1097-0258(20000515)19:9<1141::AID-SIM479>3.0.CO;2-F",
+        "PMID": "10797513"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/%28SICI%291097-0258%2820000515%2919%3A9%3C1141%3A%3AAID-SIM479%3E3.0.CO%3B2-F",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/10797513/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/%28SICI%291097-0258%2820000515%2919%3A9%3C1141%3A%3AAID-SIM479%3E3.0.CO%3B2-F"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10797513/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>パーセンタイル法を含むブートストラップ信頼区間の構成法、再標本化の方法、区間法の選択と実装を比較した実務的・方法論的論文。src/htest/ciCoords.ts の層別再標本化と type-7 percentile interval の理論的背景。</p>",
+      "apiFunctions": [
+        "ciCoords"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/ciCoords.ts"
       ]
     },
     {
@@ -8346,6 +8390,43 @@
       ]
     },
     {
+      "id": "hand_till2001",
+      "citationKey": "hand_till2001",
+      "type": "article",
+      "title": "A Simple Generalisation of the Area Under the ROC Curve for Multiple Class Classification Problems",
+      "authors": [
+        "Hand DJ",
+        "Till RJ"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "Machine Learning",
+        "volume": 45,
+        "pages": "171-186"
+      },
+      "identifiers": {
+        "DOI": "10.1023/A:1010920819831"
+      },
+      "canonicalDOI": "https://doi.org/10.1023/A:1010920819831",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1023/A:1010920819831"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>多クラス分類に対する AUC の一般化を提案し、クラス対ごとの二値 AUC を平均する定義を導いた原著。src/htest/multiclassRoc.ts の一予測子・クラス別スコア双方の multi-class AUC に直接対応する。</p>",
+      "apiFunctions": [
+        "multiclassRoc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multiclassRoc.ts"
+      ]
+    },
+    {
       "id": "hanley_mcneil1982",
       "citationKey": "hanley_mcneil1982",
       "type": "article",
@@ -8388,6 +8469,49 @@
       ],
       "sourceFiles": [
         "src/htest/roc.ts"
+      ]
+    },
+    {
+      "id": "hanley1988",
+      "citationKey": "hanley1988",
+      "type": "article",
+      "title": "The robustness of the 'binormal' assumptions used in fitting ROC curves",
+      "authors": [
+        "Hanley JA"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Medical Decision Making",
+        "volume": 8,
+        "issue": 3,
+        "pages": "197-203"
+      },
+      "identifiers": {
+        "DOI": "10.1177/0272989X8800800308",
+        "PMID": "3398748"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/0272989X8800800308",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3398748/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/0272989X8800800308"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3398748/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ROC 曲線の binormal モデルの仮定とその頑健性を検討した論文。src/htest/smoothRoc.ts の正規偏差尺度上で直線を当てはめる binormal smoothing の理論的背景。</p>",
+      "apiFunctions": [
+        "smoothRoc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/smoothRoc.ts"
       ]
     },
     {
@@ -21217,6 +21341,51 @@
       "sourceFiles": [
         "src/optim/lbfgsb.ts",
         "src/optim/nlminb.ts"
+      ]
+    },
+    {
+      "id": "zou_hall_shapiro1997",
+      "citationKey": "zou_hall_shapiro1997",
+      "type": "article",
+      "title": "Smooth non-parametric receiver operating characteristic (ROC) curves for continuous diagnostic tests",
+      "authors": [
+        "Zou KH",
+        "Hall WJ",
+        "Shapiro DE"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 16,
+        "issue": 19,
+        "pages": "2143-2156"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1097-0258(19971015)16:19<2143::AID-SIM655>3.0.CO;2-3",
+        "PMID": "9330425"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/%28SICI%291097-0258%2819971015%2916%3A19%3C2143%3A%3AAID-SIM655%3E3.0.CO%3B2-3",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9330425/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/%28SICI%291097-0258%2819971015%2916%3A19%3C2143%3A%3AAID-SIM655%3E3.0.CO%3B2-3"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9330425/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>連続診断検査の ROC 曲線に対する平滑化ノンパラメトリック推定法を提案した原著。src/htest/smoothRoc.ts の kernel-density smoothing の方法論的根拠。</p>",
+      "apiFunctions": [
+        "smoothRoc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/smoothRoc.ts"
       ]
     },
     {
