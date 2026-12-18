@@ -159,7 +159,7 @@ The separate legacy label key `k.all` also displays as “studies”, but a sear
 | ko | 효과 | May be read as a treatment effect or effect size. |
 | ptBR | efeitos | May be read as substantive effects rather than the QR-transformed response. |
 
-Do not propose literal translations through another locale. Each locale needs a statistical-language reviewer to determine whether an established rendering of the QR “effects” vector exists, or whether a short explanatory label is preferable. Preserve all current dictionary values and the transcription-only review status until that review occurs.
+Japanese API corroboration: `docs/ja/api/linear-models-and-anova.json`, `LmFormulaResult.effects#summary`, already renders the field as 「効果 Q'y」 and explains that there is one value per nonzero-weight row. Therefore 「効果」 is an established project rendering of the R-style field, not necessarily an incorrect translation. The concern is that the short label alone may be confused with treatment effects or effect sizes; do not replace it mechanically. Each other locale still needs independent statistical-language review. Preserve all current dictionary values and the transcription-only review status until that review occurs.
 
 
 ### Beta-regression pseudo R-squared — `pseudoRSquared`
