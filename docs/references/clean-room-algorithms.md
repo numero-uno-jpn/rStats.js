@@ -106,6 +106,21 @@ The following references were identified directly in rStats.js source comments a
 | Fine–Gray subdistribution-hazards regression | Fine & Gray (1999), `fine_gray1999` | [src/models/competingRisks.ts](../../src/models/competingRisks.ts) |
 | Restricted mean survival/event time | Uno et al. (2014), `uno2014`; Tian, Zhao & Wei (2014), `tian_zhao_wei2014`; Klein & Moeschberger (2003), `klein_moeschberger2003_book` | [src/models/rmst2.ts](../../src/models/rmst2.ts) |
 
+| K-means algorithm variants | Hartigan & Wong (1979), `hartigan_wong1979`; MacQueen (1967), `macqueen1967`; Lloyd (1982), `lloyd1982` | [src/multivariate/kmeans.ts](../../src/multivariate/kmeans.ts) |
+| Hierarchical linkage recurrences | Lance & Williams (1967), `lance_williams1967`; Gower & Ross (1969), `gower_ross1969` | [src/multivariate/hclust.ts](../../src/multivariate/hclust.ts) |
+| Ward minimum-variance clustering | Ward (1963), `ward1963`; Murtagh & Legendre (2014), `murtagh_legendre2014` | [src/multivariate/hclust.ts](../../src/multivariate/hclust.ts) |
+| Mixed-scale and Mahalanobis distances | Gower (1971), `gower1971`; Mahalanobis (1936), `mahalanobis1936` | [src/multivariate/dist.ts](../../src/multivariate/dist.ts) |
+| Fisher linear discriminant analysis | Fisher (1936), `fisher1936`; Rao (1948), `rao1948` | [src/multivariate/lda.ts](../../src/multivariate/lda.ts) |
+| MANOVA test criteria | Wilks (1932), `wilks1932`; Hotelling (1931), `hotelling1931`; Pillai (1955), `pillai1955`; Roy (1953), `roy1953` | [src/multivariate/manova.ts](../../src/multivariate/manova.ts) |
+| Canonical correlation | Hotelling (1936), `hotelling1936` | [src/multivariate/cancor.ts](../../src/multivariate/cancor.ts) |
+| Correspondence and multiple correspondence analysis | Greenacre (1984), `greenacre1984_book`; Nenadić & Greenacre (2007), `nenadic2007` | [src/multivariate/ca.ts](../../src/multivariate/ca.ts), [src/multivariate/mjca.ts](../../src/multivariate/mjca.ts) |
+| Classical metric multidimensional scaling | Torgerson (1952), `torgerson1952`; Gower (1966), `gower1966`; Cailliez (1983), `cailliez1983` | [src/multivariate/cmdscale.ts](../../src/multivariate/cmdscale.ts) |
+| Non-metric multidimensional scaling | Kruskal (1964), `kruskal1964` | [src/multivariate/isoMDS.ts](../../src/multivariate/isoMDS.ts) |
+| Sammon nonlinear mapping | Sammon (1969), `sammon1969` | [src/multivariate/sammon.ts](../../src/multivariate/sammon.ts) |
+| Silhouette cluster validation | Rousseeuw (1987), `rousseeuw1987` | [src/multivariate/silhouette.ts](../../src/multivariate/silhouette.ts) |
+| Principal component analysis | Pearson (1901), `pearson1901`; Hotelling (1933), `hotelling1933`; Jolliffe (2002), `jolliffe2002_book` | [src/multivariate/princomp.ts](../../src/multivariate/princomp.ts) |
+| Varimax and Promax factor rotations | Kaiser (1958), `kaiser1958`; Hendrickson & White (1964), `hendrickson_white1964` | [src/multivariate/varimax.ts](../../src/multivariate/varimax.ts), [src/multivariate/promax.ts](../../src/multivariate/promax.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
 The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
