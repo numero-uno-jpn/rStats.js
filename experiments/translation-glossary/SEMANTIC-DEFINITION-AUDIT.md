@@ -363,3 +363,10 @@ The previous glossary definition mentioned a generic measurement scale and a dis
 - `src/models/rlm.ts`: `RlmResult.scale` is explicitly the estimated robust residual scale; its estimator may be MAD, Huber, or proposal 2.
 
 The glossary now identifies these producer-specific meanings and removes the unsupported suggestion that this label denotes a nominal/ordinal measurement scale. The shared label does not imply that the underlying parameters or estimators are interchangeable.
+
+
+### QM single-coefficient exception
+
+A closer read of `src/models/metaAnalysis.ts` found an important qualification to the `QM` definition. When the fitted model has multiple coefficients, the implementation removes the intercept (when present) and tests the moderator coefficients jointly. When there is exactly one coefficient (`p === 1`), it instead tests that sole coefficient; in an intercept-only model this is the overall intercept/effect test. The reference is chi-squared for `test: "z"` and F for `test: "t"` or `"knha"`.
+
+Updated the glossary definition/context/note so it no longer claims that QM always excludes the intercept. This is a producer-level exception that materially changes the tested null hypothesis.
