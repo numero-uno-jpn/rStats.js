@@ -531,3 +531,35 @@ Definitions/context distinguish model-based spectra from periodogram estimates a
 3. Continue the Japanese API glossary audit and cross-locale semantic review.
 4. Run the validator in a repository checkout; it now checks schema v2 and source variants but has not yet been executed.
 5. Preserve the documentation-only scope and keep the procedure/work log current.
+
+
+## Equivalence, variance, and coefficient test terminology
+
+Added seven concepts from `FormatLocale.terms`:
+- TOST equivalence testing;
+- classical equal-variance two-sample Student t test;
+- one-way analysis of means;
+- regression coefficient test;
+- Tamhane T2' unequal-variance multiple comparison;
+- chi-squared goodness-of-fit test for specified probabilities;
+- median of paired differences.
+
+Added ten more exact source variants under six shared concepts:
+- TOST: one-sample, paired, and Welch two-sample;
+- one-way analysis: explicit unequal-variance wording;
+- regression coefficient test: z-test wording;
+- one-sample t test: hyphenated English label;
+- Wilcoxon rank sum: exact and continuity-corrected result labels;
+- Wilcoxon signed rank: exact and continuity-corrected result labels.
+
+Cross-checked the TOST and one-way analysis definitions against `tTOST#summary`, `tost#summary`, and `onewayTest(0)#summary` in `hypothesis-tests.json`. Definitions now state that TOST requires both one-sided tests to reject for equivalence, and distinguish pooled Student from Welch and the one-way Welch default from the equal-variance F variant.
+
+The glossary now has **200 concepts** (67 labels + 133 terms) plus **17 source variants**. Manual extraction validated 217 source phrases across all eight locales: 0 source mismatches, 0 placeholder mismatches, 200 unique IDs, no missing definitions/contexts, and no duplicate source keys.
+
+## Current restart point
+
+1. Review the new TOST, one-way, coefficient, and Wilcoxon variant definitions for correctness and source-variant clarity.
+2. Continue selectively through the 108 unselected `FormatLocale.terms` keys; prioritize meaningful concepts over duplicate wording.
+3. Continue semantic review of the 200 concepts, especially treatment/TE, spectral phase, and any context-sensitive effect-size terminology.
+4. Run `validate.mjs` in a real repository checkout; schema v2 and source-variant checks are implemented but still unexecuted.
+5. Keep the branch documentation-only and preserve the latest worklog/procedure restart point.
