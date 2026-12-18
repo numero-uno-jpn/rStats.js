@@ -2422,8 +2422,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A common odds ratio estimated across strata or tables under a shared-effect assumption.",
-      "context": "Stratified contingency-table analyses.",
+      "definition": "An estimate of a shared odds ratio across stratified 2 × 2 tables. For the asymptotic Mantel–Haenszel procedure it is [Σ(aₖdₖ/nₖ)] / [Σ(bₖcₖ/nₖ)], where aₖ, bₖ, cₖ, and dₖ are the four cell counts and nₖ is the stratum total. The exact conditional procedure instead reports the conditional maximum-likelihood estimate of the common odds-ratio parameter.",
+      "context": "The common odds ratio reported by the 2 × 2 × K Cochran–Mantel–Haenszel test. It summarizes the stratum-specific associations under a common-effect interpretation; it is not the unweighted arithmetic mean of the separate stratum odds ratios.",
       "translations": {
         "en": "common odds ratio",
         "ja": "共通オッズ比",
@@ -2434,7 +2434,7 @@
         "ko": "공통 오즈비",
         "ptBR": "razão de chances comum"
       },
-      "note": "The assumption of a common effect is part of the concept.",
+      "note": "The table's row/column ordering determines the numerator and denominator orientation. Reversing one variable's category order takes the reciprocal. The exact conditional and asymptotic procedures use different estimators.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
