@@ -1547,9 +1547,11 @@ references:
     pages: "1096-1121"
     doi: "10.1080/01621459.1955.10501294"
     links:
-      DOI: "https://doi.org/10.1080/01621459.1955.10501294"
+      DOI (publisher): "https://doi.org/10.1080/01621459.1955.10501294"
+      DOI (JSTOR): "https://doi.org/10.2307/2281208"
     note_ja: |
-      <p>Dunnett 検定の原著論文。</p>
+      <p>Dunnett 検定の原著論文。書誌データベースで確認できる DOI 表記が複数あるため、出版社の DOI と JSTOR の識別子を両方保持した。</p>
+      <p>src/htest/multipleComparisons.ts と src/htest/dunnett.ts の Dunnett 法の根拠。</p>
       <p>複数の処理群とひとつの対照群を比較する多重比較手法を提案した。</p>
       <p>全ペア間の比較ではなく「各処理群 vs 対照群」という
       k-1 通りの比較のみを行うため、
@@ -3894,21 +3896,6 @@ references:
       <p>src/special/besselJY.ts と besselIK.ts のヘッダーに記録された Boost.Math 移植元コミット。J/Y および I/K の数値アルゴリズムの直接のソフトウェア由来を示す。個々の特殊関数の数学的原著を置き換える文献ではない。</p>
 
   # ─── 多重比較・メタ解析の追加原著 ───────────────────────────────
-
-  dunnett1955:
-    type: article
-    authors: [Dunnett CW]
-    year: 1955
-    title: "A Multiple Comparison Procedure for Comparing Several Treatments with a Control"
-    journal: "Journal of the American Statistical Association"
-    volume: 50
-    issue: 272
-    pages: "1096-1121"
-    doi: "10.2307/2281208"
-    links:
-      DOI: "https://doi.org/10.2307/2281208"
-    note_ja: |
-      <p>複数の処置群を共通対照群と同時比較する Dunnett 検定の原著。src/htest/multipleComparisons.ts と src/htest/dunnett.ts の Dunnett 法の根拠。</p>
 
   games_howell1976:
     type: article
