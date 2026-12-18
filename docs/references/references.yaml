@@ -4307,7 +4307,7 @@ references:
       DOI: "https://doi.org/10.3368/jhr.50.2.317"
       Author copy: "https://escholarship.org/uc/item/1jq5d0pq"
     note_ja: |
-      <p>クラスタ頑健分散推定と小クラスタ数での推論を実務的・理論的に整理した論文。src/meta/rmaRobust.ts の CRVE と小標本補正の背景資料。</p>
+      <p>クラスタ頑健分散推定と小クラスタ数での推論を実務的・理論的に整理した論文。src/meta/rmaRobust.ts の CRVE と小標本補正、および src/models/sandwich.ts の vcovCL の理論的背景。</p>
 
   pustejovsky_tipton2018:
     type: article
@@ -8295,22 +8295,6 @@ references:
     note_ja: |
       <p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/models/metaAnalysis.ts の regtest における Peters 検定の根拠。</p>
 
-
-  cameron_miller2015:
-    type: article
-    authors: [Cameron AC, Miller DL]
-    year: 2015
-    title: "A Practitioner's Guide to Cluster-Robust Inference"
-    journal: "The Journal of Human Resources"
-    volume: 50
-    issue: 2
-    pages: "317-372"
-    doi: "10.3368/jhr.50.2.317"
-    links:
-      DOI: "https://doi.org/10.3368/jhr.50.2.317"
-      UC Davis: "https://escholarship.org/uc/item/1jq5d0pq"
-    note_ja: |
-      <p>クラスタ内相関を許す cluster-robust standard errors の推定と推論、少数クラスタ、多方向クラスタリングの実務を体系化した論文。src/models/sandwich.ts の vcovCL の理論的背景。</p>
 
   cox1974_polyserial:
     type: article
