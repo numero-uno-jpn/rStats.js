@@ -6885,8 +6885,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A likelihood-ratio (G) test comparing observed categorical counts with expected probabilities under a goodness-of-fit null hypothesis.",
-      "context": "Categorical goodness-of-fit analysis.",
+      "definition": "A likelihood-ratio (G) goodness-of-fit test of the null hypothesis that categorical counts follow specified probabilities. The uncorrected statistic is G = 2 Σ Oᵢ log(Oᵢ / Eᵢ), with Eᵢ = n pᵢ, and is compared with a chi-squared distribution with k − 1 degrees of freedom.",
+      "context": "The `gTest()` result for a count vector (or a one-row/one-column table). Expected probabilities are supplied by the user or default to equal probabilities. `correct: \"williams\"` divides G by q = 1 + (k + 1)/(6n); `correct: \"yates\"` is available only for two categories and adjusts counts by 0.5 toward their expected values.",
       "translations": {
         "en": "Log likelihood ratio (G-test) goodness of fit test",
         "ja": "対数尤度比 (G 検定) の適合度検定",
@@ -6897,7 +6897,8 @@
         "ko": "로그우도비 (G 검정) 적합도 검정",
         "ptBR": "Teste G de aderência (razão de log-verossimilhança)"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The degrees of freedom are k − 1 for goodness of fit, unlike (r − 1)(c − 1) for a contingency-table independence test. Williams and Yates corrections are distinct."
     },
     {
       "id": "gTestIndependence",
@@ -6918,8 +6919,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A likelihood-ratio (G) test of the null hypothesis that two categorical variables are independent in a contingency table; Williams' and Yates' corrections are available.",
-      "context": "Contingency-table independence analysis; the selected correction is part of the method variant.",
+      "definition": "A likelihood-ratio (G) test of the null hypothesis that the row and column variables are independent in a contingency table. The uncorrected statistic is G = 2 Σ Oᵢⱼ log(Oᵢⱼ / Eᵢⱼ), where Eᵢⱼ are the expected counts under independence; it is compared with a chi-squared distribution with (r − 1)(c − 1) degrees of freedom.",
+      "context": "The `gTest()` result for an r × c contingency table. `correct: \"williams\"` divides G by the Williams correction factor; `correct: \"yates\"` modifies the counts by 0.5 toward the expected counts and is restricted to 2 × 2 tables.",
       "translations": {
         "en": "Log likelihood ratio (G-test) test of independence without correction",
         "ja": "対数尤度比 (G 検定) の独立性の検定 (補正なし)",
@@ -6990,7 +6991,8 @@
           },
           "context": "G-test of independence using Yates' continuity correction."
         }
-      ]
+      ],
+      "note": "Williams correction adjusts the statistic by a q factor computed from the row and column margins. Yates correction changes the counts before computing G; it is not the same correction. The p-value is the upper tail of the chi-squared reference distribution."
     },
     {
       "id": "pearsonYatesTest",
