@@ -6703,3 +6703,77 @@ references:
       DOI: "https://doi.org/10.1080/01621459.1959.10501526"
     note_ja: |
       <p>Wilcoxon 符号付順位検定におけるゼロ値・同順位の処理と帰無分布を扱う論文。src/distributions の signed-rank exact distribution の補助資料。</p>
+
+  # ─── 分布計算アルゴリズムの追加原著 ────────────────────────────
+
+  schroer_trenkler1995:
+    type: article
+    authors: [Schröer G, Trenkler D]
+    year: 1995
+    title: "Exact and Randomization Distributions of Kolmogorov-Smirnov Tests Two or Three Samples"
+    journal: "Computational Statistics & Data Analysis"
+    volume: 20
+    issue: 2
+    pages: "185-202"
+    doi: "10.1016/0167-9473(94)00040-P"
+    links:
+      DOI: "https://doi.org/10.1016/0167-9473(94)00040-P"
+    note_ja: |
+      <p>同順位・標本サイズ不均等を含む二標本・三標本 Kolmogorov–Smirnov / Smirnov 統計量の厳密分布を計算するアルゴリズムの原著。src/distributions/smirnov.ts の lattice-path exact distribution の根拠。</p>
+
+  harding1984:
+    type: article
+    authors: [Harding EF]
+    year: 1984
+    title: "An Efficient, Minimal-Storage Procedure for Calculating the Mann-Whitney U, Generalized U and Similar Distributions"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 33
+    issue: 1
+    pages: "1-6"
+    doi: "10.2307/2347656"
+    links:
+      DOI: "https://doi.org/10.2307/2347656"
+    note_ja: |
+      <p>Mann–Whitney U の帰無分布を生成関数と最小記憶量で計算するアルゴリズムの原著。src/distributions/wilcox.ts の exact rank-sum distribution recurrence の根拠。</p>
+
+  genz2004:
+    type: article
+    authors: [Genz A]
+    year: 2004
+    title: "Numerical Computation of Rectangular Bivariate and Trivariate Normal and t Probabilities"
+    journal: "Statistics and Computing"
+    volume: 14
+    issue: 3
+    pages: "251-260"
+    doi: "10.1023/B:STCO.0000035304.20635.31"
+    links:
+      DOI: "https://doi.org/10.1023/B:STCO.0000035304.20635.31"
+    note_ja: |
+      <p>二変量・三変量正規および t 分布の矩形確率を計算する数値積分アルゴリズムの原著。src/distributions/bvnorm.ts の Genz–Drezner 系二変量正規確率計算の根拠。</p>
+
+  diaconis_mosteller1989:
+    type: article
+    authors: [Diaconis P, Mosteller F]
+    year: 1989
+    title: "Methods for Studying Coincidences"
+    journal: "Journal of the American Statistical Association"
+    volume: 84
+    issue: 408
+    pages: "853-861"
+    doi: "10.1080/01621459.1989.10478847"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1989.10478847"
+    note_ja: |
+      <p>誕生日問題を含む一致確率と偶然の一致の確率モデルを扱う論文。src/distributions/birthday.ts の pbirthday / qbirthday の応用的根拠。</p>
+
+  mardia_kent_bibby1979_book:
+    type: book
+    authors: [Mardia KV, Kent JT, Bibby JM]
+    year: 1979
+    title: "Multivariate Analysis"
+    publisher: "Academic Press"
+    isbn: "978-0-12-471252-2"
+    links:
+      Publisher: "https://shop.elsevier.com/books/multivariate-analysis/mardia/978-0-08-057047-1"
+    note_ja: |
+      <p>多変量正規標本、Wishart 分布、Bartlett 分解と多変量推測を扱う教科書。src/random/wishart.ts の Bartlett decomposition による Wishart 乱数生成の根拠。</p>
