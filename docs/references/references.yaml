@@ -4666,3 +4666,18 @@ references:
       Journal: "https://www.jstatsoft.org/article/view/v039i05"
     note_ja: |
       <p>Cox モデルの lasso / elastic net 正則化パスを巡回座標降下法で求めるアルゴリズムの原著。src/models/glmnet.ts の Cox family の実装根拠。</p>
+
+  grambsch_therneau1994:
+    type: article
+    authors: [Grambsch PM, Therneau TM]
+    year: 1994
+    title: "Proportional Hazards Tests and Diagnostics Based on Weighted Residuals"
+    journal: "Biometrika"
+    volume: 81
+    issue: 3
+    pages: "515-526"
+    doi: "10.1093/biomet/81.3.515"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/81.3.515"
+    note_ja: |
+      <p>重み付き Schoenfeld 残差に基づく比例ハザード性の検定と診断の原著。src/models/coxZph.ts の時間変化係数・PH 仮定検定の根拠。</p>
