@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 554,
-    "withDOI": 428,
+    "records": 557,
+    "withDOI": 431,
     "withPMID": 98,
     "withISBN": 68,
-    "withJapaneseNotes": 554,
-    "linkedToApi": 456
+    "withJapaneseNotes": 557,
+    "linkedToApi": 459
   },
   "records": [
     {
@@ -246,15 +246,16 @@
       "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>\n<p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや\nベイズ的アプローチなど、より現代的な手法が追加されている。</p>\n<p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>",
       "apiFunctions": [
         "lblTest",
-        "pairwisePropTest",
-        "oddsRatio"
+        "oddsRatio",
+        "pairwisePropTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/tableTests.ts",
+        "src/htest/core/twoProportions.ts",
         "src/htest/pairwise.ts",
+        "src/htest/tableTests.ts",
         "src/htest/twoByTwo.ts"
       ]
     },
@@ -1605,13 +1606,23 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>独立な検定統計量の下で false discovery rate (FDR) を制御する Benjamini–Hochberg 法の原著論文。pAdjust の BH / fdr 法の根拠。依存性がある場合の保証をこの論文だけから一般化しない。</p>",
       "apiFunctions": [
-        "pAdjust"
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "pAdjust",
+        "pairs"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/pAdjust.ts"
+        "src/htest/pAdjust.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -1643,13 +1654,23 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>依存関係のある検定に対する FDR 制御を扱う論文。pAdjust の BY 法の根拠。</p>",
       "apiFunctions": [
-        "pAdjust"
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "pAdjust",
+        "pairs"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/pAdjust.ts"
+        "src/htest/pAdjust.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -2469,15 +2490,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>打ち切り生存データの共分散解析を扱う論文。src/models/coxph.ts の Breslow tie handling の理論的背景。</p>",
       "apiFunctions": [
-        "coxph",
-        "clogit"
+        "clogit",
+        "coxph"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/coxph.ts",
-        "src/models/clogit.ts"
+        "src/models/clogit.ts",
+        "src/models/coxph.ts"
       ]
     },
     {
@@ -4069,6 +4090,9 @@
         "esW1",
         "esW2",
         "partialR",
+        "powerAnovaTest",
+        "powerPropTest",
+        "powerTTest",
         "pwr2p2nTest",
         "pwr2pTest",
         "pwrAnovaTest",
@@ -4078,10 +4102,7 @@
         "pwrPTest",
         "pwrRTest",
         "pwrT2nTest",
-        "pwrTTest",
-        "powerTTest",
-        "powerAnovaTest",
-        "powerPropTest"
+        "pwrTTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -4089,8 +4110,8 @@
       "sourceFiles": [
         "src/htest/agreement.ts",
         "src/htest/effectSize.ts",
-        "src/htest/pwr.ts",
-        "src/htest/power.ts"
+        "src/htest/power.ts",
+        "src/htest/pwr.ts"
       ]
     },
     {
@@ -4283,13 +4304,13 @@
         "rank"
       ],
       "apiAreas": [
-        "hypothesis-tests",
-        "descriptive"
+        "descriptive",
+        "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/descriptive/rank.ts",
         "src/htest/multipleComparisons.ts",
-        "src/htest/pairwise.ts",
-        "src/descriptive/rank.ts"
+        "src/htest/pairwise.ts"
       ]
     },
     {
@@ -4477,15 +4498,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Cox 比例ハザード回帰モデルの原著論文。</p>\n<p>生存時間に対する共変量の影響をハザード比として推定する\n半パラメトリックモデルを提案した。</p>\n<p>ベースラインハザードを推定せずに回帰係数を推定できる\n「部分尤度 (partial likelihood)」という革新的な考え方を導入している。</p>\n<p>ランダム化されていない観察研究において交絡を調整しながら\n生存時間を解析する標準手法として確立しており、\n医学研究で極めて広く使用されている。</p>\n<p>Cox は生存分析以外にも多大な貢献をした統計学者として知られ、\nこの論文は統計学の歴史上最も影響力の大きい論文のひとつとされる。</p>",
       "apiFunctions": [
-        "coxph",
-        "clogit"
+        "clogit",
+        "coxph"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/coxph.ts",
-        "src/models/clogit.ts"
+        "src/models/clogit.ts",
+        "src/models/coxph.ts"
       ]
     },
     {
@@ -5468,15 +5489,25 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Dunnett 検定の原著論文。書誌データベースで確認できる DOI 表記が複数あるため、出版社の DOI と JSTOR の識別子を両方保持した。</p>\n<p>src/htest/multipleComparisons.ts と src/htest/dunnett.ts の Dunnett 法の根拠。</p>\n<p>複数の処理群とひとつの対照群を比較する多重比較手法を提案した。</p>\n<p>全ペア間の比較ではなく「各処理群 vs 対照群」という\nk-1 通りの比較のみを行うため、\nTukey 法と比べて各比較の検出力が高い。</p>\n<p>臨床試験における複数用量対プラセボ比較などに適している。</p>",
       "apiFunctions": [
+        "contrast",
         "dunnettTest",
-        "glhtDunnett"
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "glhtDunnett",
+        "pairs"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/htest/dunnett.ts",
-        "src/htest/multipleComparisons.ts"
+        "src/htest/multipleComparisons.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -6029,6 +6060,7 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/htest/core/twoProportions.ts",
         "src/htest/twoByTwo.ts"
       ]
     },
@@ -6353,6 +6385,7 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/htest/core/twoProportions.ts",
         "src/htest/fisherTest.ts",
         "src/htest/tableTests.ts",
         "src/htest/twoByTwo.ts"
@@ -6829,9 +6862,9 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/carAnova.ts",
+        "src/htest/aov.ts",
         "src/models/anovaSequential.ts",
-        "src/htest/aov.ts"
+        "src/models/carAnova.ts"
       ]
     },
     {
@@ -7423,18 +7456,28 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>多変量正規・多変量 t の直交変換、条件付き積分、準モンテカルロと確率・分位点計算を体系化した教科書。src/distributions の pmvnorm / pmvt / qmvnorm / qmvt の数値計算法の根拠。</p>",
       "apiFunctions": [
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
         "mvrnorm",
+        "pairs",
         "pmvnorm",
         "pmvt",
         "qmvnorm",
         "qmvt"
       ],
       "apiAreas": [
-        "distributions"
+        "distributions",
+        "emmeans"
       ],
       "sourceFiles": [
         "src/distributions/mvt.ts",
         "src/linalg/eigen.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts",
         "src/random/as241.ts",
         "src/random/mvrnorm.ts"
       ]
@@ -8498,15 +8541,26 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Kenward–Roger 近似とパラメトリック・ブートストラップによる線形混合モデルの検定、および pbkrtest 実装を説明する論文。src/models/kenwardRoger.ts の実装比較・補助的根拠。理論原著の Kenward & Roger (1997) と併記する。</p>",
       "apiFunctions": [
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "jointTests",
         "kenwardRoger",
         "lmerAnova",
-        "lmerContest"
+        "lmerContest",
+        "pairs",
+        "refGrid"
       ],
       "apiAreas": [
         "emmeans",
         "mixed"
       ],
       "sourceFiles": [
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts",
         "src/models/kenwardRoger.ts",
         "src/models/lmerTest.ts"
       ]
@@ -9416,13 +9470,23 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Hochberg の step-up 型 Bonferroni 手順の原著論文。pAdjust の hochberg 法の根拠。依存構造に関する適用条件は原著と実装の双方で確認する。</p>",
       "apiFunctions": [
-        "pAdjust"
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "pAdjust",
+        "pairs"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/pAdjust.ts"
+        "src/htest/pAdjust.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -9525,15 +9589,25 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Holm の step-down 法による family-wise error rate (FWER) 制御の原著論文。pAdjust の holm 法の根拠。</p>",
       "apiFunctions": [
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
         "pAdjust",
+        "pairs",
         "pairwiseWilcoxTest"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/htest/pAdjust.ts",
-        "src/htest/pairwise.ts"
+        "src/htest/pairwise.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -9601,13 +9675,23 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Hommel の stagewise rejective procedure の原著論文。pAdjust の hommel 法の根拠。</p>",
       "apiFunctions": [
-        "pAdjust"
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "pAdjust",
+        "pairs"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/pAdjust.ts"
+        "src/htest/pAdjust.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -11789,15 +11873,26 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>REML による線形混合モデルの固定効果に対する小標本推論と Kenward–Roger 補正の原著。src/models/kenwardRoger.ts の共分散補正・自由度近似の一次資料。</p>",
       "apiFunctions": [
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "jointTests",
         "kenwardRoger",
         "lmerAnova",
-        "lmerContest"
+        "lmerContest",
+        "pairs",
+        "refGrid"
       ],
       "apiAreas": [
         "emmeans",
         "mixed"
       ],
       "sourceFiles": [
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts",
         "src/models/kenwardRoger.ts",
         "src/models/lmerTest.ts"
       ]
@@ -12995,6 +13090,60 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "lenth2016_lsmeans",
+      "citationKey": "lenth2016_lsmeans",
+      "type": "article",
+      "title": "Least-Squares Means: The R Package lsmeans",
+      "authors": [
+        "Lenth RV"
+      ],
+      "year": 2016,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 69,
+        "issue": 1,
+        "pages": "1-33"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v069.i01"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v069.i01",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v069.i01"
+        },
+        {
+          "label": "Journal",
+          "url": "https://www.jstatsoft.org/article/view/v069i01"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.jstatsoft.org/index.php/jss/article/view/v069i01/v69i01.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>線形・混合モデルから最小二乗平均（推定周辺平均）を求め、予測値の線形コントラストを検定する R パッケージ lsmeans の方法と実装を解説する。emmeans はその後継パッケージであり、src/models/emmGrid.ts と src/models/emmeans.ts の参照グリッド、推定周辺平均、コントラスト、トレンド、要約・検定 API のソフトウェア系譜として引用する。現在の emmeans の全オプションや全モデルクラスの一次理論をこの論文が網羅すると主張しない。</p>",
+      "apiFunctions": [
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "jointTests",
+        "pairs",
+        "refGrid"
+      ],
+      "apiAreas": [
+        "emmeans"
+      ],
+      "sourceFiles": [
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
+      ]
     },
     {
       "id": "levene1960",
@@ -14235,15 +14384,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Mauchly の球面性検定の原著論文。</p>\n<p>繰り返し測定データの共分散行列が球面性の仮定\n(各時点間の分散が等しく、各対の共分散も等しい) を満たすかどうかを\n検定する手法を提案した。</p>\n<p>反復測定 ANOVA の前提条件の確認として標準的に実施される検定であり、\n球面性が棄却された場合は Greenhouse-Geisser 補正または Huynh-Feldt 補正を使用する。</p>",
       "apiFunctions": [
-        "mauchlyTest",
-        "aovEz"
+        "aovEz",
+        "mauchlyTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/mauchly.ts",
-        "src/models/aovEz.ts"
+        "src/models/aovEz.ts",
+        "src/models/mauchly.ts"
       ]
     },
     {
@@ -14273,8 +14422,8 @@
       "noteJa": "<p>実験計画と線形モデル比較の専門書。第 11–15 章で一要因・多要因の反復測定、混合デザイン、within-subjects 要因を扱う。src/htest/aov.ts と src/models/aovEz.ts・anovaSequential.ts の反復測定 ANOVA と Error() strata の理論的背景。</p>",
       "apiFunctions": [
         "aov",
-        "aovSummary",
-        "aovEz"
+        "aovEz",
+        "aovSummary"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -14499,7 +14648,7 @@
         "omega"
       ],
       "apiAreas": [
-        "descriptive"
+        "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/descriptive/omega.ts"
@@ -15418,6 +15567,47 @@
       ],
       "sourceFiles": [
         "src/htest/rocVar.ts"
+      ]
+    },
+    {
+      "id": "oehlert1992_delta",
+      "citationKey": "oehlert1992_delta",
+      "type": "article",
+      "title": "A Note on the Delta Method",
+      "authors": [
+        "Oehlert GW"
+      ],
+      "year": 1992,
+      "publication": {
+        "journal": "The American Statistician",
+        "volume": 46,
+        "issue": 1,
+        "pages": "27-29"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00031305.1992.10475842"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00031305.1992.10475842",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00031305.1992.10475842"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00031305.1992.10475842"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>滑らかな関数で変換した確率変数のモーメントを Taylor 展開で近似する delta method と、その近似が妥当となる条件を解説する。src/models/emmeans.ts の regrid が応答尺度への変換時にヤコビアンで共分散を変換する計算の方法論的根拠。</p>",
+      "apiFunctions": [
+        "regrid"
+      ],
+      "apiAreas": [
+        "emmeans"
+      ],
+      "sourceFiles": [
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -16781,7 +16971,7 @@
         "omega"
       ],
       "apiAreas": [
-        "descriptive"
+        "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/descriptive/omega.ts"
@@ -17802,14 +17992,24 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ANOVA における任意の線形対比を同時推論する Scheffé 法の原著。src/htest/multipleComparisons.ts の Scheffé post-hoc の根拠。</p>",
       "apiFunctions": [
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "pairs",
         "scheffePostHoc",
         "scheffeTest"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/scheffe.ts"
+        "src/htest/scheffe.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -17844,7 +18044,7 @@
         "omega"
       ],
       "apiAreas": [
-        "descriptive"
+        "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/descriptive/omega.ts"
@@ -18215,6 +18415,59 @@
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "searle_population_1980",
+      "citationKey": "searle_population_1980",
+      "type": "article",
+      "title": "Population Marginal Means in the Linear Model: An Alternative to Least Squares Means",
+      "authors": [
+        "Searle SR",
+        "Speed FM",
+        "Milliken GA"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "The American Statistician",
+        "volume": 34,
+        "issue": 4,
+        "pages": "216-221"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00031305.1980.10483031"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00031305.1980.10483031",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00031305.1980.10483031"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00031305.1980.10483031"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2684063"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>線形モデルにおける least-squares means を population marginal means として定義し、その推定を論じた原著。src/models/emmGrid.ts と src/models/emmeans.ts の refGrid・emmeans およびその線形コントラストの、線形モデルに対する方法論的根拠。一般化線形モデル、順序モデル、Cox モデル等への拡張全体をこの論文が直接裏付けるとはしない。</p>",
+      "apiFunctions": [
+        "contrast",
+        "emmeans",
+        "emtrends",
+        "jointTests",
+        "pairs",
+        "refGrid"
+      ],
+      "apiAreas": [
+        "emmeans"
+      ],
+      "sourceFiles": [
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -18881,15 +19134,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>第 4 章 (pp. 39–57) で算術平均、幾何平均・調和平均、中央値、最頻値、平均偏差、標準偏差、加重平均を説明し、4.7 節・8.1 節で標本統計量と分散を扱う。src/descriptive/basic.ts と src/descriptive/moments.ts の基本記述統計の理論的根拠。トリム平均や meanAD の中央値・任意中心オプションまでを直接裏付けるものではない。</p>",
       "apiFunctions": [
-        "mean",
-        "variance",
-        "sd",
-        "median",
         "geometricMean",
-        "modes",
+        "mean",
         "meanAD",
-        "weightedMean",
-        "scale"
+        "median",
+        "modes",
+        "scale",
+        "sd",
+        "variance",
+        "weightedMean"
       ],
       "apiAreas": [
         "descriptive"
@@ -20072,13 +20325,23 @@
       "noteJa": "<p>Tukey の HSD (Honestly Significant Difference) 検定の原著論文。</p>\n<p>分散分析後の多重比較において、全ペア間の比較を行いながら\n第1種の過誤を指定した水準以下に制御する手法を提案した。</p>\n<p>スチューデント化範囲分布を用いた棄却域の構成により、\n全比較の同時信頼区間を与える。</p>\n<p>事後多重比較の標準的手法として現在も広く使用されている。</p>",
       "apiFunctions": [
         "TukeyHSD",
+        "contrast",
+        "emmConfint",
+        "emmSummary",
+        "emmTest",
+        "emmeans",
+        "emtrends",
+        "pairs",
         "tukeyTest"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/multipleComparisons.ts"
+        "src/htest/multipleComparisons.ts",
+        "src/models/emmGrid.ts",
+        "src/models/emmeans.ts"
       ]
     },
     {
@@ -20339,13 +20602,16 @@
       "noteJa": "<p>metafor の効果量変換、固定・ランダム効果モデル、メタ回帰、信頼区間・予測区間、出版バイアス検定と診断機能を解説した論文。src/models/metaAnalysis.ts の metafor 互換 API 群の根拠。</p>",
       "apiFunctions": [
         "confintRma",
+        "emmprep",
         "escalc",
         "predictRma"
       ],
       "apiAreas": [
+        "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/models/emmRma.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
