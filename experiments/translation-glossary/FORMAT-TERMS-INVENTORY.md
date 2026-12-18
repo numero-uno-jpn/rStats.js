@@ -268,7 +268,7 @@ The remaining 44 keys were not added mechanically. They include generic method/o
 - **`tau`** is a standalone label for Kendall's rank-correlation coefficient (Kendall's tau, τ), based on concordant and discordant pairs. It is represented by the `kendallTau` concept.
 - **`p`** is translated as a p-value in all seven locales, so it is recorded as a source variant of the existing `pValue` concept rather than as generic probability.
 
-The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The `p` locale values are `p 値`, `valeur p`, `p-Wert`, `valor p`, `p 值`, `p 값`, and `valor-p` (ja, fr, de, es, zh-Hans, ko, pt-BR).
+The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The seven `terms.p` values are all exactly `p`; the p-value translations belong to the separate `labels.p` key.
 
 
 ### Term keys shared with result-property labels
