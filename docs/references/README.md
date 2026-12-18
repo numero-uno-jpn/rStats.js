@@ -5,7 +5,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 ## Contents
 
 - [references.yaml](./references.yaml) — annotated bibliography, imported from [ReactiveStat](https://github.com/numero-uno-jpn/ReactiveStat/blob/main/scripts/resources/references.yaml) and extended with verified rStats.js sources.
-- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths. It currently covers 240 unique records; 80 records have at least one verified API backlink.
+- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths. It currently covers 240 unique records; 146 records have at least one verified API backlink.
 - [api-reference-map.json](./api-reference-map.json) — one record for every function in the current rStats-CS catalogue, with verified reference links or an explicit review status.
 - [references-index.schema.json](./references-index.schema.json) and [api-reference-map.schema.json](./api-reference-map.schema.json) — JSON Schemas for the machine-readable datasets.
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
@@ -15,7 +15,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 
 ## Imported bibliography
 
-The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **88 rStats.js-specific records** were added from existing clean-room research notes and source-comment citations, bringing the current total to **240 records**. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
+The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **142 rStats.js-specific records** were added from existing clean-room research notes and source-comment citations, bringing the current total to **294 records**. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
 
 The imported bibliography is a valuable starting corpus, not a claim that every rStats.js public method is already covered. Some entries support whole subject areas, while others are method-specific. See the coverage notes before treating a citation as the exact source for a particular implementation.
 
@@ -33,4 +33,4 @@ All imported notes should be checked before publication or reuse in user-facing 
 
 `references.yaml` is the annotated bibliographic catalogue; `references-index.json` is its normalized lookup representation. Each index record exposes a stable `citationKey`, `noteJa`, `apiFunctions`, `apiAreas`, and `sourceFiles`; the API backlink arrays are derived only from verified entries in the crosswalk. `api-reference-map.json` is keyed by the current 923-function rStats-CS catalogue and stores links by stable reference ID, plus the source files that establish why the link applies. Each link has an `appliesTo` qualifier so method-specific options (for example `method=hyman`) are not mistaken for blanket support of every overload. Unreviewed functions remain explicitly marked `needs-method-review`; an empty reference list is not evidence that a method has no literature.
 
-At this snapshot, 104 functions have at least one verified mapping (233 function-to-reference links), 794 need method-level review, and 25 are I/O, formatting, or locale functions for which a statistical-method citation is not expected. The crosswalk is a conservative working map—not a claim that the full API has been bibliographically covered.
+At this snapshot, 196 functions have at least one verified mapping (456 function-to-reference links), 702 need method-level review, and 25 are I/O, formatting, or locale functions for which a statistical-method citation is not expected. The crosswalk is a conservative working map—not a claim that the full API has been bibliographically covered.
