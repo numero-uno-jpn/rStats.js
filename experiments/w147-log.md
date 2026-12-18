@@ -141,3 +141,6 @@
 - 警告の台帳の行番号は、src の編集のたびに外れるので、試験を「前後 200 行の中」に緩めた。
 - W5 の説明のない欄: 引数・選択肢 350 (ChatGPT c1 へ)、overload の要約 177 は scaffold が overload の TSDoc を読まないため (道具の直し、Claude)。
 - 次の ChatGPT は 1 会話 (c1: chatgpt/w147-c1、指示書 briefs/w147/chatgpt-c1.ja.md)。
+- W3 の 2 回目 (エージェント) を merge (c21301ae): 15 件を直すか R の誤りとして記録 (D1517〜D1527)、5 件を絞り込み、12 件は未着手。qcc の実験の run.length が
+  qcc に届くように直し、descriptive の fixture を作り直した。Croc-3 は rStats.js の部分 AUC の分散が正しい (pROC は partial.auc の引数を無視)。
+  **要判断: Croc-2** (powerRocTest の FPR の限界を一部だけ与えたとき: いまはエラー (D1522)、pROC は黙って全体の面積で計算)。
