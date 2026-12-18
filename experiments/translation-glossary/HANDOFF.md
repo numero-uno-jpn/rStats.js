@@ -64,6 +64,7 @@ The locale strings, source code, and tests were not changed. See `SEMANTIC-DEFIN
 - `experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md`
 - `experiments/translation-glossary/SEMANTIC-DEFINITION-AUDIT.md`
 - `experiments/translation-glossary/TRANSLATION-REVIEW-CANDIDATES.md`
+- `experiments/translation-glossary/SOURCE-METADATA-AUDIT.md`
 - `experiments/translation-glossary/UNSELECTED-TERM-AUDIT.md`
 - `experiments/translation-glossary/DATASET-COVERAGE-VALIDATION.md`
 - `experiments/translation-glossary/JAPANESE-TERM-AUDIT.md`
