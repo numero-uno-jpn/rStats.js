@@ -5,8 +5,8 @@
     "description": "Normalized search index generated from the bibliography records; references.yaml remains the authoritative annotation source."
   },
   "counts": {
-    "records": 233,
-    "withDOI": 169,
+    "records": 235,
+    "withDOI": 171,
     "withPMID": 37,
     "withISBN": 13
   },
@@ -5912,6 +5912,61 @@
         {
           "label": "dlanv2",
           "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlanv2.f"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "linwei1989",
+      "type": "article",
+      "title": "The Robust Inference for the Cox Proportional Hazards Model",
+      "authors": [
+        "Lin DY",
+        "Wei LJ"
+      ],
+      "year": 1989,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 84,
+        "issue": 408,
+        "pages": "1074-1078"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1989.10478874"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1989.10478874",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1989.10478874"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "therneau_gramsch_pankratz2003",
+      "type": "article",
+      "title": "Penalized Survival Models and Frailty",
+      "authors": [
+        "Therneau TM",
+        "Grambsch PM",
+        "Pankratz VS"
+      ],
+      "year": 2003,
+      "publication": {
+        "journal": "Journal of Computational and Graphical Statistics",
+        "volume": 12,
+        "issue": 1,
+        "pages": "156-175"
+      },
+      "identifiers": {
+        "DOI": "10.1198/1061860031365"
+      },
+      "canonicalDOI": "https://doi.org/10.1198/1061860031365",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1198/1061860031365"
         }
       ],
       "hasJapaneseAnnotation": true
