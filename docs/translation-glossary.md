@@ -121,3 +121,6 @@ See [SOURCE-VARIANT-REVIEW.md](../experiments/translation-glossary/SOURCE-VARIAN
 
 
 See [UNSELECTED-TERM-AUDIT.md](../experiments/translation-glossary/UNSELECTED-TERM-AUDIT.md) for source-call-site triage of the 32 terms not yet represented as concept entries. See [NETWORK-META-TERMINOLOGY-AUDIT.md](../experiments/translation-glossary/NETWORK-META-TERMINOLOGY-AUDIT.md) for the source-grounded treatment / TE distinction and API terminology inconsistencies.
+
+
+See [DATASET-COVERAGE-VALIDATION.md](../experiments/translation-glossary/DATASET-COVERAGE-VALIDATION.md) for the static cross-check of all glossary records against the seven locale dictionaries and the exact accounting of all 241 term keys.
