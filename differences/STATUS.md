@@ -2,14 +2,14 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1514 entries (1072 list items, 442 table rows) and 79 reports.
+1515 entries (1073 list items, 442 table rows) and 79 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 227 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 400 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-fails` | 401 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 128 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 634 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 60 | rStats.js deliberately matches R, including R's quirks |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1374 | not a question of a bug in R |
-| `suspected` | 79 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 80 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1514 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1515 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -60,7 +60,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | Estimated marginal means (1.23.0) | 25 | 4 | 5 |  | 13 |  | 3 |  |
-| Estimated marginal means, continued (1.24.0) | 10 |  | 2 | 1 | 6 |  | 1 |  |
+| Estimated marginal means, continued (1.24.0) | 11 |  | 3 | 1 | 6 |  | 1 |  |
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | Survival, continued (1.26.0) | 31 | 2 | 7 | 4 | 16 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 46 | 8 | 9 | 2 | 21 | 3 | 2 | 1 |
@@ -100,7 +100,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Multivariate analysis (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
 | Time series (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
 | Smoothing (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
-| Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
+| Plot data (`plot-data`) | 16 |  | 1 |  | 13 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 58 | 2 | 22 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
@@ -116,7 +116,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
-| `emmeans` | 27 | 7 | 7 |  | 11 |  | 2 |  |
+| `emmeans` | 28 | 7 | 8 |  | 11 |  | 2 |  |
 | `survival` | 25 | 1 | 8 | 3 | 9 |  | 3 | 1 |
 | `meta` | 24 | 1 | 6 | 2 | 14 | 1 |  |  |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
@@ -212,7 +212,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `random` | 117 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 69 | large sizes: performance, memory, limits on sizes | 8 | 11 | 10 | 39 | 1 |  |  |
-| `interface` | 100 | the interface: names, arguments, options, the shape of results | 1 | 18 | 6 | 68 | 4 | 3 |  |
+| `interface` | 101 | the interface: names, arguments, options, the shape of results | 1 | 19 | 6 | 68 | 4 | 3 |  |
 | `output` | 208 | messages, warnings, printing and labels | 7 | 40 | 17 | 126 | 9 | 1 | 8 |
 | `intervals` | 143 | confidence and prediction intervals | 16 | 35 | 18 | 59 | 8 | 5 | 2 |
 | `p-values` | 98 | p-values and test statistics | 18 | 15 | 12 | 47 | 6 |  |  |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 27 | 2 | 6 | 8 | 4 | 7 |  |  |
+| 1.47.0 | 28 | 2 | 7 | 8 | 4 | 7 |  |  |
 
 ## Reports to R and package authors
 
@@ -450,6 +450,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1252 | suspected |  |  | invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
+| D1515 | suspected | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
 | D1096 | suspected | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D1357 | suspected | base-r |  | survSplit's event of a row with a missing time (survSplit, 1.35.1): R's event there is 0 or the row's status … |

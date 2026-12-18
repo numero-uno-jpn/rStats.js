@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (128)
-- [Where R fails and rStats.js returns a value](#r-fails) (400)
+- [Where R fails and rStats.js returns a value](#r-fails) (401)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
 - [Deliberate differences](#design-choice) (634)
 - [Behaviour matched to R](#matched) (60)
@@ -797,6 +797,14 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D0937 | 1.33.0 | interpSpline | at x scaled by 1e8 or 1e-8: R fails ("system is computationally singular"); rStats.js fits (the natural spline's tridiagonal system). R's `period` (ignored by R) and `ord` (failing in R) are not offered. | R: splines; reports: R060 |
 | D1222 | 1.35.1 | Smoothers and spline bases of data near 1e±300 | (`loess`, `smoothSpline`, `bs`, `ns`, `splineDesign`; 1.35.1): R's loess and smooth.spline stop ("NA/NaN/Inf in foreign function call") or lose the fit, and its bases overflow or underflow ("non-finite knots", NaN, or bases far from those of the unscaled data); rStats.js's fits are exact there and its bases are those of the data divided by the scale (as D0684). | R: base R |
 | D1223 | 1.35.1 | ppr on predictors near 1e±300, and pprPredict with a missing value | (`ppr`, `pprPredict`; 1.35.1): R's SMART Fortran stops ("NA/NaN/Inf in foreign function call"), where rStats.js fits; a missing value in a new row gives NaN for that row in rStats.js, where R stops. | R: base R |
+
+<a id="r-fails-plot-data"></a>
+
+### Plot data
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1515 | 1.47.0 | emmip with a nesting argument | (`emmipData`; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever nesting is given (B %in% A or list(B = "A")), on crossed factors and also on factors that are nested, where emmip without the argument detects the nesting itself; emmeans() with the same nesting gives the estimates. rStats.js's emmipData gives them (on crossed factors those of the cells). experiments/w147/w3/13-emmip-nesting.R. | R: emmeans; error of R: suspected |
 
 <a id="r-fails-linear-algebra"></a>
 

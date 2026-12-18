@@ -185,3 +185,10 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   t_TOST converts with sd(x) for glass1 and sd(y) for glass2, as rStats.js's tTOST and bootTTOST. TOSTER's two
   functions disagree; rStats.js kept consistent: D1514 (r-bug, suspected); the KNOWN checks R's bound against the
   pooled/average SD.
+
+## plot-1: emmip with nesting (2026-12-18)
+
+- 6 cases (nesting "B %in% A" or list(B = "A") on crossed A, B): R "invalid argument type". 13-emmip-nesting.R:
+  emmeans(fit, ~ B | A, nesting = "B %in% A") gives the cell estimates; emmip with any nesting argument stops, also on
+  truly nested data where emmip without the argument detects the nesting itself. D1515 (r-fails, the verdict
+  suspected); the KNOWN checks that rStats.js's grid with the nesting has the estimates of the cells (as without it).

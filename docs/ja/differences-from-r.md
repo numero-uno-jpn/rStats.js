@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (128)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (400)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (401)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
 - [意図的な違い](#design-choice) (634)
 - [R に合わせた挙動](#matched) (60)
@@ -798,6 +798,14 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0937 | 1.33.0 | x を 1e8 倍・1e-8 倍した interpSpline | R は失敗します ("system is computationally singular")。rStats.js は当てはめます (自然スプラインの三重対角の連立方程式)。R の `period` (R は無視) と `ord` (R では失敗) は含めません。 | R: splines; 報告: R060 |
 | D1222 | 1.35.1 | 1e±300 付近のデータでの平滑化器とスプライン基底 | (`loess`、`smoothSpline`、`bs`、`ns`、`splineDesign`; 1.35.1): R の loess と smooth.spline は停止する ("NA/NaN/Inf in foreign function call") か当てはめを失い、その基底はオーバーフローまたはアンダーフローします ("non-finite knots"、NaN、またはスケーリングしないデータの基底から大きく外れる)。rStats.js の当てはめはそこで厳密で、その基底は尺度で割ったデータのものです (D0684 と同じ)。 | R: R 本体 |
 | D1223 | 1.35.1 | 1e±300 付近の予測変数での ppr と、欠測値のある pprPredict | (`ppr`、`pprPredict`; 1.35.1): R の SMART の Fortran は停止します ("NA/NaN/Inf in foreign function call")が、rStats.js は当てはめます。新しい行の欠測値は、rStats.js ではその行が NaN になり、R は停止します。 | R: R 本体 |
+
+<a id="r-fails-plot-data"></a>
+
+### 描画用のデータ
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1515 | 1.47.0 | nesting 引数つきの emmip | (`emmipData`; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B %in% A でも list(B = "A") でも)。交差した因子でも、引数なしの emmip が自ら入れ子を検出する入れ子の因子でも同じです。同じ nesting の emmeans() は推定値を返します。rStats.js の emmipData はそれを返します (交差した因子ではセルの推定値)。experiments/w147/w3/13-emmip-nesting.R。 | R: emmeans; R の誤り: 疑い |
 
 <a id="r-fails-linear-algebra"></a>
 
