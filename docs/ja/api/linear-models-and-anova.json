@@ -1732,7 +1732,7 @@
   "modelMatrix#@param options": {
     "hash": "069e0ea57ebc",
     "en": "See {@link ModelMatrixOptions}.",
-    "ja": ""
+    "ja": "{@link ModelMatrixOptions} を参照してください。"
   },
   "modelMatrix#summary": {
     "hash": "75704bf887a2",
