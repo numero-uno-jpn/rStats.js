@@ -56,6 +56,7 @@ The glossary definition for `relativeEffect` had the inequality direction revers
 - `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md`
 - `experiments/translation-glossary/FORMAT-LABELS-INVENTORY.md`
 - `experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md`
+- `experiments/translation-glossary/SEMANTIC-DEFINITION-AUDIT.md`
 - `experiments/translation-glossary/UNSELECTED-TERM-AUDIT.md`
 - `experiments/translation-glossary/DATASET-COVERAGE-VALIDATION.md`
 - `experiments/translation-glossary/JAPANESE-TERM-AUDIT.md`
