@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The glossary currently contains 160 selected, definition-backed primary term concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 49 separately tracked source-phrase variants. Thus 209 keys are represented and 32 remain unselected. The one-sample, paired, and Welch two-sample TOST phrases are separate concepts, not variants of the pooled-variance two-sample TOST. The `anova` key is a separate ANOVA result-family concept, grounded in `reported("anova", ...)` for sequential and model-comparison tables returned by `anova()`; `aov()` and `aovSummary()` use distinct family identifiers. The remaining keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 166 selected, definition-backed primary term concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 49 separately tracked source-phrase variants. Thus 215 keys are represented and 26 remain unselected. The one-sample, paired, and Welch two-sample TOST phrases are separate concepts, not variants of the pooled-variance two-sample TOST. The `anova` key is a separate ANOVA result-family concept, grounded in `reported("anova", ...)` for sequential and model-comparison tables returned by `anova()`; `aov()` and `aovSummary()` use distinct family identifiers. The remaining keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
@@ -259,7 +259,7 @@ The following four remaining keys are now represented as exact source variants r
 - **`num df`** → `numerator df`: abbreviated numerator degrees-of-freedom label.
 - **`denom df`** → `denominator df`: abbreviated denominator degrees-of-freedom label.
 
-The remaining 44 keys were not added mechanically. They include generic method/options, explanatory sample-size text, group-indexed proportion labels, hypothesis-direction values, fit-status/error messages, and generic parameter/variable descriptors. Continue to inspect call sites before treating any of these as stable reusable concepts.
+The remaining 44 keys at the earlier inventory checkpoint were not added mechanically. They include generic method/options, explanatory sample-size text, group-indexed proportion labels, hypothesis-direction values, fit-status/error messages, and generic parameter/variable descriptors. Continue to inspect call sites before treating any of these as stable reusable concepts.
 
 
 ### Additional coefficient and probability labels
@@ -318,7 +318,7 @@ The exact source keys and all seven non-English dictionary values remain unchang
 
 ## Unselected-term source audit
 
-The 32 unselected keys have a separate source-call-site audit in [UNSELECTED-TERM-AUDIT.md](UNSELECTED-TERM-AUDIT.md). Do not add them mechanically: several are power-calculation notes, fit-status messages, option values, or generic descriptors rather than reusable statistical concepts. The exact term-render path is still unresolved for a small set, including `complete`, `rejected`, and `not rejected`.
+The 26 unselected keys have a separate source-call-site audit in [UNSELECTED-TERM-AUDIT.md](UNSELECTED-TERM-AUDIT.md). Do not add them mechanically: several are power-calculation notes, fit-status messages, option values, or generic descriptors rather than reusable statistical concepts. The exact term-render path is still unresolved for a small set, including `complete`, `rejected`, and `not rejected`.
 
 The network-meta-analysis `treatment` and `TE` concepts are already selected glossary entries. Their implementation meaning and API translation inconsistency are documented in [NETWORK-META-TERMINOLOGY-AUDIT.md](NETWORK-META-TERMINOLOGY-AUDIT.md).
 
