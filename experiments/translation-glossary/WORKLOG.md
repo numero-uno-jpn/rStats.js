@@ -1282,3 +1282,21 @@ Added `completeLinkage` with a method-specific definition and a note that the lo
 The full static coverage comparison was rerun after the addition. It caught one glossary-source mismatch in the Chinese value for `completeLinkage`: the draft used 「完全」 but `src/format/zh.ts` contains 「完整」. The glossary was corrected to 「完整」 and the complete comparison rerun with 0 missing values and 0 mismatches.
 
 Current counts: 233 entries (166 primary term concepts + 67 labels), 49 source variants, 26 unselected term keys. Exact term accounting: 166 + 49 + 26 = 241. All 7 locale dictionaries contain 241 terms and 715 labels. No runtime files, locale dictionaries, API JSON, generated files, or tests changed.
+
+
+## Final quality checkpoint for this continuation — 2026-12-18
+
+The glossary dataset now contains 233 entries (166 primary term concepts + 67 labels), 49 unique source variants, and 26 explicitly unselected term keys. The 241 term keys are fully partitioned: 166 primary + 49 variants + 26 unselected.
+
+The source-grounded additions in this continuation were:
+- equivalence decision states `rejected` / `not rejected`, correctly interpreted against the null of non-equivalence;
+- `right` as the upper one-sided binomial confidence interval option;
+- `package` as the BlandAltmanLeh approximation for limits-of-agreement intervals;
+- `analytical` as the mcreg analytical interval method;
+- `complete` as the complete-linkage hierarchical clustering method.
+
+Important caveats are recorded: the literal translations of `right` and `package` may be unclear; `complete` as an hclust method is a term, while `AliasResult.complete` is a separate property-label issue; `completeLinkage.zhHans` was corrected to the exact source value 「完整」 after the static comparison caught the mismatch.
+
+The final full dictionary comparison after the latest data addition found 0 missing keys and 0 value mismatches across all 233 entries and 49 variants in seven locales. The custom static comparison is not the project validator or runtime tests. All records remain `transcribed-not-independently-reviewed`.
+
+No runtime source, locale dictionary, API translation JSON, generated file, or test was changed. The branch remains documentation/data-only. Next: trace the last three unselected keys (`categorical`, `numeric`, `interpolate`), continue careful language-specific semantic review, and keep any runtime fix for the alias label issue separate.
