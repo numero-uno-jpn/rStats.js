@@ -110,3 +110,44 @@ The `wave` entry was then located in `regression.json`: `geeglm#@param data` cal
 3. Add domain-specific entries to the multilingual glossary only where real locale translations exist; record exact source paths, keys, definitions, and context.
 4. Review the selected locale terms for conceptual accuracy and consistency. Keep the initial source transcription intact until a review justifies a change.
 5. Add a lightweight validation/schema only after the entry structure has stabilised and there is a concrete audit use for it.
+
+
+## Continuation procedure and exhaustive API directory inventory
+
+Added `experiments/translation-glossary/PROCEDURE.md` as the durable continuation/runbook. It requires each new session to re-establish branch state, follow the English-source/seven-peer-locale policy, stay within the documentation-only scope, inventory every API translation file, audit concepts in context, validate source traceability, and update the work log with an exact restart point.
+
+Added `experiments/translation-glossary/API-INVENTORY.md` after enumerating the complete `docs/ja/api/` directory on this branch:
+- 27 JSON files plus `TRANSLATING.md`.
+- 12,201 top-level translation records across the 27 JSON files.
+- The 16 previously checked files account for 9,346 records.
+- The remaining 11 files account for 2,855 records and were fetched and parsed in this session.
+- Across those 11 files, every record had non-empty string `en` and `ja` values: 0 missing/empty English fields and 0 missing/empty Japanese fields.
+- There were 247 equal `en`/`ja` values. Inspection identified them as preserved code placeholders, inline code tokens, or identifier lists, not untranslated prose. A plain equality detector would therefore overcount translation defects.
+- The prior 16-file results are retained as prior evidence; a uniform final rerun over all 27 files remains required before claiming full validation parity.
+
+### New audit file counts
+
+| File | Records | Missing/empty en | Missing/empty ja | Equal en/ja (code-preservation cases) |
+|---|---:|---:|---:|---:|
+| agreement-reliability-and-factor-analysis.json | 346 | 0 | 0 | 16 |
+| data-files.json | 139 | 0 | 0 | 7 |
+| data-frames.json | 127 | 0 | 0 | 16 |
+| effect-sizes-and-power.json | 904 | 0 | 0 | 72 |
+| generalized-linear-models.json | 301 | 0 | 0 | 26 |
+| linear-models-and-anova.json | 400 | 0 | 0 | 33 |
+| model-selection.json | 72 | 0 | 0 | 5 |
+| multiple-comparisons.json | 252 | 0 | 0 | 24 |
+| other.json | 2 | 0 | 0 | 0 |
+| output.json | 68 | 0 | 0 | 10 |
+| random-numbers.json | 244 | 0 | 0 | 38 |
+| **Total** | **2,855** | **0** | **0** | **247** |
+
+The API translation directory is now fully enumerated. The audit does not claim semantic correctness of all 12,201 Japanese descriptions; it establishes structural coverage and the specific checks described above.
+
+## Current restart point
+
+1. Re-fetch current branch HEAD and compare against `chatgpt/w147-c1`.
+2. Perform a uniform full validation pass across all 27 API JSON files, including placeholder/link/inline-code token parity and non-empty `en`/`ja` fields.
+3. Continue the Japanese API glossary audit, starting with all `(要確認)` rows and other context-sensitive entries. Fetch `docs/ja/api-glossary.md` in bounded line ranges if needed; compare each row with exact English/Japanese API records.
+4. Expand the multilingual glossary with high-value concepts only after locating each language's own source string and establishing a precise shared definition.
+5. Keep this file and `PROCEDURE.md` updated with every completed batch and the next exact action.
