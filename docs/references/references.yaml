@@ -8078,3 +8078,93 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/7082756/"
     note_ja: |
       <p>単群第II相試験において、治療効果が低い場合・高い場合の双方で早期中止できる逐次多重検定手順を提案した原著。src/htest/sampleSize.ts の phase-II design family の理論的背景。</p>
+
+
+  belsley_kuh_welsch1980_book:
+    type: book
+    authors: [Belsley DA, Kuh E, Welsch RE]
+    year: 1980
+    title: "Regression Diagnostics: Identifying Influential Data and Sources of Collinearity"
+    publisher: "Wiley"
+    isbn: "0-471-05856-4"
+    links:
+      DOI: "https://doi.org/10.1002/0471725153"
+      Publisher: "https://onlinelibrary.wiley.com/doi/book/10.1002/0471725153"
+    note_ja: |
+      <p>回帰診断の標準的専門書。レバレッジ、学生化残差、DFFITS、DFBETAS、COVRATIO、影響点の診断を体系化。src/models/influenceMeasures.ts と lmInfluence.ts の線形回帰診断の根拠。</p>
+
+  cook_weisberg1982_book:
+    type: book
+    authors: [Cook RD, Weisberg S]
+    year: 1982
+    title: "Residuals and Influence in Regression"
+    publisher: "Chapman and Hall"
+    isbn: "0-412-24280-X"
+    links:
+      Google Books: "https://books.google.com/books?id=0v4tAAAAYAAJ"
+      WorldCat: "https://search.worldcat.org/title/Residuals-and-influence-in-regression/oclc/7971384"
+    note_ja: |
+      <p>回帰残差、レバレッジ、Cook's distance と case-deletion diagnostics の理論と実例をまとめた専門書。src/models/influenceMeasures.ts と lmInfluence.ts の影響診断の根拠。</p>
+
+  williams1987:
+    type: article
+    authors: [Williams DA]
+    year: 1987
+    title: "Generalized Linear Model Diagnostics Using the Deviance and Single Case Deletions"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 36
+    issue: 2
+    pages: "181-191"
+    doi: "10.2307/2347550"
+    links:
+      DOI: "https://doi.org/10.2307/2347550"
+      JSTOR: "https://www.jstor.org/stable/2347550"
+    note_ja: |
+      <p>一般化線形モデルの deviance 残差と1ケース削除による診断量を導く論文。src/models/glm.ts と influenceMeasures.ts の GLM 診断の根拠。</p>
+
+  pregibon1981:
+    type: article
+    authors: [Pregibon D]
+    year: 1981
+    title: "Logistic Regression Diagnostics"
+    journal: "The Annals of Statistics"
+    volume: 9
+    issue: 4
+    pages: "705-724"
+    doi: "10.1214/aos/1176345513"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1176345513"
+      Project Euclid: "https://projecteuclid.org/journals/annals-of-statistics/volume-9/issue-4/Logistic-Regression-Diagnostics/10.1214/aos/1176345513.full"
+    note_ja: |
+      <p>ロジスティック回帰における外れ応答・高レバレッジ点の検出と、係数・標準誤差への影響を測る診断量を提案した原著。src/models/glm.ts と influenceMeasures.ts の二項 GLM 診断の根拠。</p>
+
+  akaike1974:
+    type: article
+    authors: [Akaike H]
+    year: 1974
+    title: "A New Look at the Statistical Model Identification"
+    journal: "IEEE Transactions on Automatic Control"
+    volume: 19
+    issue: 6
+    pages: "716-723"
+    doi: "10.1109/TAC.1974.1100705"
+    links:
+      DOI: "https://doi.org/10.1109/TAC.1974.1100705"
+      IEEE Xplore: "https://ieeexplore.ieee.org/document/1100705"
+    note_ja: |
+      <p>予測損失の漸近不偏推定量として AIC を導入した原著。src/models/step.ts の extractAIC と AIC に基づく逐次モデル選択の理論的根拠。</p>
+
+  burnham_anderson2002_book:
+    type: book
+    authors: [Burnham KP, Anderson DR]
+    year: 2002
+    title: "Model Selection and Multimodel Inference: A Practical Information-Theoretic Approach"
+    publisher: "Springer"
+    edition: "2nd"
+    isbn: "978-0-387-95364-9"
+    doi: "10.1007/b97636"
+    links:
+      DOI: "https://doi.org/10.1007/b97636"
+      Publisher: "https://link.springer.com/book/10.1007/b97636"
+    note_ja: |
+      <p>AIC によるモデル選択、候補モデル集合、情報量基準とモデル不確実性を体系化した専門書。src/models/step.ts の step/stepAIC のモデル選択と解釈の根拠。</p>
