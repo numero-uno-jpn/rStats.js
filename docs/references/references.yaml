@@ -3892,3 +3892,123 @@ references:
       Documentation: "https://www.boost.org/doc/libs/1_61_0/libs/math/doc/html/math_toolkit/credits.html"
     note_ja: |
       <p>src/special/besselJY.ts と besselIK.ts のヘッダーに記録された Boost.Math 移植元コミット。J/Y および I/K の数値アルゴリズムの直接のソフトウェア由来を示す。個々の特殊関数の数学的原著を置き換える文献ではない。</p>
+
+  # ─── 多重比較・メタ解析の追加原著 ───────────────────────────────
+
+  dunnett1955:
+    type: article
+    authors: [Dunnett CW]
+    year: 1955
+    title: "A Multiple Comparison Procedure for Comparing Several Treatments with a Control"
+    journal: "Journal of the American Statistical Association"
+    volume: 50
+    issue: 272
+    pages: "1096-1121"
+    doi: "10.2307/2281208"
+    links:
+      DOI: "https://doi.org/10.2307/2281208"
+    note_ja: |
+      <p>複数の処置群を共通対照群と同時比較する Dunnett 検定の原著。src/htest/multipleComparisons.ts と src/htest/dunnett.ts の Dunnett 法の根拠。</p>
+
+  games_howell1976:
+    type: article
+    authors: [Games PA, Howell JF]
+    year: 1976
+    title: "Pairwise Multiple Comparison Procedures with Unequal N's and/or Variances: A Monte Carlo Study"
+    journal: "Journal of Educational Statistics"
+    volume: 1
+    issue: 2
+    pages: "113-125"
+    doi: "10.3102/10769986001002113"
+    links:
+      DOI: "https://doi.org/10.3102/10769986001002113"
+    note_ja: |
+      <p>不等標本数・不等分散の条件下でのペアワイズ多重比較手順を比較した論文。src/htest/multipleComparisons.ts の Games–Howell 法の根拠。</p>
+
+  critchlow_fligner1991:
+    type: article
+    authors: [Critchlow DE, Fligner MA]
+    year: 1991
+    title: "On Distribution-Free Multiple Comparisons in the One-Way Analysis of Variance"
+    journal: "Communications in Statistics — Theory and Methods"
+    volume: 20
+    issue: 1
+    pages: "127-139"
+    doi: "10.1080/03610929108830487"
+    links:
+      DOI: "https://doi.org/10.1080/03610929108830487"
+    note_ja: |
+      <p>一元配置における分布自由な多重比較を扱い、Steel–Dwass 法を含むペアワイズ順位比較の漸近近似と同時信頼区間を論じた論文。src/htest/multipleComparisons.ts の Critchlow–Fligner 法の根拠。</p>
+
+  steel1959:
+    type: article
+    authors: [Steel RGD]
+    year: 1959
+    title: "A Multiple Comparison Rank Sum Test: Treatments versus Control"
+    journal: "Biometrics"
+    volume: 15
+    issue: 4
+    pages: "560-572"
+    doi: "10.2307/2527654"
+    links:
+      DOI: "https://doi.org/10.2307/2527654"
+    note_ja: |
+      <p>順位和に基づき複数処置群を対照群と比較する Steel 法の原著。src/htest/multipleComparisons.ts の Steel many-to-one 法の根拠。Steel (1960) の全ペア比較論文とは別文献。</p>
+
+  dwass1960:
+    type: article
+    authors: [Dwass M]
+    year: 1960
+    title: "Some k-Sample Rank-Order Tests"
+    journal: "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling"
+    publisher: "Stanford University Press"
+    pages: "198-202"
+    note_ja: |
+      <p>k 標本の順位検定を扱う論文集所収章。src/htest/multipleComparisons.ts の Dwass 法の出典。</p>
+
+  ruben1962:
+    type: article
+    authors: [Ruben H]
+    year: 1962
+    title: "Probability Content of Regions Under Spherical Normal Distributions, IV: The Distribution of Homogeneous and Non-Homogeneous Quadratic Functions of Normal Variables"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 33
+    issue: 2
+    pages: "542-570"
+    doi: "10.1214/aoms/1177704580"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177704580"
+    note_ja: |
+      <p>正規変数の二次形式の分布に対する Ruben の級数展開の原著。src/meta/genq.ts の weighted chi-square 分布の級数計算の根拠。</p>
+
+  dersimonian_kacker2007:
+    type: article
+    authors: [DerSimonian R, Kacker R]
+    year: 2007
+    title: "Random-effects Model for Meta-analysis of Clinical Trials: An Update"
+    journal: "Contemporary Clinical Trials"
+    volume: 28
+    issue: 2
+    pages: "105-114"
+    doi: "10.1016/j.cct.2006.04.004"
+    pmid: 16807131
+    links:
+      DOI: "https://doi.org/10.1016/j.cct.2006.04.004"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16807131/"
+    note_ja: |
+      <p>一般化 Q 統計量を含むランダム効果メタ解析の方法モーメント推定量を整理した論文。src/meta/genq.ts の GENQ 法の根拠。</p>
+
+  jackson_turner_rhodes_viechtbauer2014:
+    type: article
+    authors: [Jackson D, Turner R, Rhodes K, Viechtbauer W]
+    year: 2014
+    title: "Methods for Calculating Confidence and Credible Intervals for the Residual Between-Study Variance in Random Effects Meta-Regression Models"
+    journal: "BMC Medical Research Methodology"
+    volume: 14
+    pages: "103"
+    doi: "10.1186/1471-2288-14-103"
+    links:
+      DOI: "https://doi.org/10.1186/1471-2288-14-103"
+      Full text: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4160560/"
+    note_ja: |
+      <p>一般化 Cochran Q 統計量とそのモーメントをメタ回帰へ拡張する方法を提示した論文。src/meta/genq.ts の moderators を含む GENQM 系の根拠。Jackson (2013) の単純メタ解析における Q-profile 区間とは区別する。</p>
