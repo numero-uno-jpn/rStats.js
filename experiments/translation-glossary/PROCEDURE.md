@@ -160,7 +160,7 @@ Do not run unrelated or expensive CI for documentation-only changes. The owner p
 
 1. Continue the semantic definition audit, prioritizing any remaining effect-size/estimand and design-specific test definitions that are still generic or ambiguous.
 2. Work through the high-priority candidates in `TRANSLATION-REVIEW-CANDIDATES.md`; keep candidate corrections separate from current locale values until independently reviewed.
-3. Continue tracing the remaining 26 unselected terms. The focused recheck found no built-in scalar result producer for `categorical`, `numeric`, or `interpolate`; keep them unselected unless new evidence appears.
+3. Preserve the 26 unselected term keys unless new concrete built-in producer/render-path evidence appears. The focused recheck of `categorical`, `numeric`, and `interpolate` found no such producer; do not re-audit them mechanically.
 4. Reproduce the possible `AliasResult.complete` label issue in a real checkout and inspect `partial` at the same time. Do not change runtime code in this branch.
 5. Obtain a real checkout before executing/hardening `validate.mjs` or claiming TypeScript/test-suite results.
 6. Keep all audit counts and this procedure synchronized with the current dataset.
