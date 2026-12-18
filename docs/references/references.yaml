@@ -4582,7 +4582,9 @@ references:
     issue: 2
     pages: "311-323"
     pmid: 3741973
+    doi: "10.2307/2531052"
     links:
+      DOI: "https://doi.org/10.2307/2531052"
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/3741973/"
     note_ja: |
       <p>疎データと大層化極限の双方で整合的な Mantel–Haenszel 分散推定量の原著。src/meta/rmaMh.ts の分散推定量の根拠。</p>
@@ -4681,3 +4683,80 @@ references:
       DOI: "https://doi.org/10.1093/biomet/81.3.515"
     note_ja: |
       <p>重み付き Schoenfeld 残差に基づく比例ハザード性の検定と診断の原著。src/models/coxZph.ts の時間変化係数・PH 仮定検定の根拠。</p>
+
+  greenland_robins1985:
+    type: article
+    authors: [Greenland S, Robins JM]
+    year: 1985
+    title: "Estimation of a Common Effect Parameter from Sparse Follow-Up Data"
+    journal: "Biometrics"
+    volume: 41
+    issue: 1
+    pages: "55-68"
+    doi: "10.2307/2530643"
+    pmid: 4005387
+    links:
+      DOI: "https://doi.org/10.2307/2530643"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/4005387/"
+    note_ja: |
+      <p>疎な層別データに対する Mantel–Haenszel リスク比・リスク差・率比推定量の整合性と分散を扱う論文。src/meta/rmaMh.ts と metainc の MH 分散推定の根拠。</p>
+
+  sato_greenland_robins1989:
+    type: article
+    authors: [Sato T, Greenland S, Robins JM]
+    year: 1989
+    title: "On the Variance Estimator for the Mantel-Haenszel Risk Difference"
+    journal: "Biometrics"
+    volume: 45
+    issue: 4
+    pages: "1323-1324"
+    doi: "10.2307/2531784"
+    links:
+      DOI: "https://doi.org/10.2307/2531784"
+    note_ja: |
+      <p>Mantel–Haenszel リスク差推定量の分散推定量を扱う短報。src/meta/rmaMh.ts の RD 分散推定の根拠。</p>
+
+  yusuf_peto_lewis_collins_sleight1985:
+    type: article
+    authors: [Yusuf S, Peto R, Lewis J, Collins R, Sleight P]
+    year: 1985
+    title: "Beta Blockade during and after Myocardial Infarction: An Overview of the Randomized Trials"
+    journal: "Progress in Cardiovascular Diseases"
+    volume: 27
+    issue: 5
+    pages: "335-371"
+    doi: "10.1016/S0033-0620(85)80003-7"
+    pmid: 2858114
+    links:
+      DOI: "https://doi.org/10.1016/S0033-0620(85)80003-7"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/2858114/"
+    note_ja: |
+      <p>観測値と期待値の差を直接合算する Peto 法を臨床試験の概要解析に適用した論文。src/meta/rmaMh.ts の Peto オッズ比法の方法論的根拠。</p>
+
+  rothman_greenland_lash2008_book:
+    type: book
+    authors: [Rothman KJ, Greenland S, Lash TL]
+    year: 2008
+    title: "Modern Epidemiology"
+    edition: 3
+    publisher: "Lippincott Williams & Wilkins"
+    isbn: "978-0-7817-5564-1"
+    links:
+      Library catalogue: "https://opac.kemu.ac.ke/bib/38969"
+    note_ja: |
+      <p>疫学研究の効果指標、層別解析、交絡調整と Mantel–Haenszel 法の実務的・理論的解説。src/meta/rmaMh.ts の推定量・分散推定の背景資料。</p>
+
+  breslow_day1980_book:
+    type: book
+    authors: [Breslow NE, Day NE]
+    year: 1980
+    title: "Statistical Methods in Cancer Research. Volume I: The Analysis of Case-Control Studies"
+    publisher: "International Agency for Research on Cancer"
+    series: "IARC Scientific Publications"
+    issue: 32
+    isbn: "978-92-832-0132-8"
+    links:
+      Official IARC: "https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/7216345/"
+    note_ja: |
+      <p>層別 2×2 表の Mantel–Haenszel 推定、Breslow–Day 異質性検定と関連する条件付き解析を体系的に扱う教科書。src/meta/rmaMh.ts の Breslow–Day 検定の背景資料。</p>
