@@ -61,7 +61,7 @@ At the audited 1.46.0 snapshot:
 | `not-statistical-method` | 25 | I/O, formatting or locale utility; use format/translation provenance rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 87 linked functions carry 179 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 811 pending functions are not claimed to lack literature.
+The 90 linked functions carry 179 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 808 pending functions are not claimed to lack literature.
 
 The normalized [references-index.json](./references-index.json) contains **236 unique records** (152 imported plus 84 rStats.js-specific), including 171 DOI identifiers, 37 PMID identifiers and 13 ISBN identifiers. It is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The index is intended for API lookup; the YAML remains the annotated source.
 
