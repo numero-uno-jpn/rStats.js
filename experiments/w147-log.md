@@ -145,3 +145,4 @@
   qcc に届くように直し、descriptive の fixture を作り直した。Croc-3 は rStats.js の部分 AUC の分散が正しい (pROC は partial.auc の引数を無視)。
   **要判断: Croc-2** (powerRocTest の FPR の限界を一部だけ与えたとき: いまはエラー (D1522)、pROC は黙って全体の面積で計算)。
 - ユーザーの決定: Croc-2 はエラーのまま (D1522)。W3 の 3 回目 (残り 12 件と Cmeta-1・mv-3・Ctd-2) をエージェントに。
+- W3 の 3 回目を merge: 7 件を解決 (metareg・mjca の colcor・isoMDS を MASS と同じ BFGS に・glmConfint・timeROC の警告など、D1528〜D1535)、2 件を絞り込み (reg-4・plot-3)。W3 の残り: mv-2・plot-2・reg-1・reg-2・reg-3・reg-6 と、reg-4・plot-3 (offset の #264)。
