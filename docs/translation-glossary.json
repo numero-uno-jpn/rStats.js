@@ -2897,7 +2897,67 @@
         "ko": "Welch 2표본 t 검정",
         "ptBR": "Teste t de Welch para duas amostras"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Log-transformed Welch Two Sample t-test",
+            "translationKey": "Log-transformed Welch Two Sample t-test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Log-transformed Welch Two Sample t-test",
+            "ja": "対数変換した Welch の 2 標本 t 検定",
+            "fr": "Test t de Welch pour deux échantillons après transformation logarithmique",
+            "de": "Log-transformierter Welch-t-Test für zwei Stichproben",
+            "es": "Prueba t de Welch para dos muestras con transformación logarítmica",
+            "zhHans": "对数变换后的 Welch 两样本 t 检验",
+            "ko": "로그 변환 Welch 2표본 t 검정",
+            "ptBR": "Teste t de Welch para duas amostras com transformação logarítmica"
+          },
+          "context": "Welch two-sample t test applied after log-transforming the data."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Bootstrapped Welch Two Sample t-test",
+            "translationKey": "Bootstrapped Welch Two Sample t-test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Bootstrapped Welch Two Sample t-test",
+            "ja": "ブートストラップによる Welch の 2 標本 t 検定",
+            "fr": "Test t de Welch pour deux échantillons par bootstrap",
+            "de": "Bootstrap-Welch-t-Test für zwei Stichproben",
+            "es": "Prueba t de Welch para dos muestras con bootstrap",
+            "zhHans": "自助法 Welch 两样本 t 检验",
+            "ko": "부트스트랩 Welch 2표본 t 검정",
+            "ptBR": "Teste t de Welch para duas amostras com bootstrap"
+          },
+          "context": "Welch two-sample t test with a bootstrap p-value."
+        }
+      ]
     },
     {
       "id": "oneSampleTTest",
@@ -6816,6 +6876,35 @@
             "ptBR": "TOST de Welch para duas amostras"
           },
           "context": "Method/design variant of the same underlying procedure; retained as a distinct source key with exact locale wording."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": " Two Sample TOST",
+            "translationKey": " Two Sample TOST",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": " Two Sample TOST",
+            "ja": "2 標本 TOST",
+            "fr": "TOST pour deux échantillons",
+            "de": "TOST für zwei Stichproben",
+            "es": "TOST para dos muestras",
+            "zhHans": "两样本 TOST",
+            "ko": "2표본 TOST",
+            "ptBR": "TOST para duas amostras"
+          },
+          "context": "R-compatible method string with a leading space for the pooled-variance two-sample TOST; the source implementation documents the leading space as intentional."
         }
       ]
     },
@@ -6851,7 +6940,67 @@
         "ko": "2표본 t 검정",
         "ptBR": "Teste t para duas amostras"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "t tests with pooled SD",
+            "translationKey": "t tests with pooled SD",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "t tests with pooled SD",
+            "ja": "併合した標準偏差による t 検定",
+            "fr": "tests t avec écart-type groupé",
+            "de": "t-Tests mit gepoolter Standardabweichung",
+            "es": "Pruebas t con desviación estándar agrupada",
+            "zhHans": "使用合并标准差的 t 检验",
+            "ko": "통합 표준편차를 이용한 t 검정",
+            "ptBR": "Testes t com desvio padrão agrupado"
+          },
+          "context": "A collective label for t tests that use a pooled standard deviation under an equal-variance assumption."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": " Two Sample t-test",
+            "translationKey": " Two Sample t-test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": " Two Sample t-test",
+            "ja": "2 標本 t 検定",
+            "fr": "Test t pour deux échantillons",
+            "de": "t-Test für zwei Stichproben",
+            "es": "Prueba t para dos muestras",
+            "zhHans": "两样本 t 检验",
+            "ko": "2표본 t 검정",
+            "ptBR": "Teste t para duas amostras"
+          },
+          "context": "R-compatible method string with a leading space for the pooled-variance two-sample Student t test; the source implementation documents the leading space as intentional."
+        }
+      ]
     },
     {
       "id": "oneWayAnalysisMeans",
@@ -7784,6 +7933,40 @@
         "zhHans": "中位数无偏估计与 mid-p 精确置信区间",
         "ko": "중앙값 불편추정과 mid-p 정확 신뢰구간",
         "ptBR": "estimativa medianamente não viesada e IC exato mid-p"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "hessianMatrix",
+      "concept": "Hessian matrix",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "hessian",
+        "translationKey": "hessian",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The square matrix of second-order partial derivatives of a scalar-valued function with respect to its input variables.",
+      "context": "Numerical differentiation and optimization; used to describe local curvature and refine or assess an optimum.",
+      "note": "API descriptions include the Hessian of an objective function and the Hessian of a barrier objective.",
+      "translations": {
+        "en": "hessian",
+        "ja": "ヘッセ行列",
+        "fr": "matrice hessienne",
+        "de": "Hesse-Matrix",
+        "es": "hessiana",
+        "zhHans": "Hessian 矩阵",
+        "ko": "헤세 행렬",
+        "ptBR": "matriz Hessiana"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
     }
