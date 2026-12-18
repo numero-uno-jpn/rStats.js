@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 680,
-    "needsMethodReview": 153,
+    "linked": 682,
+    "needsMethodReview": 151,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -8057,9 +8057,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pairwise-prop-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "Pairwise two-group equality-of-proportions tests using Pearson's chi-square with Yates continuity correction; multiplicity-adjustment procedures are delegated to pAdjust and cited there"
+        }
+      ],
+      "evidence": [
+        "src/htest/pairwise.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pairwise-t-test",
@@ -8236,9 +8244,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/poisson-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "garwood1936",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exact one-sample Poisson rate confidence limits obtained by inversion of Poisson tails"
+        },
+        {
+          "id": "przyborowski_wilenski1940",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exact conditional test of homogeneity of two Poisson rates, conditioning on the combined event count"
+        },
+        {
+          "id": "clopper_pearson1934",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Two-sample rate-ratio confidence interval via the exact conditional binomial interval"
+        }
+      ],
+      "evidence": [
+        "src/htest/poissonTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.polychor",

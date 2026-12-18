@@ -8509,3 +8509,33 @@ references:
       Full text: "https://popline.org/node/528.pdf"
     note_ja: |
       <p>二値アウトカムの保守的治療を標準治療と比較し、許容差を超えて劣らないことを示すための標本サイズ式を導いた論文。二群の成功率の分散、片側信頼限界、割付比を含む式を示す。src/htest/sampleSize.ts の epiSsninfb における二値アウトカムの非劣性設計の理論的背景。</p>
+
+  garwood1936:
+    type: article
+    authors: [Garwood F]
+    year: 1936
+    title: "Fiducial Limits for the Poisson Distribution"
+    journal: "Biometrika"
+    volume: 28
+    issue: 3-4
+    pages: "437-442"
+    doi: "10.1093/biomet/28.3-4.437"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/28.3-4.437"
+    note_ja: |
+      <p>Poisson 分布の率パラメータに対する正確な fiducial/confidence limits を導いた論文。src/htest/poissonTest.ts の一標本 Poisson 率の正確信頼区間に直接対応する。</p>
+
+  przyborowski_wilenski1940:
+    type: article
+    authors: [Przyborowski J, Wilenski H]
+    year: 1940
+    title: "Homogeneity of Results in Testing Samples from Poisson Series: With an Application to Testing Clover Seed for Dodder"
+    journal: "Biometrika"
+    volume: 31
+    issue: 3-4
+    pages: "313-323"
+    doi: "10.1093/biomet/31.3-4.313"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/31.3-4.313"
+    note_ja: |
+      <p>二つの Poisson 系列の均質性検定を扱う原著。二標本の合計イベント数に条件付けると二項分布に帰着する正確検定の理論的背景であり、src/htest/poissonTest.ts の二標本 Poisson 率比較に対応する。</p>

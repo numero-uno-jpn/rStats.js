@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 528,
-    "withDOI": 406,
+    "records": 530,
+    "withDOI": 408,
     "withPMID": 86,
     "withISBN": 63,
-    "withJapaneseNotes": 528,
-    "linkedToApi": 424
+    "withJapaneseNotes": 530,
+    "linkedToApi": 426
   },
   "records": [
     {
@@ -245,13 +245,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>\n<p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや\nベイズ的アプローチなど、より現代的な手法が追加されている。</p>\n<p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>",
       "apiFunctions": [
-        "lblTest"
+        "lblTest",
+        "pairwisePropTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/tableTests.ts"
+        "src/htest/tableTests.ts",
+        "src/htest/pairwise.ts"
       ]
     },
     {
@@ -3579,14 +3581,16 @@
       "noteJa": "<p>二項比率の正確な両側信頼区間 (Clopper–Pearson) の原著。src/htest/binomTest.ts と binomial confidence interval API の exact 経路の根拠。</p>",
       "apiFunctions": [
         "binomCI",
-        "binomTest"
+        "binomTest",
+        "poissonTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/htest/binomCI.ts",
-        "src/htest/binomTest.ts"
+        "src/htest/binomTest.ts",
+        "src/htest/poissonTest.ts"
       ]
     },
     {
@@ -7006,6 +7010,43 @@
       "sourceFiles": [
         "src/timeseries/forecastSimple.ts",
         "src/timeseries/holtWinters.ts"
+      ]
+    },
+    {
+      "id": "garwood1936",
+      "citationKey": "garwood1936",
+      "type": "article",
+      "title": "Fiducial Limits for the Poisson Distribution",
+      "authors": [
+        "Garwood F"
+      ],
+      "year": 1936,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 28,
+        "issue": "3-4",
+        "pages": "437-442"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/28.3-4.437"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/28.3-4.437",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/28.3-4.437"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Poisson 分布の率パラメータに対する正確な fiducial/confidence limits を導いた論文。src/htest/poissonTest.ts の一標本 Poisson 率の正確信頼区間に直接対応する。</p>",
+      "apiFunctions": [
+        "poissonTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/poissonTest.ts"
       ]
     },
     {
@@ -15716,6 +15757,44 @@
       ],
       "sourceFiles": [
         "src/models/gee.ts"
+      ]
+    },
+    {
+      "id": "przyborowski_wilenski1940",
+      "citationKey": "przyborowski_wilenski1940",
+      "type": "article",
+      "title": "Homogeneity of Results in Testing Samples from Poisson Series: With an Application to Testing Clover Seed for Dodder",
+      "authors": [
+        "Przyborowski J",
+        "Wilenski H"
+      ],
+      "year": 1940,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 31,
+        "issue": "3-4",
+        "pages": "313-323"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/31.3-4.313"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/31.3-4.313",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/31.3-4.313"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二つの Poisson 系列の均質性検定を扱う原著。二標本の合計イベント数に条件付けると二項分布に帰着する正確検定の理論的背景であり、src/htest/poissonTest.ts の二標本 Poisson 率比較に対応する。</p>",
+      "apiFunctions": [
+        "poissonTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/poissonTest.ts"
       ]
     },
     {
