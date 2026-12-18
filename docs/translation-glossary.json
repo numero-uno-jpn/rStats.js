@@ -8425,6 +8425,129 @@
         "ptBR": "estatística de Brunner-Munzel"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "sampleProportion",
+      "concept": "sample proportion",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "p",
+        "translationKey": "p",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+      },
+      "definition": "The observed proportion of successes in a sample, calculated as the number of successes divided by the number of trials.",
+      "context": "The one-sample proportion test reports this estimate under the name p; multi-sample proportion tests report one observed proportion for each group.",
+      "translations": {
+        "en": "p",
+        "ja": "p",
+        "fr": "p",
+        "de": "p",
+        "es": "p",
+        "zhHans": "p",
+        "ko": "p",
+        "ptBR": "p"
+      },
+      "note": "This is an observed sample-proportion estimate, not the p-value and not the hypothesized population proportion supplied as an option.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "prop {n}",
+            "translationKey": "prop {n}",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "prop {n}",
+            "ja": "比率 {n}",
+            "fr": "proportion {n}",
+            "de": "Anteil {n}",
+            "es": "proporción {n}",
+            "zhHans": "比例 {n}",
+            "ko": "비율 {n}",
+            "ptBR": "proporção {n}"
+          },
+          "context": "Pattern used for the estimate name of each group in a multi-sample proportion test; {n} is the original 1-based group index, not a sample size."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "prop 1",
+            "translationKey": "prop 1",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "prop 1",
+            "ja": "比率 1",
+            "fr": "proportion 1",
+            "de": "Anteil 1",
+            "es": "proporción 1",
+            "zhHans": "比例 1",
+            "ko": "비율 1",
+            "ptBR": "proporção 1"
+          },
+          "context": "Exact estimate-name key for the observed proportion in group 1 of a multi-sample proportion test."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "prop 2",
+            "translationKey": "prop 2",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "prop 2",
+            "ja": "比率 2",
+            "fr": "proportion 2",
+            "de": "Anteil 2",
+            "es": "proporción 2",
+            "zhHans": "比例 2",
+            "ko": "비율 2",
+            "ptBR": "proporção 2"
+          },
+          "context": "Exact estimate-name key for the observed proportion in group 2 of a multi-sample proportion test."
+        }
+      ]
     }
   ],
   "languagePolicy": {
