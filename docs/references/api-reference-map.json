@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 499,
-    "needsMethodReview": 393,
+    "linked": 514,
+    "needsMethodReview": 378,
     "notStatisticalMethod": 31
   },
   "entries": [
@@ -249,9 +249,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/quantile.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hyndman_fan1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hyndman–Fan sample quantile definitions, types 1–9; R-compatible type numbering and interpolation"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/quantile.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.iqr",
@@ -259,9 +267,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/iqr.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hyndman_fan1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "IQR as the difference of the 0.75 and 0.25 sample quantiles under the selected Hyndman–Fan type"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/quantile.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.fivenum",
@@ -269,9 +285,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/fivenum.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "tukey1977_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey's five-number summary and hinge definitions"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/quantile.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.rank",
@@ -1730,9 +1754,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/boxplot-stats.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "tukey1977_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey hinges and the 1.5-hinge-spread boxplot whisker/outlier rule; not the notch interval"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/boxplotStats.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.bw-nrd",
@@ -1740,9 +1772,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/bw-nrd.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wand_jones1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Normal-reference bandwidth selection; the implementation's 1.06 Scott-variation rule is identified in its source documentation"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/density.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.bw-nrd0",
@@ -1750,9 +1790,22 @@
       "area": "descriptive",
       "spec": "functions/descriptive/bw-nrd0.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "silverman1986_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Silverman's 0.9 normal-reference bandwidth rule used by bw.nrd0"
+        },
+        {
+          "id": "wand_jones1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Normal-reference bandwidth selection for kernel density estimation"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/density.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.complete-cases",
@@ -1800,9 +1853,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/cusum.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "page1954_cusum",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tabular cumulative-sum control chart and decision interval"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qcc.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.cut",
@@ -1830,9 +1891,22 @@
       "area": "descriptive",
       "spec": "functions/descriptive/density.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "silverman1986_book",
+          "role": "theoretical-background",
+          "appliesTo": "Kernel density estimation, kernel choice and normal-reference bandwidth selection"
+        },
+        {
+          "id": "wand_jones1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Kernel smoothing and bandwidth-selection theory; scope limited to the implemented kernels and normal-reference rules"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/density.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.ecdf",
@@ -1850,9 +1924,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/ewma-smooth.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "roberts1959",
+          "role": "theoretical-background",
+          "appliesTo": "Exponentially weighted moving-average recursion; the paper's control-chart limits are not claimed for this smoothing-only API"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qcc.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.ewma",
@@ -1860,9 +1942,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/ewma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "roberts1959",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Geometrically weighted moving-average control chart and its control-limit construction"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qcc.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.find-interval",
@@ -1900,9 +1990,27 @@
       "area": "descriptive",
       "spec": "functions/descriptive/hist.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sturges1926",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sturges rule for the default histogram class count"
+        },
+        {
+          "id": "scott1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Scott normal-reference histogram bin-width rule"
+        },
+        {
+          "id": "freedman_diaconis1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Freedman–Diaconis IQR-based histogram bin-width rule"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/hist.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.kurtosis",
@@ -1910,9 +2018,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/kurtosis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "joanes_gill1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "The package's selectable sample-kurtosis estimators and their finite-sample conventions"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.lowess",
@@ -1920,9 +2036,22 @@
       "area": "descriptive",
       "spec": "functions/descriptive/lowess.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cleveland1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Robust locally weighted regression and scatterplot smoothing method"
+        },
+        {
+          "id": "cleveland1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "LOWESS program and computational procedure used by the implementation"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/lowess.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.mad",
@@ -2100,9 +2229,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/qcc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shewhart1931_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Shewhart control-chart framework and classical control limits; does not cover CUSUM/EWMA or later special rules"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qcc.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.qqline",
@@ -2150,9 +2287,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/skewness.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "joanes_gill1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "The package's selectable sample-skewness estimators and their finite-sample conventions"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.split",
