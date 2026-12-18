@@ -1035,7 +1035,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "An observed test statistic compared with an F reference distribution under the null hypothesis. In standard ANOVA and regression tests it is a ratio of mean squares, with numerator and denominator degrees of freedom.",
+      "definition": "An observed statistic evaluated against an F reference distribution under the null hypothesis, with specified numerator and denominator degrees of freedom. In classical ANOVA and ordinary linear-model tests it is a ratio of mean squares; in generalized linear-model analysis it may instead be a dispersion-scaled deviance difference per numerator degree of freedom.",
       "translations": {
         "en": "F statistic",
         "ja": "F 統計量",
@@ -1047,7 +1047,7 @@
         "ptBR": "estatística F"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in ANOVA and regression tests; the exact numerator and denominator quantities depend on the test."
+      "context": "Reported for overall linear-model tests and ANOVA/model-term comparisons. Interpret its construction from the producing procedure: an F reference distribution alone does not imply that the numerator and denominator are classical sums of squares."
     },
     {
       "id": "deviance",
