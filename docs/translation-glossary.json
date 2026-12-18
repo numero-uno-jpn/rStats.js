@@ -9468,6 +9468,39 @@
       "note": "The `betareg` implementation computes Corr_w²(η, g(y)), where g is the selected mean link and the correlation uses the observation weights. Do not assume that every statistic called pseudo R-squared uses this formula.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "context": "The `pseudoRSquared` field of `BetaregResult` and `BetaregSummaryResult`. In `src/models/betareg.ts`, g(y) is computed with the selected mean link and the reported value is the squared weighted correlation of that transformed response with the mean-model linear predictor."
+    },
+    {
+      "id": "adjRSquared",
+      "concept": "adjusted R-squared",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "adjRSquared",
+        "displayText": "adjusted R-squared",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The linear-model coefficient of determination adjusted for the number of estimated model parameters. In `LmResult`, it is 1 − (1 − R²) × (n − d) / dfResidual, where n is the number of rows with nonzero weight, d is 1 when the model has an intercept and 0 otherwise, and dfResidual = n − rank. The unadjusted R² is based on the model's weighted or unweighted sums of squares as appropriate.",
+      "translations": {
+        "en": "adjusted R-squared",
+        "ja": "自由度調整済み決定係数",
+        "fr": "R² ajusté",
+        "de": "adjustiertes R-Quadrat",
+        "es": "R cuadrado ajustado",
+        "zhHans": "调整 R²",
+        "ko": "수정된 R²",
+        "ptBR": "R² ajustado"
+      },
+      "note": "This adjusts the ordinary model R² for model rank/residual degrees of freedom; it is distinct from pseudo-R-squared measures, which have model-specific definitions.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `adjRSquared` field returned by `lm()` and its formula interface. The implementation uses the intercept indicator and residual degrees of freedom; with an intercept-only model it returns 0, as in R."
     }
   ],
   "languagePolicy": {
