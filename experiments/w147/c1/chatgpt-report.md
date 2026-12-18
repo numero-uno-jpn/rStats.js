@@ -123,3 +123,64 @@
 - 判断に迷ったもの: ありません。説明は既存の関数説明と型・options 定義に基づきました。
 - モデル ID: GPT-6。
 - クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の API 説明・型・options 定義のみを根拠にしました。
+
+
+## 区切り 8: linalg (check-3 後)
+
+- 対象: `missing-descriptions.json` の linalg 14 件。
+- 変更: `src/linalg/ops.ts`、`solve.ts`、`kappa.ts`、`qr.ts` の TSDoc のみ。
+- 内容: データフレームの行・列結合オーバーロード、`outer` の options オーバーロード、行列式、一般化逆行列、QR 分解の fitted values・R・solve・X に関する引数と options プロパティを説明しました。
+- 自己チェック: 一覧の 14 件すべてに対応する説明を追加。関数本体は変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。既存の `@param options` の記述と型の既定値を保ち、型のプロパティに説明を加えました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の型・関数説明のみを根拠にしました。
+
+## 区切り 9: causal (check-3 後)
+
+- 対象: `missing-descriptions.json` の causal 12 件。
+- 変更: `src/causal/balance.ts`、`match.ts`、`weightit.ts` の TSDoc のみ。
+- 内容: マッチング結果、処置指標、スコア、共変量列、重み付け設定、トリミング対象と設定、重みの要約対象を説明しました。オーバーロード間で共通する説明は共有 TSDoc に記載しました。
+- 自己チェック: 一覧の 12 件すべてに対応する説明を追加。関数本体は変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。既存の関数説明と型の範囲に限定しました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の型・関数説明のみを根拠にしました。
+
+## 区切り 10: io (check-3 後)
+
+- 対象: `missing-descriptions.json` の io 12 件。
+- 変更: `src/io/haven.ts`、`delim.ts`、`readxl.ts` の TSDoc のみ。
+- 内容: labelled columns の因子化、CSV・区切りテキスト・Stata・SPSS・SAS・Excel ファイルの読み込みオプションを説明しました。
+- 自己チェック: 一覧の 12 件すべてに `@param options` を追加。関数本体は変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。説明は各オプション型と関数の既存説明に基づきました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の型・関数説明のみを根拠にしました。
+
+## 区切り 11: multivariate (check-3 後)
+
+- 対象: `missing-descriptions.json` の multivariate 11 件。
+- 変更: `src/multivariate/ckmeans.ts`、`classIntervals.ts`、`naiveBayes.ts` の TSDoc のみ。
+- 内容: 1 次元 k-means と階級区分のオプション、naive Bayes の学習・予測オーバーロードの入力、行列入力の予測変数名を説明しました。
+- 自己チェック: 一覧の 11 件すべてに対応する説明を追加。関数本体は変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。行列入力の `names` は列と予測変数の対応を示すものとして説明しました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の型・関数説明のみを根拠にしました。
+
+## 区切り 12: format (check-3 後)
+
+- 対象: `missing-descriptions.json` の format 11 件。
+- 変更: `src/format/index.ts`、`src/format/report.ts` の TSDoc のみ。
+- 内容: readable output の対象、表示形式・locale・精度などの設定、APA 形式レポートの対象と設定を説明しました。`FormatOptions.backtransf` は `exponentiate` の deprecated alias であることと対応値を明記しました。
+- 自己チェック: 一覧の 11 件すべてに対応する説明を追加。関数本体は変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。deprecated alias の意味は既存の型コメントと整合させました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の型・関数説明のみを根拠にしました。
+
+## 区切り 13: regression (check-3 後)
+
+- 対象: `missing-descriptions.json` の regression 2 件。
+- 変更: `src/models/rlm.ts` の `rlmSummary` と `rlmVcov` の TSDoc のみ。
+- 内容: 現在は空オブジェクトのみを受け付ける予約 options 引数であることを説明しました。
+- 自己チェック: 一覧の 2 件に説明を追加。関数本体は変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。型 `Record<string, never>` に従い、未実装の設定項目を推測していません。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の型・関数説明のみを根拠にしました。
