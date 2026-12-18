@@ -5092,13 +5092,12 @@
   "onewayTest(0)#@param g": {
     "hash": "0124abd284f7",
     "en": "Group labels, parallel to `x` (or the options, when `x` is an array of samples).",
-    "ja": "`x` と対応する群のラベルです (`x` が標本の配列の場合は、そのかわりにオプションを渡します)。\n\n式を使う形式もあります: `onewayTest(\"y ~ A + B\", data, options)` (次のオーバーロード)。",
-    "stale": true
+    "ja": "`x` と同じ順序の群ラベルです (`x` が標本の配列の場合は、2 番目の位置にオプションを指定します)。"
   },
   "onewayTest(0)#@param options": {
     "hash": "4da0bcf23bdd",
     "en": "See {@link OnewayTestOptions}.\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload).",
-    "ja": ""
+    "ja": "{@link OnewayTestOptions} を参照してください。"
   },
   "onewayTest(0)#@param x": {
     "hash": "5a4ba65f024a",
