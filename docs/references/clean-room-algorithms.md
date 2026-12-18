@@ -171,6 +171,15 @@ The following references were identified directly in rStats.js source comments a
 | Exact Wilcoxon signed-rank distribution | Wilcoxon (1945), `wilcoxon1945`; Pratt (1959), `pratt1959` | [src/distributions/signrank.ts](../../src/distributions/signrank.ts) |
 | Birthday coincidence probabilities | Feller (1968), `feller1968_book`; Diaconis & Mosteller (1989), `diaconis_mosteller1989` | [src/distributions/birthday.ts](../../src/distributions/birthday.ts) |
 | Wishart random matrix generation (Bartlett decomposition) | Wishart (1928), `wishart1928`; Mardia, Kent & Bibby (1979), `mardia_kent_bibby1979_book`; Muirhead (1982), `muirhead1982_book` | [src/random/wishart.ts](../../src/random/wishart.ts) |
+| Sample quantiles (types 1–9) | Hyndman & Fan (1996), `hyndman_fan1996` | [src/descriptive/quantile.ts](../../src/descriptive/quantile.ts) |
+| Sample skewness and kurtosis estimators | Joanes & Gill (1998), `joanes_gill1998` | [src/descriptive/moments.ts](../../src/descriptive/moments.ts) |
+| Histogram class-count and bin-width rules | Sturges (1926), `sturges1926`; Scott (1979), `scott1979`; Freedman & Diaconis (1981), `freedman_diaconis1981` | [src/descriptive/hist.ts](../../src/descriptive/hist.ts) |
+| Robust locally weighted regression (LOWESS) | Cleveland (1979), `cleveland1979`; Cleveland (1981), `cleveland1981` | [src/descriptive/lowess.ts](../../src/descriptive/lowess.ts) |
+| Kernel density estimation and normal-reference bandwidths | Silverman (1986), `silverman1986_book`; Wand & Jones (1995), `wand_jones1995_book` | [src/descriptive/density.ts](../../src/descriptive/density.ts) |
+| Tukey five-number summary and boxplot hinges / fences | Tukey (1977), `tukey1977_book` | [src/descriptive/quantile.ts](../../src/descriptive/quantile.ts), [src/descriptive/boxplotStats.ts](../../src/descriptive/boxplotStats.ts) |
+| Shewhart control charts | Shewhart (1931), `shewhart1931_book` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
+| Tabular cumulative-sum control chart (CUSUM) | Page (1954), `page1954_cusum` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
+| Exponentially weighted moving-average control chart (EWMA) | Roberts (1959), `roberts1959` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
 
 ## Additional algorithm citations already visible in source comments
 
