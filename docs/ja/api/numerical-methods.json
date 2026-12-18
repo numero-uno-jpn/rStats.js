@@ -215,9 +215,9 @@
     "ja": "反復の最大回数です。既定は `100` です。"
   },
   "NlmOptions.ndigit#summary": {
-    "hash": "1fe9243bc0c4",
-    "en": "The number of significant digits of f. Default `12`.",
-    "ja": "f の有効数字の桁数です。既定は `12` です。"
+    "hash": "205b26aca8b6",
+    "en": "The number of significant digits of f, an integer (a fraction is truncated toward 0, as R): a negative value means\n15 (the digits of a double), 0 is an error (\"minimization function has no good digits in nlm\"). Default `12`.",
+    "ja": "f の有効数字の桁数で、整数です (小数は R と同じく 0 の方向に切り捨てます)。負の値は 15 (倍精度の桁数) を意味し、0 はエラーです (\"minimization function has no good digits in nlm\")。既定は `12` です。"
   },
   "NlmOptions.stepmax#summary": {
     "hash": "1839dbded1d2",
