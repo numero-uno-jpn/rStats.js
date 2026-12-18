@@ -7391,6 +7391,7 @@ references:
     year: 1947
     title: "Multivariate Quality Control, Illustrated by the Air Testing of Sample Bombsights"
     booktitle: "Techniques of Statistical Analysis"
+    editors: [Eisenhart C, Hastay MW, Wallis WA]
     publisher: "McGraw-Hill"
     pages: "111-184"
     note_ja: |
