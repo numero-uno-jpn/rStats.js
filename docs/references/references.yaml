@@ -4974,3 +4974,32 @@ references:
       Full text: "https://www.bmj.com/content/315/7109/629.long"
     note_ja: |
       <p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metabias.ts の回帰型出版バイアス検定の根拠。</p>
+
+  aalen_johansen1978:
+    type: article
+    authors: [Aalen OO, Johansen S]
+    year: 1978
+    title: "An Empirical Transition Matrix for Non-Homogeneous Markov Chains Based on Censored Observations"
+    journal: "Scandinavian Journal of Statistics"
+    volume: 5
+    issue: 3
+    pages: "141-150"
+    links:
+      JSTOR: "https://www.jstor.org/stable/4615704"
+      Journal issue: "https://www.jstor.org/stable/i412608"
+    note_ja: |
+      <p>打ち切り観測を含む非一様 Markov 過程の遷移行列推定量を導入した論文。src/models/competingRisks.ts の Aalen–Johansen 累積発生率推定量の根拠。</p>
+
+  kalbfleisch_prentice1980_book:
+    type: book
+    authors: [Kalbfleisch JD, Prentice RL]
+    year: 1980
+    title: "The Statistical Analysis of Failure Time Data"
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Mathematical Statistics"
+    isbn: "978-0-471-05519-8"
+    links:
+      Google Books: "https://books.google.com/books?id=rNpQAAAAMAAJ"
+      Library catalogue: "https://www.vgls.vic.gov.au/client/en_AU/vgls/search/detailnonmodal?d=ent%3A%2F%2FSD_ILS%2F0%2FSD_ILS%3A231604~~0"
+    note_ja: |
+      <p>競合リスク、累積発生率、打ち切り生存データと比例ハザードモデルの基礎を扱う初版教科書。src/models/competingRisks.ts の競合リスク理論の出典。2002 年第2版とは別レコード。</p>
