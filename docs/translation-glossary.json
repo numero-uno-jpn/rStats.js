@@ -159,7 +159,7 @@
         "key": "confInt",
         "displayText": "confidence interval"
       },
-      "definition": "An interval estimate",
+      "definition": "An interval estimate for an unknown population parameter, calculated from sample data by a specified interval procedure. Its repeated-sampling coverage is described by the associated confidence level; the realized interval either contains the fixed parameter or it does not.",
       "translations": {
         "en": "confidence interval",
         "ja": "信頼区間",
@@ -171,7 +171,7 @@
         "ptBR": "intervalo de confiança"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed with an estimate to express a range of parameter values compatible with the data at the stated confidence level."
+      "context": "Displayed with a point estimate and confidence level. The interpretation depends on the interval procedure and its assumptions."
     },
     {
       "id": "confLevel",
@@ -181,7 +181,7 @@
         "key": "confLevel",
         "displayText": "confidence level"
       },
-      "definition": "The confidence level associated with an interval",
+      "definition": "The nominal long-run coverage probability targeted by a confidence-interval procedure under its assumptions.",
       "translations": {
         "en": "confidence level",
         "ja": "信頼水準",
@@ -193,7 +193,7 @@
         "ptBR": "nível de confiança"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed with a confidence interval; it is the procedure's nominal coverage level, not the probability that a fixed parameter lies in the realized interval."
+      "context": "Displayed with a confidence interval; it is the procedure's repeated-sampling coverage target, not the probability that a fixed parameter lies in the realized interval."
     },
     {
       "id": "lower",
@@ -294,7 +294,7 @@
         "key": "se",
         "displayText": "standard error"
       },
-      "definition": "Standard error of an estimate",
+      "definition": "The standard deviation of an estimator's sampling distribution, or its estimate, quantifying the sampling uncertainty of the estimate under the specified model or procedure.",
       "translations": {
         "en": "standard error",
         "ja": "標準誤差",
@@ -306,7 +306,7 @@
         "ptBR": "erro padrão"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed beside an estimate as its standard error, quantifying sampling uncertainty under the fitted procedure."
+      "context": "Displayed beside an estimate as its standard error. It describes uncertainty in the estimator, not the dispersion of individual observations."
     },
     {
       "id": "sd",
@@ -316,7 +316,7 @@
         "key": "sd",
         "displayText": "standard deviation"
       },
-      "definition": "Standard deviation",
+      "definition": "The nonnegative square root of a variance, measuring dispersion on the same scale as the underlying observations or model quantity.",
       "translations": {
         "en": "standard deviation",
         "ja": "標準偏差",
@@ -328,7 +328,7 @@
         "ptBR": "desvio padrão"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed as the standard deviation of observations or a model quantity; unlike standard error, it describes dispersion rather than estimate uncertainty.",
+      "context": "Displayed as the standard deviation of observations or a model quantity; unlike standard error, it describes dispersion rather than uncertainty in an estimate.",
       "sourceVariants": [
         {
           "source": {
@@ -728,7 +728,7 @@
         "key": "sigma",
         "displayText": "residual standard error"
       },
-      "definition": "Residual standard error in a fitted model",
+      "definition": "An estimate of the residual standard deviation in a fitted regression model. In ordinary least squares it is the square root of residual sum of squares divided by residual degrees of freedom.",
       "translations": {
         "en": "residual standard error",
         "ja": "残差の標準誤差",
@@ -740,7 +740,7 @@
         "ptBR": "erro padrão residual"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in regression summaries as the residual standard error, an estimate of residual scale."
+      "context": "Displayed in regression summaries as residual standard error; weighted and specialized model families may define the residual scale using their corresponding fitting quantities."
     },
     {
       "id": "rSquared",
@@ -1741,8 +1741,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The ratio of the odds of an event between two groups or conditions.",
-      "context": "Binary-outcome and contingency-table analyses.",
+      "definition": "The odds in one group or condition divided by the odds in another, where the odds of an event are p/(1 − p).",
+      "context": "Binary-outcome and contingency-table analyses. The numerator and denominator groups are determined by the table layout or contrast ordering.",
       "translations": {
         "en": "odds ratio",
         "ja": "オッズ比",
@@ -1753,7 +1753,7 @@
         "ko": "오즈비",
         "ptBR": "razão de chances"
       },
-      "note": "Keep distinct from a risk ratio or rate ratio.",
+      "note": "Keep distinct from a risk ratio or rate ratio. Reversing the group order takes the reciprocal.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -1911,8 +1911,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The number of events relative to an exposure or observation-time denominator.",
-      "context": "Rate and incidence analyses.",
+      "definition": "The number of observed events divided by the corresponding exposure amount or observation-time base.",
+      "context": "Rate and incidence analyses, including one-sample Poisson inference. The exposure denominator and its unit are specific to the analysis.",
       "translations": {
         "en": "event rate",
         "ja": "事象の率",
@@ -1923,7 +1923,7 @@
         "ko": "사건율",
         "ptBR": "taxa de eventos"
       },
-      "note": "The denominator and time unit depend on the analysis; do not assume person-years.",
+      "note": "An event rate is not an event probability; do not assume the exposure unit is person-years.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -1945,8 +1945,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The ratio of two event rates.",
-      "context": "Rate and incidence comparisons.",
+      "definition": "The event rate in the first group divided by the event rate in the second group, with each rate calculated using that group's event count and exposure amount.",
+      "context": "Two-sample Poisson rate comparisons; in `poissonTest`, the estimate is (x1/T1)/(x2/T2).",
       "translations": {
         "en": "rate ratio",
         "ja": "率の比",
@@ -1957,7 +1957,7 @@
         "ko": "율비",
         "ptBR": "razão de taxas"
       },
-      "note": "Keep distinct from an odds ratio and a risk ratio.",
+      "note": "The group order determines the numerator and denominator; reversing the groups takes the reciprocal. Keep distinct from an odds ratio and a risk ratio.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
