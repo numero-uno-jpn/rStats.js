@@ -4689,8 +4689,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of symmetry of the off-diagonal counts in a square table, commonly used for marginal homogeneity of paired categorical outcomes; a continuity-corrected approximation is also available.",
-      "context": "Paired classifications or matched observations in a square contingency table.",
+      "definition": "McNemar's asymptotic chi-squared test of symmetry in a square contingency table. Its statistic is the sum over unordered category pairs i < j of (nᵢⱼ − nⱼᵢ)² / (nᵢⱼ + nⱼᵢ), with r(r − 1)/2 degrees of freedom. For a 2 × 2 table this reduces to the discordant-pair comparison; the continuity-corrected numerator uses max(0, |b − c| − 1) instead of |b − c|.",
+      "context": "The `mcnemarTest()` result for a square table or two paired categorical samples. The null is symmetry of the off-diagonal cell counts. In a 2 × 2 table this is the usual test of marginal homogeneity for paired binary outcomes; for more categories it tests the stronger full symmetry condition.",
       "translations": {
         "en": "McNemar's Chi-squared test",
         "ja": "McNemar のカイ二乗検定",
@@ -4732,7 +4732,8 @@
           },
           "context": "McNemar's paired-categorical test using the continuity-corrected chi-squared approximation."
         }
-      ]
+      ],
+      "note": "The continuity correction is applied only to 2 × 2 tables and defaults to true, except that a perfectly symmetric 2 × 2 table is left at statistic 0. The p-value uses an upper-tail chi-squared reference distribution; this implementation does not provide an exact binomial version."
     },
     {
       "id": "cochranQTest",
