@@ -1753,6 +1753,72 @@
       "context": "Displayed in descriptive and categorical summaries as the number of observations in each value/category."
     },
     {
+      "id": "randomEffectsConditionalModes",
+      "concept": "conditional modes of random effects",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "ranef",
+        "displayText": "random effects",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The group-level conditional modes of the random effects in a fitted mixed model (often used as empirical Bayes/BLUP-style estimates), reported for each grouping factor and level.",
+      "translations": {
+        "en": "frequency",
+        "ja": "度数",
+        "fr": "effectif",
+        "de": "Häufigkeit",
+        "es": "frecuencia",
+        "zhHans": "频数",
+        "ko": "도수",
+        "ptBR": "frequência"
+      },
+      "note": "These are estimated group-level random effects, not the variance/correlation parameters returned by `VarCorr`.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `ranef` property of linear and generalized linear mixed-model results; corresponds to the conditional modes returned by `ranef()`."
+    },
+    {
+      "id": "randomEffectsVarianceComponents",
+      "concept": "random-effects variance components",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "varCorr",
+        "displayText": "random effects",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The variance and correlation parameters for each random-effects term in a fitted mixed model, typically including standard deviations and a correlation matrix.",
+      "translations": {
+        "en": "frequency",
+        "ja": "度数",
+        "fr": "effectif",
+        "de": "Häufigkeit",
+        "es": "frecuencia",
+        "zhHans": "频数",
+        "ko": "도수",
+        "ptBR": "frequência"
+      },
+      "note": "This is the covariance structure of the random effects, not the group-level conditional estimates returned by `ranef`.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `varCorr` property of linear and generalized linear mixed-model results; corresponds to the variance-covariance information returned by `VarCorr()`."
+    },
+    {
       "id": "spectralFrequency",
       "concept": "spectral frequency",
       "source": {
