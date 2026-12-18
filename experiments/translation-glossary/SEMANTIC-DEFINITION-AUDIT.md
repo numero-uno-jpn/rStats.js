@@ -569,3 +569,40 @@ For multiple mixed-model fits, `compareModels()` first checks that the fits use 
 For a nested pair, the reported statistic is `2 * max(0, logLik_large - logLik_small)`, the degrees of freedom are the difference in parameter counts, and the p-value is the upper tail of the chi-squared distribution. A zero df difference yields no p-value. This is distinct from the one-fit `lmerAnova()` path, which tests each fixed-effect term jointly using Satterthwaite denominator df and an F reference; `glmerAnova()`'s one-fit path reports sequential Wald sums of squares without p-values because the statistics need not follow an F distribution.
 
 Updated the `analysisOfVariance` English definition/context to describe the model API as a family of procedures and explicitly avoid implying that every ANOVA-labelled table is a classical variance partition. No locale values or runtime source changed.
+
+## Regression residuals and influence diagnostics
+
+**Glossary entry:** `residuals`  
+**Sources:** `src/models/lm.ts`, `src/models/glm.ts`, `src/models/lmInfluence.ts`, `src/models/influenceMeasures.ts`, and `src/models/coxphResiduals.ts`
+
+### Residuals are model- and type-specific
+
+The generic phrase “observed minus fitted” is correct for the response residual of an ordinary linear model, but is not a safe definition for every model result or even every residual type returned for a GLM.
+
+- For `lm`, the response residual is (e_i = y_i - \hat y_i). In weighted fitting, the fit's raw residual remains on the response scale; influence diagnostics separately use the weighted residual (r_i = \sqrt{w_i}e_i).
+- For `glmResiduals()`, the default is the **deviance residual**. Each value is the sign of (y_i-\mu_i) times the square root of that observation's deviance contribution; the squared values sum to the model deviance. The other supported types are response ((y_i-\mu_i)), working (the IRLS working residual), and Pearson (the response discrepancy scaled by its model variance and prior weight). These are not interchangeable.
+- Cox-model residuals in `coxphResiduals()` are not simply response-minus-fitted quantities: score residuals are observation-level contributions to the fitted score vector, while DFBETA and DFBETAS are coefficient-influence quantities derived from score residuals and the model-based covariance.
+
+The glossary definition and context were revised to state that residuals are model-defined discrepancies and that the producer and residual type determine their meaning. No locale strings were changed.
+
+### Leverage and linear-model influence measures
+
+For an `lm` fit, leverage (h_i) is the diagonal of the hat matrix, computed from the fitted weighted design's QR decomposition. It measures the observation's geometric extremeness in the predictor/design space; it is not a measure of response outlyingness by itself. A row with leverage 1 completely determines a coefficient direction in the fitted design and makes several deletion diagnostics undefined.
+
+The implementation's diagnostics use weighted residuals (r_i=\sqrt{w_i}e_i), model-matrix rank (p), residual degrees of freedom (d), and residual standard error (s):
+
+- Internally standardized residual: (r_i/[s\sqrt{1-h_i}]).
+- Externally studentized residual: the same numerator divided by \(s_{(i)}\sqrt{1-h_i}\), where (s_{(i)}) is the residual standard error after deleting observation (i).
+- Cook's distance: the squared internally standardized residual multiplied by (h_i/[(1-h_i)p]). It summarizes the joint change in the fitted coefficient vector under deletion; it is not a p-value or a direct probability that a point is an outlier.
+- DFBETA is the coefficient change on deleting one observation; DFBETAS scales that change by its standard error from the deleted fit. DFFITS scales the change in the fitted value at the deleted observation. COVRATIO is the ratio of determinants of coefficient covariance matrices without and with the observation.
+
+The `influence.measures()`-style `isInfluential` flags are implementation-specific screening rules (including fixed cutoffs and sample/rank-dependent thresholds), not formal hypothesis tests or universal definitions of influence. Their thresholds are recorded in the source interface and should not be generalized into the glossary's definition of “influential.”
+
+### GLM diagnostics require a separate interpretation
+
+GLM leverages are the diagonal of the hat matrix from the **last iteratively reweighted least-squares step**, not the ordinary unweighted linear-model hat matrix. The GLM influence implementation likewise derives deletion diagnostics from that last weighted least-squares step. Its DFBETA is explicitly a one-step approximate coefficient change, not necessarily the result of fully refitting the GLM after deleting the row.
+
+The GLM influence implementation distinguishes its weighted working residuals from the Pearson residual used by the GLM externally studentized-residual calculation. For binomial and Poisson families with fixed dispersion 1, the leave-one-out scale used by DFBETAS, DFFITS, and the GLM studentized residual is fixed at 1. This is a specific family/dispersion convention, not a general property of all GLMs.
+
+No separate glossary concepts were added for leverage, Cook's distance, DFBETA, DFFITS, or COVRATIO: the currently selected label inventory does not establish those as independent shared result labels. Their semantics are recorded here to guide interpretation of the model APIs without expanding the glossary beyond its source-key basis.
+
