@@ -128,7 +128,7 @@
                 "type": "string-scalar-or-vector",
                 "required": false,
                 "tsType": "readonly string[] | string",
-                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables. emmeans' `\"each\"` and `\"all\"`\nare not supported (an error).",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -893,6 +893,40 @@
         ]
       },
       {
+        "id": "valueBase",
+        "type": "typescript-type",
+        "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
+        "description": "(pending)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "simpleParts",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",
@@ -1143,6 +1177,7 @@
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansSimpleEach.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",

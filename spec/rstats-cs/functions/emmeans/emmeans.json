@@ -2275,6 +2275,44 @@
         ]
       },
       {
+        "id": "valueBase",
+        "type": "typescript-type",
+        "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
+        "description": "(pending)",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "simpleParts",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "tsType": "DataUsage",
@@ -3527,6 +3565,8 @@
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
       "test/emmeansLevels146.test.ts",
+      "test/emmeansSimpleEach.test.ts",
+      "test/emtrendsOrdinalModes.test.ts",
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/format.test.ts",

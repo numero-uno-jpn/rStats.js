@@ -760,6 +760,40 @@
         ]
       },
       {
+        "id": "valueBase",
+        "type": "typescript-type",
+        "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
+        "description": "(pending)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "simpleParts",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "(pending)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",

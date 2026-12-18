@@ -189,7 +189,7 @@
                 "type": "string-scalar-or-vector",
                 "required": false,
                 "tsType": "readonly string[] | string",
-                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables. emmeans' `\"each\"` and `\"all\"`\nare not supported (an error).",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -310,7 +310,7 @@
     ]
   },
   "semantics": {
-    "summary": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others.\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
+    "summary": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others (`\"each\"`: every variable in turn).\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
     "details": [
       "The default method is \"eff\" and the default p-value adjustment follows the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec and mean_chg, fdr for eff and del.eff, none otherwise.",
       "Each `by` group of the grid forms its own family of contrasts, so adjustment is applied within groups.",
@@ -919,6 +919,40 @@
         "id": "multVars",
         "type": "string-vector",
         "tsType": "string[]",
+        "description": "(pending)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "valueBase",
+        "type": "typescript-type",
+        "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
+        "description": "(pending)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "simpleParts",
+        "type": "matrix",
+        "tsType": "number[][]",
         "description": "(pending)",
         "required": false,
         "provenance": {
@@ -1710,6 +1744,7 @@
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansSimpleEach.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/guide02.test.ts",

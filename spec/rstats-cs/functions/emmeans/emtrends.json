@@ -617,7 +617,7 @@
           }
         ],
         "tsSignature": "(fit: object, specs: `~${string}` | readonly string[], options: EmtrendsOptions): EmmGrid",
-        "description": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,\nby difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.",
+        "description": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable\n(of the values on the scale of `regrid`, and of an ordinal fit's values in its `mode`, with their delta-method\nstandard errors), by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.",
         "provenance": {
           "arguments": "typescript",
           "description": "tsdoc",
@@ -1854,7 +1854,7 @@
     ]
   },
   "semantics": {
-    "summary": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,\nby difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.\nTrends and their contrasts, with a two-sided formula `\"method ~ specs\"` (R's `emtrends(fit, pairwise ~ A, var)`):\n{@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is\nthe contrasts' default adjustment.\nTrends over the variables named in `specs` (see the first form).",
+    "summary": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable\n(of the values on the scale of `regrid`, and of an ordinal fit's values in its `mode`, with their delta-method\nstandard errors), by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.\nTrends and their contrasts, with a two-sided formula `\"method ~ specs\"` (R's `emtrends(fit, pairwise ~ A, var)`):\n{@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is\nthe contrasts' default adjustment.\nTrends over the variables named in `specs` (see the first form).",
     "details": [
       "The trend of a variable is a difference quotient (f(x + h) − f(x)) / h of the reference-grid predictions; the default h is 0.001 times the range of the variable, and deltaVar must be finite and non-zero when it is given.",
       "The variable may be a monotone function of a numeric variable such as \"log(x)\", and the chain rule is applied; a variable constant in the fit's data needs a non-zero deltaVar, and its trend is NA where its coefficient is not estimable.",
@@ -2541,6 +2541,44 @@
         "id": "multVars",
         "type": "string-vector",
         "tsType": "string[]",
+        "description": "(pending)",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "valueBase",
+        "type": "typescript-type",
+        "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
+        "description": "(pending)",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "simpleParts",
+        "type": "matrix",
+        "tsType": "number[][]",
         "description": "(pending)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
@@ -4164,6 +4202,7 @@
       "test/emmeans123edge.test.ts",
       "test/emmeans124.test.ts",
       "test/emmeans135.test.ts",
+      "test/emtrendsOrdinalModes.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",

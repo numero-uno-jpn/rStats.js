@@ -935,6 +935,8 @@
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
       "test/emmeansLevels146.test.ts",
+      "test/emmeansSimpleEach.test.ts",
+      "test/emtrendsOrdinalModes.test.ts",
       "test/fitState.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/format.test.ts",

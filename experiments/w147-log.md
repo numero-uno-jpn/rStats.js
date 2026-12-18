@@ -211,3 +211,13 @@
   T2 README の節、T3 calls-extra.json (79 関数・82 呼び出し、既定値を明示。lmerAnova・glmerAnova は同じデータの物を共有できず外した)、T4 CHANGELOG の
   Unreleased (0.3.0)。KNOWN_FAILURES に 1.46.0 のメタデータの誤り 9 (metabin・metacont・metainc・metagen・stl・rmaMh・rmaPeto・coxph・survfitCoxph):
   **0.3.0 でメタデータを 1.47.0 から作り直したら外す (Claude)**。往復で rStats.js の抽出の誤り 2 種 (条件つきの既定値・式の既定値) を見つけて直した。
+- **W4 の続き (エージェント) を merge**: contrast・pairs の simple "each" (emmeans の emm_list を data frame にした形、部分ごとの族と調整、一部だけの注は
+  "The following messages apply only to some rows:")、emtrends の順序の確率のモード・尺度のモデルのある clm・regrid ("response" 以外も; 値の差分と
+  ヤコビアン、EmmGrid.valueBase @internal)。R と一致 (probe 12〜15)。D1541 を書き直し、**D1548 (r-bug suspected): 尺度のモデルのある clm で emmeans の
+  emtrends が自分の emmeans の差分商と合わない** (emmeans への報告の候補、送るかはユーザー)。"all" は emmeans の文書にないのでエラーのまま。
+  残り: 交互作用の対比での exclude/include、リストの simple と combine、W4-1〜W4-7。エージェントの全体の試験 (Node 24) 13602 通過。
+  merge の後に spec:ui-metadata・scaffold (契約 12)・spec:validate 通過、api-ja-extract。
+- W9 の外部の読み手 (ChatGPT w9) の答え (b1005d672、experiments/w147/w9/precheck-answer.md、コード・引用なしを確かめた): 19 件 (R057 は送信済み) の
+  推奨は 送る 6 (R046・R050・R052・R059・R077・R070)・直して送る 6 (R047・R054・R055・R060・R061・R078)・送らない 7 (R045・R048・R051・R053・R056・R058・R062)。
+  R-devel の NEWS で R048 (PR#19280 で修正済み) を確かめた。R-devel のイメージを作り直して `report repro` で 19 件を R 4.6.2 と R-devel で流す (答えの
+  「r91108 でも残る」「NaN に変わった」は実行でなくソースを読んだ判断なので)。

@@ -823,6 +823,7 @@
       "test/emmeans123.test.ts",
       "test/emmeans124.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansSimpleEach.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
       "test/fuzz1351-gaps-emm.test.ts",
       "test/resultWarnings134b.test.ts"
