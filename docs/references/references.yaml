@@ -3770,7 +3770,7 @@ references:
       Publisher: "https://epubs.siam.org/doi/book/10.1137/1.9780898719604"
       Netlib: "https://www.netlib.org/lapack/lug/"
     note_ja: |
-      <p>LAPACK の公式ユーザーズガイド第3版。src/linalg/qr.ts の dgeqp3、lu.ts の dgetrf、chol.ts の dpotf2/dpstf2/dpotri、eigen.ts の dsyevr/dgeev、balance.ts の dgebal/dgebak、schur.ts の dgees 系列との対応を確認するための一次資料。</p>
+      <p>LAPACK の公式ユーザーズガイド第3版。LAPACK の LU・Cholesky・QR・固有値計算のアルゴリズムと API を確認するための包括的資料。rStats.js の実装で版を特定できるルーチンは、別レコードの LAPACK 3.12.0 / 3.12.1 ソーススナップショットに分けて示す。なお eigen.ts の固有値計算本体は EISPACK 系であり、LAPACK の dsyevr/dgeev の移植ではない。</p>
 
   eispack1976_book:
     type: book
@@ -4010,45 +4010,12 @@ references:
       Release: "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.1"
       Source tag: "https://github.com/Reference-LAPACK/lapack/tree/v3.12.1"
       dgeqp3: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqp3.f"
-      dpotf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotf2.f"
-      dpstf2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpstf2.f"
-      dpotri: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotri.f"
-      dgetrf: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetrf.f"
-      dgebal: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebal.f"
-      dgebak: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebak.f"
-      dlanv2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlanv2.f"
+      dlaqp2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqp2.f"
+      dlarfg: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarfg.f"
+      dlarf1f: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarf1f.f"
+      dorm2r: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorm2r.f"
     note_ja: |
-      <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.1 の参照実装ソース。qr.ts の dgeqp3、chol.ts の dpotf2/dpstf2/dpotri、lu.ts の dgetrf、balance.ts の dgebal/dgebak、schur.ts の dlanv2 の版を固定して参照する。これはアルゴリズムのソフトウェア上の直接出典であり、理論・誤差解析の文献として LAPACK Users' Guide と区別する。</p>
-
-  linwei1989:
-    type: article
-    authors: [Lin DY, Wei LJ]
-    year: 1989
-    title: "The Robust Inference for the Cox Proportional Hazards Model"
-    journal: "Journal of the American Statistical Association"
-    volume: 84
-    issue: 408
-    pages: "1074-1078"
-    doi: "10.1080/01621459.1989.10478874"
-    links:
-      DOI: "https://doi.org/10.1080/01621459.1989.10478874"
-    note_ja: |
-      <p>モデル誤指定を許す Cox 比例ハザードモデルのロバスト共分散推定量と推論の原著。src/models/coxph.ts の cluster / robust sandwich variance の根拠。</p>
-
-  therneau_gramsch_pankratz2003:
-    type: article
-    authors: [Therneau TM, Grambsch PM, Pankratz VS]
-    year: 2003
-    title: "Penalized Survival Models and Frailty"
-    journal: "Journal of Computational and Graphical Statistics"
-    volume: 12
-    issue: 1
-    pages: "156-175"
-    doi: "10.1198/1061860031365"
-    links:
-      DOI: "https://doi.org/10.1198/1061860031365"
-    note_ja: |
-      <p>Cox モデルにおける penalized likelihood と gamma / Gaussian frailty の計算方法を扱う論文。src/models/coxme.ts の Gaussian frailty、penalized partial likelihood と Laplace 近似の背景資料。</p>
+      <p>src/linalg/qr.ts が lapack:true の分岐で明記する LAPACK 3.12.1 の列ピボット QR 参照実装。dgeqp3/dlaqp2/dlarfg/dlarf1f/dorm2r の版を固定して参照する。Cholesky、balancing、Schur、solve の各実装は LAPACK 3.12.0 と明記されているため、別レコードに分けた。</p>
 
   lapack3120_source:
     type: webpage
