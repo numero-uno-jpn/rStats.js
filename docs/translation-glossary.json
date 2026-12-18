@@ -4032,8 +4032,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of the sphericity assumption for within-subject contrasts in repeated-measures analysis.",
-      "context": "Repeated-measures analysis of variance.",
+      "definition": "A test of the sphericity assumption for within-subject contrasts in repeated-measures analysis; its null hypothesis is that the contrast variances are equal.",
+      "context": "Repeated-measures analysis of variance. A small p-value is evidence against the sphericity assumption.",
       "translations": {
         "en": "Mauchly's test of sphericity",
         "ja": "球面性の Mauchly 検定",
@@ -4383,8 +4383,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A goodness-of-fit test for normality that gives weight to discrepancies in the distribution tails.",
-      "context": "Normality assessment.",
+      "definition": "A goodness-of-fit test whose null hypothesis is that the sample comes from a normal distribution; its statistic weights discrepancies in the distribution tails more heavily.",
+      "context": "Normality assessment; the tail weighting distinguishes it from tests based on unweighted empirical-distribution discrepancies.",
       "translations": {
         "en": "Anderson-Darling normality test",
         "ja": "Anderson-Darling の正規性検定",
@@ -4744,8 +4744,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A portmanteau test for autocorrelation up to a specified lag, often applied to time-series residuals.",
-      "context": "Time-series diagnostics.",
+      "definition": "A portmanteau test of the joint null hypothesis that autocorrelations through a specified lag are zero, often applied to time-series residuals.",
+      "context": "Time-series residual diagnostics; the lag determines the range of autocorrelations tested.",
       "translations": {
         "en": "Box-Ljung test",
         "ja": "Box-Ljung 検定",
@@ -4778,8 +4778,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A unit-root test that augments the regression with lagged differences to account for serial correlation.",
-      "context": "Time-series stationarity testing.",
+      "definition": "A unit-root test whose null hypothesis is that the time series has a unit root. The regression includes lagged differences to account for serial correlation.",
+      "context": "Time-series stationarity testing. The deterministic terms (none, intercept, or trend) determine the specific alternative and test regression.",
       "translations": {
         "en": "Augmented Dickey-Fuller Test",
         "ja": "拡張 Dickey-Fuller 検定",
@@ -4910,8 +4910,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A Kolmogorov-Smirnov-type normality test that accounts for estimating the normal distribution's parameters from the sample.",
-      "context": "Normality assessment.",
+      "definition": "A Kolmogorov-Smirnov-type test whose null hypothesis is normality when the normal mean and variance are estimated from the sample; its reference distribution accounts for that estimation.",
+      "context": "Normality assessment; distinguish from the ordinary one-sample Kolmogorov-Smirnov test with a fully specified reference distribution.",
       "translations": {
         "en": "Lilliefors (Kolmogorov-Smirnov) normality test",
         "ja": "Lilliefors (Kolmogorov-Smirnov) の正規性検定",
@@ -5009,8 +5009,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test for a single outlier in a univariate sample under a normality assumption.",
-      "context": "Outlier detection.",
+      "definition": "A test for a single outlier in a univariate sample under a normal-population assumption; the null hypothesis is that no single observation is an outlier.",
+      "context": "Outlier detection. It is not a general test for multiple outliers or arbitrary non-normal data.",
       "translations": {
         "en": "Grubbs test for one outlier",
         "ja": "1 つの外れ値の Grubbs 検定",
@@ -5306,8 +5306,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A unit-root test using a nonparametric correction for serial correlation and heteroskedasticity.",
-      "context": "Time-series stationarity testing.",
+      "definition": "A unit-root test whose null hypothesis is that the time series has a unit root, using a nonparametric correction for serial correlation and heteroskedasticity.",
+      "context": "Time-series stationarity testing; distinguish its correction from the lag-augmented regression of the ADF test.",
       "translations": {
         "en": "Phillips-Perron Unit Root Test",
         "ja": "Phillips-Perron の単位根検定",
