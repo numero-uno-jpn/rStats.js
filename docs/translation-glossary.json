@@ -1047,9 +1047,10 @@
       "id": "meanDifference",
       "concept": "mean difference",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "mean difference"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"mean difference\"]",
+        "displayText": "mean difference",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "Difference between two group means, reported as a test estimate or effect measure.",
       "context": "Two-sample and related comparison results.",
@@ -1070,9 +1071,10 @@
       "id": "meanInGroup",
       "concept": "mean in group {a}",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "mean in group {a}"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"mean in group {a}\"]",
+        "displayText": "mean in group {a}",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The arithmetic mean of observations in the group identified by {a}.",
       "context": "Group comparison results; {a} is a data-derived group label.",
@@ -1093,9 +1095,10 @@
       "id": "meanOfDifferences",
       "concept": "mean of the differences",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "mean of the differences"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"mean of the differences\"]",
+        "displayText": "mean of the differences",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The arithmetic mean of paired or matched observation-level differences.",
       "context": "Paired-sample results.",
@@ -1116,9 +1119,10 @@
       "id": "differenceInLocation",
       "concept": "difference in location",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "difference in location"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"difference in location\"]",
+        "displayText": "difference in location",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "Difference between the location parameters or central positions of two distributions.",
       "context": "Two-sample location tests.",
@@ -1139,9 +1143,10 @@
       "id": "locationShift",
       "concept": "location shift",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "location shift"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"location shift\"]",
+        "displayText": "location shift",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "A shift in the location of one distribution relative to another.",
       "context": "Two-sample location tests.",
@@ -1162,9 +1167,10 @@
       "id": "pseudomedian",
       "concept": "(pseudo)median",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "(pseudo)median"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"(pseudo)median\"]",
+        "displayText": "(pseudo)median",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The median or pseudomedian, depending on the test and its estimator.",
       "context": "Nonparametric one- and two-sample procedures.",
@@ -1185,9 +1191,10 @@
       "id": "oddsRatio",
       "concept": "odds ratio",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "odds ratio"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"odds ratio\"]",
+        "displayText": "odds ratio",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The ratio of the odds of an event between two groups or conditions.",
       "context": "Binary-outcome and contingency-table analyses.",
@@ -1208,9 +1215,10 @@
       "id": "commonOddsRatio",
       "concept": "common odds ratio",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "common odds ratio"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"common odds ratio\"]",
+        "displayText": "common odds ratio",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "A common odds ratio estimated across strata or tables under a shared-effect assumption.",
       "context": "Stratified contingency-table analyses.",
@@ -1231,9 +1239,10 @@
       "id": "varianceRatio",
       "concept": "ratio of variances",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "ratio of variances"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"ratio of variances\"]",
+        "displayText": "ratio of variances",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The variance in one group divided by the variance in another group.",
       "context": "Tests comparing two variances.",
@@ -1254,9 +1263,10 @@
       "id": "scaleRatio",
       "concept": "ratio of scales",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "ratio of scales"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"ratio of scales\"]",
+        "displayText": "ratio of scales",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The ratio of scale parameters of two distributions.",
       "context": "Scale-comparison procedures.",
@@ -1277,9 +1287,10 @@
       "id": "probabilityOfSuccess",
       "concept": "probability of success",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "probability of success"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"probability of success\"]",
+        "displayText": "probability of success",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The probability of a success on a single Bernoulli trial.",
       "context": "Binomial and related models.",
@@ -1300,9 +1311,10 @@
       "id": "eventRate",
       "concept": "event rate",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "event rate"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"event rate\"]",
+        "displayText": "event rate",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The number of events relative to an exposure or observation-time denominator.",
       "context": "Rate and incidence analyses.",
@@ -1323,9 +1335,10 @@
       "id": "rateRatio",
       "concept": "rate ratio",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "rate ratio"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"rate ratio\"]",
+        "displayText": "rate ratio",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The ratio of two event rates.",
       "context": "Rate and incidence comparisons.",
@@ -1346,9 +1359,10 @@
       "id": "differenceInProportions",
       "concept": "difference in proportions",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "difference in proportions"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"difference in proportions\"]",
+        "displayText": "difference in proportions",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The difference between two population or sample proportions.",
       "context": "Proportion tests and confidence intervals.",
@@ -1369,9 +1383,10 @@
       "id": "aucDifference",
       "concept": "AUC difference",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "AUC difference"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"AUC difference\"]",
+        "displayText": "AUC difference",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The difference between areas under two ROC curves.",
       "context": "ROC-curve comparisons.",
@@ -1392,9 +1407,10 @@
       "id": "rankBiserialCorrelation",
       "concept": "Rank-Biserial Correlation",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "Rank-Biserial Correlation"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"Rank-Biserial Correlation\"]",
+        "displayText": "Rank-Biserial Correlation",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "A rank-based effect-size measure associated with two-group comparisons.",
       "context": "Nonparametric two-sample procedures.",
@@ -1415,9 +1431,10 @@
       "id": "numberOfSuccesses",
       "concept": "number of successes",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "number of successes"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"number of successes\"]",
+        "displayText": "number of successes",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The count of observations classified as successes.",
       "context": "Binomial and proportion procedures.",
@@ -1438,9 +1455,10 @@
       "id": "numberOfEvents",
       "concept": "number of events",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "number of events"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"number of events\"]",
+        "displayText": "number of events",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The count of observed events.",
       "context": "Event, survival, and count-data results.",
@@ -1461,9 +1479,10 @@
       "id": "numberOfTrials",
       "concept": "number of trials",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "number of trials"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"number of trials\"]",
+        "displayText": "number of trials",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The number of Bernoulli or binomial trials.",
       "context": "Binomial and proportion procedures.",
@@ -1484,9 +1503,10 @@
       "id": "gaussianFamily",
       "concept": "gaussian",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "gaussian"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"gaussian\"]",
+        "displayText": "gaussian",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The Gaussian (normal) distribution family.",
       "context": "Model-family labels.",
@@ -1507,9 +1527,10 @@
       "id": "binomialFamily",
       "concept": "binomial",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "binomial"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"binomial\"]",
+        "displayText": "binomial",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The binomial distribution family.",
       "context": "Model-family labels.",
@@ -1530,9 +1551,10 @@
       "id": "poissonFamily",
       "concept": "poisson",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "poisson"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"poisson\"]",
+        "displayText": "poisson",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The Poisson distribution family.",
       "context": "Model-family labels.",
@@ -1553,9 +1575,10 @@
       "id": "gammaFamily",
       "concept": "Gamma",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "Gamma"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"Gamma\"]",
+        "displayText": "Gamma",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The gamma distribution family.",
       "context": "Model-family labels.",
@@ -1576,9 +1599,10 @@
       "id": "inverseGaussianFamily",
       "concept": "inverse.gaussian",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "inverse.gaussian"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"inverse.gaussian\"]",
+        "displayText": "inverse.gaussian",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The inverse Gaussian distribution family.",
       "context": "Model-family labels.",
@@ -1599,9 +1623,10 @@
       "id": "quasiBinomialFamily",
       "concept": "quasibinomial",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "quasibinomial"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"quasibinomial\"]",
+        "displayText": "quasibinomial",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The quasi-binomial model family, allowing dispersion beyond the binomial variance specification.",
       "context": "Generalized linear model family labels.",
@@ -1622,9 +1647,10 @@
       "id": "quasiPoissonFamily",
       "concept": "quasipoisson",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "quasipoisson"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"quasipoisson\"]",
+        "displayText": "quasipoisson",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The quasi-Poisson model family, allowing an estimated dispersion parameter.",
       "context": "Generalized linear model family labels.",
@@ -1645,9 +1671,10 @@
       "id": "negativeBinomialFamily",
       "concept": "negative.binomial",
       "source": {
-        "path": "src/format/locale.ts",
-        "key": "FormatLocale.terms (English fallback key)",
-        "displayText": "negative.binomial"
+        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
+        "key": "terms[\"negative.binomial\"]",
+        "displayText": "negative.binomial",
+        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
       },
       "definition": "The negative binomial distribution family.",
       "context": "Model-family labels.",
