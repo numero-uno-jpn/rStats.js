@@ -129,7 +129,7 @@ The repository also has `FormatLocale.terms`, separate from the `labels` map:
 - Each of the seven non-English locale files contains translations under the same English keys.
 - Current inventory: `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md` records all 241 English keys and confirms that the seven non-English dictionaries have identical key sets.
 - When adding one of these terms, copy the exact value independently from all seven locale files. Record the exact English key and all seven source paths in `source.translationKey` / `source.translationPaths`. Do not designate `ja.ts` as a master source.
-- The current glossary contains 95 selected `terms` entries and 67 selected `labels` entries (162 total). The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
+- The current glossary contains 122 selected `terms` entries and 67 selected `labels` entries (189 total). The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
 - Keep exact transcription distinct from linguistic/statistical review. In particular, do not merge near-synonymous keys such as `mean difference` and `difference in means` solely because their translations are similar.
 
 
@@ -227,3 +227,13 @@ The latest glossary batch adds Mood, Tamhane T2, Quade, Page, Williams trend, Ke
 ## 17. Exact test variants
 
 The latest additions distinguish Campbell's Pearson N-1 chi-squared statistic from ordinary Pearson chi-squared, and exact one-sample Kolmogorov-Smirnov from exact two-sample Kolmogorov-Smirnov. When adding further variants, state the sample design, null model, correction, and whether exactness refers to the p-value calculation rather than a different inferential target.
+
+
+## 18. Source phrase variants and network-meta-analysis terminology
+
+Some result strings are near-synonyms for one concept but have distinct exact locale values. Store them in `sourceVariants` under the concept entry, not as duplicate concepts. The validator must check each variant against its exact English key and all seven locale files, including placeholder parity.
+
+Network meta-analysis needs explicit terminology care:
+- `treatment` means an intervention/treatment arm in a treatment network. The Japanese API docs mix 「処理」 and 「治療」; the result-term map uses 「処理」.
+- `TE` is a direct treatment-effect contrast (e.g. log OR, log RR, risk difference, mean difference), not a generic standardized effect size. The Japanese `terms` map uses 「効果量」, while API prose uses 「処理効果」; Simplified Chinese 「效应量」 and Korean 「효과 크기」 may also imply generic effect size.
+- Keep these as review flags. Do not modify locale dictionaries on the glossary branch.
