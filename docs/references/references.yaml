@@ -4616,3 +4616,53 @@ references:
       DOI: "https://doi.org/10.1080/01621459.1999.10474144"
     note_ja: |
       <p>競合リスクの subdistribution hazard に対する比例ハザードモデルの原著。src/models/competingRisks.ts の Fine–Gray 回帰の根拠。</p>
+
+  liang_zeger1986:
+    type: article
+    authors: [Liang KY, Zeger SL]
+    year: 1986
+    title: "Longitudinal Data Analysis Using Generalized Linear Models"
+    journal: "Biometrika"
+    volume: 73
+    issue: 1
+    pages: "13-22"
+    doi: "10.1093/biomet/73.1.13"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/73.1.13"
+    note_ja: |
+      <p>相関を持つ縦断データに対する一般化推定方程式 (GEE) の原著。src/models/gee.ts の working correlation と sandwich variance の根拠。</p>
+
+  tibshirani1997:
+    type: article
+    authors: [Tibshirani R]
+    year: 1997
+    title: "The Lasso Method for Variable Selection in the Cox Model"
+    journal: "Statistics in Medicine"
+    volume: 16
+    issue: 4
+    pages: "385-395"
+    doi: "10.1002/(SICI)1097-0258(19970228)16:4<385::AID-SIM380>3.0.CO;2-3"
+    pmid: 9044528
+    links:
+      DOI: "https://doi.org/10.1002/(SICI)1097-0258(19970228)16:4<385::AID-SIM380>3.0.CO;2-3"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9044528/"
+    note_ja: |
+      <p>Cox 部分尤度に L1 制約を導入する lasso の原著。src/models/glmnet.ts の Cox family における正則化の理論的根拠。</p>
+
+  simon_friedman_hastie_tibshirani2011:
+    type: article
+    authors: [Simon N, Friedman J, Hastie T, Tibshirani R]
+    year: 2011
+    title: "Regularization Paths for Cox's Proportional Hazards Model via Coordinate Descent"
+    journal: "Journal of Statistical Software"
+    volume: 39
+    issue: 5
+    pages: "1-13"
+    doi: "10.18637/jss.v039.i05"
+    pmid: 27065756
+    links:
+      DOI: "https://doi.org/10.18637/jss.v039.i05"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/27065756/"
+      Journal: "https://www.jstatsoft.org/article/view/v039i05"
+    note_ja: |
+      <p>Cox モデルの lasso / elastic net 正則化パスを巡回座標降下法で求めるアルゴリズムの原著。src/models/glmnet.ts の Cox family の実装根拠。</p>
