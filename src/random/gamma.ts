@@ -141,6 +141,7 @@ export function rgamma1(a: number, scale: number): number {
  * @param shape Shape parameter.
  * @param options.rate Rate. Default `1`. Give either `rate` or `scale`.
  * @param options.scale Scale (`1 / rate`). Default `1`. Giving both is an error unless `scale = 1 / rate`.
+ * @param options Rate and scale settings; give either `rate` or `scale`.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -151,7 +152,7 @@ export function rgamma1(a: number, scale: number): number {
  *
  * @category Random numbers
  */
-export function rgamma(n: number, shape: number, options: { rate?: number; scale?: number } = {}): number[] {
+export function rgamma(n: number, shape: number, options: { /** Rate parameter. Default `1`. Give either `rate` or `scale`. */ rate?: number; /** Scale parameter (`1 / rate`). Default `1`. Giving both is an error unless `scale = 1 / rate`. */ scale?: number } = {}): number[] {
   checkOptions(options, RGAMMA_KEYS, "rgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs
@@ -184,6 +185,7 @@ export function rnchisq1(df: number, ncp: number): number {
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param df Degrees of freedom.
  * @param options.ncp Non-centrality parameter. If omitted, the central distribution is used.
+ * @param options Non-centrality settings; omit `ncp` for the central distribution.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -195,7 +197,7 @@ export function rnchisq1(df: number, ncp: number): number {
  *
  * @category Random numbers
  */
-export function rchisq(n: number, df: number, options: { ncp?: number } = {}): number[] {
+export function rchisq(n: number, df: number, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: number } = {}): number[] {
   checkOptions(options, RCHISQ_KEYS, "rchisq"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
@@ -211,6 +213,7 @@ export function rchisq(n: number, df: number, options: { ncp?: number } = {}): n
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param df Degrees of freedom (may be `Infinity`).
  * @param options.ncp Non-centrality parameter. If omitted, the central distribution is used.
+ * @param options Non-centrality settings; omit `ncp` for the central distribution.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -221,7 +224,7 @@ export function rchisq(n: number, df: number, options: { ncp?: number } = {}): n
  *
  * @category Random numbers
  */
-export function rt(n: number, df: number, options: { ncp?: number } = {}): number[] {
+export function rt(n: number, df: number, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: number } = {}): number[] {
   checkOptions(options, RT_KEYS, "rt"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   df = naNumber(df); // generated: na-normalize.mjs
@@ -252,6 +255,7 @@ export function rt(n: number, df: number, options: { ncp?: number } = {}): numbe
  * @param df1 Numerator degrees of freedom.
  * @param df2 Denominator degrees of freedom.
  * @param options.ncp Non-centrality parameter. If omitted, the central distribution is used.
+ * @param options Non-centrality settings; omit `ncp` for the central distribution.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -262,7 +266,7 @@ export function rt(n: number, df: number, options: { ncp?: number } = {}): numbe
  *
  * @category Random numbers
  */
-export function rf(n: number, df1: number, df2: number, options: { ncp?: number } = {}): number[] {
+export function rf(n: number, df1: number, df2: number, options: { /** Non-centrality parameter. If omitted, the central distribution is used. */ ncp?: number } = {}): number[] {
   checkOptions(options, RF_KEYS, "rf"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   df1 = naNumber(df1); // generated: na-normalize.mjs
