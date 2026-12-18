@@ -9990,6 +9990,69 @@
       ]
     },
     {
+      "id": "D1500",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmConfint`'s limits checked to be roots of the profile** (`glmConfint`; 1.47.0): every limit is checked: the profile is recomputed at the root found and must reach the cutoff (to 1e-4). In the tests' comparisons with R 30 limits had been returned where the computed profile only jumped over the cutoff: on separated or saturated binomial data (and a quasi-separated logit fit) the likelihood ratio statistic stays 0 up to where the fits leave the double range, and the limit was that point (745.14, where exp(-eta) underflows, or up to 2e13); rStats.js now gives an infinite limit there. Where restricted fits from other starts reach other maxima, so that the computed profile jumps over the cutoff (cauchit fits, the inverse Gaussian with the log link, separated poisson data far out: -4.7e14 with z -2.14 at the cutoff -1.96), the limit is NaN (as D0470). For an exact fit with an estimated dispersion (residuals of rounding size, a dispersion of 1e-31) the deviance cannot resolve the profile; rStats.js gives the Wald limits, which the profile's tend to as the interval shrinks. R's confint gives the ends of its grid or of its spline there, or fails. experiments/w147/w1num2/log.md (item 7), experiments/w147/w1num2/c7-profile.mts.",
+        "ja": "- **プロファイルの根であることを確かめた `glmConfint` の限界** (`glmConfint`、1.47.0): すべての限界について、見つけた根でプロファイルを計算し直し、それが閾値に届くこと (1e-4 まで) を確かめます。R との照合の試験では、計算したプロファイルが閾値を飛び越えただけの所を 30 個の限界として返していました。分離した、または飽和した二項のデータ (と準分離したロジットの当てはめ) では、尤度比の統計量は当てはめが倍精度の範囲を出るまで 0 のままで、限界はその点でした (exp(-eta) がアンダーフローする 745.14、または 2e13 まで)。rStats.js はそこで無限大の限界を返すようになりました。制約した当てはめが別の出発点から別の極大に達して、計算したプロファイルが閾値を飛び越える所 (cauchit の当てはめ、log リンクの逆ガウス、遠くの分離した poisson のデータ: 閾値 -1.96 で z -2.14 の -4.7e14) では NaN です (D0470 と同じ)。分散を推定する完全な当てはめ (残差が丸めの大きさ、分散 1e-31) では逸脱度がプロファイルを分解できないので、区間が縮むときプロファイルの限界が近づく Wald の限界を返します。R の confint はそこで格子かスプラインの端を返すか、失敗します。experiments/w147/w1num2/log.md (項目 7)、experiments/w147/w1num2/c7-profile.mts。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/glmConfint.test.ts",
+        "test/fuzz135-models.test.ts",
+        "test/degenerate134-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:overflow"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:convergence",
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
       "id": "D0515",
       "kind": "item",
       "section": {

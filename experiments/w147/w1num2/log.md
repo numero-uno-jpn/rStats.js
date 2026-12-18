@@ -183,3 +183,38 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
 - Tests: pageTest.test.ts (R's values; the formula form's omit test rewritten: a whole block of missing y stays, as the
   long form); fuzz1351-na-group's and fuzz1351-tests-htestAfrd's pageTest KNOWN removed (now equal to R). 7 files pass.
 - D0678 matched; D1325 rewritten (r-fails: the Friedman-type comparisons with one block; pageTest as R).
+
+## 7. glmConfint: limits that are not roots (2026-12-18)
+
+- Collected with a temporary hook (not committed): every limit whose recomputed z misses the cutoff by more than 1e-6,
+  over glmConfint.test, fuzz135-models, degenerate134-models, -models2 and 134b-models: 41 lines, 30 unique limits
+  besides the 1e-10-weight case of the first batch (dumped with their data to $CLAUDE_JOB_DIR/tmp/w1num2/zcases.json;
+  c7-profile.mts recomputes their profiles from public glm fits with the coefficient in the offset).
+- The kinds:
+  1. flat (z at the "root" 0 or below 1% of the cutoff; 15 limits): separated binomial (y 0,0,0,1,1,1: 745.14, where
+     exp(-eta) underflows; up to 2e13), saturated cloglog and cauchit, a quasi-separated logit (n 30, B 7771),
+     quasibinomial probit with dispersion 7e-13. The likelihood ratio statistic is 0 along the whole search: the profile
+     does not reach the cutoff before the fits leave the double range. Correct result: an infinite limit (the
+     interval is unbounded in the direction of the separation).
+  2. exact fits (8 limits): gaussian identity and Gamma with dispersion 8e-34 .. 4e-32, se 1e-17: the deviance cannot
+     resolve the profile (z jumps 0 -> 20 within one standard error); the "roots" were the estimate or 2.6 ulp off.
+     The profile's limits tend to the Wald ones as the interval shrinks: b + c se.
+  3. jumps (7 limits): z at the root -2.14, 1.27 (separated poisson far out, 4.7e14), -2.28 (quasibinomial probit),
+     -1.12 and 0.40 (cauchit n 15, B -8.9e7: the grid from fresh starts gives z 1.40 at B + se and 4.70 at B + 4 se, so
+     a root exists there but the restricted fits from the search's last start reach other maxima), -1.77
+     (inverse.gaussian log: z -1.77 and -4.18 at the same b from different starts), -1.91 (cauchit Rao). The computed
+     profile is not a function of b alone (non-concave likelihoods): NaN (D0470's "a limit the profile does not give").
+     A better root for the cauchit case would need the global maximum of each restricted fit: not attempted.
+  4. within the precision of the deviance rule (2 limits, quasi families with test "Rao": z -1.96003 and -1.95995 for
+     -1.959964): roots; the check's tolerance is 1e-4 (1e-6 kept for the weights far below 1, D1495).
+- Change: limitAt checks every root (one more restricted fit per limit): exact fit -> Wald (estimated dispersion,
+  residuals <= 1e-12 of max |y|, c se <= 1e-8 max(1, |b|)); flat -> +-Infinity; else NaN. Ordinary fits unchanged
+  (16 glmConfint test files pass; the D0514 comparisons with R still within 1e-3 standard errors).
+- c7-degenerate.mts before (a worktree at the commit before, $CLAUDE_JOB_DIR/tmp/w1num2-before) and after on
+  degenerate134-models's data: sep's slope upper 745.14 -> Infinity; quasi's intercept lower -2.6e12 -> -Infinity and
+  slope upper 2.0e13 -> Infinity; pois1's -4.7e14 and 8.2e13 -> NaN; n_eq_p's 745.14 -> Infinity; gauss_perfect and
+  gamma_const -> the Wald limits (last bits); the others unchanged.
+- Tests: glmConfint.test.ts (3 new cases); fuzz135-models: a KNOWN for infinite limits (D1500) before D0470's (whose
+  reason now includes the jumps); degenerate134-models's reasons for sep, quasi, pois1, gamma_const, n_eq_p rewritten
+  (they said "rStats.js NaN" where it returned the false roots).
+- Differences: D1500 (design-choice).
