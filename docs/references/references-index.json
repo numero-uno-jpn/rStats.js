@@ -12419,7 +12419,7 @@
         },
         {
           "label": "dlassq",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dlassq.f"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlassq.f90"
         }
       ],
       "hasJapaneseAnnotation": true,
