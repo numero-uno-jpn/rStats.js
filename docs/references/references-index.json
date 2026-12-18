@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 546,
-    "withDOI": 422,
-    "withPMID": 93,
-    "withISBN": 67,
-    "withJapaneseNotes": 546,
-    "linkedToApi": 447
+    "records": 554,
+    "withDOI": 428,
+    "withPMID": 98,
+    "withISBN": 68,
+    "withJapaneseNotes": 554,
+    "linkedToApi": 456
   },
   "records": [
     {
@@ -796,6 +796,58 @@
       ]
     },
     {
+      "id": "austin2009",
+      "citationKey": "austin2009",
+      "type": "article",
+      "title": "Balance diagnostics for comparing the distribution of baseline covariates between treatment groups in propensity-score matched samples",
+      "authors": [
+        "Austin PC"
+      ],
+      "year": 2009,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 28,
+        "issue": 25,
+        "pages": "3083-3107"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.3697",
+        "PMID": "19757444"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.3697",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/19757444/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.3697"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19757444/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3697"
+        },
+        {
+          "label": "PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3472075/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>傾向スコアマッチング後の共変量バランス診断を論じ、標準化差や分散比など、標本サイズに左右される有意差検定に代わる診断指標を扱う。src/causal/balance.ts の balTab と tableOneSmd の連続変数の標準化差・分散比の方法論的背景。カテゴリ変数の多水準標準化差の式そのものは Yang & Dalton (2012) を参照。</p>",
+      "apiFunctions": [
+        "balTab",
+        "tableOneSmd"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/balance.ts"
+      ]
+    },
+    {
       "id": "austin2011",
       "citationKey": "austin2011",
       "type": "article",
@@ -1280,6 +1332,55 @@
         "src/htest/iccPsych.ts",
         "src/models/glmer.ts",
         "src/models/lmer.ts"
+      ]
+    },
+    {
+      "id": "bauer_curran2005",
+      "citationKey": "bauer_curran2005",
+      "type": "article",
+      "title": "Probing Interactions in Fixed and Multilevel Regression: Inferential and Graphical Techniques",
+      "authors": [
+        "Bauer DJ",
+        "Curran PJ"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "Multivariate Behavioral Research",
+        "volume": 40,
+        "issue": 3,
+        "pages": "373-400"
+      },
+      "identifiers": {
+        "DOI": "10.1207/s15327906mbr4003_5",
+        "PMID": "26794689"
+      },
+      "canonicalDOI": "https://doi.org/10.1207/s15327906mbr4003_5",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26794689/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1207/s15327906mbr4003_5"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26794689/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1207/s15327906mbr4003_5"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>交互作用を含む回帰モデルの単純傾斜検定と Johnson–Neyman 法を整理し、条件付き効果の区間を求める式を示す。src/causal/moderation.ts の simSlopes と johnsonNeyman の固定効果モデルにおける方法論的根拠。ここでの引用は実装が対応する lm / glm の単純傾斜・Johnson–Neyman 計算に限る。</p>",
+      "apiFunctions": [
+        "johnsonNeyman",
+        "simSlopes"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/moderation.ts"
       ]
     },
     {
@@ -3990,6 +4091,58 @@
         "src/htest/effectSize.ts",
         "src/htest/pwr.ts",
         "src/htest/power.ts"
+      ]
+    },
+    {
+      "id": "cole_hernan2008",
+      "citationKey": "cole_hernan2008",
+      "type": "article",
+      "title": "Constructing Inverse Probability Weights for Marginal Structural Models",
+      "authors": [
+        "Cole SR",
+        "Hernán MA"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "American Journal of Epidemiology",
+        "volume": 168,
+        "issue": 6,
+        "pages": "656-664"
+      },
+      "identifiers": {
+        "DOI": "10.1093/aje/kwn164",
+        "PMID": "18682488"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/aje/kwn164",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/18682488/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/aje/kwn164"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18682488/"
+        },
+        {
+          "label": "PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2732954/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/aje/article/168/6/656/88658"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>周辺構造モデルの逆確率重みの構成と、バイアス・精度のトレードオフに対処する重みの truncation を解説する。src/causal/weightit.ts の trimWeights が極端な重みを切り詰める実務的背景。実装固有の type-3 分位点、対象群の選択、winsorisation の細かな仕様をこの論文が定義しているとは主張しない。</p>",
+      "apiFunctions": [
+        "trimWeights"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/weightit.ts"
       ]
     },
     {
@@ -8846,6 +8999,53 @@
       ]
     },
     {
+      "id": "hayes2015",
+      "citationKey": "hayes2015",
+      "type": "article",
+      "title": "An Index and Test of Linear Moderated Mediation",
+      "authors": [
+        "Hayes AF"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "Multivariate Behavioral Research",
+        "volume": 50,
+        "issue": 1,
+        "pages": "1-22"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00273171.2014.962683",
+        "PMID": "26609740"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00273171.2014.962683",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26609740/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00273171.2014.962683"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26609740/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/00273171.2014.962683"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>線形媒介モデルにおいて間接効果とモデレーターの関係を表す index of moderated mediation とその区間検定を提案する。src/causal/mediationProcedures.ts の moderatedMediation が返す高低モデレーター値での ACME 差（method = \"monteCarlo\"）の理論的根拠。method = \"mediate\" は既存 mediate 関数への委譲であり、本論文をその全シミュレーション手順の出典とはしない。</p>",
+      "apiFunctions": [
+        "moderatedMediation"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/mediationProcedures.ts"
+      ]
+    },
+    {
       "id": "heagerty2000",
       "citationKey": "heagerty2000",
       "type": "article",
@@ -11601,6 +11801,43 @@
       ]
     },
     {
+      "id": "kish1965_book",
+      "citationKey": "kish1965_book",
+      "type": "book",
+      "title": "Survey Sampling",
+      "authors": [
+        "Kish L"
+      ],
+      "year": 1965,
+      "publication": {
+        "publisher": "John Wiley & Sons"
+      },
+      "identifiers": {
+        "ISBN": "0-471-48900-X"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=yoppAAAAMAAJ"
+        },
+        {
+          "label": "CiNii",
+          "url": "https://ci.nii.ac.jp/ncid/BA07220290"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>不等確率抽出・重み付けによる標本効率の低下を扱う標準的な標本調査法の専門書。Kish の有効標本サイズ (sum(w)^2 / sum(w^2)) の出典として src/causal/weightit.ts の weightSummary に対応する。これは重みのばらつきに基づく指標であり、層化・クラスター化や重みとアウトカムの相関を考慮した完全な分散推定量ではない。</p>",
+      "apiFunctions": [
+        "weightSummary"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/weightit.ts"
+      ]
+    },
+    {
       "id": "klein_moeschberger2003_book",
       "citationKey": "klein_moeschberger2003_book",
       "type": "book",
@@ -13392,6 +13629,59 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "mackinnon_lockwood_williams2004",
+      "citationKey": "mackinnon_lockwood_williams2004",
+      "type": "article",
+      "title": "Confidence Limits for the Indirect Effect: Distribution of the Product and Resampling Methods",
+      "authors": [
+        "MacKinnon DP",
+        "Lockwood CM",
+        "Williams J"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Multivariate Behavioral Research",
+        "volume": 39,
+        "issue": 1,
+        "pages": "99-128"
+      },
+      "identifiers": {
+        "DOI": "10.1207/s15327906mbr3901_4",
+        "PMID": "20157642"
+      },
+      "canonicalDOI": "https://doi.org/10.1207/s15327906mbr3901_4",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/20157642/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1207/s15327906mbr3901_4"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20157642/"
+        },
+        {
+          "label": "PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2821115/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/full/10.1207/s15327906mbr3901_4"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>間接効果の積の分布と再標本化による信頼区間を比較し、係数の正規近似に基づく区間と Monte Carlo 法を評価する。src/causal/mediationProcedures.ts の mediationMonteCarlo における係数分布から a*b を生成する方法の根拠。実装の type-7 分位点という区間端点規則までは本論文の引用範囲に含めない。</p>",
+      "apiFunctions": [
+        "mediationMonteCarlo"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/mediationProcedures.ts"
+      ]
     },
     {
       "id": "mackinnon_white1985",
@@ -17952,9 +18242,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>傾向スコア・遺伝的マッチングを行う Matching パッケージの解説論文。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "match"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/match.ts"
+      ]
     },
     {
       "id": "shale_boylan_johnston2006",
@@ -18476,6 +18772,47 @@
       ],
       "sourceFiles": [
         "src/htest/sampleSize.ts"
+      ]
+    },
+    {
+      "id": "sobel1982",
+      "citationKey": "sobel1982",
+      "type": "book_chapter",
+      "title": "Asymptotic Confidence Intervals for Indirect Effects in Structural Equation Models",
+      "authors": [
+        "Sobel ME"
+      ],
+      "year": 1982,
+      "publication": {
+        "containerTitle": "Sociological Methodology",
+        "publisher": "Jossey-Bass",
+        "volume": 13,
+        "pages": "290-312"
+      },
+      "identifiers": {
+        "DOI": "10.2307/270723"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/270723",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/270723"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/270723"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>構造方程式モデルの間接効果に対する漸近的な標準誤差と信頼区間を扱う章。src/causal/mediationProcedures.ts の sobelTest が用いる積 ab のデルタ法による標準誤差と正規近似の方法論的出典。実装の独立な二モデルの係数に対する分散式に適用範囲を限定する。</p>",
+      "apiFunctions": [
+        "sobelTest"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/mediationProcedures.ts"
       ]
     },
     {
@@ -21065,6 +21402,39 @@
       ],
       "sourceFiles": [
         "src/htest/pAdjust.ts"
+      ]
+    },
+    {
+      "id": "yang_dalton2012",
+      "citationKey": "yang_dalton2012",
+      "type": "report",
+      "title": "A unified approach to measuring the effect size between two groups using SAS",
+      "authors": [
+        "Yang D",
+        "Dalton JE"
+      ],
+      "year": 2012,
+      "publication": {
+        "publisher": "SAS Global Forum",
+        "issue": "335-2012"
+      },
+      "links": [
+        {
+          "label": "Official PDF",
+          "url": "https://support.sas.com/resources/papers/proceedings12/335-2012.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>連続変数とカテゴリ変数の群間標準化差を定義し、カテゴリ変数では多項共分散行列を用いる効果量を示す。src/causal/balance.ts の tableOneSmd と balTab のカテゴリ変数の標準化差（多水準では sqrt(d' S^-1 d)）の直接的な根拠。</p>",
+      "apiFunctions": [
+        "balTab",
+        "tableOneSmd"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/balance.ts"
       ]
     },
     {
