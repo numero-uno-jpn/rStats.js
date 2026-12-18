@@ -63,7 +63,7 @@ At the audited 1.46.0 snapshot:
 
 The 514 linked functions carry 1,046 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 319 pending functions are not claimed to lack literature.
 
-The YAML source contains **456 unique record IDs** (152 imported plus 304 rStats.js-specific records). The checked-in [references-index.json](./references-index.json) currently contains 322 rows (321 unique IDs), omits 135 YAML records, and duplicates `cochran1954`; it must be regenerated before its identifier and API-backlink counts are relied on. The intended index is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **456 unique record IDs** (152 imported plus 304 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 456 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,046 API-map links resolve. The index has 327 records with API backlinks, 355 DOI identifiers, 57 PMID identifiers and 48 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
