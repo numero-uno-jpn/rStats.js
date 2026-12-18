@@ -75,6 +75,6 @@ The seven translation-only keys not selected as glossary concepts were inspected
 These exclusions are intentional scope decisions, not untranslated items.
 
 
-## Potential gap: `AliasResult.complete`
+## Potential gaps: `AliasResult.complete` and `AliasResult.partial`
 
 A source-based audit found that `AliasResult.complete` and `AliasResult.partial` are object properties, so generic formatting uses label lookup rather than term lookup. `complete` is absent from all labels maps (it exists only in non-English terms maps); `partial` is absent from both labels and terms in all locales. Neither property currently has a label translation. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce both fields and add focused tests before changing code.
