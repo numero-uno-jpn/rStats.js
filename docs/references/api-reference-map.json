@@ -4599,7 +4599,7 @@
           "appliesTo": "subgroup/meta-regression interpretation and heterogeneity decomposition"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4675,7 +4675,7 @@
           "appliesTo": "method=MH with measure=OR; Robins–Breslow–Greenland variance estimator"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4698,7 +4698,7 @@
           "appliesTo": "sm=SMD; Hedges standardized mean difference and exact small-sample J correction"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4721,7 +4721,7 @@
           "appliesTo": "Fisher z transformation of sample correlations"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4764,7 +4764,7 @@
           "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4822,7 +4822,7 @@
           "appliesTo": "weighted chi-square distribution integral used for generalized-Q interval"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4851,7 +4851,7 @@
           "appliesTo": "method=MH with measure=IRD; risk-difference variance estimator"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4894,7 +4894,7 @@
           "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4912,7 +4912,7 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4953,7 +4953,7 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -4976,7 +4976,7 @@
           "appliesTo": "method=MH; sparse-data rate ratio / rate difference estimators"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -5004,7 +5004,7 @@
           "appliesTo": "random-effects meta-regression coefficient tests with small-sample adjustment"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -5851,7 +5851,7 @@
           "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         },
@@ -5935,7 +5935,7 @@
           "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
         },
         {
-          "id": "cochran1954",
+          "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
@@ -10199,7 +10199,7 @@
         }
       ],
       "evidence": [
-        "src/multivariate/promax.ts"
+        "src/descriptive/factanal.ts"
       ]
     },
     {
@@ -10253,7 +10253,7 @@
         }
       ],
       "evidence": [
-        "src/multivariate/varimax.ts"
+        "src/descriptive/factanal.ts"
       ]
     },
     {
