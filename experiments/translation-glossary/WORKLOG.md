@@ -1581,3 +1581,13 @@ Reviewed `src/htest/leveneTest.ts`, `src/htest/rankTests.ts`, and `src/htest/var
 - Bartlett's test is for equal variances in independent normal populations and is sensitive to departures from normality.
 
 Updated the three definitions and contexts in `docs/translation-glossary.json`, and recorded the source comparison in `SEMANTIC-DEFINITION-AUDIT.md`. No locale values, runtime source, API translation JSON, generated files, or tests changed.
+
+
+## 2026-12-19 — Refined Mood and Ansari–Bradley scale-test definitions
+
+Reviewed `src/htest/rankTests.ts` and `src/htest/ansariTest.ts`.
+
+- Mood's two-sample test uses pooled rank positions, squared scores by distance from the center of the pooled ordering, average scores for ties, and a normal approximation based on the exact null mean and variance of the first-sample score sum.
+- Ansari–Bradley uses symmetric pooled-rank scores `min(r, N + 1 - r)` and sums the first sample's scores. Its optional estimate/interval concerns the first-to-second scale ratio with locations taken as zero; limits can be undefined when the samples differ in location.
+
+Updated both glossary definitions and contexts and recorded the implementation evidence in `SEMANTIC-DEFINITION-AUDIT.md`. No translations, runtime code, API translation JSON, generated files, or tests changed.
