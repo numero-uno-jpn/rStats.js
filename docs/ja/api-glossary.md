@@ -862,6 +862,9 @@
 | placement (DeLong) | placement | 新規。定訳がないため英字のまま |
 | diagonal (of a ROC plot) | 対角線 | 新規。「対角行列」と区別 |
 | sensitivity, specificity | 感度、特異度 | 新規。`diagnosticTests`、`coords` |
+| Bootstrap test for two ROC curves | 2 本の ROC 曲線の AUC 差のブートストラップ検定 | 1.47.0。\`rocTest\`。部分 AUC が指定された場合は部分 AUC 差。対応のある曲線は同じ標本を再標本化する |
+| Specificity test (ROC) | 特異度を固定した感度の比較検定 | 1.47.0。\`rocTest\` の \`method: "specificity"\`。指定した特異度における感度を 2 曲線間で比較する。名称は固定する座標を指し、比較する値は感度 |
+| Sensitivity test (ROC) | 感度を固定した特異度の比較検定 | 1.47.0。\`rocTest\` の \`method: "sensitivity"\`。指定した感度における特異度を 2 曲線間で比較する。名称は固定する座標を指し、比較する値は特異度 |
 | positive / negative predictive value | 陽性的中率、陰性的中率 | 新規。まとめて「的中率」 |
 | true / false positive, true / false negative | 真陽性、偽陽性、真陰性、偽陰性 | 新規 |
 | false positive rate | 偽陽性率 | 新規 |
