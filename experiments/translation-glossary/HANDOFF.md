@@ -24,11 +24,11 @@
 
 `docs/translation-glossary.json` is schema version 2.
 
-- 233 concepts: 67 result-property labels and 166 statistical/model-output terms.
+- 234 concepts: 68 result-property labels and 166 statistical/model-output terms.
 - 49 exact source variants, attached to existing concepts.
 - 241 total `FormatLocale.terms` keys: 166 primary concepts + 49 variants + 26 deliberately unselected keys.
 - All 8 language values are populated for each selected concept and variant.
-- All 233 primary entries and 49 variants have all seven exact non-English translation source paths.
+- All 234 primary entries and 49 variants have all seven exact non-English translation source paths.
 - A fresh structural recount found no duplicate IDs/term keys, no primary/variant overlap, and no missing definitions, contexts, language values, or source paths.
 - All selected source keys and locale values were statically compared with their source dictionaries in the previous coverage pass: 0 missing values and 0 mismatches.
 - The seven non-English format dictionaries each contain 241 term keys and 715 label keys.
