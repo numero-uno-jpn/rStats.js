@@ -25,12 +25,12 @@ This file is the compact restart point for continuing the glossary work. Read th
 
 `docs/translation-glossary.json` is schema version 2.
 
-- **219 concepts** total: 67 result-property labels and 152 statistical/model-output terms and procedure concepts.
-- **45 source variants** are attached to 32 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **222 concepts** total: 67 result-property labels and 155 statistical/model-output terms and procedure concepts.
+- **46 source variants** are attached to 33 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
-- Of the 241 `FormatLocale.terms` keys, 197 are represented by 152 primary concepts plus 45 source variants; **44 remain unselected**. Do not add the remaining keys mechanically.
+- Of the 241 `FormatLocale.terms` keys, 201 are represented by 155 primary concepts plus 46 source variants; **40 remain unselected**. Do not add the remaining keys mechanically.
 
 ### Recent terminology decision
 
@@ -79,8 +79,8 @@ It checks schema v2, exact locale source values, source variants, placeholder pa
 
 ## Next actions
 
-1. Review all 45 source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
-2. Review the 44 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
+1. Review all 46 source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
+2. Review the 40 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
 3. Continue the Japanese API glossary audit and cross-locale semantic review, recording evidence and candidate terms without changing runtime/API translations.
 4. Run the validator only in a real repository checkout and record its actual output.
 5. Refresh this handoff and the work log after each substantial batch.
@@ -111,3 +111,12 @@ The four new variants were checked against the seven locale dictionaries individ
 
 
 A final JSON recount confirmed that the 45 variants are attached to **32** concepts (not 31). The displayed overview, work log, and handoff now use the verified count. Concept, variant, and selected-key totals are unchanged.
+
+
+## Latest coefficient-symbol increment
+
+- `p` is a compact p-value source variant under `pValue` (all seven locale values explicitly mean p-value).
+- `rho` is the Spearman rank-correlation coefficient symbol, represented as `spearmanRho`.
+- `tau` is the Kendall rank-correlation coefficient symbol, represented as `kendallTau`.
+
+Current totals: 222 concepts (67 labels + 155 primary terms), 46 variants attached to 33 concepts; 201 of 241 term keys covered; 40 remain unselected. Exact source values were checked in all seven locale dictionaries. The symbols `rho` and `tau` are identical across locales; definitions and context distinguish their statistical meanings.
