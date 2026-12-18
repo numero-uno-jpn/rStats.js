@@ -1161,7 +1161,7 @@ function designProb(r1:number,r:number,p0Stage1:readonly number[],p1Stage1:reado
  * ```
  * @category Effect sizes and power
  */
-export function ph2simon(pu:number,pa:number,ep1:number,ep2:number,options: {nmax?:number} = {}):SimonDesignResult {
+export function ph2simon(pu:number,pa:number,ep1:number,ep2:number,options: { /** Maximum total sample size considered; default `100`, maximum `1000`. */ nmax?:number} = {}):SimonDesignResult {
   checkOptions(options, PH2SIMON_KEYS, "ph2simon"); // generated: option-keys.mjs
   pu = naNumber(pu); // generated: na-normalize.mjs
   pa = naNumber(pa); // generated: na-normalize.mjs
