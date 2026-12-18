@@ -38,6 +38,8 @@ Do not treat the static source comparison as semantic review, runtime verificati
 
 ## Latest semantic corrections
 
+- Model ANOVA semantics: `analysisOfVariance` now distinguishes single-fit term tests from multi-fit nested-model likelihood-ratio comparisons and no longer implies that every `anova()` table partitions total variation. ML refitting, nesting checks, LR statistic/df/p-value, and non-nested AIC/BIC behavior are documented in the semantic audit and WORKLOG.
+
 - Linear mixed-model degrees of freedom: `df` now warns that `lmerSummary()`/`lmerAnova()` use contrast-specific Satterthwaite approximations, not necessarily integer residual df; the coefficient formula and joint-test handling are documented in `SEMANTIC-DEFINITION-AUDIT.md` and WORKLOG.
 
 - Repeated-measures corrections: Greenhouse–Geisser epsilon `tr(A)^2 / (p tr(A^2))`, Huynh–Feldt estimate and its cap/fallback, and the distinct computability conditions for epsilon corrections versus Mauchly's W are now recorded in `SEMANTIC-DEFINITION-AUDIT.md` and WORKLOG. No GG/HF glossary concept was added because the current selected source-key inventory does not establish a separate term entry.
