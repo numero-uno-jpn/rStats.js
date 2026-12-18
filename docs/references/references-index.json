@@ -2384,7 +2384,10 @@
       "publication": {
         "containerTitle": "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling",
         "publisher": "Stanford University Press",
-        "pages": "278-292"
+        "pages": "278-292",
+        "editors": [
+          "Olkin I"
+        ]
       },
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Levene 検定の原著論文 (書籍章)。</p>\n<p>複数群の分散が等しいかどうかを検定する等分散性検定を提案した。</p>\n<p>F 検定のような検定と比べて正規性からの乖離に対して頑健であり、\n分散分析 (ANOVA) の前提条件の確認として広く使われている。</p>\n<p>R の car パッケージの leveneTest() 関数がこの検定を実装している。</p>",
@@ -17404,7 +17407,12 @@
       "publication": {
         "containerTitle": "Techniques of Statistical Analysis",
         "publisher": "McGraw-Hill",
-        "pages": "111-184"
+        "pages": "111-184",
+        "editors": [
+          "Eisenhart C",
+          "Hastay MW",
+          "Wallis WA"
+        ]
       },
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>多変量品質管理に Hotelling の T² 統計量を導入した章。src/descriptive/qccTools.ts の mqcc による多変量管理図の原典。</p>",
