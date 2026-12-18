@@ -231,3 +231,12 @@ At the previous verified checkpoint, HEAD was `060c4916d03e49de82bac212d875269e3
 2. Independent, language-by-language translation review in coherent statistical concept batches.
 3. Deepen network-meta-analysis terminology review (`treatment`, `TE`, direct/indirect estimates, reference treatment) against source implementation and API docs.
 4. Reassess validator hardening only after classifying every metadata pattern; preserve current schema until a tested migration is available.
+
+
+## Additional terminology audits (2026-12-18)
+
+- `UNSELECTED-TERM-AUDIT.md` provides source-call-site triage of all 32 unselected term keys. It avoids promoting generic adjectives/options/notes/messages into statistical concepts. Exact term-render tracing remains open for nine keys: `complete`, `rejected`, `not rejected`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`.
+- `NETWORK-META-TERMINOLOGY-AUDIT.md` traces `treatment` / `TE` through implementation and API documentation. TE is a direct contrast estimate on the selected measure's scale, not automatically a standardized effect size. Japanese API text mixes 「処理」 and 「治療」; current format terms use 「処理」 and 「効果量」. The glossary notes record this; runtime locale/API values were not changed.
+- Glossary overview and inventories link both audits.
+
+Next: verify actual term-resolution call paths for the nine unresolved keys; then review core locale translations in coherent statistical batches. Keep proposed corrections separate from current dictionary values and preserve the no-runtime-change boundary.
