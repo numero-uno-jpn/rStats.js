@@ -22,8 +22,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (122)
 - [Where R fails and rStats.js returns a value](#r-fails) (397)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (225)
-- [Deliberate differences](#design-choice) (635)
-- [Behaviour matched to R](#matched) (55)
+- [Deliberate differences](#design-choice) (634)
+- [Behaviour matched to R](#matched) (56)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (31)
 - [Appendix A: notes and references](#appendix-a)
@@ -1653,7 +1653,6 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1299 | 1.35.1 | Contrasts and absent levels in betareg and tobit | (`betareg`, `tobit`; 1.35.1): R's betareg and tobit have no contrasts argument (passed on and ignored), where rStats.js applies them, and rStats.js's factor levels are those of the rows used, where R keeps the declared levels (with the baseline absent, R's other levels are aliased with the intercept): the same fit in another parameterization (the log-likelihoods and scales agree). | R: betareg |
 | D1303 | 1.35.1 | survreg's toler.chol and responses near 1e8 on a log scale | (`survreg`, `tobit`; 1.35.1; as D0987): toler.chol decides which columns are aliased in both, on different scales (rStats.js: Cholesky pivots below toler.chol times the largest diagonal entry of the information; R: a column's squared residual on the earlier columns relative to its sum of squares, below about 1.2 toler.chol divided by the sum of the weights); a log-scale distribution of a response near 1e8 is conditioned to about 1e-7 with a scale near 1e-8, and with tied responses the likelihood rises without bound as the scale falls, so the two stop at different points. | Survival analysis |
 | D1434 | 1.35.1 | betareg padded under naAction "exclude" | (`betareg`, `betaregResiduals`, `betaregPredict`; 1.43.0): R's betareg ignores `na.exclude` (its fitted values, residuals and predictions have only the rows used); rStats.js pads them with NaN at the rows left out, as its other fits do (Choice 4 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R (1.43.0). | R: betareg |
-| D1436 | 1.35.1 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude); geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.) experiments/fuzz1351-na-model.R (1.43.0). | R: geepack |
 | D1437 | 1.35.1 | multinom with two response levels left | (`multinom`, 1.43.0): where the rows left have only two of the response's levels, nnet's fitted values are one column (the second level's probability); rStats.js keeps a column per level. experiments/fuzz1351-na-model.R (1.43.0). | R: nnet |
 | D1459 | 1.44.3 | `loglm` | `loglm` with a data frame refuses a negative frequency, with `loglin`'s error "the counts must be non-negative numbers" (1.44.3). R's `loglm` fits it (with the frequency -3 in a 3 × 2 × 2 table, LR 20.038 on 7 df), where R's `loglin` refuses a negative count. | R: base R |
 
@@ -2148,6 +2147,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0768 | 1.17.0 |  | As R (kept on purpose): for the cloglog and loglog links the bias terms of BC and BR use the second derivative of the inverse link floored at about 2.2e-16 where it is negative (the exact derivative would move the estimates by about 1e-4); the deviance residuals take the absolute value of the log-likelihood difference (the saturated term at mean y is not always the larger); the residuals other than `"response"` are multiplied by the square root of the case weight. |  |
 | D0774 | 1.17.0 | `loglmAnova` | As R (kept on purpose): `loglmAnova`'s p-values are `1 - pchisq()`, so a p-value below about 1e-16 is 0 and small ones lose digits; a sampling zero fitted as 0 makes Pearson's statistic NaN. |  |
 | D1448 | 1.43.0 | geeglm with weights of 0 | (`geeglm`, 1.43.0; as geepack's since 1.47.0): geepack's fitted values of a geeglm fit include the rows of weight 0, with their response residuals and Pearson residuals of 0 (sqrt(0) times the residual). Since 1.47.0 rStats.js's `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` give the same (NaN before). experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R. | R: geepack |
+| D1436 | 1.47.0 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0, as geepack's since 1.47.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as geepack's fitted values under na.omit; `geePredict` without new data (and `naResid`) pads them with NaN at the rows left out under `naAction: "exclude"`, as R's fitted() of a na.exclude fit. Before 1.47.0 they had one value per input row, NaN at the rows left out, whatever `naAction`. experiments/fuzz1351-na-model.R (1.43.0; compared from 1.47.0). | R: geepack |
 
 <a id="matched-survival-analysis"></a>
 

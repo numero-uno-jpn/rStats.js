@@ -151,7 +151,6 @@ const throwsNot = (c: FuzzCase): boolean => {
 const KNOWN: KnownFuzz[] = [
   { fn: "betareg", when: (c) => c.opts["na.action"] === "exclude" && c.r.error === undefined, reason: "D1434: R's betareg ignores na.exclude (its outputs have the rows used); rStats.js pads them as the other fits" },
   { fn: "geeglm", when: (c) => /nrow\(zsca\)/.test(c.r.error ?? "") && throwsNot(c), reason: "D1435 (r-fails): geepack stops on a missing covariate, factor or cluster (\"nrow(zsca) and length(y) not match\"); rStats.js leaves the rows out" },
-  { fn: "geeglm", when: (c) => c.r.error === undefined && c.opts["na.action"] !== "exclude", reason: "D1436: geeglm's per-row fields are per input row (NaN at the rows left out) whatever naAction; geepack's fitted under na.omit has the rows used" },
   { fn: "rq", when: (c) => rWarned(c, /nonunique/) && sameAsComplete(c), reason: "D1295: R warns \"Solution may be nonunique\"; rStats.js returns another point of the same minimum (its fit is that of the complete rows)" },
   { fn: "survreg", when: (c) => place(c) === "keep" && rWarned(c, /Ran out of iterations/) && sameAsComplete(c), reason: "D0987: on the 6 rows left R runs out of iterations (an unbounded likelihood); the estimates differ where each stops" },
   { fn: "glm.nb", when: (c) => place(c) === "keep" && /missing value where/.test(c.r.error ?? ""), reason: "D1410 (r-fails): no overdispersion on the 6 rows left: R's theta.ml stops; rStats.js returns theta Infinity" },

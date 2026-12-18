@@ -134,3 +134,16 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   fails); fuzz1351-timeseries-expsmooth: the thetaf constant-series KNOWN (D0814) became stale (the constant series
   with missing values now agree with R) and is left out for thetaf; tsEdge120: decompose's internal NA is R's message.
 - Differences: D1443 rewritten (matched), D1242 and D0812 extended.
+
+## 4. D1436: geeglm's per-row fields (2026-12-18)
+
+- geeglm's fittedValues, linearPredictors, residuals and pearsonResiduals were one per input row with NaN at the rows
+  left out, whatever naAction (fuzz1351-na-model's KNOWN D1436 for every case not under exclude). geepack's fitted
+  values under na.omit have the rows of the model frame only (the rows of weight 0 included, D1448).
+- Change: the four fields one per row of the model frame (frame index, as lm's fields: the rows used), padded by
+  geePredict without new data under "exclude" (padOut, as before; it had nothing to pad) and by naResid. geeQIC took
+  mu at fit.rows[i] (an input row): now at its frame index (the input row less the rows left out before it).
+- R: fuzz1351-na-model's geeglm cases (na.omit and na.exclude, R's fitted per row used / padded) now compare without the
+  KNOWN and agree (no new probe needed). gee.test.ts's "drops rows with missing ... ids" expected NaN at the input
+  row: now length 3, and geePredict under exclude gives 4 with NaN at the row left out. 20 gee test files pass.
+- D1436 rewritten (matched).
