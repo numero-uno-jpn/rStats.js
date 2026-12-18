@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 574,
-    "needsMethodReview": 259,
+    "linked": 578,
+    "needsMethodReview": 255,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4836,9 +4836,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cohens-d.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standardized mean difference Cohen's d and its confidence interval"
+        }
+      ],
+      "evidence": [
+        "src/htest/effectSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.confint-rma-mv",
@@ -5396,9 +5404,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/eta-squared.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "olejnik_algina2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Generalized eta-squared estimators across common research designs"
+        },
+        {
+          "id": "lakens2013",
+          "role": "theoretical-background",
+          "appliesTo": "Eta-squared and partial eta-squared calculation and reporting"
+        }
+      ],
+      "evidence": [
+        "src/htest/effectSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.extract-aic",
@@ -5850,9 +5871,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/hedges-g.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hedges1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Small-sample bias correction J(df) for Cohen's d to obtain Hedges' g"
+        },
+        {
+          "id": "hedges_tipton_johnson2010",
+          "role": "theoretical-background",
+          "appliesTo": "Small-sample corrected standardized mean differences and effect-size estimation"
+        },
+        {
+          "id": "lakens2013",
+          "role": "theoretical-background",
+          "appliesTo": "Practical calculation and reporting of Hedges' g for t-test designs"
+        }
+      ],
+      "evidence": [
+        "src/htest/effectSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.heterogeneity-intervals",
@@ -7069,9 +7108,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/omega-squared.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "olejnik_algina2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Generalized omega-squared estimators and design dependence"
+        },
+        {
+          "id": "lakens2013",
+          "role": "theoretical-background",
+          "appliesTo": "Omega-squared as a less biased ANOVA effect-size estimator"
+        }
+      ],
+      "evidence": [
+        "src/htest/effectSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.omega",
