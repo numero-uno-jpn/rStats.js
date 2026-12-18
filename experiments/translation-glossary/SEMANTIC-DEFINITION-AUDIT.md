@@ -606,3 +606,23 @@ The GLM influence implementation distinguishes its weighted working residuals fr
 
 No separate glossary concepts were added for leverage, Cook's distance, DFBETA, DFFITS, or COVRATIO: the currently selected label inventory does not establish those as independent shared result labels. Their semantics are recorded here to guide interpretation of the model APIs without expanding the glossary beyond its source-key basis.
 
+## Generalized linear-model analysis of deviance
+
+**Glossary entries:** `analysisOfVariance`, `fStatistic`, and `deviance`  
+**Implementation:** `src/models/glmAnova.ts`
+
+The GLM interface exposes two distinct table modes:
+
+1. **One fitted model:** the table is sequential. Formula terms are added in formula order, with all design-matrix columns belonging to a factor or interaction tested together. For a matrix fit, predictor columns are added in column order. The first row is the null/intercept-only model (or the empty model without an intercept).
+2. **Several fitted models:** the table compares the supplied fits. The implementation requires the same number of rows, response, prior weights, and family/link/variance specification. A likelihood/deviance test is produced only for nested model pairs; non-nested pairs remain untested rather than being assigned a misleading likelihood-ratio p-value. Models with an estimated negative-binomial theta use the separate `glmNbAnova` comparison path.
+
+The available tests are not synonyms:
+- `Chisq` / `LRT`: the deviance difference is scaled by dispersion and compared with a chi-squared reference distribution.
+- `F`: the deviance difference per difference in degrees of freedom is divided by the selected dispersion estimate and compared with an F reference distribution using the reference model's residual degrees of freedom (infinite denominator df for fixed-dispersion families).
+- `Rao`: a score statistic formed from the smaller model's working residuals and working weights, projected onto the larger model's added design directions.
+- `Cp`: a model-comparison criterion column, not a hypothesis test or p-value.
+
+The default is `Chisq` for fixed-dispersion families (such as binomial and Poisson) or when a dispersion is supplied, and `F` otherwise. Thus an F statistic in GLM analysis is not necessarily the classical ratio of two sums-of-squares mean squares. The `fStatistic` glossary definition was generalized to distinguish the F reference distribution from the statistic's model-specific construction.
+
+The single-fit and multi-fit paths also differ in what is tested: a sequential term test is conditional on terms preceding it in the formula order, whereas a multi-fit comparison concerns the specified nested models. Neither should be described merely as “the proportion of variance explained by a term.”
+
