@@ -413,3 +413,26 @@ Cross-checked 12 test definitions against their actual API summary descriptions 
 - Fligner-Killeen: median-centered rank-based homogeneity-of-variance test.
 
 These edits improve the definitions, not the locale translations. The corresponding entries remain marked `transcribed-not-independently-reviewed`; the source-backed semantic refinement does not constitute specialist approval of the translations.
+
+
+## Additional rank, categorical, and rate procedures
+
+Added 17 more `FormatLocale.terms` entries:
+- Mood two-sample scale test and Tamhane T2 unequal-variance multiple comparison.
+- Quade, Page ordered aligned rank sum, and Williams trend tests.
+- Kendall's coefficient of concordance W and the runs test.
+- Chi-squared trend in proportions.
+- Exact Poisson test and comparison of Poisson rates.
+- Exact conditional independence test for stratified 2 x 2 x k tables.
+- G-test goodness of fit and independence.
+- Yates-corrected Pearson chi-squared, corrected Mantel-Haenszel, and one-/two-sample proportion tests.
+
+The glossary now has **179 entries**: 67 property labels and 112 terms/procedures. The 241-key `FormatLocale.terms` inventory therefore has 129 keys not yet selected. Source extraction and placeholder parity were rechecked for all 179 entries: 0 mismatches, 179 unique IDs, no missing definitions or contexts, and all eight language values present.
+
+## Current restart point
+
+1. Review the definitions for the latest 17 procedures, especially Mood/Tamhane scale and unequal-variance procedures, Quade/Page/Williams blocked/ordered designs, and the exact conditional stratified test.
+2. Continue selectively through the remaining 129 `FormatLocale.terms` keys; do not add superficial variants simply to increase coverage.
+3. Review cross-locale semantic flags (spectral phase, treatment wording, trend/remainder, and test-name variants).
+4. Run `validate.mjs` in a real repository checkout; it remains unexecuted here.
+5. Reconcile the procedure/worklog after any further batch and preserve the exact branch tip.
