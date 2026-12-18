@@ -563,3 +563,34 @@ The glossary now has **200 concepts** (67 labels + 133 terms) plus **17 source v
 3. Continue semantic review of the 200 concepts, especially treatment/TE, spectral phase, and any context-sensitive effect-size terminology.
 4. Run `validate.mjs` in a real repository checkout; schema v2 and source-variant checks are implemented but still unexecuted.
 5. Keep the branch documentation-only and preserve the latest worklog/procedure restart point.
+
+
+## Z tests, family/link terms, and correction variants
+
+Added eight concepts:
+- one-sample and two-sample z tests, explicitly defined for known population standard deviations (confirmed against `zTest#summary`);
+- Weibull and logistic distribution families;
+- logit and identity link functions;
+- Euclidean distance;
+- Fisher's central mid-p exact-test method, with a note that mid-p is less conservative but does not retain the same strict exact-test size guarantee.
+
+Added 12 exact source variants:
+- asymptotic one- and two-sample Kolmogorov-Smirnov methods;
+- continuity-corrected McNemar;
+- continuity-corrected one-sample proportion and uncorrected two-sample proportion methods;
+- Williams- and Yates-corrected G tests;
+- three linear-regression funnel-asymmetry formulations;
+- one-sided Fisher mid-p;
+- uncorrected Mantel-Haenszel.
+
+Generalized the associated concept definitions so exact/asymptotic and corrected/uncorrected renderings are variants of the same underlying procedure, rather than duplicated concepts.
+
+The glossary now contains **208 concepts** (67 labels + 141 terms) and **29 source variants** attached to 19 concepts. The 241-key `FormatLocale.terms` inventory has 71 unselected keys. Manual validation checked 237 source phrases across all eight locales: 0 source mismatches, 0 placeholder mismatches, 208 unique IDs, no duplicate source keys, and no missing definitions or contexts.
+
+## Current restart point
+
+1. Review the new z-test, distribution/link, Euclidean, and Fisher mid-p definitions.
+2. Review the 29 source variants for whether each variant belongs under its base concept and whether the context text is specific enough.
+3. Continue selectively through the 71 unselected `FormatLocale.terms` keys; avoid low-value generic labels and punctuation/capitalization-only variants.
+4. Continue cross-locale semantic review of treatment/TE, spectral phase, and other potentially misleading terms.
+5. Run `validate.mjs` in a repository checkout; it now checks schema v2 and all source variants but has not yet been executed.
