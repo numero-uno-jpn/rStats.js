@@ -1123,7 +1123,96 @@
         "ptBR": "diferença de médias"
       },
       "note": "The locale dictionary also contains the near-synonymous key 'difference in means'; keep source-specific variants distinguishable where their contexts differ.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "difference in means",
+            "translationKey": "difference in means",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "difference in means",
+            "ja": "平均の差",
+            "fr": "différence de moyennes",
+            "de": "Mittelwertdifferenz",
+            "es": "diferencia de medias",
+            "zhHans": "均值之差",
+            "ko": "평균의 차이",
+            "ptBR": "diferença de médias"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "mean difference (x - y)",
+            "translationKey": "mean difference (x - y)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "mean difference (x - y)",
+            "ja": "平均の差 (x - y)",
+            "fr": "différence de moyennes (x - y)",
+            "de": "Mittelwertdifferenz (x - y)",
+            "es": "diferencia de medias (x - y)",
+            "zhHans": "均值差 (x - y)",
+            "ko": "평균 차이 (x - y)",
+            "ptBR": "diferença de médias (x - y)"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "difference in means between group {a} and group {b}",
+            "translationKey": "difference in means between group {a} and group {b}",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "difference in means between group {a} and group {b}",
+            "ja": "群 {a} と群 {b} の平均の差",
+            "fr": "différence de moyennes entre le groupe {a} et le groupe {b}",
+            "de": "Mittelwertdifferenz zwischen Gruppe {a} und Gruppe {b}",
+            "es": "diferencia de medias entre el grupo {a} y el grupo {b}",
+            "zhHans": "{a} 组与 {b} 组的均值之差",
+            "ko": "{a} 집단과 {b} 집단의 평균의 차이",
+            "ptBR": "diferença de médias entre o grupo {a} e o grupo {b}"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        }
+      ]
     },
     {
       "id": "meanInGroup",
@@ -1157,7 +1246,67 @@
         "ptBR": "média no grupo {a}"
       },
       "note": "The placeholder {a} is retained verbatim in every locale.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "mean of x",
+            "translationKey": "mean of x",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "mean of x",
+            "ja": "x の平均",
+            "fr": "moyenne de x",
+            "de": "Mittelwert von x",
+            "es": "media de x",
+            "zhHans": "x 的均值",
+            "ko": "x의 평균",
+            "ptBR": "média de x"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "mean of y",
+            "translationKey": "mean of y",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "mean of y",
+            "ja": "y の平均",
+            "fr": "moyenne de y",
+            "de": "Mittelwert von y",
+            "es": "media de y",
+            "zhHans": "y 的均值",
+            "ko": "y의 평균",
+            "ptBR": "média de y"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        }
+      ]
     },
     {
       "id": "meanOfDifferences",
@@ -1565,7 +1714,38 @@
         "ptBR": "diferença de proporções"
       },
       "note": "The dictionary also has the singular key 'difference in proportion' as a separate output phrase.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "difference in proportion",
+            "translationKey": "difference in proportion",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "difference in proportion",
+            "ja": "比率の差",
+            "fr": "différence de proportions",
+            "de": "Differenz der Anteile",
+            "es": "diferencia de proporciones",
+            "zhHans": "比例之差",
+            "ko": "비율의 차이",
+            "ptBR": "diferença de proporções"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        }
+      ]
     },
     {
       "id": "aucDifference",
@@ -1599,7 +1779,38 @@
         "ptBR": "diferença de AUC"
       },
       "note": "The locale dictionary also has 'difference in AUC'; these are near-synonymous output phrases.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "difference in AUC",
+            "translationKey": "difference in AUC",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "difference in AUC",
+            "ja": "AUC の差",
+            "fr": "différence d'AUC",
+            "de": "AUC-Differenz",
+            "es": "diferencia de AUC",
+            "zhHans": "AUC 差异",
+            "ko": "AUC 차이",
+            "ptBR": "diferença de AUC"
+          },
+          "context": "Alternate result phrase for the same statistical concept; retained because it is a distinct source key and may be used in a different result layout."
+        }
+      ]
     },
     {
       "id": "rankBiserialCorrelation",
@@ -5527,6 +5738,278 @@
         "ptBR": "Teste exato de Kolmogorov-Smirnov para uma amostra"
       },
       "note": "Exact p-value computation is distinct from the asymptotic approximation for the same test.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "treatmentNetworkMetaAnalysis",
+      "concept": "treatment",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "treatment",
+        "translationKey": "treatment",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An intervention or treatment arm being compared in a study; in network meta-analysis, each treatment is represented as a node in the treatment network.",
+      "context": "Network meta-analysis and other intervention-comparison designs.",
+      "translations": {
+        "en": "treatment",
+        "ja": "処理",
+        "fr": "traitement",
+        "de": "Behandlung",
+        "es": "tratamiento",
+        "zhHans": "处理",
+        "ko": "처치",
+        "ptBR": "tratamento"
+      },
+      "note": "The current Japanese terms dictionary uses 「処理」 and Simplified Chinese uses 「处理」; Korean uses 「처치」. API descriptions inconsistently use 「処理」 and 「治療」 for network-meta-analysis treatments. Review whether 「治療」 or the broader 「介入」 is the preferred Japanese term.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "treatmentEffectTE",
+      "concept": "TE",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "TE",
+        "translationKey": "TE",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An estimated treatment-effect contrast between two interventions, such as a log odds ratio, log risk ratio, risk difference, or mean difference.",
+      "context": "Network meta-analysis; TE compares treat1 with treat2.",
+      "translations": {
+        "en": "TE",
+        "ja": "効果量",
+        "fr": "effet du traitement",
+        "de": "Behandlungseffekt",
+        "es": "efecto del tratamiento",
+        "zhHans": "效应量",
+        "ko": "효과 크기",
+        "ptBR": "efeito do tratamento"
+      },
+      "note": "The API defines TE as a direct treatment-effect estimate. Current Japanese 「効果量」, Simplified Chinese 「效应量」, and Korean 「효과 크기」 can be read as generic effect size; API Japanese prose also uses 「処理効果」. Review terminology across these locales.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "locationParameter",
+      "concept": "location",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "location",
+        "translationKey": "location",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A distribution parameter specifying its central position; it need not equal the arithmetic mean.",
+      "context": "Location and scale tests, including rank-based two-sample procedures.",
+      "translations": {
+        "en": "location",
+        "ja": "位置",
+        "fr": "position",
+        "de": "Lage",
+        "es": "localización",
+        "zhHans": "位置",
+        "ko": "위치",
+        "ptBR": "localização"
+      },
+      "note": "Keep distinct from location as a spatial position or geographic location.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "relativeEffect",
+      "concept": "P(X<Y)+.5*P(X=Y)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "P(X<Y)+.5*P(X=Y)",
+        "translationKey": "P(X<Y)+.5*P(X=Y)",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The probability that a random observation from X exceeds one from Y, plus half the probability of a tie; the Brunner-Munzel relative effect.",
+      "context": "Brunner-Munzel and related probabilistic-index comparisons.",
+      "translations": {
+        "en": "P(X<Y)+.5*P(X=Y)",
+        "ja": "P(X<Y)+.5*P(X=Y)",
+        "fr": "P(X<Y)+.5*P(X=Y)",
+        "de": "P(X<Y)+.5*P(X=Y)",
+        "es": "P(X<Y)+.5*P(X=Y)",
+        "zhHans": "P(X<Y)+.5*P(X=Y)",
+        "ko": "P(X<Y)+.5*P(X=Y)",
+        "ptBR": "P(X<Y)+.5*P(X=Y)"
+      },
+      "note": "Under the Brunner-Munzel null hypothesis, this relative effect equals 1/2.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "rocAuc",
+      "concept": "AUC of {roc}",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "AUC of {roc}",
+        "translationKey": "AUC of {roc}",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The area under the receiver operating characteristic (ROC) curve identified by {roc}.",
+      "context": "Diagnostic-accuracy and time-dependent ROC results.",
+      "translations": {
+        "en": "AUC of {roc}",
+        "ja": "{roc} の AUC",
+        "fr": "AUC de {roc}",
+        "de": "AUC von {roc}",
+        "es": "AUC de {roc}",
+        "zhHans": "{roc} 的 AUC",
+        "ko": "{roc}의 AUC",
+        "ptBR": "AUC de {roc}"
+      },
+      "note": "The placeholder {roc} is a data-derived ROC label and must be preserved.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "differenceInPseudoMedian",
+      "concept": "difference in (pseudo)median",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "difference in (pseudo)median",
+        "translationKey": "difference in (pseudo)median",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The difference between two sample medians or pseudomedians, depending on the rank-based procedure.",
+      "context": "Nonparametric two-sample comparisons and Hodges-Lehmann location estimates.",
+      "translations": {
+        "en": "difference in (pseudo)median",
+        "ja": "(疑似) 中央値の差",
+        "fr": "différence de (pseudo-)médianes",
+        "de": "Differenz der (Pseudo-)Mediane",
+        "es": "diferencia de pseudomedianas",
+        "zhHans": "(伪)中位数差异",
+        "ko": "(의사)중앙값의 차이",
+        "ptBR": "diferença de (pseudo)medianas"
+      },
+      "note": "The source wording intentionally covers median and pseudomedian variants.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "tValue",
+      "concept": "t value",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "t value",
+        "translationKey": "t value",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The observed value of a t-distributed test statistic.",
+      "context": "t tests and coefficient tests.",
+      "translations": {
+        "en": "t value",
+        "ja": "t 値",
+        "fr": "valeur t",
+        "de": "t-Wert",
+        "es": "valor t",
+        "zhHans": "t 值",
+        "ko": "t 값",
+        "ptBR": "valor t"
+      },
+      "note": "Keep distinct from the critical t quantile.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "zValue",
+      "concept": "z value",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "z value",
+        "translationKey": "z value",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The observed value of a standard-normal test statistic or its asymptotic z approximation.",
+      "context": "z tests and large-sample inference.",
+      "translations": {
+        "en": "z value",
+        "ja": "z 値",
+        "fr": "valeur z",
+        "de": "z-Wert",
+        "es": "valor z",
+        "zhHans": "z 值",
+        "ko": "z 값",
+        "ptBR": "valor z"
+      },
+      "note": "Keep distinct from a z critical value or quantile.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
