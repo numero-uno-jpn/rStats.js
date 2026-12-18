@@ -171,7 +171,7 @@
 - `same sample sizes`
 - `difference in means`
 - `mean difference`
-- `mean`
+- **`mean`**
 - `mean of x`
 - `difference in means between group {a} and group {b}`
 - `mean in group {a}`
@@ -188,21 +188,21 @@
 - `ratio of variances`
 - `ratio of scales`
 - `probability of success`
-- `correlation`
-- `rho`
-- `tau`
+- **`correlation`**
+- **`rho`**
+- **`tau`**
 - `event rate`
 - `rate ratio`
 - `prop 1`
 - `prop 2`
-- `p`
+- **`p`**
 - `P(X<Y)+.5*P(X=Y)`
 - `difference in proportions`
 - `AUC difference`
 - `difference in AUC`
-- `variance`
-- `standard deviation`
-- `median of x`
+- **`variance`**
+- **`standard deviation`**
+- **`median of x`**
 - `gaussian`
 - `binomial`
 - `poisson`
@@ -239,12 +239,12 @@
 - `number of successes`
 - `number of events`
 - `number of trials`
-- `test statistic`
+- **`test statistic`**
 - `Brunner-Munzel Test Statistic`
-- `num df`
-- `denom df`
+- **`num df`**
+- **`denom df`**
 - `time base`
-- `statistic`
+- **`statistic`**
 - `increasing`
 - `decreasing`
 - `prop {n}`
@@ -254,19 +254,19 @@
 ### Reviewed variant decisions
 
 The following four remaining keys are now represented as exact source variants rather than separate concepts:
-- `median of x` → `median`: identifies which sample's median is displayed.
-- `test statistic` → `statistic`: explicit wording for the statistic reported by a test.
-- `num df` → `numerator df`: abbreviated numerator degrees-of-freedom label.
-- `denom df` → `denominator df`: abbreviated denominator degrees-of-freedom label.
+- **`median of x`** → `median`: identifies which sample's median is displayed.
+- **`test statistic`** → `statistic`: explicit wording for the statistic reported by a test.
+- **`num df`** → `numerator df`: abbreviated numerator degrees-of-freedom label.
+- **`denom df`** → `denominator df`: abbreviated denominator degrees-of-freedom label.
 
 The remaining 44 keys were not added mechanically. They include generic method/options, explanatory sample-size text, group-indexed proportion labels, hypothesis-direction values, fit-status/error messages, and generic parameter/variable descriptors. Continue to inspect call sites before treating any of these as stable reusable concepts.
 
 
 ### Additional coefficient and probability labels
 
-- `rho` is a standalone label for Spearman's rank-correlation coefficient (Spearman's rho, ρ), not a generic Greek-letter parameter. It is represented by the `spearmanRho` concept.
-- `tau` is a standalone label for Kendall's rank-correlation coefficient (Kendall's tau, τ), based on concordant and discordant pairs. It is represented by the `kendallTau` concept.
-- `p` is translated as a p-value in all seven locales, so it is recorded as a source variant of the existing `pValue` concept rather than as generic probability.
+- **`rho`** is a standalone label for Spearman's rank-correlation coefficient (Spearman's rho, ρ), not a generic Greek-letter parameter. It is represented by the `spearmanRho` concept.
+- **`tau`** is a standalone label for Kendall's rank-correlation coefficient (Kendall's tau, τ), based on concordant and discordant pairs. It is represented by the `kendallTau` concept.
+- **`p`** is translated as a p-value in all seven locales, so it is recorded as a source variant of the existing `pValue` concept rather than as generic probability.
 
 The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The `p` locale values are `p 値`, `valeur p`, `p-Wert`, `valor p`, `p 值`, `p 값`, and `valor-p` (ja, fr, de, es, zh-Hans, ko, pt-BR).
 
@@ -274,10 +274,10 @@ The locale values for `rho` and `tau` are the same mathematical symbols in all s
 ### Term keys shared with result-property labels
 
 The following five English keys also occur as existing `FormatLocale.labels` concepts. Their seven non-English `FormatLocale.terms` values were checked individually and exactly match the label translations. They are recorded as term-map source variants under the existing concepts, rather than as duplicate statistical concepts:
-- `mean` → `mean`
-- `correlation` → `correlation`
-- `variance` → `variance`
-- `standard deviation` → `sd`
-- `statistic` → `statistic`
+- **`mean`** → `mean`
+- **`correlation`** → `correlation`
+- **`variance`** → `variance`
+- **`standard deviation`** → `sd`
+- **`statistic`** → `statistic`
 
 This preserves the distinction between dictionary provenance and concept identity. The source key `statistic` already has the separate `test statistic` variant; the additional `statistic` term-map key is not a duplicate within the same dictionary because the host primary entry comes from the label map.
