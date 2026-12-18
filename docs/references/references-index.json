@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 456,
-    "withDOI": 355,
+    "records": 463,
+    "withDOI": 359,
     "withPMID": 57,
-    "withISBN": 48,
-    "withJapaneseNotes": 456,
-    "linkedToApi": 327
+    "withISBN": 49,
+    "withJapaneseNotes": 463,
+    "linkedToApi": 335
   },
   "records": [
     {
@@ -515,12 +515,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Kendall の順位相関係数 (τ) の原著論文。</p>\n<p>2 つの順位の組で、順序が一致するペアと不一致のペアの数の差から相関を測る。</p>",
       "apiFunctions": [
+        "cor",
         "corTest"
       ],
       "apiAreas": [
+        "descriptive",
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/descriptive/cov.ts",
         "src/htest/cor.ts"
       ]
     },
@@ -2202,12 +2205,16 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Pearson 積率相関係数 (r) の概念を定式化した論文。</p>\n<p>Francis Galton が導入した相関の概念を発展させ、\n2変数の線形関係の強さと方向を -1 から 1 の値で表す\n相関係数の定義を与えた。</p>\n<p>統計学において最も基本的かつ広く使用される指標のひとつであり、\nPearson はその後も χ² 検定など多くの統計手法を確立した。</p>",
       "apiFunctions": [
-        "corTest"
+        "cor",
+        "corTest",
+        "cov"
       ],
       "apiAreas": [
+        "descriptive",
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/descriptive/cov.ts",
         "src/htest/cor.ts"
       ]
     },
@@ -2278,12 +2285,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Spearman の順位相関係数 (ρ) の原著論文。</p>\n<p>2変数をそれぞれ順位に変換してから Pearson 相関係数を計算する\nノンパラメトリックな相関指標を提案した。</p>\n<p>正規性を仮定しない相関の指標として広く使われており、\n単調な非線形関係も捉えることができる。</p>\n<p>著者の Charles Spearman は心理学者であり、\n知能の一般因子 (g 因子) の提唱者としても知られる。</p>",
       "apiFunctions": [
+        "cor",
         "corTest"
       ],
       "apiAreas": [
+        "descriptive",
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/descriptive/cov.ts",
         "src/htest/cor.ts"
       ]
     },
@@ -6638,12 +6648,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>影響関数・ロバスト推定・尺度・回帰の体系的教科書。src/models/rlm.ts のロバスト M 推定と影響関数の理論的根拠。</p>",
       "apiFunctions": [
+        "mad",
         "rlm"
       ],
       "apiAreas": [
+        "descriptive",
         "regression"
       ],
       "sourceFiles": [
+        "src/descriptive/quantile.ts",
         "src/models/rlm.ts"
       ]
     },
@@ -13605,21 +13618,25 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>running median、3RS3R などの Tukey smoother と探索的データ解析を体系化した教科書。src/smoothing/runmed.ts と tukeySmooth.ts の根拠。</p>",
+      "noteJa": "<p>探索的データ解析の原典書。五数要約・hinge と箱ひげ図、median polish など Tukey の抵抗性手法の基礎資料。src/descriptive/quantile.ts、src/descriptive/boxplotStats.ts、src/models/tukeyEda.ts の根拠。</p>",
       "apiFunctions": [
         "boxplotStats",
         "fivenum",
+        "line",
+        "medpolish",
         "runmed",
         "smoothEnds",
         "tukeySmooth"
       ],
       "apiAreas": [
         "descriptive",
+        "regression",
         "smoothing"
       ],
       "sourceFiles": [
         "src/descriptive/boxplotStats.ts",
         "src/descriptive/quantile.ts",
+        "src/models/tukeyEda.ts",
         "src/smoothing/runmed.ts",
         "src/smoothing/tukeySmooth.ts"
       ]
@@ -16895,12 +16912,14 @@
       "noteJa": "<p>統計ソフト間で異なる標本分位点の定義を共通記法で比較し、9 種の標本分位点定義を整理した論文。src/descriptive の quantile と関連する分位点 API の根拠。</p>",
       "apiFunctions": [
         "IQR",
+        "qqline",
         "quantile"
       ],
       "apiAreas": [
         "descriptive"
       ],
       "sourceFiles": [
+        "src/descriptive/qq.ts",
         "src/descriptive/quantile.ts"
       ]
     },
@@ -16990,13 +17009,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>統計的工程管理と Shewhart 管理図を体系化した原著書。src/descriptive の qcc / Shewhart control chart / process capability の基礎資料。</p>",
       "apiFunctions": [
+        "ocCurves",
         "qcc"
       ],
       "apiAreas": [
         "descriptive"
       ],
       "sourceFiles": [
-        "src/descriptive/qcc.ts"
+        "src/descriptive/qcc.ts",
+        "src/descriptive/qccTools.ts"
       ]
     },
     {
@@ -17229,9 +17250,15 @@
       },
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>品質管理、Pareto 分析、工程能力と管理図の実務を体系化した初期の標準ハンドブック。src/descriptive の paretoChart と processCapability の背景資料。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "paretoChart"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "filliben1975",
@@ -17363,6 +17390,251 @@
       ],
       "sourceFiles": [
         "src/descriptive/hist.ts"
+      ]
+    },
+    {
+      "id": "hotelling1947",
+      "citationKey": "hotelling1947",
+      "type": "chapter",
+      "title": "Multivariate Quality Control, Illustrated by the Air Testing of Sample Bombsights",
+      "authors": [
+        "Hotelling H"
+      ],
+      "year": 1947,
+      "publication": {
+        "containerTitle": "Techniques of Statistical Analysis",
+        "publisher": "McGraw-Hill",
+        "pages": "111-184"
+      },
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>多変量品質管理に Hotelling の T² 統計量を導入した章。src/descriptive/qccTools.ts の mqcc による多変量管理図の原典。</p>",
+      "apiFunctions": [
+        "mqcc"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qccTools.ts"
+      ]
+    },
+    {
+      "id": "velleman_hoaglin1981_book",
+      "citationKey": "velleman_hoaglin1981_book",
+      "type": "book",
+      "title": "Applications, Basics, and Computing of Exploratory Data Analysis",
+      "authors": [
+        "Velleman PF",
+        "Hoaglin DC"
+      ],
+      "year": 1981,
+      "publication": {
+        "publisher": "Duxbury Press"
+      },
+      "identifiers": {
+        "ISBN": "0-87150-409-X"
+      },
+      "links": [
+        {
+          "label": "Cornell archive",
+          "url": "https://hdl.handle.net/1813/78"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Tukey の探索的データ解析手法を導出・実装例とともに解説する書籍。抵抗性直線など src/models/tukeyEda.ts の line の根拠。</p>",
+      "apiFunctions": [
+        "line"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/tukeyEda.ts"
+      ]
+    },
+    {
+      "id": "blom1958_book",
+      "citationKey": "blom1958_book",
+      "type": "book",
+      "title": "Statistical Estimates and Transformed Beta-Variables",
+      "authors": [
+        "Blom G"
+      ],
+      "year": 1958,
+      "publication": {
+        "publisher": "Wiley; Almqvist & Wiksell"
+      },
+      "links": [
+        {
+          "label": "CiNii",
+          "url": "https://ci.nii.ac.jp/ncid/BA11380858"
+        },
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=rWoGAQAAIAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>順序統計量と正規確率プロットの plotting positions に関する理論的資料。src/descriptive/qq.ts の ppoints と qqnorm の位置付けの根拠。</p>",
+      "apiFunctions": [
+        "ppoints",
+        "qqnorm"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qq.ts"
+      ]
+    },
+    {
+      "id": "bissell1990",
+      "citationKey": "bissell1990",
+      "type": "article",
+      "title": "How Reliable is Your Capability Index?",
+      "authors": [
+        "Bissell AF"
+      ],
+      "year": 1990,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series C (Applied Statistics)",
+        "volume": 39,
+        "issue": 3,
+        "pages": "331-340"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2347383"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2347383",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2347383"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>工程能力指数の標本誤差、標準誤差と信頼限界の近似を導く論文。src/descriptive/qccTools.ts の processCapability における Bissell の Cp_k 信頼限界の根拠。</p>",
+      "apiFunctions": [
+        "processCapability"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qccTools.ts"
+      ]
+    },
+    {
+      "id": "boyles1991",
+      "citationKey": "boyles1991",
+      "type": "article",
+      "title": "The Taguchi Capability Index",
+      "authors": [
+        "Boyles RA"
+      ],
+      "year": 1991,
+      "publication": {
+        "journal": "Journal of Quality Technology",
+        "volume": 23,
+        "issue": 1,
+        "pages": "17-26"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00224065.1991.11979279"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00224065.1991.11979279",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00224065.1991.11979279"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Taguchi の損失関数に基づく C_pm 指数とその統計的性質を扱う論文。src/descriptive/qccTools.ts の processCapability における Boyles の C_pm 信頼限界の根拠。</p>",
+      "apiFunctions": [
+        "processCapability"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qccTools.ts"
+      ]
+    },
+    {
+      "id": "chou_owen_borrego1990",
+      "citationKey": "chou_owen_borrego1990",
+      "type": "article",
+      "title": "Lower Confidence Limits on Process Capability Indices",
+      "authors": [
+        "Chou YM",
+        "Owen DB",
+        "Borrego SA"
+      ],
+      "year": 1990,
+      "publication": {
+        "journal": "Journal of Quality Technology",
+        "volume": 22,
+        "issue": 3,
+        "pages": "223-229"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00224065.1990.11979242"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00224065.1990.11979242",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00224065.1990.11979242"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>C_p、C_pl、C_pu、C_pk の下側信頼限界を導く論文。src/descriptive/qccTools.ts の processCapability における Chou の信頼限界の根拠。</p>",
+      "apiFunctions": [
+        "processCapability"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qccTools.ts"
+      ]
+    },
+    {
+      "id": "nelson1984",
+      "citationKey": "nelson1984",
+      "type": "article",
+      "title": "The Shewhart Control Chart—Tests for Special Causes",
+      "authors": [
+        "Nelson LS"
+      ],
+      "year": 1984,
+      "publication": {
+        "journal": "Journal of Quality Technology",
+        "volume": 16,
+        "issue": 4,
+        "pages": "237-239"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00224065.1984.11978921"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00224065.1984.11978921",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00224065.1984.11978921"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Shewhart 管理図における特殊原因の検出規則を整理した論文。src/descriptive/qcc.ts の shewhartRules の根拠。</p>",
+      "apiFunctions": [
+        "shewhartRules"
+      ],
+      "apiAreas": [
+        "descriptive"
+      ],
+      "sourceFiles": [
+        "src/descriptive/qcc.ts"
       ]
     }
   ]
