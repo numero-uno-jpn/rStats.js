@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 196,
-    "needsMethodReview": 702,
+    "linked": 198,
+    "needsMethodReview": 700,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -4597,6 +4597,11 @@
           "id": "thompson_higgins2002",
           "role": "algorithm-or-method-source",
           "appliesTo": "subgroup/meta-regression interpretation and heterogeneity decomposition"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4668,6 +4673,11 @@
           "id": "robins_breslow_greenland1986",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=MH with measure=OR; Robins–Breslow–Greenland variance estimator"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4686,6 +4696,11 @@
           "id": "hedges1981",
           "role": "algorithm-or-method-source",
           "appliesTo": "sm=SMD; Hedges standardized mean difference and exact small-sample J correction"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4704,6 +4719,11 @@
           "id": "fisher1921",
           "role": "algorithm-or-method-source",
           "appliesTo": "Fisher z transformation of sample correlations"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4742,6 +4762,11 @@
           "id": "yusuf_peto_lewis_collins_sleight1985",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4795,6 +4820,11 @@
           "id": "imhof1961",
           "role": "algorithm-or-method-source",
           "appliesTo": "weighted chi-square distribution integral used for generalized-Q interval"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4819,6 +4849,11 @@
           "id": "sato_greenland_robins1989",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=MH with measure=IRD; risk-difference variance estimator"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4857,6 +4892,11 @@
           "id": "yusuf_peto_lewis_collins_sleight1985",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=Peto; observed-minus-expected pooled odds ratio"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4869,9 +4909,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metamean.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metaprop-glmm",
@@ -4902,9 +4950,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metaprop.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metarate",
@@ -4918,6 +4974,11 @@
           "id": "greenland_robins1985",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=MH; sparse-data rate ratio / rate difference estimators"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -4941,6 +5002,11 @@
           "id": "knapp_hartung2003",
           "role": "algorithm-or-method-source",
           "appliesTo": "random-effects meta-regression coefficient tests with small-sample adjustment"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
@@ -5783,6 +5849,16 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "knapp_hartung2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "meta-regression with a single moderator: Knapp–Hartung small-sample test"
         }
       ],
       "evidence": [
@@ -5857,6 +5933,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
+        },
+        {
+          "id": "cochran1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
         }
       ],
       "evidence": [
