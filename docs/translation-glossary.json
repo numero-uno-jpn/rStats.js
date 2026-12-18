@@ -2606,6 +2606,964 @@
       },
       "note": "The Japanese locale uses 「項」.",
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "welchTwoSampleTTest",
+      "concept": "Welch Two Sample t-test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Welch Two Sample t-test",
+        "translationKey": "Welch Two Sample t-test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A two-sample t-test comparing independent group means without assuming equal population variances.",
+      "context": "Two independent samples; unequal-variance t test.",
+      "translations": {
+        "en": "Welch Two Sample t-test",
+        "ja": "Welch の 2 標本 t 検定",
+        "fr": "Test t de Welch pour deux échantillons",
+        "de": "Welch-t-Test für zwei Stichproben",
+        "es": "Prueba t de Welch para dos muestras",
+        "zhHans": "Welch 两样本 t 检验",
+        "ko": "Welch 2표본 t 검정",
+        "ptBR": "Teste t de Welch para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oneSampleTTest",
+      "concept": "One Sample t-test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "One Sample t-test",
+        "translationKey": "One Sample t-test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A t-test of a sample mean against a specified null value.",
+      "context": "One-sample mean inference.",
+      "translations": {
+        "en": "One Sample t-test",
+        "ja": "1 標本 t 検定",
+        "fr": "Test t pour un échantillon",
+        "de": "t-Test für eine Stichprobe",
+        "es": "Prueba t para una muestra",
+        "zhHans": "单样本 t 检验",
+        "ko": "1표본 t 검정",
+        "ptBR": "Teste t para uma amostra"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pairedTTest",
+      "concept": "Paired t-test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Paired t-test",
+        "translationKey": "Paired t-test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A t-test of the mean of within-pair differences against a specified null value.",
+      "context": "Paired or matched observations.",
+      "translations": {
+        "en": "Paired t-test",
+        "ja": "対応のある t 検定",
+        "fr": "Test t pour données appariées",
+        "de": "t-Test für verbundene Stichproben",
+        "es": "Prueba t pareada",
+        "zhHans": "配对 t 检验",
+        "ko": "대응표본 t 검정",
+        "ptBR": "Teste t pareado"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "fTestVariances",
+      "concept": "F test to compare two variances",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "F test to compare two variances",
+        "translationKey": "F test to compare two variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An F test comparing two population variances under a normal-sampling model.",
+      "context": "Two-sample variance comparison.",
+      "translations": {
+        "en": "F test to compare two variances",
+        "ja": "2 つの分散を比べる F 検定",
+        "fr": "Test F de comparaison de deux variances",
+        "de": "F-Test zum Vergleich zweier Varianzen",
+        "es": "Prueba F para comparar dos varianzas",
+        "zhHans": "比较两个方差的 F 检验",
+        "ko": "두 분산 비교 F 검정",
+        "ptBR": "Teste F para comparar duas variâncias"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "bartlettTest",
+      "concept": "Bartlett test of homogeneity of variances",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Bartlett test of homogeneity of variances",
+        "translationKey": "Bartlett test of homogeneity of variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of the null hypothesis that several groups have equal variances, with sensitivity to departures from normality.",
+      "context": "Homogeneity of variance across groups.",
+      "translations": {
+        "en": "Bartlett test of homogeneity of variances",
+        "ja": "分散の均一性の Bartlett 検定",
+        "fr": "Test de Bartlett d'homogénéité des variances",
+        "de": "Bartlett-Test auf Varianzhomogenität",
+        "es": "Prueba de Bartlett de homogeneidad de varianzas",
+        "zhHans": "方差齐性的 Bartlett 检验",
+        "ko": "분산 동질성 Bartlett 검정",
+        "ptBR": "Teste de Bartlett de homogeneidade de variâncias"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "flignerKilleenTest",
+      "concept": "Fligner-Killeen test of homogeneity of variances",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Fligner-Killeen test of homogeneity of variances",
+        "translationKey": "Fligner-Killeen test of homogeneity of variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test of equality of scale/variance across groups that is robust to non-normality.",
+      "context": "Homogeneity of variance across groups.",
+      "translations": {
+        "en": "Fligner-Killeen test of homogeneity of variances",
+        "ja": "分散の均一性の Fligner-Killeen 検定",
+        "fr": "test de Fligner-Killeen d'homogénéité des variances",
+        "de": "Fligner-Killeen-Test auf Homogenität der Varianzen",
+        "es": "Prueba de Fligner-Killeen de homogeneidad de varianzas",
+        "zhHans": "方差齐性的 Fligner-Killeen 检验",
+        "ko": "분산의 동질성에 대한 Fligner-Killeen 검정",
+        "ptBR": "Teste de Fligner-Killeen de homogeneidade de variâncias"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "ansariBradleyTest",
+      "concept": "Ansari-Bradley test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Ansari-Bradley test",
+        "translationKey": "Ansari-Bradley test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A two-sample rank test for comparing scale between independent distributions.",
+      "context": "Two-sample scale comparison.",
+      "translations": {
+        "en": "Ansari-Bradley test",
+        "ja": "Ansari-Bradley 検定",
+        "fr": "test d'Ansari-Bradley",
+        "de": "Ansari-Bradley-Test",
+        "es": "Prueba de Ansari-Bradley",
+        "zhHans": "Ansari-Bradley 检验",
+        "ko": "Ansari-Bradley 검정",
+        "ptBR": "Teste de Ansari-Bradley"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "leveneTest",
+      "concept": "Levene's Test for Homogeneity of Variance",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Levene's Test for Homogeneity of Variance",
+        "translationKey": "Levene's Test for Homogeneity of Variance",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of equality of variances across groups based on deviations from group centers.",
+      "context": "Homogeneity of variance across groups.",
+      "translations": {
+        "en": "Levene's Test for Homogeneity of Variance",
+        "ja": "分散の均一性の Levene 検定",
+        "fr": "test de Levene d'homogénéité des variances",
+        "de": "Levene-Test auf Homogenität der Varianzen",
+        "es": "Prueba de Levene de homogeneidad de varianzas",
+        "zhHans": "方差齐性的 Levene 检验",
+        "ko": "분산의 동질성에 대한 Levene 검정",
+        "ptBR": "Teste de Levene para homogeneidade de variâncias"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "brunnerMunzelTest",
+      "concept": "Brunner-Munzel Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Brunner-Munzel Test",
+        "translationKey": "Brunner-Munzel Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A two-sample test of stochastic equality/relative effects that does not require equal variances or identical distribution shapes.",
+      "context": "Two independent samples; nonparametric comparison.",
+      "translations": {
+        "en": "Brunner-Munzel Test",
+        "ja": "Brunner-Munzel 検定",
+        "fr": "test de Brunner-Munzel",
+        "de": "Brunner-Munzel-Test",
+        "es": "Prueba de Brunner-Munzel",
+        "zhHans": "Brunner-Munzel 检验",
+        "ko": "Brunner-Munzel 검정",
+        "ptBR": "Teste de Brunner-Munzel"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mauchlySphericityTest",
+      "concept": "Mauchly's test of sphericity",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Mauchly's test of sphericity",
+        "translationKey": "Mauchly's test of sphericity",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of the sphericity assumption for within-subject contrasts in repeated-measures analysis.",
+      "context": "Repeated-measures analysis of variance.",
+      "translations": {
+        "en": "Mauchly's test of sphericity",
+        "ja": "球面性の Mauchly 検定",
+        "fr": "test de sphéricité de Mauchly",
+        "de": "Mauchly-Test auf Sphärizität",
+        "es": "Prueba de esfericidad de Mauchly",
+        "zhHans": "球形性的 Mauchly 检验",
+        "ko": "Mauchly의 구형성 검정",
+        "ptBR": "Teste de esfericidade de Mauchly"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "wilcoxonRankSumTest",
+      "concept": "Wilcoxon rank sum test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Wilcoxon rank sum test",
+        "translationKey": "Wilcoxon rank sum test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test comparing two independent samples; under a location-shift model it is commonly interpreted as a location comparison.",
+      "context": "Two independent samples.",
+      "translations": {
+        "en": "Wilcoxon rank sum test",
+        "ja": "Wilcoxon の順位和検定",
+        "fr": "test de la somme des rangs de Wilcoxon",
+        "de": "Wilcoxon-Rangsummentest",
+        "es": "Prueba de la suma de rangos de Wilcoxon",
+        "zhHans": "Wilcoxon 秩和检验",
+        "ko": "Wilcoxon 순위합 검정",
+        "ptBR": "Teste da soma de postos de Wilcoxon"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "wilcoxonSignedRankTest",
+      "concept": "Wilcoxon signed rank test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Wilcoxon signed rank test",
+        "translationKey": "Wilcoxon signed rank test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A signed-rank test for a one-sample or paired-sample location difference, under the relevant symmetry assumptions.",
+      "context": "One-sample or paired observations.",
+      "translations": {
+        "en": "Wilcoxon signed rank test",
+        "ja": "Wilcoxon の符号付き順位検定",
+        "fr": "test des rangs signés de Wilcoxon",
+        "de": "Wilcoxon-Vorzeichen-Rang-Test",
+        "es": "Prueba de rangos con signo de Wilcoxon",
+        "zhHans": "Wilcoxon 符号秩检验",
+        "ko": "Wilcoxon 부호순위 검정",
+        "ptBR": "Teste dos postos sinalizados de Wilcoxon"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "kruskalWallisTest",
+      "concept": "Kruskal-Wallis rank sum test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Kruskal-Wallis rank sum test",
+        "translationKey": "Kruskal-Wallis rank sum test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test comparing multiple independent groups.",
+      "context": "More than two independent groups.",
+      "translations": {
+        "en": "Kruskal-Wallis rank sum test",
+        "ja": "Kruskal-Wallis の順位和検定",
+        "fr": "test de la somme des rangs de Kruskal-Wallis",
+        "de": "Kruskal-Wallis-Rangsummentest",
+        "es": "Prueba de la suma de rangos de Kruskal-Wallis",
+        "zhHans": "Kruskal-Wallis 秩和检验",
+        "ko": "Kruskal-Wallis 순위합 검정",
+        "ptBR": "Teste da soma de postos de Kruskal-Wallis"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "friedmanRankSumTest",
+      "concept": "Friedman rank sum test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Friedman rank sum test",
+        "translationKey": "Friedman rank sum test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test for differences among related treatments or conditions across blocks/subjects.",
+      "context": "Blocked or repeated-measures design.",
+      "translations": {
+        "en": "Friedman rank sum test",
+        "ja": "Friedman の順位和検定",
+        "fr": "test de la somme des rangs de Friedman",
+        "de": "Friedman-Rangsummentest",
+        "es": "Prueba de la suma de rangos de Friedman",
+        "zhHans": "Friedman 秩和检验",
+        "ko": "Friedman 순위합 검정",
+        "ptBR": "Teste da soma de postos de Friedman"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "jonckheereTerpstraTest",
+      "concept": "Jonckheere-Terpstra test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Jonckheere-Terpstra test",
+        "translationKey": "Jonckheere-Terpstra test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test for an ordered trend across multiple independent groups.",
+      "context": "Ordered group alternatives.",
+      "translations": {
+        "en": "Jonckheere-Terpstra test",
+        "ja": "Jonckheere-Terpstra 検定",
+        "fr": "test de Jonckheere-Terpstra",
+        "de": "Jonckheere-Terpstra-Test",
+        "es": "Prueba de Jonckheere-Terpstra",
+        "zhHans": "Jonckheere-Terpstra 检验",
+        "ko": "Jonckheere-Terpstra 검정",
+        "ptBR": "Teste de Jonckheere-Terpstra"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "shapiroWilkTest",
+      "concept": "Shapiro-Wilk normality test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Shapiro-Wilk normality test",
+        "translationKey": "Shapiro-Wilk normality test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of the null hypothesis that a sample was drawn from a normal distribution.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Shapiro-Wilk normality test",
+        "ja": "Shapiro-Wilk の正規性検定",
+        "fr": "test de normalité de Shapiro-Wilk",
+        "de": "Shapiro-Wilk-Normalverteilungstest",
+        "es": "Prueba de normalidad de Shapiro-Wilk",
+        "zhHans": "Shapiro-Wilk 正态性检验",
+        "ko": "Shapiro-Wilk 정규성 검정",
+        "ptBR": "Teste de normalidade de Shapiro-Wilk"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "andersonDarlingNormalityTest",
+      "concept": "Anderson-Darling normality test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Anderson-Darling normality test",
+        "translationKey": "Anderson-Darling normality test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A goodness-of-fit test for normality that gives weight to discrepancies in the distribution tails.",
+      "context": "Normality assessment.",
+      "translations": {
+        "en": "Anderson-Darling normality test",
+        "ja": "Anderson-Darling の正規性検定",
+        "fr": "test de normalité d'Anderson-Darling",
+        "de": "Anderson-Darling-Normalverteilungstest",
+        "es": "Prueba de normalidad de Anderson-Darling",
+        "zhHans": "Anderson-Darling 正态性检验",
+        "ko": "Anderson-Darling 정규성 검정",
+        "ptBR": "Teste de normalidade de Anderson-Darling"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pearsonChiSquaredTest",
+      "concept": "Pearson's Chi-squared test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Pearson's Chi-squared test",
+        "translationKey": "Pearson's Chi-squared test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A Pearson chi-squared test for categorical count data; the specific null hypothesis depends on the table/design.",
+      "context": "Contingency tables and goodness-of-fit tests.",
+      "translations": {
+        "en": "Pearson's Chi-squared test",
+        "ja": "Pearson のカイ二乗検定",
+        "fr": "test du khi-deux de Pearson",
+        "de": "Pearson-Chi-Quadrat-Test",
+        "es": "Prueba chi-cuadrado de Pearson",
+        "zhHans": "Pearson 卡方检验",
+        "ko": "Pearson 카이제곱 검정",
+        "ptBR": "Teste qui-quadrado de Pearson"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "fisherExactCountTest",
+      "concept": "Fisher's Exact Test for Count Data",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Fisher's Exact Test for Count Data",
+        "translationKey": "Fisher's Exact Test for Count Data",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An exact conditional test for association in categorical count data.",
+      "context": "Contingency-table analysis.",
+      "translations": {
+        "en": "Fisher's Exact Test for Count Data",
+        "ja": "Fisher の正確検定 (度数データ)",
+        "fr": "test exact de Fisher pour données de comptage",
+        "de": "Fisher-Exakttest für Häufigkeitsdaten",
+        "es": "Prueba exacta de Fisher para datos de recuento",
+        "zhHans": "计数数据的 Fisher 精确检验",
+        "ko": "도수 자료에 대한 Fisher 정확 검정",
+        "ptBR": "Teste exato de Fisher para dados de contagem"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "exactBinomialTest",
+      "concept": "Exact binomial test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Exact binomial test",
+        "translationKey": "Exact binomial test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An exact test of a binomial success probability against a specified null probability.",
+      "context": "One-sample proportion inference.",
+      "translations": {
+        "en": "Exact binomial test",
+        "ja": "正確二項検定",
+        "fr": "test binomial exact",
+        "de": "Exakter Binomialtest",
+        "es": "Prueba binomial exacta",
+        "zhHans": "精确二项检验",
+        "ko": "정확 이항 검정",
+        "ptBR": "Teste binomial exato"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mcnemarChiSquaredTest",
+      "concept": "McNemar's Chi-squared test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "McNemar's Chi-squared test",
+        "translationKey": "McNemar's Chi-squared test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of marginal homogeneity for paired binary outcomes, based on discordant pairs.",
+      "context": "Paired binary data.",
+      "translations": {
+        "en": "McNemar's Chi-squared test",
+        "ja": "McNemar のカイ二乗検定",
+        "fr": "test du khi-deux de McNemar",
+        "de": "McNemar-Chi-Quadrat-Test",
+        "es": "Prueba chi-cuadrado de McNemar",
+        "zhHans": "McNemar 卡方检验",
+        "ko": "McNemar 카이제곱 검정",
+        "ptBR": "Teste qui-quadrado de McNemar"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "cochranQTest",
+      "concept": "Cochran's Q test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Cochran's Q test",
+        "translationKey": "Cochran's Q test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test comparing related binary outcomes across more than two conditions or treatments.",
+      "context": "Repeated or matched binary outcomes.",
+      "translations": {
+        "en": "Cochran's Q test",
+        "ja": "Cochran の Q 検定",
+        "fr": "test Q de Cochran",
+        "de": "Cochran-Q-Test",
+        "es": "Prueba Q de Cochran",
+        "zhHans": "Cochran Q 检验",
+        "ko": "Cochran의 Q 검정",
+        "ptBR": "Teste Q de Cochran"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pearsonProductMomentCorrelation",
+      "concept": "Pearson's product-moment correlation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Pearson's product-moment correlation",
+        "translationKey": "Pearson's product-moment correlation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The linear correlation coefficient between two quantitative variables.",
+      "context": "Correlation analysis.",
+      "translations": {
+        "en": "Pearson's product-moment correlation",
+        "ja": "Pearson の積率相関",
+        "fr": "corrélation produit-moment de Pearson",
+        "de": "Pearson-Produkt-Moment-Korrelation",
+        "es": "Correlación producto-momento de Pearson",
+        "zhHans": "Pearson 积矩相关",
+        "ko": "Pearson 적률 상관",
+        "ptBR": "Correlação produto-momento de Pearson"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "spearmanRankCorrelation",
+      "concept": "Spearman's rank correlation rho",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Spearman's rank correlation rho",
+        "translationKey": "Spearman's rank correlation rho",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank correlation measuring monotonic association between two variables.",
+      "context": "Rank-based correlation.",
+      "translations": {
+        "en": "Spearman's rank correlation rho",
+        "ja": "Spearman の順位相関 rho",
+        "fr": "corrélation de rangs de Spearman rho",
+        "de": "Spearman-Rangkorrelation rho",
+        "es": "Correlación de rangos rho de Spearman",
+        "zhHans": "Spearman 秩相关 rho",
+        "ko": "Spearman 순위상관 rho",
+        "ptBR": "Correlação de postos de Spearman rho"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "kendallRankCorrelation",
+      "concept": "Kendall's rank correlation tau",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Kendall's rank correlation tau",
+        "translationKey": "Kendall's rank correlation tau",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank correlation based on concordant and discordant pairs.",
+      "context": "Rank-based correlation.",
+      "translations": {
+        "en": "Kendall's rank correlation tau",
+        "ja": "Kendall の順位相関 tau",
+        "fr": "corrélation de rangs de Kendall tau",
+        "de": "Kendall-Rangkorrelation tau",
+        "es": "Correlación de rangos tau de Kendall",
+        "zhHans": "Kendall 秩相关 tau",
+        "ko": "Kendall 순위상관 tau",
+        "ptBR": "Correlação de postos de Kendall tau"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "delongRocTest",
+      "concept": "DeLong's test for two ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "DeLong's test for two ROC curves",
+        "translationKey": "DeLong's test for two ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test comparing the areas under two ROC curves using DeLong's variance method.",
+      "context": "ROC curve comparison.",
+      "translations": {
+        "en": "DeLong's test for two ROC curves",
+        "ja": "2 つの ROC 曲線の DeLong 検定",
+        "fr": "test de DeLong pour deux courbes ROC",
+        "de": "DeLong-Test für zwei ROC-Kurven",
+        "es": "Prueba de DeLong para dos curvas ROC",
+        "zhHans": "两条 ROC 曲线的 DeLong 检验",
+        "ko": "두 ROC 곡선에 대한 DeLong 검정",
+        "ptBR": "Teste de DeLong para duas curvas ROC"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "boxLjungTest",
+      "concept": "Box-Ljung test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Box-Ljung test",
+        "translationKey": "Box-Ljung test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A portmanteau test for autocorrelation up to a specified lag, often applied to time-series residuals.",
+      "context": "Time-series diagnostics.",
+      "translations": {
+        "en": "Box-Ljung test",
+        "ja": "Box-Ljung 検定",
+        "fr": "test de Box-Ljung",
+        "de": "Box-Ljung-Test",
+        "es": "Prueba de Box-Ljung",
+        "zhHans": "Box-Ljung 检验",
+        "ko": "Box-Ljung 검정",
+        "ptBR": "Teste de Ljung-Box"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The Brazilian Portuguese locale uses the established name 'Ljung-Box'."
+    },
+    {
+      "id": "augmentedDickeyFullerTest",
+      "concept": "Augmented Dickey-Fuller Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Augmented Dickey-Fuller Test",
+        "translationKey": "Augmented Dickey-Fuller Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A unit-root test that augments the regression with lagged differences to account for serial correlation.",
+      "context": "Time-series stationarity testing.",
+      "translations": {
+        "en": "Augmented Dickey-Fuller Test",
+        "ja": "拡張 Dickey-Fuller 検定",
+        "fr": "test de Dickey-Fuller augmenté",
+        "de": "Erweiterter Dickey-Fuller-Test",
+        "es": "Prueba de Dickey-Fuller aumentada",
+        "zhHans": "增广 Dickey-Fuller 检验",
+        "ko": "확장 Dickey-Fuller 검정",
+        "ptBR": "Teste Dickey-Fuller aumentado"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "kpssLevelStationarityTest",
+      "concept": "KPSS Test for Level Stationarity",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "KPSS Test for Level Stationarity",
+        "translationKey": "KPSS Test for Level Stationarity",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test whose null hypothesis is level stationarity, in contrast to a unit-root null.",
+      "context": "Time-series stationarity testing.",
+      "translations": {
+        "en": "KPSS Test for Level Stationarity",
+        "ja": "水準の定常性の KPSS 検定",
+        "fr": "test KPSS de stationnarité en niveau",
+        "de": "KPSS-Test auf Niveaustationarität",
+        "es": "Prueba KPSS de estacionariedad en nivel",
+        "zhHans": "水平平稳性的 KPSS 检验",
+        "ko": "수준 정상성에 대한 KPSS 검정",
+        "ptBR": "Teste KPSS de estacionariedade em nível"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
