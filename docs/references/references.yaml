@@ -5874,3 +5874,226 @@ references:
       DOI: "https://doi.org/10.1016/S0169-2070(96)00719-4"
     note_ja: |
       <p>Diebold–Mariano 予測精度検定の小標本補正を提案した論文。src/timeseries/forecastUtils.ts の dmTest の Harvey–Leybourne–Newbold 補正の根拠。</p>
+
+  # ─── ノンパラメトリック平滑化・スプライン ───────────────────────
+
+  nadaraya1964:
+    type: article
+    authors: [Nadaraya EA]
+    year: 1964
+    title: "On Estimating Regression"
+    journal: "Theory of Probability and Its Applications"
+    volume: 9
+    issue: 1
+    pages: "141-142"
+    doi: "10.1137/1109020"
+    links:
+      DOI: "https://doi.org/10.1137/1109020"
+    note_ja: |
+      <p>カーネル重み付き局所平均による Nadaraya–Watson 回帰推定量の原著。src/smoothing/ksmooth.ts の kernel regression の根拠。</p>
+
+  watson1964:
+    type: article
+    authors: [Watson GS]
+    year: 1964
+    title: "Smooth Regression Analysis"
+    journal: "Sankhyā: The Indian Journal of Statistics, Series A"
+    volume: 26
+    issue: 4
+    pages: "359-372"
+    links:
+      JSTOR: "https://www.jstor.org/stable/25049340"
+    note_ja: |
+      <p>カーネルによる平滑回帰推定量を独立に導入した原著。src/smoothing/ksmooth.ts の Nadaraya–Watson 推定量の根拠。</p>
+
+  silverman1986_book:
+    type: book
+    authors: [Silverman BW]
+    year: 1986
+    title: "Density Estimation for Statistics and Data Analysis"
+    publisher: "Chapman & Hall"
+    series: "Monographs on Statistics and Applied Probability"
+    isbn: "0-412-24620-1"
+    note_ja: |
+      <p>カーネル密度推定、カーネル関数、帯域幅選択と平滑化の基礎を体系化した教科書。src/smoothing/ksmooth.ts と kernel 関連 API の理論的背景。</p>
+
+  wand_jones1995_book:
+    type: book
+    authors: [Wand MP, Jones MC]
+    year: 1995
+    title: "Kernel Smoothing"
+    publisher: "Chapman & Hall"
+    series: "Monographs on Statistics and Applied Probability"
+    issue: 60
+    isbn: "0-412-55270-1"
+    links:
+      Author page: "https://matt-p-wand.net/webWJbook/"
+      Publisher: "https://www.routledge.com/Kernel-Smoothing/Wand-Jones-Cox-Reid-Isham-Tibshirani-Louis-Tong-Keiding/p/book/9780412552700"
+    note_ja: |
+      <p>カーネル回帰・密度推定と帯域幅選択の漸近理論・実装を扱う教科書。src/smoothing/ksmooth.ts の kernel と bandwidth の選択の根拠。</p>
+
+  cleveland1979:
+    type: article
+    authors: [Cleveland WS]
+    year: 1979
+    title: "Robust Locally Weighted Regression and Smoothing Scatterplots"
+    journal: "Journal of the American Statistical Association"
+    volume: 74
+    issue: 368
+    pages: "829-836"
+    doi: "10.1080/01621459.1979.10481038"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1979.10481038"
+    note_ja: |
+      <p>局所多項式重み付き回帰と bisquare 再重み付けによるロバスト LOESS / LOWESS の原著。src/smoothing/loess.ts の symmetric family の根拠。</p>
+
+  cleveland_devlin1988:
+    type: article
+    authors: [Cleveland WS, Devlin SJ]
+    year: 1988
+    title: "Locally Weighted Regression: An Approach to Regression Analysis by Local Fitting"
+    journal: "Journal of the American Statistical Association"
+    volume: 83
+    issue: 403
+    pages: "596-610"
+    doi: "10.1080/01621459.1988.10478639"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1988.10478639"
+    note_ja: |
+      <p>局所線形・局所二次回帰を多変量に拡張した LOESS の方法論的原著。src/smoothing/loess.ts の局所回帰と推論の根拠。</p>
+
+  cleveland_grosse1991:
+    type: article
+    authors: [Cleveland WS, Grosse E]
+    year: 1991
+    title: "Computational Methods for Local Regression"
+    journal: "Statistics and Computing"
+    volume: 1
+    issue: 1
+    pages: "47-62"
+    doi: "10.1007/BF01890836"
+    links:
+      DOI: "https://doi.org/10.1007/BF01890836"
+      Bell Labs report: "https://9p.io/cm/cs/doc/91/4-04.ps.gz"
+    note_ja: |
+      <p>局所回帰の kd-tree、補間、自由度近似などの計算アルゴリズムを説明する論文。src/smoothing/loess.ts の surface interpolation / delta approximation の根拠。</p>
+
+  cleveland_grosse_shyu1992:
+    type: chapter
+    authors: [Cleveland WS, Grosse E, Shyu WM]
+    year: 1992
+    title: "Local Regression Models"
+    booktitle: "Statistical Models in S"
+    publisher: "Wadsworth & Brooks/Cole"
+    pages: "309-376"
+    isbn: "978-0-534-16765-3"
+    note_ja: |
+      <p>S の loess 実装と局所回帰モデルの仕様・計算・推論をまとめた章。src/smoothing/loess.ts の R/S 互換仕様の参照資料。</p>
+
+  tukey1977_book:
+    type: book
+    authors: [Tukey JW]
+    year: 1977
+    title: "Exploratory Data Analysis"
+    publisher: "Addison-Wesley"
+    isbn: "0-201-07616-0"
+    links:
+      Library catalogue: "https://discover.library.unt.edu/catalog/b1229161"
+    note_ja: |
+      <p>running median、3RS3R などの Tukey smoother と探索的データ解析を体系化した教科書。src/smoothing/runmed.ts と tukeySmooth.ts の根拠。</p>
+
+  reinsch1967:
+    type: article
+    authors: [Reinsch CH]
+    year: 1967
+    title: "Smoothing by Spline Functions"
+    journal: "Numerische Mathematik"
+    volume: 10
+    issue: 3
+    pages: "177-183"
+    doi: "10.1007/BF02162161"
+    links:
+      DOI: "https://doi.org/10.1007/BF02162161"
+    note_ja: |
+      <p>二乗誤差と曲率ペナルティを釣り合わせる smoothing spline の古典的定式化。src/smoothing/smoothSpline.ts の cubic smoothing spline の根拠。</p>
+
+  de_boor1978_book:
+    type: book
+    authors: [de Boor C]
+    year: 1978
+    title: "A Practical Guide to Splines"
+    publisher: "Springer"
+    series: "Applied Mathematical Sciences"
+    issue: 27
+    isbn: "978-0-387-95366-3"
+    links:
+      Publisher: "https://link.springer.com/book/9780387953663"
+    note_ja: |
+      <p>B-spline 基底、節点、再帰計算、補間・周期スプラインの理論とアルゴリズムを体系化した教科書。src/smoothing の spline basis / interpolation API の根拠。</p>
+
+  eilers_marx1996:
+    type: article
+    authors: [Eilers PHC, Marx BD]
+    year: 1996
+    title: "Flexible Smoothing with B-Splines and Penalties"
+    journal: "Statistical Science"
+    volume: 11
+    issue: 2
+    pages: "89-121"
+    doi: "10.1214/ss/1038425655"
+    links:
+      DOI: "https://doi.org/10.1214/ss/1038425655"
+    note_ja: |
+      <p>B-spline 基底と差分ペナルティを組み合わせる P-spline 平滑化の原著。src/smoothing/smoothSpline.ts の penalized spline と基底計算の背景資料。</p>
+
+  hastie_tibshirani1990_book:
+    type: book
+    authors: [Hastie TJ, Tibshirani RJ]
+    year: 1990
+    title: "Generalized Additive Models"
+    publisher: "Chapman & Hall"
+    series: "Monographs on Statistics and Applied Probability"
+    issue: 43
+    isbn: "978-0-412-34390-2"
+    note_ja: |
+      <p>加法モデル、平滑化スプライン、局所回帰と回帰スプライン基底を体系化した教科書。src/smoothing の bs / ns と additive smoothing の理論的背景。</p>
+
+  friedman_stuetzle1981:
+    type: article
+    authors: [Friedman JH, Stuetzle W]
+    year: 1981
+    title: "Projection Pursuit Regression"
+    journal: "Journal of the American Statistical Association"
+    volume: 76
+    issue: 376
+    pages: "817-823"
+    doi: "10.1080/01621459.1981.10477729"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1981.10477729"
+    note_ja: |
+      <p>予測変数の線形結合に沿う ridge function の和で回帰曲面を表す projection pursuit regression の原著。src/smoothing/ppr.ts の PPR モデルの根拠。</p>
+
+  ayer_brunk_ewing_reid_silverman1955:
+    type: article
+    authors: [Ayer M, Brunk HD, Ewing GM, Reid WT, Silverman E]
+    year: 1955
+    title: "An Empirical Distribution Function for Sampling with Incomplete Information"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 26
+    issue: 4
+    pages: "641-647"
+    doi: "10.1214/aoms/1177728423"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177728423"
+    note_ja: |
+      <p>順序制約下の最尤推定を pool-adjacent-violators algorithm で求める isotonic regression の原著。src/smoothing/ksmooth.ts の isoreg 実装の根拠。</p>
+
+  barlow_bartholomew_bremner_brunk1972_book:
+    type: book
+    authors: [Barlow RE, Bartholomew DJ, Bremner JM, Brunk HD]
+    year: 1972
+    title: "Statistical Inference Under Order Restrictions: The Theory and Application of Isotonic Regression"
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Mathematical Statistics"
+    note_ja: |
+      <p>単調性などの順序制約下の推定・検定と isotonic regression を体系化した教科書。src/smoothing/ksmooth.ts の isoreg と PAVA の理論的背景。</p>
