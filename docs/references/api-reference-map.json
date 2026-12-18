@@ -4493,34 +4493,20 @@
           "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
         },
         {
-          "id": "tarone1985",
+          "id": "birch1964",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Mantel–Haenszel common-effect estimation, variance and Tarone heterogeneity test"
+          "appliesTo": "exact=true; conditional distribution of the stratified 2x2xK statistic and conditional odds-ratio inference"
         },
         {
-          "id": "greenland_robins1985",
+          "id": "landis_heyman_koch1978",
           "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH; Mantel–Haenszel pooled estimates and the matching measure-specific variance estimator"
-        },
-        {
-          "id": "sato_greenland_robins1989",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH with measure=RD; risk-difference variance estimator"
-        },
-        {
-          "id": "breslow_day1980_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH with measure=OR; Breslow–Day conditional heterogeneity statistic"
-        },
-        {
-          "id": "rothman_greenland_lash2008_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH/Peto epidemiologic effect measures and stratified analysis"
+          "appliesTo": "I x J x K generalized Cochran–Mantel–Haenszel statistic"
         }
       ],
       "evidence": [
         "src/meta/rmaMh.ts",
-        "src/htest/mantelhaenTest.ts"
+        "src/htest/mantelhaenTest.ts",
+        "src/htest/core/mantelhaen.ts"
       ]
     },
     {
