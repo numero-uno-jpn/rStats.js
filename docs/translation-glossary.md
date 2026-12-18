@@ -35,6 +35,8 @@ The Japanese API-reference glossary at [`docs/ja/api-glossary.md`](ja/api-glossa
 4. For every proposed correction, identify the exact source key, producer/result field, current values in all locales, and the statistical or linguistic rationale.
 5. Do not change locale dictionaries, API translation JSON, runtime code, generated files, or tests as a side effect of glossary work. Runtime changes require a separately scoped proposal.
 
+The same English display text does not guarantee the same concept: the label key `frequency` is a count of occurrences, while `freq` is a spectral-frequency coordinate. Keep them as separate glossary concepts and review their locale values in their own result contexts.
+
 ## Validation status and limitations
 
 A static source comparison recorded in [`DATASET-COVERAGE-VALIDATION.md`](../experiments/translation-glossary/DATASET-COVERAGE-VALIDATION.md) found no missing selected translations and no mismatches between the glossary values and the seven source dictionaries. This verifies transcription fidelity only. It does not establish semantic correctness, idiomatic language, native-speaker approval, or runtime behavior.
