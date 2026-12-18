@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 661,
-    "needsMethodReview": 172,
+    "linked": 663,
+    "needsMethodReview": 170,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -8220,9 +8220,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-anova-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "theoretical-background",
+          "appliesTo": "Balanced one-way fixed-effects ANOVA power based on the noncentral F distribution; the between-group and within-group variances determine the ANOVA effect size (Cohen, Statistical Power Analysis, 2nd ed.)"
+        }
+      ],
+      "evidence": [
+        "src/htest/power.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-ct",
@@ -8357,9 +8365,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-t-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "theoretical-background",
+          "appliesTo": "One-sample, two-sample and paired t-test power based on the noncentral t distribution; effect size is the mean difference divided by the standard deviation (Cohen, Statistical Power Analysis, 2nd ed.)"
+        }
+      ],
+      "evidence": [
+        "src/htest/power.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.predict-crr",

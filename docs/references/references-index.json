@@ -3801,7 +3801,9 @@
         "pwrPTest",
         "pwrRTest",
         "pwrT2nTest",
-        "pwrTTest"
+        "pwrTTest",
+        "powerTTest",
+        "powerAnovaTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -3809,7 +3811,8 @@
       "sourceFiles": [
         "src/htest/agreement.ts",
         "src/htest/effectSize.ts",
-        "src/htest/pwr.ts"
+        "src/htest/pwr.ts",
+        "src/htest/power.ts"
       ]
     },
     {
