@@ -6362,3 +6362,165 @@ references:
       DOI: "https://doi.org/10.1137/S0036144502417715"
     note_ja: |
       <p>数値的に安定で高速な barycentric Lagrange 補間公式を解説する論文。src/numerics/interp.ts の barylag の根拠。</p>
+
+  # ─── 特殊関数・浮動小数点数値アルゴリズム ─────────────────────
+
+  abramowitz_stegun1964_book:
+    type: book
+    authors: [Abramowitz M, Stegun IA]
+    year: 1964
+    title: "Handbook of Mathematical Functions with Formulas, Graphs, and Mathematical Tables"
+    publisher: "National Bureau of Standards"
+    series: "Applied Mathematics Series"
+    issue: 55
+    isbn: "0-486-61272-4"
+    links:
+      NIST history: "https://www.nist.gov/mathematics-statistics/handbook-mathematical-functions-abramowitz-and-stegun"
+      NIST PDF: "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/ams55.pdf"
+    note_ja: |
+      <p>ガンマ・ベータ・誤差・Bessel など古典的特殊関数の定義、近似式、漸近展開と数表を収録した標準ハンドブック。src/special の Cephes / Boost 系特殊関数の基礎資料。</p>
+
+  nist_dlmf2010:
+    type: book
+    authors: [Olver FWJ, Lozier DW, Boisvert RF, Clark CW]
+    year: 2010
+    title: "NIST Handbook of Mathematical Functions"
+    publisher: "Cambridge University Press"
+    isbn: "978-0-521-14063-8"
+    links:
+      DLMF: "https://dlmf.nist.gov/"
+      NIST overview: "https://www.nist.gov/mathematics-statistics/digital-library-mathematical-functions"
+    note_ja: |
+      <p>ガンマ・不完全ガンマ・不完全ベータ・誤差・Bessel・多項式などの恒等式、級数、連分数、漸近展開と計算法を現代的に整理した標準資料。src/special のアルゴリズム分岐と領域判定の参照資料。</p>
+
+  temme1996_book:
+    type: book
+    authors: [Temme NM]
+    year: 1996
+    title: "Special Functions: An Introduction to the Classical Functions of Mathematical Physics"
+    publisher: "John Wiley & Sons"
+    isbn: "978-0-471-11313-3"
+    doi: "10.1002/9781118032572"
+    links:
+      DOI: "https://doi.org/10.1002/9781118032572"
+    note_ja: |
+      <p>古典的特殊関数の漸近展開、数値計算、誤差評価を体系化した教科書。src/special の大パラメータ領域における Temme 型一様漸近展開の根拠。</p>
+
+  didonato_morris1986:
+    type: article
+    authors: [DiDonato AR, Morris AH]
+    year: 1986
+    title: "Computation of the Incomplete Gamma Function Ratios and Their Inverse"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 12
+    issue: 4
+    pages: "377-393"
+    doi: "10.1145/22721.23109"
+    links:
+      DOI: "https://doi.org/10.1145/22721.23109"
+    note_ja: |
+      <p>正規化不完全ガンマ比 P(a,x), Q(a,x) とその逆関数を高精度に計算するアルゴリズムの原著。src/special/igam.ts と igami.ts の級数・連分数・逆関数初期値の根拠。</p>
+
+  didonato_morris1992:
+    type: article
+    authors: [DiDonato AR, Morris AH]
+    year: 1992
+    title: "Algorithm 708: Significant Digit Computation of the Incomplete Beta Function Ratios"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 18
+    issue: 3
+    pages: "360-373"
+    doi: "10.1145/131766.131776"
+    links:
+      DOI: "https://doi.org/10.1145/131766.131776"
+    note_ja: |
+      <p>正規化不完全ベータ比とその補数を有効桁数を保って計算する Algorithm 708 の原著。src/special/incbet.ts と incbetLargeA.ts の領域別計算法の根拠。</p>
+
+  temme1987:
+    type: article
+    authors: [Temme NM]
+    year: 1987
+    title: "Incomplete Laplace Integrals: Uniform Asymptotic Expansion with Application to the Incomplete Beta Function"
+    journal: "SIAM Journal on Mathematical Analysis"
+    volume: 18
+    issue: 6
+    pages: "1638-1663"
+    doi: "10.1137/0518118"
+    links:
+      DOI: "https://doi.org/10.1137/0518118"
+    note_ja: |
+      <p>不完全ラプラス積分の一様漸近展開と不完全ベータ関数への応用を導く論文。src/special/incbetTemme.ts の大パラメータ Temme 展開の根拠。</p>
+
+  amos1986:
+    type: article
+    authors: [Amos DE]
+    year: 1986
+    title: "Algorithm 644: A Portable Package for Bessel Functions of a Complex Argument and Nonnegative Order"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 12
+    issue: 3
+    pages: "265-273"
+    doi: "10.1145/7921.214331"
+    links:
+      DOI: "https://doi.org/10.1145/7921.214331"
+    note_ja: |
+      <p>複素引数・非負次数の Bessel I, J, K, Y と Hankel 関数を計算する Algorithm 644 の原著。Bessel 関数の数値計算・漸化式・漸近法の参照資料。</p>
+
+  temme1975_bessel:
+    type: article
+    authors: [Temme NM]
+    year: 1975
+    title: "On the Numerical Evaluation of the Modified Bessel Function of the Third Kind"
+    journal: "Journal of Computational Physics"
+    volume: 19
+    issue: 3
+    pages: "324-337"
+    doi: "10.1016/0021-9991(75)90082-0"
+    links:
+      DOI: "https://doi.org/10.1016/0021-9991(75)90082-0"
+    note_ja: |
+      <p>修正 Bessel K 関数の級数・漸化式を組み合わせた数値計算法の原著。src/special/besselIK.ts の小引数 Temme 展開の根拠。</p>
+
+  temme1976_bessel:
+    type: article
+    authors: [Temme NM]
+    year: 1976
+    title: "On the Numerical Evaluation of the Ordinary Bessel Function of the Second Kind"
+    journal: "Journal of Computational Physics"
+    volume: 21
+    issue: 3
+    pages: "343-350"
+    doi: "10.1016/0021-9991(76)90032-2"
+    links:
+      DOI: "https://doi.org/10.1016/0021-9991(76)90032-2"
+    note_ja: |
+      <p>通常 Bessel Y 関数の数値評価と安定な漸化式方向を扱う論文。src/special/besselJY.ts の小引数 Temme 展開の根拠。</p>
+
+  goldberg1991:
+    type: article
+    authors: [Goldberg D]
+    year: 1991
+    title: "What Every Computer Scientist Should Know About Floating-Point Arithmetic"
+    journal: "ACM Computing Surveys"
+    volume: 23
+    issue: 1
+    pages: "5-48"
+    doi: "10.1145/103162.103163"
+    links:
+      DOI: "https://doi.org/10.1145/103162.103163"
+    note_ja: |
+      <p>浮動小数点表現、丸め誤差、桁落ち、オーバーフローと IEEE 754 の実務的解説。src/special の log1p 系安定関数と極端値処理の背景資料。</p>
+
+  higham2002_book:
+    type: book
+    authors: [Higham NJ]
+    year: 2002
+    title: "Accuracy and Stability of Numerical Algorithms"
+    edition: 2
+    publisher: "Society for Industrial and Applied Mathematics"
+    isbn: "978-0-89871-521-7"
+    doi: "10.1137/1.9780898718027"
+    links:
+      DOI: "https://doi.org/10.1137/1.9780898718027"
+    note_ja: |
+      <p>数値アルゴリズムの安定性、誤差解析、桁落ちと条件数を体系化した教科書。src/special の log1mexp / log1pexp / log1pmx と特殊関数の端点・極端値分岐の数値解析的背景。</p>
