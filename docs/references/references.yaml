@@ -3404,3 +3404,28 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/11129456/"
     note_ja: |
       <p>多変量対数正規フレイルティモデルを penalized partial likelihood と Laplace 近似で推定する方法。src/models/coxme.ts のランダム効果 Cox モデルの根拠。</p>
+
+  fisher1958:
+    type: article
+    authors: [Fisher WD]
+    year: 1958
+    title: "On Grouping for Maximum Homogeneity"
+    journal: "Journal of the American Statistical Association"
+    volume: 53
+    issue: 284
+    pages: "789-798"
+    doi: "10.1080/01621459.1958.10501479"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1958.10501479"
+    note_ja: |
+      <p>群内分散を最小化する数値群分けと自動計算手順を扱う原著論文。src/multivariate/classIntervals.ts の Fisher 分類スタイルおよび一次元の最適分割に関する歴史的根拠。</p>
+
+  jenks1977:
+    type: report
+    authors: [Jenks GF]
+    year: 1977
+    title: "Optimal Data Classification for Choropleth Maps"
+    publisher: "University of Kansas, Department of Geography-Meteorology"
+    pages: "Occasional Paper 2"
+    note_ja: |
+      <p>コロプレス地図のための最適データ分類を扱う研究報告。src/multivariate/classIntervals.ts の jenks スタイルの出典。出版社・シリーズ・ページ数は大学図書館書誌で確認できる範囲を記録。</p>
