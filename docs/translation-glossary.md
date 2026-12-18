@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts: 67 result-property labels and 145 result terms, test/procedure names, and power/design labels, plus 29 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts: 67 result-property labels and 148 result terms, test/procedure names, and power/design labels, plus 32 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -86,3 +86,6 @@ The latest expansion adds one- and two-sample z tests, Weibull and logistic dist
 
 
 Four additional post-Friedman procedures are now covered: Shirley-Williams, Conover all-pairs, Nemenyi-Wilcoxon-Wilcox all-pairs, and Nemenyi-Wilcoxon-Wilcox-Miller many-to-one. Their definitions specify the balanced complete-block design and the comparison target/control group, based on the corresponding API summaries.
+
+
+The ROC comparison cluster now distinguishes bootstrap comparison of AUC/partial AUC, sensitivity at a fixed specificity, and specificity at a fixed sensitivity, each for correlated and unpaired curves. The source method names “Specificity test” and “Sensitivity test” refer to the fixed coordinate, not the quantity being compared; this counterintuitive naming is explicitly documented in the concept notes.
