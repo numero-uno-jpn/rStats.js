@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 240,
-    "withDOI": 175,
-    "withPMID": 37,
-    "withISBN": 13,
-    "withJapaneseNotes": 240,
-    "linkedToApi": 80
+    "records": 294,
+    "withDOI": 222,
+    "withPMID": 56,
+    "withISBN": 20,
+    "withJapaneseNotes": 294,
+    "linkedToApi": 146
   },
   "records": [
     {
@@ -132,9 +132,30 @@
         "edition": 2
       },
       "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 2 版）。</p>\n<p>ロジスティック回帰、順序回帰、対数線形モデル、\n一般化線形モデルなど広範なトピックを網羅する。</p>\n<p>分割表の検定・効果量・信頼区間についての理論的背景を\n詳述しており、当該分野で最も広く参照される教科書の一つ。</p>\n<p>2012 年に第 3 版が刊行されており、\n新規の引用には第 3 版 (agresti2012) を推奨。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "clm",
+        "clmAnova",
+        "clmConfint",
+        "clmNominalTest",
+        "clmPredict",
+        "clmScaleTest",
+        "clmSummary",
+        "clmVcov",
+        "polr",
+        "polrAnova",
+        "polrConfint",
+        "polrPredict",
+        "polrSummary",
+        "polrVcov"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/clm.ts",
+        "src/models/clmCore.ts",
+        "src/models/polr.ts"
+      ]
     },
     {
       "id": "zou2004",
@@ -951,9 +972,15 @@
         }
       ],
       "noteJa": "<p>Kaplan-Meier 生存曲線の原著論文。打ち切りを含む生存データから\nノンパラメトリックに生存関数を推定する積極限推定量 (product-limit estimator)\nを提案した。生存分析の最も基本的な手法として現在も広く使用されており、\n医学・統計学全体を通じて最も多く引用される論文のひとつとされる。</p>\n<p>「Kaplan-Meier 曲線」の命名元。</p>\n<p>データが少なくても、打ち切りが多くても適用できる点が\n臨床研究への普及を促した。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "survfit"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survival.ts"
+      ]
     },
     {
       "id": "cox1972",
@@ -1077,9 +1104,17 @@
         }
       ],
       "noteJa": "<p>競合リスクにおける Gray 検定の原著論文。</p>\n<p>複数群間で特定のイベントの累積発生率 (CIF) を比較するための\nノンパラメトリック検定を提案した。</p>\n<p>通常の log-rank 検定が原因別ハザードを比較するのに対し、\nGray 検定は累積発生率そのものを比較する点が異なる。</p>\n<p>競合リスクが存在する場合、原因別ハザードが等しくても\nCIF が異なる (または逆に CIF が等しくても\n原因別ハザードが異なる) ことがあり、\n研究目的に応じて適切な検定を選択する必要がある。</p>\n<p>R の cmprsk パッケージの cuminc() 関数がこの検定を実装している。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "cuminc",
+        "cumincPlotData"
+      ],
+      "apiAreas": [
+        "hypothesis-tests",
+        "plot"
+      ],
+      "sourceFiles": [
+        "src/models/competingRisks.ts"
+      ]
     },
     {
       "id": "blanche2013",
@@ -1175,9 +1210,27 @@
         }
       ],
       "noteJa": "<p>R の lme4 パッケージの設計・実装を詳述した論文であり、\n線形混合効果モデル (LMM) および一般化線形混合効果モデル (GLMM)\nを R で実装する際の標準的な引用文献。</p>\n<p>lme4 は繰り返し測定・クラスター化データ・階層データに対する\n混合モデルの推定に広く使われており、現在最も引用される\n統計 R パッケージのひとつ。</p>\n<p>制限付き最大尤度法 (REML) による推定、\nランダム効果の共分散構造の柔軟な指定、\n大規模データへのスパース行列演算による効率化など\n実装上の重要な技術的決定を説明している。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "bootMerGlmer",
+        "bootMerLmer",
+        "confintGlmer",
+        "confintLmer",
+        "glmer",
+        "glmerPredict",
+        "glmerSummary",
+        "lmer",
+        "lmerPredict",
+        "lmerSummary",
+        "simulateGlmer",
+        "simulateLmer"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/glmer.ts",
+        "src/models/lmer.ts"
+      ]
     },
     {
       "id": "hojsgaard2006",
@@ -1207,9 +1260,20 @@
         }
       ],
       "noteJa": "<p>R の geepack パッケージの設計・実装を解説した論文。</p>\n<p>一般化推定方程式 (GEE) を R で実行する際の標準的な引用文献。</p>\n<p>独立・交換可能・AR(1)・非構造化など\n主要な作業相関構造に対応しており、\n二値・連続・カウントデータに適用可能。</p>\n<p>Liang & Zeger (1986) の GEE 理論を R で実装したパッケージとして\ngee・geepack・geeM など複数が存在するが、\ngeepack は柔軟なモデル指定と頑健標準誤差の出力で広く使われている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "geeAnova",
+        "geePredict",
+        "geeQIC",
+        "geeSummary",
+        "geeVcov",
+        "geeglm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/gee.ts"
+      ]
     },
     {
       "id": "muthen1994",
@@ -1395,9 +1459,18 @@
         }
       ],
       "noteJa": "<p>R の glmnet パッケージの原論文であり、正則化回帰を実行する際の\n標準的な引用文献。座標降下法 (coordinate descent) による\n高速な LASSO/Ridge/Elastic Net の正則化パス計算アルゴリズムを提案した。</p>\n<p>線形回帰・ロジスティック回帰・ポアソン回帰など\nGLM ファミリー全般に適用可能なアルゴリズムを一般化しており、\n10 万変数を超える高次元データでも実用的な速度で動作する。</p>\n<p>クロスバリデーションによる正則化パラメータ選択 (cv.glmnet) や\n標準化処理なども実装されており、現在最も広く使われている\n正則化回帰の R 実装となっている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "cvGlmnet",
+        "glmnet",
+        "glmnetCoef",
+        "glmnetPredict"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/glmnet.ts"
+      ]
     },
     {
       "id": "linzer2011",
@@ -1804,13 +1877,18 @@
       },
       "noteJa": "<p>R の survival パッケージの設計思想と統計的背景を詳述した書籍。</p>\n<p>survival パッケージを使用した解析を論文に報告する際の\n標準的な引用文献として CRAN が推奨している。</p>\n<p>Cox 比例ハザード回帰の拡張として、\n時変共変量・層別化モデル・条件付きロジスティック回帰 (clogit)・\nフレイルティモデルなどを理論・実装両面から解説している。</p>\n<p>傾向スコアマッチング後の条件付きロジスティック回帰や\n層別化比例ハザード回帰など、マッチドデータの生存解析にも対応する内容を含む。</p>",
       "apiFunctions": [
-        "coxme"
+        "coxme",
+        "coxphResiduals",
+        "survfitCoxph"
       ],
       "apiAreas": [
+        "hypothesis-tests",
         "mixed"
       ],
       "sourceFiles": [
-        "src/models/coxme.ts"
+        "src/models/coxme.ts",
+        "src/models/coxphResiduals.ts",
+        "src/models/survfitCoxph.ts"
       ]
     },
     {
@@ -2268,9 +2346,15 @@
         }
       ],
       "noteJa": "<p>Log-rank 検定の原著論文。</p>\n<p>打ち切りを含む2群の生存時間データを比較するための\nノンパラメトリック検定を提案した。</p>\n<p>各イベント時点での期待値と観測値の差を集計した統計量を用いる。</p>\n<p>Kaplan-Meier 生存曲線の群間比較の標準的手法として\n広く使用されており、「log-rank 検定」とも呼ばれる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "survdiff"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survival.ts"
+      ]
     },
     {
       "id": "nelson1972",
@@ -2423,9 +2507,20 @@
         }
       ],
       "noteJa": "<p>DerSimonian-Laird 法の原著論文。</p>\n<p>メタ解析におけるランダム効果モデルの推定法として\n現在最も広く使われているモーメント法による τ² 推定量を提案した。</p>\n<p>各研究間の異質性 (heterogeneity) をランダム効果として扱い、\n研究間分散 τ² を推定してから効果量の重み付き平均を求める。</p>\n<p>医学研究のメタ解析で標準的に使用されており、\n引用回数は数万件に達する。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "metagen",
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
     },
     {
       "id": "higgins2002",
@@ -2456,9 +2551,20 @@
         }
       ],
       "noteJa": "<p>I² 統計量の原著論文。</p>\n<p>メタ解析における異質性 (heterogeneity) を定量化する指標として\nI² = (Q - df)/Q × 100% を提案した。</p>\n<p>I² は Cochran's Q 統計量と自由度から計算され、\n観察された効果推定値の総変動のうち、偶然 (サンプリング誤差) では\n説明できず研究間の真の異質性に起因する割合を示す。</p>\n<p>研究数や効果指標の種類に依存しない異質性指標として\n現在のメタ解析で標準的に報告される。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "metagen",
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
     },
     {
       "id": "higgins2003",
@@ -3654,9 +3760,16 @@
         }
       ],
       "noteJa": "<p>線形混合効果モデルの固定効果に p 値を与える lmerTest パッケージの解説論文。LMM/HLM で使用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "lmerAnova",
+        "lmerContest"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/lmerTest.ts"
+      ]
     },
     {
       "id": "zeileis2002",
@@ -3996,9 +4109,15 @@
         }
       ],
       "noteJa": "<p>制限付き平均生存時間 (RMST) による群間差の定量化を提唱した論文。survRM2 パッケージが実装する手法。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "rmst2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/rmst2.ts"
+      ]
     },
     {
       "id": "anderson1983",
@@ -5308,13 +5427,17 @@
       ],
       "noteJa": "<p>REML による線形混合モデルの固定効果に対する小標本推論と Kenward–Roger 補正の原著。src/models/kenwardRoger.ts の共分散補正・自由度近似の一次資料。</p>",
       "apiFunctions": [
-        "kenwardRoger"
+        "kenwardRoger",
+        "lmerAnova",
+        "lmerContest"
       ],
       "apiAreas": [
-        "emmeans"
+        "emmeans",
+        "mixed"
       ],
       "sourceFiles": [
-        "src/models/kenwardRoger.ts"
+        "src/models/kenwardRoger.ts",
+        "src/models/lmerTest.ts"
       ]
     },
     {
@@ -5349,13 +5472,17 @@
       ],
       "noteJa": "<p>Kenward–Roger 近似とパラメトリック・ブートストラップによる線形混合モデルの検定、および pbkrtest 実装を説明する論文。src/models/kenwardRoger.ts の実装比較・補助的根拠。理論原著の Kenward & Roger (1997) と併記する。</p>",
       "apiFunctions": [
-        "kenwardRoger"
+        "kenwardRoger",
+        "lmerAnova",
+        "lmerContest"
       ],
       "apiAreas": [
-        "emmeans"
+        "emmeans",
+        "mixed"
       ],
       "sourceFiles": [
-        "src/models/kenwardRoger.ts"
+        "src/models/kenwardRoger.ts",
+        "src/models/lmerTest.ts"
       ]
     },
     {
@@ -6174,13 +6301,15 @@
       ],
       "noteJa": "<p>カウント過程と時変共変量を含む Cox 回帰の大標本理論。src/models/coxph.ts の counting-process risk set の根拠。</p>",
       "apiFunctions": [
-        "coxph"
+        "coxph",
+        "survSplit"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/coxph.ts"
+        "src/models/coxph.ts",
+        "src/models/survival.ts"
       ]
     },
     {
@@ -6405,13 +6534,15 @@
       "apiFunctions": [
         "genqInterval",
         "heterogeneityIntervals",
+        "metagen",
         "pWeightedChisq"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/genq.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts"
       ]
     },
     {
@@ -6440,9 +6571,21 @@
         }
       ],
       "noteJa": "<p>分散成分の ML / REML 推定と関連問題を体系的に扱う論文。src/meta/rmaMv.ts の分散成分推定の理論的背景。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "confintRmaMv",
+        "predictRmaMv",
+        "profileRmaMv",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
     },
     {
       "id": "green_silverman1994_book",
@@ -6505,13 +6648,15 @@
       "noteJa": "<p>一般化 Cochran Q 統計量を反転してランダム効果メタ解析の τ² の信頼区間を求める方法。src/meta/metagen.ts の generalized Q interval の根拠。</p>",
       "apiFunctions": [
         "genqInterval",
-        "heterogeneityIntervals"
+        "heterogeneityIntervals",
+        "metagen"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/genq.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts"
       ]
     },
     {
@@ -7382,7 +7527,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/genq.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
       ]
     },
     {
@@ -7425,7 +7573,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/genq.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
       ]
     },
     {
@@ -7612,13 +7763,15 @@
       ],
       "noteJa": "<p>モデル誤指定を許す Cox 比例ハザードモデルのロバスト共分散推定量と推論の原著。src/models/coxph.ts の cluster / robust sandwich variance の根拠。</p>",
       "apiFunctions": [
-        "coxph"
+        "coxph",
+        "coxphResiduals"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/coxph.ts"
+        "src/models/coxph.ts",
+        "src/models/coxphResiduals.ts"
       ]
     },
     {
@@ -7865,6 +8018,2306 @@
         "src/random/mt.ts",
         "src/random/rng.ts",
         "src/random/sample.ts"
+      ]
+    },
+    {
+      "id": "pinheiro_bates1995",
+      "citationKey": "pinheiro_bates1995",
+      "type": "article",
+      "title": "Approximations to the Log-Likelihood Function in the Nonlinear Mixed-Effects Model",
+      "authors": [
+        "Pinheiro JC",
+        "Bates DM"
+      ],
+      "year": 1995,
+      "publication": {
+        "journal": "Journal of Computational and Graphical Statistics",
+        "volume": 4,
+        "issue": 1,
+        "pages": "12-35"
+      },
+      "identifiers": {
+        "DOI": "10.1080/10618600.1995.10474663"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/10618600.1995.10474663",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/10618600.1995.10474663"
+        },
+        {
+          "label": "CiNii",
+          "url": "https://cir.nii.ac.jp/crid/1360292618668994816"
+        }
+      ],
+      "noteJa": "<p>非線形混合効果モデルの尤度近似、Laplace 近似および適応的 Gauss–Hermite 求積を扱う論文。src/models/clmm.ts の積分近似オプションの理論的根拠。</p>",
+      "apiFunctions": [
+        "bootMerGlmer",
+        "clmm",
+        "clmmAnova",
+        "clmmPredict",
+        "clmmSummary",
+        "clmmVcov",
+        "confintGlmer",
+        "glmer",
+        "glmerPredict",
+        "glmerSummary",
+        "simulateGlmer"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/clmm.ts",
+        "src/models/glmer.ts"
+      ]
+    },
+    {
+      "id": "mccullagh1980",
+      "citationKey": "mccullagh1980",
+      "type": "article",
+      "title": "Regression Models for Ordinal Data",
+      "authors": [
+        "McCullagh P"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series B (Methodological)",
+        "volume": 42,
+        "issue": 2,
+        "pages": "109-127"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.2517-6161.1980.tb01109.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.2517-6161.1980.tb01109.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.2517-6161.1980.tb01109.x"
+        }
+      ],
+      "noteJa": "<p>比例オッズモデルを含む順序カテゴリ回帰モデルの原著。src/models/polr.ts、clm.ts、clmm.ts の累積リンクモデルの理論的根拠。</p>",
+      "apiFunctions": [
+        "clm",
+        "clmAnova",
+        "clmConfint",
+        "clmNominalTest",
+        "clmPredict",
+        "clmScaleTest",
+        "clmSummary",
+        "clmVcov",
+        "clmm",
+        "clmmAnova",
+        "clmmPredict",
+        "clmmSummary",
+        "clmmVcov",
+        "polr",
+        "polrAnova",
+        "polrConfint",
+        "polrPredict",
+        "polrSummary",
+        "polrVcov"
+      ],
+      "apiAreas": [
+        "mixed",
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/clm.ts",
+        "src/models/clmCore.ts",
+        "src/models/clmm.ts",
+        "src/models/polr.ts"
+      ]
+    },
+    {
+      "id": "ferrari_cribari_neto2004",
+      "citationKey": "ferrari_cribari_neto2004",
+      "type": "article",
+      "title": "Beta Regression for Modelling Rates and Proportions",
+      "authors": [
+        "Ferrari SLP",
+        "Cribari-Neto F"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Journal of Applied Statistics",
+        "volume": 31,
+        "issue": 7,
+        "pages": "799-815"
+      },
+      "identifiers": {
+        "DOI": "10.1080/0266476042000214501"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/0266476042000214501",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/0266476042000214501"
+        }
+      ],
+      "noteJa": "<p>平均・精度パラメータ化に基づくベータ回帰モデルの原著。src/models/betareg.ts の平均・分散回帰と最尤推定の理論的根拠。</p>",
+      "apiFunctions": [
+        "betareg",
+        "betaregConfint",
+        "betaregPredict",
+        "betaregResiduals",
+        "betaregSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/betareg.ts"
+      ]
+    },
+    {
+      "id": "cribari_neto_zeileis2010",
+      "citationKey": "cribari_neto_zeileis2010",
+      "type": "article",
+      "title": "Beta Regression in R",
+      "authors": [
+        "Cribari-Neto F",
+        "Zeileis A"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 34,
+        "issue": 2,
+        "pages": "1-24"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v034.i02"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v034.i02",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v034.i02"
+        }
+      ],
+      "noteJa": "<p>R の betareg 実装とベータ回帰の推定・診断を説明する論文。src/models/betareg.ts の実装比較・API 仕様の参照資料。</p>",
+      "apiFunctions": [
+        "betareg",
+        "betaregConfint",
+        "betaregPredict",
+        "betaregResiduals",
+        "betaregSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/betareg.ts"
+      ]
+    },
+    {
+      "id": "bates_watts1988_book",
+      "citationKey": "bates_watts1988_book",
+      "type": "book",
+      "title": "Nonlinear Regression Analysis and Its Applications",
+      "authors": [
+        "Bates DM",
+        "Watts DG"
+      ],
+      "year": 1988,
+      "publication": {
+        "publisher": "John Wiley & Sons",
+        "series": "Wiley Series in Probability and Statistics"
+      },
+      "identifiers": {
+        "DOI": "10.1002/9780470316757",
+        "ISBN": "978-0-471-81643-0"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/9780470316757",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/9780470316757"
+        }
+      ],
+      "noteJa": "<p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定の理論的背景。</p>",
+      "apiFunctions": [
+        "nls",
+        "nlsAnova",
+        "nlsConfint",
+        "nlsPredict",
+        "nlsSummary",
+        "nlsVcov"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/nls.ts",
+        "src/models/nlsFormula.ts"
+      ]
+    },
+    {
+      "id": "golub_pereyra1973",
+      "citationKey": "golub_pereyra1973",
+      "type": "article",
+      "title": "The Differentiation of Pseudo-Inverses and Nonlinear Least Squares Problems Whose Variables Separate",
+      "authors": [
+        "Golub GH",
+        "Pereyra V"
+      ],
+      "year": 1973,
+      "publication": {
+        "journal": "SIAM Journal on Numerical Analysis",
+        "volume": 10,
+        "issue": 2,
+        "pages": "413-432"
+      },
+      "identifiers": {
+        "DOI": "10.1137/0710036"
+      },
+      "canonicalDOI": "https://doi.org/10.1137/0710036",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1137/0710036"
+        }
+      ],
+      "noteJa": "<p>変数分離可能な非線形最小二乗と Moore–Penrose 逆行列の微分を扱う原著。src/models/nls.ts の separable nonlinear least squares 経路の根拠。</p>",
+      "apiFunctions": [
+        "nls",
+        "nlsAnova",
+        "nlsConfint",
+        "nlsPredict",
+        "nlsSummary",
+        "nlsVcov"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/nls.ts",
+        "src/models/nlsFormula.ts"
+      ]
+    },
+    {
+      "id": "prentice1988",
+      "citationKey": "prentice1988",
+      "type": "article",
+      "title": "Correlated Binary Regression with Covariates Specific to Each Binary Observation",
+      "authors": [
+        "Prentice RL"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 44,
+        "issue": 4,
+        "pages": "1033-1048"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2531733",
+        "PMID": "3233244"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2531733",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3233244/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2531733"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3233244/"
+        }
+      ],
+      "noteJa": "<p>各二値観測に固有の共変量を許す相関二値回帰と GEE による周辺推論を扱う論文。src/models/gee.ts の Prentice 型相関二値モデルの根拠。</p>",
+      "apiFunctions": [
+        "geeAnova",
+        "geePredict",
+        "geeQIC",
+        "geeSummary",
+        "geeVcov",
+        "geeglm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/gee.ts"
+      ]
+    },
+    {
+      "id": "bell_mccaffrey2002_report",
+      "citationKey": "bell_mccaffrey2002_report",
+      "type": "report",
+      "title": "Bias Reduction in Standard Errors for Linear Regression with Multi-Stage Samples",
+      "authors": [
+        "Bell RM",
+        "McCaffrey DF"
+      ],
+      "year": 2002,
+      "publication": {
+        "publisher": "Statistics Canada",
+        "volume": 28,
+        "issue": 2,
+        "pages": "169-181",
+        "series": "Survey Methodology"
+      },
+      "links": [
+        {
+          "label": "Official report",
+          "url": "https://www150.statcan.gc.ca/n1/en/pub/12-001-x/2002002/article/9058-eng.pdf"
+        }
+      ],
+      "noteJa": "<p>多段抽出における回帰係数の分散推定量を補正する bias-reduced linearization (BRL) の原著。src/meta/rmaRobust.ts の CR2 型小標本補正の背景資料。</p>",
+      "apiFunctions": [
+        "robustRma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/rmaRobust.ts"
+      ]
+    },
+    {
+      "id": "hedges_tipton_johnson2010",
+      "citationKey": "hedges_tipton_johnson2010",
+      "type": "article",
+      "title": "Robust Variance Estimation in Meta-Regression with Dependent Effect Size Estimates",
+      "authors": [
+        "Hedges LV",
+        "Tipton E",
+        "Johnson MC"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 1,
+        "issue": 1,
+        "pages": "39-65"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.5",
+        "PMID": "26056092"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.5",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26056092/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.5"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26056092/"
+        }
+      ],
+      "noteJa": "<p>依存する効果量を含むメタ回帰の robust variance estimation (RVE) の原著。src/meta/rmaRobust.ts のロバスト分散推定の根拠。</p>",
+      "apiFunctions": [
+        "robustRma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/rmaRobust.ts"
+      ]
+    },
+    {
+      "id": "cameron_miller2015",
+      "citationKey": "cameron_miller2015",
+      "type": "article",
+      "title": "A Practitioner's Guide to Cluster-Robust Inference",
+      "authors": [
+        "Cameron AC",
+        "Miller DL"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "Journal of Human Resources",
+        "volume": 50,
+        "issue": 2,
+        "pages": "317-372"
+      },
+      "identifiers": {
+        "DOI": "10.3368/jhr.50.2.317"
+      },
+      "canonicalDOI": "https://doi.org/10.3368/jhr.50.2.317",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3368/jhr.50.2.317"
+        },
+        {
+          "label": "Author copy",
+          "url": "https://escholarship.org/uc/item/1jq5d0pq"
+        }
+      ],
+      "noteJa": "<p>クラスタ頑健分散推定と小クラスタ数での推論を実務的・理論的に整理した論文。src/meta/rmaRobust.ts の CRVE と小標本補正の背景資料。</p>",
+      "apiFunctions": [
+        "robustRma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/rmaRobust.ts"
+      ]
+    },
+    {
+      "id": "pustejovsky_tipton2018",
+      "citationKey": "pustejovsky_tipton2018",
+      "type": "article",
+      "title": "Small-Sample Methods for Cluster-Robust Variance Estimation and Hypothesis Testing in Fixed Effects Models",
+      "authors": [
+        "Pustejovsky JE",
+        "Tipton E"
+      ],
+      "year": 2018,
+      "publication": {
+        "journal": "Journal of Business & Economic Statistics",
+        "volume": 36,
+        "issue": 4,
+        "pages": "672-683"
+      },
+      "identifiers": {
+        "DOI": "10.1080/07350015.2016.1247004"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/07350015.2016.1247004",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/07350015.2016.1247004"
+        }
+      ],
+      "noteJa": "<p>固定効果モデルに対する cluster-robust variance の小標本補正と仮説検定を扱う論文。src/meta/rmaRobust.ts の CR2 と小標本推論の根拠。</p>",
+      "apiFunctions": [
+        "robustRma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/rmaRobust.ts"
+      ]
+    },
+    {
+      "id": "tipton_pustejovsky2015",
+      "citationKey": "tipton_pustejovsky2015",
+      "type": "article",
+      "title": "Small-Sample Adjustments for Tests of Moderators and Model Fit Using Robust Variance Estimation in Meta-Regression",
+      "authors": [
+        "Tipton E",
+        "Pustejovsky JE"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "Journal of Educational and Behavioral Statistics",
+        "volume": 40,
+        "issue": 6,
+        "pages": "604-634"
+      },
+      "identifiers": {
+        "DOI": "10.3102/1076998615606099"
+      },
+      "canonicalDOI": "https://doi.org/10.3102/1076998615606099",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3102/1076998615606099"
+        }
+      ],
+      "noteJa": "<p>メタ回帰の robust variance estimation における moderator 検定・モデル適合度検定の小標本補正を扱う論文。src/meta/rmaRobust.ts の小標本 F 検定の根拠。</p>",
+      "apiFunctions": [
+        "robustRma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/rmaRobust.ts"
+      ]
+    },
+    {
+      "id": "stijnen_hamza_ozdemir2010",
+      "citationKey": "stijnen_hamza_ozdemir2010",
+      "type": "article",
+      "title": "Random-Effects Meta-Analysis of Event Outcome in the Framework of the Generalized Linear Mixed Model with Applications in Sparse Data",
+      "authors": [
+        "Stijnen T",
+        "Hamza TH",
+        "Ozdemir P"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 29,
+        "issue": 29,
+        "pages": "3046-3067"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.4040",
+        "PMID": "20827667"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.4040",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/20827667/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.4040"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20827667/"
+        }
+      ],
+      "noteJa": "<p>希少事象を含む二値アウトカムのランダム効果メタ解析を GLMM で推定する方法。src/meta/rmaGlmm.ts の GLMM メタ解析の根拠。</p>",
+      "apiFunctions": [
+        "metapropGlmm",
+        "rmaGlmm"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/rmaGlmm.ts"
+      ]
+    },
+    {
+      "id": "jackson_law_stijnen_viechtbauer_white2018",
+      "citationKey": "jackson_law_stijnen_viechtbauer_white2018",
+      "type": "article",
+      "title": "A Comparison of Seven Random-Effects Models for Meta-Analyses That Estimate the Summary Odds Ratio",
+      "authors": [
+        "Jackson D",
+        "Law M",
+        "Stijnen T",
+        "Viechtbauer W",
+        "White IR"
+      ],
+      "year": 2018,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 37,
+        "issue": 7,
+        "pages": "1059-1085"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.7588"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.7588",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.7588"
+        }
+      ],
+      "noteJa": "<p>要約オッズ比を推定するランダム効果メタ解析モデルを比較した論文。src/meta/rmaGlmm.ts の GLMM モデル選択・比較の根拠。</p>",
+      "apiFunctions": [
+        "metapropGlmm",
+        "rmaGlmm"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/rmaGlmm.ts"
+      ]
+    },
+    {
+      "id": "searle_casella_mcculloch1992_book",
+      "citationKey": "searle_casella_mcculloch1992_book",
+      "type": "book",
+      "title": "Variance Components",
+      "authors": [
+        "Searle SR",
+        "Casella G",
+        "McCulloch CE"
+      ],
+      "year": 1992,
+      "publication": {
+        "publisher": "John Wiley & Sons",
+        "series": "Wiley Series in Probability and Statistics"
+      },
+      "identifiers": {
+        "DOI": "10.1002/9780470316856",
+        "ISBN": "978-0-471-62162-1"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/9780470316856",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/9780470316856"
+        }
+      ],
+      "noteJa": "<p>分散成分の ML / REML 推定、階層モデルと分散成分の計算を体系的に扱う教科書。src/meta/rmaMv.ts の分散成分推定の背景資料。</p>",
+      "apiFunctions": [
+        "confintRmaMv",
+        "predictRmaMv",
+        "profileRmaMv",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "tobin1958",
+      "citationKey": "tobin1958",
+      "type": "article",
+      "title": "Estimation of Relationships for Limited Dependent Variables",
+      "authors": [
+        "Tobin J"
+      ],
+      "year": 1958,
+      "publication": {
+        "journal": "Econometrica",
+        "volume": 26,
+        "issue": 1,
+        "pages": "24-36"
+      },
+      "identifiers": {
+        "DOI": "10.2307/1907382"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/1907382",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/1907382"
+        }
+      ],
+      "noteJa": "<p>打ち切り・制限従属変数に対する Tobit 回帰モデルの原著。src/models/tobit.ts の censored-normal likelihood の理論的根拠。</p>",
+      "apiFunctions": [
+        "tobit",
+        "tobitSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/tobit.ts"
+      ]
+    },
+    {
+      "id": "greenwood1926_report",
+      "citationKey": "greenwood1926_report",
+      "type": "report",
+      "title": "A Report on the Natural Duration of Cancer",
+      "authors": [
+        "Greenwood M"
+      ],
+      "year": 1926,
+      "publication": {
+        "publisher": "H.M. Stationery Office",
+        "issue": 33,
+        "series": "Reports on Public Health and Medical Subjects"
+      },
+      "links": [
+        {
+          "label": "Wellcome Collection",
+          "url": "https://wellcomecollection.org/works/dyw3nj4k"
+        },
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=EhVAGwAACAAJ"
+        }
+      ],
+      "noteJa": "<p>生存時間表の標本誤差と Greenwood 分散公式を含む公的報告。src/models/survival.ts の Kaplan–Meier 推定量の Greenwood 分散の原典。</p>",
+      "apiFunctions": [
+        "survfit"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survival.ts"
+      ]
+    },
+    {
+      "id": "harrington_fleming1982",
+      "citationKey": "harrington_fleming1982",
+      "type": "article",
+      "title": "A Class of Rank Test Procedures for Censored Survival Data",
+      "authors": [
+        "Harrington DP",
+        "Fleming TR"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 69,
+        "issue": 3,
+        "pages": "553-566"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/69.3.553"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/69.3.553",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/69.3.553"
+        }
+      ],
+      "noteJa": "<p>右打ち切り生存データに対する一般化線形順位検定を扱う論文。src/models/survival.ts の log-rank / Fleming–Harrington 型検定の根拠。</p>",
+      "apiFunctions": [
+        "survdiff"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survival.ts"
+      ]
+    },
+    {
+      "id": "brookmeyer_crowley1982",
+      "citationKey": "brookmeyer_crowley1982",
+      "type": "article",
+      "title": "A Confidence Interval for the Median Survival Time",
+      "authors": [
+        "Brookmeyer R",
+        "Crowley J"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 38,
+        "issue": 1,
+        "pages": "29-41"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2530286"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2530286",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2530286"
+        }
+      ],
+      "noteJa": "<p>Kaplan–Meier 曲線に基づく中央値生存時間の信頼区間の原著。src/models/survival.ts の中央値と信頼区間の計算根拠。</p>",
+      "apiFunctions": [
+        "survfit"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survival.ts"
+      ]
+    },
+    {
+      "id": "peto_peto1972",
+      "citationKey": "peto_peto1972",
+      "type": "article",
+      "title": "Asymptotically Efficient Rank Invariant Test Procedures",
+      "authors": [
+        "Peto R",
+        "Peto J"
+      ],
+      "year": 1972,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series A (General)",
+        "volume": 135,
+        "issue": 2,
+        "pages": "185-198"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2344317"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2344317",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2344317"
+        }
+      ],
+      "noteJa": "<p>打ち切り観測を含む群間比較に拡張した順位不変検定の原著。src/models/survival.ts の Peto–Peto 型検定の根拠。</p>",
+      "apiFunctions": [
+        "survdiff"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survival.ts"
+      ]
+    },
+    {
+      "id": "tsiatis1981",
+      "citationKey": "tsiatis1981",
+      "type": "article",
+      "title": "The Asymptotic Joint Distribution of the Efficient Scores Test for the Proportional Hazards Model Calculated over Time",
+      "authors": [
+        "Tsiatis AA"
+      ],
+      "year": 1981,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 68,
+        "issue": 1,
+        "pages": "311-315"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/68.1.311"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/68.1.311",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/68.1.311"
+        }
+      ],
+      "noteJa": "<p>時点ごとの Cox 比例ハザードモデルの効率スコア過程の漸近分布を導く論文。src/models/survfitCoxph.ts の累積スコア・ベースライン推定の漸近論の背景資料。</p>",
+      "apiFunctions": [
+        "survfitCoxph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survfitCoxph.ts"
+      ]
+    },
+    {
+      "id": "kalbfleisch_prentice2002_book",
+      "citationKey": "kalbfleisch_prentice2002_book",
+      "type": "book",
+      "title": "The Statistical Analysis of Failure Time Data",
+      "authors": [
+        "Kalbfleisch JD",
+        "Prentice RL"
+      ],
+      "year": 2002,
+      "publication": {
+        "publisher": "John Wiley & Sons",
+        "edition": 2,
+        "series": "Wiley Series in Probability and Statistics"
+      },
+      "identifiers": {
+        "DOI": "10.1002/9781118032985",
+        "ISBN": "978-0-471-36357-6"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/9781118032985",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/9781118032985"
+        }
+      ],
+      "noteJa": "<p>打ち切り・左切断・計数過程・Cox モデル・パラメトリック生存回帰を体系的に扱う教科書。src/models/survfitCoxph.ts と survreg.ts の生存回帰推定の理論的背景。</p>",
+      "apiFunctions": [
+        "survSplit",
+        "survfitCoxph",
+        "survreg",
+        "survregPredict"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survfitCoxph.ts",
+        "src/models/survival.ts",
+        "src/models/survreg.ts"
+      ]
+    },
+    {
+      "id": "escobar_meeker1992",
+      "citationKey": "escobar_meeker1992",
+      "type": "article",
+      "title": "Assessing Influence in Regression Analysis with Censored Data",
+      "authors": [
+        "Escobar LA",
+        "Meeker WQ"
+      ],
+      "year": 1992,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 48,
+        "issue": 2,
+        "pages": "507-528"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2532306",
+        "PMID": "1637975"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2532306",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/1637975/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2532306"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1637975/"
+        }
+      ],
+      "noteJa": "<p>打ち切りデータの回帰モデルに対する case-deletion と local influence の診断法。src/models/survreg.ts の影響診断オプションの根拠。</p>",
+      "apiFunctions": [
+        "survregResiduals"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/survreg.ts"
+      ]
+    },
+    {
+      "id": "cain_lange1984",
+      "citationKey": "cain_lange1984",
+      "type": "article",
+      "title": "Approximate Case Influence for the Proportional Hazards Regression Model with Censored Data",
+      "authors": [
+        "Cain KC",
+        "Lange NT"
+      ],
+      "year": 1984,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 40,
+        "issue": 2,
+        "pages": "493-499"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2531402",
+        "PMID": "6386066"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2531402",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/6386066/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2531402"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6386066/"
+        }
+      ],
+      "noteJa": "<p>Cox 比例ハザード回帰に対する近似的な case influence の原著。src/models/coxphResiduals.ts の影響診断の根拠。</p>",
+      "apiFunctions": [
+        "coxphResiduals"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxphResiduals.ts"
+      ]
+    },
+    {
+      "id": "tian_zhao_wei2014",
+      "citationKey": "tian_zhao_wei2014",
+      "type": "article",
+      "title": "Predicting the Restricted Mean Event Time with the Subject's Baseline Covariates in Survival Analysis",
+      "authors": [
+        "Tian L",
+        "Zhao L",
+        "Wei LJ"
+      ],
+      "year": 2014,
+      "publication": {
+        "journal": "Biostatistics",
+        "volume": 15,
+        "issue": 2,
+        "pages": "222-233"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biostatistics/kxt050",
+        "PMID": "24292992"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biostatistics/kxt050",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/24292992/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biostatistics/kxt050"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24292992/"
+        }
+      ],
+      "noteJa": "<p>共変量を用いた restricted mean event time の予測と推論を扱う論文。src/models/rmst2.ts の RMST 回帰・予測機能の根拠。</p>",
+      "apiFunctions": [
+        "rmst2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/rmst2.ts"
+      ]
+    },
+    {
+      "id": "klein_moeschberger2003_book",
+      "citationKey": "klein_moeschberger2003_book",
+      "type": "book",
+      "title": "Survival Analysis: Techniques for Censored and Truncated Data",
+      "authors": [
+        "Klein JP",
+        "Moeschberger ML"
+      ],
+      "year": 2003,
+      "publication": {
+        "publisher": "Springer",
+        "edition": 2,
+        "series": "Statistics for Biology and Health"
+      },
+      "identifiers": {
+        "DOI": "10.1007/b97377",
+        "ISBN": "978-0-387-95399-1"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/b97377",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/b97377"
+        }
+      ],
+      "noteJa": "<p>Kaplan–Meier 推定、Cox 回帰、競合リスク、打ち切り・切断データの体系的教科書。src/models/rmst2.ts の RMST と生存曲線積分の背景資料。</p>",
+      "apiFunctions": [
+        "rmst2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/rmst2.ts"
+      ]
+    },
+    {
+      "id": "mantel_haenszel1959",
+      "citationKey": "mantel_haenszel1959",
+      "type": "article",
+      "title": "Statistical Aspects of the Analysis of Data from Retrospective Studies of Disease",
+      "authors": [
+        "Mantel N",
+        "Haenszel W"
+      ],
+      "year": 1959,
+      "publication": {
+        "journal": "Journal of the National Cancer Institute",
+        "volume": 22,
+        "issue": 4,
+        "pages": "719-748"
+      },
+      "identifiers": {
+        "DOI": "10.1093/jnci/22.4.719",
+        "PMID": "13655060"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/jnci/22.4.719",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/13655060/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/jnci/22.4.719"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/13655060/"
+        }
+      ],
+      "noteJa": "<p>層別 2×2 表における共通オッズ比の Mantel–Haenszel 推定量の原著。src/meta/rmaMh.ts の Mantel–Haenszel 推定の根拠。</p>",
+      "apiFunctions": [
+        "mantelhaenTest",
+        "rmaMh"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/core/mantelhaen.ts",
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "robins_breslow_greenland1986",
+      "citationKey": "robins_breslow_greenland1986",
+      "type": "article",
+      "title": "Estimators of the Mantel-Haenszel Variance Consistent in Both Sparse Data and Large-Strata Limiting Models",
+      "authors": [
+        "Robins J",
+        "Breslow N",
+        "Greenland S"
+      ],
+      "year": 1986,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 42,
+        "issue": 2,
+        "pages": "311-323"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2531052",
+        "PMID": "3741973"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2531052",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3741973/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2531052"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3741973/"
+        }
+      ],
+      "noteJa": "<p>疎データと大層化極限の双方で整合的な Mantel–Haenszel 分散推定量の原著。src/meta/rmaMh.ts の分散推定量の根拠。</p>",
+      "apiFunctions": [
+        "mantelhaenTest",
+        "metabin",
+        "rmaMh"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/core/mantelhaen.ts",
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/metabin.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "tarone1985",
+      "citationKey": "tarone1985",
+      "type": "article",
+      "title": "On Heterogeneity Tests Based on Efficient Scores",
+      "authors": [
+        "Tarone RE"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 72,
+        "issue": 1,
+        "pages": "91-95"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/72.1.91"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/72.1.91",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/72.1.91"
+        }
+      ],
+      "noteJa": "<p>効率スコアに基づく層間異質性検定を扱う論文。src/meta/rmaMh.ts の Tarone 異質性検定の根拠。</p>",
+      "apiFunctions": [
+        "metabin",
+        "rmaMh"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/metabin.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "fine_gray1999",
+      "citationKey": "fine_gray1999",
+      "type": "article",
+      "title": "A Proportional Hazards Model for the Subdistribution of a Competing Risk",
+      "authors": [
+        "Fine JP",
+        "Gray RJ"
+      ],
+      "year": 1999,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 94,
+        "issue": 446,
+        "pages": "496-509"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1999.10474144"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1999.10474144",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1999.10474144"
+        }
+      ],
+      "noteJa": "<p>競合リスクの subdistribution hazard に対する比例ハザードモデルの原著。src/models/competingRisks.ts の Fine–Gray 回帰の根拠。</p>",
+      "apiFunctions": [
+        "crr",
+        "predictCrr"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/competingRisks.ts"
+      ]
+    },
+    {
+      "id": "liang_zeger1986",
+      "citationKey": "liang_zeger1986",
+      "type": "article",
+      "title": "Longitudinal Data Analysis Using Generalized Linear Models",
+      "authors": [
+        "Liang KY",
+        "Zeger SL"
+      ],
+      "year": 1986,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 73,
+        "issue": 1,
+        "pages": "13-22"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/73.1.13"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/73.1.13",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/73.1.13"
+        }
+      ],
+      "noteJa": "<p>相関を持つ縦断データに対する一般化推定方程式 (GEE) の原著。src/models/gee.ts の working correlation と sandwich variance の根拠。</p>",
+      "apiFunctions": [
+        "geeAnova",
+        "geePredict",
+        "geeQIC",
+        "geeSummary",
+        "geeVcov",
+        "geeglm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/gee.ts"
+      ]
+    },
+    {
+      "id": "tibshirani1997",
+      "citationKey": "tibshirani1997",
+      "type": "article",
+      "title": "The Lasso Method for Variable Selection in the Cox Model",
+      "authors": [
+        "Tibshirani R"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 16,
+        "issue": 4,
+        "pages": "385-395"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1097-0258(19970228)16:4<385::AID-SIM380>3.0.CO;2-3",
+        "PMID": "9044528"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/(SICI)1097-0258(19970228)16:4<385::AID-SIM380>3.0.CO;2-3",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9044528/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/(SICI)1097-0258(19970228)16:4<385::AID-SIM380>3.0.CO;2-3"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9044528/"
+        }
+      ],
+      "noteJa": "<p>Cox 部分尤度に L1 制約を導入する lasso の原著。src/models/glmnet.ts の Cox family における正則化の理論的根拠。</p>",
+      "apiFunctions": [
+        "cvGlmnet",
+        "glmnet",
+        "glmnetCoef",
+        "glmnetPredict"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/glmnet.ts"
+      ]
+    },
+    {
+      "id": "simon_friedman_hastie_tibshirani2011",
+      "citationKey": "simon_friedman_hastie_tibshirani2011",
+      "type": "article",
+      "title": "Regularization Paths for Cox's Proportional Hazards Model via Coordinate Descent",
+      "authors": [
+        "Simon N",
+        "Friedman J",
+        "Hastie T",
+        "Tibshirani R"
+      ],
+      "year": 2011,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 39,
+        "issue": 5,
+        "pages": "1-13"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v039.i05",
+        "PMID": "27065756"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v039.i05",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/27065756/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v039.i05"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27065756/"
+        },
+        {
+          "label": "Journal",
+          "url": "https://www.jstatsoft.org/article/view/v039i05"
+        }
+      ],
+      "noteJa": "<p>Cox モデルの lasso / elastic net 正則化パスを巡回座標降下法で求めるアルゴリズムの原著。src/models/glmnet.ts の Cox family の実装根拠。</p>",
+      "apiFunctions": [
+        "cvGlmnet",
+        "glmnet",
+        "glmnetCoef",
+        "glmnetPredict"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/glmnet.ts"
+      ]
+    },
+    {
+      "id": "grambsch_therneau1994",
+      "citationKey": "grambsch_therneau1994",
+      "type": "article",
+      "title": "Proportional Hazards Tests and Diagnostics Based on Weighted Residuals",
+      "authors": [
+        "Grambsch PM",
+        "Therneau TM"
+      ],
+      "year": 1994,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 81,
+        "issue": 3,
+        "pages": "515-526"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/81.3.515"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/81.3.515",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/81.3.515"
+        }
+      ],
+      "noteJa": "<p>重み付き Schoenfeld 残差に基づく比例ハザード性の検定と診断の原著。src/models/coxZph.ts の時間変化係数・PH 仮定検定の根拠。</p>",
+      "apiFunctions": [
+        "coxZph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxZph.ts"
+      ]
+    },
+    {
+      "id": "greenland_robins1985",
+      "citationKey": "greenland_robins1985",
+      "type": "article",
+      "title": "Estimation of a Common Effect Parameter from Sparse Follow-Up Data",
+      "authors": [
+        "Greenland S",
+        "Robins JM"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 41,
+        "issue": 1,
+        "pages": "55-68"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2530643",
+        "PMID": "4005387"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2530643",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/4005387/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2530643"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4005387/"
+        }
+      ],
+      "noteJa": "<p>疎な層別データに対する Mantel–Haenszel リスク比・リスク差・率比推定量の整合性と分散を扱う論文。src/meta/rmaMh.ts と metainc の MH 分散推定の根拠。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacum",
+        "metainc",
+        "metainf",
+        "metarate",
+        "rmaMh"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metaother.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "sato_greenland_robins1989",
+      "citationKey": "sato_greenland_robins1989",
+      "type": "article",
+      "title": "On the Variance Estimator for the Mantel-Haenszel Risk Difference",
+      "authors": [
+        "Sato T",
+        "Greenland S",
+        "Robins JM"
+      ],
+      "year": 1989,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 45,
+        "issue": 4,
+        "pages": "1323-1324"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2531784"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2531784",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2531784"
+        }
+      ],
+      "noteJa": "<p>Mantel–Haenszel リスク差推定量の分散推定量を扱う短報。src/meta/rmaMh.ts の RD 分散推定の根拠。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacum",
+        "metainc",
+        "metainf",
+        "rmaMh"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metaother.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "yusuf_peto_lewis_collins_sleight1985",
+      "citationKey": "yusuf_peto_lewis_collins_sleight1985",
+      "type": "article",
+      "title": "Beta Blockade during and after Myocardial Infarction: An Overview of the Randomized Trials",
+      "authors": [
+        "Yusuf S",
+        "Peto R",
+        "Lewis J",
+        "Collins R",
+        "Sleight P"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Progress in Cardiovascular Diseases",
+        "volume": 27,
+        "issue": 5,
+        "pages": "335-371"
+      },
+      "identifiers": {
+        "DOI": "10.1016/S0033-0620(85)80003-7",
+        "PMID": "2858114"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/S0033-0620(85)80003-7",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/2858114/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/S0033-0620(85)80003-7"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2858114/"
+        }
+      ],
+      "noteJa": "<p>観測値と期待値の差を直接合算する Peto 法を臨床試験の概要解析に適用した論文。src/meta/rmaMh.ts の Peto オッズ比法の方法論的根拠。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacum",
+        "metainf",
+        "rmaPeto"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "rothman_greenland_lash2008_book",
+      "citationKey": "rothman_greenland_lash2008_book",
+      "type": "book",
+      "title": "Modern Epidemiology",
+      "authors": [
+        "Rothman KJ",
+        "Greenland S",
+        "Lash TL"
+      ],
+      "year": 2008,
+      "publication": {
+        "publisher": "Lippincott Williams & Wilkins",
+        "edition": 3
+      },
+      "identifiers": {
+        "ISBN": "978-0-7817-5564-1"
+      },
+      "links": [
+        {
+          "label": "Library catalogue",
+          "url": "https://opac.kemu.ac.ke/bib/38969"
+        }
+      ],
+      "noteJa": "<p>疫学研究の効果指標、層別解析、交絡調整と Mantel–Haenszel 法の実務的・理論的解説。src/meta/rmaMh.ts の推定量・分散推定の背景資料。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacum",
+        "metainf",
+        "rmaMh",
+        "rmaPeto"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "breslow_day1980_book",
+      "citationKey": "breslow_day1980_book",
+      "type": "book",
+      "title": "Statistical Methods in Cancer Research. Volume I: The Analysis of Case-Control Studies",
+      "authors": [
+        "Breslow NE",
+        "Day NE"
+      ],
+      "year": 1980,
+      "publication": {
+        "publisher": "International Agency for Research on Cancer",
+        "issue": 32,
+        "series": "IARC Scientific Publications"
+      },
+      "identifiers": {
+        "ISBN": "978-92-832-0132-8"
+      },
+      "links": [
+        {
+          "label": "Official IARC",
+          "url": "https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7216345/"
+        }
+      ],
+      "noteJa": "<p>層別 2×2 表の Mantel–Haenszel 推定、Breslow–Day 異質性検定と関連する条件付き解析を体系的に扱う教科書。src/meta/rmaMh.ts の Breslow–Day 検定の背景資料。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacum",
+        "metainf",
+        "rmaMh"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "birch1964",
+      "citationKey": "birch1964",
+      "type": "article",
+      "title": "The Detection of Partial Association, I: The 2 × 2 Case",
+      "authors": [
+        "Birch MW"
+      ],
+      "year": 1964,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series B (Methodological)",
+        "volume": 26,
+        "issue": 2,
+        "pages": "313-324"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.2517-6161.1964.tb00564.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.2517-6161.1964.tb00564.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.2517-6161.1964.tb00564.x"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/jrsssb/article/26/2/313/7028070"
+        }
+      ],
+      "noteJa": "<p>層別 2×2 表における条件付き独立性検定と共通オッズ比の条件付き分布を扱う原著。src/htest/mantelhaenTest.ts の exact conditional test の根拠。</p>",
+      "apiFunctions": [
+        "mantelhaenTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/core/mantelhaen.ts",
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "landis_heyman_koch1978",
+      "citationKey": "landis_heyman_koch1978",
+      "type": "article",
+      "title": "Average Partial Association in Three-Way Contingency Tables: A Review and Discussion of Alternative Tests",
+      "authors": [
+        "Landis JR",
+        "Heyman ER",
+        "Koch GG"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "International Statistical Review",
+        "volume": 46,
+        "issue": 3,
+        "pages": "237-254"
+      },
+      "identifiers": {
+        "DOI": "10.2307/1402373"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/1402373",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/1402373"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/1402373"
+        }
+      ],
+      "noteJa": "<p>三元分割表における平均部分関連の検定と一般化 Cochran–Mantel–Haenszel 統計量を扱う論文。src/htest/mantelhaenTest.ts の I×J×K 表の一般化統計量の根拠。</p>",
+      "apiFunctions": [
+        "mantelhaenTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/core/mantelhaen.ts",
+        "src/htest/mantelhaenTest.ts",
+        "src/meta/rmaMh.ts"
+      ]
+    },
+    {
+      "id": "hartung_knapp2001",
+      "citationKey": "hartung_knapp2001",
+      "type": "article",
+      "title": "A Refined Method for the Meta-Analysis of Controlled Clinical Trials with Binary Outcome",
+      "authors": [
+        "Hartung J",
+        "Knapp G"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 20,
+        "issue": 24,
+        "pages": "3875-3889"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.1009",
+        "PMID": "11782040"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.1009",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/11782040/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.1009"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11782040/"
+        }
+      ],
+      "noteJa": "<p>ランダム効果メタ解析における全体効果検定の Hartung–Knapp 分散補正を提案した論文。src/meta/metagen.ts の t 分布・k−1 自由度による推論の根拠。</p>",
+      "apiFunctions": [
+        "metagen",
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "knapp_hartung2003",
+      "citationKey": "knapp_hartung2003",
+      "type": "article",
+      "title": "Improved Tests for a Random Effects Meta-Regression with a Single Covariate",
+      "authors": [
+        "Knapp G",
+        "Hartung J"
+      ],
+      "year": 2003,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 22,
+        "issue": 17,
+        "pages": "2693-2710"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.1482"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.1482",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.1482"
+        }
+      ],
+      "noteJa": "<p>ランダム効果メタ回帰における係数検定の小標本補正を扱う論文。src/meta/metagen.ts および metareg の Hartung–Knapp 型推論の根拠。</p>",
+      "apiFunctions": [
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metagen.ts"
+      ]
+    },
+    {
+      "id": "sidik_jonkman2005",
+      "citationKey": "sidik_jonkman2005",
+      "type": "article",
+      "title": "Simple Heterogeneity Variance Estimation for Meta-Analysis",
+      "authors": [
+        "Sidik K",
+        "Jonkman JN"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series C (Applied Statistics)",
+        "volume": 54,
+        "issue": 2,
+        "pages": "367-384"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.1467-9876.2005.00489.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.1467-9876.2005.00489.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.1467-9876.2005.00489.x"
+        }
+      ],
+      "noteJa": "<p>ランダム効果メタ解析における Sidik–Jonkman 異質性分散推定量の原著。src/meta/metagen.ts の methodTau=SJ の根拠。</p>",
+      "apiFunctions": [
+        "metagen",
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "paule_mandel1982",
+      "citationKey": "paule_mandel1982",
+      "type": "article",
+      "title": "Consensus Values and Weighting Factors",
+      "authors": [
+        "Paule RC",
+        "Mandel J"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "Journal of Research of the National Bureau of Standards",
+        "volume": 87,
+        "issue": 5,
+        "pages": "377-385"
+      },
+      "identifiers": {
+        "DOI": "10.6028/jres.087.022",
+        "PMID": "34566088"
+      },
+      "canonicalDOI": "https://doi.org/10.6028/jres.087.022",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/34566088/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.6028/jres.087.022"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34566088/"
+        },
+        {
+          "label": "NIST PDF",
+          "url": "https://nvlpubs.nist.gov/nistpubs/jres/087/5/V87-5.pdf"
+        }
+      ],
+      "noteJa": "<p>複数実験の統合値と重みを反復計算する Paule–Mandel 法の原著。src/meta/metagen.ts の methodTau=PM の根拠。</p>",
+      "apiFunctions": [
+        "metagen",
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "biggerstaff_jackson2008",
+      "citationKey": "biggerstaff_jackson2008",
+      "type": "article",
+      "title": "The Exact Distribution of Cochran's Heterogeneity Statistic in One-Way Random Effects Meta-Analysis",
+      "authors": [
+        "Biggerstaff BJ",
+        "Jackson D"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 27,
+        "issue": 29,
+        "pages": "6093-6110"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.3428",
+        "PMID": "18781561"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.3428",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/18781561/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.3428"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18781561/"
+        }
+      ],
+      "noteJa": "<p>ランダム効果モデルにおける Cochran Q の厳密分布と近似分布を導く論文。src/meta/metagen.ts の Biggerstaff–Jackson 型 tau² 区間の根拠。</p>",
+      "apiFunctions": [
+        "metagen"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts"
+      ]
+    },
+    {
+      "id": "hedges1981",
+      "citationKey": "hedges1981",
+      "type": "article",
+      "title": "Distribution Theory for Glass's Estimator of Effect Size and Related Estimators",
+      "authors": [
+        "Hedges LV"
+      ],
+      "year": 1981,
+      "publication": {
+        "journal": "Journal of Educational Statistics",
+        "volume": 6,
+        "issue": 2,
+        "pages": "107-128"
+      },
+      "identifiers": {
+        "DOI": "10.2307/1164588"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/1164588",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/1164588"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/1164588"
+        }
+      ],
+      "noteJa": "<p>標準化平均差の小標本分布とバイアス補正を扱う論文。src/meta/metaother.ts の Hedges g と exact J 補正の理論的根拠。</p>",
+      "apiFunctions": [
+        "metacont"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
+      ]
+    },
+    {
+      "id": "fisher1921",
+      "citationKey": "fisher1921",
+      "type": "article",
+      "title": "On the Probable Error of a Coefficient of Correlation Deduced from a Small Sample",
+      "authors": [
+        "Fisher RA"
+      ],
+      "year": 1921,
+      "publication": {
+        "journal": "Metron",
+        "volume": 1,
+        "pages": "3-32"
+      },
+      "links": [
+        {
+          "label": "University archive",
+          "url": "https://digital.library.adelaide.edu.au/items/002ad8fb-c23c-407b-8a89-f036d8da6030"
+        }
+      ],
+      "noteJa": "<p>小標本の相関係数の標本分布と Fisher の z 変換の基礎となる論文。src/meta/metaother.ts の相関係数メタ解析の変換法の背景資料。</p>",
+      "apiFunctions": [
+        "metacor"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
+      ]
+    },
+    {
+      "id": "thompson_higgins2002",
+      "citationKey": "thompson_higgins2002",
+      "type": "article",
+      "title": "How Should Meta-Regression Analyses Be Undertaken and Interpreted?",
+      "authors": [
+        "Thompson SG",
+        "Higgins JPT"
+      ],
+      "year": 2002,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 21,
+        "issue": 11,
+        "pages": "1559-1573"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.1187",
+        "PMID": "12111920"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.1187",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/12111920/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.1187"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12111920/"
+        }
+      ],
+      "noteJa": "<p>メタ回帰の重み付け、異質性、交絡と解釈上の注意を整理した論文。src/meta/metagen.ts と metareg のメタ回帰推論の根拠。</p>",
+      "apiFunctions": [
+        "metaSubgroup",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts"
+      ]
+    },
+    {
+      "id": "duval_tweedie2000",
+      "citationKey": "duval_tweedie2000",
+      "type": "article",
+      "title": "Trim and Fill: A Simple Funnel-Plot-Based Method of Testing and Adjusting for Publication Bias in Meta-Analysis",
+      "authors": [
+        "Duval S",
+        "Tweedie R"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 56,
+        "issue": 2,
+        "pages": "455-463"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.0006-341X.2000.00455.x",
+        "PMID": "10877304"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.0006-341X.2000.00455.x",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/10877304/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.0006-341X.2000.00455.x"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10877304/"
+        }
+      ],
+      "noteJa": "<p>ファンネルプロットの非対称性と欠落研究を推定する L0 trim-and-fill 法の原著。src/meta/metaextra.ts の trimfill の根拠。</p>",
+      "apiFunctions": [
+        "trimfill"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaextra.ts"
+      ]
+    },
+    {
+      "id": "begg_mazumdar1994",
+      "citationKey": "begg_mazumdar1994",
+      "type": "article",
+      "title": "Operating Characteristics of a Rank Correlation Test for Publication Bias",
+      "authors": [
+        "Begg CB",
+        "Mazumdar M"
+      ],
+      "year": 1994,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 50,
+        "issue": 4,
+        "pages": "1088-1101"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2533446",
+        "PMID": "7786990"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2533446",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/7786990/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2533446"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7786990/"
+        }
+      ],
+      "noteJa": "<p>メタ解析の出版バイアスを順位相関で検出する Begg–Mazumdar 検定の原著。src/meta/ranktest.ts と metabias の rank-correlation 検定の根拠。</p>",
+      "apiFunctions": [
+        "metabias",
+        "ranktest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaextra.ts",
+        "src/meta/ranktest.ts"
+      ]
+    },
+    {
+      "id": "egger_smith_schneider_minder1997",
+      "citationKey": "egger_smith_schneider_minder1997",
+      "type": "article",
+      "title": "Bias in Meta-Analysis Detected by a Simple, Graphical Test",
+      "authors": [
+        "Egger M",
+        "Davey Smith G",
+        "Schneider M",
+        "Minder C"
+      ],
+      "year": 1997,
+      "publication": {
+        "journal": "BMJ",
+        "volume": 315,
+        "issue": 7109,
+        "pages": "629-634"
+      },
+      "identifiers": {
+        "DOI": "10.1136/bmj.315.7109.629",
+        "PMID": "9310563"
+      },
+      "canonicalDOI": "https://doi.org/10.1136/bmj.315.7109.629",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9310563/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1136/bmj.315.7109.629"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9310563/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://www.bmj.com/content/315/7109/629.long"
+        }
+      ],
+      "noteJa": "<p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metabias.ts の回帰型出版バイアス検定の根拠。</p>",
+      "apiFunctions": [
+        "metabias"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaextra.ts"
+      ]
+    },
+    {
+      "id": "aalen_johansen1978",
+      "citationKey": "aalen_johansen1978",
+      "type": "article",
+      "title": "An Empirical Transition Matrix for Non-Homogeneous Markov Chains Based on Censored Observations",
+      "authors": [
+        "Aalen OO",
+        "Johansen S"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Scandinavian Journal of Statistics",
+        "volume": 5,
+        "issue": 3,
+        "pages": "141-150"
+      },
+      "links": [
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/4615704"
+        },
+        {
+          "label": "Journal issue",
+          "url": "https://www.jstor.org/stable/i412608"
+        }
+      ],
+      "noteJa": "<p>打ち切り観測を含む非一様 Markov 過程の遷移行列推定量を導入した論文。src/models/competingRisks.ts の Aalen–Johansen 累積発生率推定量の根拠。</p>",
+      "apiFunctions": [
+        "cuminc",
+        "cumincPlotData"
+      ],
+      "apiAreas": [
+        "hypothesis-tests",
+        "plot"
+      ],
+      "sourceFiles": [
+        "src/models/competingRisks.ts"
+      ]
+    },
+    {
+      "id": "kalbfleisch_prentice1980_book",
+      "citationKey": "kalbfleisch_prentice1980_book",
+      "type": "book",
+      "title": "The Statistical Analysis of Failure Time Data",
+      "authors": [
+        "Kalbfleisch JD",
+        "Prentice RL"
+      ],
+      "year": 1980,
+      "publication": {
+        "publisher": "John Wiley & Sons",
+        "series": "Wiley Series in Probability and Mathematical Statistics"
+      },
+      "identifiers": {
+        "ISBN": "978-0-471-05519-8"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=rNpQAAAAMAAJ"
+        },
+        {
+          "label": "Library catalogue",
+          "url": "https://www.vgls.vic.gov.au/client/en_AU/vgls/search/detailnonmodal?d=ent%3A%2F%2FSD_ILS%2F0%2FSD_ILS%3A231604~~0"
+        }
+      ],
+      "noteJa": "<p>競合リスク、累積発生率、打ち切り生存データと比例ハザードモデルの基礎を扱う初版教科書。src/models/competingRisks.ts の競合リスク理論の出典。2002 年第2版とは別レコード。</p>",
+      "apiFunctions": [
+        "crr",
+        "cuminc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/competingRisks.ts"
       ]
     }
   ]
