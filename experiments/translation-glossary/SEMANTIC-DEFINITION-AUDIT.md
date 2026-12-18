@@ -294,3 +294,12 @@ The Mood and Ansari–Bradley entries were checked against their implementations
 - **Ansari–Bradley:** `src/htest/ansariTest.ts` assigns each pooled rank (r) the symmetric score (min(r, N+1-r)) and sums the scores for the first sample. The glossary now records the score construction and distinguishes the scale comparison from mean/median tests. When its optional interval is requested, the reported estimate is the scale ratio (s_x/s_y), with locations taken as zero; the implementation can return undefined limits when the samples differ in location.
 
 No locale translations or runtime source changed.
+
+
+## Common odds ratio in the Cochran–Mantel–Haenszel test
+
+The glossary previously defined a common odds ratio only as an estimate across strata under a shared-effect assumption. Inspection of `src/htest/mantelhaenTest.ts` provides a more exact definition and distinguishes the asymptotic and exact procedures.
+
+For a 2 × 2 × K table, the asymptotic Mantel–Haenszel estimate is `sum(aₖ dₖ / nₖ) / sum(bₖ cₖ / nₖ)`, where the four cells and stratum total are defined by the table's row/column ordering. The exact conditional procedure uses the conditional distribution of the sum of the first cells given all margins, with the common odds ratio as the noncentrality parameter, and reports its conditional maximum-likelihood estimate. The glossary now records both estimators and warns that the common odds ratio is not the unweighted arithmetic mean of stratum-specific odds ratios.
+
+The row/column orientation is consequential: reversing one variable's category order reciprocates the odds ratio. No locale translation values or runtime code changed.
