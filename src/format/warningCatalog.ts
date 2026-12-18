@@ -406,7 +406,6 @@ export const warningTemplates = {
   "smoothing.spline.endpoint-y-mismatch": "{function}: first and last y values differ - using y[{index}] for both",
   "models.lm.complete-loss-accuracy-modulus": "probable complete loss of accuracy in modulus",
   "htest.diagnostic.no-nonmissing-max": "no non-missing arguments to max; returning -Inf",
-  "tests.some-test.single-letter-token": "{token}",
   "linalg.cov2cor.nonfinite-diagonal": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
   "htest.equivalence.true-difference-null-side": "the true difference is on the null side: no sample size reaches the power",
   "meta.escalc.large-smd": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
@@ -1059,7 +1058,6 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "descriptive.medpolish.nonconvergence-one-iteration", expression: /^medpolish\(\) did not converge in (\d+) iteration$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "timeseries.nsdiffs.frequency-too-low", expression: /^I can't handle data with frequency less than (\d+)\. Seasonality will be ignored\.$/, placeholders: [{ name: "count", kind: "integer" }] },
   { id: "smoothing.spline.endpoint-y-mismatch", expression: /^(spline|splinefun): first and last y values differ - using y\[(\d+L?)\] for both$/, placeholders: [{ name: "function", kind: "identifier" }, { name: "index", kind: "text" }] },
-  { id: "tests.some-test.single-letter-token", expression: /^([abc])$/, placeholders: [{ name: "token", kind: "identifier" }] },
   { id: "meta.escalc.large-smd", expression: /^One or more SMD values are unusually large \(i\.e\., abs\(yi\) > (.+)\)\.\nMaybe SEs were used in place of SDs to compute them\?$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "smoothing.supsmu.nonfinite-observations-deleted", expression: /^(\d+) observations with NAs, NaNs and\/or Infs deleted$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];

@@ -23,7 +23,9 @@ function intentionalEnglish(source: string, message: string): boolean {
     !message.endsWith("\nIn addition: iteration limit reached");
   const refitError = (source === "clmNominalTest" || source === "clmScaleTest") &&
     /^[^:\r\n]+:\s+\S[\s\S]*$/.test(message);
-  return optimizerText || refitError;
+  // test/warningHandler.test.ts reports the letters "a", "b", "c" under the source "someTest": not a warning of the library
+  const synthetic = source === "someTest";
+  return optimizerText || refitError || synthetic;
 }
 
 describe("runtime warning audit", () => {

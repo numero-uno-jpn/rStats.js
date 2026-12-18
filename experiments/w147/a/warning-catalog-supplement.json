@@ -1,5 +1,5 @@
 {
-  "recordCount": 111,
+  "recordCount": 110,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1253,18 +1253,6 @@
       "file": "src/format/warningCatalog.ts",
       "line": 409,
       "function": "warningTemplates",
-      "kind": "template",
-      "text": "{token}",
-      "classification": "runtime-audit-catalog-entry",
-      "targetWarningIds": [
-        "tests.some-test.single-letter-token"
-      ],
-      "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
-    },
-    {
-      "file": "src/format/warningCatalog.ts",
-      "line": 410,
-      "function": "warningTemplates",
       "kind": "literal",
       "text": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
       "classification": "runtime-audit-catalog-entry",
@@ -1275,7 +1263,7 @@
     },
     {
       "file": "src/format/warningCatalog.ts",
-      "line": 411,
+      "line": 410,
       "function": "warningTemplates",
       "kind": "literal",
       "text": "the true difference is on the null side: no sample size reaches the power",
@@ -1287,7 +1275,7 @@
     },
     {
       "file": "src/format/warningCatalog.ts",
-      "line": 412,
+      "line": 411,
       "function": "warningTemplates",
       "kind": "template",
       "text": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
@@ -1299,7 +1287,7 @@
     },
     {
       "file": "src/format/warningCatalog.ts",
-      "line": 413,
+      "line": 412,
       "function": "warningTemplates",
       "kind": "literal",
       "text": "Coefficient may be incorrect due to ties",
@@ -1311,7 +1299,7 @@
     },
     {
       "file": "src/format/warningCatalog.ts",
-      "line": 414,
+      "line": 413,
       "function": "warningTemplates",
       "kind": "literal",
       "text": "ANOVA F-tests on an essentially perfect fit are unreliable",
@@ -1323,7 +1311,7 @@
     },
     {
       "file": "src/format/warningCatalog.ts",
-      "line": 415,
+      "line": 414,
       "function": "warningTemplates",
       "kind": "template",
       "text": "{count} observations with NAs, NaNs and/or Infs deleted",

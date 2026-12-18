@@ -396,7 +396,6 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "smoothing.spline.endpoint-y-mismatch": "{function}: 첫 번째와 마지막 y 값이 달라 양쪽에 y[{index}]를 사용합니다",
   "models.lm.complete-loss-accuracy-modulus": "절댓값 연산에서 정확도가 완전히 손실되었을 수 있습니다",
   "htest.diagnostic.no-nonmissing-max": "max에 전달된 결측이 아닌 인수가 없습니다. -Inf를 반환합니다",
-  "tests.some-test.single-letter-token": "{token}",
   "linalg.cov2cor.nonfinite-diagonal": "diag(V)에 양수가 아닌 값 또는 NA가 있습니다. 비유한 결과는 신뢰하기 어려울 수 있습니다",
   "htest.equivalence.true-difference-null-side": "실제 차이가 귀무가설 쪽에 있으므로 검정력을 달성하는 표본 크기가 없습니다",
   "meta.escalc.large-smd": "하나 이상의 SMD 값이 비정상적으로 큽니다 (abs(yi) > {value}).\n계산 시 SD 대신 SE를 사용했을 수 있습니다.",

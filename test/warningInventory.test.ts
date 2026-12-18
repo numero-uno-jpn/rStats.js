@@ -212,7 +212,6 @@ const runtimeAuditWarningIds = new Set([
   "smoothing.spline.endpoint-y-mismatch",
   "models.lm.complete-loss-accuracy-modulus",
   "htest.diagnostic.no-nonmissing-max",
-  "tests.some-test.single-letter-token",
   "linalg.cov2cor.nonfinite-diagonal",
   "htest.equivalence.true-difference-null-side",
   "meta.escalc.large-smd",
@@ -285,7 +284,7 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
   it("registers the first WA6 runtime-audit warning families", () => {
-    expect(runtimeAuditWarningIds.size).toBe(99);
+    expect(runtimeAuditWarningIds.size).toBe(98);
     for (const id of runtimeAuditWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     expect(warningTemplates["models.levels.unknown-key"]).toContain("'{parameter}'");
     expect(warningTemplates["models.clm.scale-gradient-nonconvergence"]).toContain("{value}");
@@ -399,10 +398,12 @@ describe("warning inventory baseline (WA6)", () => {
   });
 
 
+  // placeholders whose patterns accept only some forms: a value of that form (Claude, check-15)
+  const SAMPLE_VALUES: Record<string, string> = { type: "HC0", observations: "1, 2", function: "spline", index: "1L", method: "Deming" };
   it("requires every typed warning template to match exactly one pattern with one capture per placeholder", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const placeholderNames = [...new Set([...template.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))];
-      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "variable" ? "x1" : name === "message" ? "Model failed to converge: degenerate Hessian with negative eigenvalues" : "2");
+      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "variable" ? "x1" : name === "message" ? "Model failed to converge: degenerate Hessian with negative eigenvalues" : (SAMPLE_VALUES[name] ?? "2"));
       const matches = warningPatternMatchCountForTest(sample);
       if (placeholderNames.length > 0 || matches > 0) {
         expect(matches).toBe(1);
@@ -416,7 +417,7 @@ describe("warning inventory baseline (WA6)", () => {
   it("limits intentional English-only warning templates to the arbitrary CLM optimizer message", () => {
     const dictionaries = [jaWarnings, zhWarnings, koWarnings, esWarnings, deWarnings, frWarnings, ptWarnings];
     for (const dictionary of dictionaries) {
-      const structuralTemplates = new Set(["models.warning.prefixed", "tests.some-test.single-letter-token"]);
+      const structuralTemplates = new Set(["models.warning.prefixed"]);
       const unchanged = Object.keys(enWarnings).filter((id) => dictionary[id] === enWarnings[id] && !structuralTemplates.has(id)).sort();
       expect(unchanged).toEqual(["models.clm.iteration-warning"]);
     }
