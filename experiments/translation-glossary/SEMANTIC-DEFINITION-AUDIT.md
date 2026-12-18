@@ -422,3 +422,12 @@ The glossary definitions for `sampleSize` and `nobs` were too close to one anoth
 - `src/models/lm.ts` defines `LmFormulaResult.nObs` as the number of rows with nonzero weight; the model fit excludes zero-weight rows from its observation count. Other analyses may also omit missing or unusable observations.
 
 The glossary now distinguishes a planned/calculated design size from the number of observations actually used in the analysis. It also warns that nobs is not necessarily the number of independent subjects in a repeated-measures design.
+
+
+## Median-unbiased mid-p label belongs to the odds ratio, not a binomial proportion
+
+A critical source mismatch was found in the glossary entry `medianUnbiasedMidPInterval`. Its previous definition described a median-unbiased estimate of a binomial proportion, but the source label is emitted by `src/htest/twoByTwo.ts` for the `oddsRatio()` method selector.
+
+For a 2 × 2 table, the (1, 1) cell X follows Fisher's noncentral hypergeometric distribution conditional on the margins, with the odds ratio ψ as noncentrality. The median-unbiased estimate solves `Pψ(X ≤ a) = Pψ(X ≥ a)`, equivalently making the two mid-p tails equal to 1/2. The mid-p interval limits solve the opposite one-sided mid-p tail equations at α/2. The same result separately reports the two-sided mid-p p-value (twice the smaller one-sided mid-p tail), Fisher's probability-ordering p-value, and Pearson's chi-squared p-value.
+
+Corrected the concept name, definition, context, and note. The previous binomial-proportion interpretation was wrong and has been removed. No locale translation or runtime source changed.
