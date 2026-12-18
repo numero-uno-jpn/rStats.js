@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 193,
-    "needsMethodReview": 705,
+    "linked": 196,
+    "needsMethodReview": 702,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -3495,9 +3495,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/crr.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fine_gray1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fine–Gray proportional subdistribution-hazards regression"
+        },
+        {
+          "id": "kalbfleisch_prentice1980_book",
+          "role": "theoretical-background",
+          "appliesTo": "competing-risk and subdistribution framework"
+        }
+      ],
+      "evidence": [
+        "src/models/competingRisks.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cuminc",
@@ -3516,6 +3529,16 @@
           "id": "gray1988",
           "role": "algorithm-or-method-source",
           "appliesTo": "cumulative incidence and subdistribution hazards / Gray tests for competing risks"
+        },
+        {
+          "id": "aalen_johansen1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Aalen–Johansen cumulative-incidence estimator"
+        },
+        {
+          "id": "kalbfleisch_prentice1980_book",
+          "role": "theoretical-background",
+          "appliesTo": "competing-risk cumulative incidence and cause-specific failure-time theory"
         }
       ],
       "evidence": [
@@ -5382,9 +5405,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/predict-crr.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fine_gray1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "prediction from Fine–Gray proportional subdistribution-hazards regression"
+        }
+      ],
+      "evidence": [
+        "src/models/competingRisks.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.predict-rma-mv",
@@ -10125,9 +10156,22 @@
       "area": "plot",
       "spec": "functions/plot/cuminc-plot-data.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "aalen_johansen1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "plot data for Aalen–Johansen cumulative-incidence curves"
+        },
+        {
+          "id": "gray1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Gray weighted tests associated with cumulative-incidence groups"
+        }
+      ],
+      "evidence": [
+        "src/models/competingRisks.ts"
+      ]
     },
     {
       "id": "rstats.plot.cusum-plot-data",
