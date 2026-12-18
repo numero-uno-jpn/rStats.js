@@ -1466,3 +1466,14 @@ Documentation consistency work:
 The custom structural recount remains clean: 233 concepts, 67 labels, 166 primary terms, 49 variants, 215 selected term keys, 26 unselected keys; no duplicate IDs/keys or primary/variant overlap; all definitions, contexts, language maps, and locale source paths present. The exact glossary-to-source translation comparison previously recorded 0 missing values and 0 mismatches; this continuation did not change any locale translation values.
 
 No runtime source, locale dictionary, API translation JSON, generated file, or test changed. The repository validator, TypeScript compiler, and test suite were not executed in a real checkout.
+
+
+## 2026-12-19 — Expanded AliasResult label-path audit
+
+The earlier possible `AliasResult.complete` label gap was rechecked together with `partial`, as requested in the handoff. The source confirms:
+- `AliasResult.complete` is populated when the model matrix is rank-deficient and exact coefficient dependencies exist.
+- `AliasResult.partial` is populated when `partial: true` is requested and nonzero off-diagonal estimate correlations exist.
+- Both are object properties, so generic formatting uses `labels`.
+- `complete` is absent from all labels maps (though it exists in non-English terms maps); `partial` is absent from both labels and terms maps in all eight locale files.
+
+Updated `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md` and `FORMAT-LABELS-INVENTORY.md` to record both gaps and give precise regression-test fixture guidance. This remains a source-based candidate, not a reproduced runtime failure. No label dictionaries, runtime code, or tests changed.
