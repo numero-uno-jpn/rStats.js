@@ -163,3 +163,22 @@ The earlier decision to leave `FormatLocale.terms.p` unselected was revisited af
 ### ANOVA result-family term
 
 The previously unselected `anova` key is now a distinct `analysisOfVariance` concept. The call site `src/models/anovaSequential.ts` returns sequential and model-comparison tables through `reported("anova", ...)`. `aov()` and `aovSummary()` use distinct family identifiers and are not grouped under this key. The definition describes analysis of variance as partitioning variation across model terms and residuals. Its seven locale values were checked directly against their dictionaries (7/7 matched).
+## Multilingual foundation design decision (2026-12-18)
+
+The owner explicitly cautioned that over-centralization must not make translation work harder and that broad runtime changes would be expensive. This is now the governing design constraint.
+
+Read these documents before proposing any i18n implementation change:
+- `I18N-FOUNDATION-DESIGN.ja.md`: principles, centralize-vs-independent boundaries, change criteria, phased plan, and prohibited changes.
+- `I18N-ARCHITECTURE-AUDIT.ja.md`: source-verified current architecture and open audit items.
+
+Current decision: pursue selective commonality, not a unified runtime dictionary. Share language metadata, terminology definitions, placeholder/key validation rules where useful; preserve feature-specific data structures for FormatLocale, warning catalogue, report messages, and API documentation. The multilingual glossary is an audit/reference layer, not a runtime source of truth.
+
+The architecture audit confirmed distinct fallback semantics:
+- format labels resolve locale exact key, English exact key, locale trimmed key, English trimmed key, then raw property name;
+- format terms resolve exact/trimmed key, then placeholder-pattern key, then source text;
+- format messages resolve locale message, English message, then message key;
+- unknown warning text is intentionally returned unchanged.
+
+Do not flatten these into one generic fallback without proving equivalence. Do not change runtime files, locale dictionaries, API translation JSON, generated files, or tests on this branch.
+
+Latest verified HEAD after the two design/audit documents: `369dbaca2e1a91d186a4ac95e15b1efdd83c05a4`. Branch comparison: 230 ahead / 3 behind `chatgpt/w147-c1`, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge/rebase or PR.
