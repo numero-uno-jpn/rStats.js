@@ -1647,3 +1647,10 @@ A direct locale-source check of the six previously added meta-analysis labels (I
 Reviewed `src/models/lm.ts` around the calculation of `LmResult.rSquared`. The implementation uses model sum of squares divided by model sum of squares plus residual sum of squares. With an intercept, model sum of squares is centered on the weighted or unweighted fitted-value mean; without an intercept, it is the uncentered sum of squared fitted values. The fit counts only rows with nonzero weight and respects observation weights.
 
 Updated the `rSquared` definition, context, and note to make the linear-model convention explicit and to distinguish it from adjusted R-squared and model-specific pseudo-R-squared measures. Recorded the source evidence in the semantic audit. No locale values or runtime files changed.
+
+
+## 2026-12-19 — Refined the context-sensitive `scale` label
+
+A source scan of model result types found three active result contexts for `FormatLocale.labels.scale`: `SurvregResult.scale` is the parametric survival/AFT error-distribution scale (per stratum where stratified); `TobitSummaryResult.scale` is the Tobit error-distribution scale; and `RlmResult.scale` is the estimated robust residual scale, using the selected MAD/Huber/proposal-2 estimator. The earlier suggestion that this result label might denote a nominal/ordinal measurement scale was unsupported by these producers.
+
+Updated the glossary definition/context/note to record the actual result families and distinguish their meanings. Added a locale-specific review candidate for the existing translations (ja 「尺度」, fr `échelle`, de `Skala`, es `escala`, zhHans 「尺度」, ko 「척도」, ptBR `escala`) without proposing unreviewed replacements. No locale values or runtime code changed.
