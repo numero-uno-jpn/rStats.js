@@ -1003,7 +1003,7 @@ const warningPatterns: readonly WarningPattern[] = [
   {
     id: "htest.fisher.rounded-counts",
     expression: /^'x' has been rounded to integer: (.+)$/,
-    placeholders: [{ name: "rounding", kind: "text" }],
+    placeholders: [{ name: "rounding", kind: "warning" }],
   },
   {
     id: "htest.polycor.initial-correlation-bounded",
