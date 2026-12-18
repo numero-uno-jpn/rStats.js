@@ -11,7 +11,7 @@
     "withPMID": 60,
     "withISBN": 50,
     "withJapaneseNotes": 469,
-    "linkedToApi": 346
+    "linkedToApi": 347
   },
   "records": [
     {
@@ -2974,9 +2974,15 @@
       "canonicalDOI": "https://doi.org/10.1002/(SICI)1521-4036(200001)42:1<17::AID-BIMJ17>3.0.CO;2-U",
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Brunner-Munzel 検定の原著論文。</p>\n<p>2群の分布が等しいかどうかを、等分散性も正規性も仮定せずに検定する\nノンパラメトリック手法を提案した。</p>\n<p>「確率的優越性 (stochastic superiority)」— 一方の群からランダムに選んだ値が\n他方の群の値より大きい確率 — を効果量として推定する。</p>\n<p>Wilcoxon 検定と異なり、分布の形状が異なる場合でも\n第1種の過誤をより厳密に制御できる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "brunnerMunzelTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/brunnerMunzelTest.ts"
+      ]
     },
     {
       "id": "jonckheere1954",
