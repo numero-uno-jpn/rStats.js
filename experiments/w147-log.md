@@ -144,3 +144,4 @@
 - W3 の 2 回目 (エージェント) を merge (c21301ae): 15 件を直すか R の誤りとして記録 (D1517〜D1527)、5 件を絞り込み、12 件は未着手。qcc の実験の run.length が
   qcc に届くように直し、descriptive の fixture を作り直した。Croc-3 は rStats.js の部分 AUC の分散が正しい (pROC は partial.auc の引数を無視)。
   **要判断: Croc-2** (powerRocTest の FPR の限界を一部だけ与えたとき: いまはエラー (D1522)、pROC は黙って全体の面積で計算)。
+- ユーザーの決定: Croc-2 はエラーのまま (D1522)。W3 の 3 回目 (残り 12 件と Cmeta-1・mv-3・Ctd-2) をエージェントに。
