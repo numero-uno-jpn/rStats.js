@@ -6,8 +6,8 @@ The current glossary snapshot contains:
 
 | Check | Result |
 |---|---:|
-| Glossary concepts | 233 |
-| Primary result-property label concepts | 67 |
+| Glossary concepts | 234 |
+| Primary result-property label concepts | 68 |
 | Primary statistical/model-output term concepts | 166 |
 | Exact source variants | 49 |
 | Total `FormatLocale.terms` keys | 241 |
