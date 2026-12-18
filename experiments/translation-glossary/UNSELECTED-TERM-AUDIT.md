@@ -62,7 +62,7 @@ The five sample-size/design strings and four convergence/fit strings have direct
 - Producer or source-role references were identified for most key groups, but this does not mean that the exact `FormatLocale.terms` rendering path has been verified for every key.
 - A source scan covered 336 TypeScript modules across `src/htest/`, `src/models/`, `src/format/`, `src/timeseries/`, `src/meta/`, `src/causal/`, `src/descriptive/`, `src/data/`, `src/multivariate/`, `src/smoothing/`, `src/io/`, `src/entries/`, `src/internal/`, and `src/plot/` for exact producers of the remaining keys.
 - Exact producer/render-path tracing remains open for `categorical`, `numeric`, and `interpolate`.
-- `complete` is likely a label-path issue, not a term concept: `AliasResult.complete` is a property name and generic rendering uses labels for property names. The locale term key does not translate that field.
+- `complete` is a valid term concept for the `hclust` complete-linkage method. Its separate use as the `AliasResult.complete` property name is a possible label-path issue; the term entry does not translate that property.
 - Six formerly unselected keys (`rejected`, `not rejected`, `right`, `package`, `analytical`, `complete`) were added as context-specific concepts; 26 unselected keys remain.
 - No locale dictionary, runtime source, generated file, or test has been changed.
 - This audit is source-structure work, not an independent translation review.
