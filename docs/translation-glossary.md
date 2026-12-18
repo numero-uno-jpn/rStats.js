@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts: 67 result-property labels and 151 result terms, test/procedure names, and power/design labels, plus 39 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts: 67 result-property labels and 152 result terms, test/procedure names, and power/design labels, plus 40 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -95,3 +95,6 @@ The power-analysis coverage now also includes one-sample binomial-proportion pow
 
 
 A Hessian-matrix concept was added from the numerical-methods API descriptions. The t-test source variants now also preserve pooled-standard-deviation wording, the intentional leading-space R-compatible pooled-test labels, and log-transformed/bootstrap Welch method names. The leading spaces are documented as intentional source output, not silently trimmed.
+
+
+The Poisson rate-test term `time base` is included as the exposure duration associated with each count. The Brunner-Munzel test entry also tracks the exact result label “Brunner-Munzel Test Statistic” as a source variant, distinguishing the test statistic from the relative-effect estimate.
