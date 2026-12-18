@@ -4732,7 +4732,7 @@
   "jonckheereTest#@param options": {
     "hash": "aece2a9459dc",
     "en": "See {@link JonckheereTestOptions}.",
-    "ja": ""
+    "ja": "{@link JonckheereTestOptions} を参照してください。"
   },
   "jonckheereTest#@param x": {
     "hash": "9d001da736e7",
