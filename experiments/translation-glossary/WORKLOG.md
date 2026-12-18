@@ -364,3 +364,8 @@ Reviewed the seven remaining translation-only label keys and documented why they
 - `exact`: a flag indicating exact p-value computation.
 These are intentional scope exclusions. Updated `FORMAT-LABELS-INVENTORY.md` with source-backed rationale.
 
+
+
+## Multi-locale phase terminology flag
+
+The `spectralPhase` entry now records a cross-locale semantic concern. The API key `SpecResult.phase` describes the phase of each pair in spectral analysis, i.e. a phase angle. Current Japanese 「段階」, Simplified Chinese 「阶段」, and Korean 「단계」 denote a stage/step and may be incorrect for this concept. Candidate terms are Japanese 「位相」, Chinese 「相位」, and Korean 「위상」. French, German, Spanish, and Brazilian Portuguese use cognates of phase. This is a review finding only; no runtime locale dictionary was changed.
