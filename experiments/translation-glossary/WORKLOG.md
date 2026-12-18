@@ -1268,3 +1268,17 @@ Results:
 - JSON structural check: 232 unique IDs; all required strings and translation values non-empty; no malformed variants.
 
 This was a custom static source comparison, not execution of `validate.mjs`, TypeScript, or the test suite. It proves dataset-to-current-dictionary fidelity, not semantic correctness or native-speaker approval. All records retain their existing unreviewed translation status. No source or locale dictionary was changed.
+
+
+## 2026-12-18 — Complete-linkage term and second coverage pass
+
+Further source tracing found that `complete` is a genuine term value for hierarchical clustering:
+- `src/multivariate/hclust.ts` defines the complete-linkage method and updates inter-cluster distance as the maximum of the two distances.
+- `HclustFit.method` returns the canonical method as a scalar string, which generic formatting resolves through `FormatLocale.terms`.
+- `src/multivariate/classIntervals.ts` uses complete linkage as the default method for its hclust style.
+
+Added `completeLinkage` with a method-specific definition and a note that the locale values are adjective-only and may merit a full method-name translation review. The same key's use as `AliasResult.complete` remains a separate label-path issue; the new term entry does not fix it.
+
+The full static coverage comparison was rerun after the addition. It caught one glossary-source mismatch in the Chinese value for `completeLinkage`: the draft used 「完全」 but `src/format/zh.ts` contains 「完整」. The glossary was corrected to 「完整」 and the complete comparison rerun with 0 missing values and 0 mismatches.
+
+Current counts: 233 entries (166 primary term concepts + 67 labels), 49 source variants, 26 unselected term keys. Exact term accounting: 166 + 49 + 26 = 241. All 7 locale dictionaries contain 241 terms and 715 labels. No runtime files, locale dictionaries, API JSON, generated files, or tests changed.
