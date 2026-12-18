@@ -75,6 +75,14 @@ The seven translation-only keys not selected as glossary concepts were inspected
 These exclusions are intentional scope decisions, not untranslated items.
 
 
+## Same English display text, distinct label concepts: `frequency` and `freq`
+
+The English labels map contains both `frequency: "frequency"` and `freq: "frequency"`, but their result contexts differ:
+- `frequency` is a frequency count in descriptive/categorical summaries.
+- `freq` is the spectral-frequency coordinate returned by `spectrum()` and `cpgram()`, measured in cycles per unit time.
+
+The current non-English values for `freq` duplicate the frequency-count translations. This is a semantic mismatch in ja/fr/de/zhHans/ko (and a context distinction worth preserving in all locales). The glossary now has separate `frequency` and `spectralFrequency` concepts; see `TRANSLATION-REVIEW-CANDIDATES.md`. Do not merge them merely because the English display text is identical.
+
 ## Potential gaps: `AliasResult.complete` and `AliasResult.partial`
 
 A source-based audit found that `AliasResult.complete` and `AliasResult.partial` are object properties, so generic formatting uses label lookup rather than term lookup. `complete` is absent from all labels maps (it exists only in non-English terms maps); `partial` is absent from both labels and terms in all locales. Neither property currently has a label translation. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce both fields and add focused tests before changing code.
