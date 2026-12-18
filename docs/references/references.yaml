@@ -7168,3 +7168,184 @@ references:
       DOI: "https://doi.org/10.1007/978-0-387-21706-2"
     note_ja: |
       <p>R/S における時系列スペクトル解析、回帰、統計計算の実装と使用例をまとめた教科書。src/timeseries/spectrum.ts の互換仕様と実装背景。</p>
+
+  # ─── 記述統計・分布推定・品質管理 ─────────────────────────────
+
+  hyndman_fan1996:
+    type: article
+    authors: [Hyndman RJ, Fan Y]
+    year: 1996
+    title: "Sample Quantiles in Statistical Packages"
+    journal: "The American Statistician"
+    volume: 50
+    issue: 4
+    pages: "361-365"
+    doi: "10.1080/00031305.1996.10473566"
+    links:
+      DOI: "https://doi.org/10.1080/00031305.1996.10473566"
+    note_ja: |
+      <p>統計ソフト間で異なる標本分位点の定義を共通記法で比較し、9 種の標本分位点定義を整理した論文。src/descriptive の quantile と関連する分位点 API の根拠。</p>
+
+  joanes_gill1998:
+    type: article
+    authors: [Joanes DN, Gill CA]
+    year: 1998
+    title: "Comparing Measures of Sample Skewness and Kurtosis"
+    journal: "The Statistician"
+    volume: 47
+    issue: 1
+    pages: "183-189"
+    doi: "10.1111/1467-9884.00122"
+    links:
+      DOI: "https://doi.org/10.1111/1467-9884.00122"
+    note_ja: |
+      <p>統計ソフトで使われる標本歪度・尖度の定義を比較し、バイアスと平均二乗誤差を検討した論文。src/descriptive の skewness / kurtosis の定義選択の根拠。</p>
+
+  rousseeuw_croux1993:
+    type: article
+    authors: [Rousseeuw PJ, Croux C]
+    year: 1993
+    title: "Alternatives to the Median Absolute Deviation"
+    journal: "Journal of the American Statistical Association"
+    volume: 88
+    issue: 424
+    pages: "1273-1283"
+    doi: "10.1080/01621459.1993.10476408"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1993.10476408"
+    note_ja: |
+      <p>MAD と代替ロバスト尺度 Qn / Sn の有限標本効率・頑健性を比較した論文。src/descriptive の mad と robust scale の背景資料。</p>
+
+  shewhart1931_book:
+    type: book
+    authors: [Shewhart WA]
+    year: 1931
+    title: "Economic Control of Quality of Manufactured Product"
+    publisher: "D. Van Nostrand Company"
+    note_ja: |
+      <p>統計的工程管理と Shewhart 管理図を体系化した原著書。src/descriptive の qcc / Shewhart control chart / process capability の基礎資料。</p>
+
+  roberts1959:
+    type: article
+    authors: [Roberts SW]
+    year: 1959
+    title: "Control Chart Tests Based on Geometric Moving Averages"
+    journal: "Technometrics"
+    volume: 1
+    issue: 3
+    pages: "239-250"
+    doi: "10.1080/00401706.1959.10489860"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1959.10489860"
+    note_ja: |
+      <p>幾何移動平均を用いる EWMA 管理図の原著。src/descriptive の ewma / ewmaSmooth の管理図統計量の根拠。</p>
+
+  page1954_cusum:
+    type: article
+    authors: [Page ES]
+    year: 1954
+    title: "Continuous Inspection Schemes"
+    journal: "Biometrika"
+    volume: 41
+    issue: 1-2
+    pages: "100-115"
+    doi: "10.1093/biomet/41.1-2.100"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/41.1-2.100"
+    note_ja: |
+      <p>累積和を用いる連続検査・工程変化検出法 CUSUM の原著。src/descriptive の cusum の根拠。</p>
+
+  scott1979:
+    type: article
+    authors: [Scott DW]
+    year: 1979
+    title: "On Optimal and Data-Based Histograms"
+    journal: "Biometrika"
+    volume: 66
+    issue: 3
+    pages: "605-610"
+    doi: "10.1093/biomet/66.3.605"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/66.3.605"
+    note_ja: |
+      <p>積分平均二乗誤差を最小化するヒストグラムの最適ビン幅とデータ駆動選択法を導く論文。src/descriptive の hist の Scott bin-width rule の根拠。</p>
+
+  freedman_diaconis1981:
+    type: article
+    authors: [Freedman D, Diaconis P]
+    year: 1981
+    title: "On the Histogram as a Density Estimator: L2 Theory"
+    journal: "Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete"
+    volume: 57
+    issue: 4
+    pages: "453-476"
+    doi: "10.1007/BF01025868"
+    links:
+      DOI: "https://doi.org/10.1007/BF01025868"
+    note_ja: |
+      <p>ヒストグラムを密度推定量として解析し、四分位範囲に基づく Freedman–Diaconis ビン幅を導く論文。src/descriptive の hist の FD rule の根拠。</p>
+
+  donsker1952:
+    type: article
+    authors: [Donsker MD]
+    year: 1952
+    title: "Justification and Extension of Doob's Heuristic Approach to the Kolmogorov-Smirnov Theorems"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 23
+    issue: 2
+    pages: "277-281"
+    links:
+      JSTOR: "https://www.jstor.org/stable/2236454"
+    note_ja: |
+      <p>経験分布関数の中心化過程の弱収束を示す Donsker の不変原理の論文。src/descriptive の ecdf と経験過程の漸近理論の背景資料。</p>
+
+  laney2002:
+    type: article
+    authors: [Laney DB]
+    year: 2002
+    title: "Improved Control Charts for Attributes"
+    journal: "Quality Engineering"
+    volume: 14
+    issue: 4
+    pages: "531-537"
+    doi: "10.1081/QEN-120003555"
+    links:
+      DOI: "https://doi.org/10.1081/QEN-120003555"
+    note_ja: |
+      <p>過分散・時間変動する属性データに対する p' 管理図を提案した論文。src/descriptive の qccOverdispersionTest / attribute control chart の根拠。</p>
+
+  juran1951_book:
+    type: book
+    authors: [Juran JM]
+    year: 1951
+    title: "Quality-Control Handbook"
+    publisher: "McGraw-Hill"
+    note_ja: |
+      <p>品質管理、Pareto 分析、工程能力と管理図の実務を体系化した初期の標準ハンドブック。src/descriptive の paretoChart と processCapability の背景資料。</p>
+
+  filliben1975:
+    type: article
+    authors: [Filliben JJ]
+    year: 1975
+    title: "The Probability Plot Correlation Coefficient Test for Normality"
+    journal: "Technometrics"
+    volume: 17
+    issue: 1
+    pages: "111-117"
+    doi: "10.1080/00401706.1975.10489279"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1975.10489279"
+    note_ja: |
+      <p>標本順序統計量と正規理論分位点の相関係数による確率プロット正規性検定の原著。src/descriptive の ppoints / qqnorm / qqline と確率プロットの根拠。</p>
+
+  cochran1977_book:
+    type: book
+    authors: [Cochran WG]
+    year: 1977
+    title: "Sampling Techniques"
+    edition: 3
+    publisher: "John Wiley & Sons"
+    series: "Wiley Series in Probability and Statistics"
+    isbn: "978-0-471-16240-7"
+    note_ja: |
+      <p>層化・クラスター・不等確率抽出と重み付き推定量の理論を扱う標準教科書。src/descriptive の weightedMean と標本重み付き要約の背景資料。</p>
