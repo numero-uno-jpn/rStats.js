@@ -6,8 +6,8 @@ The current glossary snapshot contains:
 
 | Check | Result |
 |---|---:|
-| Glossary concepts | 237 |
-| Primary result-property label concepts | 71 |
+| Glossary concepts | 238 |
+| Primary result-property label concepts | 72 |
 | Primary statistical/model-output term concepts | 166 |
 | Exact source variants | 49 |
 | Total `FormatLocale.terms` keys | 241 |
@@ -19,7 +19,7 @@ The term inventory is fully partitioned:
 
 `166 primary term keys + 49 source-variant keys + 26 unselected keys = 241 term keys`.
 
-The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 237 unique concept IDs.
+The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 238 unique concept IDs.
 
 ## Static source comparison
 
@@ -27,7 +27,7 @@ A read-only comparison against the seven non-English format locale dictionaries 
 
 **Recorded result: 0 missing translated values and 0 source-value mismatches.**
 
-The original comparison covered 233 primary concepts and 49 source variants. Subsequent targeted comparisons checked the added `FormatLocale.labels.freq`, `varCorr`, `ranef`, and `studlab` entries against all seven locale dictionaries; all 32 locale values match their exact source files. The current total is 237 primary concepts and 49 variants, with no missing translated values or source-value mismatches. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All 237 primary entries and all 49 source variants now have all seven locale-specific source paths. The 48 original explicit English label entries received provenance paths in an earlier metadata update; `spectralFrequency`, `randomEffectsVarianceComponents`, `randomEffectsConditionalModes`, and `studyLabels` were added with exact source paths and values checked against their locale files.
+The original comparison covered 233 primary concepts and 49 source variants. Subsequent targeted comparisons checked the added `FormatLocale.labels.freq`, `varCorr`, `ranef`, and `studlab` entries against all seven locale dictionaries; all 40 locale values match their exact source files. The current total is 238 primary concepts and 49 variants, with no missing translated values or source-value mismatches. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All 238 primary entries and all 49 source variants now have all seven locale-specific source paths. The 48 original explicit English label entries received provenance paths in an earlier metadata update; `spectralFrequency`, `randomEffectsVarianceComponents`, `randomEffectsConditionalModes`, `studyLabels`, and `fixedEffects` were added with exact source paths and values checked against their locale files.
 
 Recent glossary-only work changed English definitions/contexts and source metadata. Existing locale values were not edited; the new `spectralFrequency` translations were copied from and checked against the exact `freq` source values in each locale. The recorded source-value comparison therefore covers the current translation/source mapping.
 
