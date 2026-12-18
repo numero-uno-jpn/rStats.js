@@ -3310,7 +3310,7 @@ references:
     issue: 1
     pages: "3-73"
     links:
-      Full text: "https://www.census.gov/srd/www/x13as/docStl.pdf"
+      Full text: "https://math.unm.edu/~lil/Stat581/STL.pdf"
     note_ja: |
       <p>LOESS による季節・トレンド分解 STL の原著論文。src/timeseries/stl.ts の stl 実装の一次資料。</p>
 
