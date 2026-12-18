@@ -103,6 +103,10 @@ Not every duplicate English label requires a separate concept. Keys such as `pVa
 
 The glossary splits concepts when the underlying result objects differ in a way that changes interpretation (frequency count versus spectral frequency; random-effects covariance parameters versus conditional estimates; study labels versus a numeric study count). Keep this semantic criterion rather than mechanically creating one glossary concept per label key.
 
+## Fixed effects and their related result fields
+
+The `fixef` property contains fixed-effect coefficient estimates in `lmer`/`glmer`; `fixefNames` contains the corresponding design-matrix column names and `coefTable` contains the coefficient table. These are related representations of the fixed-effects part of the model, not the same object as random-effects variance components or group-level conditional estimates. The glossary now records the fixed-effects concept separately from `varCorr` and `ranef`.
+
 ## Potential gaps: `AliasResult.complete` and `AliasResult.partial`
 
 A source-based audit found that `AliasResult.complete` and `AliasResult.partial` are object properties, so generic formatting uses label lookup rather than term lookup. `complete` is absent from all labels maps (it exists only in non-English terms maps); `partial` is absent from both labels and terms in all locales. Neither property currently has a label translation. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce both fields and add focused tests before changing code.
