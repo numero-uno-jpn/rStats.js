@@ -94,7 +94,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mcreg",
     when: (c) => ax(c, "outlier") || ax(c, "ties") || ax(c, "na"),
-    reason: "UNRESOLVED-agree-1 (P1 part 3, not examined): equivariant Passing-Bablok, Theil-Sen and LinReg with an outlier, ties or a missing pair: standard errors and intervals differ (PBequi's SE 696.7 against mcr's 176.2; the CHANGELOG of 1.35.0 notes ties in TS)",
+    reason: "UNRESOLVED-agree-1 (P1 part 3; 1.47.0: 4 cases of 4 kinds, not examined further): #464 WDeming with tBoot (R: \"The analytical estimation of coefficients' SE for WDeming is not available. For tBoot please choose nested bootstrap.\", rStats.js gives intervals), #485 WLinReg with nested Student intervals (they differ), #663 PaBaLarge with BCa (R: \"!is.na(posCor) is not TRUE\"), #724 PBequi with Student intervals (its SE 696.7 against mcr's 176.2): with an outlier, ties or a missing pair",
   },
   ...(["ICC", "ICC.tight"] as const).map((fn) => ({
     fn,

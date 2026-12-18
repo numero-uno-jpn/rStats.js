@@ -379,3 +379,14 @@ editing the test.
 - FUZZ1351_ONLY='^fuzz1351-descriptive-' (the whole area: the oracle refuses part of one; about 55 min):
   scripts/fuzz-fixture-check.mjs: the 4 descriptive experiments "same"; the DIFF lines are the other areas' known
   ones (untouched). The 4 descriptive fuzz test files pass on the fixture. D1513's text says the experiment is fixed.
+
+## Left with their reasons rewritten (1.47.0, no change)
+
+- Cmeta-1: the cause found (metareg's extremeEffectScale: one power of 2 from both the effects near 1e294 and the
+  standard errors near 1e-7, so (seTE / c)^2 underflows and rma refuses the zero variances); the fix (a scale for each)
+  touches extremeEffectScale's other callers (meta, netmeta), left for the next batch.
+- agree-1: the four cases listed by kind (WDeming + tBoot, WLinReg nested Student, PaBaLarge BCa, PBequi Student).
+- mv-3: rStats.js's colcor above 1 under the adjusted lambda (a squared correlation cannot): the active categories'
+  adjusted distance is not R's (case 519: R's denominator 0.17188, rStats.js's 0.10937, coldist^2 0.19792).
+- mv-4: the conditioning made explicit (the singular values 1e-9 to 1e-6 of the entries; 7 to 9 digits of signal).
+- Not taken up: Cnet-1, models-1, mv-1, mv-2, plot-2, plot-3, reg-1 to reg-6 (reasons unchanged).
