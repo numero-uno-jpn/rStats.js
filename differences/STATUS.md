@@ -505,7 +505,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R003 fixed in emmeans development version (GitHub main, merged 2026-12-01); not on CRAN: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R004 sent 2026-11-29: check for an answer (coxme: The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix)
 - R006 sent 2026-11-27: check for an answer (urca: ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0))
-- R008 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now uses the damping parameter in forecasts and prediction intervals for ETS(M,Ad,M) models": update rStats.js's documents and fixtures if they depend on the old behaviour
+- R008 fixed in forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R010 draft: decide whether to send (R (stats): ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found")
 - R011 sent 2026-12-01: check for an answer (R (stats): The third derivative divides by h once instead of h^2)
 - R012 sent 2026-11-20: check for an answer (MASS: predict.polr ignores the offset of newdata)
@@ -531,7 +531,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R041 draft: decide whether to send (forecast: hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta)
 - R042 draft: decide whether to send (forecast: thetaf with a seasonal adjustment: the interval width is not reseasonalised)
 - R043 fixed in R-devel (Bug 19293 closed 2026-12-07); not yet in a release: update rStats.js's documents and fixtures if they depend on the old behaviour
-- R044 fixed in forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: "forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models": update rStats.js's documents and fixtures if they depend on the old behaviour
+- R044 fixed in forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0: update rStats.js's documents and fixtures if they depend on the old behaviour
 - R045 draft: decide whether to send (R (stats): lm.influence: sigma(i) of a row with hat value 1 is sqrt(d/(d-1)) s instead of s)
 - R046 draft: decide whether to send (R (stats): psmirnov(log.p = TRUE) replaces the whole result by a Monte Carlo approximation when one probability is 0)
 - R047 draft: decide whether to send (R (stats): loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p))

@@ -142,7 +142,9 @@
       "evidence": [
         "experiments/issue579-round3.md"
       ],
-      "followUp": [],
+      "followUp": [
+        "Fixed in forecast 9.1.0, on CRAN since 2026-12-10 (R008, R044); the oracle image has 9.0.2. Compare again with 9.1.0."
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",

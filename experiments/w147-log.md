@@ -177,3 +177,6 @@
   r-inaccurate の項目の文面を experiments/w147/g551.{en,ja}.md に書いた。**W4 のエージェントも D1536 から番号を使うので、足すのは W4 の merge の後**
   (`node scripts/differences.mjs add --after D1502 --en-file experiments/w147/g551.en.md --ja-file experiments/w147/g551.ja.md functions='["grubbsTest"]'
   rFunctions='["outliers::grubbs.test"]' links.urls='["https://github.com/numero-uno-jpn/rStats.js/issues/551"]'`)、それから Issue を閉じる (ユーザーの了承)。
+- W2 の上流の追随 (2026-12-18 に CRAN と R を確かめた): **forecast 9.1.0 が CRAN に 2026-12-10** に出て、R008・R044 (D0801、forecast.ets) と D1442
+  (dm.test) の直しが入った (NEWS)。報告の fixedIn と D0801・D1442 の followUp を直した。照合のイメージは forecast 9.0.2 なので、9.1.0 で照合し直す
+  (次のエージェント)。未公開のまま: R043・R069・D0078・D0101 (R-devel だけ、最新は R 4.6.2)、R003 (emmeans の GitHub だけ、CRAN は 2.0.5 = 11-23)。

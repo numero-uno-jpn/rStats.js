@@ -509,7 +509,7 @@
     ],
     "summary": "For ETS(M,Ad,M) the analytical forecast uses the trend multiplier 1 + phi + ... + phi^(h-1) instead of phi + ... + phi^h (at h = 1: l + b instead of l + phi b).",
     "response": "The maintainer answered on 2026-11-27 (not read); the development NEWS records the fix. The issue is open.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"forecast.ets() now uses the damping parameter in forecasts and prediction intervals for ETS(M,Ad,M) models\"",
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0",
     "followUp": [
       "When forecast's next release is on CRAN: compare forecastEts's ETS(M,Ad,M) forecasts and ets's amse with R again"
     ],
@@ -2357,7 +2357,7 @@
     ],
     "summary": "For ETS(A,N,A) and ETS(M,N,A) the seasonal term of the interval coefficients c_j enters at (j + 1) mod m = 0 instead of j mod m = 0 (UKgas: the 95% half-width at h = 4 is 115.32 instead of 85.52).",
     "response": "The maintainer answered on 2026-11-27 (not read); the development NEWS records the fix. The issue is open.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models\"",
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10; NEWS checked 2026-12-18). The oracle image has 9.0.2: compare again with 9.1.0",
     "followUp": [
       "When forecast's next release is on CRAN: compare forecastEts's ANA / MNA intervals with R again"
     ],

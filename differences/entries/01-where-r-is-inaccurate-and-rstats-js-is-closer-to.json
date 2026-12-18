@@ -1844,7 +1844,7 @@
         "experiments/na143-chatgpt-check.txt"
       ],
       "followUp": [
-        "Fixed in forecast 9.1.0 (NEWS: dm.test() now excludes missing forecast errors from the sample size, #1342); the oracle image has 9.0.2. Compare again when the snapshot has 9.1.0: no report (the outside reader read 8.24.0)."
+        "Fixed in forecast 9.1.0, on CRAN since 2026-12-10 (NEWS: dm.test() now excludes missing forecast errors from the sample size, #1342); the oracle image has 9.0.2. Compare again with 9.1.0: no report (the outside reader read 8.24.0)."
       ],
       "review": {
         "status": "reviewed",

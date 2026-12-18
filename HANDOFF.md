@@ -28,8 +28,8 @@ SHA が来たら `zsh experiments/w147/tools/check-ui-branch.sh chatgpt/ui-030` 
   wilcox の同順位の区間 (R018: R-devel r91087。oracle/Dockerfile.rdevel で R-devel を作って照合するか、NEWS の記述から)。D0135 (omega の Heywood)、
   tobit の numericState・arima0 の scaledFit (未判断)、rocTest の 2 曲線の dataUsage の読みやすさ、Node 24.19 の issue179・513。残したもの:
   D1110 (設計の変更)、Bessel の振動域の遅さ、wilcox の m = n ≥ 510、glmConfint の cauchit・逆ガウスの本当の根。
-- W2 (私の分): Issue #551 (Grubbs) を DB に記録して閉じる (文面は experiments/w147/g551.*.md、W4 の merge の後に足す: 記録の 12-18 セッション 88)、上流で直って公開済みのもの (R003・R008・R044・D1442・R043・R069・D0078・D0101) の追随、
-  todo.json の $comment、ROADMAP の古い行。
+- W2 (私の分): Issue #551 (Grubbs) を DB に記録して閉じる (文面は experiments/w147/g551.*.md、W4 の merge の後に足す: 記録の 12-18 セッション 88)、上流の追随: forecast 9.1.0 (CRAN 2026-12-10) で R008・R044 (D0801) と D1442 を照合し直す (R、次のエージェント。R-devel の R043・R069・D0078・D0101 と emmeans の R003 は未公開)、
+  todo.json の $comment。
 - W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
 - W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
 - W5: 道具の分・説明の TSDoc・llm-fill の判断の欄・警告の when (fill-warning-when.mjs → warning-when.json、401 ID) は済み。残り: 結果の欄の
