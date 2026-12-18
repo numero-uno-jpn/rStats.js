@@ -44,7 +44,7 @@ The latest source-grounded audits corrected or clarified:
 - confidence interval/level, standard error/deviation, residual standard error, odds ratio, event rate, and rate ratio: definitions now distinguish coverage, sampling uncertainty, data dispersion, odds, exposure, and numerator/denominator order.
 - `pseudomedian`: defined through the median of Walsh averages used by the signed-rank implementation.
 
-The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, GLM family variance functions, the Wilcoxon rank-sum location estimate (median of pairwise x-y differences), and null hypotheses for time-series, normality, categorical, and ROC tests. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entries.
+The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, GLM family variance functions, the Wilcoxon rank-sum location estimate (median of pairwise x-y differences), and null hypotheses for time-series, normality, categorical, and ROC tests. A separate `spectralFrequency` concept now distinguishes the `freq` spectrum coordinate from the `frequency` count label; current locale mismatches are recorded as candidates, not changed. See `SEMANTIC-DEFINITION-AUDIT.md`, `TRANSLATION-REVIEW-CANDIDATES.md`, and the latest WORKLOG entries.
 
 ## Important open findings
 
