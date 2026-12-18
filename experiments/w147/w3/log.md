@@ -390,3 +390,14 @@ editing the test.
   adjusted distance is not R's (case 519: R's denominator 0.17188, rStats.js's 0.10937, coldist^2 0.19792).
 - mv-4: the conditioning made explicit (the singular values 1e-9 to 1e-6 of the entries; 7 to 9 digits of signal).
 - Not taken up: Cnet-1, models-1, mv-1, mv-2, plot-2, plot-3, reg-1 to reg-6 (reasons unchanged).
+
+## The whole suite (Node 24, batch 2, at 8f517930f + the API translation)
+
+- 1153 files (1 skipped), 13563 tests (36 skipped), 650 s: all pass. tsc --noEmit clean; differences check ok (1527
+  entries); api-ja-extract: 1 stale entry (BinormalPairParameters: "all four or none"), translated, then 0;
+  docs/r-functions.md (en, ja) unchanged.
+- New error text: powerRocTest "FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)".
+  Changed warnings: rmaGlmm's "Studies with NAs omitted from model fitting." is now metafor's counted "1 study / k
+  studies with NAs omitted from model fitting." (the catalog's meta.rma-mh templates), and rmaGlmm adds "Some yi/vi
+  values are NA." (the catalog's meta.rma-mh.some-yi-vi-na); the catalog key meta.rma-glmm.na-studies-omitted is no
+  longer emitted. No line of experiments/w147/a/warning-catalog-supplement.json moved (its files untouched).
