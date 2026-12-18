@@ -1419,3 +1419,14 @@ Continued the semantic audit of commonly displayed model quantities and family l
 - Replaced circular/underspecified family definitions with the variance-function semantics from `src/models/glmFamily.ts`: Gaussian constant variance, binomial `μ(1−μ)`, Poisson `μ`, Gamma `μ²`, inverse Gaussian `μ³`, quasi-binomial/quasi-Poisson dispersion functions, and negative-binomial `μ + μ²/θ`.
 
 The semantic evidence is recorded in `SEMANTIC-DEFINITION-AUDIT.md`. No locale translations, runtime code, or tests changed.
+
+
+## 2026-12-19 — Wilcoxon estimands and rank-based effect-size cross-check
+
+Reviewed the Wilcoxon/Mann-Whitney paths and their use in `wilcox_TOST`.
+
+- `differenceInLocation` is now defined as the Hodges-Lehmann location-shift estimate for two independent samples: the median of all pairwise `x_i - y_j` differences. The exact interval uses the order statistics of those differences; the normal approximation shifts x by d and finds the shift where the rank-sum statistic crosses zero.
+- `differenceInPseudoMedian` now distinguishes the independent-sample median of cross-sample differences, paired median of within-pair differences, and one-sample pseudomedian. It explicitly warns that the independent-sample estimator is not generally the difference between the two sample medians.
+- `rankBiserialCorrelation` now covers the implementation's independent-sample Mann-Whitney U form and the one-sample/paired signed-rank form, including sign conventions and its relationship to the Brunner-Munzel relative effect.
+
+The audit cites `src/htest/wilcoxTest.ts` and `src/htest/tostExtra.ts`. No locale translations or runtime code changed.
