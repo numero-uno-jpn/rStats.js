@@ -1705,3 +1705,10 @@ Reviewed `src/htest/tableTests.ts`.
 - For goodness of fit, G = 2 Σ Oᵢ log(Oᵢ/Eᵢ), Eᵢ = n pᵢ, df = k − 1; Williams uses q = 1 + (k + 1)/(6n), while Yates is available only for two categories.
 
 Updated both G-test definitions/contexts/notes and recorded the exact distinctions in the semantic audit. No locale values or runtime source changed.
+
+
+## 2026-12-19 — Distinguished sampleSize from nobs
+
+Reviewed `src/htest/sampleSize.ts` and `src/models/lm.ts`. Study-design outputs such as `EpiResult.nTotal`, `nTreat`, and `nControl` represent specified or calculated sample sizes (total or per group, sometimes rounded/unrounded). By contrast, `LmFormulaResult.nObs` counts rows with nonzero weight actually included in the fit; other procedures may omit missing or unusable observations.
+
+Updated `sampleSize` to describe a planned/calculated design quantity and `nobs` to describe the realized analysis count. Added the distinction and repeated-measures caveat to the semantic audit. No translations or runtime code changed.
