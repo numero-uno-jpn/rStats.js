@@ -4,8 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Last verified work HEAD before this handoff refresh: `f05a1badf7d0f34dff18a67d58dcea397d00d09c`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
-- Last verified base comparison before this handoff refresh: 357 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Last verified work HEAD before this handoff refresh: `ddb1aa393ff43d252e11865c45baf7337549854c`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
+- Last verified base comparison before this handoff refresh: 372 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
@@ -44,7 +44,7 @@ The latest source-grounded audits corrected or clarified:
 - confidence interval/level, standard error/deviation, residual standard error, odds ratio, event rate, and rate ratio: definitions now distinguish coverage, sampling uncertainty, data dispersion, odds, exposure, and numerator/denominator order.
 - `pseudomedian`: defined through the median of Walsh averages used by the signed-rank implementation.
 
-The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, GLM family variance functions, and the Wilcoxon rank-sum location estimate (median of pairwise x-y differences). See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entries.
+The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, GLM family variance functions, the Wilcoxon rank-sum location estimate (median of pairwise x-y differences), and null hypotheses for time-series, normality, categorical, and ROC tests. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entries.
 
 ## Important open findings
 
