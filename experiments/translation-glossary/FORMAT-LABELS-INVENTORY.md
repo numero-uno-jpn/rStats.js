@@ -5,7 +5,7 @@
 - Union of keys: **724**.
 - All seven non-English dictionaries have the same **715** keys.
 - The English dictionary has 9 keys not present in the non-English dictionaries; the non-English dictionaries have 26 additional keys not present in the English dictionary.
-- The current glossary contains 74 selected label concepts: 55 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
+- The current glossary contains 80 selected label concepts: 61 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
 
 ## English-only keys (present in `locale.ts`, absent from all seven translated maps)
 
@@ -120,3 +120,16 @@ The explicit English label `pseudoRSquared: "pseudo R-squared"` is used by `Beta
 ## Adjusted R-squared
 
 The explicit label `adjRSquared: "adjusted R-squared"` is the `LmResult.adjRSquared` field returned by `lm()`. The glossary records the implementation's degrees-of-freedom adjustment and its dependence on the intercept indicator and residual degrees of freedom. It is distinct from the model-specific pseudo-R-squared entry.
+
+
+## Core meta-analysis result fields: heterogeneity and study inputs
+
+Added source-grounded concepts for six high-value result labels:
+- `I2`: Higgins–Thompson I², with an explicit warning that `metagen()` reports a proportion while `rma()` reports a percentage and uses a method-dependent estimator.
+- `tau2`: between-study variance, distinct from `tau` (its square root) and `vi` (within-study sampling variance).
+- `QE`: residual heterogeneity statistic in meta-regression.
+- `QM`: omnibus moderator-coefficient test statistic.
+- `yi`: study-level effect estimates, not necessarily standardized effect sizes.
+- `vi`: within-study sampling variances of the `yi` estimates.
+
+The exact producers and interpretation limits are recorded in `SEMANTIC-DEFINITION-AUDIT.md`. The locale values for all six labels were transcribed from their exact source keys in the seven non-English dictionaries.
