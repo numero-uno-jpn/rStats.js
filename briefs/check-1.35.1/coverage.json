@@ -74,6 +74,10 @@
    "cases": 992
   },
   {
+   "experiment": "fuzz1351-gaps-htest",
+   "cases": 668
+  },
+  {
    "experiment": "fuzz1351-io-delim",
    "cases": 986
   },
@@ -481,14 +485,14 @@
  "totals": {
   "functions": 845,
   "uncoveredFunctions": 1,
-  "keys": 3098,
-  "uncoveredKeys": 236,
+  "keys": 3097,
+  "uncoveredKeys": 224,
   "values": 2069,
-  "uncoveredValues": 265,
+  "uncoveredValues": 257,
   "pairs": 492427,
-  "uncoveredPairs": 102396,
+  "uncoveredPairs": 101215,
   "triples": 185185,
-  "uncoveredTriples": 68218,
+  "uncoveredTriples": 67953,
   "axisGaps": 3497,
   "functionsWithAxisGaps": 614
  },
@@ -678,14 +682,14 @@
   "tests": {
    "functions": 277,
    "uncoveredFunctions": 1,
-   "keys": 1158,
-   "uncoveredKeys": 138,
+   "keys": 1157,
+   "uncoveredKeys": 126,
    "values": 1042,
-   "uncoveredValues": 106,
+   "uncoveredValues": 98,
    "pairs": 179707,
-   "uncoveredPairs": 53951,
+   "uncoveredPairs": 52770,
    "triples": 55936,
-   "uncoveredTriples": 22425,
+   "uncoveredTriples": 22160,
    "axisGaps": 1492,
    "functionsWithAxisGaps": 234
   },
@@ -1456,18 +1460,6 @@
     "levels"
    ],
    [
-    "chisqTest",
-    "simulatePValue"
-   ],
-   [
-    "chisqTest",
-    "B"
-   ],
-   [
-    "chisqTest",
-    "nMinus1"
-   ],
-   [
     "coxph",
     "tt"
    ],
@@ -1566,18 +1558,6 @@
    [
     "factanal",
     "control.start"
-   ],
-   [
-    "fisherTest",
-    "simulatePValue"
-   ],
-   [
-    "fisherTest",
-    "B"
-   ],
-   [
-    "fisherTest",
-    "midp"
    ],
    [
     "glm",
@@ -1706,26 +1686,6 @@
    [
     "netmeta",
     "referenceGroup"
-   ],
-   [
-    "pairwiseTTest",
-    "paired"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "mu"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "paired"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "confLevel"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "tolRoot"
    ],
    [
     "ranktest",
@@ -1990,10 +1950,6 @@
    [
     "trimfill",
     "maxiter"
-   ],
-   [
-    "wilcoxTest",
-    "tolRoot"
    ]
   ],
   "values": [
@@ -3033,26 +2989,6 @@
     "QP"
    ],
    [
-    "pairwiseWilcoxTest",
-    "correct",
-    "0"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "correct",
-    "1"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "correct",
-    "2"
-   ],
-   [
-    "pairwiseWilcoxTest",
-    "correct",
-    "3"
-   ],
-   [
     "predictRma",
     "predtype",
     "default"
@@ -3301,26 +3237,6 @@
     "trimfill",
     "methodTauCi",
     "QP"
-   ],
-   [
-    "wilcoxTest",
-    "correct",
-    "0"
-   ],
-   [
-    "wilcoxTest",
-    "correct",
-    "1"
-   ],
-   [
-    "wilcoxTest",
-    "correct",
-    "2"
-   ],
-   [
-    "wilcoxTest",
-    "correct",
-    "3"
    ]
   ]
  },
@@ -4123,8 +4039,8 @@
     "8a562b62bf4d"
    ],
    "chisqTest": [
-    613,
-    "6f5fcdb73402"
+    471,
+    "2facb83c8154"
    ],
    "ciCoords": [
     23,
@@ -4195,8 +4111,8 @@
     "11710f5d4d6d"
    ],
    "fisherTest": [
-    756,
-    "65f6a963bd74"
+    552,
+    "756fdca8b0e1"
    ],
    "flignerTest": [
     142,
@@ -4443,12 +4359,12 @@
     "d2d24a2abce1"
    ],
    "pairwiseTTest": [
-    431,
-    "f223cea4604c"
+    352,
+    "c5fde6f005ba"
    ],
    "pairwiseWilcoxTest": [
-    1352,
-    "7bd0cd366947"
+    881,
+    "b8bb2f8f3558"
    ],
    "poissonTest": [
     481,
@@ -4623,8 +4539,8 @@
     "587102343a13"
    ],
    "wilcoxTest": [
-    931,
-    "4430d468d44a"
+    646,
+    "11764009350c"
    ],
    "wilcoxTOST": [
     32,
@@ -4885,8 +4801,8 @@
     "2647483db756"
    ],
    "chisqTest": [
-    590,
-    "1ca2ae9cc0e0"
+    523,
+    "78e1542670a0"
    ],
    "covRoc": [
     6,
@@ -4921,8 +4837,8 @@
     "83941ec6986c"
    ],
    "pairwiseTTest": [
-    268,
-    "f627b8293dc4"
+    97,
+    "eb812e52f525"
    ],
    "predictRmaMv": [
     1,
@@ -5009,8 +4925,8 @@
     "0c0a389f91aa"
    ],
    "wilcoxTest": [
-    247,
-    "c2e18ee460dd"
+    220,
+    "17c7b3be7467"
    ],
    "wilcoxTOST": [
     24,
@@ -27524,15 +27440,14 @@
    "r": [
     "chisq.test"
    ],
-   "direct": 178,
+   "direct": 240,
    "via": 0,
    "keys": {
-    "correct": 61,
+    "correct": 102,
     "p": 21,
     "rescaleP": 13,
-    "simulatePValue": 0,
-    "B": 0,
-    "nMinus1": 0
+    "simulatePValue": 41,
+    "B": 50
    },
    "values": {},
    "axes": {
@@ -27540,14 +27455,14 @@
     "ties": 69,
     "constant": 1,
     "single": 0,
-    "smallN": 71,
+    "smallN": 103,
     "largeN": 0,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 13
+    "optionsCombined": 68
    },
    "axisGaps": [
     "single",
@@ -27562,11 +27477,11 @@
    "groups": 2,
    "pairs": {
     "total": 954,
-    "uncovered": 613
+    "uncovered": 471
    },
    "triples": {
     "total": 675,
-    "uncovered": 590
+    "uncovered": 523
    }
   },
   "ciAuc": {
@@ -29849,35 +29764,35 @@
    "r": [
     "fisher.test"
    ],
-   "direct": 132,
+   "direct": 252,
    "via": 0,
    "keys": {
-    "alternative": 49,
+    "alternative": 141,
     "confInt": 65,
-    "confLevel": 84,
-    "or": 56,
-    "simulatePValue": 0,
-    "B": 0,
-    "midp": 0
+    "confLevel": 125,
+    "or": 94,
+    "simulatePValue": 43,
+    "B": 52,
+    "midp": 35
    },
    "values": {
-    "alternative=greater": 19,
-    "alternative=less": 16,
-    "alternative=two.sided": 14
+    "alternative=greater": 51,
+    "alternative=less": 45,
+    "alternative=two.sided": 45
    },
    "axes": {
     "na": 0,
     "ties": 77,
     "constant": 0,
     "single": 0,
-    "smallN": 90,
+    "smallN": 146,
     "largeN": 0,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 0,
     "outlier": 0,
-    "optionsCombined": 86
+    "optionsCombined": 199
    },
    "axisGaps": [
     "na",
@@ -29894,7 +29809,7 @@
    "groups": 0,
    "pairs": {
     "total": 1222,
-    "uncovered": 756
+    "uncovered": 552
    },
    "triples": {
     "total": 0,
@@ -34846,30 +34761,30 @@
    "r": [
     "pairwise.t.test"
    ],
-   "direct": 105,
+   "direct": 375,
    "via": 0,
    "keys": {
-    "poolSd": 44,
-    "paired": 0,
-    "pAdjustMethod": 71,
-    "alternative": 45
+    "poolSd": 224,
+    "paired": 180,
+    "pAdjustMethod": 314,
+    "alternative": 252
    },
    "values": {
-    "pAdjustMethod=BH": 7,
-    "pAdjustMethod=BY": 10,
-    "pAdjustMethod=bonferroni": 10,
-    "pAdjustMethod=fdr": 11,
-    "pAdjustMethod=hochberg": 10,
-    "pAdjustMethod=holm": 6,
-    "pAdjustMethod=hommel": 6,
-    "pAdjustMethod=none": 11,
-    "alternative=greater": 8,
-    "alternative=less": 26,
-    "alternative=two.sided": 11
+    "pAdjustMethod=BH": 37,
+    "pAdjustMethod=BY": 42,
+    "pAdjustMethod=bonferroni": 40,
+    "pAdjustMethod=fdr": 40,
+    "pAdjustMethod=hochberg": 38,
+    "pAdjustMethod=holm": 38,
+    "pAdjustMethod=hommel": 36,
+    "pAdjustMethod=none": 43,
+    "alternative=greater": 78,
+    "alternative=less": 98,
+    "alternative=two.sided": 76
    },
    "axes": {
-    "na": 24,
-    "ties": 16,
+    "na": 166,
+    "ties": 152,
     "constant": 0,
     "single": 0,
     "smallN": 1,
@@ -34879,7 +34794,7 @@
     "pow2": 0,
     "offset": 11,
     "outlier": 8,
-    "optionsCombined": 61
+    "optionsCombined": 326
    },
    "axisGaps": [
     "constant",
@@ -34893,11 +34808,11 @@
    "groups": 1,
    "pairs": {
     "total": 965,
-    "uncovered": 431
+    "uncovered": 352
    },
    "triples": {
     "total": 360,
-    "uncovered": 268
+    "uncovered": 97
    }
   },
   "pairwiseWilcoxTest": {
@@ -34905,23 +34820,23 @@
    "r": [
     "pairwise.wilcox.test"
    ],
-   "direct": 96,
+   "direct": 204,
    "via": 0,
    "keys": {
-    "mu": 0,
-    "paired": 0,
-    "exact": 49,
-    "correct": 39,
-    "confLevel": 0,
-    "tolRoot": 0,
+    "mu": 87,
+    "paired": 74,
+    "exact": 121,
+    "correct": 132,
+    "confLevel": 84,
+    "tolRoot": 75,
     "pAdjustMethod": 55,
     "alternative": 38
    },
    "values": {
-    "correct=0": 0,
-    "correct=1": 0,
-    "correct=2": 0,
-    "correct=3": 0,
+    "correct=0": 15,
+    "correct=1": 16,
+    "correct=2": 15,
+    "correct=3": 16,
     "pAdjustMethod=BH": 10,
     "pAdjustMethod=BY": 7,
     "pAdjustMethod=bonferroni": 4,
@@ -34935,8 +34850,8 @@
     "alternative=two.sided": 17
    },
    "axes": {
-    "na": 28,
-    "ties": 13,
+    "na": 74,
+    "ties": 64,
     "constant": 0,
     "single": 0,
     "smallN": 1,
@@ -34946,7 +34861,7 @@
     "pow2": 0,
     "offset": 9,
     "outlier": 6,
-    "optionsCombined": 61
+    "optionsCombined": 168
    },
    "axisGaps": [
     "constant",
@@ -34960,7 +34875,7 @@
    "groups": 0,
    "pairs": {
     "total": 2094,
-    "uncovered": 1352
+    "uncovered": 881
    },
    "triples": {
     "total": 0,
@@ -40233,43 +40148,43 @@
    "r": [
     "wilcox.test"
    ],
-   "direct": 260,
+   "direct": 368,
    "via": 0,
    "keys": {
     "alternative": 139,
     "mu": 128,
-    "paired": 27,
-    "exact": 118,
-    "correct": 117,
-    "confInt": 130,
+    "paired": 99,
+    "exact": 184,
+    "correct": 209,
+    "confInt": 201,
     "confLevel": 132,
-    "tolRoot": 0,
+    "tolRoot": 87,
     "naAction": 12
    },
    "values": {
     "alternative=greater": 41,
     "alternative=less": 53,
     "alternative=two.sided": 45,
-    "correct=0": 0,
-    "correct=1": 0,
-    "correct=2": 0,
-    "correct=3": 0,
+    "correct=0": 15,
+    "correct=1": 15,
+    "correct=2": 15,
+    "correct=3": 16,
     "naAction=fail": 6,
     "naAction=omit": 6
    },
    "axes": {
     "na": 58,
-    "ties": 53,
+    "ties": 113,
     "constant": 0,
     "single": 0,
-    "smallN": 42,
+    "smallN": 101,
     "largeN": 0,
     "scaleHuge": 0,
     "scaleTiny": 0,
     "pow2": 0,
     "offset": 15,
     "outlier": 24,
-    "optionsCombined": 205
+    "optionsCombined": 313
    },
    "axisGaps": [
     "constant",
@@ -40283,11 +40198,11 @@
    "groups": 1,
    "pairs": {
     "total": 1874,
-    "uncovered": 931
+    "uncovered": 646
    },
    "triples": {
     "total": 672,
-    "uncovered": 247
+    "uncovered": 220
    }
   },
   "wilcoxTOST": {

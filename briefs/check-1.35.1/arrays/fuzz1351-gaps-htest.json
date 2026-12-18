@@ -1,0 +1,12 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-gaps-htest.R (1.47.0 W4: the options and values of briefs/check-1.35.1/todo.json not reached before): wilcox.test's tol.root and correct as a number (0 to 3: the Edgeworth terms of R 4.6), pairwise.wilcox.test's mu, paired, conf.level, tol.root and correct, pairwise.t.test's paired, chisq.test's and fisher.test's simulate.p.value and B (the random stream of set.seed), and exact2x2's fisher.exact(midp = TRUE) as fisherTest's midp.",
+  "seeds": [1351471, 1351472, 1351473],
+  "functions": {
+    "wilcox.test": { "export": "wilcoxTest", "factors": ["tolRoot", "correct", "confInt", "exact", "paired", "@ties", "@smallN", "@optionsCombined", "form"], "r": {"tolRoot": "tol.root", "confInt": "conf.int"}, "custom": ["tolRoot", "correct"], "levels": {"tolRoot": ["default", "(0,1)", ">=1", "<0", "0"]}, "extra": {"form": ["default", "one"]} },
+    "pairwise.wilcox.test": { "export": "pairwiseWilcoxTest", "factors": ["mu", "paired", "confLevel", "tolRoot", "correct", "exact", "@ties", "@na", "@optionsCombined"], "r": {"confLevel": "conf.level", "tolRoot": "tol.root"}, "custom": ["tolRoot", "correct"], "levels": {"tolRoot": ["default", "(0,1)", "<0"]} },
+    "pairwise.t.test": { "export": "pairwiseTTest", "factors": ["paired", "poolSd", "alternative", "pAdjustMethod", "@na", "@ties", "@optionsCombined"], "r": {"poolSd": "pool.sd", "pAdjustMethod": "p.adjust.method"}, "custom": ["pAdjustMethod"] },
+    "chisq.test": { "export": "chisqTest", "factors": ["simulatePValue", "B", "correct", "@smallN", "@optionsCombined", "shape"], "r": {"simulatePValue": "simulate.p.value"}, "custom": ["B"], "extra": {"shape": ["default", "gof", "2x2", "zeroMargin"]} },
+    "fisher.test": { "export": "fisherTest", "factors": ["simulatePValue", "B", "alternative", "@smallN", "@optionsCombined", "shape"], "r": {"simulatePValue": "simulate.p.value"}, "custom": ["B"], "extra": {"shape": ["default", "2x2", "zeroMargin"]} },
+    "fisher.exact": { "export": "fisherTest", "factors": ["midp", "alternative", "confLevel", "or", "@smallN", "@optionsCombined", "cells"], "r": {"confLevel": "conf.level"}, "custom": ["or"], "levels": {"or": ["default", "(0,1)", ">=1"]}, "extra": {"cells": ["default", "zero", "large"]} }
+  }
+}

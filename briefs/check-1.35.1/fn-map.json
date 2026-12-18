@@ -20,6 +20,7 @@
     "survfit": { "confType": { "a": "arcsin", "log-": "log-log", "logi": "logit", "n": "none", "p": "plain" } }
   },
   "functions": {
+    "fisher.exact": { "export": "fisherTest" },
     "predict.rq": { "export": "rqPredict", "also": ["rq"] },
     "glht.Dunnett": { "export": "glhtDunnett" },
     "summary.free1way": { "export": "free1waySummary", "also": ["free1way"] },

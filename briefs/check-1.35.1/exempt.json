@@ -560,6 +560,11 @@
       "fn": "metarate",
       "key": "studlab",
       "reason": "1.46.0 (b2): the studies' labels (meta's studlab), carried to the results and the rows of format(); no computation depends on them (rStats Studio's request). Checked by test/formatB2146-stage3.test.ts and stage4 with R's printed output (experiments/levels146/10-format-b2)"
+    },
+    {
+      "fn": "chisqTest",
+      "key": "nMinus1",
+      "reason": "rStats.js's own option (Campbell's 2007 'N - 1' chi-squared, not in R): Pearson's statistic without correction times (N - 1) / N, tested in test/tableTests.test.ts; its errors with correct and simulatePValue are its own (1.47.0 W4)"
     }
   ],
   "values": [
