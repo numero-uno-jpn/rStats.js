@@ -529,7 +529,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @param options Common meta-analysis settings plus the side to fill and maximum iteration count.
  * @category Meta-analysis
  */
-export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; default is selected by the test. */ side?: "left" | "right"; /** Maximum number of iterations. */ maxiter?: number } = {}): TrimfillResult {
+export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. */ maxiter?: number } = {}): TrimfillResult {
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
   // studies mapped back (log 110)
