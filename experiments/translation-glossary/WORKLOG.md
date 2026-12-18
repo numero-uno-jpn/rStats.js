@@ -636,3 +636,8 @@ The glossary now contains **215 concepts** (67 labels + 148 terms) and **32 sour
 4. Continue cross-locale semantic review of treatment/TE, spectral phase, and ROC labels.
 5. Run `validate.mjs` in a repository checkout; it remains unexecuted.
 6. Update `HANDOFF.md` with the current branch tip and counts after the next batch.
+
+
+## Japanese glossary: ROC fixed-coordinate test names
+
+Added three Japanese API glossary rows for bootstrap ROC comparison, specificity-at-fixed-specificity, and specificity-at-fixed-sensitivity semantics. The implementation in `rocTest.ts` confirms that `method: "specificity"` fixes specificity and compares sensitivity, while `method: "sensitivity"` fixes sensitivity and compares specificity. The literal method labels are potentially misleading in all locales; the Japanese documentation now explains the fixed coordinate and the compared quantity separately. No locale dictionary was modified.
