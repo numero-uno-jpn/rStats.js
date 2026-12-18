@@ -3741,3 +3741,154 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/31021449/"
     note_ja: |
       <p>治療を構成要素の組合せとして扱う component network meta-analysis を説明。src/meta/netmeta.ts の additive component model の根拠。</p>
+
+  # ─── 数値線形代数・特殊関数・補間・常微分方程式 ────────────────
+
+  linpack1979_book:
+    type: book
+    authors: [Dongarra JJ, Moler CB, Bunch JR, Stewart GW]
+    year: 1979
+    title: "LINPACK Users' Guide"
+    publisher: "Society for Industrial and Applied Mathematics"
+    isbn: "0-89871-172-X"
+    links:
+      Publisher: "https://epubs.siam.org/doi/book/10.1137/1.9781611971811"
+    note_ja: |
+      <p>LINPACK の公式ユーザーズガイド。src/linalg/qr.ts の LINPACK dqrdc 型 Householder QR（限定ピボット）に対応する。実装は独立に記述され、R のソースコードを移植したものではない。</p>
+
+  lapack1999_book:
+    type: book
+    authors: [Anderson E, Bai Z, Bischof C, Blackford LS, Demmel J, Dongarra JJ, Du Croz J, Greenbaum A, Hammarling S, McKenney A, Sorensen D]
+    year: 1999
+    title: "LAPACK Users' Guide"
+    edition: 3
+    publisher: "Society for Industrial and Applied Mathematics"
+    isbn: "0-89871-447-8"
+    links:
+      Publisher: "https://epubs.siam.org/doi/book/10.1137/1.9780898719604"
+      Netlib: "https://www.netlib.org/lapack/lug/"
+    note_ja: |
+      <p>LAPACK の公式ユーザーズガイド第3版。src/linalg/qr.ts の dgeqp3、lu.ts の dgetrf、chol.ts の dpotf2/dpstf2/dpotri、eigen.ts の dsyevr/dgeev、balance.ts の dgebal/dgebak、schur.ts の dgees 系列との対応を確認するための一次資料。</p>
+
+  eispack1976_book:
+    type: book
+    authors: [Smith BT, Boyle JM, Dongarra JJ, Garbow BS, Ikebe Y, Klema VC, Moler CB]
+    year: 1976
+    title: "Matrix Eigensystem Routines — EISPACK Guide"
+    edition: 2
+    publisher: "Springer-Verlag"
+    series: "Lecture Notes in Computer Science"
+    volume: 6
+    isbn: "0-387-06710-8"
+    doi: "10.1007/3-540-07546-1"
+    links:
+      DOI: "https://doi.org/10.1007/3-540-07546-1"
+    note_ja: |
+      <p>EISPACK の固有値・固有ベクトル計算ルーチンの公式ガイド。src/linalg/eigen.ts の対称三重対角化・QL 法および非対称 Hessenberg 化・QR 法、src/linalg/svd.ts の EISPACK 系 SVD 手順のアルゴリズム系譜を示す。</p>
+
+  higham2005:
+    type: article
+    authors: [Higham NJ]
+    year: 2005
+    title: "The Scaling and Squaring Method for the Matrix Exponential Revisited"
+    journal: "SIAM Journal on Matrix Analysis and Applications"
+    volume: 26
+    issue: 4
+    pages: "1179-1193"
+    doi: "10.1137/04061101X"
+    links:
+      DOI: "https://doi.org/10.1137/04061101X"
+      Author repository: "https://eprints.maths.manchester.ac.uk/634/"
+    note_ja: |
+      <p>行列指数関数をスケーリング・二乗法と Padé 近似で計算する方法の誤差解析と次数選択を示す論文。src/linalg/expm.ts の Higham08 / Higham08.b 系列（次数 3, 5, 7, 9, 13）の根拠。</p>
+
+  forsythe_malcolm_moler1977_book:
+    type: book
+    authors: [Forsythe GE, Malcolm MA, Moler CB]
+    year: 1977
+    title: "Computer Methods for Mathematical Computations"
+    publisher: "Prentice-Hall"
+    isbn: "0-13-165332-6"
+    note_ja: |
+      <p>数値計算の標準的教科書。src/numerics/interp.ts が明記する fmm 三次スプライン係数の出典（第4.4節）および自然・周期境界条件の定式化の参考文献。</p>
+
+  fritsch_carlson1980:
+    type: article
+    authors: [Fritsch FN, Carlson RE]
+    year: 1980
+    title: "Monotone Piecewise Cubic Interpolation"
+    journal: "SIAM Journal on Numerical Analysis"
+    volume: 17
+    issue: 2
+    pages: "238-246"
+    doi: "10.1137/0717021"
+    links:
+      DOI: "https://doi.org/10.1137/0717021"
+    note_ja: |
+      <p>単調性を保つ区分三次補間の原著。src/numerics/interp.ts の monoH.FC 法の根拠。</p>
+
+  hyman1983:
+    type: article
+    authors: [Hyman JM]
+    year: 1983
+    title: "Accurate Monotonicity Preserving Cubic Interpolation"
+    journal: "SIAM Journal on Scientific and Statistical Computing"
+    volume: 4
+    issue: 4
+    pages: "645-654"
+    doi: "10.1137/0904045"
+    links:
+      DOI: "https://doi.org/10.1137/0904045"
+    note_ja: |
+      <p>局所単調性を保つ三次 Hermite 補間の原著。src/numerics/interp.ts の hyman 法の根拠。</p>
+
+  hairer_noersett_wanner1993_book:
+    type: book
+    authors: [Hairer E, Nørsett SP, Wanner G]
+    year: 1993
+    title: "Solving Ordinary Differential Equations I: Nonstiff Problems"
+    edition: 2
+    publisher: "Springer-Verlag"
+    series: "Springer Series in Computational Mathematics"
+    volume: 8
+    isbn: "3-540-56670-8"
+    doi: "10.1007/978-3-540-78862-1"
+    links:
+      DOI: "https://doi.org/10.1007/978-3-540-78862-1"
+    note_ja: |
+      <p>非 stiff 常微分方程式の数値解法を扱う教科書。Runge–Kutta 法を含む ODE 数値積分の理論的背景。src/numerics/ode.ts の固定刻み Euler・Heun (rk2)・古典的 RK4 の一般的な参考資料であり、各係数の直接の実装出典とまでは主張しない。</p>
+
+  cephes_doubledoc:
+    type: webpage
+    authors: [Moshier SL]
+    year: 2000
+    title: "Cephes Mathematical Library: Double Precision Special Functions"
+    publisher: "Netlib"
+    links:
+      Documentation: "https://netlib.sandia.gov/cephes/doubldoc.html"
+      Library: "https://netlib.sandia.gov/cephes/"
+    note_ja: |
+      <p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/ndtri.ts および erf.ts が Cephes 由来の近似式・有理関数を含むことを示すアルゴリズム系譜の資料。個々の実装は SciPy xsf の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>
+
+  scipy_xsf_c6a3afe:
+    type: webpage
+    authors: [SciPy Developers]
+    year: 2026
+    title: "SciPy XSF special-functions source snapshot c6a3afe"
+    publisher: "SciPy"
+    links:
+      Source commit: "https://github.com/scipy/xsf/commit/c6a3afef194c58892c67266c28d52773e7a61389"
+    note_ja: |
+      <p>src/special/ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>
+
+  boost_math_bessel_0a0fb4e:
+    type: webpage
+    authors: [Zhang X, Maddock J, Borland M]
+    year: 2026
+    title: "Boost.Math Bessel-function implementation source snapshot 0a0fb4e"
+    publisher: "Boost C++ Libraries"
+    links:
+      Source commit: "https://github.com/boostorg/math/commit/0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b"
+      Documentation: "https://www.boost.org/doc/libs/1_61_0/libs/math/doc/html/math_toolkit/credits.html"
+    note_ja: |
+      <p>src/special/besselJY.ts と besselIK.ts のヘッダーに記録された Boost.Math 移植元コミット。J/Y および I/K の数値アルゴリズムの直接のソフトウェア由来を示す。個々の特殊関数の数学的原著を置き換える文献ではない。</p>
