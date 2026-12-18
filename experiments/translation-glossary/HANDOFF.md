@@ -4,8 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Last verified work HEAD before this handoff refresh: `97c4aab4af17f77aac1baf36a482b74a174faf2a`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
-- Last verified base comparison before this handoff refresh: 632 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Last verified work HEAD before this handoff refresh: `15a6abef9f50aa79d954fcae609474040d8840ea`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
+- Last verified base comparison before this handoff refresh: 643 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
