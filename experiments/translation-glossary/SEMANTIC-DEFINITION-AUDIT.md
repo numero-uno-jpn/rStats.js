@@ -196,3 +196,18 @@ No locale values or runtime code changed.
 The `differenceInProportions` definition now states that it is a signed two-group contrast, ordinarily first-group proportion minus second-group proportion. The context and note make the group ordering explicit and distinguish this additive contrast from a risk ratio, odds ratio, and one-sample proportion estimate. Reversing the group order reverses the sign.
 
 No locale translations or runtime code changed.
+
+
+## Time-series null hypotheses and normality diagnostics
+
+A focused review of time-series and distributional test definitions made the null hypotheses explicit where they are central to interpretation:
+
+- Box-Ljung: joint null that autocorrelations through the specified lag are zero.
+- Augmented Dickey-Fuller and Phillips-Perron: null hypothesis of a unit root; their correction strategies are distinguished (lagged differences versus nonparametric correction for serial correlation/heteroskedasticity).
+- Mauchly: null hypothesis of sphericity/equal variances of within-subject contrasts.
+- Grubbs: null hypothesis that no single observation is an outlier, under a normal-population assumption.
+- Anderson-Darling: null of normality, with stronger weight on tail discrepancies.
+- Lilliefors: null of normality when the normal parameters are estimated from the sample; the reference distribution accounts for that estimation.
+- Shapiro-Francia: null of normality, based on correlation between ordered observations and expected normal scores.
+
+KPSS definitions already state the opposite null orientation (level or trend stationarity), and Phillips-Ouliaris already states the null of no cointegration. These distinctions are important: ADF/PP and KPSS do not share the same null hypothesis.
