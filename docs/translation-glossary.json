@@ -43,7 +43,8 @@
         "ptBR": "valor-p"
       },
       "note": "The locale uses the spacing and punctuation conventions of each language.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in hypothesis-test results as the probability, under the null model, of a result at least as extreme as the observed one."
     },
     {
       "id": "statistic",
@@ -64,7 +65,8 @@
         "ko": "통계량",
         "ptBR": "estatística"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in a test result next to its test name and p-value; the exact statistic depends on the procedure."
     },
     {
       "id": "estimate",
@@ -85,7 +87,8 @@
         "ko": "추정값",
         "ptBR": "estimativa"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed as a point estimate of a model parameter, effect, contrast, or other target quantity."
     },
     {
       "id": "confInt",
@@ -106,7 +109,8 @@
         "ko": "신뢰구간",
         "ptBR": "intervalo de confiança"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed with an estimate to express a range of parameter values compatible with the data at the stated confidence level."
     },
     {
       "id": "confLevel",
@@ -127,7 +131,8 @@
         "ko": "신뢰수준",
         "ptBR": "nível de confiança"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed with a confidence interval; it is the procedure's nominal coverage level, not the probability that a fixed parameter lies in the realized interval."
     },
     {
       "id": "lower",
@@ -149,7 +154,8 @@
         "ptBR": "inferior"
       },
       "note": "The source label is the generic word 'lower'; interpret it in the result layout.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Generic endpoint label used for lower confidence limits, prediction limits, and other lower bounds in result tables."
     },
     {
       "id": "upper",
@@ -171,7 +177,8 @@
         "ptBR": "superior"
       },
       "note": "The source label is the generic word 'upper'; interpret it in the result layout.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Generic endpoint label used for upper confidence limits, prediction limits, and other upper bounds in result tables."
     },
     {
       "id": "df",
@@ -193,7 +200,8 @@
         "ptBR": "gl"
       },
       "note": "The English display label is abbreviated as 'df'.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in test and model summaries for the degrees of freedom associated with a statistic or reference distribution."
     },
     {
       "id": "nobs",
@@ -214,7 +222,8 @@
         "ko": "관측값 수",
         "ptBR": "observações"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in model and test summaries as the number of observations used or represented."
     },
     {
       "id": "se",
@@ -235,7 +244,8 @@
         "ko": "표준오차",
         "ptBR": "erro padrão"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed beside an estimate as its standard error, quantifying sampling uncertainty under the fitted procedure."
     },
     {
       "id": "sd",
@@ -256,7 +266,8 @@
         "ko": "표준편차",
         "ptBR": "desvio padrão"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed as the standard deviation of observations or a model quantity; unlike standard error, it describes dispersion rather than estimate uncertainty."
     },
     {
       "id": "mean",
@@ -277,7 +288,8 @@
         "ko": "평균",
         "ptBR": "média"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed for sample/group summaries and mean-based comparisons; refers to the arithmetic mean unless the result defines otherwise."
     },
     {
       "id": "mode",
@@ -298,7 +310,8 @@
         "ko": "최빈값",
         "ptBR": "moda"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in descriptive summaries as the most frequent value or category."
     },
     {
       "id": "skewness",
@@ -319,7 +332,8 @@
         "ko": "왜도",
         "ptBR": "assimetria"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in distribution summaries as a measure of asymmetry around the distribution's center."
     },
     {
       "id": "kurtosis",
@@ -341,7 +355,8 @@
         "ptBR": "curtose em excesso"
       },
       "note": "The English source explicitly says 'excess kurtosis'; do not shorten this to plain kurtosis.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in distribution summaries as excess kurtosis, not raw kurtosis."
     },
     {
       "id": "median",
@@ -362,7 +377,8 @@
         "ko": "중앙값",
         "ptBR": "mediana"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in descriptive summaries and rank-based procedures as the middle order statistic."
     },
     {
       "id": "variance",
@@ -383,7 +399,8 @@
         "ko": "분산",
         "ptBR": "variância"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed as a dispersion measure or model variance component; interpretation depends on the result family."
     },
     {
       "id": "method",
@@ -404,7 +421,8 @@
         "ko": "방법",
         "ptBR": "método"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed as the name or description of the statistical procedure or estimation method used to produce a result."
     },
     {
       "id": "alternative",
@@ -426,7 +444,8 @@
         "ptBR": "hipótese alternativa"
       },
       "note": "The English label is abbreviated to 'alternative' in the result display.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in hypothesis-test results as the alternative hypothesis, often in a compact form such as less, greater, or two-sided."
     },
     {
       "id": "nullValue",
@@ -447,7 +466,8 @@
         "ko": "귀무가설 값",
         "ptBR": "valor da hipótese nula"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed for tests whose null hypothesis specifies a parameter or contrast value, such as a hypothesized mean or coefficient."
     },
     {
       "id": "coefficients",
@@ -468,7 +488,8 @@
         "ko": "계수",
         "ptBR": "coeficientes"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in regression and other fitted-model results as estimated model coefficients."
     },
     {
       "id": "residuals",
@@ -489,7 +510,8 @@
         "ko": "잔차",
         "ptBR": "resíduos"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in model diagnostics as observed minus fitted values, using the residual definition of the fitted model."
     },
     {
       "id": "fitted",
@@ -510,7 +532,8 @@
         "ko": "적합값",
         "ptBR": "valores ajustados"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in model results or diagnostics as values implied by the fitted model for the observed inputs."
     },
     {
       "id": "sigma",
@@ -531,7 +554,8 @@
         "ko": "잔차 표준오차",
         "ptBR": "erro padrão residual"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in regression summaries as the residual standard error, an estimate of residual scale."
     },
     {
       "id": "rSquared",
@@ -552,7 +576,8 @@
         "ko": "R²",
         "ptBR": "R²"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in regression/model summaries as the coefficient of determination, subject to the model's definition of explained variation."
     },
     {
       "id": "fStatistic",
@@ -573,7 +598,8 @@
         "ko": "F 통계량",
         "ptBR": "estatística F"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in ANOVA and regression tests as an F-distributed test statistic."
     },
     {
       "id": "deviance",
@@ -595,7 +621,8 @@
         "ptBR": "deviância"
       },
       "note": "Japanese uses '逸脱度'; the Chinese locale currently uses '偏差'.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in generalized linear and likelihood-based model summaries as a measure derived from the log likelihood and model fit."
     },
     {
       "id": "family",
@@ -616,7 +643,8 @@
         "ko": "분포족",
         "ptBR": "família"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in generalized linear model results as the response distribution family (for example, binomial or Poisson)."
     },
     {
       "id": "link",
@@ -637,7 +665,8 @@
         "ko": "연결함수",
         "ptBR": "função de ligação"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in generalized linear model results as the link function connecting the mean response to the linear predictor."
     },
     {
       "id": "response",
@@ -658,7 +687,8 @@
         "ko": "반응변수",
         "ptBR": "resposta"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in model descriptions as the response variable being modeled."
     },
     {
       "id": "intercept",
@@ -679,7 +709,8 @@
         "ko": "절편",
         "ptBR": "intercepto"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in regression results as the constant term in the linear predictor."
     },
     {
       "id": "power",
@@ -700,7 +731,8 @@
         "ko": "검정력",
         "ptBR": "poder"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in power-analysis results as the probability of rejecting the null hypothesis under the specified alternative and design assumptions."
     },
     {
       "id": "sigLevel",
@@ -721,7 +753,8 @@
         "ko": "유의수준",
         "ptBR": "nível de significância"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in power-analysis and test-design results as the Type I error rate used as the rejection threshold."
     },
     {
       "id": "correlation",
@@ -742,7 +775,8 @@
         "ko": "상관",
         "ptBR": "correlação"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in association analyses as a standardized measure of direction and strength of relationship between variables; the specific coefficient may vary."
     },
     {
       "id": "covariance",
@@ -763,7 +797,8 @@
         "ko": "공분산",
         "ptBR": "covariância"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in association/model results as a measure of joint variation between two variables or model quantities."
     },
     {
       "id": "observed",
@@ -785,7 +820,8 @@
         "ptBR": "observado"
       },
       "note": "The English source label is generic ('observed'); several translations make the count context explicit.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in contingency-table and goodness-of-fit results as the observed cell/group frequency."
     },
     {
       "id": "expected",
@@ -807,7 +843,8 @@
         "ptBR": "esperado"
       },
       "note": "The English source label is generic ('expected'); several translations make the count context explicit.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in contingency-table and goodness-of-fit results as the frequency expected under the null model."
     },
     {
       "id": "counts",
@@ -828,7 +865,8 @@
         "ko": "도수",
         "ptBR": "contagens"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in categorical-data and frequency summaries as observed counts in cells, categories, or groups."
     },
     {
       "id": "groups",
@@ -849,7 +887,8 @@
         "ko": "집단",
         "ptBR": "grupos"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in multi-group comparisons and model summaries as the groups or factor levels being compared."
     },
     {
       "id": "scale",
@@ -871,7 +910,8 @@
         "ptBR": "escala"
       },
       "note": "Context-sensitive; do not reuse automatically for a distribution's scale parameter.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in distribution and model results; may refer to a distribution's scale parameter or to a scale used in measurement/transformation, so consult the result context."
     },
     {
       "id": "rss",
@@ -892,7 +932,8 @@
         "ko": "잔차 제곱합",
         "ptBR": "soma dos quadrados dos resíduos"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in regression/model-fit summaries as the sum of squared residuals."
     },
     {
       "id": "effects",
@@ -913,7 +954,8 @@
         "ko": "효과",
         "ptBR": "efeitos"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in model and comparison results as estimated effects, contrasts, or effect components; the precise target is model-specific."
     },
     {
       "id": "numdf",
@@ -934,7 +976,8 @@
         "ko": "분자 자유도",
         "ptBR": "gl do numerador"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in F-test and ANOVA summaries as the numerator degrees of freedom."
     },
     {
       "id": "dendf",
@@ -955,7 +998,8 @@
         "ko": "분모 자유도",
         "ptBR": "gl do denominador"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in F-test and ANOVA summaries as the denominator degrees of freedom."
     },
     {
       "id": "frequency",
@@ -977,7 +1021,8 @@
         "ptBR": "frequência"
       },
       "note": "Japanese and Korean use '度数'; distinguish from the generic English word 'frequency' where needed.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in descriptive and categorical summaries as the count of occurrences; in time-series/model contexts, frequency may instead denote observations per cycle."
     },
     {
       "id": "rank",
@@ -999,7 +1044,8 @@
         "ptBR": "posto"
       },
       "note": "Japanese '順位' is appropriate for rank-based tests; matrix rank is 'ランク' in the API glossary.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in rank-based tests as an observation's order position; in linear algebra, matrix rank is a different concept and uses separate wording."
     },
     {
       "id": "slope",
@@ -1020,7 +1066,8 @@
         "ko": "기울기",
         "ptBR": "inclinação"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in regression results as the coefficient describing change in the response per unit change in a predictor."
     },
     {
       "id": "sampleSize",
@@ -1041,7 +1088,8 @@
         "ko": "표본 크기",
         "ptBR": "tamanho da amostra"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Displayed in study-design, test, and power-analysis results as the number of sampling units or observations in the sample."
     },
     {
       "id": "meanDifference",
