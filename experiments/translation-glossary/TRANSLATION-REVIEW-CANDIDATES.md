@@ -71,3 +71,22 @@ The current Japanese 「傾向」 is understandable, but the output is specifica
 **Context:** The value is the GLM response-family name `poisson`, whose implemented variance function is `Var(Y|μ)=μ`. The Japanese API glossary's distribution-name convention uses katakana for distribution names (for example, 「ポアソン分布」), and the current format-term value 「Poisson」 differs from that established Japanese wording.
 
 Candidate Japanese value: 「ポアソン」. This is a consistency candidate rather than a confirmed error because the displayed value names a GLM family, not a prose mention of the distribution. Confirm against the established Japanese GLM-family terminology before changing the locale dictionary.
+
+
+### Hodges-Lehmann estimate — `differenceInPseudoMedian`
+
+**Context:** The implementation's estimate is not generally the difference between two sample medians. For two independent samples it is the median of all pairwise cross-sample differences; for paired data it is the median of within-pair differences; for one sample it is the pseudomedian (median of Walsh averages). See `SEMANTIC-DEFINITION-AUDIT.md` and `src/htest/wilcoxTest.ts`.
+
+The current translations in all seven locales read literally as a “difference of (pseudo)medians”:
+
+| Locale | Current value | Candidate direction |
+|---|---|---|
+| ja | (疑似) 中央値の差 | 差の中央値 (or a context-appropriate Hodges-Lehmann estimate label) |
+| fr | différence de (pseudo-)médianes | médiane des différences / estimateur de Hodges-Lehmann |
+| de | Differenz der (Pseudo-)Mediane | Median der Differenzen / Hodges-Lehmann-Schätzer |
+| es | diferencia de pseudomedianas | mediana de las diferencias / estimador de Hodges-Lehmann |
+| zhHans | (伪)中位数差异 | 差值的中位数 / Hodges-Lehmann 估计量 |
+| ko | (의사)중앙값의 차이 | 차이값의 중앙값 / Hodges-Lehmann 추정량 |
+| ptBR | diferença de (pseudo)medianas | mediana das diferenças / estimador de Hodges-Lehmann |
+
+The candidate wording must preserve the one-sample pseudomedian case as well as the two-sample median-of-pairwise-differences case. A short label may need a fuller explanatory phrase in the surrounding result context. Do not replace these values until each locale has been reviewed directly by a statistical-language specialist.
