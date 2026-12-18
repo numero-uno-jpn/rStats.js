@@ -4099,8 +4099,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A two-sample rank test for comparing scale between independent distributions.",
-      "context": "Two-sample scale comparison.",
+      "definition": "A two-sample rank test for a difference in scale between independent populations. It assigns each pooled rank r the symmetric score min(r, N + 1 − r) and tests the sum of scores in the first sample; observations concentrated nearer the pooled center receive larger scores.",
+      "context": "The Ansari–Bradley test. With `confInt: true`, the reported estimate and interval concern the scale ratio of the first sample to the second, with locations taken as zero; the interval may be undefined when the samples differ in location.",
       "translations": {
         "en": "Ansari-Bradley test",
         "ja": "Ansari-Bradley 検定",
@@ -4111,7 +4111,8 @@
         "ko": "Ansari-Bradley 검정",
         "ptBR": "Teste de Ansari-Bradley"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "This is a scale/spread comparison, not a test of equality of means or medians. The confidence-interval option estimates the ratio of scales x/y, not a difference of scales."
     },
     {
       "id": "leveneTest",
@@ -6482,8 +6483,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A two-sample rank test for equality of scale parameters between independent distributions.",
-      "context": "Two independent samples; nonparametric scale comparison.",
+      "definition": "A two-sample rank test of the null hypothesis that two independent populations have the same scale (spread). It assigns pooled observations scores based on the squared distance of their ranks from the center of the pooled ordering, averages scores across ties, and tests the first sample's score sum using a normal approximation.",
+      "context": "Mood's two-sample test of scale. The implementation pools the samples, assigns squared centered-rank scores, averages the scores of tied positions, and standardizes the first sample's score sum using its exact null mean and variance.",
       "translations": {
         "en": "Mood two-sample test of scale",
         "ja": "尺度の Mood の 2 標本検定",
