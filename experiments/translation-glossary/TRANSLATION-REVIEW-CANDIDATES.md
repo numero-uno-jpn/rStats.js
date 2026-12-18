@@ -177,3 +177,20 @@ Do not propose literal translations through another locale. Each locale needs a 
 | ptBR | pseudo R² |
 
 No replacement wording is proposed at this stage. The review concern is contextual: make sure the surrounding result-family label identifies beta regression, so users do not infer that the measure is McFadden's R² or a generic variance-explained statistic. Preserve the existing strings pending locale-specific statistical review.
+
+
+### Meta-analysis study effects — `yi` label
+
+**Context:** The `yi` property is the study-level effect estimate consumed by meta-analysis procedures. Its measure can be a raw difference, standardized effect, log odds ratio, log risk ratio, or another contrast. Ratio measures are stored on the log scale. It is therefore not necessarily a standardized effect size, even though the current English label is “effect sizes”.
+
+| Locale | Current value |
+|---|---|
+| ja | 効果量 |
+| fr | tailles d'effet |
+| de | Effektstärken |
+| es | tamaños del efecto |
+| zhHans | 效应量 |
+| ko | 효과크기 |
+| ptBR | tamanhos de efeito |
+
+These are established project strings, not independently reviewed replacements. Review whether each locale's usual meta-analysis terminology treats “effect size” broadly enough to include unstandardized and log-scale effect estimates. Do not change the values until each locale is reviewed directly by a statistical-language specialist.
