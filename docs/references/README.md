@@ -1,18 +1,21 @@
 # Statistical references
 
-This directory is a standalone, API-independent reference library for the statistical methods implemented by rStats.js.
+This directory contains the bibliographic source of truth, a normalized search index, and a function-level crosswalk for the statistical methods implemented by rStats.js.
 
 ## Contents
 
-- [references.yaml](./references.yaml) — imported bibliographic records from [ReactiveStat](https://github.com/numero-uno-jpn/ReactiveStat/blob/main/scripts/resources/references.yaml).
+- [references.yaml](./references.yaml) — annotated bibliography, imported from [ReactiveStat](https://github.com/numero-uno-jpn/ReactiveStat/blob/main/scripts/resources/references.yaml) and extended with verified rStats.js sources.
+- [references-index.json](./references-index.json) — normalized machine-readable records with stable IDs, authors, publication metadata, identifiers, canonical DOI/PubMed URLs and outbound links.
+- [api-reference-map.json](./api-reference-map.json) — one record for every function in the current rStats-CS catalogue, with verified reference links or an explicit review status.
+- [references-index.schema.json](./references-index.schema.json) and [api-reference-map.schema.json](./api-reference-map.schema.json) — JSON Schemas for the machine-readable datasets.
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
 - [clean-room-algorithms.md](./clean-room-algorithms.md) — numerical algorithm citations extracted from source comments and linked to implementation files.
 - [coverage-and-maintenance.md](./coverage-and-maintenance.md) — scope, coverage boundaries, and rules for adding references.
-- [api-coverage-audit.md](./api-coverage-audit.md) — public package entry-point inventory, reference-coverage assessment, and prioritized literature gaps.
+- [api-coverage-audit.md](./api-coverage-audit.md) — public package entry-point inventory, function-level reference-coverage assessment, and prioritized literature gaps.
 
 ## Imported bibliography
 
-The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **62 rStats.js-specific records** were added from existing clean-room research notes and explicit source-code citations, bringing the current total to **214 records**. The imported source records remain intact; no API annotations or runtime integration are introduced.
+The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **80 rStats.js-specific records** were added from existing clean-room research notes and source-comment citations, bringing the current total to **232 records**. The imported source records remain intact; no API annotations or runtime integration are introduced.
 
 The imported bibliography is a valuable starting corpus, not a claim that every rStats.js public method is already covered. Some entries support whole subject areas, while others are method-specific. See the coverage notes before treating a citation as the exact source for a particular implementation.
 
@@ -22,6 +25,12 @@ The imported bibliography is a valuable starting corpus, not a claim that every 
 2. Prefer the primary paper or authoritative textbook for the mathematical definition.
 3. Use official manuals and package documentation for documented behavior and option semantics, not as a substitute for a methodological source.
 4. Check the rStats.js research notes for implementation-specific derivations and black-box verification records.
-5. Keep API-to-reference relationships out of this directory's initial scope; that schema will be designed separately.
+5. Use `api-reference-map.json` to resolve a public function to verified reference IDs, then resolve those IDs through `references-index.json` or the annotated `references.yaml`.
 
 All imported notes should be checked before publication or reuse in user-facing documentation. In particular, confirm bibliographic details, DOI resolution, edition, and whether a citation supports the exact variant implemented.
+
+## API data model
+
+`references.yaml` is the annotated bibliographic catalogue; `references-index.json` is its normalized lookup representation. `api-reference-map.json` is keyed by the current 923-function rStats-CS catalogue and stores links by stable reference ID, plus the source files that establish why the link applies. Each link has an `appliesTo` qualifier so method-specific options (for example `method=hyman`) are not mistaken for blanket support of every overload. Unreviewed functions remain explicitly marked `needs-method-review`; an empty reference list is not evidence that a method has no literature.
+
+At this snapshot, 84 functions have at least one verified mapping (160 function-to-reference links), 814 need method-level review, and 25 are I/O, formatting, or locale functions for which a statistical-method citation is not expected. The crosswalk is a conservative working map—not a claim that the full API has been bibliographically covered.
