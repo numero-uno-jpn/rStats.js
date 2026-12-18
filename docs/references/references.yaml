@@ -8168,3 +8168,129 @@ references:
       Publisher: "https://link.springer.com/book/10.1007/b97636"
     note_ja: |
       <p>AIC によるモデル選択、候補モデル集合、情報量基準とモデル不確実性を体系化した専門書。src/models/step.ts の step/stepAIC のモデル選択と解釈の根拠。</p>
+
+
+  white1980:
+    type: article
+    authors: [White H]
+    year: 1980
+    title: "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity"
+    journal: "Econometrica"
+    volume: 48
+    issue: 4
+    pages: "817-838"
+    doi: "10.2307/1912934"
+    links:
+      DOI: "https://doi.org/10.2307/1912934"
+    note_ja: |
+      <p>線形回帰の異分散に頑健な sandwich 共分散行列推定量 HC0 と異分散検定を提案した原著。src/models/sandwich.ts の vcovHC の基礎。</p>
+
+  mackinnon_white1985:
+    type: article
+    authors: [MacKinnon JG, White H]
+    year: 1985
+    title: "Some Heteroskedasticity-Consistent Covariance Matrix Estimators with Improved Finite Sample Properties"
+    journal: "Journal of Econometrics"
+    volume: 29
+    issue: 3
+    pages: "305-325"
+    doi: "10.1016/0304-4076(85)90158-7"
+    links:
+      DOI: "https://doi.org/10.1016/0304-4076(85)90158-7"
+    note_ja: |
+      <p>HC1・HC2・HC3 など有限標本特性を改善する異分散頑健共分散推定量を比較・提案した論文。src/models/sandwich.ts の補正係数の根拠。</p>
+
+  zeileis2004:
+    type: article
+    authors: [Zeileis A]
+    year: 2004
+    title: "Econometric Computing with HC and HAC Covariance Matrix Estimators"
+    journal: "Journal of Statistical Software"
+    volume: 11
+    issue: 10
+    pages: "1-17"
+    doi: "10.18637/jss.v011.i10"
+    links:
+      DOI: "https://doi.org/10.18637/jss.v011.i10"
+      Full text: "https://www.jstatsoft.org/article/view/v011i10"
+    note_ja: |
+      <p>HC/HAC sandwich 共分散行列推定量の実装設計と再利用可能な計算部品を説明する論文。src/models/sandwich.ts の実装構成の根拠。</p>
+
+  olsson1979:
+    type: article
+    authors: [Olsson U]
+    year: 1979
+    title: "Maximum Likelihood Estimation of the Polychoric Correlation Coefficient"
+    journal: "Psychometrika"
+    volume: 44
+    issue: 4
+    pages: "443-460"
+    doi: "10.1007/BF02296207"
+    links:
+      DOI: "https://doi.org/10.1007/BF02296207"
+      Cambridge Core: "https://www.cambridge.org/core/journals/psychometrika/article/maximum-likelihood-estimation-of-the-polychoric-correlation-coefficient/6B7F0D9F3A3B2E0A"
+    note_ja: |
+      <p>潜在する二変量正規変数を仮定し、閾値と相関を最尤推定する polychoric correlation の原著。src/htest/polycor.ts の polychoric 推定の根拠。</p>
+
+  drasgow1986:
+    type: chapter
+    authors: [Drasgow F]
+    year: 1986
+    title: "Polychoric and Polyserial Correlations"
+    booktitle: "Encyclopedia of Statistical Sciences"
+    editors: [Kotz S, Johnson NL, Read CB]
+    volume: 7
+    pages: "68-74"
+    publisher: "Wiley"
+    note_ja: |
+      <p>polychoric と polyserial correlation の定義、潜在連続変数モデル、推定と利用を整理した概説章。src/htest/polycor.ts の polyserial 推定と polychoric/polyserial の共通理論の根拠。</p>
+
+  viechtbauer2010:
+    type: article
+    authors: [Viechtbauer W]
+    year: 2010
+    title: "Conducting Meta-Analyses in R with the metafor Package"
+    journal: "Journal of Statistical Software"
+    volume: 36
+    issue: 3
+    pages: "1-48"
+    doi: "10.18637/jss.v036.i03"
+    links:
+      DOI: "https://doi.org/10.18637/jss.v036.i03"
+      Full text: "https://www.jstatsoft.org/article/view/v036i03"
+    note_ja: |
+      <p>metafor の効果量変換、固定・ランダム効果モデル、メタ回帰、信頼区間・予測区間、出版バイアス検定と診断機能を解説した論文。src/models/metaAnalysis.ts の metafor 互換 API 群の根拠。</p>
+
+  harbord2006:
+    type: article
+    authors: [Harbord RM, Egger M, Sterne JAC]
+    year: 2006
+    title: "A Modified Test for Small-Study Effects in Meta-Analyses of Controlled Trials with Binary Endpoints"
+    journal: "Statistics in Medicine"
+    volume: 25
+    issue: 20
+    pages: "3443-3457"
+    doi: "10.1002/sim.2380"
+    pmid: "16345038"
+    links:
+      DOI: "https://doi.org/10.1002/sim.2380"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16345038/"
+    note_ja: |
+      <p>二値アウトカムのメタ分析で small-study effects を検出する、効率スコアとその分散に基づく回帰検定を提案した論文。src/models/metaAnalysis.ts の regtest における Harbord 検定の根拠。</p>
+
+  peters2006:
+    type: article
+    authors: [Peters JL, Sutton AJ, Jones DR, Abrams KR, Rushton L]
+    year: 2006
+    title: "Comparison of Two Methods to Detect Publication Bias in Meta-Analysis"
+    journal: "JAMA"
+    volume: 295
+    issue: 6
+    pages: "676-680"
+    doi: "10.1001/jama.295.6.676"
+    pmid: "16467236"
+    links:
+      DOI: "https://doi.org/10.1001/jama.295.6.676"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16467236/"
+    note_ja: |
+      <p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/models/metaAnalysis.ts の regtest における Peters 検定の根拠。</p>
