@@ -72,6 +72,7 @@ The following references were identified directly in rStats.js source comments a
 | Games–Howell unequal-variance pairwise comparisons | Games & Howell (1976), `games_howell1976` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
 | Dwass–Steel–Critchlow–Fligner all-pairs rank comparisons | Dwass (1960), `dwass1960`; Steel (1960), `steel1960`; Critchlow & Fligner (1991), `critchlow_fligner1991` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
 | Steel rank-sum treatment-versus-control comparisons | Steel (1959), `steel1959` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
+| Tukey HSD / Tukey–Kramer familywise comparisons | Tukey (1949), `tukey1949` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
 | Generalised Q weighted chi-square distribution | Ruben (1962), `ruben1962`; Imhof (1961), `imhof1961` | [src/meta/genq.ts](../../src/meta/genq.ts) |
 | Generalised Q method-of-moments estimator | DerSimonian & Kacker (2007), `dersimonian_kacker2007`; Jackson et al. (2014), `jackson_turner_rhodes_viechtbauer2014` | [src/meta/genq.ts](../../src/meta/genq.ts) |
 
