@@ -1673,8 +1673,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A shift in the location of one distribution relative to another.",
-      "context": "Two-sample location tests.",
+      "definition": "A signed shift parameter describing how far the first distribution is displaced relative to the second under a location-shift model.",
+      "context": "Two-sample rank-sum location inference. The implementation shifts the first sample by subtracting the candidate shift before comparing it with the second sample.",
       "translations": {
         "en": "location shift",
         "ja": "位置のずれ",
@@ -1685,7 +1685,7 @@
         "ko": "위치 이동",
         "ptBR": "deslocamento de localização"
       },
-      "note": "Not necessarily a difference in arithmetic means.",
+      "note": "This is not necessarily a difference in arithmetic means. Interpreting a single shift parameter assumes the distributions differ by location rather than by shape.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -1809,8 +1809,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The variance in one group divided by the variance in another group.",
-      "context": "Tests comparing two variances.",
+      "definition": "The sample variance of the first group divided by the sample variance of the second group; under the corresponding model this estimates the ratio of the two population variances.",
+      "context": "The two-sample F test of variances. In `varTest`, the estimate is sₓ²/sᵧ² and the null ratio is supplied separately.",
       "translations": {
         "en": "ratio of variances",
         "ja": "分散比",
@@ -1821,7 +1821,7 @@
         "ko": "분산비",
         "ptBR": "razão de variâncias"
       },
-      "note": "The order of numerator and denominator is determined by the particular test.",
+      "note": "The first sample is x and the second is y; reversing their order takes the reciprocal. The F reference distribution has numerator and denominator degrees of freedom corresponding to the two samples.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
@@ -1843,8 +1843,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The ratio of scale parameters of two distributions.",
-      "context": "Scale-comparison procedures.",
+      "definition": "The scale parameter of the first distribution divided by the scale parameter of the second distribution.",
+      "context": "The two-sample Ansari-Bradley scale comparison. The reported interval and estimate concern the scale ratio of x to y, with null value 1.",
       "translations": {
         "en": "ratio of scales",
         "ja": "尺度の比",
@@ -1855,7 +1855,7 @@
         "ko": "척도비",
         "ptBR": "razão de escalas"
       },
-      "note": "Here scale means a distribution parameter, not a measurement scale.",
+      "note": "The implementation evaluates the Ansari-Bradley statistic for x/s against y; the ratio is oriented as scale(x)/scale(y). Reversing sample order takes the reciprocal.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
