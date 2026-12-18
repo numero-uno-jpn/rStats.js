@@ -56,14 +56,14 @@ At the audited 1.46.0 snapshot:
 
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
-| `linked` | 736 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 76 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
-| `not-statistical-method` | 111 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
+| `linked` | 748 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
+| `needs-method-review` | 60 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `not-statistical-method` | 115 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 736 linked functions carry 1,518 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 76 pending functions are not claimed to lack literature.
+The 748 linked functions carry 1,553 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 60 pending functions are not claimed to lack literature.
 
-The YAML source contains **571 unique record IDs** (152 imported plus 419 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 571 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,518 API-map links resolve. The index has 476 records with API backlinks, 445 DOI identifiers, 105 PMID identifiers and 69 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **576 unique record IDs** (152 imported plus 424 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 576 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,553 API-map links resolve. The index has 481 records with API backlinks, 449 DOI identifiers, 105 PMID identifiers and 71 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -75,7 +75,7 @@ Important provenance decisions in this pass:
 
 ## Verified bibliography additions made in this audit
 
-419 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+424 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -99,9 +99,10 @@ The following grouped list shows representative sources added for public source 
 - **Causal inference and weighting:** `imai_keele_tingley2010`, `imai_ratkovic2014`, `graham_pinto_egel2012`, `hainmueller2012`, `li_morgan_zaslavsky2018`, `sekhon2011`, `austin2009`, `yang_dalton2012`, `bauer_curran2005`, `hayes2015`, `mackinnon_lockwood_williams2004`, `sobel1982`, `cole_hernan2008`, `kish1965_book`.
 - **Estimated marginal means and contrasts:** `lenth2016_lsmeans`, `searle_population_1980`, `oehlert1992_delta`; existing `viechtbauer2010`, Tukey, Dunnett, Scheffé, multiple-testing and Kenward–Roger records are cross-linked at their option-specific scopes.
 - **Hypothesis tests, diagnostics and factor analysis:** `baujat2002`, `venzon_moolgavkar1988`, `brown_cai_dasgupta2001`, `simel_samsa_matchar1991`, `woolf1955`, `youden1950`, `perkins_schisterman2006`, `zweig_campbell1993`, `lawley1940`, `bartlett_mental_factors1937`, `thomson1938`, `lakens2017`, `steiger_fouladi1997`, `bonett2008`, `goulet_pelletier_cousineau2018`.
+- **Time series and forecasting:** `allen1974`, `hurvich_tsai1989`, `schwarz1978`, `brockwell_davis1991_book`, `harvey1989_book`; existing `bloomfield1976_book`, `bandara_hyndman_bergmeir2021`, `hyndman_khandakar2008`, `cleveland1990_stl`, `friedman1984_report`, `gardner_harvey_phillips1980`, `jones1980_arma` and `durbin_koopman2001_book` are linked at function-specific scopes.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **571 records: 152 imported records and 419 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **576 records: 152 imported records and 424 rStats.js-specific additions**.
 
 
 The descriptive-statistics pass has now verified two additional function-level relationships: `ecdf` links to Donsker (1952) for empirical-process asymptotics, and `cv` links to Sokal & Braumann (1980) for the finite-sample expectation expansion underlying its small-sample adjustment. The latter is deliberately described as theoretical background; the map does not label the implementation's `unbiased` option as an exact unbiased estimator. The core summary functions `mean`, `variance`, `sd`, `median`, `geometricMean`, `modes`, `meanAD`, `weightedMean`, and `scale` are linked to the specific descriptive-statistics sections of Sokal & Rohlf (1995); `rank` is linked to Conover (1999), with implementation-specific tie-ordering options explicitly excluded from the citation scope.
@@ -135,7 +136,7 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 1. **One-dimensional optimal clustering** — inspect `src/multivariate/ckmeans.ts` and preserved clean-room research; verify the exact dynamic-programming formulation and citation for Ckmeans.1d.dp (including any weighted/constraint variants).
 2. **Class intervals** — inspect `src/multivariate/classIntervals.ts`; identify each supported style separately (e.g. Fisher–Jenks, head/tail breaks, quantiles, pretty breaks) and cite the original method or authoritative definition, not just the R package.
 3. **Numerical optimization and integration** — inspect `src/optim/*`, `src/numerics/integrate.ts`, `src/integrate/quadpack.ts`; map each exposed method (Nelder–Mead, BFGS/L-BFGS-B, conjugate gradient, Brent, Newton, Gauss–Kronrod/QUADPACK, etc.) to the algorithm actually used. Do not infer method coverage from the option name alone.
-4. **Time-series decomposition and forecasting** — add a dedicated section for ARIMA, ETS, STL/MSTL, Holt–Winters and state-space/Kalman methods; identify exact variants and forecast interval assumptions.
+4. **Time-series decomposition and forecasting** — AR prediction, ARIMA/state-space forecasting, structural time-series smoothing, spectral kernels, MSTL/STL interpolation and outlier cleaning, and PRESS/AIC/AICc/BIC model-selection criteria now have function-level sources. The remaining review is to check each ETS/Holt–Winters forecast-interval variant and confirm that every public option is scoped to the correct state-space or decomposition method.
 5. **Linear algebra** — the function-level pass now links QR/LU/Cholesky/eigen/Schur, matrix exponential, balancing, condition estimation, triangular solves (BLAS DTRSM), and matrix norms (LAPACK DLANGE/DLASSQ plus SVD for the spectral norm). General-purpose matrix products and element-wise/matrix-construction helpers are explicitly classified as non-statistical utilities. No linalg function remains in `needs-method-review`; future changes should preserve option-specific scopes and versioned LAPACK source links.
 6. **Special functions** — trace each algorithm branch in `src/special/*` (series, continued fractions, asymptotic expansions, rational approximations and recurrence relations) to its primary source or a recognized numerical handbook.
 
