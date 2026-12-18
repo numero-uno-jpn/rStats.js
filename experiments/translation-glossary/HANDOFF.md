@@ -26,7 +26,7 @@ This file is the compact restart point for continuing the glossary work. Read th
 `docs/translation-glossary.json` is schema version 2.
 
 - **219 concepts** total: 67 result-property labels and 152 statistical/model-output terms and procedure concepts.
-- **45 source variants** are attached to 31 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **45 source variants** are attached to 32 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
@@ -104,7 +104,10 @@ Four exact source phrases were added as variants of existing concepts:
 - `num df` → `numerator df`
 - `denom df` → `denominator df`
 
-Current counts: 219 concepts (67 labels + 152 primary terms), 45 source variants attached to 31 concepts; 197 of the 241 term keys are represented (152 + 45), and 44 remain unselected. The remaining 44 are intentionally not promoted without stronger call-site evidence.
+Current counts: 219 concepts (67 labels + 152 primary terms), 45 source variants attached to 32 concepts; 197 of the 241 term keys are represented (152 + 45), and 44 remain unselected. The remaining 44 are intentionally not promoted without stronger call-site evidence.
 
 The four new variants were checked against the seven locale dictionaries individually. The two df variants currently have exactly the same seven translated strings as their full-label host concepts; they are still useful to preserve the exact source-key inventory and label-specific provenance. The 45 variants have not all undergone an independent specialist-language review.
 
+
+
+A final JSON recount confirmed that the 45 variants are attached to **32** concepts (not 31). The displayed overview, work log, and handoff now use the verified count. Concept, variant, and selected-key totals are unchanged.
