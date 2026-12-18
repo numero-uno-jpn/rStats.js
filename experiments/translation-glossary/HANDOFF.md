@@ -291,3 +291,11 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 3. Reproduce the possible `AliasResult.complete` label issue in a real checkout; inspect `partial` at the same time. Do not modify runtime code in this branch.
 4. Review the glossary validator hardening candidates, but do not change validator rules until the complete metadata schema is understood and the script can be executed.
 5. Recheck the live branch HEAD before every write. No merge/rebase. Keep the branch documentation/data-only.
+
+
+## Live branch state at handoff update
+
+- Verified branch HEAD before this handoff edit: `aecb2920748d59247323cc7fd67cb826695422df`.
+- Compared with `chatgpt/w147-c1`: 295 commits ahead / 3 behind; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Compare output contains only documentation/glossary data/validator files; no `src/` or `test/` paths changed relative to the comparison base.
+- No merge, rebase, PR, or runtime change. Recheck live HEAD before any further write.
