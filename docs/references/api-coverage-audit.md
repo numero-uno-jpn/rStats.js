@@ -50,7 +50,7 @@ The historical inventory is still useful evidence that the public surface is muc
 
 ## Verified bibliography additions made in this audit
 
-Forty-seven new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+Forty-six new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -62,7 +62,7 @@ Forty-seven new records were added to `references.yaml` during this audit after 
 | `benjamini_yekutieli2001` | Benjamini & Yekutieli (2001), *The control of the false discovery rate in multiple testing under dependency* | `pAdjust(method: "BY")`. |
 | `wright1992` | Wright (1992), *Adjusted P-values for simultaneous inference* | Interpretation/background for adjusted p-values; not a replacement for each procedure's original paper. |
 
-The next 40 additions close further gaps found in public source comments and algorithm files:
+The next 39 new records close further gaps found in public source comments and algorithm files; the existing `dunn1964` record was reused and its source note was expanded:
 
 - **Clustering and class intervals:** `ckmeans2011` (Wang & Song 2011), `fisher1958`, `jenks1977`, `jiang2013`, `leisch1999`, `wand1997`.
 - **Mixed-model inference:** `kenward_roger1997`, `halekoh_hojsgaard2014`.
@@ -74,7 +74,7 @@ The next 40 additions close further gaps found in public source comments and alg
 - **Causal inference and weighting:** `imai_keele_tingley2010`, `imai_ratkovic2014`, `graham_pinto_egel2012`, `hainmueller2012`, `li_morgan_zaslavsky2018`.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **210 records: 152 imported records and 58 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **209 records: 152 imported records and 57 rStats.js-specific additions**.
 
 ## Explicit coverage gaps and next references to verify
 
@@ -100,7 +100,7 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 
 ## Audit status and interpretation
 
-- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 47 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 46 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
 - **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
 - **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
 
