@@ -4733,7 +4733,7 @@
           "context": "McNemar's paired-categorical test using the continuity-corrected chi-squared approximation."
         }
       ],
-      "note": "The continuity correction is applied only to 2 × 2 tables and defaults to true, except that a perfectly symmetric 2 × 2 table is left at statistic 0. The p-value uses an upper-tail chi-squared reference distribution; this implementation does not provide an exact binomial version."
+      "note": "The continuity correction is applied only to 2 × 2 tables and defaults to true, except that a perfectly symmetric 2 × 2 table is left at statistic 0. The p-value uses an upper-tail chi-squared reference distribution; this implementation does not provide an exact binomial version. For more than two categories, do not conflate this full-symmetry test with Stuart–Maxwell's marginal-homogeneity test, which uses K − 1 degrees of freedom."
     },
     {
       "id": "cochranQTest",
@@ -5284,8 +5284,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of marginal homogeneity for paired classifications into the same multiple categories, based on differences between row and column marginal totals.",
-      "context": "Paired multinomial outcomes in a square contingency table; the 2-by-2 case reduces to McNemar's test without continuity correction.",
+      "definition": "A chi-squared test of marginal homogeneity for paired categorical outcomes in a square contingency table. It tests equality of the row and column marginal distributions, using the quadratic form d′ S⁻¹ d, where d is the vector of row-minus-column marginal differences (excluding one category) and S is their covariance matrix.",
+      "context": "The `stuartMaxwellTest()` result. Categories with no off-diagonal counts in either their row or column are removed; with K categories remaining, the statistic is compared with a chi-squared distribution with K − 1 degrees of freedom. For a 2 × 2 table it reduces to the uncorrected McNemar statistic.",
       "translations": {
         "en": "Stuart-Maxwell test",
         "ja": "Stuart-Maxwell 検定",
@@ -5296,7 +5296,8 @@
         "ko": "Stuart-Maxwell 검정",
         "ptBR": "Teste de Stuart-Maxwell"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "Marginal homogeneity is not the same as full symmetry when there are more than two categories. Unlike McNemar's multi-category symmetry test, Stuart–Maxwell tests equality of the row and column marginal distributions. The test is asymptotic; no exact option is provided."
     },
     {
       "id": "linearByLinearAssociationTest",
