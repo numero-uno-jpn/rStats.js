@@ -91,6 +91,12 @@ Both keys display as “random effects” in English, but the mixed-model result
 
 The current locale values are identical in six locales; Simplified Chinese already gives `varCorr` a more specific variance-covariance label. The glossary now records separate `randomEffectsVarianceComponents` and `randomEffectsConditionalModes` concepts. Candidate wording is documented in `TRANSLATION-REVIEW-CANDIDATES.md`; no locale dictionary was changed.
 
+## Study labels versus study counts
+
+The `studlab` property is a string array of study labels/identifiers attached to meta-analysis results (`src/meta/studlab.ts`). Its English label is “studies”, which can be confused with a numeric count. The glossary now has a separate `studyLabels` concept; candidate locale wording is recorded in `TRANSLATION-REVIEW-CANDIDATES.md`.
+
+The separate legacy key `k.all` also displays as “studies”, but no current built-in result producer was found during the source scan. It remains outside the concept glossary unless a real producer is identified.
+
 ## Potential gaps: `AliasResult.complete` and `AliasResult.partial`
 
 A source-based audit found that `AliasResult.complete` and `AliasResult.partial` are object properties, so generic formatting uses label lookup rather than term lookup. `complete` is absent from all labels maps (it exists only in non-English terms maps); `partial` is absent from both labels and terms in all locales. Neither property currently has a label translation. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce both fields and add focused tests before changing code.
