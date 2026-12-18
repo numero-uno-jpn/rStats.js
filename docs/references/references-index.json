@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 485,
-    "withDOI": 377,
-    "withPMID": 67,
+    "records": 487,
+    "withDOI": 379,
+    "withPMID": 69,
     "withISBN": 53,
-    "withJapaneseNotes": 485,
-    "linkedToApi": 376
+    "withJapaneseNotes": 487,
+    "linkedToApi": 378
   },
   "records": [
     {
@@ -882,6 +882,7 @@
       "noteJa": "<p>統計的検出力解析の古典的教科書（第 2 版）。</p>\n<p>効果量の概念を体系化し、d (平均値差)・f (ANOVA)・\nw (カイ二乗)・r (相関) など多数の効果量指標と、\nそれぞれの「小・中・大」の解釈基準を提示した。</p>\n<p>\"Cohen's d\" という名称の命名元であり、効果量を\n統計報告の必須要素として普及させた。</p>\n<p>t 検定・F 検定・カイ二乗検定・相関分析などの\n検出力・サンプルサイズ計算の理論と計算表を網羅。</p>\n<p>発表から 30 年以上経過した現在も、効果量研究の出発点として\n引用が途絶えない古典的文献。</p>\n<p>ただし「中」効果量の基準 (d=0.5 等) は行動科学データから\n経験的に導出されており、医学・生物学分野では\n文脈に応じた解釈が必要であることに注意。</p>",
       "apiFunctions": [
         "cohenES",
+        "cohensD",
         "esH",
         "esW1",
         "esW2",
@@ -902,6 +903,7 @@
       ],
       "sourceFiles": [
         "src/htest/agreement.ts",
+        "src/htest/effectSize.ts",
         "src/htest/pwr.ts"
       ]
     },
@@ -9182,12 +9184,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>依存する効果量を含むメタ回帰の robust variance estimation (RVE) の原著。src/meta/rmaRobust.ts のロバスト分散推定の根拠。</p>",
       "apiFunctions": [
+        "hedgesG",
         "robustRma"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/htest/effectSize.ts",
         "src/meta/rmaRobust.ts"
       ]
     },
@@ -10833,12 +10837,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>標準化平均差の小標本分布とバイアス補正を扱う論文。src/meta/metaother.ts の Hedges g と exact J 補正の理論的根拠。</p>",
       "apiFunctions": [
+        "hedgesG",
         "metacont"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/htest/effectSize.ts",
         "src/meta/metaother.ts"
       ]
     },
@@ -18700,6 +18706,99 @@
       ],
       "sourceFiles": [
         "src/htest/mcreg.ts"
+      ]
+    },
+    {
+      "id": "olejnik_algina2003",
+      "citationKey": "olejnik_algina2003",
+      "type": "article",
+      "title": "Generalized Eta and Omega Squared Statistics: Measures of Effect Size for Some Common Research Designs",
+      "authors": [
+        "Olejnik S",
+        "Algina J"
+      ],
+      "year": 2003,
+      "publication": {
+        "journal": "Psychological Methods",
+        "volume": 8,
+        "issue": 4,
+        "pages": "434-447"
+      },
+      "identifiers": {
+        "DOI": "10.1037/1082-989X.8.4.434",
+        "PMID": "14664681"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/1082-989X.8.4.434",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/14664681/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/1082-989X.8.4.434"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14664681/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>研究デザインの違いを考慮した generalized eta squared と generalized omega squared の推定式を提示した論文。src/htest/effectSize.ts の ANOVA 効果量の根拠。</p>",
+      "apiFunctions": [
+        "etaSquared",
+        "omegaSquared"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/effectSize.ts"
+      ]
+    },
+    {
+      "id": "lakens2013",
+      "citationKey": "lakens2013",
+      "type": "article",
+      "title": "Calculating and Reporting Effect Sizes to Facilitate Cumulative Science: A Practical Primer for t-Tests and ANOVAs",
+      "authors": [
+        "Lakens D"
+      ],
+      "year": 2013,
+      "publication": {
+        "journal": "Frontiers in Psychology",
+        "volume": 4,
+        "pages": "863"
+      },
+      "identifiers": {
+        "DOI": "10.3389/fpsyg.2013.00863",
+        "PMID": "24324449"
+      },
+      "canonicalDOI": "https://doi.org/10.3389/fpsyg.2013.00863",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/24324449/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3389/fpsyg.2013.00863"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24324449/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00863/full"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>t 検定と ANOVA における Cohen's d、Hedges' g、eta squared などの算出・報告方法を実践的に整理したレビュー。src/htest/effectSize.ts の効果量定義と解釈の根拠。</p>",
+      "apiFunctions": [
+        "etaSquared",
+        "hedgesG",
+        "omegaSquared"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/effectSize.ts"
       ]
     }
   ]
