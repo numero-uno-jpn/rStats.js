@@ -313,3 +313,8 @@ The leading spaces in `" Two Sample t-test"` and `" Two Sample TOST"` are explic
 The `time base` label is the positive finite exposure duration associated with each count in a Poisson rate test. It is not merely a generic time unit; the API uses it as the denominator/exposure parameter for a one-sample rate and as a pair of exposures for two-sample rate comparison.
 
 The `Brunner-Munzel Test Statistic` source phrase is tracked under the Brunner-Munzel test concept but must remain distinct from its relative-effect estimate.
+
+
+## 28. Distinguish labels from terms even when the English key is identical
+
+The same English key may occur in both `FormatLocale.labels` and `FormatLocale.terms` with different translations and different functions. The key `p` is a concrete example: `labels.p` is translated as p-value in the seven locales, while `terms.p` is the literal symbol `p` in every locale. Never infer a term-map translation or concept from a same-spelled label-map entry. Audit the correct map independently and leave the term key unselected until its actual result-string call site establishes the meaning.
