@@ -54,10 +54,31 @@ The following references were identified directly in rStats.js source comments a
 | Frequentist treatment ranking (P-scores) | Rücker & Schwarzer (2015), `ruecker_schwarzer2015` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
 | Component network meta-analysis | Rücker, Petropoulou & Schwarzer (2020), `ruecker_petropoulou_schwarzer2020` | [src/meta/netmeta.ts](../../src/meta/netmeta.ts) |
 
+| LINPACK-style Householder QR and LAPACK pivoted QR | Dongarra et al. (1979), `linpack1979_book`; Anderson et al. (1999), `lapack1999_book` | [src/linalg/qr.ts](../../src/linalg/qr.ts) |
+| LU and Cholesky factorizations | Anderson et al. (1999), `lapack1999_book` | [src/linalg/lu.ts](../../src/linalg/lu.ts), [src/linalg/chol.ts](../../src/linalg/chol.ts) |
+| Symmetric QL / nonsymmetric Hessenberg–QR eigensolvers | Smith et al. (1976), `eispack1976_book`; Anderson et al. (1999), `lapack1999_book` | [src/linalg/eigen.ts](../../src/linalg/eigen.ts) |
+| Real Schur form and 2×2 block standardisation | Smith et al. (1976), `eispack1976_book`; Anderson et al. (1999), `lapack1999_book` | [src/linalg/schur.ts](../../src/linalg/schur.ts) |
+| Matrix exponential, Higham scaling-and-squaring / Padé | Higham (2005), `higham2005` | [src/linalg/expm.ts](../../src/linalg/expm.ts) |
+| Inverse-normal tail rational approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/ndtri.ts](../../src/special/ndtri.ts) |
+| Error function and complementary error-function approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/erf.ts](../../src/special/erf.ts) |
+| Incomplete gamma series / continued fraction | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/igam.ts](../../src/special/igam.ts) |
+| Bessel J/Y functions | Boost.Math source snapshot, `boost_math_bessel_0a0fb4e` | [src/special/besselJY.ts](../../src/special/besselJY.ts) |
+| Modified Bessel I/K functions | Boost.Math source snapshot, `boost_math_bessel_0a0fb4e` | [src/special/besselIK.ts](../../src/special/besselIK.ts) |
+| Fixed-step Euler, Heun and classical RK4 ODE integration | Hairer, Nørsett & Wanner (1993), `hairer_noersett_wanner1993_book` (theoretical background) | [src/numerics/ode.ts](../../src/numerics/ode.ts) |
+| Cubic spline interpolation (fmm / natural / periodic) | Forsythe, Malcolm & Moler (1977), `forsythe_malcolm_moler1977_book` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
+| Hyman monotonicity-preserving cubic interpolation | Hyman (1983), `hyman1983` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
+| Fritsch–Carlson monotone cubic Hermite interpolation | Fritsch & Carlson (1980), `fritsch_carlson1980` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
+| Dunnett treatment-versus-control comparisons | Dunnett (1955), `dunnett1955` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts), [src/htest/dunnett.ts](../../src/htest/dunnett.ts) |
+| Games–Howell unequal-variance pairwise comparisons | Games & Howell (1976), `games_howell1976` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
+| Dwass–Steel–Critchlow–Fligner all-pairs rank comparisons | Dwass (1960), `dwass1960`; Steel (1960), `steel1960`; Critchlow & Fligner (1991), `critchlow_fligner1991` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
+| Steel rank-sum treatment-versus-control comparisons | Steel (1959), `steel1959` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
+| Generalised Q weighted chi-square distribution | Ruben (1962), `ruben1962`; Imhof (1961), `imhof1961` | [src/meta/genq.ts](../../src/meta/genq.ts) |
+| Generalised Q method-of-moments estimator | DerSimonian & Kacker (2007), `dersimonian_kacker2007`; Jackson et al. (2014), `jackson_turner_rhodes_viechtbauer2014` | [src/meta/genq.ts](../../src/meta/genq.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
-The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
+The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
 
 ## Scope note
 
-This is a curated extraction of explicit citations found in the inspected source files, not a complete survey of all numerical algorithms in the package. The source mapping is now substantially broader, but other methods still rely on general textbooks, R documentation, standard statistical theory, or dedicated oracle behavior specifications; the package-wide gap list remains in `api-coverage-audit.md`.
+This is a curated extraction of explicit citations found in the inspected source files, not a complete survey of all numerical algorithms in the package. The function-level crosswalk in `api-reference-map.json` is the broader status inventory; methods without a confirmed source remain pending there. The source mapping is now substantially broader, but other methods still rely on general textbooks, R documentation, standard statistical theory, or dedicated oracle behavior specifications; the package-wide gap list remains in `api-coverage-audit.md`.
