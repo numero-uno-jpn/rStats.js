@@ -62,7 +62,7 @@ Fifty-one new records were added to `references.yaml` during this audit after ch
 | `benjamini_yekutieli2001` | Benjamini & Yekutieli (2001), *The control of the false discovery rate in multiple testing under dependency* | `pAdjust(method: "BY")`. |
 | `wright1992` | Wright (1992), *Adjusted P-values for simultaneous inference* | Interpretation/background for adjusted p-values; not a replacement for each procedure's original paper. |
 
-The next 39 new records close further gaps found in public source comments and algorithm files; the existing `dunn1964` record was reused and its source note was expanded:
+The next 44 new records close further gaps found in public source comments and algorithm files; the existing `dunn1964` record was reused and its source note was expanded:
 
 - **Clustering and class intervals:** `ckmeans2011` (Wang & Song 2011), `fisher1958`, `jenks1977`, `jiang2013`, `leisch1999`, `wand1997`.
 - **Mixed-model inference:** `kenward_roger1997`, `halekoh_hojsgaard2014`.
