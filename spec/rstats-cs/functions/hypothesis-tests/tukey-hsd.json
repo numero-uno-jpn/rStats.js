@@ -118,17 +118,16 @@
                 }
               }
             ],
+            "description": "Group labels parallel to `x`, or {@link TukeyHSDOptions} in the second position when `x` is an array of samples.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -204,18 +203,17 @@
                 }
               }
             ],
+            "description": "See {@link TukeyHSDOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: TukeyHSDOptions | readonly GroupLabel[], options?: TukeyHSDOptions): TukeyHSDResult",

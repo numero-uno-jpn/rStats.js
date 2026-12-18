@@ -122,18 +122,17 @@
                 }
               }
             ],
+            "description": "See {@link PairwisePropTestOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly number[], n: readonly number[], options?: PairwisePropTestOptions): PairwiseResult",
