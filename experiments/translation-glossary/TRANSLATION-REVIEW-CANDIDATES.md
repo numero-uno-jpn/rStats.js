@@ -1,0 +1,66 @@
+# Translation review candidates
+
+## Scope and status
+
+This document records context-based translation risks found while reviewing the glossary. It does **not** change the current locale dictionaries or the exact values transcribed in `docs/translation-glossary.json`.
+
+All current translations remain `transcribed-not-independently-reviewed`. The candidate wording below is provisional and requires review by speakers with statistical-domain knowledge. No locale is a pivot: each language must be assessed directly against the English source concept and the same implementation context.
+
+## High-confidence semantic mismatches
+
+### Spectral phase — `spectralPhase`
+
+**Context:** `src/timeseries/spectrum.ts` returns `phase` as the phase angle of the cross-periodogram quantity; the implementation computes it with `atan2(im, re)`. This is an angular phase, not a stage or step.
+
+| Locale | Current value | Candidate direction |
+|---|---|---|
+| ja | 段階 | 位相 |
+| zhHans | 阶段 | 相位 |
+| ko | 단계 | 위상 |
+| fr | phase | Existing cognate appears semantically appropriate |
+| de | Phase | Existing cognate appears semantically appropriate |
+| es | fase | Existing cognate appears semantically appropriate |
+| ptBR | fase | Existing cognate appears semantically appropriate |
+
+The Japanese, Chinese, and Korean values currently denote a stage/phase in the sense of a step or stage. The mathematical spectral context requires the angular meaning. This is a high-priority candidate correction, but the runtime dictionaries remain untouched.
+
+### Upper one-sided binomial confidence limit — `binomCIUpperSided`
+
+**Context:** `src/htest/binomCI.ts` defines the `right` side as the upper one-sided confidence limit, with the interval beginning at zero. It is not a spatial right direction or a direction of effect.
+
+All seven non-English dictionaries currently translate `right` as the literal right-hand direction (ja 「右」, fr `droite`, de `rechts`, es `derecha`, zh 「右」, ko `오른쪽`, pt `direita`). These values may be misunderstood when displayed as the `sides` field of a proportion confidence-interval result.
+
+Candidate semantic target: “upper” / “upper one-sided limit”, not “right”. Possible short forms for review include ja 「上側」, fr `supérieure`, de `obere`, es `superior`, zh 「上侧」, ko 「상측」, and pt `superior`. The best standalone value depends on the output label and should be checked by native-speaking statistical reviewers.
+
+### Network-meta-analysis treatment effect — `treatmentEffectTE`
+
+**Context:** `src/meta/netmeta.ts` uses `TE` for a direct contrast between `treat1` and `treat2`; the scale may be a log odds ratio, log risk ratio, risk difference, or mean difference. It is not necessarily standardized.
+
+Current ja 「効果量」, zh 「效应量」, and ko 「효과 크기」 can be read as a generic or standardized effect size. Candidate semantic targets are Japanese 「治療効果」 or 「介入効果」, Chinese 「治疗效应」 or 「干预效应」, and Korean 「치료 효과」 or 「중재 효과」. The treatment/intervention wording must be coordinated with the network-meta-analysis API terminology; see `NETWORK-META-TERMINOLOGY-AUDIT.md`.
+
+## Context-sensitive labels that need a fuller display phrase
+
+### BlandAltmanLeh interval method — `blandAltmanPackageInterval`
+
+The source option `package` selects the BlandAltmanLeh-style approximation for limits-of-agreement intervals. All seven non-English values literally mean “package”. A method name such as “BlandAltmanLeh approximation” would communicate the actual choice more clearly than a bare translation of “package”. This is a legacy option key; do not rename it in this glossary branch.
+
+### Complete linkage — `completeLinkage`
+
+The source key `complete` is the complete-linkage hierarchical clustering method. The current translations are short adjectives (ja 「完全」, fr `complet`, de `vollständig`, es `completo`, zh 「完整」, ko 「완전」, pt `completo`). In a method selector/result field, a full method name may be clearer (for example, Japanese 「完全連結法」). Each locale should use its established clustering terminology rather than literal adjective matching.
+
+### Time-series remainder — `remainderComponent`
+
+The result component is the part remaining after trend and seasonal components are removed in a time-series decomposition. Current Japanese 「残り」 and Korean 「나머지」 are literal “remainder” words and may be too informal for a named decomposition component. Candidates for review include Japanese 「残差成分」 and Korean 「잔차 성분」. French, German, Spanish, Chinese, and Portuguese should be reviewed against their respective time-series terminology; do not translate through Japanese.
+
+### Time-series trend component — `trendComponent`
+
+The current Japanese 「傾向」 is understandable, but the output is specifically the trend component of a time-series decomposition. Consider whether 「トレンド成分」 is more consistent with Japanese time-series usage. Preserve the distinction from a trend hypothesis/test or a deterministic trend in a stationarity model.
+
+## Review rules
+
+1. Keep the current dictionary value visible in every review record.
+2. Review each locale directly against the English concept and the implementation context; do not use another locale as a translation source.
+3. Distinguish a wrong semantic sense from a merely short or context-dependent label.
+4. Prefer an established statistical term in the target language over a literal word-for-word translation.
+5. If a correction is approved, update the relevant locale dictionary and glossary value together in a separately scoped translation change, with tests and a record of the reviewer/rationale.
+6. Do not change `reviewStatus` until actual independent linguistic/statistical review has occurred.
