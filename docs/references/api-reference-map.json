@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 779,
-    "needsMethodReview": 26,
+    "linked": 788,
+    "needsMethodReview": 17,
     "notStatisticalMethod": 118
   },
   "entries": [
@@ -14439,9 +14439,22 @@
       "area": "regression",
       "spec": "functions/models/psi-bisquare.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "beaton_tukey1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey biweight/bisquare redescending weight in robust polynomial fitting"
+        },
+        {
+          "id": "huber1981_book",
+          "role": "theoretical-background",
+          "appliesTo": "bisquare psi function, tuning and M-estimation properties"
+        }
+      ],
+      "evidence": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "rstats.models.psi-hampel",
@@ -14449,9 +14462,22 @@
       "area": "regression",
       "spec": "functions/models/psi-hampel.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hampel1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hampel three-part redescending psi function and influence curve"
+        },
+        {
+          "id": "hampel1986_book",
+          "role": "theoretical-background",
+          "appliesTo": "Hampel psi tuning points and robust M-estimation"
+        }
+      ],
+      "evidence": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "rstats.models.psi-huber",
@@ -14459,9 +14485,22 @@
       "area": "regression",
       "spec": "functions/models/psi-huber.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "huber1964",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Huber clipped score/psi function and its influence curve"
+        },
+        {
+          "id": "huber1981_book",
+          "role": "theoretical-background",
+          "appliesTo": "Huber psi weights and derivatives used in M-estimation"
+        }
+      ],
+      "evidence": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "rstats.models.qvcalc",
@@ -14502,9 +14541,27 @@
       "area": "regression",
       "spec": "functions/models/rlm-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "huber1981_book",
+          "role": "theoretical-background",
+          "appliesTo": "coefficient standard errors and t-style summaries for robust M-estimators"
+        },
+        {
+          "id": "hampel1986_book",
+          "role": "theoretical-background",
+          "appliesTo": "robust covariance and influence-function-based inference"
+        },
+        {
+          "id": "yohai1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "MM-estimator coefficient and scale inference when method = \"MM\""
+        }
+      ],
+      "evidence": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "rstats.models.rlm-vcov",
@@ -14512,9 +14569,27 @@
       "area": "regression",
       "spec": "functions/models/rlm-vcov.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "huber1981_book",
+          "role": "theoretical-background",
+          "appliesTo": "asymptotic covariance of robust M-estimator coefficients"
+        },
+        {
+          "id": "hampel1986_book",
+          "role": "theoretical-background",
+          "appliesTo": "sandwich covariance and influence-function variance"
+        },
+        {
+          "id": "yohai1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "asymptotic covariance for the three-stage MM estimator"
+        }
+      ],
+      "evidence": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "rstats.models.rlm",
@@ -14545,9 +14620,27 @@
       "area": "regression",
       "spec": "functions/models/rq-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "koenker_machado1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "joint inference and tests of coefficient restrictions across conditional quantile functions"
+        },
+        {
+          "id": "koenker2005_book",
+          "role": "theoretical-background",
+          "appliesTo": "Wald inference and nested comparisons for quantile regression"
+        },
+        {
+          "id": "hall_sheather1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "bandwidth selection used in the NID covariance estimate for Wald statistics"
+        }
+      ],
+      "evidence": [
+        "src/models/rq.ts"
+      ]
     },
     {
       "id": "rstats.models.rq-predict-interval",
@@ -14555,9 +14648,22 @@
       "area": "regression",
       "spec": "functions/models/rq-predict-interval.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "koenker2005_book",
+          "role": "theoretical-background",
+          "appliesTo": "confidence intervals for conditional quantile predictions"
+        },
+        {
+          "id": "hall_sheather1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hall–Sheather bandwidth for the NID sandwich covariance used in prediction intervals"
+        }
+      ],
+      "evidence": [
+        "src/models/rq.ts"
+      ]
     },
     {
       "id": "rstats.models.rq-predict",
@@ -14565,9 +14671,22 @@
       "area": "regression",
       "spec": "functions/models/rq-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "koenker_bassett1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "conditional quantile regression estimator and linear prediction from fitted coefficients"
+        },
+        {
+          "id": "koenker2005_book",
+          "role": "theoretical-background",
+          "appliesTo": "prediction from estimated conditional quantile functions"
+        }
+      ],
+      "evidence": [
+        "src/models/rq.ts"
+      ]
     },
     {
       "id": "rstats.models.rq-summary",
@@ -14575,9 +14694,42 @@
       "area": "regression",
       "spec": "functions/models/rq-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "koenker_bassett1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "regression quantile estimator"
+        },
+        {
+          "id": "portnoy_koenker1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "primal-dual interior-point computation for regression quantiles"
+        },
+        {
+          "id": "koenker2005_book",
+          "role": "theoretical-background",
+          "appliesTo": "rank and NID standard errors, covariance and coefficient inference"
+        },
+        {
+          "id": "hall_sheather1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hall–Sheather bandwidth for the NID sandwich covariance"
+        },
+        {
+          "id": "koenker_machado1999",
+          "role": "theoretical-background",
+          "appliesTo": "goodness-of-fit and joint inference processes"
+        },
+        {
+          "id": "gutenbrunner1993",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "regression rank-score inference underlying rank-based intervals"
+        }
+      ],
+      "evidence": [
+        "src/models/rq.ts"
+      ]
     },
     {
       "id": "rstats.models.rq",
