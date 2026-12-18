@@ -393,3 +393,12 @@ A source-grounded review of `src/htest/rocTest.ts` and `src/htest/rocVenkatraman
 - **Unpaired Venkatraman test:** compares the full curves using the area between their misclassification-rate curves. Permutations jitter ranks and separately pool/shuffle controls and cases across the two independent samples while preserving group sizes; the p-value is again the exceedance share.
 
 Both Venkatraman variants are two-sided only and do not support partial AUC. The glossary now distinguishes tests of the whole ROC curve from tests of AUC differences and records the paired/unpaired permutation schemes. No locale values or runtime source changed.
+
+
+## Exact conditional Cochran–Mantel–Haenszel test
+
+The glossary's exact conditional stratified-independence entry was previously described only as an exact test for stratified 2 × 2 tables. `src/htest/mantelhaenTest.ts` and `src/htest/core/mantelhaen.ts` define a more specific conditional distribution.
+
+For 2 × 2 × K tables, the exact procedure conditions on all row and column margins in every stratum. The sum S of the (1, 1) cells has a distribution formed by convolving the stratum-specific noncentral hypergeometric distributions, with the common odds ratio as the noncentrality parameter. Under the null this parameter is 1. One-sided p-values are conditional tails; the two-sided p-value sums null probabilities of S values no more likely than the observed value (relative slack 1e-7). The estimate is the conditional MLE of the common odds ratio, and the interval limits are noncentralities at which a one-sided tail reaches alpha.
+
+The exact option requires integer counts and applies only to 2 × 2 × K tables; it is ignored for other dimensions. The default asymptotic 2 × 2 × K statistic and the generalized I × J × K statistic are separate procedures. The glossary definitions and contexts now record these distinctions.
