@@ -1,0 +1,147 @@
+==== 109 (tol 1e-4) 
+initial  value 0.002999 
+final  value 0.001940 
+converged
+isoMDS stress 0.0019401678635110552 
+initial  value 0.002999 
+iter   2 value 0.001940
+iter   3 value 0.000616
+iter   4 value 0.000431
+iter   5 value 0.000261
+iter   6 value 0.000142
+iter   7 value 0.000014
+iter   8 value 0.000000
+iter   8 value 0.000000
+iter   8 value 0.000000
+final  value 0.000000 
+converged
+optim value 2.679290550555204e-14 counts 44 8 convergence 0 
+==== 113 (tol 1e-10) 
+initial  value 0.266052 
+iter   5 value 0.207730
+iter  10 value 0.189383
+iter  15 value 0.167689
+iter  20 value 0.134872
+iter  25 value 0.093450
+iter  30 value 0.060590
+iter  35 value 0.033371
+iter  40 value 0.012763
+final  value 0.006269 
+converged
+isoMDS stress 0.0062692778072788238 
+initial  value 0.266052 
+iter   2 value 0.263007
+iter   3 value 0.219298
+iter   4 value 0.210556
+iter   5 value 0.207730
+iter   6 value 0.206967
+iter   7 value 0.200425
+iter   8 value 0.195159
+iter   9 value 0.190838
+iter  10 value 0.189383
+iter  11 value 0.187568
+iter  12 value 0.184572
+iter  13 value 0.178861
+iter  14 value 0.172293
+iter  15 value 0.167689
+iter  16 value 0.165416
+iter  17 value 0.160539
+iter  18 value 0.154046
+iter  19 value 0.140797
+iter  20 value 0.134872
+iter  21 value 0.129376
+iter  22 value 0.126411
+iter  23 value 0.116056
+iter  24 value 0.102929
+iter  25 value 0.093450
+iter  26 value 0.090342
+iter  27 value 0.084487
+iter  28 value 0.080081
+iter  29 value 0.067805
+iter  30 value 0.060590
+iter  31 value 0.054220
+iter  32 value 0.047692
+iter  33 value 0.044403
+iter  34 value 0.040510
+iter  35 value 0.033371
+iter  36 value 0.030548
+iter  37 value 0.021570
+iter  38 value 0.020064
+iter  39 value 0.017866
+iter  40 value 0.012763
+iter  41 value 0.010419
+iter  42 value 0.008339
+iter  43 value 0.006891
+iter  44 value 0.005575
+iter  45 value 0.003812
+iter  46 value 0.003365
+iter  47 value 0.002819
+iter  48 value 0.002188
+iter  49 value 0.001903
+iter  50 value 0.001698
+final  value 0.001698 
+stopped after 50 iterations
+optim value 0.0016975302666290193 counts 64 50 convergence 1 
+==== 129 (tol 1e-10) 
+initial  value 0.175853 
+iter   5 value 0.095399
+iter  10 value 0.055773
+iter  15 value 0.053775
+iter  20 value 0.046989
+iter  25 value 0.015024
+final  value 0.005784 
+converged
+isoMDS stress 0.0057840785073752839 
+initial  value 0.175853 
+iter   2 value 0.118378
+iter   3 value 0.106315
+iter   4 value 0.099983
+iter   5 value 0.095399
+iter   6 value 0.091747
+iter   7 value 0.088244
+iter   8 value 0.079674
+iter   9 value 0.064745
+iter  10 value 0.055773
+iter  11 value 0.055042
+iter  12 value 0.054181
+iter  13 value 0.053812
+iter  14 value 0.053778
+iter  15 value 0.053775
+iter  16 value 0.053771
+iter  17 value 0.053770
+iter  18 value 0.053770
+iter  19 value 0.053770
+iter  20 value 0.046989
+iter  21 value 0.046577
+iter  22 value 0.028944
+iter  23 value 0.025403
+iter  24 value 0.018851
+iter  25 value 0.015179
+iter  26 value 0.012833
+iter  27 value 0.009613
+iter  28 value 0.007569
+iter  29 value 0.007534
+iter  30 value 0.007330
+iter  31 value 0.005447
+iter  32 value 0.004191
+iter  33 value 0.003546
+iter  34 value 0.002927
+iter  35 value 0.002663
+iter  36 value 0.002137
+iter  37 value 0.001528
+iter  38 value 0.001279
+iter  39 value 0.001102
+iter  40 value 0.001002
+iter  41 value 0.000859
+iter  42 value 0.000776
+iter  43 value 0.000628
+iter  44 value 0.000464
+iter  45 value 0.000421
+iter  46 value 0.000332
+iter  47 value 0.000161
+iter  48 value 0.000127
+iter  49 value 0.000104
+iter  50 value 0.000097
+final  value 0.000097 
+stopped after 50 iterations
+optim value 9.6850740175421615e-05 counts 451 50 convergence 1 

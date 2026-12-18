@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 import { chol, density, metagen, metareg, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
-import { mjca } from "../src/entries/multivariate.js";
+import { dist, isoMDS, mjca } from "../src/entries/multivariate.js";
 import { powerRocTest, rmaGlmm, rmaMv, seSpPPVNPV, timeROC } from "../src/entries/tests.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
@@ -257,5 +257,30 @@ describe("SeSpPPVNPV's warnings with iid at a time before every observed time (U
     expect(warns([2, 4])).toBe(0); // after the cause-2 event, no case yet (R: none)
     expect(warns([1.5, 4], [1, 0, 1, 0, 1, 1, 0, 1])).toBe(0); // at the first observed time (R: none)
     expect(warns([4])).toBe(2); // a single time (R adds 0)
+  });
+});
+
+describe("isoMDS is optim's BFGS with reltol = tol and abstol 0.01 (UNRESOLVED-mv-1, D0709)", () => {
+  // fuzz1351-multivariate-mds case 146 (rows on an offset near 95.367, one missing coordinate), tol 1e-4
+  const x = [[95.367441016197205, 95.367443176269532, 95.36743863964081], [95.367441016197205, 95.36744456005097, 95.367440576553349],
+    [95.367441016197205, 95.367445730209354, 95.367444793701168], [95.367441016197205, 95.367444926261896, 95.367435238838198],
+    [95.367441016197205, 95.36743709278106, 95.367436392784114], [95.367441016197205, 95.36744232082367, 95.36744396209717],
+    [NaN, 95.367443151473992, 95.36744126605987], [95.367441016197205, 95.367440702438358, 95.36744204330445],
+    [95.367441016197205, 95.367441199302675, 95.367447246551507], [95.367441016197205, 95.367442156791682, 95.367441644668574],
+    [95.367441016197205, 95.367441757202144, 95.367440022468571], [95.367441016197205, 95.367443045616156, 95.367442962646479]];
+  it("goes on where R goes on: R's stress and printed trace (it stopped at 3.2603 after 11 iterations)", () => {
+    const f = isoMDS(dist(x), { k: 2, tol: 1e-4 });
+    expect(Math.abs(f.stress / 3.2154594454090275 - 1)).toBeLessThan(1e-12);
+    // R: iter 5 3.319109, 10 3.283128, 15 3.250902, 20 3.237529, 20 3.237207, final 3.215459 converged
+    expect(f.trace.map((t) => [t.iteration, Number(t.stress.toFixed(6))])).toEqual([[0, 4.521179], [5, 3.319109], [10, 3.283128], [15, 3.250902], [20, 3.237529], [20, 3.237207], [24, 3.215459]]);
+    expect(f.trace.at(-1)!.converged).toBe(true);
+  });
+  it("stops where the stress falls below 0.01 per cent, as R (abstol; it went on to 0 before)", () => {
+    // fuzz1351-multivariate-mds case 109 (a constant column, an outlier): R 0.0019401678635110552 after one step
+    const v = [7.578, 6.617, 8.127, 7.578, 10.971, 13.303, 7.578, 9.479, 14.414, 7.578, 9.79, 8.466, 7.578, 6.247, 12.571, 7.578, 7.492, 7.821,
+      107.578, 387.12492, 409.02067, 7.578, 7.05, 4.404, 7.578, 9.274, 7.842, 7.578, 6.308, 11.773, 7.578, 4.964, 7.991, 7.578, 12.533, 7.714];
+    const f = isoMDS(dist(Array.from({ length: 12 }, (_, i) => v.slice(3 * i, 3 * i + 3))), { k: 2, tol: 1e-4 });
+    expect(Math.abs(f.stress / 0.0019401678635110552 - 1)).toBeLessThan(1e-9);
+    expect(f.trace.at(-1)).toMatchObject({ iteration: 1, converged: true });
   });
 });

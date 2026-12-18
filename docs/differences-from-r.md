@@ -20,12 +20,12 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (131)
-- [Where R fails and rStats.js returns a value](#r-fails) (405)
+- [Where R fails and rStats.js returns a value](#r-fails) (404)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
 - [Deliberate differences](#design-choice) (640)
-- [Behaviour matched to R](#matched) (60)
+- [Behaviour matched to R](#matched) (61)
 - [Not supported](#unsupported) (34)
-- [Notes](#note) (32)
+- [Notes](#note) (33)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -767,7 +767,6 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0709 | 1.11.0 | `isoMDS` | `isoMDS` follows R's iterates, but where R stops away from a minimum rStats.js goes on: on a 3 × 3 grid with tied dissimilarities and on a small one-dimensional example R stops at a stress of 0.0038 and 0.0048 (percent) where rStats.js reaches 0, a perfect monotone fit; on `eurodist` run to a tight tolerance R stops at 5.883548 in a flat valley where rStats.js reaches 5.883535. The configurations then differ from R's. When a configuration distance is 0 (for example a one-dimensional start with two equal values), the gradient is undefined and `isoMDS` returns the start without moving, as R does. | R: base R |
 | D1200 | 1.35.1 | kmeans at 1e300 or 1e-300 | (`kmeans`, 1.35.1): R's squared distances overflow to Inf or underflow to 0, so its clusters empty ("empty cluster: try a better set of initial centers", an error with Hartigan-Wong), its centres are NaN and its sums Inf or NaN; rStats.js's distances keep their scale (as D0684). | R: base R |
 | D1201 | 1.35.1 | cmdscale and the scalings at 1e300 or 1e-300, and configurations of fewer dimensions than k | (`cmdscale`, `isoMDS`, `sammon`; 1.35.1): R's squared distances overflow ("infinite or missing values in 'x'") or underflow to 0 (every eigenvalue 0, "only 0 of the first 2 eigenvalues are > 0"), where rStats.js keeps their scale (as D0684, D0692). Where the configuration has fewer dimensions than k, the next eigenvalue is a rounding of 0 of either sign, so R may keep one column where rStats.js keeps a second of about 1e-14, or the reverse; the eigenvalues, the goodness of fit and the other columns agree. | R: base R |
 | D1203 | 1.35.1 | varimax and promax of loadings of 1e-300 or 1e294 | (`varimax`, `promax`; 1.35.1): R's row lengths, cubes or powers underflow or overflow, and it stops ("infinite or missing values in 'x'", "NA/NaN/Inf in 'x'"), returns NaN loadings or leaves them unrotated; rStats.js rotates them as the same loadings scaled by a power of 2. | R: base R |
@@ -2215,6 +2214,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D1438 |  | naiveBayes's default for missing values | (`naiveBayes`, 1.43.0): without `naAction`, as e1071's default `na.pass`, each variable's table uses the values present in it (a row with a missing x still counts in the class prior and in the other variables); `naAction: "omit"` or `"exclude"` leaves out the incomplete rows first, `"fail"` stops. The user's decision of 2026-12-11 (Choice 5 of oracle/naaction-behaviour.md). experiments/fuzz1351-na-model.R (1.43.0). | R: e1071 |
+| D0709 | 1.11.0 | `isoMDS` | `isoMDS` is MASS's optimizer (from 1.47.0): optim's BFGS with `reltol` = `tol` and `abstol` 0.01 on Kruskal's stress, the disparities by monotone regression in the order of the dissimilarities and the gradient with them held fixed (R's printed trace is that of `optim(method = "BFGS")` on that stress, line by line). A stress of 0.01 (per cent) counts as a perfect fit: R stops one or two steps after the stress falls below it (a 3 × 3 grid with tied dissimilarities at 0.0038, a small one-dimensional example at 0.0048), and so does rStats.js (which went on to 0 before 1.47.0, and to 5.883535 where R stops at 5.883548 on `eurodist` with a tight tolerance). When a configuration distance is 0 (for example a one-dimensional start with two equal values), the gradient is undefined and `isoMDS` returns the start without moving, as R does. experiments/w147/w3/34-isomds-bfgs.R, 34d-isomds-abstol.R. | R: MASS |
 | D1401 | 1.38.0 | k-means whose quick-transfer stage does not settle | (`kmeans`, `classIntervals`, 1.38.0): where points are extremely close (1e-14 of their size apart), rounding moves a point back and forth. R stops the whole fit after 50 n steps of the stage with ifault 4 and the warning "Quick-TRANSfer stage steps exceeded maximum (= 50 n)", and so does rStats.js; where in the cycle it stops depends on the last bits, so the clusters (and in classInt's bclust the random state after) can differ. | R: classInt |
 
 <a id="matched-time-series"></a>
@@ -2547,6 +2547,7 @@ Background, not a difference by itself.
 | D1204 | 1.35.1 | varimax of loadings whose rows all point within 1e-4 radians of one direction | (`varimax`, 1.35.1): the criterion is flat to rounding (its terms cancel), so the rotation is not determined and R's and rStats.js's iterations end at different rotations. | R: base R |
 | D1207 | 1.35.1 | Directions that the data do not determine | (`prcomp`, `cancor`, `ca`, `mjca`; 1.35.1): coordinates of nearly equal or zero singular values, tables on an offset of 1e8 (departures from independence of 1e-8 of the counts), a canonical correlation of 0 to rounding or two equal ones: rStats.js agrees with R within the perturbation bound of each dimension (1e-8 or 1e-14 times the first singular value over the gap of its own), and where a direction is not determined at all (any rotation within a pair) the coefficients differ. | Linear algebra; R: ca |
 | D1210 | 1.35.1 | lda with no more within-group degrees of freedom than variables | (`lda`, also with CV; 1.35.1): the within-group covariance is singular or nearly so, and R's fits (its collinearity warning, NaN posteriors of CV) and rStats.js's ("appear to be constant within groups") differ. | R: base R |
+| D1535 | 1.47.0 | isoMDS where its path depends on rounding | (`isoMDS`; 1.47.0): on some data (points near an offset of 1e8 with an outlier, tied dissimilarities, p = 0.5) the BFGS path of isoMDS turns on the last bits of the stress's arithmetic: R's isoMDS and R's `optim(method = "BFGS")` on the same stress written in R, from the same start, part after 15 to 25 iterations (0.4095 and 0.5784 after 50 iterations for case 176 of the random-input comparisons; 0.00578 and 0.00687 for case 129), and rStats.js's result moves as much when its start is perturbed by a factor 1 + 2^−50 (0.317 and 0.709 for case 176). The values there are rounding noise in R and rStats.js alike. experiments/w147/w3/34b-isomds-p.R, 34c-isomds-early.R, 34d-isomds-abstol.R. | R: MASS |
 
 <a id="note-time-series"></a>
 

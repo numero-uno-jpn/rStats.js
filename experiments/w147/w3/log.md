@@ -497,3 +497,27 @@ From da53e8f5b.
   zeros fitted ever closer, the profile level at 0, so infinite as D1500's flat profiles; the test changed. D1500's
   text extended; 1875 falls under its KNOWN now.
 - Tests: glmConfint.test (the inverse Gaussian profile, the poisson case); the 16 glmConfint test files pass.
+
+## mv-1: isoMDS is optim's BFGS (and D0709's early stops)
+
+- Cases left with the KNOWN off: 146 (tol 1e-4: rStats.js 3.2603 after 11 iterations, R 3.2155) and 176 (p 0.5, tol
+  1e-10, maxit 50: 0.947, R 0.410).
+- 34-isomds-bfgs.R: MASS's isoMDS's printed trace (case 146, the same data rescaled, eurodist) is, line by line,
+  optim(method = "BFGS", reltol = tol, maxit) on an R stress (the disparities by isoreg in the order of the
+  dissimilarities, the gradient with them held fixed) from cmdscale's start; the final values agree to 1e-15. So
+  isoMDS now calls rStats.js's own variableMetric (optim's BFGS, exported internally with a report callback for the
+  trace; the scaled-objective type widened to f and g) on its stress and gradient, in place of its own BFGS loop with
+  the quirks found before (all of them vmmin's: the reset and extra steepest-descent step, maxit counting gradients,
+  the "iter" lines repeated at a stall). A zero configuration distance gives a NaN gradient (R does not move there).
+  146 then R's (3.2154594454090244 for ...275, the trace line by line).
+- 34c-isomds-early.R (cases 109, 113, 129, under D0709: rStats.js below R's stress): R's optim on the R stress goes on
+  as rStats.js (0, 0.0017, 1e-4) where isoMDS stops "converged" at 0.00194, 0.00627, 0.00578. 34d: optim with abstol
+  0.01 stops as isoMDS (109 exactly, 113 to 1.7e-8): a stress of 0.01 per cent counts as a perfect fit. ABSTOL 0.01
+  in isoMDS: 109 R's; the isoMDS.test fixtures grid_ties, small_k1 and tight eurodist (D0709's examples) now agree in
+  full (points and trace), so the test compares them as the others. D0709 rewritten (matched).
+- Left (rounding): 113 (1.5e-8 in the stress at 0.006), 129 and 176: R's isoMDS and R's optim on the same stress part
+  after 25 and 15 iterations (0.00578 / 0.00687; 0.4095 / 0.5784), and c48-mds-sens.mts: rStats.js's start times
+  1 + 2^-50 moves its result as much (129: 0.0058 to 0.0076; 176: 0.317 to 0.709). D1535 (note); the KNOWN checks
+  that sensitivity.
+- Tests: unresolved147 (146's stress and trace; 109's stop); isoMDS.test (the three fixtures in full); the 8 isoMDS
+  and the optim test files pass.

@@ -21,12 +21,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (131)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (405)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
 - [意図的な違い](#design-choice) (640)
-- [R に合わせた挙動](#matched) (60)
+- [R に合わせた挙動](#matched) (61)
 - [対応していないもの](#unsupported) (34)
-- [補足](#note) (32)
+- [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -768,7 +768,6 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0709 | 1.11.0 | `isoMDS` | `isoMDS` は R と同じ反復をたどりますが、R が最小でない所で止まる場合は先へ進みます。同点の非類似度がある 3 × 3 の格子と小さな 1 次元の例では、R は stress 0.0038 と 0.0048 (百分率) で止まり、rStats.js は 0 (完全に単調な当てはめ) に着きます。`eurodist` を厳しい許容で回すと、R は平らな谷の途中の 5.883548 で止まり、rStats.js は 5.883535 に着きます。このとき配置はR と違います。配置の距離が 0 のとき (例えば同じ値が 2 つある 1 次元の初期値) は勾配が定まらないので、R と同じく動かずに初期値を返します。 | R: R 本体 |
 | D1200 | 1.35.1 | 1e300 または 1e-300 での kmeans | (`kmeans`, 1.35.1): R の平方距離は Inf にオーバーフローするか 0 にアンダーフローするので、クラスターが空になり ("empty cluster: try a better set of initial centers"、Hartigan-Wong ではエラー)、中心は NaN、和は Inf または NaN になります。rStats.js の距離は尺度を保ちます (D0684 と同じ)。 | R: R 本体 |
 | D1201 | 1.35.1 | 1e300 または 1e-300 での cmdscale と各種のスケーリング、および k より次元の少ない配置 | (`cmdscale`、`isoMDS`、`sammon`; 1.35.1): R の平方距離はオーバーフローする ("infinite or missing values in 'x'") か 0 にアンダーフローします (すべての固有値が 0、"only 0 of the first 2 eigenvalues are > 0")。rStats.js は尺度を保ちます (D0684、D0692 と同じ)。配置が k より少ない次元しか持たないとき、次の固有値はどちらの符号にもなりうる 0 の丸めなので、R が 1 列を残すところで rStats.js が約 1e-14 の 2 列目を残す、またはその逆になることがあります。固有値、適合度、ほかの列は一致します。 | R: R 本体 |
 | D1203 | 1.35.1 | 負荷量が 1e-300 または 1e294 のときの varimax と promax | (`varimax`、`promax`; 1.35.1): R の行の長さ、3 乗、べきがアンダーフローまたはオーバーフローし、停止する ("infinite or missing values in 'x'"、"NA/NaN/Inf in 'x'")、NaN の負荷量を返す、または回転しないままにします。rStats.js は同じ負荷量を 2 のべきでスケーリングしたものとして回転します。 | R: R 本体 |
@@ -2216,6 +2215,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1438 |  | naiveBayes の欠測の既定 | (`naiveBayes`、1.43.0): `naAction` を指定しないと、e1071 の既定 `na.pass` と同じく、変数ごとの表はその変数にある値で作ります (x が欠測の行もクラスの事前確率と他の変数には数える)。`naAction: "omit"` や `"exclude"` は先に欠けた行を除き、`"fail"` は止まります。ユーザーの決定 (2026-12-11、oracle/naaction-behaviour.md の Choice 5)。experiments/fuzz1351-na-model.R (1.43.0)。 | R: e1071 |
+| D0709 | 1.11.0 | `isoMDS` | `isoMDS` は MASS の最適化と同じです (1.47.0 から)。Kruskal の stress に対する `reltol` = `tol`、`abstol` 0.01 の optim の BFGS で、不一致度は非類似度の順の単調回帰、勾配はそれを固定して求めます (R が表示する経過は、その stress に対する `optim(method = "BFGS")` のものと 1 行ずつ同じです)。stress 0.01 (百分率) は完全な当てはめとみなされ、R は stress がそれを下回ってから 1〜2 歩で止まります (同点の非類似度がある 3 × 3 の格子では 0.0038、小さな 1 次元の例では 0.0048)。rStats.js も同じ所で止まります (1.47.0 より前は 0 まで進み、`eurodist` を厳しい許容で回すと R が 5.883548 で止まる所を 5.883535 まで進みました)。配置の距離が 0 のとき (例えば同じ値が 2 つある 1 次元の初期値) は勾配が定まらないので、R と同じく動かずに初期値を返します。experiments/w147/w3/34-isomds-bfgs.R、34d-isomds-abstol.R。 | R: MASS |
 | D1401 | 1.38.0 | quick-transfer の段が落ち着かない k-means | (`kmeans`、`classIntervals`、1.38.0): 点が非常に近い (大きさの 1e-14 しか離れていない)と、丸めで点が行ったり来たりします。R はその段の 50 n 歩で全体を打ち切り、ifault 4 と警告 "Quick-TRANSfer stage steps exceeded maximum (= 50 n)" を返します。rStats.js も同じです。ただ、どこで止まるかは最後のビットで決まるので、クラスター (classInt のbclust では後の乱数の状態も) が違うことがあります。 | R: classInt |
 
 <a id="matched-time-series"></a>
@@ -2548,6 +2548,7 @@ rStats.js にない R の機能。
 | D1204 | 1.35.1 | すべての行が 1e-4 ラジアン以内で 1 つの方向を向く負荷量の varimax | (`varimax`, 1.35.1): 基準は丸めの範囲で平坦で (項が打ち消し合う)、回転が定まらず、R と rStats.js の反復は別の回転で終わります。 | R: R 本体 |
 | D1207 | 1.35.1 | データで定まらない方向 | (`prcomp`、`cancor`、`ca`、`mjca`; 1.35.1): ほぼ等しいまたは 0 の特異値の座標、1e8 のオフセットがある表 (度数の 1e-8 の独立からのずれ)、丸めで 0 の正準相関、または等しい 2 つの正準相関: rStats.js は各次元の摂動の上界 (自身のギャップに対する最初の特異値の 1e-8 倍または 1e-14 倍) の範囲で R と一致し、方向がまったく定まらない (ある対の中の任意の回転) ときは係数が異なります。 | 線形代数; R: ca |
 | D1210 | 1.35.1 | 群内の自由度が変数の数以下の lda | (`lda`、CV も含む; 1.35.1): 群内共分散が特異またはほぼ特異で、R の当てはめ (その共線性の警告、CV の NaN の事後確率) と rStats.js の ("appear to be constant within groups") は異なります。 | R: R 本体 |
+| D1535 | 1.47.0 | 経路が丸めで決まる isoMDS | (`isoMDS`; 1.47.0): データによっては (1e8 のずれの近くの点と外れ値、同点の非類似度、p = 0.5)、isoMDS の BFGS の経路が stress の計算の最後の桁で変わります。同じ初期値から R の isoMDS と、同じ stress を R で書いた `optim(method = "BFGS")` は 15〜25 回の反復の後に分かれ (乱数入力の照合の case 176 で 50 回後に 0.4095 と 0.5784、case 129 で 0.00578 と 0.00687)、rStats.js の結果も初期値を 1 + 2^−50 倍するとそれと同じほど動きます (case 176 で 0.317 と 0.709)。そこでの値は R でも rStats.js でも丸めの雑音です。experiments/w147/w3/34b-isomds-p.R、34c-isomds-early.R、34d-isomds-abstol.R。 | R: MASS |
 
 <a id="note-time-series"></a>
 

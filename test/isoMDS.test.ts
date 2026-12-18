@@ -25,14 +25,13 @@ function centerPoints(points:number[][]):number[][] {
   const means=Array.from({length:dim},(_,j)=>points.reduce((s,row)=>s+row[j]!,0)/points.length);
   return points.map(row=>row.map((v,j)=>v-means[j]!));
 }
-// choices 14 (Claude, 2026-11-24): cases where R stops away from a minimum or the minimum is not unique. rStats.js
-// follows R's iterates there too (experiments/isomds111-diverge-more: grid_ties and small_k1 agree with R for 21 and 11
-// iterates), but R then stops: grid_ties at 0.00383 and small_k1 at 0.00476 where rStats.js reaches 0 (a perfect
-// monotone fit), eurodist (tight) at 5.883548 in a flat valley where rStats.js reaches 5.883535, and grid_ties_default
-// is a perfect fit for R and rStats.js alike, whose configuration is not unique. Only the stress is compared: at most
-// R's (relative 1e-9), or within 1e-6 absolute of R's when R's is below 1e-6; the points are not
-const R_NOT_AT_A_UNIQUE_MINIMUM = new Set(["isomds_grid_ties", "isomds_tight_grid_ties", "isomds_small_k1",
-  "isomds_tight_small_k1", "isomds_tight_eurodist", "isomds_grid_ties_default"]);
+// choices 14 (Claude, 2026-11-24): cases where R stops away from a minimum or the minimum is not unique. From 1.47.0
+// (W3, UNRESOLVED-mv-1) isoMDS is R's optimizer, optim's BFGS with reltol = tol and abstol 0.01, and stops where R
+// stops: grid_ties at 0.00383, small_k1 at 0.00476 and eurodist (tight) at 5.883548 are compared in full (points,
+// trace) as the others. grid_ties_default is a perfect fit for R and rStats.js alike, whose configuration is not
+// unique: only its stress is compared, at most R's (relative 1e-9), or within 1e-6 absolute of R's when R's is below
+// 1e-6; the points are not
+const R_NOT_AT_A_UNIQUE_MINIMUM = new Set(["isomds_grid_ties_default"]);
 function compare(key: string, actual: IsoMDSResult): void {
   comparedFixtures.add(key);
   const expected = fixture[key]?.value;

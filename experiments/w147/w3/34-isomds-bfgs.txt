@@ -1,0 +1,73 @@
+==== 146 (tol 1e-4) 
+initial  value 4.521179 
+iter   5 value 3.319109
+iter  10 value 3.283128
+iter  15 value 3.250902
+iter  20 value 3.237529
+iter  20 value 3.237207
+final  value 3.215459 
+converged
+isoMDS stress 3.2154594454090275 
+-- optim BFGS reltol 1e-04 
+initial  value 4.521179 
+iter   5 value 3.319109
+iter  10 value 3.283128
+iter  15 value 3.250902
+iter  20 value 3.237529
+iter  20 value 3.237207
+final  value 3.215459 
+converged
+optim value 3.21545944540902 counts 573 24 convergence 0 
+-- optim BFGS reltol 1e-06 
+initial  value 4.521179 
+iter   5 value 3.319109
+iter  10 value 3.283128
+iter  15 value 3.261751
+iter  20 value 3.254171
+iter  20 value 3.254169
+iter  25 value 3.221150
+iter  30 value 3.220654
+iter  35 value 3.216089
+iter  40 value 3.215935
+iter  40 value 3.215934
+final  value 3.215376 
+converged
+optim value 3.2153756624459824 counts 905 43 convergence 0 
+==== 146 times 2^20 less its mean 
+initial  value 4.521179 
+iter   5 value 3.277339
+iter  10 value 3.226676
+final  value 3.215592 
+converged
+isoMDS stress 3.2155915431497046 
+-- optim BFGS reltol 1e-04 
+initial  value 4.521179 
+iter   5 value 3.277339
+iter  10 value 3.226676
+final  value 3.215592 
+converged
+optim value 3.2155915431497055 counts 31 14 convergence 0 
+-- optim BFGS reltol 1e-06 
+initial  value 4.521179 
+iter   5 value 3.277339
+iter  10 value 3.226676
+iter  15 value 3.215639
+iter  20 value 3.215374
+final  value 3.215366 
+converged
+optim value 3.2153659613471932 counts 56 21 convergence 0 
+==== swiss-like plain (eurodist) 
+initial  value 7.505733 
+final  value 7.505688 
+converged
+isoMDS stress 7.5056882604133719 
+-- optim BFGS reltol 0.001 
+initial  value 7.505733 
+final  value 7.505688 
+converged
+optim value 7.5056882604133692 counts 2 1 convergence 0 
+-- optim BFGS reltol 1e-05 
+initial  value 7.505733 
+final  value 7.505688 
+converged
+optim value 7.5056882604133692 counts 2 1 convergence 0 

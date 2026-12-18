@@ -1,0 +1,38 @@
+==== 176 (tol 1e-10, p 0.5) 
+initial  value 14.120276 
+iter   5 value 12.285161
+iter  10 value 11.502133
+iter  15 value 10.353185
+iter  20 value 6.430818
+iter  25 value 6.146420
+iter  30 value 2.942560
+iter  35 value 1.161244
+iter  40 value 0.814792
+iter  45 value 0.638917
+iter  50 value 0.409547
+final  value 0.409547 
+stopped after 50 iterations
+isoMDS stress 0.40954683240385881 
+initial  value 14.120276 
+iter   5 value 12.285161
+iter  10 value 11.502133
+iter  15 value 10.353185
+iter  20 value 6.147001
+iter  25 value 5.735255
+iter  30 value 3.846449
+iter  35 value 1.640308
+iter  40 value 1.274882
+iter  45 value 0.841645
+iter  50 value 0.578369
+final  value 0.578369 
+stopped after 50 iterations
+optim value 0.57836860885107333 counts 414 50 convergence 1 
+==== eurodist p 0.5 
+initial  value 16.324489 
+final  value 16.324330 
+converged
+isoMDS stress 16.324329608568235 
+initial  value 16.324489 
+final  value 16.324330 
+converged
+optim value 16.324329608568235 counts 2 1 convergence 0 
