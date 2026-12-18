@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 463,
-    "withDOI": 359,
-    "withPMID": 57,
+    "records": 466,
+    "withDOI": 362,
+    "withPMID": 60,
     "withISBN": 49,
-    "withJapaneseNotes": 463,
-    "linkedToApi": 335
+    "withJapaneseNotes": 466,
+    "linkedToApi": 339
   },
   "records": [
     {
@@ -3140,9 +3140,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Bland-Altman プロットと一致限界 (limits of agreement) を提唱した原著論文。</p>\n<p>測定法の比較に相関係数を使うことの誤りを指摘した。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "blandAltman"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/blandAltman.ts"
+      ]
     },
     {
       "id": "bland1999",
@@ -17643,6 +17649,137 @@
       ],
       "sourceFiles": [
         "src/descriptive/qcc.ts"
+      ]
+    },
+    {
+      "id": "hanley_mcneil1982",
+      "citationKey": "hanley_mcneil1982",
+      "type": "article",
+      "title": "The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve",
+      "authors": [
+        "Hanley JA",
+        "McNeil BJ"
+      ],
+      "year": 1982,
+      "publication": {
+        "journal": "Radiology",
+        "volume": 143,
+        "issue": 1,
+        "pages": "29-36"
+      },
+      "identifiers": {
+        "DOI": "10.1148/radiology.143.1.7063747",
+        "PMID": "7063747"
+      },
+      "canonicalDOI": "https://doi.org/10.1148/radiology.143.1.7063747",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/7063747/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1148/radiology.143.1.7063747"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/7063747/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ROC 曲線下面積を、無作為に選んだ陽性例が陰性例より高く順位付けされる確率、すなわち Mann–Whitney 統計量と結び付けて説明し、AUC の標準誤差と検出力を論じる原著。src/htest/roc.ts の AUC 定義の根拠。</p>",
+      "apiFunctions": [
+        "auc",
+        "roc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/roc.ts"
+      ]
+    },
+    {
+      "id": "mcclish1989",
+      "citationKey": "mcclish1989",
+      "type": "article",
+      "title": "Analyzing a Portion of the ROC Curve",
+      "authors": [
+        "McClish DK"
+      ],
+      "year": 1989,
+      "publication": {
+        "journal": "Medical Decision Making",
+        "volume": 9,
+        "issue": 3,
+        "pages": "190-195"
+      },
+      "identifiers": {
+        "DOI": "10.1177/0272989X8900900307",
+        "PMID": "2668680"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/0272989X8900900307",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/2668680/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/0272989X8900900307"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2668680/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ROC 曲線の一部分の面積を数値積分で評価し、分散推定を与える論文。src/htest/roc.ts の partial AUC と McClish 標準化の根拠。</p>",
+      "apiFunctions": [
+        "auc"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/roc.ts"
+      ]
+    },
+    {
+      "id": "carkeet2015",
+      "citationKey": "carkeet2015",
+      "type": "article",
+      "title": "Exact Parametric Confidence Intervals for Bland-Altman Limits of Agreement",
+      "authors": [
+        "Carkeet A"
+      ],
+      "year": 2015,
+      "publication": {
+        "journal": "Optometry and Vision Science",
+        "volume": 92,
+        "issue": 3,
+        "pages": "e71-e80"
+      },
+      "identifiers": {
+        "DOI": "10.1097/OPX.0000000000000513",
+        "PMID": "25650900"
+      },
+      "canonicalDOI": "https://doi.org/10.1097/OPX.0000000000000513",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/25650900/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1097/OPX.0000000000000513"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25650900/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Bland–Altman の一致限界について、差の正規性を仮定した厳密なパラメトリック信頼区間を導く論文。src/htest/blandAltman.ts の exact interval の根拠。</p>",
+      "apiFunctions": [
+        "blandAltman"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/blandAltman.ts"
       ]
     }
   ]
