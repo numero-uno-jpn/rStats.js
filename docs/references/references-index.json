@@ -6849,6 +6849,16 @@
       "identifiers": {
         "ISBN": "0-13-165332-6"
       },
+      "links": [
+        {
+          "label": "National bibliography",
+          "url": "https://obnb.uk/p11296577-computer-methods-for-mathematical-computations"
+        },
+        {
+          "label": "Netlib bibliography",
+          "url": "https://netlib.sandia.gov/bibnet/authors/m/moler-cleve-b.html"
+        }
+      ],
       "noteJa": "<p>数値計算の標準的教科書。src/numerics/interp.ts が明記する fmm 三次スプライン係数の出典（第4.4節）および自然・周期境界条件の定式化の参考文献。</p>",
       "apiFunctions": [
         "spline",
@@ -7217,6 +7227,16 @@
         "publisher": "Stanford University Press",
         "pages": "198-202"
       },
+      "links": [
+        {
+          "label": "CiNii",
+          "url": "https://cir.nii.ac.jp/crid/1574231875126786176"
+        },
+        {
+          "label": "Book",
+          "url": "https://books.google.com/books?id=ZUSsAAAAIAAJ"
+        }
+      ],
       "noteJa": "<p>k 標本の順位検定を扱う論文集所収章。src/htest/multipleComparisons.ts の Dwass 法の出典。</p>",
       "apiFunctions": [
         "dscfAllPairsTest"
