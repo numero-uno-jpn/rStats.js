@@ -273,3 +273,12 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 - Exact term accounting: 165 primary + 49 variants + 27 unselected = 241.
 - All 232 primary records and 49 source variants matched their locale dictionary values exactly: 0 missing values, 0 mismatches. All translation paths present. No duplicate IDs.
 - This was custom static comparison, not execution of the project validator, TypeScript, or tests. It proves source fidelity, not translation correctness or native-speaker review. Review statuses were not promoted.
+
+
+## Complete-linkage term and final coverage checkpoint
+
+- Added `completeLinkage` after tracing `complete` through `hclust` and the hclust style of `classIntervals`. It is a true scalar method value resolved through `FormatLocale.terms`.
+- `AliasResult.complete` is a separate object property rendered as a label; its possible missing-label issue remains documented in `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md`.
+- Current glossary counts: 233 entries = 166 primary term concepts + 67 labels; 49 source variants; 26 unselected term keys. Term accounting: 166 + 49 + 26 = 241.
+- Reran the full static dictionary comparison after the addition. One initial Chinese value discrepancy was found and corrected (`completeLinkage.zhHans`: source 「完整」); final comparison: 0 missing values, 0 mismatches.
+- All records remain marked not independently translation-reviewed. This static comparison is not runtime validation or native-speaker review.
