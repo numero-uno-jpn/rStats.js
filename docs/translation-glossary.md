@@ -4,9 +4,13 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 48 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 75 selected statistical and model-output concepts. Each entry records the English source label and the existing translations in all seven non-English locales. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
+
+- The glossary now includes 27 additional concepts transcribed from `FormatLocale.terms`: reusable statistical estimates, effect measures, event/count terms, and distribution-family names. The English phrase is the key itself (the English locale uses identity fallback and has an empty `terms` map); each of the seven non-English locale files supplies its own value under that exact key. The JSON records the English key and the locale dictionary source paths without treating Japanese as a source or pivot.
+- The seven non-English `terms` dictionaries currently share 241 English keys. The 27 added entries are a selected, definition-backed subset, not an exhaustive transcription of all 241 strings. Some source keys are near-synonyms used in different result contexts (for example, `mean difference` / `difference in means`, and `AUC difference` / `difference in AUC`); they should not be collapsed without inspecting their call sites.
+
 - The Japanese API-reference glossary remains [`docs/ja/api-glossary.md`](ja/api-glossary.md). It is the more detailed Japanese reference for `docs/ja/api/*.json`; this multilingual file complements it rather than replacing it. In the current branch, 16 API translation files were checked directly (distributions, hypothesis-tests, regression, linear-algebra, time-series, smoothing, descriptive-statistics, multivariate-analysis, causal-inference, plot-data, mixed-models, special-functions, numerical-methods, meta-analysis, survival-analysis, and estimated-marginal-means): 9,346 source entries in total, with a Japanese translation present for every entry. This is a verified subset, not a claim that every API area has been inventoried.
 
 ## How to use the entries
@@ -33,3 +37,12 @@ When adding an entry to `translation-glossary.json`:
 - compare each of the seven non-English translations directly with the shared concept definition and English source, never by translating through Japanese or another intermediate locale;
 - mark uncertain or unreviewed entries explicitly; and
 - preserve distinctions between concepts even when a language uses the same word for more than one concept.
+
+
+## Additional terms from result terminology dictionaries
+
+The JSON includes a selected subset of `FormatLocale.terms` entries, beyond the property labels. These cover group means and differences, location shifts, (pseudo)medians, odds and rate ratios, proportions, ROC AUC differences, rank-biserial correlation, event/trial counts, and distribution-family names.
+
+For these entries, the English phrase is the exact dictionary key. `src/format/locale.ts` documents that `terms` translates English strings carried by results; the English locale leaves `terms` empty and therefore uses the key unchanged. Each of the seven non-English locale dictionaries contains the corresponding value under the same English key. This source structure is recorded explicitly in each JSON entry. It does not imply that one non-English locale is a source for another.
+
+The selected 27 additions have concise concept definitions and context notes. They remain marked `transcribed-not-independently-reviewed`: exact extraction and complete locale coverage do not replace independent statistical and linguistic review. Similar-looking keys are retained as separate source phrases until their result contexts establish whether they are true synonyms or distinct reporting labels.
