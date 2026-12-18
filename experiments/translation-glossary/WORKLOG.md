@@ -1873,3 +1873,9 @@ Refined `statistic` and `estimate` using `src/htest/types.ts`: the former is the
 ### Descriptive mode and regression coefficient labels
 
 Clarified `mode` from `src/descriptive/moments.ts`: all tied highest-frequency values are returned, and no mode is reported when every value occurs once. Clarified `intercept` as the constant design-matrix coefficient whose interpretation depends on coding, link, and offset; clarified `slope` as a linear-predictor coefficient in GLMs rather than automatically a response-scale marginal effect. No locale strings or runtime files changed.
+
+### Final structural and scope verification checkpoint
+
+Re-fetched the current branch files and repeated the structural checks after all definition edits. Confirmed: 248 entries (82 labels, 166 terms), 49 source variants, 8 languages, no duplicate IDs or term keys, no primary/variant key overlap, no missing definitions/contexts/translations/locale paths, and no placeholder mismatches across primary entries or variants. The latest semantic audit, WORKLOG, HANDOFF, and corrected PROCEDURE are present on the branch. All 248 entries remain explicitly transcription-only pending independent review.
+
+The cumulative compare with `chatgpt/w147-c1` now reports 643 commits ahead / 3 behind, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. The changed-file list is confined to the glossary/reference documentation and `experiments/translation-glossary/**`; no implementation, locale, API translation, generated, or test files are included. Executable validation and alias-label reproduction remain unverified because a local checkout could not be obtained in this environment.
