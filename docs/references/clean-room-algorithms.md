@@ -121,6 +121,22 @@ The following references were identified directly in rStats.js source comments a
 | Principal component analysis | Pearson (1901), `pearson1901`; Hotelling (1933), `hotelling1933`; Jolliffe (2002), `jolliffe2002_book` | [src/multivariate/princomp.ts](../../src/multivariate/princomp.ts) |
 | Varimax and Promax factor rotations | Kaiser (1958), `kaiser1958`; Hendrickson & White (1964), `hendrickson_white1964` | [src/descriptive/factanal.ts](../../src/descriptive/factanal.ts) |
 
+| Automatic ARIMA order selection | Hyndman & Khandakar (2008), `hyndman_khandakar2008`; Osborn et al. (1988), `osborn_chui_smith_birchenhall1988` | [src/timeseries/autoArima.ts](../../src/timeseries/autoArima.ts) |
+| ETS state-space exponential smoothing | Hyndman et al. (2002), `hyndman2002_ets`; Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
+| Holt–Winters exponential smoothing | Holt (1957), `holt1957_report`; Winters (1960), `winters1960`; Gardner (1985), `gardner1985` | [src/timeseries/holtWinters.ts](../../src/timeseries/holtWinters.ts) |
+| STL and multiple-seasonal MSTL decomposition | Cleveland et al. (1990), `cleveland1990_stl`; Bandara et al. (2021), `bandara_hyndman_bergmeir2021` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
+| ADF / KPSS / Phillips–Perron unit-root tests | Dickey & Fuller (1979), `dickey_fuller1979`; Kwiatkowski et al. (1992), `kpss1992`; Phillips & Perron (1988), `phillips_perron1988`; Fuller (1976), `fuller1976_book` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
+| Phillips–Ouliaris cointegration test | Phillips & Ouliaris (1990), `phillips_ouliaris1990` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
+| OCSB seasonal unit-root test | Osborn et al. (1988), `osborn_chui_smith_birchenhall1988` | [src/timeseries/ocsbCritical.ts](../../src/timeseries/ocsbCritical.ts) |
+| Box–Cox and Guerrero power transformations | Box & Cox (1964), `box_cox1964`; Guerrero (1993), `guerrero1993` | [src/timeseries/forecastArima.ts](../../src/timeseries/forecastArima.ts) |
+| Ljung–Box / Box–Pierce residual portmanteau tests | Ljung & Box (1978), `ljung_box1978`; Box & Pierce (1970), `box_pierce1970` | [src/timeseries/statsTs.ts](../../src/timeseries/statsTs.ts) |
+| Forecast accuracy and predictive-accuracy tests | Hyndman & Koehler (2006), `hyndman_koehler2006`; Diebold & Mariano (1995), `diebold_mariano1995`; Harvey et al. (1997), `harvey_leybourne_newbold1997` | [src/timeseries/forecastUtils.ts](../../src/timeseries/forecastUtils.ts) |
+| Theta forecasting | Assimakopoulos & Nikolopoulos (2000), `assimakopoulos_nikolopoulos2000`; Hyndman & Billah (2003), `hyndman_billah2003` | [src/timeseries/forecastSimple.ts](../../src/timeseries/forecastSimple.ts) |
+| Intermittent-demand forecasting | Croston (1972), `croston1972`; Syntetos & Boylan (2005), `syntetos_boylan2005`; Shale et al. (2006), `shale_boylan_johnston2006` | [src/timeseries/forecastSimple.ts](../../src/timeseries/forecastSimple.ts) |
+| Time-series FFT and spectral estimation | Cooley & Tukey (1965), `cooley_tukey1965`; Bloomfield (1976), `bloomfield1976_book`; Venables & Ripley (2002), `venables_ripley2002_book` | [src/timeseries/fft.ts](../../src/timeseries/fft.ts), [src/timeseries/spectrum.ts](../../src/timeseries/spectrum.ts) |
+| Neural-network nonlinearity tests for time series | Teräsvirta, Lin & Granger (1993), `terasvirta_lin_granger1993`; White (1989), `white1989` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
+| Wald–Wolfowitz runs test | Wald & Wolfowitz (1940), `wald_wolfowitz1940` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
 The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
