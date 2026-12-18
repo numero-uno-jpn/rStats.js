@@ -7564,3 +7564,17 @@ references:
       JSTOR: "https://www.jstor.org/stable/2282717"
     note_ja: |
       <p>順序付け可能な行・列スコアを用いる線形関連の1自由度カイ二乗検定を導く論文。src/htest/tableTests.ts の linear-by-linear association test の原典。</p>
+
+
+  fisher1924_fdistribution:
+    type: chapter
+    authors: [Fisher RA]
+    year: 1924
+    title: "On a Distribution Yielding the Error Functions of Several Well Known Statistics"
+    booktitle: "Proceedings of the International Congress of Mathematicians, Toronto"
+    volume: 2
+    pages: "805-813"
+    links:
+      University of Adelaide archive: "https://digital.library.adelaide.edu.au/items/40fa0ae6-b451-4f9a-b63d-531001bc8d0d"
+    note_ja: |
+      <p>Fisher の F 分布を含む統計量の分布を扱う原著。src/htest/varTest.ts の二標本分散比に対する F 検定と信頼区間の分布論的根拠。</p>
