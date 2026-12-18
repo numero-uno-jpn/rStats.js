@@ -115,7 +115,10 @@ export interface MatchResult extends DataUsageResult {
  * m.indexTreated; // [1, 3]
  * m.indexControl; // [2, 4]
  * ```
- */
+  * @param tr Treatment indicator for each unit (boolean, numeric, or string labels).
+ * @param x Numeric score used to calculate distances between units.
+ * @param options Matching estimand, number of matches, caliper, and tie-handling settings.
+*/
 export function match(tr: readonly (number | string | boolean | null)[], x: readonly number[], options: MatchOptions = {}): MatchResult {
   checkOptions(options, MATCH_KEYS, "match"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
