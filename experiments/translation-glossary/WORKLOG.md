@@ -1477,3 +1477,15 @@ The earlier possible `AliasResult.complete` label gap was rechecked together wit
 - `complete` is absent from all labels maps (though it exists in non-English terms maps); `partial` is absent from both labels and terms maps in all eight locale files.
 
 Updated `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md` and `FORMAT-LABELS-INVENTORY.md` to record both gaps and give precise regression-test fixture guidance. This remains a source-based candidate, not a reproduced runtime failure. No label dictionaries, runtime code, or tests changed.
+
+
+## 2026-12-19 — Hypothesis-test nulls and design assumptions reviewed
+
+Continued the source-grounded definition audit across time-series, normality, categorical, and ROC procedures.
+
+- Made the unit-root null explicit for Augmented Dickey-Fuller and Phillips-Perron, and contrasted it with the level/trend stationarity nulls of KPSS.
+- Made the no-autocorrelation null explicit for Box-Ljung; the sphericity null explicit for Mauchly; the no-single-outlier null explicit for Grubbs; and the normality null explicit for Anderson-Darling, Lilliefors, and Shapiro-Francia.
+- Clarified Jarque-Bera's normality null and skewness/kurtosis basis.
+- Clarified Boschloo's unconditional exact null of independence/equal proportions, Cochran-Mantel-Haenszel's conditional-independence null, DeLong's equal-AUC null, Pearson-Yates's 2-by-2 independence null, and the G-test independence null.
+
+These refinements are in `docs/translation-glossary.json` and are documented in `SEMANTIC-DEFINITION-AUDIT.md`. They do not change any locale translation or runtime implementation.
