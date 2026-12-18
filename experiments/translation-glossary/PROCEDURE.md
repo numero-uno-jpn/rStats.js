@@ -41,15 +41,15 @@ Any architecture proposal must identify the concrete maintenance/correctness pro
 
 | Dataset element | Count |
 |---|---:|
-| Total concepts | 233 |
-| Result-property label concepts | 67 |
+| Total concepts | 234 |
+| Result-property label concepts | 68 |
 | Statistical/model-output term concepts | 166 |
 | Exact source variants | 49 |
 | Selected term keys (166 primary + 49 variants) | 215 |
 | Deliberately unselected `FormatLocale.terms` keys | 26 |
 | Total `FormatLocale.terms` keys | 241 |
 
-The 67 label concepts comprise 48 explicit English `FormatLocale.labels` values and 19 selected identity-fallback label keys. The seven non-English label dictionaries each contain 715 keys; the English label dictionary contains 698. There are 9 English-only keys and 26 keys present in all seven non-English dictionaries but absent from English. Do not infer omissions solely from these asymmetries.
+The 67 label concepts comprise 49 explicit English `FormatLocale.labels` values and 19 selected identity-fallback label keys. The seven non-English label dictionaries each contain 715 keys; the English label dictionary contains 698. There are 9 English-only keys and 26 keys present in all seven non-English dictionaries but absent from English. Do not infer omissions solely from these asymmetries.
 
 All 233 primary entries and all 49 variants have:
 - an exact source path in `src/format/locale.ts`;
