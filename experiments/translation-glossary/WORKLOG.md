@@ -641,3 +641,20 @@ The glossary now contains **215 concepts** (67 labels + 148 terms) and **32 sour
 ## Japanese glossary: ROC fixed-coordinate test names
 
 Added three Japanese API glossary rows for bootstrap ROC comparison, specificity-at-fixed-specificity, and specificity-at-fixed-sensitivity semantics. The implementation in `rocTest.ts` confirms that `method: "specificity"` fixes specificity and compares sensitivity, while `method: "sensitivity"` fixes sensitivity and compares specificity. The literal method labels are potentially misleading in all locales; the Japanese documentation now explains the fixed coordinate and the compared quantity separately. No locale dictionary was modified.
+
+
+## Current authoritative restart point (after ROC terminology audit)
+
+- Glossary: **215 concepts** (67 labels + 148 terms) and **32 source variants** attached to 25 concepts.
+- The 241 `FormatLocale.terms` keys have 180 selected keys (148 primary + 32 variants); **61 remain unselected**.
+- Manual source check: 247 phrases across all eight locales; 0 translation/source mismatches, 0 placeholder mismatches, 215 unique IDs, no duplicate source keys, no missing definitions/contexts.
+- ROC fixed-coordinate definitions are now grounded in `src/htest/rocTest.ts` and `src/htest/roc.ts`; Japanese API glossary explains the counterintuitive fixed-coordinate naming.
+- Network meta-analysis treatment/TE and spectral phase issues remain documented review flags.
+- `validate.mjs` includes schema v2, source variants, placeholder parity, label/term key parity, API JSON completeness, and protected-token parity, but has not been run in a repository checkout.
+
+Next:
+1. Review the ROC method definitions and Japanese wording.
+2. Continue the remaining 61 term keys only where they add a distinct statistical concept.
+3. Review 32 source variants for semantic/context specificity.
+4. Run the validator in a repository checkout and record its actual output.
+5. Update `HANDOFF.md` with the exact current branch HEAD before ending the session.
