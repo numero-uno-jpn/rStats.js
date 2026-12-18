@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 466,
-    "withDOI": 362,
+    "records": 468,
+    "withDOI": 363,
     "withPMID": 60,
-    "withISBN": 49,
-    "withJapaneseNotes": 466,
-    "linkedToApi": 339
+    "withISBN": 50,
+    "withJapaneseNotes": 468,
+    "linkedToApi": 345
   },
   "records": [
     {
@@ -226,9 +226,15 @@
       },
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>\n<p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや\nベイズ的アプローチなど、より現代的な手法が追加されている。</p>\n<p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "lblTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "yates1934",
@@ -555,9 +561,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>分割表の関連の指標を体系的に整理した論文。</p>\n<p>順序のある分割表の関連を測る Goodman-Kruskal のガンマ (γ) の出典。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "goodmanKruskalGamma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "richardson2011",
@@ -3337,9 +3349,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Stuart-Maxwell 検定の原著論文 (Stuart 側)。</p>\n<p>k×k 対応表において行と列の周辺分布が等しいかどうかを\n(周辺同質性) 検定する手法を提案した。</p>\n<p>Maxwell (1970) が後に同様の検定を提案し、\n組み合わせて「Stuart-Maxwell 検定」と呼ばれる。</p>\n<p>McNemar 検定を k×k 表 (k 個のカテゴリ) に拡張した周辺同質性の検定として、\n同じ対象を 2 回分類したデータ (前後比較・2 人の評価者など) に使われる。\nカテゴリは名義尺度として扱う。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "stuartMaxwellTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "maxwell1970",
@@ -3374,9 +3392,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Stuart-Maxwell 検定の原著論文 (Maxwell 側)。</p>\n<p>2人の評価者によるカテゴリカル分類の一致度と\n周辺分布の同質性を検定する手法を提案した。</p>\n<p>Stuart (1955) と同等の検定統計量を示しており、\n組み合わせて「Stuart-Maxwell 検定」と呼ばれる。</p>\n<p>対応のある k×k 分割表における周辺同質性検定として使われる。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "stuartMaxwellTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "hoenig1995",
@@ -17780,6 +17804,86 @@
       ],
       "sourceFiles": [
         "src/htest/blandAltman.ts"
+      ]
+    },
+    {
+      "id": "agresti_ordinal2010_book",
+      "citationKey": "agresti_ordinal2010_book",
+      "type": "book",
+      "title": "Analysis of Ordinal Categorical Data",
+      "authors": [
+        "Agresti A"
+      ],
+      "year": 2010,
+      "publication": {
+        "publisher": "Wiley",
+        "edition": "2nd",
+        "series": "Wiley Series in Probability and Statistics"
+      },
+      "identifiers": {
+        "ISBN": "978-0-470-08289-8"
+      },
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470594001"
+        },
+        {
+          "label": "National Diet Library",
+          "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011250424"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>順序カテゴリデータの記述・推測、順序尺度の関連指標とその標準誤差を体系的に扱う教科書。src/htest/tableTests.ts の Goodman–Kruskal gamma の ASE1 と順序関連の理論的根拠。</p>",
+      "apiFunctions": [
+        "goodmanKruskalGamma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tableTests.ts"
+      ]
+    },
+    {
+      "id": "mantel1963",
+      "citationKey": "mantel1963",
+      "type": "article",
+      "title": "Chi-Square Tests with One Degree of Freedom: Extensions of the Mantel-Haenszel Procedure",
+      "authors": [
+        "Mantel N"
+      ],
+      "year": 1963,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 58,
+        "issue": 303,
+        "pages": "690-700"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2282717"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2282717",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2282717"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2282717"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>順序付け可能な行・列スコアを用いる線形関連の1自由度カイ二乗検定を導く論文。src/htest/tableTests.ts の linear-by-linear association test の原典。</p>",
+      "apiFunctions": [
+        "lblTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tableTests.ts"
       ]
     }
   ]
