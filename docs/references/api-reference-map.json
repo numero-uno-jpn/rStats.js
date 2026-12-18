@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 184,
-    "needsMethodReview": 714,
+    "linked": 193,
+    "needsMethodReview": 705,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -4573,9 +4573,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/meta-subgroup.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "thompson_higgins2002",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "subgroup/meta-regression interpretation and heterogeneity decomposition"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaextra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metabias",
@@ -4583,9 +4591,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metabias.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "egger_smith_schneider_minder1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Egger regression test for funnel-plot asymmetry"
+        },
+        {
+          "id": "begg_mazumdar1994",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Begg–Mazumdar rank-correlation test for publication bias"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaextra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metabin",
@@ -4641,9 +4662,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metacont.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hedges1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=SMD; Hedges standardized mean difference and exact small-sample J correction"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metacor",
@@ -4651,9 +4680,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metacor.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fisher1921",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher z transformation of sample correlations"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metacum",
@@ -4699,9 +4736,53 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metagen.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "higgins2002",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "H and I² heterogeneity measures and interpretation"
+        },
+        {
+          "id": "hartung_knapp2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodRandomCi=HK; t-based random-effects inference"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "biggerstaff_jackson2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau CI / exact Cochran-Q distribution path"
+        },
+        {
+          "id": "jackson2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=J; Q-profile interval for between-study variance"
+        },
+        {
+          "id": "imhof1961",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "weighted chi-square distribution integral used for generalized-Q interval"
+        }
+      ],
+      "evidence": [
+        "src/meta/metagen.ts",
+        "src/meta/genq.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metainc",
@@ -4813,9 +4894,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metarate.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "greenland_robins1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=MH; sparse-data rate ratio / rate difference estimators"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.metareg",
@@ -4823,9 +4912,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/metareg.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "thompson_higgins2002",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "random-effects meta-regression weighting, interpretation and residual heterogeneity"
+        },
+        {
+          "id": "knapp_hartung2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "random-effects meta-regression coefficient tests with small-sample adjustment"
+        }
+      ],
+      "evidence": [
+        "src/meta/metagen.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.model-matrix",
@@ -5498,9 +5600,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ranktest.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "begg_mazumdar1994",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "rank correlation test for funnel-plot asymmetry"
+        }
+      ],
+      "evidence": [
+        "src/meta/ranktest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.regtest",
@@ -5622,12 +5732,38 @@
           "id": "searle_casella_mcculloch1992_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "multivariate meta-analysis variance components; ML/REML estimation and profile likelihood"
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "higgins2002",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "H and I² heterogeneity measures"
+        },
+        {
+          "id": "hartung_knapp2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method test=HK; small-sample random-effects inference"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=PM; Paule–Mandel heterogeneity variance estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
         }
       ],
       "evidence": [
         "src/meta/genq.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/meta/metagen.ts"
       ]
     },
     {
@@ -5670,10 +5806,36 @@
           "id": "jackson_turner_rhodes_viechtbauer2014",
           "role": "algorithm-or-method-source",
           "appliesTo": "generalised-Q moment estimator / residual heterogeneity in meta-regression only"
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "higgins2002",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "H and I² heterogeneity measures"
+        },
+        {
+          "id": "hartung_knapp2001",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method test=HK; small-sample random-effects inference"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=PM; Paule–Mandel heterogeneity variance estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
         }
       ],
       "evidence": [
-        "src/meta/genq.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts"
       ]
     },
     {
@@ -6209,9 +6371,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/trimfill.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "duval_tweedie2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "L0 trim-and-fill estimator for publication-bias adjustment"
+        }
+      ],
+      "evidence": [
+        "src/meta/metaextra.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.tsum-tost",
