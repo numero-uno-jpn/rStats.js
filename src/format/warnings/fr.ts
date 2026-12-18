@@ -320,7 +320,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "linalg.bind.rows-length-mismatch": "le nombre de lignes du résultat n’est pas un multiple de la longueur du vecteur (argument {iteration})",
   "linalg.bind.columns-length-mismatch": "le nombre de colonnes du résultat n’est pas un multiple de la longueur du vecteur (argument {iteration})",
   "models.contrasts.variable-absent": "la variable '{parameter}' est absente ; son contraste sera ignoré",
-  "models.warning.prefixed": "{term} : {message}",
+  "models.warning.prefixed": "{variable}: {message}",
   "models.clm.gradient-nonconvergence": "le modèle n’a pas convergé (|grad| maximal = {value}, tolérance = {ratio})",
   "models.clm.degenerate-hessian": "le modèle n’a pas convergé : la matrice hessienne est dégénérée et possède des valeurs propres négatives",
   "models.sandwich.hc-singular-hat-values": "les covariances {type} sont (presque) singulières car les valeurs hat sont proches de {value} (observations : {observations})",
