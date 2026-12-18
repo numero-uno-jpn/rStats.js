@@ -1043,3 +1043,19 @@ No runtime source, locale dictionary, API translation JSON, generated file, or t
 - Source audit: 1,925 exact locale comparisons, zero mismatches; placeholder parity zero mismatches; no duplicate source keys within either map.
 - `FormatLocale.terms.p` is the observed sample-proportion estimate name, not a p-value. Keep it distinct from `FormatLocale.labels.p` and from the `propTest` null-proportion option.
 - Next: continue call-site review of the remaining 33 term keys, then audit the unresolved treatment/TE, spectral phase, trend/remainder, and Japanese API terminology flags. Do not change runtime/API translations on this branch.
+
+
+## ANOVA result-family term and remaining-key triage
+
+The previously unselected `anova` term was promoted to `analysisOfVariance`. The call site in `src/models/anovaSequential.ts` returns sequential and model-comparison ANOVA tables through `reported("anova", ...)`; the corresponding model APIs are `anova()` and `aovSummary()`. The concept definition describes analysis of variance as partitioning variation across model terms and residuals; the context is deliberately restricted to the ANOVA result family, not every test comparing group means. Its seven translations were checked directly against the locale dictionaries (7/7 matched).
+
+The 32 remaining unselected `FormatLocale.terms` keys were triaged by function rather than translated mechanically:
+- 11 generic descriptors/object labels;
+- 5 sample-size/design explanatory strings;
+- 4 convergence/fit/threshold messages;
+- 2 decision/status labels;
+- 10 method, data-type, or direction descriptors.
+
+The detailed exact-key grouping and rationale are now recorded in `FORMAT-TERMS-INVENTORY.md`. This is a conservative triage, not a claim that every one of the 32 call sites has been traced. The remaining meaningful candidates (`rejected`/`not rejected`, `exact`, `analytical`, etc.) should only be promoted after the source result field that emits them is confirmed. The already-resolved `p`/`prop {n}`/`prop 1`/`prop 2` and `anova` keys are excluded from this remainder.
+
+Totals after the ANOVA addition: **227 concepts** (67 labels + 160 primary term concepts), **49 variants** attached to 36 concepts; **209/241** term keys represented and **32 remain unselected**. The new `anova` source phrase was added without changing any runtime source or locale dictionary. The latest full direct locale comparison should be rerun after this new entry before claiming updated all-entry validation.
