@@ -496,3 +496,14 @@ A source review of `src/htest/williams.ts` refined the two dose-response procedu
 - **Shirley–Williams:** a nonparametric version that re-ranks the control and the first i doses separately for each dose comparison, then compares the control mean rank with an extreme weighted mean rank among those doses. The look-up method uses infinite-df Williams critical values and returns no p-values. The bootstrap method permutes all observations and returns p-values; it is two-sided only, and the default two-sided alternative selects it. The first-dose p-value uses a two-sided normal reference, while later p-values are permutation exceedance proportions.
 
 The glossary now distinguishes the parametric normal/common-variance procedure from the nonparametric re-ranking procedure and records the important method/alternative constraints.
+
+
+## Jonckheere–Terpstra: ordered pairwise ranks and exact/normal inference
+
+A source review of `src/htest/trendTests.ts` made the JT statistic and p-value selection explicit.
+
+The statistic sums Mann–Whitney comparisons over all ordered pairs of groups: each earlier-group observation contributes 1 when smaller than a later-group observation, 0.5 for a tie, and 0 when larger. The null mean is Σ nᵢmᵢ/2, where mᵢ is the number of observations in later groups. Without ties, the variance is Σ nᵢmᵢ(nᵢ + mᵢ + 1)/12; with ties, the implementation uses the variance of the permutation distribution conditional on group sizes and pooled tie-group sizes.
+
+The default DescTools variant uses an exact convolution of Mann–Whitney distributions when there are no ties and total N ≤ 100. With ties it uses the normal approximation and emits a warning. Exact computation also has explicit distribution-length and operation-count limits; an explicitly requested exact computation exceeding them throws. Alternatives are increasing, decreasing, and two-sided.
+
+The glossary now records these inference choices and does not imply that a permutation p-value option is available.
