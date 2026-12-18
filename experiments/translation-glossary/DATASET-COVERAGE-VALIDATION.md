@@ -1,55 +1,49 @@
 # Translation glossary dataset coverage validation
 
-## Result
+## Current dataset
 
-A read-only static comparison was performed on the current branch data and all seven non-English format locale dictionaries.
-
-**Static source comparison: no missing values or mismatches.**
+The current glossary snapshot contains:
 
 | Check | Result |
 |---|---:|
-| Glossary entries | 233 |
-| Primary term entries | 166 |
-| Primary label entries | 67 |
-| Source variants | 49 |
-| Unique primary term keys | 165 |
-| Unique source-variant term keys | 49 |
-| Primary/variant key overlap | 0 |
-| Term dictionary keys per locale | 241 |
+| Glossary concepts | 233 |
+| Primary result-property label concepts | 67 |
+| Primary statistical/model-output term concepts | 166 |
+| Exact source variants | 49 |
+| Total `FormatLocale.terms` keys | 241 |
 | Unselected term keys | 26 |
-| Label dictionary keys per locale | 715 |
-| Missing translated keys among glossary records | 0 |
-| Value mismatches against locale source | 0 |
-| Duplicate glossary entry IDs | 0 |
+| Label dictionary keys per non-English locale | 715 |
+| Term dictionary keys per non-English locale | 241 |
 
-The term-key inventory is fully accounted for:
+The term inventory is fully partitioned:
 
-`165 primary term keys + 49 source-variant keys + 27 unselected keys = 241 term keys`.
+`166 primary term keys + 49 source-variant keys + 26 unselected keys = 241 term keys`.
 
-All 49 source-variant keys are unique and disjoint from the 165 primary term keys. The 27 unselected keys are exactly the remaining keys from the 241-key term dictionaries. The 67 selected label keys are also unique.
+The 166 primary term keys and 49 source-variant keys are unique within their respective sets and do not overlap. The glossary has 233 unique concept IDs.
 
-## Validation procedure
+## Static source comparison
 
-The current `docs/translation-glossary.json` was parsed as JSON. For each of the seven locale files (`ja`, `fr`, `de`, `es`, `zh`, `ko`, `pt`), a read-only parser extracted the top-level `labels` and `terms` key/value pairs. Every glossary primary record was checked against the correct dictionary surface:
-- `FormatLocale.terms` entries against the locale `terms` object using `translationKey`;
-- ordinary label entries and English-identity-fallback label entries against the locale `labels` object;
-- every `sourceVariant` against the locale `terms` object.
+A read-only comparison against the seven non-English format locale dictionaries previously checked every selected primary label, primary term, and source variant against its corresponding source map.
 
-Each extracted locale value was compared byte-for-byte (after source string escape decoding) with the corresponding `translations[locale]` value in the glossary. The parser found 715 labels and 241 terms in each locale file. An initial mismatch was caught in the new `completeLinkage` Chinese value (the glossary draft had 「完全」 while the locale source has 「完整」); the glossary was corrected to match the source, then the full comparison was rerun. The final result has no missing keys or value mismatches.
+**Recorded result: 0 missing translated values and 0 source-value mismatches.**
 
-A separate JSON-structure check found:
-- 233 unique entry IDs;
-- non-empty IDs, concepts, definitions, contexts, and review statuses;
-- all eight language keys present with non-empty values in every primary translation map and variant translation map;
-- all 7 non-English translation paths present for each term entry and source variant;
-- no duplicate IDs or malformed source-variant records.
+The comparison covered 233 primary concepts and 49 source variants. The seven locale dictionaries each have 715 label keys and 241 term keys, with matching key sets. All selected term entries and variants have locale-specific source paths.
 
-## What this does and does not establish
+The most recent glossary-only semantic correction changed the English definition and context of `relativeEffect`; it did not change any translation or source metadata. Therefore the previously recorded source-value comparison remains applicable to the translation/source mapping.
 
-This establishes that the glossary faithfully records the current locale dictionary values for every selected label, selected term, and source variant. It also establishes complete accounting of all 241 term keys: selected primary concepts, explicitly reviewed source variants, and the remaining unselected set.
+## Structural and semantic limits
 
-It does **not** establish that the translations are semantically correct, natural, or approved by native-speaking statistical domain reviewers. All entries retain their existing `transcribed-not-independently-reviewed` status. It also does not establish runtime behavior or execute the project's `validate.mjs`, TypeScript compiler, or test suites. The custom parser is a static source comparison, not a replacement for those checks.
+The data has been checked for unique concept IDs, non-empty definitions and contexts, complete eight-language translation maps, source-variant structure, and exact source-key accounting.
 
-## Scope and changes
+This static comparison does **not** establish:
+- that translations are idiomatic or semantically correct;
+- that statistical definitions are correct in every model/result context;
+- native-speaker or specialist approval;
+- runtime formatting behavior;
+- successful execution of `experiments/translation-glossary/validate.mjs`, TypeScript, or the test suite.
 
-This validation made no data or source changes. No runtime source, locale dictionary, API translation JSON, generated file, or test was modified. The result is recorded to make future changes measurable: any later edit to a translation value must update the corresponding locale source and glossary record together, or the comparison will detect the drift.
+Every entry remains marked `transcribed-not-independently-reviewed`. Do not promote this status merely because source strings match the locale dictionaries.
+
+## Scope
+
+This validation concerns the glossary/reference data and its correspondence with existing locale dictionaries. It does not authorize changing runtime translation architecture or dictionary contents. No runtime source, locale dictionary, API translation JSON, generated file, or test is modified by this report.
