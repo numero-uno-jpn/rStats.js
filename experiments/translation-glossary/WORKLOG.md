@@ -559,7 +559,7 @@ The glossary now has **200 concepts** (67 labels + 133 terms) plus **17 source v
 ## Current restart point
 
 1. Review the new TOST, one-way, coefficient, and Wilcoxon variant definitions for correctness and source-variant clarity.
-2. Continue selectively through the 108 unselected `FormatLocale.terms` keys; prioritize meaningful concepts over duplicate wording.
+2. Continue selectively through the 91 unselected `FormatLocale.terms` keys; prioritize meaningful concepts over duplicate wording.
 3. Continue semantic review of the 200 concepts, especially treatment/TE, spectral phase, and any context-sensitive effect-size terminology.
 4. Run `validate.mjs` in a real repository checkout; schema v2 and source-variant checks are implemented but still unexecuted.
 5. Keep the branch documentation-only and preserve the latest worklog/procedure restart point.
