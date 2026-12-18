@@ -2,6 +2,7 @@
 // resolved in 1.47.0 (W3 of briefs/w147/completion-plan.ja.md; experiments/w147/w3/log.md): the behaviour changes.
 import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
+import { density } from "../src/index.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -91,5 +92,15 @@ describe("nlm's ndigit as R takes it (UNRESOLVED-num-6, D1508)", () => {
     const fifteen = nlm(fr, [-1.2, 1], { ndigit: 15 });
     for (const nd of [-1, -2, -100]) expect(nlm(fr, [-1.2, 1], { ndigit: nd }).estimate).toEqual(fifteen.estimate);
     expect(nlm(fr, [-1.2, 1], { ndigit: 1.5 }).estimate).toEqual(nlm(fr, [-1.2, 1], { ndigit: 1 }).estimate);
+  });
+});
+
+describe("density with from and to inside the data (UNRESOLVED-desc-1)", () => {
+  it("bins only the data in [from - 4 bw, to + 4 bw], as R (experiments/w147/w3/05-density-fromto.R)", () => {
+    // R: 0.3989178370001588 (the point at 2.5, beyond up = 2, left out); rStats.js gave 0.39891932530022767
+    expect(density([0, 2.5], { bw: 0.5, from: 0, to: 0, n: 1 }).y[0]).toBeCloseTo(0.3989178370001588, 15);
+    expect(density([-2, 0, 0, 2, 4, 6, 100], { bw: 0.5, from: 0.25, to: 0.25, n: 2 }).y).toEqual([0.20142046314435652, 0.20142046314435652].map((v) => expect.closeTo(v, 15)));
+    // the default from and to (cut 3) hold every point: unchanged
+    expect(density([0, 2.5], { bw: 0.5, n: 3 }).y.length).toBe(3);
   });
 });

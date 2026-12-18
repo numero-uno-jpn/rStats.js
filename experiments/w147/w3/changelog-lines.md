@@ -1,3 +1,4 @@
 - `spline` and `splinefun` with knots whose range is outside [2^-100, 2^100] (about 1e±30 and beyond) build the spline in x / 2^k, so that the squares and cubes of the spacings no longer overflow or underflow (NaN, infinities or wrong values before, as in R; D1504); a derivative of a spline so rescaled is no longer NaN where it is 0.
 - `constrOptim` stops, as R, where f moves against the barrier's direction between outer iterations (convergence 11, "Objective function increased (decreased) at outer iteration i"), and its `value` is f evaluated at the solution (it lost f where f was far below the barrier, e.g. 0 for f of 1e-300); D1510.
 - `nlm` takes `ndigit` as R: truncated to an integer, 0 an error ("minimization function has no good digits in nlm"), a negative value 15 digits (D1508).
+- `density` with `from` and `to` inside the data leaves out the points beyond `to + 4 bw`, as R (they added their kernel's tail before: 1.4e-5 relative off R).

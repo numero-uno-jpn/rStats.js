@@ -75,3 +75,14 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   returns its last point with code 4: D1509 (design-choice), KNOWN for the 5 cases.
 - Tests: unresolved147 (code 11 both ways, value = f(par) at 1e-300, counts of all runs, ndigit). 29 optimisation
   test files pass.
+
+## desc-1: density with from = to (2026-12-18)
+
+- The case (1549): from = to = 0 with data at -2 .. 100; 1.4e-5 relative off R. 05-density-fromto.R (designed: one or
+  two points, inside, below lo, above up, beyond the 2m cells, from = to and from < to, n 1, 2, 3): every difference
+  is a point above up = to + 4 bw but inside the 2m cells of the transform; ours minus R is exactly that point's kernel
+  value at the output (0 and 2.5, bw 0.5: 1.488e-6 = 0.5 dnorm(2.5, sd 0.5)). Below lo both leave it out.
+- Fix: the binning takes the first m grid points only (ix in [-1, m - 1], the ends partial as at lo). With the edges
+  (points at up +- 0.3 and 1.3 cells, at lo likewise): all 71 lines equal R's to 1e-14 (c5-density.mts). The default
+  from/to (cut 3) always hold the data: unchanged there. The KNOWN removed (a: fixed).
+- Tests: unresolved147 (two of R's values); 8 density and 22 ROC/plot test files pass.
