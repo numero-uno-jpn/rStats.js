@@ -1596,3 +1596,10 @@ Updated both glossary definitions and contexts and recorded the implementation e
 ### Translation source parity check for the variance/scale-test batch
 
 Directly compared the current glossary values with the exact keys in each locale's `src/format/{ja,fr,de,es,zh,ko,pt}.ts` dictionary for `bartlettTest`, `flignerKilleenTest`, `leveneTest`, `moodScaleTest`, and `ansariBradleyTest`: all 35 locale/source pairs matched. This verifies transcription fidelity only; it is not an independent linguistic review.
+
+
+## 2026-12-19 — Specified the Mantel–Haenszel common odds-ratio estimand
+
+Reviewed `src/htest/mantelhaenTest.ts` and refined `commonOddsRatio` beyond the generic “shared effect across strata” wording. For asymptotic 2 × 2 × K tables, the Mantel–Haenszel estimate is `Σ(aₖdₖ/nₖ) / Σ(bₖcₖ/nₖ)`. The exact conditional version instead reports the conditional maximum-likelihood estimate for the common odds-ratio noncentrality parameter in the conditional distribution given all margins. The result is not an unweighted mean of the separate stratum odds ratios, and its orientation follows the table's row/column order.
+
+Updated the glossary definition, context, and note, and recorded the exact source formula and estimator distinction in `SEMANTIC-DEFINITION-AUDIT.md`. No locale translations or runtime source changed.
