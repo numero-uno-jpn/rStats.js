@@ -17,6 +17,10 @@ const catalog = await readJson("spec/rstats-cs/catalog.json");
 const sharedTypes = await readJson("spec/rstats-cs/common-types.json");
 const started = Date.now();
 const verbose = process.argv.includes("--verbose");
+// --unverified: list the shape checks that could not be decided statically (context, contract type, why); with
+// --unverified-json <file> also as JSON.
+const listUnverified = process.argv.includes("--unverified");
+const unverifiedJson = process.argv.includes("--unverified-json") ? process.argv[process.argv.indexOf("--unverified-json") + 1] : null;
 let passedScaffold = 0;
 const { ts, program, checker, entryPoints, exportedFunctions } = loadPublicProgram();
 
@@ -142,8 +146,23 @@ function tableMemberMatches(type) {
 
 const commonTypeById = new Map(sharedTypes.types.map((type) => [type.id, type]));
 
+/** Why the current shape check could not decide (the leaves that returned "unknown"), for --unverified. */
+let unknownReasons = [];
+function unknown(typeId, type, reason) {
+  let text;
+  try { text = checker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation); } catch { text = "?"; }
+  unknownReasons.push(`${typeId}: ${reason} (TypeScript ${text.length > 120 ? text.slice(0, 117) + "..." : text})`);
+  return null;
+}
+
 function matchesCommonType(type, typeId, active = new Set()) {
-  if ((type.flags & ts.TypeFlags.Conditional) !== 0) return null;
+  if ((type.flags & ts.TypeFlags.Conditional) !== 0) {
+    // a conditional type (VectorResult<T>: number, Float64Array or number[] by the input): every branch must match
+    const node = type.root?.node;
+    if (!node) return unknown(typeId, type, "a conditional type");
+    const results = [node.trueType, node.falseType].map((branch) => matchesCommonType(checker.getTypeFromTypeNode(branch), typeId, active));
+    return results.includes(false) ? false : results.includes(null) ? null : true;
+  }
   if ((type.flags & ts.TypeFlags.TypeParameter) !== 0) {
     const constraint = checker.getBaseConstraintOfType(type);
     if (constraint && constraint !== type) return matchesCommonType(constraint, typeId, active);
@@ -153,12 +172,18 @@ function matchesCommonType(type, typeId, active = new Set()) {
   // coinductive check of recursive records such as data-usage's parts and the syntax trees, 1.46.0); with another
   // TypeScript type it is unverified, as before
   if (definition && active.has(`${typeId}#${type.id}`)) return true;
-  if (!definition || active.has(typeId)) return null;
+  // the same named type met again through another TypeScript type object (the alias Expr inside its own nodes)
+  // (anonymous object types share the symbol name __type: not a name)
+  const named = (t) => [t.aliasSymbol?.getName(), t.getSymbol?.()?.getName()].find((name) => name && !name.startsWith("__"));
+  const aliasName = named(type) ?? ((type.flags & ts.TypeFlags.Union) !== 0 ? named(checker.getNonNullableType(type)) : undefined);
+  if (definition && aliasName && active.has(`${typeId}@${aliasName}`)) return true;
+  if (!definition) return unknown(typeId, type, "no such shared type");
+  if (active.has(typeId)) return unknown(typeId, type, "met again inside itself with another TypeScript type");
   if (definition.kind === "scalar") {
     if (typeId === "undefined") return (type.flags & ts.TypeFlags.Undefined) !== 0;
     if (typeId === "null") return (type.flags & ts.TypeFlags.Null) !== 0;
     const expected = scalarTypeCategories.get(typeId);
-    return expected ? optionTypeCategory(type) === expected : null;
+    return expected ? optionTypeCategory(type) === expected : unknown(typeId, type, "a scalar type without a category");
   }
   if (definition.kind === "vector") {
     if (definition.itemType) {
@@ -177,31 +202,32 @@ function matchesCommonType(type, typeId, active = new Set()) {
         return false;
       }
       const item = checker.getTypeArguments(type)[0];
-      if (!item) return null;
+      if (!item) return unknown(typeId, type, "an array without an element type");
       const nextActive = new Set(active);
       nextActive.add(typeId);
       nextActive.add(`${typeId}#${type.id}`);
+      if (aliasName) nextActive.add(`${typeId}@${aliasName}`);
       return matchesCommonType(item, definition.itemType, nextActive);
     }
     const expected = vectorElementCategories.get(typeId);
-    return expected ? vectorMemberMatches(type, expected, definition.length) : null;
+    return expected ? vectorMemberMatches(type, expected, definition.length) : unknown(typeId, type, "a vector type without a scalar element type");
   }
   if (definition.kind === "matrix") {
     const expected = matrixElementCategories.get(typeId);
-    return expected ? matrixMemberMatches(type, expected) : null;
+    return expected ? matrixMemberMatches(type, expected) : unknown(typeId, type, "a matrix type without a scalar element type");
   }
   if (definition.kind === "formula") {
     const category = optionTypeCategory(type);
-    return category === "string" ? true : category === null ? null : false;
+    return category === "string" ? true : category === null ? unknown(typeId, type, "a formula given a type that is not one primitive") : false;
   }
   if (definition.kind === "table") {
     if ((type.flags & ts.TypeFlags.Union) !== 0) {
       const constituents = type.types.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
       if (constituents.length === 0) return false;
-      const results = constituents.map((member) => tableMemberMatches(member));
+      const results = constituents.map((member) => tableMemberMatches(member) ?? unknown(typeId, member, "a table without a string index signature"));
       return results.includes(false) ? false : results.includes(null) ? null : true;
     }
-    return tableMemberMatches(type);
+    return tableMemberMatches(type) ?? unknown(typeId, type, "a table without a string index signature");
   }
   if (definition.kind === "map") {
     if ((type.flags & ts.TypeFlags.Union) !== 0) {
@@ -211,10 +237,11 @@ function matchesCommonType(type, typeId, active = new Set()) {
       return results.includes(false) ? false : results.includes(null) ? null : true;
     }
     const valueType = checker.getIndexTypeOfType(type, ts.IndexKind.String);
-    if (!valueType) return null;
+    if (!valueType) return unknown(typeId, type, "a map without a string index signature");
     const nextActive = new Set(active);
     nextActive.add(typeId);
     nextActive.add(`${typeId}#${type.id}`);
+    if (aliasName) nextActive.add(`${typeId}@${aliasName}`);
     return matchesCommonType(valueType, definition.valueType, nextActive);
   }
   if (definition.kind === "record" && Array.isArray(definition.fields)) {
@@ -225,6 +252,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
     const nextActive = new Set(active);
     nextActive.add(typeId);
     nextActive.add(`${typeId}#${type.id}`);
+    if (aliasName) nextActive.add(`${typeId}@${aliasName}`);
     const properties = checker.getPropertiesOfType(type);
     const actualByName = new Map(properties.map((property) => [property.getName(), property]));
     let hasUnverifiedField = false;
@@ -240,7 +268,7 @@ function matchesCommonType(type, typeId, active = new Set()) {
     if (properties.some((property) => !definition.fields.some((field) => field.id === property.getName()))) return false;
     return hasUnverifiedField ? null : true;
   }
-  if (definition.kind !== "semantic") return null;
+  if (definition.kind !== "semantic") return unknown(typeId, type, `a ${definition.kind} type (not checked structurally)`);
   if (Array.isArray(definition.acceptedValues)) {
     const values = stringLiteralSet(type);
     if (values) {
@@ -249,12 +277,28 @@ function matchesCommonType(type, typeId, active = new Set()) {
       }
       return definition.acceptedValues.every((value) => values.has(value));
     }
+    if (!Array.isArray(definition.variants)) {
+      // a finite string domain without variants: an open string ("a" | "b" | (string & {}), as pAdjust's method,
+      // whose abbreviations the contract accepts) holds every value; a TypeScript type that is not a string (an
+      // object variant tried against this one) holds none
+      const members = ((type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [type])
+        .filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0);
+      const openString = (member) => (member.flags & ts.TypeFlags.String) !== 0 ||
+        ((member.flags & ts.TypeFlags.Intersection) !== 0 && member.types.some((part) => (part.flags & ts.TypeFlags.String) !== 0));
+      const stringLike = (member) => openString(member) || (member.flags & ts.TypeFlags.StringLiteral) !== 0;
+      if (members.length > 0 && members.every(stringLike) && members.some(openString)) return true;
+      if (members.length > 0 && members.every((member) => !stringLike(member))) return false;
+    }
   }
-  if (!Array.isArray(definition.variants)) return null;
+  if (!Array.isArray(definition.variants)) return unknown(typeId, type, "a semantic type without variants (prose only)");
 
   const nextActive = new Set(active);
   nextActive.add(typeId);
   nextActive.add(`${typeId}#${type.id}`);
+  if (aliasName) nextActive.add(`${typeId}@${aliasName}`);
+  // the constituents of a named union (Expr) are checked against the variants: that named type met again against a
+  // variant is this same question
+  if (aliasName) for (const variantId of definition.variants) nextActive.add(`${variantId}@${aliasName}`);
   const allowsNullish = definition.variants.some((variantId) => variantId === "undefined" || variantId === "null");
   const constituents = (type.flags & ts.TypeFlags.Union) !== 0
     ? type.types.filter((member) => allowsNullish || (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null | ts.TypeFlags.Void)) === 0)
@@ -270,15 +314,18 @@ function matchesCommonType(type, typeId, active = new Set()) {
 }
 
 let unverifiedShapeChecks = 0;
+const unverifiedShapes = [];
 
 function checkDeclaredShape(type, typeId, context) {
   const definition = commonTypeById.get(typeId);
 
   if (!definition || !["vector", "matrix", "table", "map", "formula", "record", "semantic"].includes(definition.kind)) return 0;
+  unknownReasons = [];
   const matches = matchesCommonType(type, typeId);
   if (matches === true) return 0;
   if (matches === null) {
     unverifiedShapeChecks += 1;
+    unverifiedShapes.push({ context, type: typeId, reasons: [...new Set(unknownReasons)] });
     return 0;
   }
   console.error(`FAIL ${context}: TypeScript shape does not match contract type "${typeId}"`);
@@ -669,11 +716,21 @@ for (const name of uncatalogued) {
   console.error(`FAIL ${name}: public function has no rStats-CS contract (run npm run spec:scaffold)`);
 }
 
+if (listUnverified) {
+  for (const item of unverifiedShapes) {
+    console.log(`UNVERIFIED ${item.context}: ${item.type}; ${item.reasons.join("; ") || "(no reason recorded)"}`);
+  }
+}
+if (unverifiedJson) {
+  const { writeFile } = await import("node:fs/promises");
+  await writeFile(resolve(root, unverifiedJson), JSON.stringify(unverifiedShapes, null, 2) + "\n");
+}
+
 if (failures > 0) {
   console.error(`rStats-CS TypeScript API check failed (${failures} mismatch(es)).`);
   process.exitCode = 1;
 } else {
   console.log(
-    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${notGivenDefaults} option(s) whose literal null means "not given" (no default); ${unverifiedShapeChecks} shape check(s) not statically expressible; ${Date.now() - started} ms).`,
+    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${notGivenDefaults} option(s) whose literal null means "not given" (no default); ${unverifiedShapeChecks} shape check(s) not statically expressible (--unverified lists them); ${Date.now() - started} ms).`,
   );
 }
