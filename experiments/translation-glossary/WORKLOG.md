@@ -1320,3 +1320,38 @@ Also reconciled stale documentation with the live dataset:
 - 715 label keys and 241 term keys in each non-English locale dictionary.
 
 Refreshed `HANDOFF.md`, `DATASET-COVERAGE-VALIDATION.md`, `FORMAT-TERMS-INVENTORY.md`, and `docs/translation-glossary.md`. The earlier coverage comparison remains a static source-value comparison (0 mismatches); it is not runtime validation or independent translation review. No runtime source, locale dictionary, API translation JSON, generated file, or test was changed.
+
+
+## 2026-12-19 — Core estimand, contrast, and interpolation-term audits
+
+Continued the source-grounded semantic audit after correcting the Brunner-Munzel relative-effect direction.
+
+### Core inferential terms refined
+
+Clarified the English definitions of:
+- confidence interval and confidence level, explicitly distinguishing interval estimation from the long-run coverage target;
+- standard error and standard deviation, distinguishing estimator sampling uncertainty from dispersion of observations;
+- residual standard error, including the ordinary least-squares expression `sqrt(RSS / dfResidual)`;
+- odds ratio, defining odds as `p / (1 - p)` and recording group-order reciprocity;
+- event rate and rate ratio, defining the exposure denominator and the first-group/second-group orientation. The Poisson implementation computes `(x1 / T1) / (x2 / T2)`.
+
+### Ordered contrasts refined
+
+- `meanDifference` now states that the contrast is signed and follows the sample/group order; `tTest` computes `mean(x) - mean(y)`, and paired inference uses ordered `x - y` differences.
+- `aucDifference` now states the contrast as `AUC(roc1) - AUC(roc2)`; `rocTest` uses the first curve minus the second and tests against zero.
+
+### Pseudomedian clarified
+
+The previous `(pseudo)median` definition was circular. `src/htest/wilcoxTest.ts` defines Walsh averages as `(x_i + x_j)/2` for `i <= j`; the exact signed-rank interval uses their order statistics and reports their median (the Hodges-Lehmann estimate). The glossary definition now records this estimator and explains that the pseudomedian is not generally interchangeable with the ordinary sample median; they coincide under a symmetric location model.
+
+### Remaining generic term keys rechecked
+
+Rechecked `categorical`, `numeric`, and `interpolate`:
+- `numeric` is an internal model-frame variable-kind discriminator and appears in model-matrix/GLM input validation, not as a built-in scalar result term.
+- `categorical` has no built-in scalar result producer or term-render path in the audited source; model-frame categorical predictors are represented as factors/level codes.
+- `interpolate` appears in time-series function documentation and error text; `naInterp` returns a numeric series, `tsoutliers` returns indices/replacements, and `tsclean.replaceMissing` is Boolean. No built-in result returns the string value `"interpolate"` for term lookup.
+- All three remain unselected. The audit now records the exact source paths and the limits of this conclusion.
+
+Updated `FORMAT-TERMS-INVENTORY.md` to reconcile the current 215 selected / 26 unselected split. The earlier 32-key triage is retained only as historical context.
+
+Only glossary English definitions/contexts and audit documentation changed. No locale translation, runtime source, API translation JSON, generated file, or test changed. All review statuses remain `transcribed-not-independently-reviewed`.
