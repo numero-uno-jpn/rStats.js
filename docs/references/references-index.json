@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 506,
-    "withDOI": 391,
-    "withPMID": 77,
+    "records": 515,
+    "withDOI": 399,
+    "withPMID": 80,
     "withISBN": 59,
-    "withJapaneseNotes": 506,
-    "linkedToApi": 397
+    "withJapaneseNotes": 515,
+    "linkedToApi": 408
   },
   "records": [
     {
@@ -2975,9 +2975,15 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Egger 検定の原著論文。</p>\n<p>ファネルプロットの非対称性を定量的に検定することで\nメタ解析における出版バイアスを検出する回帰ベースの手法を提案した。</p>\n<p>効果量をその標準誤差の逆数で回帰した切片が\nゼロから有意に乖離するかどうかで非対称性を評価する。</p>\n<p>メタ解析の出版バイアス評価の標準的手法として広く使われている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "regtest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/metaAnalysis.ts"
+      ]
     },
     {
       "id": "begg1994",
@@ -3956,13 +3962,15 @@
       "apiFunctions": [
         "dunnTest",
         "kwAllPairsDunnTest",
-        "kwManyOneDunnTest"
+        "kwManyOneDunnTest",
+        "pairwiseWilcoxTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/multipleComparisons.ts"
+        "src/htest/multipleComparisons.ts",
+        "src/htest/pairwise.ts"
       ]
     },
     {
@@ -4027,12 +4035,15 @@
       "noteJa": "<p>同等性検定 (TOST: 二つの片側検定) の原著論文。equivalence パッケージの tost() が実装する手法。</p>",
       "apiFunctions": [
         "binomDiffEquivalenceTest",
+        "bootTTOST",
+        "logTOST",
         "tTOST",
         "tost",
         "twoSampleMeanEquivalence",
         "twoSampleMeanNis",
         "twoSampleProportionEquivalence",
-        "twoSampleProportionNis"
+        "twoSampleProportionNis",
+        "wilcoxTOST"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -5628,13 +5639,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Holm の step-down 法による family-wise error rate (FWER) 制御の原著論文。pAdjust の holm 法の根拠。</p>",
       "apiFunctions": [
-        "pAdjust"
+        "pAdjust",
+        "pairwiseWilcoxTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/pAdjust.ts"
+        "src/htest/pAdjust.ts",
+        "src/htest/pairwise.ts"
       ]
     },
     {
@@ -7367,14 +7380,16 @@
       "apiFunctions": [
         "genqInterval",
         "heterogeneityIntervals",
-        "metagen"
+        "metagen",
+        "netmeasures"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
-        "src/meta/metagen.ts"
+        "src/meta/metagen.ts",
+        "src/meta/netmeta.ts"
       ]
     },
     {
@@ -7411,7 +7426,10 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ネットワークメタ解析をグラフ・電気回路として定式化し、ラプラシアン行列の Moore–Penrose 逆行列で整合的な治療効果を推定する方法。src/meta/netmeta.ts の graph-theoretic frequentist NMA の根拠。</p>",
       "apiFunctions": [
-        "netmeta"
+        "decompDesign",
+        "netconnection",
+        "netmeta",
+        "netsplit"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -7456,9 +7474,17 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>多腕試験を含むネットワークメタ解析で整合性・非整合性モデルを多変量ランダム効果メタ回帰として推定する方法。src/meta/netmeta.ts の multivariate meta-regression による整合性評価の候補出典。ソースコメントの著者表記 (Jackson, White and Riley) とは一致しないため、実装側の参照先との対応は要確認。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "decompDesign",
+        "netmeasures",
+        "pairwise"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "ruecker_schwarzer2015",
@@ -7494,6 +7520,8 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>頻度論的ネットワークメタ解析の治療順位指標 P-score を導入する論文。src/meta/netmeta.ts の P-score 計算の根拠。</p>",
       "apiFunctions": [
+        "netleague",
+        "netposet",
         "netrank"
       ],
       "apiAreas": [
@@ -7540,7 +7568,8 @@
       "noteJa": "<p>治療を構成要素の組合せとして扱う component network meta-analysis を説明。src/meta/netmeta.ts の additive component model の根拠。</p>",
       "apiFunctions": [
         "discomb",
-        "netcomb"
+        "netcomb",
+        "netsplit"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -9249,15 +9278,17 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>クラスタ頑健分散推定と小クラスタ数での推論を実務的・理論的に整理した論文。src/meta/rmaRobust.ts の CRVE と小標本補正の背景資料。</p>",
+      "noteJa": "<p>クラスタ頑健分散推定と小クラスタ数での推論を実務的・理論的に整理した論文。src/meta/rmaRobust.ts の CRVE と小標本補正、および src/models/sandwich.ts の vcovCL の理論的背景。</p>",
       "apiFunctions": [
-        "robustRma"
+        "robustRma",
+        "vcovCL"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/rmaRobust.ts"
+        "src/meta/rmaRobust.ts",
+        "src/models/sandwich.ts"
       ]
     },
     {
@@ -10631,7 +10662,9 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ランダム効果メタ解析における全体効果検定の Hartung–Knapp 分散補正を提案した論文。src/meta/metagen.ts の t 分布・k−1 自由度による推論の根拠。</p>",
       "apiFunctions": [
+        "confintRma",
         "metagen",
+        "predictRma",
         "rma",
         "rmaMv"
       ],
@@ -10642,7 +10675,8 @@
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -10674,6 +10708,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ランダム効果メタ回帰における係数検定の小標本補正を扱う論文。src/meta/metagen.ts および metareg の Hartung–Knapp 型推論の根拠。</p>",
       "apiFunctions": [
+        "confintRma",
         "metareg",
         "rmaMv"
       ],
@@ -10684,7 +10719,8 @@
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -10717,6 +10753,7 @@
       "noteJa": "<p>ランダム効果メタ解析における Sidik–Jonkman 異質性分散推定量の原著。src/meta/metagen.ts の methodTau=SJ の根拠。</p>",
       "apiFunctions": [
         "metagen",
+        "predictRma",
         "rma",
         "rmaMv"
       ],
@@ -10727,7 +10764,8 @@
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -16573,13 +16611,15 @@
       "apiFunctions": [
         "frdAllPairsConoverTest",
         "kwAllPairsConoverTest",
-        "kwManyOneConoverTest"
+        "kwManyOneConoverTest",
+        "pairwiseWilcoxTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/multipleComparisons.ts"
+        "src/htest/multipleComparisons.ts",
+        "src/htest/pairwise.ts"
       ]
     },
     {
@@ -18693,13 +18733,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ブートストラップ標準誤差、信頼区間、BCa 法などの理論と実装を体系化した教科書。src/htest/mcreg.ts の bootstrap 信頼区間の根拠。</p>",
       "apiFunctions": [
+        "bootTTOST",
         "mcreg"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/mcreg.ts"
+        "src/htest/mcreg.ts",
+        "src/htest/tostExtra.ts"
       ]
     },
     {
@@ -19695,6 +19737,375 @@
       ],
       "sourceFiles": [
         "src/models/step.ts"
+      ]
+    },
+    {
+      "id": "white1980",
+      "citationKey": "white1980",
+      "type": "article",
+      "title": "A Heteroskedasticity-Consistent Covariance Matrix Estimator and a Direct Test for Heteroskedasticity",
+      "authors": [
+        "White H"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Econometrica",
+        "volume": 48,
+        "issue": 4,
+        "pages": "817-838"
+      },
+      "identifiers": {
+        "DOI": "10.2307/1912934"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/1912934",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/1912934"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>線形回帰の異分散に頑健な sandwich 共分散行列推定量 HC0 と異分散検定を提案した原著。src/models/sandwich.ts の vcovHC の基礎。</p>",
+      "apiFunctions": [
+        "vcovHC"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/sandwich.ts"
+      ]
+    },
+    {
+      "id": "mackinnon_white1985",
+      "citationKey": "mackinnon_white1985",
+      "type": "article",
+      "title": "Some Heteroskedasticity-Consistent Covariance Matrix Estimators with Improved Finite Sample Properties",
+      "authors": [
+        "MacKinnon JG",
+        "White H"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "Journal of Econometrics",
+        "volume": 29,
+        "issue": 3,
+        "pages": "305-325"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0304-4076(85)90158-7"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0304-4076(85)90158-7",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0304-4076(85)90158-7"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>HC1・HC2・HC3 など有限標本特性を改善する異分散頑健共分散推定量を比較・提案した論文。src/models/sandwich.ts の補正係数の根拠。</p>",
+      "apiFunctions": [
+        "vcovHC"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/sandwich.ts"
+      ]
+    },
+    {
+      "id": "zeileis2004",
+      "citationKey": "zeileis2004",
+      "type": "article",
+      "title": "Econometric Computing with HC and HAC Covariance Matrix Estimators",
+      "authors": [
+        "Zeileis A"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 11,
+        "issue": 10,
+        "pages": "1-17"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v011.i10"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v011.i10",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v011.i10"
+        },
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v011i10"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>HC/HAC sandwich 共分散行列推定量の実装設計と再利用可能な計算部品を説明する論文。src/models/sandwich.ts の実装構成の根拠。</p>",
+      "apiFunctions": [
+        "vcovCL",
+        "vcovHC"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/sandwich.ts"
+      ]
+    },
+    {
+      "id": "olsson1979",
+      "citationKey": "olsson1979",
+      "type": "article",
+      "title": "Maximum Likelihood Estimation of the Polychoric Correlation Coefficient",
+      "authors": [
+        "Olsson U"
+      ],
+      "year": 1979,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 44,
+        "issue": 4,
+        "pages": "443-460"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02296207"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02296207",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02296207"
+        },
+        {
+          "label": "Cambridge Core",
+          "url": "https://www.cambridge.org/core/journals/psychometrika/article/maximum-likelihood-estimation-of-the-polychoric-correlation-coefficient/6B7F0D9F3A3B2E0A"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>潜在する二変量正規変数を仮定し、閾値と相関を最尤推定する polychoric correlation の原著。src/htest/polycor.ts の polychoric 推定の根拠。</p>",
+      "apiFunctions": [
+        "polychor"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/polycor.ts"
+      ]
+    },
+    {
+      "id": "drasgow1986",
+      "citationKey": "drasgow1986",
+      "type": "chapter",
+      "title": "Polychoric and Polyserial Correlations",
+      "authors": [
+        "Drasgow F"
+      ],
+      "year": 1986,
+      "publication": {
+        "containerTitle": "Encyclopedia of Statistical Sciences",
+        "publisher": "Wiley",
+        "volume": 7,
+        "pages": "68-74",
+        "editors": [
+          "Kotz S",
+          "Johnson NL",
+          "Read CB"
+        ]
+      },
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>polychoric と polyserial correlation の定義、潜在連続変数モデル、推定と利用を整理した概説章。src/htest/polycor.ts の polyserial 推定と polychoric/polyserial の共通理論の根拠。</p>",
+      "apiFunctions": [
+        "polychor",
+        "polyserial"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/polycor.ts"
+      ]
+    },
+    {
+      "id": "viechtbauer2010",
+      "citationKey": "viechtbauer2010",
+      "type": "article",
+      "title": "Conducting Meta-Analyses in R with the metafor Package",
+      "authors": [
+        "Viechtbauer W"
+      ],
+      "year": 2010,
+      "publication": {
+        "journal": "Journal of Statistical Software",
+        "volume": 36,
+        "issue": 3,
+        "pages": "1-48"
+      },
+      "identifiers": {
+        "DOI": "10.18637/jss.v036.i03"
+      },
+      "canonicalDOI": "https://doi.org/10.18637/jss.v036.i03",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.18637/jss.v036.i03"
+        },
+        {
+          "label": "Full text",
+          "url": "https://www.jstatsoft.org/article/view/v036i03"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>metafor の効果量変換、固定・ランダム効果モデル、メタ回帰、信頼区間・予測区間、出版バイアス検定と診断機能を解説した論文。src/models/metaAnalysis.ts の metafor 互換 API 群の根拠。</p>",
+      "apiFunctions": [
+        "confintRma",
+        "escalc",
+        "predictRma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/metaAnalysis.ts"
+      ]
+    },
+    {
+      "id": "harbord2006",
+      "citationKey": "harbord2006",
+      "type": "article",
+      "title": "A Modified Test for Small-Study Effects in Meta-Analyses of Controlled Trials with Binary Endpoints",
+      "authors": [
+        "Harbord RM",
+        "Egger M",
+        "Sterne JAC"
+      ],
+      "year": 2006,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 25,
+        "issue": 20,
+        "pages": "3443-3457"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.2380",
+        "PMID": "16345038"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.2380",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16345038/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.2380"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16345038/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二値アウトカムのメタ分析で small-study effects を検出する、効率スコアとその分散に基づく回帰検定を提案した論文。src/models/metaAnalysis.ts の regtest における Harbord 検定の根拠。</p>",
+      "apiFunctions": [
+        "regtest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/metaAnalysis.ts"
+      ]
+    },
+    {
+      "id": "peters2006",
+      "citationKey": "peters2006",
+      "type": "article",
+      "title": "Comparison of Two Methods to Detect Publication Bias in Meta-Analysis",
+      "authors": [
+        "Peters JL",
+        "Sutton AJ",
+        "Jones DR",
+        "Abrams KR",
+        "Rushton L"
+      ],
+      "year": 2006,
+      "publication": {
+        "journal": "JAMA",
+        "volume": 295,
+        "issue": 6,
+        "pages": "676-680"
+      },
+      "identifiers": {
+        "DOI": "10.1001/jama.295.6.676",
+        "PMID": "16467236"
+      },
+      "canonicalDOI": "https://doi.org/10.1001/jama.295.6.676",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16467236/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1001/jama.295.6.676"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16467236/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/models/metaAnalysis.ts の regtest における Peters 検定の根拠。</p>",
+      "apiFunctions": [
+        "regtest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/metaAnalysis.ts"
+      ]
+    },
+    {
+      "id": "cox1974_polyserial",
+      "citationKey": "cox1974_polyserial",
+      "type": "article",
+      "title": "Estimation of the Correlation between a Continuous and a Discrete Variable",
+      "authors": [
+        "Cox NR"
+      ],
+      "year": 1974,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 30,
+        "issue": 1,
+        "pages": "171-178"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2529626",
+        "PMID": "4813380"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2529626",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/4813380/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2529626"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/4813380/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>潜在する連続正規変数を閾値で離散化した観測変数と、別の連続変数との相関を最尤推定する polyserial correlation の原著。src/htest/polycor.ts の polyserial 推定の根拠。</p>",
+      "apiFunctions": [
+        "polyserial"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/polycor.ts"
       ]
     }
   ]
