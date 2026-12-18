@@ -396,3 +396,20 @@ Definitions separate test power calculations from the underlying tests and disti
 ## Validator source-kind correction
 
 During a schema review, noticed that the 19 English-identity fallback label entries use the explicit source discriminator `FormatLocale.labels (English identity fallback)`, not the shorter `FormatLocale.labels` string. Updated `validate.mjs` to recognize the exact discriminator and validate those keys against the non-English `labels` maps while confirming the key is absent from English `labels`. Updated the procedure to record the exact discriminator. This was a validator defect found by static review; the glossary data itself was already manually source-checked with the correct map selection.
+
+
+## Test-definition semantic review against API descriptions
+
+Cross-checked 12 test definitions against their actual API summary descriptions in `docs/ja/api/hypothesis-tests.json` and sharpened the English definitions/context fields:
+- Brunner-Munzel: explicit relative-effect null (P(X<Y)+P(X=Y)/2=1/2), without equal-variance or equal-shape assumptions.
+- Friedman and Cochran Q: unreplicated complete-block design; Cochran Q is the Friedman rank test on a binary response matrix.
+- Jonckheere-Terpstra: equal-distribution null against ordered alternatives.
+- Pearson chi-squared: distinguishes goodness-of-fit for a count vector from independence in a contingency table.
+- Kruskal-Wallis: equal-distribution null, with a caution that a location interpretation requires shape assumptions.
+- Fisher exact: exact conditional association test given table margins.
+- McNemar and Stuart-Maxwell: clarify symmetry/marginal-homogeneity targets and paired square tables.
+- Linear-by-linear association: ordered-by-ordered contingency-table association.
+- Pearson chi-square normality: equal-probability classes under the fitted normal distribution.
+- Fligner-Killeen: median-centered rank-based homogeneity-of-variance test.
+
+These edits improve the definitions, not the locale translations. The corresponding entries remain marked `transcribed-not-independently-reviewed`; the source-backed semantic refinement does not constitute specialist approval of the translations.
