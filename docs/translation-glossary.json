@@ -1516,7 +1516,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Scale or measurement scale",
+      "definition": "A model-specific parameter or estimate describing the spread of an error distribution or residuals. In parametric survival/AFT and Tobit models it is the scale parameter of the assumed error distribution; in robust regression it is an estimated residual scale. It is not a measurement scale such as nominal or ordinal.",
       "translations": {
         "en": "scale",
         "ja": "尺度",
@@ -1527,9 +1527,9 @@
         "ko": "척도",
         "ptBR": "escala"
       },
-      "note": "Context-sensitive; do not reuse automatically for a distribution's scale parameter.",
+      "note": "Do not treat this as one universal parameter across models. In `survreg`/`tobit` it belongs to the parametric error distribution; in `rlm` it summarizes residual spread and depends on the robust scale estimator (for example MAD, Huber, or proposal 2).",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in distribution and model results; may refer to a distribution's scale parameter or to a scale used in measurement/transformation, so consult the result context."
+      "context": "The `scale` result field is used by `SurvregResult` (one error-distribution scale per stratum), `TobitSummaryResult` (the Tobit error-distribution scale), and `RlmResult` (the estimated robust residual scale). Its exact interpretation and estimator depend on the model family."
     },
     {
       "id": "rss",
