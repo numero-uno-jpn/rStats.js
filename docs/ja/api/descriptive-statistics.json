@@ -1807,7 +1807,7 @@
   "cusum#@param options": {
     "hash": "2dfa33d8ab8c",
     "en": "CUSUM chart settings, including group sizes, target, reference value, and decision interval.",
-    "ja": ""
+    "ja": "群の大きさ、目標値、参照値、判定区間など、CUSUM 管理図の設定です。"
   },
   "cusum#summary": {
     "hash": "59b578232677",
@@ -1827,12 +1827,12 @@
   "cut#@param options": {
     "hash": "eabec2f0382a",
     "en": "Whether intervals are right-closed and whether endpoint labels are included.",
-    "ja": ""
+    "ja": "区間を右閉にするかどうかと、端点のラベルを含めるかどうかを指定します。"
   },
   "cut#@param x": {
     "hash": "2d194a0296ab",
     "en": "Numeric or categorical values to assign to intervals.",
-    "ja": ""
+    "ja": "区間に割り当てる数値またはカテゴリ値です。"
   },
   "cut#summary": {
     "hash": "3f2145df1db1",
@@ -1927,7 +1927,7 @@
   "ewma#@param options": {
     "hash": "3e74212ba615",
     "en": "EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.",
-    "ja": ""
+    "ja": "群の大きさ、目標値、平滑化パラメータ、管理限界など、EWMA 管理図の設定です。"
   },
   "ewma#summary": {
     "hash": "dd9f93982179",
@@ -2302,7 +2302,7 @@
   "ocCurves#@param options": {
     "hash": "451ec7e44891",
     "en": "Operating-characteristic curve settings, including the shift range and number of points.",
-    "ja": ""
+    "ja": "シフトの範囲や点の数など、動作特性曲線の設定です。"
   },
   "ocCurves#summary": {
     "hash": "29d0058e83dc",
@@ -2377,7 +2377,7 @@
   "processCapability#@param options": {
     "hash": "a8093d0f4e74",
     "en": "Confidence level and other settings for process-capability indices.",
-    "ja": ""
+    "ja": "工程能力指数の信頼水準とその他の設定です。"
   },
   "processCapability#@param specLimits": {
     "hash": "2356c6ebf6d2",
@@ -2792,8 +2792,7 @@
   "tabulate(1)#@example": {
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
-    "ja": "⟦code1⟧\n *",
-    "stale": true
+    "ja": "⟦code1⟧"
   },
   "tabulate(1)#@param bin": {
     "hash": "341e993f1bda",
