@@ -436,3 +436,20 @@ The glossary now has **179 entries**: 67 property labels and 112 terms/procedure
 3. Review cross-locale semantic flags (spectral phase, treatment wording, trend/remainder, and test-name variants).
 4. Run `validate.mjs` in a real repository checkout; it remains unexecuted here.
 5. Reconcile the procedure/worklog after any further batch and preserve the exact branch tip.
+
+
+## Exact test-variant distinctions
+
+Added two source-backed entries:
+- Campbell's Pearson `N-1` chi-squared test: Pearson's statistic scaled by `(N - 1) / N), without continuity correction; kept distinct from ordinary Pearson chi-squared.
+- Exact one-sample Kolmogorov-Smirnov test: kept distinct from the exact two-sample KS test and from asymptotic p-value variants.
+
+The glossary now contains **181 entries** (67 labels + 114 result terms/procedures/power-design labels). The 241-key terms inventory has 127 unselected keys. A source-exact pass across all 181 entries found no locale mismatches or placeholder mismatches; all IDs are unique and all definitions/contexts are non-empty.
+
+## Current restart point
+
+1. Review the newest two test variants and the broader test/power definitions for statistical precision.
+2. Select further high-value entries from the 127 remaining term keys only where they represent distinct concepts or materially different designs.
+3. Review the 181 entries for cross-locale semantic issues and document candidates without modifying runtime locale dictionaries.
+4. Run the validator from a real repository checkout and record its actual output.
+5. Keep the API inventory, procedure, and work log synchronized.
