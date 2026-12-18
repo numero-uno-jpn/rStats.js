@@ -1042,6 +1042,627 @@
         "ptBR": "tamanho da amostra"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "meanDifference",
+      "concept": "mean difference",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "mean difference"
+      },
+      "definition": "Difference between two group means, reported as a test estimate or effect measure.",
+      "context": "Two-sample and related comparison results.",
+      "translations": {
+        "en": "mean difference",
+        "ja": "平均の差",
+        "fr": "différence de moyennes",
+        "de": "Mittelwertdifferenz",
+        "es": "diferencia de medias",
+        "zhHans": "均值差",
+        "ko": "평균 차이",
+        "ptBR": "diferença de médias"
+      },
+      "note": "The locale dictionary also contains the near-synonymous key 'difference in means'; keep source-specific variants distinguishable where their contexts differ.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "meanInGroup",
+      "concept": "mean in group {a}",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "mean in group {a}"
+      },
+      "definition": "The arithmetic mean of observations in the group identified by {a}.",
+      "context": "Group comparison results; {a} is a data-derived group label.",
+      "translations": {
+        "en": "mean in group {a}",
+        "ja": "群 {a} の平均",
+        "fr": "moyenne dans le groupe {a}",
+        "de": "Mittelwert in Gruppe {a}",
+        "es": "media en el grupo {a}",
+        "zhHans": "{a} 组的均值",
+        "ko": "{a} 집단의 평균",
+        "ptBR": "média no grupo {a}"
+      },
+      "note": "The placeholder {a} is retained verbatim in every locale.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "meanOfDifferences",
+      "concept": "mean of the differences",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "mean of the differences"
+      },
+      "definition": "The arithmetic mean of paired or matched observation-level differences.",
+      "context": "Paired-sample results.",
+      "translations": {
+        "en": "mean of the differences",
+        "ja": "差の平均",
+        "fr": "moyenne des différences",
+        "de": "Mittelwert der Differenzen",
+        "es": "media de las diferencias",
+        "zhHans": "差值的均值",
+        "ko": "차이의 평균",
+        "ptBR": "média das diferenças"
+      },
+      "note": "Do not conflate with a difference between two independently calculated group means.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "differenceInLocation",
+      "concept": "difference in location",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "difference in location"
+      },
+      "definition": "Difference between the location parameters or central positions of two distributions.",
+      "context": "Two-sample location tests.",
+      "translations": {
+        "en": "difference in location",
+        "ja": "位置の差",
+        "fr": "différence de position",
+        "de": "Lageunterschied",
+        "es": "diferencia de localización",
+        "zhHans": "位置差异",
+        "ko": "위치 차이",
+        "ptBR": "diferença de localização"
+      },
+      "note": "Location is broader than the arithmetic mean and may be defined robustly.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "locationShift",
+      "concept": "location shift",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "location shift"
+      },
+      "definition": "A shift in the location of one distribution relative to another.",
+      "context": "Two-sample location tests.",
+      "translations": {
+        "en": "location shift",
+        "ja": "位置のずれ",
+        "fr": "décalage de position",
+        "de": "Lageverschiebung",
+        "es": "desplazamiento de localización",
+        "zhHans": "位置偏移",
+        "ko": "위치 이동",
+        "ptBR": "deslocamento de localização"
+      },
+      "note": "Not necessarily a difference in arithmetic means.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pseudomedian",
+      "concept": "(pseudo)median",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "(pseudo)median"
+      },
+      "definition": "The median or pseudomedian, depending on the test and its estimator.",
+      "context": "Nonparametric one- and two-sample procedures.",
+      "translations": {
+        "en": "(pseudo)median",
+        "ja": "(疑似) 中央値",
+        "fr": "(pseudo-)médiane",
+        "de": "(Pseudo-)Median",
+        "es": "pseudomediana",
+        "zhHans": "(伪)中位数",
+        "ko": "(의사)중앙값",
+        "ptBR": "(pseudo)mediana"
+      },
+      "note": "Parentheses in the English label intentionally cover both related statistics.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oddsRatio",
+      "concept": "odds ratio",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "odds ratio"
+      },
+      "definition": "The ratio of the odds of an event between two groups or conditions.",
+      "context": "Binary-outcome and contingency-table analyses.",
+      "translations": {
+        "en": "odds ratio",
+        "ja": "オッズ比",
+        "fr": "rapport de cotes",
+        "de": "Odds-Ratio",
+        "es": "razón de odds",
+        "zhHans": "比值比",
+        "ko": "오즈비",
+        "ptBR": "razão de chances"
+      },
+      "note": "Keep distinct from a risk ratio or rate ratio.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "commonOddsRatio",
+      "concept": "common odds ratio",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "common odds ratio"
+      },
+      "definition": "A common odds ratio estimated across strata or tables under a shared-effect assumption.",
+      "context": "Stratified contingency-table analyses.",
+      "translations": {
+        "en": "common odds ratio",
+        "ja": "共通オッズ比",
+        "fr": "rapport de cotes commun",
+        "de": "gemeinsames Odds-Ratio",
+        "es": "razón de odds común",
+        "zhHans": "共同比值比",
+        "ko": "공통 오즈비",
+        "ptBR": "razão de chances comum"
+      },
+      "note": "The assumption of a common effect is part of the concept.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "varianceRatio",
+      "concept": "ratio of variances",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "ratio of variances"
+      },
+      "definition": "The variance in one group divided by the variance in another group.",
+      "context": "Tests comparing two variances.",
+      "translations": {
+        "en": "ratio of variances",
+        "ja": "分散比",
+        "fr": "rapport des variances",
+        "de": "Varianzverhältnis",
+        "es": "razón de varianzas",
+        "zhHans": "方差比",
+        "ko": "분산비",
+        "ptBR": "razão de variâncias"
+      },
+      "note": "The order of numerator and denominator is determined by the particular test.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "scaleRatio",
+      "concept": "ratio of scales",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "ratio of scales"
+      },
+      "definition": "The ratio of scale parameters of two distributions.",
+      "context": "Scale-comparison procedures.",
+      "translations": {
+        "en": "ratio of scales",
+        "ja": "尺度の比",
+        "fr": "rapport des échelles",
+        "de": "Skalenverhältnis",
+        "es": "razón de escalas",
+        "zhHans": "尺度比",
+        "ko": "척도비",
+        "ptBR": "razão de escalas"
+      },
+      "note": "Here scale means a distribution parameter, not a measurement scale.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "probabilityOfSuccess",
+      "concept": "probability of success",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "probability of success"
+      },
+      "definition": "The probability of a success on a single Bernoulli trial.",
+      "context": "Binomial and related models.",
+      "translations": {
+        "en": "probability of success",
+        "ja": "成功の確率",
+        "fr": "probabilité de succès",
+        "de": "Erfolgswahrscheinlichkeit",
+        "es": "probabilidad de éxito",
+        "zhHans": "成功概率",
+        "ko": "성공 확률",
+        "ptBR": "probabilidade de sucesso"
+      },
+      "note": "Success is the designated outcome category, not a value judgment.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "eventRate",
+      "concept": "event rate",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "event rate"
+      },
+      "definition": "The number of events relative to an exposure or observation-time denominator.",
+      "context": "Rate and incidence analyses.",
+      "translations": {
+        "en": "event rate",
+        "ja": "事象の率",
+        "fr": "taux d'événements",
+        "de": "Ereignisrate",
+        "es": "tasa de eventos",
+        "zhHans": "事件率",
+        "ko": "사건율",
+        "ptBR": "taxa de eventos"
+      },
+      "note": "The denominator and time unit depend on the analysis; do not assume person-years.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "rateRatio",
+      "concept": "rate ratio",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "rate ratio"
+      },
+      "definition": "The ratio of two event rates.",
+      "context": "Rate and incidence comparisons.",
+      "translations": {
+        "en": "rate ratio",
+        "ja": "率の比",
+        "fr": "rapport de taux",
+        "de": "Ratenverhältnis",
+        "es": "razón de tasas",
+        "zhHans": "率比",
+        "ko": "율비",
+        "ptBR": "razão de taxas"
+      },
+      "note": "Keep distinct from an odds ratio and a risk ratio.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "differenceInProportions",
+      "concept": "difference in proportions",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "difference in proportions"
+      },
+      "definition": "The difference between two population or sample proportions.",
+      "context": "Proportion tests and confidence intervals.",
+      "translations": {
+        "en": "difference in proportions",
+        "ja": "比率の差",
+        "fr": "différence de proportions",
+        "de": "Anteilsdifferenz",
+        "es": "diferencia de proporciones",
+        "zhHans": "比例差异",
+        "ko": "비율 차이",
+        "ptBR": "diferença de proporções"
+      },
+      "note": "The dictionary also has the singular key 'difference in proportion' as a separate output phrase.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "aucDifference",
+      "concept": "AUC difference",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "AUC difference"
+      },
+      "definition": "The difference between areas under two ROC curves.",
+      "context": "ROC-curve comparisons.",
+      "translations": {
+        "en": "AUC difference",
+        "ja": "AUC の差",
+        "fr": "différence d'AUC",
+        "de": "AUC-Differenz",
+        "es": "diferencia de AUC",
+        "zhHans": "AUC 差异",
+        "ko": "AUC 차이",
+        "ptBR": "diferença de AUC"
+      },
+      "note": "The locale dictionary also has 'difference in AUC'; these are near-synonymous output phrases.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "rankBiserialCorrelation",
+      "concept": "Rank-Biserial Correlation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "Rank-Biserial Correlation"
+      },
+      "definition": "A rank-based effect-size measure associated with two-group comparisons.",
+      "context": "Nonparametric two-sample procedures.",
+      "translations": {
+        "en": "Rank-Biserial Correlation",
+        "ja": "順位双列相関",
+        "fr": "Corrélation bisériale de rangs",
+        "de": "Rang-Biseriale Korrelation",
+        "es": "Correlación biserial de rangos",
+        "zhHans": "秩双列相关",
+        "ko": "순위 이연 상관",
+        "ptBR": "Correlação bisserial de postos"
+      },
+      "note": "Do not conflate with the general correlation coefficient.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "numberOfSuccesses",
+      "concept": "number of successes",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "number of successes"
+      },
+      "definition": "The count of observations classified as successes.",
+      "context": "Binomial and proportion procedures.",
+      "translations": {
+        "en": "number of successes",
+        "ja": "成功数",
+        "fr": "nombre de succès",
+        "de": "Anzahl der Erfolge",
+        "es": "número de éxitos",
+        "zhHans": "成功次数",
+        "ko": "성공 횟수",
+        "ptBR": "número de sucessos"
+      },
+      "note": "The definition of success is specified by the model or test.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "numberOfEvents",
+      "concept": "number of events",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "number of events"
+      },
+      "definition": "The count of observed events.",
+      "context": "Event, survival, and count-data results.",
+      "translations": {
+        "en": "number of events",
+        "ja": "イベント数",
+        "fr": "nombre d'événements",
+        "de": "Anzahl der Ereignisse",
+        "es": "número de eventos",
+        "zhHans": "事件数",
+        "ko": "사건 수",
+        "ptBR": "número de eventos"
+      },
+      "note": "Not the same as the number of trials or people at risk.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "numberOfTrials",
+      "concept": "number of trials",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "number of trials"
+      },
+      "definition": "The number of Bernoulli or binomial trials.",
+      "context": "Binomial and proportion procedures.",
+      "translations": {
+        "en": "number of trials",
+        "ja": "試行数",
+        "fr": "nombre d'essais",
+        "de": "Anzahl der Versuche",
+        "es": "número de ensayos",
+        "zhHans": "试验次数",
+        "ko": "시행 횟수",
+        "ptBR": "número de ensaios"
+      },
+      "note": "Keep distinct from number of successes.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "gaussianFamily",
+      "concept": "gaussian",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "gaussian"
+      },
+      "definition": "The Gaussian (normal) distribution family.",
+      "context": "Model-family labels.",
+      "translations": {
+        "en": "gaussian",
+        "ja": "正規",
+        "fr": "gaussienne",
+        "de": "Normal",
+        "es": "gaussiana",
+        "zhHans": "高斯",
+        "ko": "정규",
+        "ptBR": "normal"
+      },
+      "note": "A family label, not a parameter.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "binomialFamily",
+      "concept": "binomial",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "binomial"
+      },
+      "definition": "The binomial distribution family.",
+      "context": "Model-family labels.",
+      "translations": {
+        "en": "binomial",
+        "ja": "二項",
+        "fr": "binomiale",
+        "de": "Binomial",
+        "es": "binomial",
+        "zhHans": "二项",
+        "ko": "이항",
+        "ptBR": "binomial"
+      },
+      "note": "A family label, not a parameter.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "poissonFamily",
+      "concept": "poisson",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "poisson"
+      },
+      "definition": "The Poisson distribution family.",
+      "context": "Model-family labels.",
+      "translations": {
+        "en": "poisson",
+        "ja": "Poisson",
+        "fr": "Poisson",
+        "de": "Poisson",
+        "es": "Poisson",
+        "zhHans": "泊松",
+        "ko": "포아송",
+        "ptBR": "Poisson"
+      },
+      "note": "A family label, not a parameter.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "gammaFamily",
+      "concept": "Gamma",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "Gamma"
+      },
+      "definition": "The gamma distribution family.",
+      "context": "Model-family labels.",
+      "translations": {
+        "en": "Gamma",
+        "ja": "ガンマ",
+        "fr": "Gamma",
+        "de": "Gamma",
+        "es": "Gamma",
+        "zhHans": "伽马",
+        "ko": "감마",
+        "ptBR": "Gama"
+      },
+      "note": "Preserve the source capitalization in English.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "inverseGaussianFamily",
+      "concept": "inverse.gaussian",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "inverse.gaussian"
+      },
+      "definition": "The inverse Gaussian distribution family.",
+      "context": "Model-family labels.",
+      "translations": {
+        "en": "inverse.gaussian",
+        "ja": "逆ガウス",
+        "fr": "gaussienne inverse",
+        "de": "inverse Gauß",
+        "es": "gaussiana inversa",
+        "zhHans": "逆高斯",
+        "ko": "역가우스",
+        "ptBR": "normal inversa"
+      },
+      "note": "The English source key uses a dot between the words.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "quasiBinomialFamily",
+      "concept": "quasibinomial",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "quasibinomial"
+      },
+      "definition": "The quasi-binomial model family, allowing dispersion beyond the binomial variance specification.",
+      "context": "Generalized linear model family labels.",
+      "translations": {
+        "en": "quasibinomial",
+        "ja": "準二項",
+        "fr": "quasi-binomiale",
+        "de": "Quasi-Binomial",
+        "es": "cuasibinomial",
+        "zhHans": "拟二项",
+        "ko": "준이항",
+        "ptBR": "quase-binomial"
+      },
+      "note": "Not a probability distribution in the strict sense; this is a quasi-likelihood family.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "quasiPoissonFamily",
+      "concept": "quasipoisson",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "quasipoisson"
+      },
+      "definition": "The quasi-Poisson model family, allowing an estimated dispersion parameter.",
+      "context": "Generalized linear model family labels.",
+      "translations": {
+        "en": "quasipoisson",
+        "ja": "準 Poisson",
+        "fr": "quasi-Poisson",
+        "de": "Quasi-Poisson",
+        "es": "cuasi-Poisson",
+        "zhHans": "拟泊松",
+        "ko": "준포아송",
+        "ptBR": "quase-Poisson"
+      },
+      "note": "Not a probability distribution in the strict sense; this is a quasi-likelihood family.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "negativeBinomialFamily",
+      "concept": "negative.binomial",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms (English fallback key)",
+        "displayText": "negative.binomial"
+      },
+      "definition": "The negative binomial distribution family.",
+      "context": "Model-family labels.",
+      "translations": {
+        "en": "negative.binomial",
+        "ja": "負の二項",
+        "fr": "binomiale négative",
+        "de": "negativ-binomial",
+        "es": "binomial negativa",
+        "zhHans": "负二项",
+        "ko": "음이항",
+        "ptBR": "binomial negativa"
+      },
+      "note": "The English source key uses a dot between the words.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
@@ -1057,5 +1678,6 @@
       "ptBR"
     ],
     "rule": "English is the source language because rStats.js development and API terminology are English-first. Japanese, French, German, Spanish, Simplified Chinese, Korean, and Brazilian Portuguese are equal-status library locales. No non-English locale is a master translation or subordinate to another."
-  }
+  },
+  "termSourcePolicy": "For FormatLocale.terms, the English source phrase is the dictionary key itself. The English locale has an empty terms map and uses identity fallback; each of the seven non-English locale files provides its own translation under that exact English key. No non-English locale is a pivot."
 }
