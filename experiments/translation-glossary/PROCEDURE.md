@@ -222,3 +222,8 @@ Do not infer a universal sample-size formula from the display name; the calculat
 ## 16. Additional rank, categorical, and rate procedures
 
 The latest glossary batch adds Mood, Tamhane T2, Quade, Page, Williams trend, Kendall concordance, runs, trend-in-proportions, Poisson-rate, exact stratified-independence, G-test, corrected Pearson/Mantel-Haenszel, and one-/two-sample proportion procedures. Keep corrections and design restrictions in the entry definition/context; do not conflate corrected and uncorrected test variants.
+
+
+## 17. Exact test variants
+
+The latest additions distinguish Campbell's Pearson N-1 chi-squared statistic from ordinary Pearson chi-squared, and exact one-sample Kolmogorov-Smirnov from exact two-sample Kolmogorov-Smirnov. When adding further variants, state the sample design, null model, correction, and whether exactness refers to the p-value calculation rather than a different inferential target.
