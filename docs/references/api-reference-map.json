@@ -11341,13 +11341,8 @@
       "references": [
         {
           "id": "viechtbauer2010",
-          "role": "software-lineage",
-          "appliesTo": "metafor package lineage for the V matrix of dependent effect sizes"
-        },
-        {
-          "id": "viechtbauer2010",
           "role": "manual",
-          "appliesTo": "exact public vcalc argument semantics and covariance-structure options as documented by the metafor help page"
+          "appliesTo": "exact public vcalc argument semantics and covariance-structure options as documented by the metafor help page; the package paper is software-lineage context, not a unique original correlation model"
         }
       ],
       "evidence": [
