@@ -273,7 +273,7 @@ export function metamean(n: readonly number[], mean: readonly number[], sd: read
  * @param options Effect-measure, null-rate, and meta-analysis settings; `sm` selects the rate transformation and `incr` the zero-count correction.
  * @category Meta-analysis
  */
-export function metarate(event: readonly number[], time: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "IRLN" | "IR" | "IRS" | "IRFT"; incr?: number } = {}): MetaResult {
+export function metarate(event: readonly number[], time: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { /** Rate effect measure: `"IRLN"` (default), `"IR"`, `"IRS"` or `"IRFT"`. */ sm?: "IRLN" | "IR" | "IRS" | "IRFT"; /** Continuity correction added to zero event counts for `"IRLN"` and `"IR"`; default `0.5`. */ incr?: number } = {}): MetaResult {
   checkOptions(options, METARATE_KEYS, "metarate"); // generated: option-keys.mjs
   event = naNumbers(event); // generated: na-normalize.mjs
   time = naNumbers(time); // generated: na-normalize.mjs
@@ -305,7 +305,7 @@ export function metarate(event: readonly number[], time: readonly number[], opti
  * @param options Effect-measure, null-proportion, and meta-analysis settings; `sm` selects the proportion transformation and `incr` the continuity correction.
  * @category Meta-analysis
  */
-export function metaprop(event: readonly number[], n: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { sm?: "PLOGIT" | "PFT" | "PAS" | "PRAW" | "PLN"; incr?: number } = {}): MetaResult {
+export function metaprop(event: readonly number[], n: readonly number[], options: MetaCommonOptions & MetaNullEffectOptions & { /** Proportion effect measure: `"PLOGIT"` (default), `"PFT"`, `"PAS"`, `"PRAW"` or `"PLN"`. */ sm?: "PLOGIT" | "PFT" | "PAS" | "PRAW" | "PLN"; /** Continuity correction for boundary event counts; default `0.5`. */ incr?: number } = {}): MetaResult {
   checkOptions(options, METAPROP_KEYS, "metaprop"); // generated: option-keys.mjs
   event = naNumbers(event); // generated: na-normalize.mjs
   n = naNumbers(n); // generated: na-normalize.mjs
