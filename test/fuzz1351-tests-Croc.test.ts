@@ -201,13 +201,16 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "power.roc.test",
-    when: (c) => powerForm(c) === "list" && [1, 2, 3].includes(["FPR11", "FPR12", "FPR21", "FPR22"].filter((k) => k in c.opts).length),
-    reason: "UNRESOLVED-Croc-2 (1.35.1 P3u): a list with some but not all of FPR11, FPR12, FPR21 and FPR22 (pROC's help: all four must be set for a partial AUC): rStats.js takes a missing upper limit as 1 and a missing lower one as 0; pROC's values follow neither that nor \"all or none\" nor \"per curve\" in every case (13 cases, experiments/check1351-p3u-log.md)",
+    when: (c) => {
+      const given = ["FPR11", "FPR12", "FPR21", "FPR22"].filter((k) => k in c.opts);
+      return powerForm(c) === "list" && given.length > 0 && given.length < 4 && throwsWith(c, /must all be given for partial areas/);
+    },
+    reason: "D1522 (design, D0401's kind; was UNRESOLVED-Croc-2): some but not all of FPR11, FPR12, FPR21 and FPR22 are an error (pROC's help: all four must be set for a partial AUC); in all 15 cases of 1.35.1 pROC's result is the one with the incomplete pair left out (experiments/w147/w3/24b-power-fpr-cases.R), and with one curve's pair alone it is not rStats.js's partial area against the other's full one (case 451: 0.9781 for 0.9587)",
   },
   {
     fn: "cov.roc",
-    when: (c) => c.opts.method === "obuchowski" && c.opts["partial.auc"] !== undefined && Number.isNaN(rv(c, "value")),
-    reason: "UNRESOLVED-Croc-3 (1.35.1 P3u; narrowed in 1.47.0): pROC's Obuchowski covariance of two partial AUCs of predictors near 1e300 is NaN (case 394, also without the correction, while var gives values: experiments/check1351-p3u-covobu1.txt); on the predictors times 2^-997 pROC gives -0.000382 (an overflow at 1e300: experiments/w147/w3/16-covroc-obu.R), but rStats.js's -1.33e-5 is not that value, and pROC's var there with the correction (0.00717) is not rStats.js's (0.000424); the partial-AUC Obuchowski variance and covariance with the correction need their own comparison (cf. D0890: pROC's var(r) is not cov(r, r))",
+    when: (c) => c.opts.method === "obuchowski" && (c.axes ?? []).includes("scaleHuge") && Number.isNaN(rv(c, "value")),
+    reason: "D1521 (r-fails; was UNRESOLVED-Croc-3): pROC's Obuchowski covariance of predictors near 1e300 is NaN (the correlations of the predictors overflow; case 394); on the predictors times 2^-997 pROC's uncorrected covariance is rStats.js's to all digits, and with McClish's correction pROC returns the uncorrected one (D0890; experiments/w147/w3/23b-obu-partial-curve.R)",
   },
 ];
 

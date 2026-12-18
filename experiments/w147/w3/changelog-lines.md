@@ -7,3 +7,4 @@
 - `rmaGlmm` and `rmaMv` compute AICc as metafor, AIC + 2q(q + 1) / max(n − q − 1, 1): with as many parameters as observations (n − q − 1 ≤ 0) it was 2q (q + 1 − n) smaller.
 - `rmaGlmm` notes "Some yi/vi values are NA." after a study estimate escalc recoded from ±Inf or a table drop00 leaves out, and counts the tables left out ("1 study with NAs omitted from model fitting.", as metafor; it said "Studies with NAs omitted ...").
 - `rmaMv`: a correlation (rho, phi) whose fit ends on a bound of its range is fitted once more from the other side and the better fit kept: GEN on equal estimates went to rho −1, a lower maximum than metafor's +1.
+- `powerRocTest` of binormal parameters refuses some but not all of `FPR11`, `FPR12`, `FPR21`, `FPR22` ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)", as pROC's help requires): it took a missing upper limit as 1 and a missing lower one as 0 (D1522).

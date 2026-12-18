@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 import { chol, density, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
-import { rmaGlmm, rmaMv } from "../src/entries/tests.js";
+import { powerRocTest, rmaGlmm, rmaMv } from "../src/entries/tests.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -162,5 +162,16 @@ describe("rma.mv: a correlation that ends on a bound is fitted again from the ot
     expect(f.rho![0]).toBeCloseTo(1, 12);
     // R: -4.333945421371995 (rStats.js before: rho -1, -4.3424)
     expect(f["fit.stats"].REML.ll).toBeCloseTo(-4.333945421371995, 9);
+  });
+});
+
+describe("powerRocTest of binormal parameters with some of the four FPR limits (UNRESOLVED-Croc-2, D1522)", () => {
+  it("is an error, as pROC's help requires all four for partial areas", () => {
+    const p = { A1: 1.5, B1: 0.5, A2: 0, B2: 0.5, rn: 0.3, ra: 0, delta: 1.5 };
+    expect(() => powerRocTest({ ...p, FPR21: 0, FPR22: 0.2 }, { ncases: 30 })).toThrow("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)");
+    expect(() => powerRocTest({ ...p, FPR11: 0, FPR12: 0.2, FPR21: 0 }, { ncases: 30 })).toThrow("must all be given");
+    // all four, or none: as before
+    expect(powerRocTest({ ...p, FPR11: 0, FPR12: 0.2, FPR21: 0, FPR22: 0.2 }, { ncases: 30 }).power).toBeGreaterThan(0);
+    expect(powerRocTest(p, { ncases: 30 }).power).toBeGreaterThan(0);
   });
 });

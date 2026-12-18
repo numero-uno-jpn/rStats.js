@@ -296,3 +296,22 @@ editing the test.
   metamv-8 KNOWN): 560 (diag(1.81e-301): R warns "not positive definite"), 472 and 515 (the experiment's covariances
   overflowed to Inf near 1e299: R stops "infinite or missing values in 'x'"; rStats.js returns V with its warning):
   D1520 (r-fails), KNOWN.
+
+## Croc-3 (finding ii) and Croc-2 (pROC's Obuchowski variance, power.roc.test's FPR limits)
+
+- 23-obu-partial.R (designed: two predictors of 30 and 30, ranges (0.8, 1) and (0.6, 0.9)): var and cov with
+  partial.auc arguments on curves made without a partial AUC give the full AUC's values whatever the range or the
+  correction (pROC's reuse.auc): 16-covroc-obu.R's 0.00717 were full-AUC variances, not partial ones. 23b (the partial
+  AUC given to the curves, as the fuzz experiment does): pROC's var, cov(r1, r2) and cov(r, r) with the correction are
+  the uncorrected ones; c22-obu.mts: rStats.js's uncorrected values equal pROC's to all printed digits (and the
+  corrected are those times the correction's scale squared, D0890); case 394 at 2^-997: pROC's uncorrected cov
+  -1.717e-6 = rStats.js's -1.33e-5 / 7.716. So no error in rStats.js; at 1e300 pROC's cov is NaN (the predictors'
+  correlations overflow): D1521 (r-fails, b). D0890's text now says variance and covariance; D1354 (reuse.auc) notes var
+  and cov too.
+- Croc-2 (13 cases, now 15): 24-power-fpr.R (designed sets) saturated at power 1: no information. 24b (the fuzz cases
+  themselves, each missing limit tried as 0, 1, the other curve's value, the same curve's other value; the full AUCs;
+  the incomplete pair left out): in all 15 R's result is the one with the incomplete pair left out (the curve whose
+  two limits are given keeps its partial area). With one complete pair alone R's value is not rStats.js's partial
+  against full (451: 0.9781 for 0.9587; not pursued). pROC's help requires all four; rStats.js filled the missing
+  ones with 0 and 1. Now an error ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of
+  them)"): D1522 (design-choice, D0401's kind; a Choice for the owner: the other option is pROC's per-curve rule).
