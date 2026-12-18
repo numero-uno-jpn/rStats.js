@@ -20,11 +20,11 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (124)
+- [R の誤り](#r-bug) (125)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (399)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (226)
-- [意図的な違い](#design-choice) (633)
-- [R に合わせた挙動](#matched) (58)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
+- [意図的な違い](#design-choice) (634)
+- [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (31)
 - [付録 A: 補足と参照](#appendix-a)
@@ -299,6 +299,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1169 | 1.35.1 | maxit が負の SANN | (`optim`, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 | R の誤り: 疑い |
 | D1479 | 1.45.0 | 小数の `maxiter` の uniroot | (1.45.0 の点検): R の `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` は "invalid format '%d'; use format %f, %e, %g or %a for numeric objects" で止まります (収束しない警告の文を作れない)。rStats.js は maxiterを切り捨て (1)、その反復の根を警告 "_NOT_ converged in 1 iteration" とともに返します (experiments/cs145-lib/p4-models-numerics-ts.txt)。 | R: R 本体; R の誤り: 疑い |
 | D1505 | 1.47.0 | QUADPACK が早く止まる所の integrate のメッセージ | (`integrate`; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = 1e8 や 1e4 での 1/sqrt\|x - c\|、1/\|x - c\|、log\|x - c\|、階段) では rStats.js は QUADPACK の符号 3 "extremely bad integrand behaviour" を、外挿が改善しなくなった所 (200 分割での (-1.76, 1.79) 上の 1/\|x\|) では符号 4 "roundoff error is detected in the extrapolation table" を返します。R の integrate はこれらを一つ大きい符号で返します ("roundoff error is detected in the extrapolation table" と "the integral is probably divergent")。QUADPACK の文書 (Piessens ほか 1983) は最初の条件に符号 3 を与えており (外挿はその前の段で改善していたので、そこで止まったはずがない)、R の表示は符号の対応の誤りと見ています (出力からの疑い)。1e300 の被積分関数を実数全体で積分すると、13 回目の分割から和がオーバーフローし (面積が Inf、誤差の和が NaN)、そこから両者は別の分割をたどります (R は 100 まで、rStats.js は丸めの数が 10 に達して発散の判定が当てはまる所で止まる)。値と誤差の推定はオーバーフロー前の外挿のもので同じで、R は "maximum number of subdivisions reached"、rStats.js は "the integral is probably divergent" です。experiments/w147/w3/02-integrate-codes.R。 | R: R 本体; R の誤り: 疑い |
+| D1506 | 1.47.0 | constrOptim の counts | (`constrOptim`; 1.47.0): R の help は counts を "the sum of all optim()$counts" としていますが、外側の収束の判定でループが終わる所では最後の内側の実行を除きます (外側の反復が 1 回ならスカラーの 0)。help の Rosenbrock の例では外側 4 回の後で 254 と 48 で、最初の 3 回の数です。rStats.js は文書どおりすべての内側の実行を合計します。experiments/w147/w3/03-constroptim.R (外側の反復 1, 2, ... 回での counts)。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-fails"></a>
 
@@ -1230,6 +1231,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0956 | 1.34.0 | 重根での `polyroot` | R の `polyroot` は複素の 2 重・3 重根を 7e-9〜3e-8 割り (`polyroot(c(4, -8, 8, -4, 1))` は 1 + i の二重根に 0.99999998 + 1.00000004i と 1.00000002 + 0.99999996i)、他の根の隣の重根を共役でない 2 根として 1e-8〜1e-7 ずらして返し、根 1 と 1.000001 を持つ 3 次式では虚部を持って 5.6e-8 ずれます。rStats.js は (係数の丸めの範囲で) 重根を同じ値の組で返し、作りの根から 2e-15 以内です。実の重根は R の中心と一致し (2e-10)、他の根に近くない根は D0918 の方法のビットのままです。 | R: R 本体 |
+| D1507 | 1.47.0 | constrOptim の barrier.value | (`constrOptim`; 1.47.0): R の barrier.value は内側の optim の値から par での f を引いたもので、f の丸めより上の桁しか残りません (f が 1e300 の隣の 1e-3 の障壁は 0、1e8 のずれでは 1e-9 の誤差)。rStats.js は par での障壁をその式 -mu sum(s_old log s - ui par) から計算します (ほかの所では R と最後の桁まで一致)。experiments/w147/w3/03b-constroptim-value.R。 | R: R 本体 |
 
 <a id="design-choice"></a>
 
@@ -2039,6 +2041,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1161 | 1.35.1 | typsize または fscale が 0 以下の nlm | (`nlm`, 1.35.1): R はそれらを使います (勾配の検査が開始時に通り、反復 0 回でコード 1 になる、または歩みが負のサイズに従う)。rStats.js は値がない場合と同じく、typsize を 1、fscale を既定とします。 | R: R 本体 |
 | D1162 | 1.35.1 | nlm の解析的勾配の検査 | (`nlm`, 1.35.1): rStats.js は与えられた勾配を有限差分と比べません。R の check.analyticals は、両者が食い違う (たとえば 1e8 で) と "probable coding error in analytic gradient" で停止します。 | R: R 本体 |
 | D1427 | 1.35.1 | 欠測の点での nlminb・hessian・jacobian | (`nlminb`・`hessian`・`jacobian`、1.43.0): 初期値に NA や NaN があると、R の`nlminb` はそれを目的関数 Inf とともに返し (警告 "NA/NaN function evaluation")、numDeriv の `hessian` と `jacobian` はNA の行列を返します。rStats.js は止まります ("missing value in 'start'"、"the step for x[0] is NaN")。`optim`・`nlm`・`optimHess`・`grad` は R も rStats.js も止まります。experiments/fuzz1351-na-vec.R (1.43.0)。 | R: numDeriv |
+| D1509 | 1.47.0 | 負の steptol の nlm | (`nlm`; 1.47.0): 負の steptol は反復を終わらせないので、両者とも iterlim まで続けます (code 4)。f が 1e300 の所 (と 1e8 のずれ) では R のその先の反復が f の有限でない値に達して止まります ("non-finite value supplied by 'nlm'"。steptol 0 では code 2 で出発点に留まる)。rStats.js は f が有限のままの所での R と同じく、最後の点を code 4 で返します。experiments/w147/w3/04c-nlm-steptol.R。 | R: R 本体 |
 
 <a id="design-choice-formulas"></a>
 
@@ -2219,6 +2222,8 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0609 |  | 関数の値が R と同じなら、結果も末尾のビットまで R と一致します | R と JS で関数の値が末尾のビットで違うとき (R の `sum` は long double で足す。`exp`・`log`・`sin`・`cos` は別のライブラリ)、`integrate` の誤差の見積もりは数 % まで、平らな最適点は 1e-14 程度、数値微分は相対 1e-9 まで動きます (差分商は関数の丸めを \|f\| / h 倍にする)。 | 記述統計; R: R 本体 |
 | D0610 |  | `uniroot` | は区間を広げなかったとき `initIt` を NaN (R の NA) で返します。`maxiter` に達したときはR と同じく `iter` が `maxiter` で、`warnings` に R の `_NOT_ converged in N iterations` が入ります (1.34.0 より前は警告しませんでした)。 | R: R 本体 |
 | D0611 |  | `optimize` | は、R と同じく、関数の値の NaN と +Inf を最大の double、-Inf を最小の double として探します。R の警告 ("NA/NaN replaced by maximum positive value" など) は出しません。`objective` はその点の関数の値そのものです (R と同じく NaN や -Inf)。 | R: R 本体 |
+| D1508 | 1.47.0 | nlm の ndigit | (`nlm`; 1.47.0、R と同じ): ndigit は整数です (小数は 0 の方向に切り捨て)。0 は R のエラー "minimization function has no good digits in nlm"、負の値は 15 桁を意味します (−1、−2、−100 での R の結果は 15 のもの)。1.47.0 より前の rStats.js は与えられた値をそのまま使っていました (ndigit 0 では刻み 1 の差分)。experiments/w147/w3/04b-nlm-ndigit2.R。 | R: R 本体 |
+| D1510 | 1.47.0 | f が逆の向きに動いた所での constrOptim の停止と value | (`constrOptim`; 1.47.0、R と同じ): 収束していない外側の反復ごとに新しい点での f を前の点での f と比べ、障壁の向きに逆らって動いた所 (mu > 0 の最小化では増加、mu < 0 では減少、最大化では逆) でループを止め、convergence 11 と "Objective function increased (decreased) at outer iteration i" を返します (mu 0 では判定なし)。value は par で評価した f です (以前は障壁つきの目的関数から障壁を引いたもので、1e-3 の障壁の隣の 1e-300 の f を失っていた)。1.47.0 より前の rStats.js はそこで続け (mu < 0 では別の点へ)、0 を返していました。experiments/w147/w3/03-constroptim.R、03b-constroptim-value.R。 |  |
 
 <a id="matched-formulas"></a>
 

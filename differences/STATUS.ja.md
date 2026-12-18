@@ -2,17 +2,17 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1505 件 (箇条書き 1063、表の行 442)、報告 79 件。
+項目 1510 件 (箇条書き 1068、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 226 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 227 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 399 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 124 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 633 | rStats.js の設計上の選択 |
-| `matched` | 58 | R に合わせたもの (R の癖も含む) |
+| `r-bug` | 125 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 634 | rStats.js の設計上の選択 |
+| `matched` | 60 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
 | `note` | 31 | 背景の説明 |
 
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1369 | 該当しない |
-| `suspected` | 75 | 疑い |
+| `n/a` | 1373 | 該当しない |
+| `suspected` | 76 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1505 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1510 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -67,7 +67,7 @@
 | 検定の残り (1.28.0) | 20 | 3 | 3 | 4 | 9 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
-| 最適化と尤度 (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
+| 最適化と尤度 (1.31.0) | 33 | 4 | 5 | 9 | 11 | 2 | 1 | 1 |
 | スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
 | スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 27 | 2 | 6 | 4 | 13 |  | 1 | 1 |
 | データファイルの読み込み (1.36.0、1.37.0) | 20 |  | 1 | 1 | 18 |  |  |  |
@@ -102,7 +102,7 @@
 | 平滑化 (`smoothing`) | 39 |  | 5 | 11 | 20 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
-| 数値計算 (`numerical-methods`) | 70 | 2 | 34 | 13 | 12 | 6 | 2 | 1 |
+| 数値計算 (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
 | 式 (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | 全般 (ライブラリ全体) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 452 | 57 | 112 | 38 | 219 | 12 | 6 | 8 |
+| `base-r` | 456 | 58 | 112 | 39 | 220 | 13 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
@@ -201,14 +201,14 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 104 | 遠い裾と非常に小さい確率 | 53 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 84 | 引き算や近い値による桁落ち | 37 | 16 | 3 | 20 | 3 |  | 5 |
-| `overflow` | 316 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 48 | 193 | 6 | 64 | 1 |  | 4 |
+| `overflow` | 319 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 49 | 193 | 6 | 65 | 2 |  | 4 |
 | `scale` | 166 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 98 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
 | `degenerate` | 232 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 18 | 115 | 9 | 1 | 12 |
 | `missing` | 154 | 欠測値 (データの NA・NaN) | 1 | 57 | 14 | 68 | 10 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
-| `convergence` | 229 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 16 | 94 | 9 | 3 | 12 |
+| `convergence` | 232 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 17 | 95 | 10 | 3 | 12 |
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 68 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 39 | 1 |  |  |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 18 | 1 | 5 | 4 | 3 | 5 |  |  |
+| 1.47.0 | 23 | 2 | 5 | 5 | 4 | 7 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -477,6 +477,7 @@
 | D1167 | 疑い | base-r |  | maxit が 0 または負の Nelder-Mead と CG (optim、mle; 1.35.1): R の par は設定されないメモリ … |
 | D1168 | 疑い | base-r |  | 勾配が 1e154 を超える L-BFGS-B (optim, 1.35.1): 勾配の積がオーバーフローするところで、R の直線探索は、1e150 未満にスケーリングした同じ問題とは異なる評価回数で終わります … |
 | D1169 | 疑い |  |  | maxit が負の SANN (optim, 1.35.1): R は評価を行いませんが、回数として maxit (−1) を報告します。rStats.js は 0 を報告します。 |
+| D1506 | 疑い | base-r |  | constrOptim の counts (constrOptim; 1.47.0): R の help は counts を "the sum of all optim()$counts" … |
 | D0923 | 疑い |  | R053 | nextn: R は整数でない n を切り捨て (nextn(10.5) は n より小さい 10)、負の n に 1 を返し、互いに素でない因数では最小でない積を 返します (nextn(91, c(2, 6)) は … |
 | D0924 | 疑い | base-r | R054 | convolve の "filter": R は長さ 1 の y で値を落とし (convolve(1:4, 2, type = "f") が (2, 4, 6, 8) でなく (4, 6))、n = m = 1 と … |
 | D1472 | 疑い | base-r | R078 | cpgram の点の数 (cpgram, 1.44.4): R の図は、ピリオドグラムの点の数 (n %/% 2 + 1) が偶数のとき最後の点を落とします。n ≡ 3 (mod 4) では Fourier 周波数が … |
@@ -614,4 +615,5 @@
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
+- D1506 r-bug (suspected) without a report: - **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the count
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon

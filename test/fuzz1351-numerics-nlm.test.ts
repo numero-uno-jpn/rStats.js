@@ -214,12 +214,44 @@ function thrownBy(c: FuzzCase): string {
 const badlyScaled = (c: FuzzCase): boolean => has(c, "scaleHuge") || has(c, "scaleTiny") || has(c, "pow2") || has(c, "offset") || has(c, "outlier");
 const LIMIT = /^(iteration limit reached|function evaluation limit reached)/;
 
+/**
+ * R's constrOptim counts without the last inner run where its convergence test ended the loop (D1506): rStats.js's
+ * counts with one outer iteration fewer (where that is 0, R's scalar 0)
+ */
+function lastRunLeftOut(c: FuzzCase): boolean {
+  const j = js(c);
+  if (j === undefined || c.r.error !== undefined) return false;
+  const r = rNum(c, "counts");
+  const outer = nums(j["outer.iterations"])[0]!;
+  if (outer === 1) return r.length === 1 && r[0] === 0;
+  const fewer = CALLS.constrOptim!.call(c.input, { ...camelOptions(c.opts), outerIterations: outer - 1 }) as Fields;
+  const f = nums(fewer.counts);
+  return r.length === 2 && r.every((v, k) => (Number.isNaN(v) ? Number.isNaN(f[k]!) : v === f[k]));
+}
+/**
+ * Only barrier.value differs, within 64 eps of the size of its terms (f at par, mu times |ui theta|, the barrier): R's
+ * inner value less f(par) against rStats.js's barrier at par (D1507)
+ */
+function barrierRounded(c: FuzzCase): boolean {
+  const j = js(c);
+  if (j === undefined || c.r.error !== undefined) return false;
+  const s = nums(c.input.s)[0]!;
+  const sh = nums(c.input.shift)[0]!;
+  const mu = Math.abs(c.opts.mu === undefined ? 1e-4 : Number(c.opts.mu));
+  const same = (k: string): boolean => nums(j[k]).every((v, i) => { const e = rNum(c, k)[i]!; return Object.is(v, e) || Math.abs(v - e) <= TOL * Math.max(Math.abs(e), 1e-300); });
+  if (!same("par") || !same("value")) return false;
+  const x = rNum(c, "par").map((v) => v + sh);
+  const size = Math.abs(rNum(c, "value")[0]! * s) + mu * 2 * x.reduce((a, v) => a + Math.abs(v), 0) + Math.abs(nums(j["barrier.value"])[0]! * s);
+  const rb = rNum(c, "barrier.value")[0]!, jb = nums(j["barrier.value"])[0]!;
+  return Number.isFinite(rb) && Math.abs(rb - jb) * s <= 64 * Number.EPSILON * size;
+}
+
 const KNOWN: KnownFuzz[] = [
   // nlm
   {
     fn: "nlm",
-    when: (c) => (opt(c, "ndigit")[0]! <= 0 || opt(c, "steptol")[0]! < 0) && /^(minimization function has no good digits in nlm|non-finite value supplied by 'nlm')$/.test(c.r.error ?? ""),
-    reason: "UNRESOLVED-num-6 (no experiment): nlm with ndigit <= 0 or a negative steptol: R stops (\"minimization function has no good digits in nlm\", or \"non-finite value supplied by 'nlm'\") in most cases and runs in others; rStats.js runs (eta = max(10^-ndigit, eps), steptol as given)",
+    when: (c) => opt(c, "steptol")[0]! < 0 && /^non-finite value supplied by 'nlm'$/.test(c.r.error ?? ""),
+    reason: "D1509 (design-choice, was UNRESOLVED-num-6): a negative steptol never ends the iterations; R's then reach a non-finite value of f of 1e300 or at 1e8 and stop (\"non-finite value supplied by 'nlm'\", experiments/w147/w3/04c-nlm-steptol.R: with steptol 0 R stays at the start), rStats.js returns its last point with code 4 (as R where f stays finite); ndigit 0 is now R's error and a negative ndigit R's 15 (D1508)",
   },
   {
     fn: "nlm",
@@ -282,8 +314,23 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "constrOptim",
-    when: (c) => rNum(c, "counts").length === 1 && rNum(c, "counts")[0] === 0,
-    reason: "UNRESOLVED-num-9 (no experiment): R's constrOptim returns counts of one element (0) where its inner optim made no step (maxit 0 or below, an L-BFGS-B input error, a start already at the barrier's minimum); rStats.js returns the pair",
+    when: (c) => c.opts.method === "L-BFGS-B" && (ctl(c, "lmm") < 1 || ctl(c, "factr") < 0) && js(c) !== undefined && nums(js(c)!.par).every((v, k) => Math.abs(v - rNum(c, "par")[k]!) <= TOL * Math.max(1, Math.abs(rNum(c, "par")[k]!))),
+    reason: "D1164 (NEW-num-9, r-bug), in constrOptim: L-BFGS-B refuses its input (lmm < 1, factr < 0) before evaluating; R's inner value is memory never set, so its outer test does not hold (\"Barrier algorithm ran out\" where rStats.js's no-step run converges, with L-BFGS-B's message) and its barrier.value, formed from that value, is minus f (rStats.js's the barrier at par), at the same par",
+  },
+  {
+    fn: "constrOptim",
+    when: (c) => (c.opts.method ?? (c.opts.grad === true ? "BFGS" : "Nelder-Mead")) === "Nelder-Mead" && ctl(c, "maxit") <= 0,
+    reason: "D1167 (r-bug), in constrOptim: Nelder-Mead with maxit 0 or negative returns a par that is memory never set (1e-312, -0), from which R's value, barrier.value (NaN outside the region) and its outer stop (\"Objective function increased\" at the garbage point) follow; rStats.js returns the start",
+  },
+  {
+    fn: "constrOptim",
+    when: (c) => c.opts.method === "SANN" && ctl(c, "maxit") < 0 && rNum(c, "counts")[0] === ctl(c, "maxit") * 2,
+    reason: "D1169 (r-bug), in constrOptim: SANN with a negative maxit makes no evaluation but reports maxit as its count (two outer runs: -2); rStats.js 0",
+  },
+  {
+    fn: "constrOptim",
+    when: lastRunLeftOut,
+    reason: "D1506 (r-bug, suspected; was UNRESOLVED-num-9 and -12): R's counts leave out the last inner run where its convergence test ends the loop (a scalar 0 where that is the first run), against its help page (\"the sum of all optim()$counts\"); rStats.js sums every run (checked: rStats.js's counts with one outer iteration fewer are R's; experiments/w147/w3/03-constroptim.R)",
   },
 
   {
@@ -293,28 +340,15 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "constrOptim",
-    when: (c) => ["7", "11"].includes(String(rNum(c, "convergence")[0])) && (Number(c.opts["outer.iterations"]) <= 2 || Number(c.opts["outer.eps"]) <= 0 || Number(c.opts.mu) <= 0),
-    reason: "UNRESOLVED-num-11 (no experiment; D0917's kind): constrOptim stopped by its outer loop (2 outer iterations, outer.eps <= 0 or mu <= 0): R reports \"Barrier algorithm ran out of iterations\" (7) or \"Objective function increased\" (11) at other points or values than rStats.js",
-  },
-  {
-    fn: "constrOptim",
-    when: (c) => c.axes?.includes("largeN") === true && (() => {
-      const j = js(c);
-      const near = (k: string): boolean => nums(j?.[k]).every((v, i) => Math.abs(v - rNum(c, k)[i]!) <= TOL * Math.abs(rNum(c, k)[i]!));
-      return j !== undefined && near("par") && near("value") && near("outer.iterations") && nums(j.counts)[0]! - rNum(c, "counts")[0]! === 501;
-    })(),
-    reason: "UNRESOLVED-num-12 (no experiment): constrOptim with 40 parameters (Nelder-Mead, inner runs reaching maxit 500): the same par, value and outer iterations as R's, but 501 more function evaluations counted (8517 against 8016): one inner run's count that R leaves out",
+    when: (c) => (c.opts.method ?? (c.opts.grad === true ? "BFGS" : "Nelder-Mead")) === "Nelder-Mead" && Number(c.opts.mu) === 0 && nums(c.input.s)[0]! >= 1e300 && js(c) !== undefined &&
+      nums(js(c)!.par).every((v, k) => v === rNum(c, "par")[k]) && nums(js(c)!.counts)[0]! < rNum(c, "counts")[0]!,
+    reason: "UNRESOLVED-num-11 (narrowed in 1.47.0, experiments/w147/w3/log.md): Nelder-Mead on an objective of 1e300 with mu 0 (infeasible points NaN): the same simplex path and point as R's, but R's second inner run counts 31 evaluations where rStats.js's counts 27 (R's optim of the same barrier objective alone from the first run's point: 31; experiments/w147/w3/03c-constroptim-3021.R); where R evaluates 4 more times is not visible from its output",
   },
   {
     fn: "nlm",
     when: (c) => c.r.error === undefined && js(c) !== undefined && (opt(c, "iterlim")[0]! < 10 ||
       ((opt(c, "steptol")[0]! >= 1e-6 || opt(c, "ndigit")[0]! < 6) && (nums(js(c)!.code)[0]! <= 3) === (rNum(c, "code")[0]! <= 3))),
     reason: "D0912 (design): a loose steptol (1e-3) or few digits stop nlm before the optimum, R and rStats.js with a code of the same kind at different points; with few iterations (3) R may stop after one with code 1 or 2 where rStats.js reaches the limit (code 4)",
-  },
-  {
-    fn: "constrOptim",
-    when: (c) => /^ERROR: (M \.LE\. 0|NO FEASIBLE SOLUTION|FACTR \.LT\. 0)$/.test(String(rv(c).message)) && js(c) !== undefined && nums(js(c)!.par).every((v, k) => Math.abs(v - rNum(c, "par")[k]!) <= TOL * Math.max(1, Math.abs(rNum(c, "par")[k]!))),
-    reason: "D1164 (NEW-num-9, r-bug), in constrOptim: L-BFGS-B refuses its input (lmm < 1) before evaluating, R's inner value is memory never set and constrOptim's value and barrier value are formed from it; rStats.js's from its 0, at the same par",
   },
   {
     fn: "nlm",
@@ -334,8 +368,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "constrOptim",
-    when: (c) => Number((c.opts.control as Fields | undefined)?.maxit) < 0 && c.opts.method === "L-BFGS-B" && js(c) !== undefined,
-    reason: "UNRESOLVED-num-11 (as above): constrOptim with L-BFGS-B and a negative maxit: the outer iterations end at nearby points with other counts (values within 4e-5 relative)",
+    when: barrierRounded,
+    reason: "D1507 (r-inaccurate): R's barrier.value is its inner value less f(par), which keeps only the digits of the barrier above f's rounding (0 for a barrier of 1e-3 next to f of 1e300, 1e-8 off at an offset of 1e8); rStats.js computes the barrier at par (equal within 64 eps of the terms' size; experiments/w147/w3/03b-constroptim-value.R)",
   },
 ];
 

@@ -2,17 +2,17 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1505 entries (1063 list items, 442 table rows) and 79 reports.
+1510 entries (1068 list items, 442 table rows) and 79 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 226 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 227 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 399 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 124 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 633 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 58 | rStats.js deliberately matches R, including R's quirks |
+| `r-bug` | 125 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 634 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `matched` | 60 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 31 | background or context, not a difference by itself |
 
@@ -20,15 +20,15 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1369 | not a question of a bug in R |
-| `suspected` | 75 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1373 | not a question of a bug in R |
+| `suspected` | 76 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1505 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1510 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -67,7 +67,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Tests, the rest (1.28.0) | 20 | 3 | 3 | 4 | 9 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | Smoothing (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
-| Optimisation and likelihood (1.31.0) | 28 | 3 | 5 | 8 | 10 |  | 1 | 1 |
+| Optimisation and likelihood (1.31.0) | 33 | 4 | 5 | 9 | 11 | 2 | 1 | 1 |
 | Spectra, kernels and state-space models (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
 | Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | 27 | 2 | 6 | 4 | 13 |  | 1 | 1 |
 | Reading data files (1.36.0, 1.37.0) | 20 |  | 1 | 1 | 18 |  |  |  |
@@ -102,7 +102,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Smoothing (`smoothing`) | 39 |  | 5 | 11 | 20 |  | 1 | 2 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
-| Numerical methods (`numerical-methods`) | 70 | 2 | 34 | 13 | 12 | 6 | 2 | 1 |
+| Numerical methods (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
 | General (the whole library) (`general`) | 8 |  |  |  | 4 |  | 4 |  |
 
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 452 | 57 | 112 | 38 | 219 | 12 | 6 | 8 |
+| `base-r` | 456 | 58 | 112 | 39 | 220 | 13 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
@@ -201,14 +201,14 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 104 | extreme tails and tiny probabilities | 53 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 84 | digits lost by subtraction or near-equal values | 37 | 16 | 3 | 20 | 3 |  | 5 |
-| `overflow` | 316 | overflow and underflow beyond the double range | 48 | 193 | 6 | 64 | 1 |  | 4 |
+| `overflow` | 319 | overflow and underflow beyond the double range | 49 | 193 | 6 | 65 | 2 |  | 4 |
 | `scale` | 166 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 98 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
 | `degenerate` | 232 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 60 | 18 | 115 | 9 | 1 | 12 |
 | `missing` | 154 | missing values (NA, NaN in data) | 1 | 57 | 14 | 68 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
-| `convergence` | 229 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 16 | 94 | 9 | 3 | 12 |
+| `convergence` | 232 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 17 | 95 | 10 | 3 | 12 |
 | `random` | 117 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 68 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 39 | 1 |  |  |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 18 | 1 | 5 | 4 | 3 | 5 |  |  |
+| 1.47.0 | 23 | 2 | 5 | 5 | 4 | 7 |  |  |
 
 ## Reports to R and package authors
 
@@ -477,6 +477,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1167 | suspected | base-r |  | Nelder-Mead and CG with maxit 0 or negative (optim, mle; 1.35.1): R's par is memory never set (1.36e-312 … |
 | D1168 | suspected | base-r |  | L-BFGS-B with gradients above 1e154 (optim, 1.35.1): R's line search ends after another number of evaluations … |
 | D1169 | suspected |  |  | SANN with a negative maxit (optim, 1.35.1): R makes no evaluation but reports maxit (−1) as its count … |
+| D1506 | suspected | base-r |  | constrOptim's counts (constrOptim; 1.47.0): R's help page says the counts are "the sum of all … |
 | D0923 | suspected |  | R053 | nextn: R truncates a non-integer n (nextn(10.5) is 10, smaller than n), returns 1 for negative n and, with … |
 | D0924 | suspected | base-r | R054 | convolve "filter": R drops values for a y of length 1 (convolve(1:4, 2, type = "f") is (4, 6), not (2, 4, 6 … |
 | D1472 | suspected | base-r | R078 | cpgram's ordinates (cpgram, 1.44.4): R's plot drops the last periodogram ordinate when the number of … |
@@ -614,4 +615,5 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1167 r-bug (suspected) without a report: - **Nelder-Mead and CG with maxit 0 or negative** (`optim`, `mle`; 1.35.1): R's 
 - D1168 r-bug (suspected) without a report: - **L-BFGS-B with gradients above 1e154** (`optim`, 1.35.1): R's line search end
 - D1169 r-bug (suspected) without a report: - **SANN with a negative maxit** (`optim`, 1.35.1): R makes no evaluation but re
+- D1506 r-bug (suspected) without a report: - **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the count
 - D1386 r-bug (confirmed) without a report: - **readDta** (1.37.0): `%tC` (milliseconds since 1960 counting UTC's leap secon

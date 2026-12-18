@@ -1,7 +1,7 @@
 // The unexplained differences from R of the randomized comparisons (the UNRESOLVED-* of the fuzz tests' known lists),
 // resolved in 1.47.0 (W3 of briefs/w147/completion-plan.ja.md; experiments/w147/w3/log.md): the behaviour changes.
 import { describe, expect, it } from "vitest";
-import { integrate, spline, splinefun } from "../src/entries/numerics.js";
+import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -46,5 +46,50 @@ describe("integrate's QUADPACK codes (UNRESOLVED-num-1, D1505)", () => {
     expect(r.absError).toBe(0.00108811919783669);
     expect(r.subdivisions).toBe(25);
     expect([r.ier, r.message]).toEqual([3, "extremely bad integrand behaviour"]);
+  });
+});
+
+describe("constrOptim's outer stop, value and counts (UNRESOLVED-num-9, -11, -12; D1506, D1507, D1510)", () => {
+  const q2 = (x: number[]): number => (x[0]! - 1) ** 2 + (x[1]! - 2) ** 2;
+  const ui = [[-1, 0], [0, -1]];
+  const ci = [-0.9, -1.5];
+  it("stops where f moves against the barrier (code 11), as R (experiments/w147/w3/03-constroptim.R)", () => {
+    const r = constrOptim([0, 0], q2, ui, ci, { mu: -1 });
+    expect([r.convergence, r.message, r.outerIterations]).toEqual([11, "Objective function decreased at outer iteration 1", 1]);
+    expect(r.counts[0]).toBe(297);
+    expect(r.value).toBeCloseTo(0.64485654339175302, 12);
+    expect(r.par[0]).toBeCloseTo(0.37162388381499351, 9);
+    const m = constrOptim([0, 0], (x) => -q2(x), ui, ci, { mu: -1, control: { fnscale: -1 } });
+    expect([m.convergence, m.message]).toEqual([11, "Objective function increased at outer iteration 1"]);
+    // mu > 0 and mu 0: no such stop (R's 4 and 3 outer iterations)
+    expect(constrOptim([0, 0], q2, ui, ci).convergence).toBe(0);
+    expect(constrOptim([0, 0], q2, ui, ci, { mu: 0 }).convergence).toBe(0);
+  });
+  it("gives f at the solution as its value, also where f is far below the barrier", () => {
+    const f = (x: number[]): number => 1e-300 * q2(x);
+    const r = constrOptim([0.3, 0.2], f, [[-1, 0], [0, -1], [1, 0], [0, 1]], [-0.9, -1.5, -5, -5], { outerIterations: 1, outerEps: -1, grad: (x) => [2e-300 * (x[0]! - 1), 2e-300 * (x[1]! - 2)] });
+    // R: value 3.7299999999999999e-300 = f(par) (rStats.js gave 0: the barrier objective less the barrier)
+    expect(r.value).toBe(f(r.par));
+    expect(r.value).toBeGreaterThan(0);
+  });
+  it("sums the counts of every inner run (R leaves out the last where its test ends the loop)", () => {
+    const fr = (x: number[]): number => 100 * (x[1]! - x[0]! * x[0]!) ** 2 + (1 - x[0]!) ** 2;
+    const grr = (x: number[]): number[] => [-400 * x[0]! * (x[1]! - x[0]! * x[0]!) - 2 * (1 - x[0]!), 200 * (x[1]! - x[0]! * x[0]!)];
+    const all = constrOptim([0.5, 0], fr, [[-1, 0], [1, -1]], [-0.9, 0.1], { grad: grr });
+    const three = constrOptim([0.5, 0], fr, [[-1, 0], [1, -1]], [-0.9, 0.1], { grad: grr, outerIterations: 3 });
+    expect(all.outerIterations).toBe(4);
+    // R: 254 48 for both (its fourth run not counted); rStats.js: three runs 254 48, four runs more
+    expect(three.counts).toEqual([254, 48]);
+    expect(all.counts[0]).toBeGreaterThan(254);
+  });
+});
+
+describe("nlm's ndigit as R takes it (UNRESOLVED-num-6, D1508)", () => {
+  const fr = (x: number[]): number => 100 * (x[1]! - x[0]! * x[0]!) ** 2 + (1 - x[0]!) ** 2;
+  it("stops for 0 digits (a fraction truncated toward 0) and takes a negative ndigit as 15", () => {
+    for (const nd of [0, 0.99, -0.5]) expect(() => nlm(fr, [-1.2, 1], { ndigit: nd }), String(nd)).toThrow("minimization function has no good digits in nlm");
+    const fifteen = nlm(fr, [-1.2, 1], { ndigit: 15 });
+    for (const nd of [-1, -2, -100]) expect(nlm(fr, [-1.2, 1], { ndigit: nd }).estimate).toEqual(fifteen.estimate);
+    expect(nlm(fr, [-1.2, 1], { ndigit: 1.5 }).estimate).toEqual(nlm(fr, [-1.2, 1], { ndigit: 1 }).estimate);
   });
 });

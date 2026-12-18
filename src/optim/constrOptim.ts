@@ -6,9 +6,11 @@
 //   R(theta; theta_n) = f(theta) - mu sum_i [ s_i(theta_n) log s_i(theta) - (ui theta)_i ],
 // whose gradient is grad f - mu sum_i (s_i(theta_n) / s_i(theta) - 1) ui_i (infeasible points are NaN). The loop stops
 // when |obj - obj_old| < (0.001 + |obj|) outerEps, obj the barrier objective optim returns (obj_old at the start
-// R(theta_0; theta_0)). The result is optim's at the last outer iteration with the value of f itself, the barrier's
-// value -mu sum_i [ s_i log s_i - (ui theta)_i ] and the number of outer iterations; the counts are summed. Unlike R,
-// convergence is 0 when the test holds at the last allowed outer iteration (R reports 7 then), and the dimensions of ui
+// R(theta_0; theta_0)). The result is optim's at the last outer iteration with the value of f itself (evaluated at
+// the solution), the barrier's value -mu sum_i [ s_i log s_i - (ui theta)_i ] and the number of outer iterations; the
+// counts are summed. As R, the loop also stops (code 11) where f moves against the barrier's direction between outer iterations. Unlike R,
+// convergence is 0 when the test holds at the last allowed outer iteration (R reports 7 then), the counts include the
+// last inner run (as R's help page says; R leaves it out where its test ends the loop, D1506), and the dimensions of ui
 // and ci are checked (R recycles a ci of the wrong length).
 // generated: na-normalize.mjs (import)
 import { naNumbers } from "../internal/missing.js";
@@ -124,6 +126,15 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
   let res: OptimResult | undefined;
   let counts: [number, number] = [0, 0];
   let converged = false, outer = 0;
+  // R's stop "Objective function increased (decreased) at outer iteration i" (code 11, 1.47.0, UNRESOLVED-num-11 of
+  // the 1.35.1 check; experiments/w147/w3/03-constroptim.R): after each outer iteration that has not converged, f at
+  // the new point is compared with f at the previous one (at the start, f(theta)), in the direction the barrier makes
+  // it move: with mu > 0 f should decrease (minimising; increase when maximising), with mu < 0 the other way, with
+  // mu = 0 no test. Where it moves the wrong way the loop stops at that point, "increased" where f rose and
+  // "decreased" where it fell.
+  const wrongWay = Math.sign(mu) * bsign;
+  let increase = false;
+  let fOld = wrongWay === 0 ? NaN : f(th);
   const warnings: string[] = [];
   // (the slacks the last inner minimisation was run with: R's barrier.value is the barrier of that run at its
   // optimum, so that value = res.value - barrierValue is f at par; experiments/hold1444, optim H1)
@@ -145,6 +156,14 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
       break;
     }
     objOld = obj;
+    if (wrongWay !== 0) {
+      const fv = f(th);
+      if (wrongWay * fv > wrongWay * fOld) {
+        increase = true;
+        break;
+      }
+      fOld = fv;
+    }
   }
   const s = slack(th), ut = uTheta(th);
   let b = 0;
@@ -152,10 +171,14 @@ export function constrOptim(theta: readonly number[], f: (theta: number[]) => nu
   const barrierValue = -bsign * mu * b;
   const out: ConstrOptimResult = {
     ...res!,
-    value: res!.value - barrierValue,
+    // f at the solution evaluated directly, as R (1.47.0): res.value - barrierValue lost f where it is far below the
+    // barrier (f of 1e-300 next to a barrier of 1e-3 gave 0; experiments/w147/w3/03b-constroptim-value.R)
+    value: f(th),
     counts,
-    convergence: converged ? res!.convergence : 7,
-    message: converged ? res!.message : "Barrier algorithm ran out of iterations and did not converge",
+    convergence: increase ? 11 : converged ? res!.convergence : 7,
+    message: increase
+      ? `Objective function ${wrongWay > 0 ? "increased" : "decreased"} at outer iteration ${outer}`
+      : converged ? res!.message : "Barrier algorithm ran out of iterations and did not converge",
     outerIterations: Math.min(outer, outerIterations),
     barrierValue,
     warnings,

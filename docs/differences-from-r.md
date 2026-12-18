@@ -19,11 +19,11 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (124)
+- [Where R is in error](#r-bug) (125)
 - [Where R fails and rStats.js returns a value](#r-fails) (399)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (226)
-- [Deliberate differences](#design-choice) (633)
-- [Behaviour matched to R](#matched) (58)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
+- [Deliberate differences](#design-choice) (634)
+- [Behaviour matched to R](#matched) (60)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (31)
 - [Appendix A: notes and references](#appendix-a)
@@ -298,6 +298,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1169 | 1.35.1 | SANN with a negative maxit | (`optim`, 1.35.1): R makes no evaluation but reports maxit (−1) as its count; rStats.js reports 0. | error of R: suspected |
 | D1479 | 1.45.0 | uniroot with a fractional `maxiter` | (1.45.0 check): R's `uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5)` stops with "invalid format '%d'; use format %f, %e, %g or %a for numeric objects" (the message of its non-convergence warning cannot be formatted). rStats.js truncates maxiter (1) and returns the root of that iteration with the warning "_NOT_ converged in 1 iteration" (experiments/cs145-lib/p4-models-numerics-ts.txt). | R: base R; error of R: suspected |
 | D1505 | 1.47.0 | integrate's message where QUADPACK stops early | (`integrate`; 1.47.0): with the same subintervals, value, error estimate and count as R, rStats.js reports QUADPACK's code 3 "extremely bad integrand behaviour" where a subinterval has reached the resolution of the doubles at a singularity or a jump (1/sqrt\|x - c\|, 1/\|x - c\|, log\|x - c\| and a step at c = 1e8 or 1e4), and code 4 "roundoff error is detected in the extrapolation table" where the extrapolation stops improving (1/\|x\| over (-1.76, 1.79) with 200 subdivisions). R's integrate reports these one code higher: "roundoff error is detected in the extrapolation table" and "the integral is probably divergent". QUADPACK's documentation (Piessens et al. 1983) gives code 3 for the first condition (the extrapolation cannot have stopped there: it improved at the step before), so R's labels are taken as an error of its mapping (suspected, from the output). On an integrand of 1e300 over the whole line the sums overflow (the area Inf, the error sum NaN) from the 13th subdivision on; from there the two follow different subdivisions (R to its 100, rStats.js stops when its roundoff count reaches 10 and its divergence test applies), with the same value and error estimate (the extrapolation's, from before the overflow): R "maximum number of subdivisions reached", rStats.js "the integral is probably divergent". experiments/w147/w3/02-integrate-codes.R. | R: base R; error of R: suspected |
+| D1506 | 1.47.0 | constrOptim's counts | (`constrOptim`; 1.47.0): R's help page says the counts are "the sum of all optim()$counts", but where its outer convergence test ends the loop R leaves out the last inner run (with one outer iteration a scalar 0): on the help page's Rosenbrock example 254 and 48 after four outer iterations, the counts of the first three. rStats.js sums every inner run, as documented. experiments/w147/w3/03-constroptim.R (the counts with 1, 2, ... outer iterations). | R: base R; error of R: suspected |
 
 <a id="r-fails"></a>
 
@@ -1229,6 +1230,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0956 | 1.34.0 | `polyroot` at multiple roots | R's `polyroot` splits a complex double or triple root by 7e-9 to 3e-8 (`polyroot(c(4, -8, 8, -4, 1))` gives 0.99999998 + 1.00000004i and 1.00000002 + 0.99999996i for 1 + i twice), returns a multiple root next to other roots as two roots that are not conjugate, 1e-8 to 1e-7 off, and for the roots 1 and 1.000001 of a cubic is 5.6e-8 off, with imaginary parts. rStats.js returns a multiple root (to the rounding of the coefficients) as equal copies of it, within 2e-15 of the roots the polynomial was built from; real multiple roots agree with R's centres (2e-10), and roots that are not close to others keep the bits of D0918's method. | R: base R |
+| D1507 | 1.47.0 | constrOptim's barrier.value | (`constrOptim`; 1.47.0): R's barrier.value is its inner optim's value less f at par, which keeps only the digits of the barrier above f's rounding: 0 for a barrier of 1e-3 next to f of 1e300, 1e-9 off at an offset of 1e8. rStats.js computes the barrier at par from its formula, -mu sum(s_old log s - ui par) (equal to R's elsewhere to the last digits). experiments/w147/w3/03b-constroptim-value.R. | R: base R |
 
 <a id="design-choice"></a>
 
@@ -2038,6 +2040,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1161 | 1.35.1 | nlm with typsize or fscale 0 or below | (`nlm`, 1.35.1): R uses them (its gradient test passes at the start, code 1 after 0 iterations, or its steps follow the negative sizes); rStats.js takes typsize 1 and its default fscale there, as for no value. | R: base R |
 | D1162 | 1.35.1 | nlm's check of an analytic gradient | (`nlm`, 1.35.1): rStats.js does not compare a given gradient with finite differences; R's check.analyticals stops with "probable coding error in analytic gradient" where they disagree (at 1e8, say). | R: base R |
 | D1427 | 1.35.1 | nlminb, hessian and jacobian at a missing point | (`nlminb`, `hessian`, `jacobian`; 1.43.0): with an NA or NaN in the starting values R's `nlminb` returns them with the objective Inf (warning "NA/NaN function evaluation"), and numDeriv's `hessian` and `jacobian` return NA matrices; rStats.js stops ("missing value in 'start'", "the step for x[0] is NaN"), as `optim`, `nlm`, `optimHess` and `grad` do in both. experiments/fuzz1351-na-vec.R (1.43.0). | R: numDeriv |
+| D1509 | 1.47.0 | nlm with a negative steptol | (`nlm`; 1.47.0): a negative steptol never ends the iterations, so both go on to iterlim (code 4). On f of 1e300 (and at an offset of 1e8) R's further iterates reach a non-finite value of f and R stops ("non-finite value supplied by 'nlm'"; with steptol 0 it stays at the start with code 2); rStats.js returns its last point with code 4, as R where f stays finite. experiments/w147/w3/04c-nlm-steptol.R. | R: base R |
 
 <a id="design-choice-formulas"></a>
 
@@ -2218,6 +2221,8 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0609 |  | Results agree with R to the last bits where the functions do | Where R and JS evaluate a function differently in the last bit (R's `sum` accumulates in long double; `exp`, `log`, `sin` and `cos` come from different libraries), the error estimate of `integrate` moves by up to a few percent, a flat optimum by about 1e-14, and numerical derivatives by up to 1e-9 relative (a difference quotient magnifies the function's rounding by \|f\| / h). | Descriptive statistics; R: base R |
 | D0610 |  | `uniroot` | returns `initIt` as NaN when the interval was not extended (R's NA). When `maxiter` is reached, `iter` is `maxiter` and `warnings` has R's `_NOT_ converged in N iterations`, as in R (before 1.34.0 rStats.js did not warn). | R: base R |
 | D0611 |  | `optimize` | searches with NaN and +Inf values of the function as the largest double and -Inf as the most negative, as R does, without R's warnings ("NA/NaN replaced by maximum positive value" and the like); `objective` is the function's own value there (NaN or -Inf, as in R). | R: base R |
+| D1508 | 1.47.0 | nlm's ndigit | (`nlm`; 1.47.0, as R): ndigit is an integer (a fraction truncated toward 0); 0 is R's error "minimization function has no good digits in nlm" and a negative value stands for 15 digits (R's results for −1, −2 and −100 are those of 15). Before 1.47.0 rStats.js used the value as given (ndigit 0: finite differences of step 1). experiments/w147/w3/04b-nlm-ndigit2.R. | R: base R |
+| D1510 | 1.47.0 | constrOptim's stop where f moves the wrong way, and its value | (`constrOptim`; 1.47.0, as R): after each outer iteration that has not converged, f at the new point is compared with f at the previous one; where it moves against the barrier's direction (up when minimising with mu > 0, down with mu < 0; the other way when maximising) the loop stops there with convergence 11 and "Objective function increased (decreased) at outer iteration i" (mu 0: no test). value is f evaluated at par (it was the barrier objective less the barrier, which lost f of 1e-300 next to a barrier of 1e-3). Before 1.47.0 rStats.js went on (with mu < 0 to other points) and gave 0 there. experiments/w147/w3/03-constroptim.R, 03b-constroptim-value.R. |  |
 
 <a id="matched-formulas"></a>
 

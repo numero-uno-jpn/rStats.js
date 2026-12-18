@@ -42,3 +42,36 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   overflow). Where R's path parts after the overflow is not visible from its output; both results meaningless (the
   integral does not exist). Recorded in D1505 as well.
 - Test: unresolved147 (the 1e8 case: value, error, 25 subintervals as R, QUADPACK's code 3).
+
+## num-6, -9, -11, -12: nlm and constrOptim (2026-12-18)
+
+- With the four KNOWN off (FUZZ_DUMP): 23 nlm cases (R "no good digits" or "non-finite value supplied by 'nlm'") and 54
+  constrOptim cases of several kinds (counts of length 1, other counts, value 0 against R's, barrier.value, messages).
+- 03-constroptim.R (designed: the help page's Rosenbrock with BFGS and NM, a boundary and an interior quadratic,
+  maxit 0, mu 0 / -1 / -1e-4, maximisation, outer.eps 0 / -1, each with outer.iterations 1, 2, ...):
+  - counts: R's counts after k outer iterations equal those after k - 1 where its convergence test ends the loop (A:
+    254 48 at 3 and 4; with outer.eps <= 0 every run is added: 369 -> 480), and a scalar 0 where that is the first.
+    R's help page says "the sum of all optim()$counts": D1506 (r-bug, suspected). rStats.js unchanged.
+  - code 11: "Objective function decreased at outer iteration 1" for minimisation with mu < 0, "increased" for
+    maximisation with mu < 0; f at the new point (q2: 5 -> 0.645) against f at the previous one; counts added; mu 0
+    no test. Implemented: wrongWay = sign(mu) * sign of the objective; c3-constroptim.mts then equals R in every line
+    but the counts (D1506) and R's 7 at the last allowed iteration (known).
+- After that, "value 0 vs R 0.4568" on f of 1e-300: 03b-constroptim-value.R: R's value is f(par) itself in every line
+  (rStats.js's was res.value - barrier, which loses f below the barrier's rounding); R's barrier.value equals the
+  formula to its rounding (the inner value less f: 0 for a barrier of 1e-3 next to f of 1e300). value = f(par) now;
+  barrier kept (D1507, r-inaccurate).
+- The rest of the 54: L-BFGS-B refusing lmm < 1 / factr < 0 (D1164: R's inner value garbage, so its outer test fails
+  and its barrier.value is -f), Nelder-Mead maxit <= 0 (D1167: R's garbage par, from which its value, NaN barrier and a
+  code 11 follow), SANN maxit < 0 (D1169: R's count -2 for two runs). KNOWN entries for them placed before the counts
+  one (the harness takes the first match).
+- Case 3021 (quartic of 1e300, mu 0, NM): the same par as R to the last digit, counts 94 against 98. 03c: R's first
+  run alone 67 (= ours), its second run alone (optim of the same barrier objective from the first run's point) 31
+  where ours makes 27 with the same simplex path. Not found: kept as UNRESOLVED-num-11 (narrowed to this case).
+- nlm (04-nlm-ndigit.R, 04b): R's ndigit is truncated to an integer; 0 (and 0.99, -0.5) stops with "minimization
+  function has no good digits in nlm" (after the iterlim and gradtol checks: the fixture's cases with those errors);
+  -1, -2, -100 give exactly the results of 15. Implemented (D1508, matched); every such fuzz case then agrees.
+- 04c-nlm-steptol.R: steptol -1 on f of 1e300 (offset 0 or 1e8) stops in R with "non-finite value supplied by 'nlm'";
+  steptol 0 stays at the start (code 2); on f of size 1 steptol -1 runs to iterlim. rStats.js (its own method, D0912)
+  returns its last point with code 4: D1509 (design-choice), KNOWN for the 5 cases.
+- Tests: unresolved147 (code 11 both ways, value = f(par) at 1e-300, counts of all runs, ndigit). 29 optimisation
+  test files pass.
