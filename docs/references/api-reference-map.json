@@ -5780,6 +5780,11 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "LAPACK dpotf2/dpstf2/dpotri paths"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.1 dpotf2/dpstf2/dpotri routine lineage"
         }
       ],
       "evidence": [
@@ -5798,6 +5803,11 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "LAPACK dpotf2/dpstf2/dpotri paths"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.1 dpotf2/dpstf2/dpotri routine lineage"
         }
       ],
       "evidence": [
@@ -5871,10 +5881,16 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "EISPACK-style QL/QR algorithm; LAPACK balancing reference"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "nonsymmetric eigenvalue path: balancing / back-transformation via dgebal/dgebak only"
         }
       ],
       "evidence": [
-        "src/linalg/eigen.ts"
+        "src/linalg/eigen.ts",
+        "src/linalg/balance.ts"
       ]
     },
     {
@@ -5889,10 +5905,16 @@
           "id": "higham2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methods Higham08 / Higham08.b; Padé scaling-and-squaring path"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "balancing permutation/scaling steps via dgebal only; matrix exponential method itself is Higham (2005)"
         }
       ],
       "evidence": [
-        "src/linalg/expm.ts"
+        "src/linalg/expm.ts",
+        "src/linalg/balance.ts"
       ]
     },
     {
@@ -5911,9 +5933,17 @@
       "area": "linalg",
       "spec": "functions/linalg/ginv.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "golub_reinsch1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Moore–Penrose inverse via SVD"
+        }
+      ],
+      "evidence": [
+        "src/linalg/kappa.ts"
+      ]
     },
     {
       "id": "rstats.linalg.kappa",
@@ -5921,9 +5951,17 @@
       "area": "linalg",
       "spec": "functions/linalg/kappa.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "golub_reinsch1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "exact=true and norm=2 path only (singular-value ratio)"
+        }
+      ],
+      "evidence": [
+        "src/linalg/kappa.ts"
+      ]
     },
     {
       "id": "rstats.linalg.kronecker",
@@ -5947,6 +5985,11 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "LAPACK dgetrf partial-pivoting path"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.1 dgetrf routine lineage"
         }
       ],
       "evidence": [
@@ -6009,9 +6052,17 @@
       "area": "linalg",
       "spec": "functions/linalg/prcomp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "golub_reinsch1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "SVD of centred/scaled data matrix"
+        }
+      ],
+      "evidence": [
+        "src/linalg/lu.ts"
+      ]
     },
     {
       "id": "rstats.linalg.qr-coef",
@@ -6237,6 +6288,11 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "default LINPACK-style Householder path; LAPACK reference applies when lapack:true"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "lapack: true uses LAPACK dgeqp3 (default path is LINPACK-style) "
         }
       ],
       "evidence": [
@@ -6280,6 +6336,11 @@
           "id": "lapack1999_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "Hessenberg reduction / Francis QR; LAPACK dlanv2 block standardisation"
+        },
+        {
+          "id": "lapack3121_source",
+          "role": "software-lineage",
+          "appliesTo": "standardisation of real 2x2 Schur blocks via dlanv2 only"
         }
       ],
       "evidence": [
