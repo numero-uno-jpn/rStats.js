@@ -60,3 +60,6 @@ The test/procedure subset was extended with 20 additional entries: Shapiro-Franc
 
 
 The glossary also includes 19 power-analysis and design labels: one- and two-sample and paired t-test power, proportion comparisons, one-way and repeated-measures ANOVA, chi-squared tests, multiple regression, known-variance normal means, correlation, between/within/interaction effects, ROC performance/comparison, exact McNemar power, and a randomized phase II selection design. Definitions distinguish power calculations from the underlying tests and identify the design context.
+
+
+The test-name coverage was further extended with 17 procedures: Mood's two-sample scale test, Tamhane T2, Quade, Page's ordered aligned-rank test, Williams trend, Kendall's concordance W, runs test, trend in proportions, exact Poisson and Poisson-rate comparison, exact conditional stratified independence, G tests, Yates-corrected Pearson chi-square, corrected Mantel-Haenszel, and one-/two-sample proportion tests. These entries distinguish the design and correction where the source label specifies one.
