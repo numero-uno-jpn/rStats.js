@@ -6,7 +6,7 @@ This report classifies the complete source-metadata patterns in `docs/translatio
 
 ## Primary entry patterns
 
-The current 234 primary entries fall into three source patterns:
+The current 234 glossary entries fall into three source patterns:
 
 | Pattern | Count | `source.key` | English value |
 |---|---:|---|---|
