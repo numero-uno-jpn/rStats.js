@@ -9223,3 +9223,83 @@ references:
       Publisher: "https://academic.oup.com/clinchem/article-abstract/39/4/561/5646806"
     note_ja: |
       <p>ROC 曲線を診断精度の評価、尤度比、閾値選択に用いる方法を概説する。src/htest/roc.ts の coords の cost と prevalence に基づく重み付き Youden 基準の背景。Youden index 自体は Youden (1950)、二つの最適カットポイント基準の相違は Perkins & Schisterman (2006) を参照。</p>
+
+  # ─── 時系列・予測・スペクトル解析 ─────────────────────────────
+
+  allen1974:
+    type: article
+    authors: [Allen DM]
+    year: 1974
+    title: "The Relationship Between Variable Selection and Data Augmentation and a Method for Prediction"
+    journal: "Technometrics"
+    volume: 16
+    issue: 1
+    pages: "125-127"
+    doi: "10.1080/00401706.1974.10489157"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1974.10489157"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/00401706.1974.10489157"
+      PDF: "https://stat.cmu.edu/technometrics/70-79/VOL-16-01/v1601125.pdf"
+    note_ja: |
+      <p>線形回帰の予測誤差を用いた変数選択・予測の枠組みを示す。src/timeseries/forecastUtils.ts の cvLm が用いる PRESS / leave-one-out 予測誤差の方法論的背景。AIC・AICc・BIC の各ペナルティはそれぞれの原著を別途参照。</p>
+
+  hurvich_tsai1989:
+    type: article
+    authors: [Hurvich CM, Tsai CL]
+    year: 1989
+    title: "Regression and Time Series Model Selection in Small Samples"
+    journal: "Biometrika"
+    volume: 76
+    issue: 2
+    pages: "297-307"
+    doi: "10.1093/biomet/76.2.297"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/76.2.297"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/76/2/297/265326"
+    note_ja: |
+      <p>回帰モデルと自己回帰時系列モデルの小標本における AIC バイアス補正 AICc を導出する。src/timeseries/forecastUtils.ts の cvLm が返す AICc の方法論的出典。</p>
+
+  schwarz1978:
+    type: article
+    authors: [Schwarz G]
+    year: 1978
+    title: "Estimating the Dimension of a Model"
+    journal: "The Annals of Statistics"
+    volume: 6
+    issue: 2
+    pages: "461-464"
+    doi: "10.1214/aos/1176344136"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1176344136"
+      PDF: "https://sites.stat.washington.edu/courses/stat527/s13/readings/ann_stat1978.pdf"
+    note_ja: |
+      <p>ベイズ的モデル選択から大標本近似を導き、モデル次元に対する対数標本サイズの罰則を持つ BIC を与える。src/timeseries/forecastUtils.ts の cvLm が返す BIC の原著。</p>
+
+  brockwell_davis1991_book:
+    type: book
+    authors: [Brockwell PJ, Davis RA]
+    year: 1991
+    title: "Time Series: Theory and Methods"
+    edition: 2
+    publisher: "Springer-Verlag"
+    series: "Springer Series in Statistics"
+    doi: "10.1007/978-1-4419-0320-4"
+    isbn: "978-0-387-97429-3"
+    links:
+      DOI: "https://doi.org/10.1007/978-1-4419-0320-4"
+      Publisher: "https://link.springer.com/book/10.1007/978-1-4419-0320-4"
+    note_ja: |
+      <p>定常時系列の自己回帰予測、線形フィルタ、スペクトル推定、状態空間表現と Kalman 再帰を体系的に扱う第2版。src/timeseries/kernel.ts のスペクトル平滑化カーネル、statsTs.ts の AR 予測、arima.ts の予測分散・状態空間計算の基礎文献。</p>
+
+  harvey1989_book:
+    type: book
+    authors: [Harvey AC]
+    year: 1989
+    title: "Forecasting, Structural Time Series Models and the Kalman Filter"
+    publisher: "Cambridge University Press"
+    isbn: "9780521321969"
+    links:
+      Publisher: "https://www.cambridge.org/core/books/forecasting-structural-time-series-models-and-the-kalman-filter/CE5E112570A56960601760E786A5E631"
+      Front matter: "https://assets.cambridge.org/97805214/05737/frontmatter/9780521405737_frontmatter.pdf"
+    note_ja: |
+      <p>トレンド・季節・循環・不規則成分を持つ構造時系列モデルと Kalman フィルタ／スムーザを体系化する。src/timeseries/structTS.ts の構造モデルの状態空間表現と tsSmooth の平滑化手順の理論的背景。</p>
