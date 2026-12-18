@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 647,
-    "needsMethodReview": 186,
+    "linked": 649,
+    "needsMethodReview": 184,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -2126,9 +2126,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/median-chart.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "iso8258_1991",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Shewhart median-and-range chart; A4, D3 and D4 control-limit constants for subgroup sizes 2–10 (ISO 8258:1991, §5.3 and Table 4)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.medpolish",
@@ -2324,9 +2332,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/qcc-overdispersion-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wetherill_brown1991_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Binomial/Poisson overdispersion variance-ratio statistic and chi-square reference with k−1 degrees of freedom (pp. 216–218)"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/qccTools.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.qcc",

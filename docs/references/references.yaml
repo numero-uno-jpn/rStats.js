@@ -8329,3 +8329,29 @@ references:
       RePEc: "https://ideas.repec.org/a/spr/stpapr/v42y2001i1p1-52.html"
     note_ja: |
       <p>分布の連続性や正規性を仮定せず、独立群・反復測定・不均衡デザインを含む factorial designs の相対効果と rank-based 推測を統一的に整理した論文。src/htest/free1way.ts の一元配置ノンパラメトリック推測と検出力計算の根拠。</p>
+
+  iso8258_1991:
+    type: report
+    authors: [International Organization for Standardization]
+    year: 1991
+    title: "Shewhart Control Charts"
+    publisher: "International Organization for Standardization"
+    version: "ISO 8258:1991"
+    links:
+      ISO catalogue: "https://www.iso.org/standard/15366.html"
+    note_ja: |
+      <p>Shewhart 管理図の国際規格。第 5.3 節・表 4 に中央値管理図の管理限界係数 A4 を、範囲管理図の係数とともに規定する。src/descriptive/qccTools.ts の medianChart は、この規格の A4・D3・D4 の数値と一致する。規格は廃止され ISO 7870-2 に置き換えられているが、実装定数の出典として旧版を明示する。</p>
+
+  wetherill_brown1991_book:
+    type: book
+    authors: [Wetherill GB, Brown DW]
+    year: 1991
+    title: "Statistical Process Control: Theory and Practice"
+    edition: 3
+    publisher: "Chapman & Hall"
+    isbn: "0-412-35700-3"
+    links:
+      Google Books: "https://books.google.com/books?id=EeVTAAAAMAAJ"
+      AGRIS: "https://agris.fao.org/search/en/providers/122535/records/6513f2e21121d452541f9243"
+    note_ja: |
+      <p>統計的工程管理の理論と実務を扱う教科書。qcc の qcc.overdispersion.test の公式マニュアルが pp. 216–218 を明示的に引用しており、二項・Poisson データの分散比による過分散検定とカイ二乗近似の根拠として使用する。src/descriptive/qccTools.ts の qccOverdispersionTest に対応。</p>
