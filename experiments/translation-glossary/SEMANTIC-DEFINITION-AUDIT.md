@@ -230,3 +230,14 @@ These clarifications complement the earlier explicit nulls for Fisher, McNemar, 
 ### Translation consequence
 
 The current ja/fr/de/es/zhHans/ko/ptBR strings for `differenceInPseudoMedian` all read as a “difference of (pseudo)medians”, which can suggest subtracting two sample medians. That is not the independent-sample Hodges-Lehmann estimator described above. A language-specific candidate review is recorded in `TRANSLATION-REVIEW-CANDIDATES.md`; no locale value was changed.
+
+
+## Frequency count versus spectral frequency
+
+The English label map contains two distinct keys with the same display text:
+- `frequency`: a count of occurrences in descriptive/categorical summaries;
+- `freq`: the frequency coordinate of a spectrum or cumulative periodogram, measured in cycles per unit time.
+
+`src/timeseries/spectrum.ts` returns `freq` as Fourier frequencies and documents them as cycles per unit time; `cpgram()` returns the plotted frequencies as well. The glossary previously treated the label `frequency` as both a count and a time-series frequency concept. It now separates the two concepts: `frequency` is the occurrence count, and `spectralFrequency` is the spectral coordinate.
+
+The existing translations for `FormatLocale.labels.freq` duplicate the count-sense translations. This is flagged for language-specific review in `TRANSLATION-REVIEW-CANDIDATES.md`; the locale dictionaries were not changed.
