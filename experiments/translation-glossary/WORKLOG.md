@@ -151,3 +151,34 @@ The API translation directory is now fully enumerated. The audit does not claim 
 3. Continue the Japanese API glossary audit, starting with all `(要確認)` rows and other context-sensitive entries. Fetch `docs/ja/api-glossary.md` in bounded line ranges if needed; compare each row with exact English/Japanese API records.
 4. Expand the multilingual glossary with high-value concepts only after locating each language's own source string and establishing a precise shared definition.
 5. Keep this file and `PROCEDURE.md` updated with every completed batch and the next exact action.
+
+
+## Uniform full-directory validation result
+
+Completed the same structural and protected-token validation across all 27 API JSON files (12,201 records), in three bounded batches:
+- All 27 files parse as JSON.
+- Every record has non-empty `en` and `ja` strings: no missing or empty fields.
+- Protected token parity (`⟦codeN⟧`, `{@link ...}`, inline-code spans) passed for 12,200 of 12,201 records.
+- The single exception is `meta-analysis.json` / `MetaResult.studlab#summary`: the Japanese text formats `TE` and `seTE` as inline code while the English source does not. The identifiers themselves are retained. This is a formatting-rule inconsistency, not a missing translation; leave it unchanged in this glossary-only branch and record it for a separately authorized translation correction if desired.
+- Identical English/Japanese values occur in some records because protected code examples and identifiers are retained. Do not flag these by equality alone.
+
+## Japanese glossary audit — current findings
+
+Re-read the 1,137-line `docs/ja/api-glossary.md`. There are six actual terminology rows marked `(要確認)` (excluding the two explanatory occurrences of the phrase in prose):
+1. `inactive component` — `discomb#@param options`: “Inactive component and separator used in combination-treatment labels.” / 「組み合わせ治療のラベルで使う、不活性成分と区切り文字。」
+2. `inactive treatments` — `netcomb#@param options`: “Controls the display of inactive treatments and comparison labels.” / 「使用されていない処理と比較のラベルの表示を制御します。」
+3. `transition (width, midpoint)` — `SSfpl#@param scal` currently 「移行の幅」 and `SSlogis#@param scal` currently 「遷移の幅」; both refer to the width parameter of the logistic transition. The English concept is the same, so the Japanese inconsistency should be resolved deliberately rather than treated as distinct concepts.
+4. `wave (column / value)` — `geeglm#@param data` calls it 「ウェーブ列」; `GeeOptions.waves` and `GeeResult.waves` describe within-cluster order or wave values as 「時点」. This is a meaningful distinction between a data column and the ordered values represented by it.
+5. `matched set` — existing note cites `clogit#summary` as 「マッチした組」, but the current regression API JSON did not yield a `clogit` record in a targeted key/string scan. Re-verify the exact source path/key before retaining this citation as current evidence.
+6. `training prefix` — `tsCV#@param forecastFun`: “Function that fits to a training prefix and returns the next h forecasts.” / 「訓練用の前半部分に当てはめ、次の h 期分の予測値を返す関数です。」
+
+A first contextual pass also surfaced a terminology concern: in the network meta-analysis area, English `treatment` refers to an intervention/therapy, while the Japanese `netcomb#@param options` wording 「使用されていない処理」 uses 「処理」, which can mean a computational process. This should be checked against the glossary's existing use of 「治療」 and against the exact meaning of inactive treatment in the network-combination algorithm before recommending a replacement. Do not auto-normalize every occurrence of `treatment`; the domain context is essential.
+
+## Current restart point
+
+1. Resolve the `clogit#summary` evidence location for “matched set”; do not assume the earlier citation is accurate.
+2. Inspect implementation/type documentation for the network-meta-analysis `inactive` component and inactive treatments to determine whether 「不活性成分」 / 「使用されていない処理」 are semantically precise.
+3. Decide whether `SSfpl` and `SSlogis` should share one Japanese rendering for transition width, and document the rationale.
+4. Determine whether the current distinction between wave column and wave values is sufficiently clear or needs a more natural Japanese term.
+5. Review “training prefix” in the time-series cross-validation algorithm; distinguish the training sample/window from a literal prefix if appropriate.
+6. Continue expanding the multilingual concept glossary only after checking each locale's own source and the common definition.
