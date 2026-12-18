@@ -311,3 +311,26 @@ The script has been reviewed against the source object shapes and the manual che
 3. Continue auditing the remaining term dictionary entries and translation-only label keys.
 4. Audit the nine English-only labels and the treatment terminology inconsistency in meta-analysis.
 5. Keep the branch documentation-only unless a separate explicit authorization is given to change API translation JSON or runtime locale dictionaries.
+
+
+## Further test-name expansion
+
+Added 20 more test/procedure entries from the shared `FormatLocale.terms` dictionaries:
+- Normality and outlier tests: Shapiro-Francia, Cramér-von Mises, Lilliefors, Pearson chi-square normality, Jarque-Bera, and Grubbs.
+- Categorical association: Boschloo exact, Cochran-Mantel-Haenszel, Stuart-Maxwell, and linear-by-linear association.
+- ROC comparison: correlated DeLong and paired/unpaired Venkatraman tests.
+- Time series and econometrics: Box-Pierce, Phillips-Perron unit-root, Phillips-Ouliaris cointegration, and KPSS trend-stationarity.
+- Meta-analysis diagnostics: linear-regression and rank-correlation funnel-plot asymmetry tests.
+- Distribution comparison: exact two-sample Kolmogorov-Smirnov.
+
+Definitions explicitly distinguish ROC AUC comparison from whole-curve comparison, paired from unpaired ROC designs, and the null hypotheses of unit-root vs level/trend stationarity tests. Funnel-plot tests are described as asymmetry/small-study-effect diagnostics, not proof of publication bias.
+
+The glossary now contains **143 entries**. A fresh extraction from all eight locale files confirms 143 unique IDs and exact translation-value parity for all 143 entries (0 mismatches). All remain `transcribed-not-independently-reviewed`.
+
+## Current restart point
+
+1. Review the 49 test/procedure definitions (29 + 20) for statistical correctness, especially ROC tests, normality tests, funnel-plot diagnostics, and stationarity tests.
+2. Continue adding only distinct, high-value test names from the remaining `FormatLocale.terms` inventory; avoid duplicate variants unless they serve a distinct result context.
+3. Trace remaining translation-only label keys and review the nine English-only labels.
+4. Run the validator in a repository checkout and reconcile any script/runtime differences.
+5. Review glossary concepts and Japanese API terminology for domain consistency; do not alter API translation JSON or runtime locales on this branch.
