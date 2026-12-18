@@ -482,7 +482,7 @@
   "asFactor#@param options": {
     "hash": "3a8ffa803b00",
     "en": "Settings for converting labelled values to factor levels.",
-    "ja": ""
+    "ja": "ラベル付きの値を因子水準に変換する設定です。"
   },
   "asFactor#summary": {
     "hash": "d157a8be3bf4",
@@ -512,7 +512,7 @@
   "readCsv#@param options": {
     "hash": "d94cc56b3cde",
     "en": "CSV parsing settings, including missing values, column types, and character encoding.",
-    "ja": ""
+    "ja": "欠測値、列の型、文字コードなど、CSV の解析設定です。"
   },
   "readCsv#summary": {
     "hash": "1ae80f46c0e3",
@@ -527,7 +527,7 @@
   "readCsv2#@param options": {
     "hash": "f4e537572020",
     "en": "Semicolon-separated parsing settings, including decimal-comma handling and character encoding.",
-    "ja": ""
+    "ja": "小数点のコンマ表記や文字コードなど、セミコロン区切りファイルの解析設定です。"
   },
   "readCsv2#summary": {
     "hash": "1e07b7654e98",
@@ -542,7 +542,7 @@
   "readDelim#@param options": {
     "hash": "3bc3accd376c",
     "en": "Tab-separated parsing settings, including headers, missing values, and character encoding.",
-    "ja": ""
+    "ja": "ヘッダー、欠測値、文字コードなど、タブ区切りファイルの解析設定です。"
   },
   "readDelim#summary": {
     "hash": "04a4033f2886",
@@ -557,7 +557,7 @@
   "readDelim2#@param options": {
     "hash": "d9b7513c8626",
     "en": "Tab-separated parsing settings with decimal-comma handling and character encoding.",
-    "ja": ""
+    "ja": "小数点のコンマ表記や文字コードに対応する、タブ区切りファイルの解析設定です。"
   },
   "readDelim2#summary": {
     "hash": "b9c180a863a1",
@@ -577,7 +577,7 @@
   "readDta#@param options": {
     "hash": "a6ad8525af8e",
     "en": "Stata file-reading settings, including character encoding and handling of extended missing values.",
-    "ja": ""
+    "ja": "文字コードや拡張欠測値の扱いなど、Stata ファイルの読み込み設定です。"
   },
   "readDta#summary": {
     "hash": "0f7960cd4fbb",
@@ -592,7 +592,7 @@
   "readPor#@param options": {
     "hash": "0b779b899159",
     "en": "SPSS portable-file settings, including user-defined missing-value handling.",
-    "ja": ""
+    "ja": "利用者定義の欠測値の扱いなど、SPSS ポータブルファイルの読み込み設定です。"
   },
   "readPor#summary": {
     "hash": "23bba604f1ef",
@@ -612,7 +612,7 @@
   "readSas#@param options": {
     "hash": "644fcaf7b8d8",
     "en": "SAS data-set settings, including character encoding and date-time conversion.",
-    "ja": ""
+    "ja": "文字コードや日時の変換など、SAS データセットの読み込み設定です。"
   },
   "readSas#summary": {
     "hash": "5551e225b9d2",
@@ -632,7 +632,7 @@
   "readSav#@param options": {
     "hash": "64490c13a11f",
     "en": "SPSS data-file settings, including user-defined missing-value handling.",
-    "ja": ""
+    "ja": "利用者定義の欠測値の扱いなど、SPSS データファイルの読み込み設定です。"
   },
   "readSav#summary": {
     "hash": "7e3c8b2961e1",
@@ -652,7 +652,7 @@
   "readTable#@param options": {
     "hash": "0afca6855ed0",
     "en": "Parsing settings for separators, headers, quoting, missing values, column names, and character encoding.",
-    "ja": ""
+    "ja": "区切り文字、ヘッダー、引用符、欠測値、列名、文字コードなどの解析設定です。"
   },
   "readTable#summary": {
     "hash": "b9a56d22ab0e",
@@ -672,7 +672,7 @@
   "readXlsx#@param options": {
     "hash": "e2cbb6ddc807",
     "en": "Workbook-reading settings such as sheet or cell range, missing-value strings, and the number of rows used to guess column types.",
-    "ja": ""
+    "ja": "シートやセル範囲、欠測値を表す文字列、列の型の推定に使う行数など、ブックの読み込み設定です。"
   },
   "readXlsx#summary": {
     "hash": "f34718a1cf65",
@@ -687,7 +687,7 @@
   "readXpt#@param options": {
     "hash": "f9400add6130",
     "en": "SAS transport-file reading settings, including encoding and variable-label handling.",
-    "ja": ""
+    "ja": "文字コードや変数ラベルの扱いなど、SAS 転送ファイルの読み込み設定です。"
   },
   "readXpt#summary": {
     "hash": "e5e5fc14ca20",
