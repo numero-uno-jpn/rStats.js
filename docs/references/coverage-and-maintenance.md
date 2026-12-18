@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The imported ReactiveStat bibliography has 152 records in 35 topical sections. One hundred forty-two rStats.js-specific records are now included (three method papers from preserved research notes, eight original random-number/SVD algorithm papers, and 131 further method/algorithm sources identified during the public-API audit), for 294 records total. The current sections cover:
+The imported ReactiveStat bibliography has 152 records in 35 topical sections. Three hundred two rStats.js-specific records are now included (three method papers from preserved research notes, eight original random-number/SVD algorithm papers, and 131 further method/algorithm sources identified during the public-API audit), for 454 records total. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 196 functions have verified reference links (455 links), 794 remain `needs-method-review`, and 25 I/O/format/locale functions are `not-statistical-method`. The 196 mapped functions are only the verified subset; the remaining 794 are deliberately not filled by inference. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 196 functions have verified reference links (455 links), 794 remain `needs-method-review`, and 25 I/O/format/locale functions are `not-statistical-method`. The 499 mapped functions are only the verified subset; the remaining 393 are deliberately not filled by inference. The current normalized JSON index is not synchronized with the YAML: it contains 322 rows (321 unique IDs), omits 133 YAML records, and has a duplicate `cochran1954` ID. The API map's 418 links that are absent from the JSON index do resolve against the YAML. Regenerate and validate the index before relying on it for lookup. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
