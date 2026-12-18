@@ -68,3 +68,13 @@
 - W6-8 cannot be safely changed until the missing `prop.mjs` (or its exact assertion and intended behavior) is available.
 - rstats-ui branch head at this report update: `ed0d1ac8c8154957ee5a00ff13d26f6372ce2be4`.
 - Clean-room confirmation: no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
+
+## Follow-up: check-1, W6-8 disposition, and zh-Hans punctuation
+
+- Answered rStats.js check-1 at user commit `24107e42245494b0ff6ba80f4d0d6fc35bfab8f9`: typecheck 0; the four format test failures were stale expected translations/output and were updated by the user. No claim is made that a post-fix test run was performed in this session.
+- Answered rstats-ui check-1 at user commit `9f9004ac4556ef8e8eaf8b1493f7622641275a09`: typecheck 0 and 193/193 tests passed; browser tests were not run.
+- W6-8 is closed without a code change as directed: omitting `test` and explicitly passing its default `"p"` produce the same call. The prior blocker note above is superseded by this disposition.
+- `src/format/zh.ts`: replaced all 10 full-width opening parentheses, 10 closing parentheses, and 23 full-width colons with half-width `()` and `:`. No other dictionary values or source files were changed for this item.
+- Test expectation impact: `test/formatLocales.test.ts` has a per-locale output snapshot in `test/__snapshots__/formatLocales.test.ts.snap`; the zh-Hans snapshot's rendered punctuation will change. The user asked that changed expectations be reported, not edited, so the snapshot was left untouched. No other test expectation was identified as directly asserting these strings.
+- Check: static scan confirms zero remaining `（`, `）`, or `：` in `src/format/zh.ts`; tests not run here.
+- Clean-room confirmation: only repository dictionaries, tests, and reports were inspected; no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
