@@ -127,3 +127,7 @@
   pageTest の NA の順位 (D0678 → matched。1 ブロックは R も値を返す: D1325 を訂正)、glmConfint の根でない 30 件 (平らなら ±Infinity、
   別の極大への跳びは NaN、完全な当てはめは Wald: D1500)、差異 D1496〜D1503。全体の試験 Node 24 通過 (docs/r-functions.md を作り直し)。
   新しい警告の文: thetaf の "n missing value(s) deleted" (最後の監査でカタログへ)。
+- W3 の 1 回目 (エージェント、記録 experiments/w147/w3/log.md、CHANGELOG の行 experiments/w147/w3/changelog-lines.md) を merge: 60 のうち 20 件を処理
+  (直した 4: desc-1 density の範囲、smooth-2 lowess の delta、linalg-1 chol を LAPACK と同じ枢軸の扱い、linalg-3 / R の誤り 11: D1504〜D1516 /
+  意図した違い 2 / 絞り込んだが未解明 3)。全体の試験 Node 24 通過。所見: qcc の網羅の実験で run.length が qcc に届いていなかった (fixture の作り直しが要る)、
+  Croc-3 の部分 AUC の Obuchowski の分散、chol の変更で最後の桁が動く関数 (試験は通る)。残り 31 件は 2 回目へ。
