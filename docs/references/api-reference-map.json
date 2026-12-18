@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 560,
-    "needsMethodReview": 273,
+    "linked": 574,
+    "needsMethodReview": 259,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4818,9 +4818,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cohen-es.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cohens-d",
@@ -5324,9 +5332,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/es-h.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.es-w1",
@@ -5334,9 +5350,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/es-w1.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.es-w2",
@@ -5344,9 +5368,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/es-w2.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.escalc",
@@ -7523,9 +7555,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-anova-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-chisq-test",
@@ -7533,9 +7573,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-chisq-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-f2-test",
@@ -7543,9 +7591,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-f2-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-norm-test",
@@ -7553,9 +7609,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-norm-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-p-test",
@@ -7563,9 +7627,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-p-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-r-test",
@@ -7573,9 +7645,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-r-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-t-test",
@@ -7583,9 +7663,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-t-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-t2n-test",
@@ -7593,9 +7681,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr-t2n-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr2p-test",
@@ -7603,9 +7699,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr2p-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr2p2n-test",
@@ -7613,9 +7717,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pwr2p2n-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cohen's conventional effect-size definitions and/or noncentral-distribution power calculation for the corresponding test family"
+        }
+      ],
+      "evidence": [
+        "src/htest/pwr.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.qgrubbs",
