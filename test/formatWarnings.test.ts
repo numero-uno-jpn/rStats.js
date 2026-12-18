@@ -624,7 +624,7 @@ describe("translateWarning", () => {
     const translations = locales.map((locale) => translateWarning(warning, locale));
     expect(translations).toEqual([
       "glm.fit: アルゴリズムが収束しませんでした",
-      "glm.fit：算法未能收敛",
+      "glm.fit: 算法未能收敛",
       "glm.fit: 알고리즘이 수렴하지 않았습니다",
       "glm.fit: el algoritmo no convergió",
       "glm.fit: Der Algorithmus ist nicht konvergiert",
