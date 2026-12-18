@@ -5,8 +5,8 @@
     "description": "Normalized search index generated from the bibliography records; references.yaml remains the authoritative annotation source."
   },
   "counts": {
-    "records": 235,
-    "withDOI": 171,
+    "records": 234,
+    "withDOI": 169,
     "withPMID": 37,
     "withISBN": 13
   },
@@ -5886,87 +5886,87 @@
           "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgeqp3.f"
         },
         {
+          "label": "dlaqp2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlaqp2.f"
+        },
+        {
+          "label": "dlarfg",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarfg.f"
+        },
+        {
+          "label": "dlarf1f",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlarf1f.f"
+        },
+        {
+          "label": "dorm2r",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorm2r.f"
+        }
+      ],
+      "hasJapaneseAnnotation": true
+    },
+    {
+      "id": "lapack3120_source",
+      "type": "webpage",
+      "title": "LAPACK Reference Source, Release v3.12.0",
+      "authors": [
+        "Reference-LAPACK Developers"
+      ],
+      "year": 2023,
+      "publication": {
+        "publisher": "Reference-LAPACK"
+      },
+      "links": [
+        {
+          "label": "Release",
+          "url": "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.0"
+        },
+        {
+          "label": "Source tag",
+          "url": "https://github.com/Reference-LAPACK/lapack/tree/v3.12.0"
+        },
+        {
           "label": "dpotf2",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotf2.f"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpotf2.f"
         },
         {
           "label": "dpstf2",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpstf2.f"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpstf2.f"
         },
         {
           "label": "dpotri",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dpotri.f"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dpotri.f"
         },
         {
-          "label": "dgetrf",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgetrf.f"
+          "label": "dgetf2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgetf2.f"
+        },
+        {
+          "label": "dgetrs",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgetrs.f"
+        },
+        {
+          "label": "dgecon",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgecon.f"
+        },
+        {
+          "label": "dtrcon",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dtrcon.f"
+        },
+        {
+          "label": "dlacn2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlacn2.f"
         },
         {
           "label": "dgebal",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebal.f"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebal.f"
         },
         {
           "label": "dgebak",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dgebak.f"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebak.f"
         },
         {
           "label": "dlanv2",
-          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dlanv2.f"
-        }
-      ],
-      "hasJapaneseAnnotation": true
-    },
-    {
-      "id": "linwei1989",
-      "type": "article",
-      "title": "The Robust Inference for the Cox Proportional Hazards Model",
-      "authors": [
-        "Lin DY",
-        "Wei LJ"
-      ],
-      "year": 1989,
-      "publication": {
-        "journal": "Journal of the American Statistical Association",
-        "volume": 84,
-        "issue": 408,
-        "pages": "1074-1078"
-      },
-      "identifiers": {
-        "DOI": "10.1080/01621459.1989.10478874"
-      },
-      "canonicalDOI": "https://doi.org/10.1080/01621459.1989.10478874",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1080/01621459.1989.10478874"
-        }
-      ],
-      "hasJapaneseAnnotation": true
-    },
-    {
-      "id": "therneau_gramsch_pankratz2003",
-      "type": "article",
-      "title": "Penalized Survival Models and Frailty",
-      "authors": [
-        "Therneau TM",
-        "Grambsch PM",
-        "Pankratz VS"
-      ],
-      "year": 2003,
-      "publication": {
-        "journal": "Journal of Computational and Graphical Statistics",
-        "volume": 12,
-        "issue": 1,
-        "pages": "156-175"
-      },
-      "identifiers": {
-        "DOI": "10.1198/1061860031365"
-      },
-      "canonicalDOI": "https://doi.org/10.1198/1061860031365",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1198/1061860031365"
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
         }
       ],
       "hasJapaneseAnnotation": true
