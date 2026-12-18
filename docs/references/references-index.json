@@ -17483,7 +17483,8 @@
         "geometricMean",
         "modes",
         "meanAD",
-        "weightedMean"
+        "weightedMean",
+        "scale"
       ],
       "apiAreas": [
         "descriptive"

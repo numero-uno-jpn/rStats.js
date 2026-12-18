@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 660,
-    "needsMethodReview": 173,
+    "linked": 661,
+    "needsMethodReview": 172,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -2484,9 +2484,17 @@
       "area": "descriptive",
       "spec": "functions/descriptive/scale.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "Column standardization by subtracting the column mean and dividing by the sample standard deviation; arbitrary custom center/scale vectors are general affine transformations outside this source's specific scope"
+        }
+      ],
+      "evidence": [
+        "src/descriptive/moments.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.shewhart-rules",
