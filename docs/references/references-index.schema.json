@@ -39,7 +39,9 @@
         "records",
         "withDOI",
         "withPMID",
-        "withISBN"
+        "withISBN",
+        "withJapaneseNotes",
+        "linkedToApi"
       ],
       "properties": {
         "records": {
@@ -55,6 +57,14 @@
           "minimum": 0
         },
         "withISBN": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withJapaneseNotes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "linkedToApi": {
           "type": "integer",
           "minimum": 0
         }
