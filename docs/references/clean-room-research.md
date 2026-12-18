@@ -20,7 +20,7 @@ This page indexes research material already present in rStats.js. It is intentio
 
 ### ROC variance (Obuchowski)
 
-- **Obuchowski, N. A. & McClish, D. K. (1997).** “The use of statistical methods to compare and combine medical test results.” *Statistics in Medicine*, 16, 1529–1542.
+- **Obuchowski, N. A. & McClish, D. K. (1997).** “Sample size determination for diagnostic accuracy studies involving binormal ROC curve indices.” *Statistics in Medicine*, 16(13), 1529–1542. DOI: [10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H](https://doi.org/10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H); PMID: 9249923.
 - Existing research record: [experiments/r005-obuchowski-paper.md](../../experiments/r005-obuchowski-paper.md).
 - The note records the distinction between the single-curve variance used for sample-size planning and the covariance terms used for comparing two curves, and documents the decision to follow the paper's equation 4 for the single-curve variance.
 
