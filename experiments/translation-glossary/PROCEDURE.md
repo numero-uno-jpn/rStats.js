@@ -114,9 +114,9 @@ The previous work log also records a verified subset of 16 API JSON files (9,346
 
 1. Run `node experiments/translation-glossary/validate.mjs` from the repository root. The script has been reviewed but not yet executed in a repository checkout; record the actual output and fix any script defects.
 2. Review the 49 test/procedure definitions and 19 power/design definitions for statistical precision, especially rank-test interpretation, ROC comparisons, stationarity null hypotheses, and funnel-plot diagnostics.
-3. Continue the remaining 51 `FormatLocale.terms` keys selectively; prioritize distinct concepts and avoid adding near-duplicate method labels without contextual justification.
+3. Continue the remaining 49 `FormatLocale.terms` keys selectively; prioritize distinct concepts and avoid adding near-duplicate method labels without contextual justification.
 4. Continue tracing any unselected property labels only when they represent stable statistical concepts. The 7 generic translation-only keys have been deliberately excluded; the 9 English-only keys correctly fall back through the English label dictionary.
-5. Audit the 218 entries for translation semantics and cross-locale consistency, with particular attention to spectral phase, treatment terminology, trend, remainder, and context-sensitive scale/rank/frequency.
+5. Audit the 219 entries for translation semantics and cross-locale consistency, with particular attention to spectral phase, treatment terminology, trend, remainder, and context-sensitive scale/rank/frequency.
 6. Continue the Japanese API glossary audit, keeping API translation JSON and runtime locale dictionaries unchanged on this branch.
 7. Update `WORKLOG.md` with each completed review batch and a precise restart point.
 
@@ -129,7 +129,7 @@ The repository also has `FormatLocale.terms`, separate from the `labels` map:
 - Each of the seven non-English locale files contains translations under the same English keys.
 - Current inventory: `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md` records all 241 English keys and confirms that the seven non-English dictionaries have identical key sets.
 - When adding one of these terms, copy the exact value independently from all seven locale files. Record the exact English key and all seven source paths in `source.translationKey` / `source.translationPaths`. Do not designate `ja.ts` as a master source.
-- The current glossary contains 151 selected `terms` entries and 67 selected `labels` entries (218 total). The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
+- The current glossary contains 152 selected `terms` entries and 67 selected `labels` entries (219 total). The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
 - Keep exact transcription distinct from linguistic/statistical review. In particular, do not merge near-synonymous keys such as `mean difference` and `difference in means` solely because their translations are similar.
 
 
@@ -306,3 +306,10 @@ The t-test method strings include:
 - log-transformed Welch two-sample t test;
 - bootstrapped Welch two-sample t test.
 The leading spaces in `" Two Sample t-test"` and `" Two Sample TOST"` are explicitly documented as intentional in the source implementation. Preserve them in source variants; do not normalize them away.
+
+
+## 27. Poisson rate exposure and Brunner-Munzel statistic labels
+
+The `time base` label is the positive finite exposure duration associated with each count in a Poisson rate test. It is not merely a generic time unit; the API uses it as the denominator/exposure parameter for a one-sample rate and as a pair of exposures for two-sample rate comparison.
+
+The `Brunner-Munzel Test Statistic` source phrase is tracked under the Brunner-Munzel test concept but must remain distinct from its relative-effect estimate.
