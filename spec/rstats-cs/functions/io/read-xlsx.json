@@ -688,7 +688,7 @@
     "warnings": [
       {
         "id": "io.readxl.coerce-boolean-to-numeric",
-        "when": "(pending)",
+        "when": "a boolean cell is read into a numeric column",
         "message": "Coercing boolean to numeric in {cell}",
         "evidence": [
           "runtime",
@@ -698,15 +698,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.coerce-numeric-to-date",
-        "when": "(pending)",
+        "when": "a numeric cell is read into a date column",
         "message": "Coercing numeric to date in {cell}",
         "evidence": [
           "runtime",
@@ -716,15 +713,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.coerce-text-to-numeric",
-        "when": "(pending)",
+        "when": "a text cell that parses as a number is read into a numeric column",
         "message": "Coercing text to numeric in {cell}: '{text}'",
         "evidence": [
           "runtime",
@@ -734,15 +728,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.date-before-1900",
-        "when": "(pending)",
+        "when": "a date serial earlier than the supported 1900 limit is read",
         "message": "NA inserted for an unsupported date prior to 1900",
         "evidence": [
           "runtime",
@@ -752,15 +743,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.date-out-of-range",
-        "when": "(pending)",
+        "when": "a date serial is beyond the representable date-time range or is an impossible 1900 date",
         "message": "NA inserted for a date beyond the range of date-times",
         "evidence": [
           "runtime",
@@ -770,15 +758,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.expect-date-other",
-        "when": "(pending)",
+        "when": "a cell that is not a date is read into a date column",
         "message": "Expecting date in {cell}: got {value}",
         "evidence": [
           "runtime",
@@ -788,15 +773,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.expect-logical-other",
-        "when": "(pending)",
+        "when": "a cell that is not logical or convertible to logical is read into a logical column",
         "message": "Expecting logical in {cell}: got {value}",
         "evidence": [
           "runtime",
@@ -806,15 +788,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.expect-numeric-date",
-        "when": "(pending)",
+        "when": "a date cell is read into a numeric column",
         "message": "Expecting numeric in {cell}: got a date",
         "evidence": [
           "runtime",
@@ -824,15 +803,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.expect-numeric-other",
-        "when": "(pending)",
+        "when": "a spreadsheet cell that is neither numeric, boolean nor text-convertible is read into a numeric column",
         "message": "Expecting numeric in {cell}: got {value}",
         "evidence": [
           "runtime",
@@ -842,15 +818,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.readxl.impossible-1900-leap-day",
-        "when": "(pending)",
+        "when": "a date serial in the 1900 system maps to the nonexistent 1900-02-29 or cannot be converted",
         "message": "NA inserted for impossible 1900-02-29 datetime",
         "evidence": [
           "runtime",
@@ -860,11 +833,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

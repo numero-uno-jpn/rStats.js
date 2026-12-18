@@ -757,7 +757,7 @@
     "warnings": [
       {
         "id": "causal.weightit.all-same-group-weights",
-        "when": "(pending)",
+        "when": "weights within each treatment group are all equal so trimming has no effect",
         "message": "Weights are all the same in each treatment group and will not be trimmed.",
         "evidence": [
           "runtime",
@@ -767,15 +767,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "causal.weightit.all-same-weights",
-        "when": "(pending)",
+        "when": "all weights to be trimmed are equal so trimming has no effect",
         "message": "Weights are all the same and will not be trimmed.",
         "evidence": [
           "runtime",
@@ -785,15 +782,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "causal.weightit.too-many-trim-focal-units",
-        "when": "(pending)",
+        "when": "the trimming count is at least the number of units not in the focal group",
         "message": "`at` must be less than {count}, the number of units for which treat is not {focal}. Weights will not be trimmed.",
         "evidence": [
           "runtime",
@@ -803,15 +797,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "causal.weightit.too-many-trim-units",
-        "when": "(pending)",
+        "when": "the trimming count is at least the number of units to trim",
         "message": "`at` must be less than {count}, the number of units. Weights will not be trimmed.",
         "evidence": [
           "runtime",
@@ -821,11 +812,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

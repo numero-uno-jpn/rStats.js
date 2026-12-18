@@ -1142,7 +1142,7 @@
     "warnings": [
       {
         "id": "smoothing.spline.cv-nonunique-x",
-        "when": "(pending)",
+        "when": "cross-validation is requested while the x values contain ties",
         "message": "cross-validation with non-unique 'x' values seems doubtful",
         "evidence": [
           "runtime",
@@ -1152,15 +1152,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.spline.invalid-df",
-        "when": "(pending)",
+        "when": "the requested df is not greater than 1 or exceeds the number of unique x",
         "message": "not using invalid df; must have 1 < df <= n := #{unique x} = {n}",
         "evidence": [
           "runtime",
@@ -1170,11 +1167,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

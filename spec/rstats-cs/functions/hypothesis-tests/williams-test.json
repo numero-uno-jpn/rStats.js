@@ -542,7 +542,7 @@
     "warnings": [
       {
         "id": "htest.williams.ratio-outside-range",
-        "when": "(pending)",
+        "when": "a dose-to-control sample size ratio lies outside the tabulated range of 1 to 6",
         "message": "Ratio n0 / n{dose} is {ratio} and outside the range.\n\n                       Test results may not be accurate.",
         "evidence": [
           "runtime",
@@ -552,11 +552,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

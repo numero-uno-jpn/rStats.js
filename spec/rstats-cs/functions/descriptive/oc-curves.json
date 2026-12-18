@@ -349,7 +349,7 @@
     "warnings": [
       {
         "id": "descriptive.qcc.binomial-rounded-arl",
-        "when": "(pending)",
+        "when": "operating characteristic curves for a p or np chart use a discrete binomial type II error",
         "message": "Some computed values for the type II error have been rounded due to the discreteness of the binomial distribution. Thus, some ARL values might be meaningless.",
         "evidence": [
           "runtime",
@@ -359,15 +359,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "descriptive.qcc.poisson-rounded-arl",
-        "when": "(pending)",
+        "when": "operating characteristic curves for a c or u chart use a discrete Poisson type II error",
         "message": "Some computed values for the type II error have been rounded due to the discreteness of the Poisson distribution. Thus, some ARL values might be meaningless.",
         "evidence": [
           "runtime",
@@ -377,11 +374,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

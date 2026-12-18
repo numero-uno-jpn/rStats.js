@@ -485,7 +485,7 @@
     "warnings": [
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -494,15 +494,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm.zero-weight-dispersion",
-        "when": "(pending)",
+        "when": "some observations have zero weight while the dispersion is estimated from residuals",
         "message": "observations with zero weight not used for calculating dispersion",
         "evidence": [
           "static"
@@ -511,15 +508,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.perfect-fit",
-        "when": "(pending)",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
         "message": "essentially perfect fit: summary may be unreliable",
         "evidence": [
           "static"
@@ -528,11 +522,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

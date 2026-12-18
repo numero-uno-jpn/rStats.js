@@ -527,7 +527,7 @@
     "warnings": [
       {
         "id": "htest.bland-altman.nonpositive-sd",
-        "when": "(pending)",
+        "when": "the fitted standard deviation of the differences is not positive at some of the means",
         "message": "the standard deviation of the differences is not positive at some of the means: the limits cross there",
         "evidence": [
           "runtime",
@@ -537,11 +537,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

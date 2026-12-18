@@ -187,7 +187,7 @@
     "warnings": [
       {
         "id": "linalg.lu.exact-singular-matrix",
-        "when": "(pending)",
+        "when": "an LU pivot diagonal entry of U is exactly zero, so the matrix is singular",
         "message": "LAPACK routine '{method}': matrix is exactly singular, U[i,i]={value}, i={iteration}",
         "evidence": [
           "runtime",
@@ -197,11 +197,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

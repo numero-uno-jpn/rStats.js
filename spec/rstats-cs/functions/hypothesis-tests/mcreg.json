@@ -1065,7 +1065,7 @@
     "warnings": [
       {
         "id": "htest.mcreg.analytical-intercept-undefined",
-        "when": "(pending)",
+        "when": "the analytical intercept interval is undefined due to too few distinct points or slopes",
         "message": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
         "evidence": [
           "runtime",
@@ -1075,15 +1075,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.mcreg.analytical-slope-undefined",
-        "when": "(pending)",
+        "when": "the analytical slope interval is undefined due to too few distinct points or slopes",
         "message": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
         "evidence": [
           "runtime",
@@ -1093,15 +1090,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.mcreg.nonconvergence-iterations",
-        "when": "(pending)",
+        "when": "an iterative regression fit reaches the iteration limit without converging",
         "message": "no konvergence after {iterations} iterations",
         "evidence": [
           "runtime",
@@ -1111,15 +1105,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.mcreg.passing-bablok-too-few-points",
-        "when": "(pending)",
+        "when": "the Passing-Bablok interval is undefined because there are too few points",
         "message": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
         "evidence": [
           "runtime",
@@ -1129,15 +1120,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.mcreg.resampling-x-identical",
-        "when": "(pending)",
+        "when": "a resampled subsample has all x coordinates identical",
         "message": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
         "evidence": [
           "runtime",
@@ -1147,15 +1135,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.mcreg.resampling-x-or-y-identical",
-        "when": "(pending)",
+        "when": "a resampled subsample has all x or all y coordinates identical",
         "message": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
         "evidence": [
           "runtime",
@@ -1165,11 +1150,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

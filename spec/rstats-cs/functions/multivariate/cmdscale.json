@@ -456,7 +456,7 @@
     "warnings": [
       {
         "id": "multivariate.cmdscale.insufficient-positive-eigenvalues",
-        "when": "(pending)",
+        "when": "fewer positive eigenvalues exist than the number of dimensions requested",
         "message": "only {count} of the first {total} eigenvalues are > {value}",
         "evidence": [
           "runtime",
@@ -466,11 +466,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

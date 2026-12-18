@@ -577,7 +577,7 @@
     "warnings": [
       {
         "id": "optim.nlm.gradient-ignored",
-        "when": "(pending)",
+        "when": "a supplied gradient has a length different from the parameter count",
         "message": "gradient supplied is of the wrong length or mode, so ignored",
         "evidence": [
           "static"
@@ -586,11 +586,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

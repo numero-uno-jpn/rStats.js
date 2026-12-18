@@ -1813,7 +1813,7 @@
     "warnings": [
       {
         "id": "htest.roc-var.bootstrap-na-count",
-        "when": "(pending)",
+        "when": "some bootstrap resamples yield no value because they lack controls or cases",
         "message": "{count} NA value(s) produced during bootstrap were ignored.",
         "evidence": [
           "static"
@@ -1822,15 +1822,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc-var.ignored-arguments",
-        "when": "(pending)",
+        "when": "options not applicable to the power calculation are supplied and so ignored",
         "message": "The following arguments were ignored: {arguments}",
         "evidence": [
           "runtime",
@@ -1840,15 +1837,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.bootstrap-na-ignored",
-        "when": "(pending)",
+        "when": "some bootstrap resamples produce NA values that are dropped from the results",
         "message": "NA value(s) produced during bootstrap were ignored.",
         "evidence": [
           "static"
@@ -1857,15 +1851,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.cov-perfect-auc",
-        "when": "(pending)",
+        "when": "both ROC curves have AUC equal to 1 when computing their covariance",
         "message": "cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.",
         "evidence": [
           "static"
@@ -1874,15 +1865,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.response-more-than-two-levels",
-        "when": "(pending)",
+        "when": "the response has more than two levels and no levels argument is given",
         "message": "'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead",
         "evidence": [
           "static"
@@ -1891,15 +1879,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.unpaired-curves",
-        "when": "(pending)",
+        "when": "the two ROC curves cannot be paired, so they are treated as unpaired",
         "message": "ROC curves are unpaired.",
         "evidence": [
           "static"
@@ -1908,15 +1893,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.variance-perfect-auc",
-        "when": "(pending)",
+        "when": "the ROC curve has AUC equal to 1 when computing its variance",
         "message": "var() of a ROC curve with AUC == 1 is always 0 and can be misleading.",
         "evidence": [
           "static"
@@ -1925,15 +1907,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1942,15 +1921,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1959,15 +1935,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -1976,15 +1949,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-iterations",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
         "message": "_NOT_ converged in {count} iterations",
         "evidence": [
           "static"
@@ -1993,15 +1963,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-one-iteration",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
         "message": "_NOT_ converged in {count} iteration",
         "evidence": [
           "static"
@@ -2010,11 +1977,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

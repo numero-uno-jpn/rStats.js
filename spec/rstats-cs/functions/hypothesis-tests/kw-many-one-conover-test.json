@@ -510,7 +510,7 @@
     "warnings": [
       {
         "id": "htest.conover.ties-quantiles-corrected",
-        "when": "(pending)",
+        "when": "the data contain ties and the quantiles are corrected for them",
         "message": "Ties are present. Quantiles were corrected for ties.",
         "evidence": [
           "runtime",
@@ -520,11 +520,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

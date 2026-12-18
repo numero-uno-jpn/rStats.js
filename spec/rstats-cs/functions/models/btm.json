@@ -999,7 +999,7 @@
     "warnings": [
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -1008,15 +1008,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.bradley-terry.predictors-no-random-effects",
-        "when": "(pending)",
+        "when": "player abilities are modelled by covariates but no random effects are included",
         "message": "Ability modelled by predictors but no random effects",
         "evidence": [
           "runtime",
@@ -1026,15 +1023,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.bradley-terry.saturated-abilities",
-        "when": "(pending)",
+        "when": "the covariates are at least as many as the players minus one, saturating the ability differences",
         "message": "Player ability saturated - equivalent to fitting separate abilities.",
         "evidence": [
           "runtime",
@@ -1044,15 +1038,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.contrasts.variable-absent",
-        "when": "(pending)",
+        "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
         "evidence": [
           "static"
@@ -1061,15 +1052,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula-expr.df-too-small",
-        "when": "(pending)",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",
         "evidence": [
           "static"
@@ -1078,15 +1066,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.response-dropped",
-        "when": "(pending)",
+        "when": "the response variable also occurs in the right-hand side of the formula",
         "message": "the response appeared on the right-hand side and was dropped",
         "evidence": [
           "static"
@@ -1095,15 +1080,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.term-no-columns",
-        "when": "(pending)",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
         "message": "problem with term {term} in model.matrix: no columns are assigned",
         "evidence": [
           "static"
@@ -1112,15 +1094,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm-family.noninteger-binomial-counts",
-        "when": "(pending)",
+        "when": "a binomial two-column response has counts that are not whole numbers",
         "message": "non-integer counts in a binomial glm!",
         "evidence": [
           "static"
@@ -1129,15 +1108,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm-family.noninteger-binomial-successes",
-        "when": "(pending)",
+        "when": "binomial successes weighted by prior weights are not whole numbers",
         "message": "non-integer #successes in a binomial glm!",
         "evidence": [
           "static"
@@ -1146,15 +1122,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm-family.noninteger-poisson-response",
-        "when": "(pending)",
+        "when": "a poisson response contains non-integer values with positive weight",
         "message": "non-integer x = {value}",
         "evidence": [
           "static"
@@ -1163,15 +1136,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm.no-informative-observations",
-        "when": "(pending)",
+        "when": "no observations with positive weight and nonzero mean derivative remain at an IRLS iteration",
         "message": "no observations informative at iteration {iteration}",
         "evidence": [
           "static"
@@ -1180,15 +1150,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm.nonfinite-coefficients-iteration",
-        "when": "(pending)",
+        "when": "the IRLS coefficients become non-finite at an iteration",
         "message": "non-finite coefficients at iteration {iteration}",
         "evidence": [
           "static"
@@ -1197,15 +1164,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm.zero-weight-dispersion",
-        "when": "(pending)",
+        "when": "some observations have zero weight while the dispersion is estimated from residuals",
         "message": "observations with zero weight not used for calculating dispersion",
         "evidence": [
           "static"
@@ -1214,15 +1178,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.levels.unknown-key",
-        "when": "(pending)",
+        "when": "a levels key is neither a data column nor a formula variable",
         "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
         "evidence": [
           "static"
@@ -1231,15 +1192,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "(pending)",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
         "message": "probable complete loss of accuracy in modulus",
         "evidence": [
           "static"
@@ -1248,15 +1206,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.outside-boundary-knots",
-        "when": "(pending)",
+        "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
         "evidence": [
           "static"
@@ -1265,15 +1220,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1282,15 +1234,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1299,15 +1248,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -1316,15 +1262,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-iterations",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
         "message": "_NOT_ converged in {count} iterations",
         "evidence": [
           "static"
@@ -1333,15 +1276,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-one-iteration",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
         "message": "_NOT_ converged in {count} iteration",
         "evidence": [
           "static"
@@ -1350,15 +1290,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm-fit.non-convergence",
-        "when": "(pending)",
+        "when": "the iteratively reweighted least squares fit does not converge",
         "message": "glm.fit: algorithm did not converge",
         "evidence": [
           "runtime",
@@ -1368,15 +1305,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm-fit.probabilities-boundary",
-        "when": "(pending)",
+        "when": "a binomial fit has fitted probabilities numerically at 0 or 1",
         "message": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
         "evidence": [
           "runtime",
@@ -1386,15 +1320,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm-fit.rates-zero",
-        "when": "(pending)",
+        "when": "a poisson fit has a fitted mean numerically zero (below 10 times machine epsilon)",
         "message": "glm.fit: fitted rates numerically 0 occurred",
         "evidence": [
           "static"
@@ -1403,15 +1334,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.boundary-stop",
-        "when": "(pending)",
+        "when": "the IRLS iteration stops because the step left the admissible parameter boundary",
         "message": "glm.fit: algorithm stopped at boundary value",
         "evidence": [
           "static"
@@ -1420,15 +1348,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.irls-inner-loop-3",
-        "when": "(pending)",
+        "when": "step halving fails to reduce the deviance below the previous iterate's deviance",
         "message": "inner loop 3; cannot correct step size",
         "evidence": [
           "static"
@@ -1437,15 +1362,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.irls-step-divergence",
-        "when": "(pending)",
+        "when": "the deviance at a trial coefficient vector is not finite, forcing step halving",
         "message": "step size truncated due to divergence",
         "evidence": [
           "static"
@@ -1454,15 +1376,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.irls-step-increasing-deviance",
-        "when": "(pending)",
+        "when": "the deviance rises from the previous iteration without a rank drop, forcing step halving",
         "message": "step size truncated due to increasing deviance",
         "evidence": [
           "runtime",
@@ -1472,15 +1391,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.irls-step-out-of-bounds",
-        "when": "(pending)",
+        "when": "fitted linear predictor or mean values fall outside their admissible range, forcing step halving",
         "message": "step size truncated: out of bounds",
         "evidence": [
           "static"
@@ -1489,15 +1405,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.null-deviance-nonconvergence",
-        "when": "(pending)",
+        "when": "the null-model refit with an offset fails to converge within the iteration limit",
         "message": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
         "evidence": [
           "static"
@@ -1506,15 +1419,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.glm.separation-at-convergence",
-        "when": "(pending)",
+        "when": "the linear predictor still moves substantially at convergence, suggesting separated data",
         "message": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
         "evidence": [
           "runtime",
@@ -1524,11 +1434,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

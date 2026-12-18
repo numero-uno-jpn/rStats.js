@@ -475,7 +475,7 @@
     "warnings": [
       {
         "id": "multivariate.naive-bayes.type-mismatch",
-        "when": "(pending)",
+        "when": "a predictor used in training is missing from the new data",
         "message": "Type mismatch between training and new data for variable '{variable}'. Did you use factors with numeric labels for training, and numeric values for new data?",
         "evidence": [
           "runtime",
@@ -485,11 +485,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

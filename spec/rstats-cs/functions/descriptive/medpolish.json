@@ -436,7 +436,7 @@
     "warnings": [
       {
         "id": "descriptive.medpolish.nonconvergence-iterations",
-        "when": "(pending)",
+        "when": "median polish reaches the maximum iteration count without converging",
         "message": "medpolish() did not converge in {count} iterations",
         "evidence": [
           "runtime",
@@ -446,15 +446,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "descriptive.medpolish.nonconvergence-one-iteration",
-        "when": "(pending)",
+        "when": "median polish stops after a single iteration without converging",
         "message": "medpolish() did not converge in {count} iteration",
         "evidence": [
           "runtime",
@@ -464,11 +461,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -649,7 +649,7 @@
     "warnings": [
       {
         "id": "htest.tost.equivalence-interval-excludes-zero",
-        "when": "(pending)",
+        "when": "the equivalence interval does not contain zero",
         "message": "Equivalence interval does not include zero.",
         "evidence": [
           "runtime",
@@ -659,15 +659,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.tost.met-higher-error-rate",
-        "when": "(pending)",
+        "when": "a MET test's equivalence bounds both include zero and its p-value is not above the nil test's",
         "message": "MET test may have higher error rates than a nil two-tailed test. Consider wider equivalence bounds.",
         "evidence": [
           "runtime",
@@ -677,15 +674,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.tost.smd-bound-warning",
-        "when": "(pending)",
+        "when": "the equivalence bounds are given as standardised mean differences",
         "message": "Warning: setting bound type to SMD produces biased results!",
         "evidence": [
           "runtime",
@@ -695,15 +689,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.tost.standardized-difference-undefined",
-        "when": "(pending)",
+        "when": "a paired standardised difference needs an undefined correlation because x or y is constant",
         "message": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
         "evidence": [
           "static"
@@ -712,15 +703,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.ttost.unequal-pairs",
-        "when": "(pending)",
+        "when": "paired samples have unequal numbers of pairs",
         "message": "Unequal number of pairs; using smallest n",
         "evidence": [
           "runtime",
@@ -730,15 +718,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -747,15 +732,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -764,15 +746,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -781,15 +760,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-iterations",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
         "message": "_NOT_ converged in {count} iterations",
         "evidence": [
           "static"
@@ -798,15 +774,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-one-iteration",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
         "message": "_NOT_ converged in {count} iteration",
         "evidence": [
           "static"
@@ -815,11 +788,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

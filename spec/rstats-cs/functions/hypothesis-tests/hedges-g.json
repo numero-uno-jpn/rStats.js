@@ -372,7 +372,7 @@
     "warnings": [
       {
         "id": "htest.effect-size.missing-values",
-        "when": "(pending)",
+        "when": "a sample contains NaN values that are dropped from the computation",
         "message": "Missing values detected. NAs dropped.",
         "evidence": [
           "runtime",
@@ -382,15 +382,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.effect-size.two-unique-values",
-        "when": "(pending)",
+        "when": "the second sample is numeric but has exactly two distinct non-missing values",
         "message": "'y' is numeric but has only 2 unique values.\n  If this is a grouping variable, convert it to a factor.",
         "evidence": [
           "runtime",
@@ -400,15 +397,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -417,15 +411,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -434,15 +425,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -451,15 +439,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-iterations",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
         "message": "_NOT_ converged in {count} iterations",
         "evidence": [
           "static"
@@ -468,15 +453,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-one-iteration",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
         "message": "_NOT_ converged in {count} iteration",
         "evidence": [
           "static"
@@ -485,11 +467,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

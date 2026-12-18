@@ -419,7 +419,7 @@
     "warnings": [
       {
         "id": "linalg.cov2cor.nonfinite-diagonal",
-        "when": "(pending)",
+        "when": "a diagonal variance is zero, negative or missing",
         "message": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
         "evidence": [
           "static"
@@ -428,15 +428,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.princomp.x-and-covmat",
-        "when": "(pending)",
+        "when": "both a data matrix and a covariance matrix are supplied",
         "message": "both '{first}' and '{second}' were supplied: '{ignored}' will be ignored",
         "evidence": [
           "runtime",
@@ -446,11 +443,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

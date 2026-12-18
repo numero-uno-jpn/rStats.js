@@ -1033,7 +1033,7 @@
     "warnings": [
       {
         "id": "meta.escalc.large-smd",
-        "when": "(pending)",
+        "when": "some standardized mean difference has absolute value above 2",
         "message": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
         "evidence": [
           "static"
@@ -1042,15 +1042,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mh.one-study-na-omitted",
-        "when": "(pending)",
+        "when": "one study is omitted from the Mantel-Haenszel fit because of missing values",
         "message": "1 study with NAs omitted from model fitting.",
         "evidence": [
           "runtime",
@@ -1060,15 +1057,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mh.some-yi-vi-na",
-        "when": "(pending)",
+        "when": "some study estimates or variances are missing and not used in the fit",
         "message": "Some yi/vi values are NA.",
         "evidence": [
           "runtime",
@@ -1078,15 +1072,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mh.studies-na-omitted",
-        "when": "(pending)",
+        "when": "several studies are omitted from the Mantel-Haenszel fit because of missing values",
         "message": "{count} studies with NAs omitted from model fitting.",
         "evidence": [
           "runtime",
@@ -1096,15 +1087,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.meta-analysis.infinite-yi-vi-recoded",
-        "when": "(pending)",
+        "when": "some yi or vi input values are infinite and get replaced with NA",
         "message": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
         "evidence": [
           "runtime",
@@ -1114,15 +1102,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.meta-analysis.variance-ni-small",
-        "when": "(pending)",
+        "when": "a sample size ni is 3 or smaller so the sampling variance cannot be estimated",
         "message": "Cannot estimate the sampling variance when ni <= 3.",
         "evidence": [
           "static"
@@ -1131,11 +1116,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -417,7 +417,7 @@
     "warnings": [
       {
         "id": "models.car-anova.intercept-type3",
-        "when": "(pending)",
+        "when": "a type II test is requested on a model with only an intercept, so type III is used",
         "message": "the model contains only an intercept: Type III test substituted",
         "evidence": [
           "runtime",
@@ -427,11 +427,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

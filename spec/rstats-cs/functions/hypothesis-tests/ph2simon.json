@@ -538,7 +538,7 @@
     "warnings": [
       {
         "id": "htest.sample-size.optimal-near-nmax",
-        "when": "(pending)",
+        "when": "the optimal design's sample size is at or just below the nmax limit",
         "message": "  Optimal sample size too close to nmax. \n  Try increasing nmax (current value = {nmax})\n",
         "evidence": [
           "runtime",
@@ -548,11 +548,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

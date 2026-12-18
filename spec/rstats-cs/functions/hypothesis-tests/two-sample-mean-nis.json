@@ -430,7 +430,7 @@
     "warnings": [
       {
         "id": "htest.equivalence.true-difference-null-side",
-        "when": "(pending)",
+        "when": "the absolute true difference is at least the equivalence margin",
         "message": "the true difference is on the null side: no sample size reaches the power",
         "evidence": [
           "runtime",
@@ -440,15 +440,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.warning.prefixed",
-        "when": "(pending)",
+        "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",
         "evidence": [
           "static"
@@ -457,11 +454,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

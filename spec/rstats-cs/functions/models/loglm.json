@@ -721,7 +721,7 @@
     "warnings": [
       {
         "id": "models.formula.response-dropped",
-        "when": "(pending)",
+        "when": "the response variable also occurs in the right-hand side of the formula",
         "message": "the response appeared on the right-hand side and was dropped",
         "evidence": [
           "static"
@@ -730,15 +730,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.term-no-columns",
-        "when": "(pending)",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
         "message": "problem with term {term} in model.matrix: no columns are assigned",
         "evidence": [
           "static"
@@ -747,15 +744,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.levels.unknown-key",
-        "when": "(pending)",
+        "when": "a levels key is neither a data column nor a formula variable",
         "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
         "evidence": [
           "runtime",
@@ -765,15 +759,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.loglin.nonconvergence",
-        "when": "(pending)",
+        "when": "the iterative estimation does not converge",
         "message": "algorithm did not converge",
         "evidence": [
           "runtime",
@@ -783,11 +774,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

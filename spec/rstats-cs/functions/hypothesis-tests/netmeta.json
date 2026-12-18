@@ -1223,7 +1223,7 @@
     "warnings": [
       {
         "id": "meta.netmeta.missing-te",
-        "when": "(pending)",
+        "when": "a comparison has missing TE or seTE or a zero seTE and is left out",
         "message": "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
         "evidence": [
           "runtime",
@@ -1233,11 +1233,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -617,7 +617,7 @@
     "warnings": [
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -626,15 +626,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.inner-factor-single-level",
-        "when": "(pending)",
+        "when": "a CAR random term has only one time level so its rho is fixed at zero",
         "message": "Inner factor has only a single level, so fixed value of rho to 0.",
         "evidence": [
           "static"
@@ -643,15 +640,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.nonpositive-sampling-variance",
-        "when": "(pending)",
+        "when": "some retained outcome has a zero or negative sampling variance",
         "message": "There are outcomes with non-positive sampling variances.",
         "evidence": [
           "static"
@@ -660,15 +654,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.one-row-na-omitted",
-        "when": "(pending)",
+        "when": "one row is omitted from the multivariate fit because of missing values",
         "message": "1 row with NAs omitted from model fitting.",
         "evidence": [
           "static"
@@ -677,15 +668,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.r-matrix-extra-levels",
-        "when": "(pending)",
+        "when": "a known correlation matrix has more rows or columns than the data levels",
         "message": "There are rows/columns in the 'R' matrix for '{term}' for which there are no data.",
         "evidence": [
           "static"
@@ -694,15 +682,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.r-not-in-random",
-        "when": "(pending)",
+        "when": "a named known correlation matrix does not match any random term",
         "message": "Argument 'R' specified, but list name(s) not in 'random'.",
         "evidence": [
           "static"
@@ -711,15 +696,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.rows-na-omitted",
-        "when": "(pending)",
+        "when": "some observations have a missing response, sampling variance, or moderator value",
         "message": "{count} rows with NAs omitted from model fitting.",
         "evidence": [
           "static"
@@ -728,15 +710,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma-mv.single-level-random-factor",
-        "when": "(pending)",
+        "when": "a random-effects grouping factor has only one level and its variance is not supplied",
         "message": "Single-level factor(s) found in 'random' argument. Corresponding 'sigma2' value(s) fixed to 0.",
         "evidence": [
           "static"
@@ -745,15 +724,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma.intercept-coerced",
-        "when": "(pending)",
+        "when": "the model has no intercept and no moderators, so an intercept is added",
         "message": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
         "evidence": [
           "static"
@@ -762,15 +738,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma.mv.v-not-positive-definite",
-        "when": "(pending)",
+        "when": "the sampling variance-covariance matrix is not positive definite",
         "message": "'{matrix}' appears to be not positive definite.",
         "evidence": [
           "static"
@@ -779,15 +752,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.rma.redundant-predictors-dropped",
-        "when": "(pending)",
+        "when": "the design matrix has linearly dependent columns, so some predictors are removed",
         "message": "Redundant predictors dropped from the model.",
         "evidence": [
           "static"
@@ -796,15 +766,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.contrasts.variable-absent",
-        "when": "(pending)",
+        "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
         "evidence": [
           "static"
@@ -813,15 +780,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula-expr.df-too-small",
-        "when": "(pending)",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",
         "evidence": [
           "static"
@@ -830,15 +794,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.response-dropped",
-        "when": "(pending)",
+        "when": "the response variable also occurs in the right-hand side of the formula",
         "message": "the response appeared on the right-hand side and was dropped",
         "evidence": [
           "static"
@@ -847,15 +808,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.term-no-columns",
-        "when": "(pending)",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
         "message": "problem with term {term} in model.matrix: no columns are assigned",
         "evidence": [
           "static"
@@ -864,15 +822,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.levels.unknown-key",
-        "when": "(pending)",
+        "when": "a levels key is neither a data column nor a formula variable",
         "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
         "evidence": [
           "static"
@@ -881,15 +836,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "(pending)",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
         "message": "probable complete loss of accuracy in modulus",
         "evidence": [
           "static"
@@ -898,15 +850,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.outside-boundary-knots",
-        "when": "(pending)",
+        "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
         "evidence": [
           "static"
@@ -915,11 +864,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

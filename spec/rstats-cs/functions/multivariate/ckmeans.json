@@ -630,7 +630,7 @@
     "warnings": [
       {
         "id": "multivariate.ckmeans.max-at-bound",
-        "when": "(pending)",
+        "when": "the selected number of clusters equals the upper end of a range that could be widened",
         "message": "Max number of clusters used. Consider increasing k!\n",
         "evidence": [
           "runtime",
@@ -640,15 +640,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.ckmeans.max-exceeds-unique",
-        "when": "(pending)",
+        "when": "the maximum number of clusters exceeds the count of distinct input values",
         "message": "Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n",
         "evidence": [
           "runtime",
@@ -658,15 +655,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.ckmeans.min-at-bound",
-        "when": "(pending)",
+        "when": "the selected number of clusters equals the lower end of a range that could be widened",
         "message": "Min number of clusters used. Consider decreasing k!\n",
         "evidence": [
           "runtime",
@@ -676,15 +670,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.ckmeans.min-exceeds-unique",
-        "when": "(pending)",
+        "when": "the minimum number of clusters exceeds the count of distinct input values",
         "message": "Min number of clusters is greater than the unique number of elements in\nthe input vector, both k.min and k.max are set to the number of\nunique number of input values.\n",
         "evidence": [
           "runtime",
@@ -694,11 +685,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

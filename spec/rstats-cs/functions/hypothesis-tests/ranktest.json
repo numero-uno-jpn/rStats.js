@@ -279,7 +279,7 @@
     "warnings": [
       {
         "id": "htest.ansari.exact-p-ties",
-        "when": "(pending)",
+        "when": "exact p-value is requested with ties in the data",
         "message": "cannot compute exact p-value with ties",
         "evidence": [
           "static"
@@ -288,15 +288,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -305,15 +302,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula-expr.df-too-small",
-        "when": "(pending)",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",
         "evidence": [
           "static"
@@ -322,15 +316,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.response-dropped",
-        "when": "(pending)",
+        "when": "the response variable also occurs in the right-hand side of the formula",
         "message": "the response appeared on the right-hand side and was dropped",
         "evidence": [
           "static"
@@ -339,15 +330,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.term-no-columns",
-        "when": "(pending)",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
         "message": "problem with term {term} in model.matrix: no columns are assigned",
         "evidence": [
           "static"
@@ -356,15 +344,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "(pending)",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
         "message": "probable complete loss of accuracy in modulus",
         "evidence": [
           "static"
@@ -373,15 +358,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.outside-boundary-knots",
-        "when": "(pending)",
+        "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
         "evidence": [
           "static"
@@ -390,15 +372,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "statistics.zero-standard-deviation",
-        "when": "(pending)",
+        "when": "a paired test's input sample is constant, so its correlation or deviation is zero",
         "message": "the standard deviation is zero",
         "evidence": [
           "static"
@@ -407,11 +386,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

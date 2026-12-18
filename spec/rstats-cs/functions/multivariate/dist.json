@@ -426,7 +426,7 @@
     "warnings": [
       {
         "id": "multivariate.dist.na-coercion",
-        "when": "(pending)",
+        "when": "an evaluation time precedes every observed time or the data have a single time",
         "message": "NAs introduced by coercion",
         "evidence": [
           "runtime",
@@ -436,15 +436,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.non-finite-as-na",
-        "when": "(pending)",
+        "when": "binary distance is computed on data containing infinite values",
         "message": "treating non-finite values as NA",
         "evidence": [
           "runtime",
@@ -454,11 +451,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

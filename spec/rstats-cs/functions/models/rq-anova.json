@@ -640,7 +640,7 @@
     "warnings": [
       {
         "id": "models.rq.non-positive-fis",
-        "when": "(pending)",
+        "when": "some density estimates in the covariance computation are non-positive",
         "message": "{count} non-positive fis",
         "evidence": [
           "runtime",
@@ -650,15 +650,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.rq.nonunique-solution",
-        "when": "(pending)",
+        "when": "the quantile regression solution is not unique",
         "message": "Solution may be nonunique",
         "evidence": [
           "static"
@@ -667,11 +664,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

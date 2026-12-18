@@ -166,3 +166,10 @@
   experiments/ui-147/chatgpt-brief-030.ja.md (rstats-ui の側)、依頼文 experiments/w147/request-ui-030.ja.md。T1 サンプルの結果の表を 8 言語に
   (1.47.0 で警告が訳される)、T2 README の節、T3 記録のない 109 関数の既定値を明示した呼び出し (calls-extra.json) で「既定値を渡さない規則」を確かめる、
   T4 CHANGELOG。
+- W5 の警告の when (ユーザーの了承、haiku-5.5、上限 $0.1): 契約の errors.warnings は同じ ID を到達するすべての関数が挙げるので、when を ID ごとに 1 つ
+  (401 種類) 書かせて scaffold が全項目に写す形にした。scripts/rstats-cs/fill-warning-when.mjs (新規: カタログの英語のテンプレートと、1.47.0 の監査の
+  発生箇所の記録 (experiments/w147/a/warning-source-classification.json、行は記録の文で ±200 行から探し直す) の前 9 行・後 3 行、記録のない ID は
+  テンプレートの最長の固定部分で src を探す) → 表 spec/rstats-cs/warning-when.json → scaffold.mjs の warningItems が表から when (provenance llm) を入れる。
+  401 件すべて書けた、**$0.0296**。無作為の 14 件を確かめ (sandwich の HC0/HC1 の条件もコードどおり)、5〜18 語、R のソースへの言及なし。
+  scaffold: 382 契約を更新 (差分は when と provenance・pending だけ)、警告の when の保留 3153 → 2 (カタログにない文の形)。spec:validate 通過。
+  W4 のエージェントの rm が 1 回止められた (ユーザーの判断で放置、終わりの報告で確かめる)。

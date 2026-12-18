@@ -332,7 +332,7 @@
     "warnings": [
       {
         "id": "io.haven.ambiguous-utf8-shift-jis",
-        "when": "(pending)",
+        "when": "strings are valid both as UTF-8 without Japanese and as Shift_JIS",
         "message": "the strings were read as UTF-8, but they have no Japanese as UTF-8 and are also valid Shift_JIS: give encoding: \"CP932\" if they look garbled",
         "evidence": [
           "static"
@@ -341,15 +341,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.declared-utf8-invalid",
-        "when": "(pending)",
+        "when": "a file declaring UTF-8 has strings that are not valid UTF-8",
         "message": "the file declares UTF-8 but its strings are not valid UTF-8; the encoding was found from the strings (encoding: \"UTF-8\" reads them as declared)",
         "evidence": [
           "runtime",
@@ -359,15 +356,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.euc-jp-declared",
-        "when": "(pending)",
+        "when": "strings are not valid UTF-8 or Shift_JIS but are valid EUC-JP in a file with a declared encoding",
         "message": "its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
         "evidence": [
           "static"
@@ -376,15 +370,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.euc-jp-undeclared",
-        "when": "(pending)",
+        "when": "strings are not valid UTF-8 or Shift_JIS but are valid EUC-JP in a file without a declared encoding",
         "message": "the file does not declare its character encoding; its strings were read as EUC-JP (they are neither valid UTF-8 nor valid Shift_JIS)",
         "evidence": [
           "static"
@@ -393,15 +384,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.invalid-sequence-singular",
-        "when": "(pending)",
+        "when": "the chosen encoding leaves exactly one invalid byte sequence in the strings",
         "message": "the strings were read as {encoding}, the encoding they fit best; 1 sequence is not valid in it: read as \"�\"",
         "evidence": [
           "static"
@@ -410,15 +398,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.invalid-sequences-plural",
-        "when": "(pending)",
+        "when": "the chosen encoding leaves several invalid byte sequences in the strings",
         "message": "the strings were read as {encoding}, the encoding they fit best; {count} sequences are not valid in it: read as \"�\"",
         "evidence": [
           "static"
@@ -427,15 +412,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.shift-jis-declared",
-        "when": "(pending)",
+        "when": "strings are not valid UTF-8 but are valid Shift_JIS in a file with a declared encoding",
         "message": "its strings were read as Shift_JIS (they are not valid UTF-8)",
         "evidence": [
           "runtime",
@@ -445,15 +427,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.shift-jis-undeclared",
-        "when": "(pending)",
+        "when": "strings are not valid UTF-8 but are valid Shift_JIS in a file without a declared encoding",
         "message": "the file does not declare its character encoding; its strings were read as Shift_JIS (they are not valid UTF-8)",
         "evidence": [
           "runtime",
@@ -463,15 +442,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.haven.windows1252-fallback",
-        "when": "(pending)",
+        "when": "strings are invalid as UTF-8, Shift_JIS and EUC-JP alike, so windows-1252 is used",
         "message": "the strings are not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); they were read as windows-1252",
         "evidence": [
           "runtime",
@@ -481,15 +457,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.stata.alias-variable-singular",
-        "when": "(pending)",
+        "when": "the file contains exactly one alias variable whose values are absent from the file",
         "message": "an alias variable ({names}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
         "evidence": [
           "runtime",
@@ -499,15 +472,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.stata.alias-variables-plural",
-        "when": "(pending)",
+        "when": "the file contains several alias variables whose values are absent from the file",
         "message": "{count} alias variables ({names}): Stata 18's links to a variable in another frame, whose values are not in the file; read as missing",
         "evidence": [
           "static"
@@ -516,15 +486,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "io.stata.strl-format-release",
-        "when": "(pending)",
+        "when": "strL references fit the 2+6 byte layout rather than the layout the file's release documents",
         "message": "the strL references are written as in format 118 (2 + 6 bytes, as haven 2.5.5 writes format {release}), not as Stata's documentation of {release} says (3 + 5); read that way",
         "evidence": [
           "runtime",
@@ -534,11 +501,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

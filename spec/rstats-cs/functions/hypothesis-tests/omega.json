@@ -663,7 +663,7 @@
     "warnings": [
       {
         "id": "descriptive.omega.one-factor-not-meaningful",
-        "when": "(pending)",
+        "when": "the omega analysis is requested with only one factor",
         "message": "Omega_h and Omega_asymptotic are not meaningful with one factor",
         "evidence": [
           "runtime",
@@ -673,15 +673,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "descriptive.omega.ultra-heywood",
-        "when": "(pending)",
+        "when": "a communality of a fitted loading row exceeds one",
         "message": "An ultra-Heywood case was detected.  Examine the results carefully",
         "evidence": [
           "runtime",
@@ -691,15 +688,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.warning.prefixed",
-        "when": "(pending)",
+        "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",
         "evidence": [
           "static"
@@ -708,15 +702,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -725,15 +716,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -742,15 +730,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -759,15 +744,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.bounds-method",
-        "when": "(pending)",
+        "when": "finite bounds are given with a method other than L-BFGS-B or Brent",
         "message": "bounds can only be used with method L-BFGS-B (or Brent)",
         "evidence": [
           "static"
@@ -776,15 +758,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.integer-range-na",
-        "when": "(pending)",
+        "when": "the lmm control value lies outside the integer range",
         "message": "NAs introduced by coercion to integer range",
         "evidence": [
           "static"
@@ -793,15 +772,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.lbfgsb-control-ignored",
-        "when": "(pending)",
+        "when": "L-BFGS-B is used with reltol or abstol given, which it does not use",
         "message": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
         "evidence": [
           "static"
@@ -810,15 +786,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.nelder-mead-1d",
-        "when": "(pending)",
+        "when": "Nelder-Mead is applied to a one-dimensional problem",
         "message": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
         "evidence": [
           "static"
@@ -827,11 +800,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

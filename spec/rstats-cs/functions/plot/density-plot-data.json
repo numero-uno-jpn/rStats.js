@@ -406,7 +406,7 @@
     "warnings": [
       {
         "id": "descriptive.density.bandwidth-ignores-weights",
-        "when": "(pending)",
+        "when": "a rule-based bandwidth is selected while the observation weights are not all equal",
         "message": "Selecting bandwidth *not* using 'weights'",
         "evidence": [
           "static"
@@ -415,15 +415,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "descriptive.density.collapse-duplicate-grid",
-        "when": "(pending)",
+        "when": "the density evaluation grid has duplicate points at floating-point precision",
         "message": "collapsing to unique 'x' values",
         "evidence": [
           "static"
@@ -432,15 +429,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "descriptive.density.weights-not-normalized",
-        "when": "(pending)",
+        "when": "supplied weights do not sum to one",
         "message": "sum(weights) != 1  -- will not get true density",
         "evidence": [
           "static"
@@ -449,15 +443,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.spline.endpoint-y-mismatch",
-        "when": "(pending)",
+        "when": "a periodic interpolation's first and last regularized y values differ",
         "message": "{function}: first and last y values differ - using y[{index}] for both",
         "evidence": [
           "static"
@@ -466,11 +457,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

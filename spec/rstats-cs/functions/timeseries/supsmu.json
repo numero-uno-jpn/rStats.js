@@ -465,7 +465,7 @@
     "warnings": [
       {
         "id": "smoothing.supsmu.nonfinite-observation-deleted",
-        "when": "(pending)",
+        "when": "exactly one observation has a non-finite x or y and is deleted",
         "message": "1 observation with NA, NaN or Inf deleted",
         "evidence": [
           "runtime",
@@ -475,15 +475,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.supsmu.nonfinite-observations-deleted",
-        "when": "(pending)",
+        "when": "several observations have non-finite x or y and are deleted",
         "message": "{count} observations with NAs, NaNs and/or Infs deleted",
         "evidence": [
           "runtime",
@@ -493,11 +490,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

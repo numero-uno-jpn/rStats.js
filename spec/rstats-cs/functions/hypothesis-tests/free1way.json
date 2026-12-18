@@ -976,7 +976,7 @@
     "warnings": [
       {
         "id": "htest.free1way.exact-permutation-unavailable",
-        "when": "(pending)",
+        "when": "exact permutation is requested for more than two groups, several blocks, censored data, or too large a sample",
         "message": "cannot compute exact permutation distribution in free1way",
         "evidence": [
           "runtime",
@@ -986,15 +986,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.free1way.mu-length",
-        "when": "(pending)",
+        "when": "the mu argument has a length other than one or the number of groups minus one",
         "message": "incompatible length of argument 'mu' in free1way",
         "evidence": [
           "static"
@@ -1003,15 +1000,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.free1way.penalized-flat-unbounded",
-        "when": "(pending)",
+        "when": "the Jeffreys-penalised likelihood has two steps that nearly meet",
         "message": "the penalised likelihood is flat or unbounded where two steps meet: the estimate depends on the optimiser (as R's)",
         "evidence": [
           "runtime",
@@ -1021,15 +1015,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.free1way.separated-groups",
-        "when": "(pending)",
+        "when": "the fitted coefficients or their variances diverge, indicating separated groups",
         "message": "the estimate is not finite (the groups are separated)",
         "evidence": [
           "runtime",
@@ -1039,15 +1030,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1056,15 +1044,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1073,15 +1058,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -1090,15 +1072,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.bounds-method",
-        "when": "(pending)",
+        "when": "finite bounds are given with a method other than L-BFGS-B or Brent",
         "message": "bounds can only be used with method L-BFGS-B (or Brent)",
         "evidence": [
           "static"
@@ -1107,15 +1086,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.integer-range-na",
-        "when": "(pending)",
+        "when": "the lmm control value lies outside the integer range",
         "message": "NAs introduced by coercion to integer range",
         "evidence": [
           "static"
@@ -1124,15 +1100,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.lbfgsb-control-ignored",
-        "when": "(pending)",
+        "when": "L-BFGS-B is used with reltol or abstol given, which it does not use",
         "message": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
         "evidence": [
           "static"
@@ -1141,15 +1114,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.nelder-mead-1d",
-        "when": "(pending)",
+        "when": "Nelder-Mead is applied to a one-dimensional problem",
         "message": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
         "evidence": [
           "static"
@@ -1158,11 +1128,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

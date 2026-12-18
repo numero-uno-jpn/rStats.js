@@ -235,7 +235,7 @@
     "warnings": [
       {
         "id": "distributions.multivariate.corr-and-sigma",
-        "when": "(pending)",
+        "when": "both a correlation matrix and a covariance matrix are supplied",
         "message": "both '{first}' and '{second}' specified: ignoring '{ignored}'",
         "evidence": [
           "runtime",
@@ -245,11 +245,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

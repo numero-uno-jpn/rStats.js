@@ -32,8 +32,8 @@ SHA が来たら `zsh experiments/w147/tools/check-ui-branch.sh chatgpt/ui-030` 
   D0616 (glm の式は今はある) の訂正、todo.json の $comment、ROADMAP の古い行。
 - W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
 - W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
-- W5: 道具の分・説明の TSDoc・llm-fill の判断の欄は済み (残りは zTest の y.sigmaY の conditional 1 件)。**残り: llm-fill がまだ扱わない欄**
-  (警告の when 3153・結果の欄の説明 112・警告の欄 86) は llm-fill に作業を足して haiku で (費用はまた確認) か ChatGPT で。
+- W5: 道具の分・説明の TSDoc・llm-fill の判断の欄・警告の when (fill-warning-when.mjs → warning-when.json、401 ID) は済み。残り: 結果の欄の
+  説明 112 (src の TSDoc、ChatGPT か haiku)・警告の欄 86 (証拠が決めきれない関数)・zTest の y.sigmaY の conditional 1・カタログにない警告の when 2。
 - W6 (rstats-ui): ChatGPT ui-030 が作業中 (上)。言語のファイルはすでに言語ごと・分野ごとなので判断は不要。0.3.0 の公開のときに Claude が
   版・依存 (^1.47.0)・メタデータ (1.47.0 から、説明のない 149 欄が埋まる) を作り直す。
 - W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、

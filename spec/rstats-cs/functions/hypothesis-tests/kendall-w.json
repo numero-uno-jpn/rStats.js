@@ -325,7 +325,7 @@
     "warnings": [
       {
         "id": "htest.kendallw.coefficient-ties",
-        "when": "(pending)",
+        "when": "the coefficient is uncorrected and the ratings contain ties",
         "message": "Coefficient may be incorrect due to ties",
         "evidence": [
           "runtime",
@@ -335,11 +335,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

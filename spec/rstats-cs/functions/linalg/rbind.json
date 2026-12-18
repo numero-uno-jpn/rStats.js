@@ -152,7 +152,7 @@
     "warnings": [
       {
         "id": "linalg.bind.columns-length-mismatch",
-        "when": "(pending)",
+        "when": "a vector's length does not evenly divide the number of result columns when binding",
         "message": "number of columns of result is not a multiple of vector length (arg {iteration})",
         "evidence": [
           "runtime"
@@ -161,11 +161,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

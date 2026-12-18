@@ -282,7 +282,7 @@
     "warnings": [
       {
         "id": "linalg.chol.rank-deficient-not-positive",
-        "when": "(pending)",
+        "when": "pivoted Cholesky stops early because the matrix has rank below its dimension",
         "message": "the matrix is either rank-deficient or not positive definite",
         "evidence": [
           "static"
@@ -291,11 +291,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

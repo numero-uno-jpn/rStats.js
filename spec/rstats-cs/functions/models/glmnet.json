@@ -2665,7 +2665,7 @@
     "warnings": [
       {
         "id": "models.glmnet.few-in-class",
-        "when": "(pending)",
+        "when": "a binomial or multinomial class has fewer than eight observations",
         "message": "one multinomial or binomial class has fewer than 8  observations; dangerous ground",
         "evidence": [
           "runtime",
@@ -2675,15 +2675,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.pmax-exceeded",
-        "when": "(pending)",
+        "when": "the number of nonzero coefficients along the path exceeds pmax",
         "message": "from glmnet C++ code (error code -{errorCode}); Number of nonzero coefficients along the path exceeds pmax={pmax} at {lambda}th lambda value; solutions for larger lambdas returned",
         "evidence": [
           "runtime",
@@ -2693,11 +2690,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -826,7 +826,7 @@
     "warnings": [
       {
         "id": "htest.polycor.columns-zero-marginals",
-        "when": "(pending)",
+        "when": "some columns of the table have zero marginal totals and are removed",
         "message": "{count} columns with zero marginals removed",
         "evidence": [
           "runtime",
@@ -836,15 +836,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.fewer-than-two-columns",
-        "when": "(pending)",
+        "when": "the table has fewer than two columns after removing zero marginals",
         "message": "the table has fewer than 2 columns",
         "evidence": [
           "runtime",
@@ -854,15 +851,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.fewer-than-two-rows",
-        "when": "(pending)",
+        "when": "the table has fewer than two rows after removing zero marginals",
         "message": "the table has fewer than 2 rows",
         "evidence": [
           "runtime",
@@ -872,15 +866,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.inadmissible-negative-correlation",
-        "when": "(pending)",
+        "when": "the maximised correlation lies at the lower bound of admissible values",
         "message": "inadmissible correlation set to -0.9999",
         "evidence": [
           "runtime",
@@ -890,15 +881,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.inadmissible-positive-correlation",
-        "when": "(pending)",
+        "when": "the maximised correlation lies at the upper bound of admissible values",
         "message": "inadmissible correlation set to 0.9999",
         "evidence": [
           "runtime",
@@ -908,15 +896,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.initial-correlation-bounded",
-        "when": "(pending)",
+        "when": "the initial correlation estimate is outside the admissible range and is bounded",
         "message": "initial correlation inadmissible, {initial}, set to {bounded}",
         "evidence": [
           "static"
@@ -925,15 +910,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.one-column-zero-marginal",
-        "when": "(pending)",
+        "when": "exactly one column of the table has a zero marginal total and is removed",
         "message": "1 column with zero marginal removed",
         "evidence": [
           "runtime",
@@ -943,15 +925,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.one-row-zero-marginal",
-        "when": "(pending)",
+        "when": "exactly one row of the contingency table has a zero total and is removed",
         "message": "1 row with zero marginal removed",
         "evidence": [
           "runtime",
@@ -961,15 +940,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.rows-zero-marginals",
-        "when": "(pending)",
+        "when": "several rows or columns of the contingency table have zero totals and are removed",
         "message": "{count} rows with zero marginals removed",
         "evidence": [
           "runtime",
@@ -979,15 +955,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -996,15 +969,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1013,15 +983,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -1030,11 +997,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

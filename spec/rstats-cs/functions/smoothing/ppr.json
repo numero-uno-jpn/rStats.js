@@ -1523,7 +1523,7 @@
     "warnings": [
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -1532,15 +1532,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.contrasts.variable-absent",
-        "when": "(pending)",
+        "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
         "evidence": [
           "static"
@@ -1549,15 +1546,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula-expr.df-too-small",
-        "when": "(pending)",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",
         "evidence": [
           "static"
@@ -1566,15 +1560,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.response-dropped",
-        "when": "(pending)",
+        "when": "the response variable also occurs in the right-hand side of the formula",
         "message": "the response appeared on the right-hand side and was dropped",
         "evidence": [
           "static"
@@ -1583,15 +1574,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.term-no-columns",
-        "when": "(pending)",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
         "message": "problem with term {term} in model.matrix: no columns are assigned",
         "evidence": [
           "static"
@@ -1600,15 +1588,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.levels.unknown-key",
-        "when": "(pending)",
+        "when": "a levels key is neither a data column nor a formula variable",
         "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
         "evidence": [
           "static"
@@ -1617,15 +1602,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "(pending)",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
         "message": "probable complete loss of accuracy in modulus",
         "evidence": [
           "static"
@@ -1634,15 +1616,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.outside-boundary-knots",
-        "when": "(pending)",
+        "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
         "evidence": [
           "static"
@@ -1651,15 +1630,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.spline.cv-nonunique-x",
-        "when": "(pending)",
+        "when": "cross-validation is requested while the x values contain ties",
         "message": "cross-validation with non-unique 'x' values seems doubtful",
         "evidence": [
           "static"
@@ -1668,15 +1644,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.spline.invalid-df",
-        "when": "(pending)",
+        "when": "the requested df is not greater than 1 or exceeds the number of unique x",
         "message": "not using invalid df; must have 1 < df <= n := #{unique x} = {n}",
         "evidence": [
           "static"
@@ -1685,15 +1658,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.supsmu.nonfinite-observation-deleted",
-        "when": "(pending)",
+        "when": "exactly one observation has a non-finite x or y and is deleted",
         "message": "1 observation with NA, NaN or Inf deleted",
         "evidence": [
           "static"
@@ -1702,15 +1672,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.supsmu.nonfinite-observations-deleted",
-        "when": "(pending)",
+        "when": "several observations have non-finite x or y and are deleted",
         "message": "{count} observations with NAs, NaNs and/or Infs deleted",
         "evidence": [
           "static"
@@ -1719,11 +1686,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

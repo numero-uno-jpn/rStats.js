@@ -885,7 +885,7 @@
     "warnings": [
       {
         "id": "htest.bland-altman.negative-between-variance",
-        "when": "(pending)",
+        "when": "the between-subject variance estimate is negative",
         "message": "the between-subject variance of the differences is negative: set to 0",
         "evidence": [
           "runtime",
@@ -895,11 +895,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

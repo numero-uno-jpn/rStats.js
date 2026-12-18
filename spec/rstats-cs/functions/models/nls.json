@@ -1133,7 +1133,7 @@
     "warnings": [
       {
         "id": "models.nls.iteration-limit",
-        "when": "(pending)",
+        "when": "the nonlinear fit reaches the maximum number of iterations without converging",
         "message": "number of iterations exceeded; nonlinear fit did not converge",
         "evidence": [
           "runtime",
@@ -1143,15 +1143,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.nls.step-factor-minimum",
-        "when": "(pending)",
+        "when": "the step factor is halved below the minimum without an acceptable step",
         "message": "step factor reduced below minFactor",
         "evidence": [
           "runtime",
@@ -1161,11 +1158,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

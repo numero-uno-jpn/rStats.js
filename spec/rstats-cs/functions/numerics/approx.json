@@ -613,7 +613,7 @@
     "warnings": [
       {
         "id": "descriptive.density.collapse-duplicate-grid",
-        "when": "(pending)",
+        "when": "the density evaluation grid has duplicate points at floating-point precision",
         "message": "collapsing to unique 'x' values",
         "evidence": [
           "runtime",
@@ -623,15 +623,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.spline.endpoint-y-mismatch",
-        "when": "(pending)",
+        "when": "a periodic interpolation's first and last regularized y values differ",
         "message": "{function}: first and last y values differ - using y[{index}] for both",
         "evidence": [
           "static"
@@ -640,11 +637,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

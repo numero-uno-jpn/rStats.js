@@ -383,7 +383,7 @@
     "warnings": [
       {
         "id": "smoothing.runmed.k-larger-than-n",
-        "when": "(pending)",
+        "when": "the window length k exceeds the number of observations",
         "message": "'k' is bigger than 'n'!  Changing 'k' to {k}",
         "evidence": [
           "runtime",
@@ -393,15 +393,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "smoothing.runmed.k-made-odd",
-        "when": "(pending)",
+        "when": "the window length k is even and must be increased to odd",
         "message": "'k' must be odd!  Changing 'k' to {k}",
         "evidence": [
           "runtime",
@@ -411,11 +408,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

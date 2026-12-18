@@ -427,7 +427,7 @@
     "warnings": [
       {
         "id": "htest.multiple-comparisons.ties-z-quantiles-corrected",
-        "when": "(pending)",
+        "when": "the data contain ties and the z-quantiles are corrected for them",
         "message": "Ties are present. z-quantiles were corrected for ties.",
         "evidence": [
           "runtime",
@@ -437,11 +437,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

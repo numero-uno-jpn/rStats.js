@@ -306,7 +306,7 @@
     "warnings": [
       {
         "id": "htest.icc.perfect-fit",
-        "when": "(pending)",
+        "when": "the residual sum of squares is zero, so the fit is essentially perfect",
         "message": "essentially perfect fit for ‘1’: summary may be unreliable",
         "evidence": [
           "runtime",
@@ -316,15 +316,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.anova-sequential.removed-responses",
-        "when": "(pending)",
+        "when": "models fitted to different response variables are compared, so some are dropped",
         "message": "models with response {responses} removed because response differs from model 1",
         "evidence": [
           "static"
@@ -333,15 +330,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.anova.perfect-fit-unreliable",
-        "when": "(pending)",
+        "when": "the residual variance of the fit is essentially zero, making F-tests unreliable",
         "message": "ANOVA F-tests on an essentially perfect fit are unreliable",
         "evidence": [
           "static"
@@ -350,15 +344,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.perfect-fit",
-        "when": "(pending)",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
         "message": "essentially perfect fit: summary may be unreliable",
         "evidence": [
           "static"
@@ -367,15 +358,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -384,15 +372,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -401,15 +386,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -418,15 +400,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-iterations",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
         "message": "_NOT_ converged in {count} iterations",
         "evidence": [
           "static"
@@ -435,15 +414,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.not-converged-one-iteration",
-        "when": "(pending)",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
         "message": "_NOT_ converged in {count} iteration",
         "evidence": [
           "static"
@@ -452,11 +428,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

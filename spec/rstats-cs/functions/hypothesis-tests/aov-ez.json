@@ -794,7 +794,7 @@
     "warnings": [
       {
         "id": "linalg.chol.rank-deficient-not-positive",
-        "when": "(pending)",
+        "when": "pivoted Cholesky stops early because the matrix has rank below its dimension",
         "message": "the matrix is either rank-deficient or not positive definite",
         "evidence": [
           "static"
@@ -803,15 +803,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -820,15 +817,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov-ez.error-ssp-singular",
-        "when": "(pending)",
+        "when": "the error sums-of-squares-and-products matrix is singular so Mauchly's test cannot be computed",
         "message": "The error SSP matrix of {term} is singular: no Mauchly test (the epsilons are still defined)",
         "evidence": [
           "runtime",
@@ -838,15 +832,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov-ez.hf-epsilon-undefined",
-        "when": "(pending)",
+        "when": "the Huynh-Feldt epsilon is undefined because d minus p times the Greenhouse-Geisser epsilon is not positive",
         "message": "The Huynh-Feldt epsilon of {term} is undefined (d - p GG <= 0)",
         "evidence": [
           "runtime",
@@ -856,15 +847,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov-ez.hf-epsilon-undefined-corrected",
-        "when": "(pending)",
+        "when": "the Huynh-Feldt epsilon is undefined and the Greenhouse-Geisser epsilon is used instead",
         "message": "The Huynh-Feldt epsilon of {term} is undefined (d - p GG <= 0): corrected with GG",
         "evidence": [
           "static"
@@ -873,15 +861,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov-ez.missing-ids",
-        "when": "(pending)",
+        "when": "some subject IDs have missing responses or miss a design cell and are removed",
         "message": "Missing values for {count} ID(s), which were removed before analysis:\n{ids}",
         "evidence": [
           "runtime",
@@ -891,15 +876,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov-ez.multiple-observations-aggregated",
-        "when": "(pending)",
+        "when": "a design cell has more than one observation so the data are aggregated by mean",
         "message": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
         "evidence": [
           "runtime",
@@ -909,15 +891,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov-ez.singular-error-ssp",
-        "when": "(pending)",
+        "when": "the error sums-of-squares-and-products matrix is zero or at rounding level so no sphericity correction applies",
         "message": "The error SSP matrix of {term} is {value} (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
         "evidence": [
           "runtime",
@@ -927,15 +906,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.aov.hf-epsilon-clamped",
-        "when": "(pending)",
+        "when": "a Huynh-Feldt epsilon exceeds 1 and is truncated to 1",
         "message": "HF eps > 1 treated as 1",
         "evidence": [
           "runtime",
@@ -945,15 +921,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.car-anova.intercept-type3",
-        "when": "(pending)",
+        "when": "a type II test is requested on a model with only an intercept, so type III is used",
         "message": "the model contains only an intercept: Type III test substituted",
         "evidence": [
           "static"
@@ -962,15 +935,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.contrasts.variable-absent",
-        "when": "(pending)",
+        "when": "a contrast is named for a variable that is not in the model formula",
         "message": "variable '{parameter}' is absent, its contrast will be ignored",
         "evidence": [
           "static"
@@ -979,15 +949,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula-expr.df-too-small",
-        "when": "(pending)",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",
         "evidence": [
           "static"
@@ -996,15 +963,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.response-dropped",
-        "when": "(pending)",
+        "when": "the response variable also occurs in the right-hand side of the formula",
         "message": "the response appeared on the right-hand side and was dropped",
         "evidence": [
           "static"
@@ -1013,15 +977,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.formula.term-no-columns",
-        "when": "(pending)",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
         "message": "problem with term {term} in model.matrix: no columns are assigned",
         "evidence": [
           "static"
@@ -1030,15 +991,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.levels.unknown-key",
-        "when": "(pending)",
+        "when": "a levels key is neither a data column nor a formula variable",
         "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
         "evidence": [
           "static"
@@ -1047,15 +1005,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.complete-loss-accuracy-modulus",
-        "when": "(pending)",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
         "message": "probable complete loss of accuracy in modulus",
         "evidence": [
           "static"
@@ -1064,15 +1019,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.perfect-fit",
-        "when": "(pending)",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
         "message": "essentially perfect fit: summary may be unreliable",
         "evidence": [
           "static"
@@ -1081,15 +1033,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.outside-boundary-knots",
-        "when": "(pending)",
+        "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
         "evidence": [
           "static"
@@ -1098,11 +1047,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

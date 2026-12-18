@@ -832,7 +832,7 @@
     "warnings": [
       {
         "id": "models.glmer.vcov-fallback",
-        "when": "(pending)",
+        "when": "the Hessian-based variance-covariance matrix is not positive definite or has NA values",
         "message": "variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
         "evidence": [
           "static"
@@ -841,11 +841,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

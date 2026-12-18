@@ -1080,7 +1080,7 @@
     "warnings": [
       {
         "id": "multivariate.class-intervals.coarse-grid",
-        "when": "(pending)",
+        "when": "the bandwidth is so small that the binning grid has no neighbouring points for the kernel",
         "message": "Binning grid too coarse for current (small) bandwidth: consider increasing 'gridsize'",
         "evidence": [
           "runtime",
@@ -1090,15 +1090,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.class-intervals.jittering",
-        "when": "(pending)",
+        "when": "the bclust clustering fails and the values must be jittered and clustered again",
         "message": "jittering in bclust",
         "evidence": [
           "runtime",
@@ -1108,15 +1105,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.class-intervals.large-n-sampling",
-        "when": "(pending)",
+        "when": "the number of observations exceeds the large-N threshold so values are sampled",
         "message": "N is large, and some styles will run very slowly; sampling imposed",
         "evidence": [
           "runtime",
@@ -1126,15 +1120,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.class-intervals.missing-values",
-        "when": "(pending)",
+        "when": "the input contains missing values that are omitted from class finding",
         "message": "var has missing values, omitted in finding classes",
         "evidence": [
           "runtime",
@@ -1144,15 +1135,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.class-intervals.n-equals-distinct",
-        "when": "(pending)",
+        "when": "the requested number of classes equals the number of distinct finite values",
         "message": "n same as number of different finite values\\neach different finite value is a separate class",
         "evidence": [
           "runtime",
@@ -1162,15 +1150,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.class-intervals.n-exceeds-distinct",
-        "when": "(pending)",
+        "when": "the requested number of classes exceeds the number of distinct finite values",
         "message": "n greater than number of different finite values\\nn reset to number of different finite values",
         "evidence": [
           "runtime",
@@ -1180,15 +1165,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.class-intervals.range-exceeds-breaks",
-        "when": "(pending)",
+        "when": "the data range extends beyond the fixed breaks supplied",
         "message": "variable range greater than fixedBreaks",
         "evidence": [
           "runtime",
@@ -1198,15 +1180,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.dist.na-coercion",
-        "when": "(pending)",
+        "when": "an evaluation time precedes every observed time or the data have a single time",
         "message": "NAs introduced by coercion",
         "evidence": [
           "static"
@@ -1215,15 +1194,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.empty-cluster",
-        "when": "(pending)",
+        "when": "a cluster ends up with no points after fitting",
         "message": "empty cluster: try a better set of initial centers",
         "evidence": [
           "runtime",
@@ -1233,15 +1209,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.nonconvergence-many",
-        "when": "(pending)",
+        "when": "some start stops at the iteration limit before converging with several iterations allowed",
         "message": "did not converge in {iterations} iterations",
         "evidence": [
           "runtime",
@@ -1251,15 +1224,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.nonconvergence-one",
-        "when": "(pending)",
+        "when": "some start stops at the iteration limit with a single iteration allowed",
         "message": "did not converge in 1 iteration",
         "evidence": [
           "static"
@@ -1268,15 +1238,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.quick-transfer-limit",
-        "when": "(pending)",
+        "when": "the quick-transfer stage of the clustering exceeds its step limit",
         "message": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
         "evidence": [
           "runtime",
@@ -1286,15 +1253,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.non-finite-as-na",
-        "when": "(pending)",
+        "when": "binary distance is computed on data containing infinite values",
         "message": "treating non-finite values as NA",
         "evidence": [
           "static"
@@ -1303,11 +1267,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

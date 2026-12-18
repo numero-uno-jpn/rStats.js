@@ -323,7 +323,7 @@
     "warnings": [
       {
         "id": "models.anova-sequential.removed-responses",
-        "when": "(pending)",
+        "when": "models fitted to different response variables are compared, so some are dropped",
         "message": "models with response {responses} removed because response differs from model 1",
         "evidence": [
           "runtime",
@@ -333,15 +333,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.anova.perfect-fit-unreliable",
-        "when": "(pending)",
+        "when": "the residual variance of the fit is essentially zero, making F-tests unreliable",
         "message": "ANOVA F-tests on an essentially perfect fit are unreliable",
         "evidence": [
           "runtime",
@@ -351,11 +348,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

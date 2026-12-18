@@ -1545,7 +1545,7 @@
     "warnings": [
       {
         "id": "htest.roc-var.bootstrap-na-count",
-        "when": "(pending)",
+        "when": "some bootstrap resamples yield no value because they lack controls or cases",
         "message": "{count} NA value(s) produced during bootstrap were ignored.",
         "evidence": [
           "runtime",
@@ -1555,15 +1555,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.curves-seem-paired",
-        "when": "(pending)",
+        "when": "paired comparison is not requested but the two ROC curves are matched as paired",
         "message": "The ROC curves seem to be paired. Consider performing a paired roc.test.",
         "evidence": [
           "runtime",
@@ -1573,15 +1570,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.delong-different-direction",
-        "when": "(pending)",
+        "when": "DeLong's test is requested for ROC curves with different directions",
         "message": "DeLong's test should not be applied to ROC curves with a different direction.",
         "evidence": [
           "runtime",
@@ -1591,15 +1585,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.response-more-than-two-levels",
-        "when": "(pending)",
+        "when": "the response has more than two levels and no levels argument is given",
         "message": "'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead",
         "evidence": [
           "static"
@@ -1608,15 +1599,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.test-perfect-auc",
-        "when": "(pending)",
+        "when": "both ROC curves have AUC equal to 1 in the roc test",
         "message": "roc.test() of two ROC curves with AUC == 1 has always p.value = 1 and can be misleading.",
         "evidence": [
           "runtime",
@@ -1626,15 +1614,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.venkatraman-different-direction",
-        "when": "(pending)",
+        "when": "Venkatraman's test is requested for ROC curves with different directions",
         "message": "Venkatraman's test should not be applied to ROC curves with different directions.",
         "evidence": [
           "runtime",
@@ -1644,11 +1629,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

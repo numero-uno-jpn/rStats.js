@@ -382,7 +382,7 @@
     "warnings": [
       {
         "id": "htest.roc-var.bootstrap-na-count",
-        "when": "(pending)",
+        "when": "some bootstrap resamples yield no value because they lack controls or cases",
         "message": "{count} NA value(s) produced during bootstrap were ignored.",
         "evidence": [
           "runtime",
@@ -392,15 +392,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.variance-perfect-auc",
-        "when": "(pending)",
+        "when": "the ROC curve has AUC equal to 1 when computing its variance",
         "message": "var() of a ROC curve with AUC == 1 is always 0 and can be misleading.",
         "evidence": [
           "runtime",
@@ -410,11 +407,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

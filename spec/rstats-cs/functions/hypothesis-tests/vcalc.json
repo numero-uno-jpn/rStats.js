@@ -766,7 +766,7 @@
     "warnings": [
       {
         "id": "meta.vcalc.missing-rvals-cluster",
-        "when": "(pending)",
+        "when": "a cluster's correlation values in rvars contain missing entries",
         "message": "There are missing values in 'rvals' for cluster {cluster}.",
         "evidence": [
           "runtime",
@@ -776,15 +776,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.vcalc.nonpositive-definite-cluster",
-        "when": "(pending)",
+        "when": "a cluster's constructed var-cov matrix fails the positive definiteness check",
         "message": "The var-cov matrix appears to be not positive definite in cluster {cluster}.",
         "evidence": [
           "runtime",
@@ -794,15 +791,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.vcalc.rvars-ignored-arguments",
-        "when": "(pending)",
+        "when": "rvars is given together with other correlation or time-related arguments that are then unused",
         "message": "Arguments '{arguments}' ignored for when 'rvars' is specified.",
         "evidence": [
           "runtime",
@@ -812,11 +806,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

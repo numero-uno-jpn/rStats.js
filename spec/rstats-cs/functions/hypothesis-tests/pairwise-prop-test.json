@@ -370,7 +370,7 @@
     "warnings": [
       {
         "id": "htest.chisq.approximation-may-be-incorrect",
-        "when": "(pending)",
+        "when": "an expected count is below 5 and the p-value is not simulated",
         "message": "Chi-squared approximation may be incorrect",
         "evidence": [
           "runtime",
@@ -380,11 +380,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

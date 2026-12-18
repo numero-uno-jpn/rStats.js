@@ -695,7 +695,7 @@
     "warnings": [
       {
         "id": "htest.williams.two-sided-for-bootstrap",
-        "when": "(pending)",
+        "when": "the bootstrap method is requested with a one-sided alternative",
         "message": "As method is 'boot', alternative was set to 'two.sided'.",
         "evidence": [
           "runtime",
@@ -705,15 +705,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.williams.two-sided-for-lookup",
-        "when": "(pending)",
+        "when": "a two-sided alternative is requested with the look-up method",
         "message": "As alternative is 'two.sided', method was set to 'boot'.",
         "evidence": [
           "runtime",
@@ -723,11 +720,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

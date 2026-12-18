@@ -621,7 +621,7 @@
     "warnings": [
       {
         "id": "htest.trend.not-exact",
-        "when": "(pending)",
+        "when": "the sample size exceeds 100 or the data have ties so the p-value is approximate",
         "message": "Sample size > 100 or data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value",
         "evidence": [
           "runtime",
@@ -631,15 +631,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.trend.ties",
-        "when": "(pending)",
+        "when": "the sample data contain tied values",
         "message": "Sample data with ties \n p-value based on normal approximation. Specify nperm for permutation p-value.",
         "evidence": [
           "runtime",
@@ -649,11 +646,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

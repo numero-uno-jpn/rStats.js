@@ -531,7 +531,7 @@
     "warnings": [
       {
         "id": "models.coxph.cluster-ignored-robust-false",
-        "when": "(pending)",
+        "when": "a cluster is given but the fit is forced to model-based variance with robust set to false",
         "message": "cluster specified with robust=FALSE, cluster ignored",
         "evidence": [
           "static"
@@ -540,15 +540,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.coxph.infinite-coefficient-kind",
-        "when": "(pending)",
+        "when": "the partial likelihood converges while a coefficient diverges to infinity under start or iteration checks",
         "message": "Loglik converged before variable  {variables} ; beta may be infinite. ",
         "evidence": [
           "static"
@@ -557,15 +554,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.coxph.infinite-coefficients",
-        "when": "(pending)",
+        "when": "the Cox fit runs out of iterations or has a gradient-based sign of possibly infinite coefficients",
         "message": "one or more coefficients may be infinite",
         "evidence": [
           "static"
@@ -574,15 +568,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.survival.iteration-nonconvergence",
-        "when": "(pending)",
+        "when": "an iterative survival fit reaches its iteration limit without converging",
         "message": "Ran out of iterations and did not converge",
         "evidence": [
           "static"
@@ -591,11 +582,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

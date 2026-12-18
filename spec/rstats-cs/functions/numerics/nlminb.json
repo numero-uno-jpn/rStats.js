@@ -917,7 +917,7 @@
     "warnings": [
       {
         "id": "optim.nlminb.na-function-evaluation",
-        "when": "(pending)",
+        "when": "the objective evaluates to NA or NaN at the starting point",
         "message": "NA/NaN function evaluation",
         "evidence": [
           "runtime",
@@ -927,11 +927,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

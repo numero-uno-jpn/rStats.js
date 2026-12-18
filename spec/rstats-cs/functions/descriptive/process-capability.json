@@ -564,7 +564,7 @@
     "warnings": [
       {
         "id": "descriptive.qcc.target-outside-specification",
-        "when": "(pending)",
+        "when": "the target value lies outside the given specification limits",
         "message": "target value is not within specification limits...",
         "evidence": [
           "runtime",
@@ -574,11 +574,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

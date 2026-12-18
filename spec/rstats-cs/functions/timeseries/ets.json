@@ -1004,7 +1004,7 @@
     "warnings": [
       {
         "id": "numerics.integrate.inf-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns positive infinity during the search",
         "message": "Inf replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1013,15 +1013,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.nan-replaced-positive",
-        "when": "(pending)",
+        "when": "the function returns NaN or missing during the search",
         "message": "NA/NaN replaced by maximum positive value",
         "evidence": [
           "static"
@@ -1030,15 +1027,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "numerics.integrate.neg-inf-replaced-negative",
-        "when": "(pending)",
+        "when": "the function returns negative infinity during the search",
         "message": "-Inf replaced by maximally negative value",
         "evidence": [
           "static"
@@ -1047,15 +1041,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.bounds-method",
-        "when": "(pending)",
+        "when": "finite bounds are given with a method other than L-BFGS-B or Brent",
         "message": "bounds can only be used with method L-BFGS-B (or Brent)",
         "evidence": [
           "static"
@@ -1064,15 +1055,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.integer-range-na",
-        "when": "(pending)",
+        "when": "the lmm control value lies outside the integer range",
         "message": "NAs introduced by coercion to integer range",
         "evidence": [
           "static"
@@ -1081,15 +1069,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.lbfgsb-control-ignored",
-        "when": "(pending)",
+        "when": "L-BFGS-B is used with reltol or abstol given, which it does not use",
         "message": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
         "evidence": [
           "static"
@@ -1098,15 +1083,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "optim.optim.nelder-mead-1d",
-        "when": "(pending)",
+        "when": "Nelder-Mead is applied to a one-dimensional problem",
         "message": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
         "evidence": [
           "static"
@@ -1115,15 +1097,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "timeseries.ets.frequency-too-high",
-        "when": "(pending)",
+        "when": "seasonal selection is requested for a frequency above 24",
         "message": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
         "evidence": [
           "runtime",
@@ -1133,15 +1112,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "timeseries.ets.not-enough-data-for-damping",
-        "when": "(pending)",
+        "when": "a damped trend is requested but the chosen simple fit drops the damping",
         "message": "Not enough data to use damping",
         "evidence": [
           "runtime",
@@ -1151,11 +1127,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

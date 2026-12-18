@@ -499,7 +499,7 @@
     "warnings": [
       {
         "id": "meta.rma-robust.levels-ignored",
-        "when": "(pending)",
+        "when": "tau2.levels or gamma2.levels are given but fitted values rather than predictions for new moderators are requested",
         "message": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
         "evidence": [
           "static"
@@ -508,11 +508,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

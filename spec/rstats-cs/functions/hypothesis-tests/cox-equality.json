@@ -401,7 +401,7 @@
     "warnings": [
       {
         "id": "models.warning.prefixed",
-        "when": "(pending)",
+        "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",
         "evidence": [
           "static"
@@ -410,11 +410,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

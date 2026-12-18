@@ -478,7 +478,7 @@
     "warnings": [
       {
         "id": "models.nls.exact-fit-ci-unavailable",
-        "when": "(pending)",
+        "when": "the nonlinear fit is an exact fit with zero residual",
         "message": "confidence intervals are unavailable for an exact fit",
         "evidence": [
           "runtime",
@@ -488,15 +488,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.nls.profile-limit-not-found",
-        "when": "(pending)",
+        "when": "a profile confidence limit cannot be located for a parameter",
         "message": "profile confidence limit could not be found for '{parameter}'",
         "evidence": [
           "runtime",
@@ -506,15 +503,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.nls.profile-limits-unavailable",
-        "when": "(pending)",
+        "when": "profile confidence limits are requested for a parameter that has no profile",
         "message": "profile confidence limits are unavailable for parameter '{parameter}'",
         "evidence": [
           "static"
@@ -523,11 +517,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

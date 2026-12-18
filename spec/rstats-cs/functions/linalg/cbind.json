@@ -146,7 +146,7 @@
     "warnings": [
       {
         "id": "linalg.bind.rows-length-mismatch",
-        "when": "(pending)",
+        "when": "a vector's length does not evenly divide the number of result rows when binding",
         "message": "number of rows of result is not a multiple of vector length (arg {iteration})",
         "evidence": [
           "runtime"
@@ -155,11 +155,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

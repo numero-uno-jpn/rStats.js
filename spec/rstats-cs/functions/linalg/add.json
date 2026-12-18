@@ -91,7 +91,7 @@
     "warnings": [
       {
         "id": "models.emmeans.recycle-length",
-        "when": "(pending)",
+        "when": "the number of rows is not a multiple of the length of the sigma vector",
         "message": "longer object length is not a multiple of shorter object length",
         "evidence": [
           "runtime",
@@ -101,11 +101,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

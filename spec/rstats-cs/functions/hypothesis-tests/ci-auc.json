@@ -673,7 +673,7 @@
     "warnings": [
       {
         "id": "htest.roc.bootstrap-na-ignored",
-        "when": "(pending)",
+        "when": "some bootstrap resamples produce NA values that are dropped from the results",
         "message": "NA value(s) produced during bootstrap were ignored.",
         "evidence": [
           "runtime",
@@ -683,15 +683,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.ci-perfect-auc",
-        "when": "(pending)",
+        "when": "the ROC curve has AUC equal to 1 when computing its AUC confidence interval",
         "message": "ci.auc() of a ROC curve with AUC == 1 is always 1-1 and can be misleading.",
         "evidence": [
           "runtime",
@@ -701,11 +698,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

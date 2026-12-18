@@ -440,7 +440,7 @@
     "warnings": [
       {
         "id": "htest.roc.bootstrap-na-ignored",
-        "when": "(pending)",
+        "when": "some bootstrap resamples produce NA values that are dropped from the results",
         "message": "NA value(s) produced during bootstrap were ignored.",
         "evidence": [
           "runtime",
@@ -450,15 +450,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.cov-perfect-auc",
-        "when": "(pending)",
+        "when": "both ROC curves have AUC equal to 1 when computing their covariance",
         "message": "cov() of two ROC curves with AUC == 1 is always 0 and can be misleading.",
         "evidence": [
           "runtime",
@@ -468,15 +465,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.response-more-than-two-levels",
-        "when": "(pending)",
+        "when": "the response has more than two levels and no levels argument is given",
         "message": "'response' has more than two levels. Consider setting 'levels' explicitly or using 'multiclass.roc' instead",
         "evidence": [
           "static"
@@ -485,15 +479,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.roc.unpaired-curves",
-        "when": "(pending)",
+        "when": "the two ROC curves cannot be paired, so they are treated as unpaired",
         "message": "ROC curves are unpaired.",
         "evidence": [
           "runtime",
@@ -503,11 +494,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

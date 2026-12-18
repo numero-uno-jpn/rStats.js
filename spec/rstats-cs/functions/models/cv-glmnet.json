@@ -1802,7 +1802,7 @@
     "warnings": [
       {
         "id": "models.glmnet.auc-fold-size",
-        "when": "(pending)",
+        "when": "auc is requested with too few observations per fold or a fold lacks one class",
         "message": "Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds",
         "evidence": [
           "runtime",
@@ -1812,15 +1812,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.few-in-class",
-        "when": "(pending)",
+        "when": "a binomial or multinomial class has fewer than eight observations",
         "message": "one multinomial or binomial class has fewer than 8  observations; dangerous ground",
         "evidence": [
           "runtime",
@@ -1830,15 +1827,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.gaussian-measure",
-        "when": "(pending)",
+        "when": "a cross-validation type measure is not available for a gaussian family",
         "message": "Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead",
         "evidence": [
           "runtime",
@@ -1848,15 +1842,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.grouped-enforced",
-        "when": "(pending)",
+        "when": "grouped cross-validation is requested but there are fewer than three observations per fold",
         "message": "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold",
         "evidence": [
           "runtime",
@@ -1866,15 +1857,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.multinomial-measure",
-        "when": "(pending)",
+        "when": "the auc type measure is requested for a multinomial model",
         "message": "Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead",
         "evidence": [
           "runtime",
@@ -1884,15 +1872,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.pmax-exceeded",
-        "when": "(pending)",
+        "when": "the number of nonzero coefficients along the path exceeds pmax",
         "message": "from glmnet C++ code (error code -{errorCode}); Number of nonzero coefficients along the path exceeds pmax={pmax} at {lambda}th lambda value; solutions for larger lambdas returned",
         "evidence": [
           "runtime",
@@ -1902,15 +1887,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glmnet.poisson-measure",
-        "when": "(pending)",
+        "when": "a cross-validation type measure is not available for a poisson family",
         "message": "Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead",
         "evidence": [
           "runtime",
@@ -1920,11 +1902,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -355,7 +355,7 @@
     "warnings": [
       {
         "id": "htest.agreement.constant-item",
-        "when": "(pending)",
+        "when": "an item has zero variance and is removed before computing reliability",
         "message": "Item =  had no variance and was deleted but still is counted in the score",
         "evidence": [
           "runtime",
@@ -365,15 +365,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.cronbach.items-negatively-correlated",
-        "when": "(pending)",
+        "when": "some items correlate negatively with the first principal component",
         "message": "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option",
         "evidence": [
           "runtime",
@@ -383,11 +380,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

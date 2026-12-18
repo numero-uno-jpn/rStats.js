@@ -481,7 +481,7 @@
     "warnings": [
       {
         "id": "models.lmer.zero-eigenvalue",
-        "when": "(pending)",
+        "when": "exactly one Hessian eigenvalue is near zero in magnitude",
         "message": "Model may not have converged with {count} eigenvalue close to zero: {message}",
         "evidence": [
           "runtime"
@@ -490,15 +490,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lmer.zero-eigenvalues",
-        "when": "(pending)",
+        "when": "two or more Hessian eigenvalues are near zero in magnitude",
         "message": "Model may not have converged with {count} eigenvalues close to zero: {message}",
         "evidence": [
           "runtime"
@@ -507,15 +504,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.warning.prefixed",
-        "when": "(pending)",
+        "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",
         "evidence": [
           "static"
@@ -524,11 +518,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -295,7 +295,7 @@
     "warnings": [
       {
         "id": "linalg.kappa.norm-fallback",
-        "when": "(pending)",
+        "when": "a norm option is neither 1, O nor I so the 1-norm is used instead",
         "message": "norm=\"{norm}\" not available here; using norm=\"1\"",
         "evidence": [
           "runtime",
@@ -305,15 +305,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "linalg.kappa.one-norm-approximation",
-        "when": "(pending)",
+        "when": "the 2-norm condition number is requested but only a 1-norm approximation is available",
         "message": "using 1-norm approximation for approximate 2-norm",
         "evidence": [
           "runtime",
@@ -323,11 +320,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

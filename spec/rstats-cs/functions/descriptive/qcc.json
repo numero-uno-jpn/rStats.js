@@ -936,7 +936,7 @@
     "warnings": [
       {
         "id": "descriptive.qcc.default-chart-type",
-        "when": "(pending)",
+        "when": "the chart type option is omitted so the default is assumed",
         "message": "chart 'type' not specified, assuming \"xbar\"",
         "evidence": [
           "runtime",
@@ -946,15 +946,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "descriptive.qcc.geometric-skew",
-        "when": "(pending)",
+        "when": "a g chart is requested without a confidence level so sigma multiplier limits are used",
         "message": "The Geometric distribution is quite skewed, it is better to set conf at the required confidence level (0 < conf < 1) instead of as a multiplier of sigma.",
         "evidence": [
           "runtime",
@@ -964,15 +961,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "runtime",
@@ -982,11 +976,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

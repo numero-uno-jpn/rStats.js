@@ -406,7 +406,7 @@
     "warnings": [
       {
         "id": "smoothing.loess.span-and-enp-target",
-        "when": "(pending)",
+        "when": "both span and enp.target are supplied, so enp.target is ignored",
         "message": "both 'span' and 'enp.target' specified: 'span' will be used",
         "evidence": [
           "static"
@@ -415,11 +415,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

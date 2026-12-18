@@ -502,7 +502,7 @@
     "warnings": [
       {
         "id": "htest.polycor.inadmissible-negative-correlation",
-        "when": "(pending)",
+        "when": "the maximised correlation lies at the lower bound of admissible values",
         "message": "inadmissible correlation set to -0.9999",
         "evidence": [
           "static"
@@ -511,15 +511,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.inadmissible-positive-correlation",
-        "when": "(pending)",
+        "when": "the maximised correlation lies at the upper bound of admissible values",
         "message": "inadmissible correlation set to 0.9999",
         "evidence": [
           "runtime",
@@ -529,15 +526,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polycor.initial-correlation-bounded",
-        "when": "(pending)",
+        "when": "the initial correlation estimate is outside the admissible range and is bounded",
         "message": "initial correlation inadmissible, {initial}, set to {bounded}",
         "evidence": [
           "runtime",
@@ -547,15 +541,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "htest.polyserial.y-fewer-than-two-levels",
-        "when": "(pending)",
+        "when": "the non-missing y values take fewer than two distinct levels",
         "message": "y has fewer than {count} levels",
         "evidence": [
           "runtime",
@@ -565,11 +556,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

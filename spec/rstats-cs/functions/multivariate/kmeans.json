@@ -698,7 +698,7 @@
     "warnings": [
       {
         "id": "multivariate.kmeans.empty-cluster",
-        "when": "(pending)",
+        "when": "a cluster ends up with no points after fitting",
         "message": "empty cluster: try a better set of initial centers",
         "evidence": [
           "runtime",
@@ -708,15 +708,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.nonconvergence-many",
-        "when": "(pending)",
+        "when": "some start stops at the iteration limit before converging with several iterations allowed",
         "message": "did not converge in {iterations} iterations",
         "evidence": [
           "runtime",
@@ -726,15 +723,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.nonconvergence-one",
-        "when": "(pending)",
+        "when": "some start stops at the iteration limit with a single iteration allowed",
         "message": "did not converge in 1 iteration",
         "evidence": [
           "runtime",
@@ -744,15 +738,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "multivariate.kmeans.quick-transfer-limit",
-        "when": "(pending)",
+        "when": "the quick-transfer stage of the clustering exceeds its step limit",
         "message": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
         "evidence": [
           "static"
@@ -761,11 +752,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

@@ -407,7 +407,7 @@
     "warnings": [
       {
         "id": "models.formula-expr.df-too-small",
-        "when": "(pending)",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",
         "evidence": [
           "runtime",
@@ -417,15 +417,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.all-knots-left-boundary",
-        "when": "(pending)",
+        "when": "all interior knots coincide with the left boundary knot",
         "message": "all interior knots match left boundary knot",
         "evidence": [
           "runtime",
@@ -435,15 +432,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.interior-knots-right-boundary",
-        "when": "(pending)",
+        "when": "all interior knots coincide with the right boundary knot",
         "message": "all interior knots match right boundary knot",
         "evidence": [
           "runtime",
@@ -453,15 +447,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.outside-boundary-knots",
-        "when": "(pending)",
+        "when": "bs evaluation points lie beyond the boundary knots",
         "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
         "evidence": [
           "runtime",
@@ -471,15 +462,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.splines.shoved-boundary-knots",
-        "when": "(pending)",
+        "when": "interior knots coinciding with a boundary knot are moved inside",
         "message": "shoving 'interior' knots matching boundary knots to inside",
         "evidence": [
           "runtime",
@@ -489,11 +477,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

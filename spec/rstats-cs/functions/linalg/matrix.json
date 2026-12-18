@@ -247,7 +247,7 @@
     "warnings": [
       {
         "id": "linalg.matrix.length-columns",
-        "when": "(pending)",
+        "when": "data length neither divides nor is a multiple of the column count and the rows fit",
         "message": "data length [{value}] is not a sub-multiple or multiple of the number of columns [{count}]",
         "evidence": [
           "runtime",
@@ -257,15 +257,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "linalg.matrix.length-dimensions",
-        "when": "(pending)",
+        "when": "data length does not fill the matrix size evenly and rows and columns both fit",
         "message": "data length differs from size of matrix: [{value} != {count} x {total}]",
         "evidence": [
           "runtime",
@@ -275,15 +272,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "linalg.matrix.length-rows",
-        "when": "(pending)",
+        "when": "data length neither divides nor is a multiple of the row count",
         "message": "data length [{value}] is not a sub-multiple or multiple of the number of rows [{count}]",
         "evidence": [
           "runtime",
@@ -293,15 +287,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "linalg.matrix.nonempty-zero-extent",
-        "when": "(pending)",
+        "when": "two or more data values are given for a matrix with zero rows or columns",
         "message": "non-empty data for zero-extent matrix",
         "evidence": [
           "runtime",
@@ -311,11 +302,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

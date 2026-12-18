@@ -282,7 +282,7 @@
     "warnings": [
       {
         "id": "htest.icc.perfect-fit",
-        "when": "(pending)",
+        "when": "the residual sum of squares is zero, so the fit is essentially perfect",
         "message": "essentially perfect fit for ‘1’: summary may be unreliable",
         "evidence": [
           "runtime",
@@ -292,15 +292,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.anova.perfect-fit-unreliable",
-        "when": "(pending)",
+        "when": "the residual variance of the fit is essentially zero, making F-tests unreliable",
         "message": "ANOVA F-tests on an essentially perfect fit are unreliable",
         "evidence": [
           "static"
@@ -309,11 +306,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

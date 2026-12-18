@@ -342,7 +342,7 @@
     "warnings": [
       {
         "id": "htest.normality.pvalue-floor",
-        "when": "(pending)",
+        "when": "the statistic is so large that the p-value falls below the computable floor",
         "message": "p-value is smaller than 7.37e-10, cannot be computed more accurately",
         "evidence": [
           "runtime",
@@ -352,11 +352,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

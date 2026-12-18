@@ -102,7 +102,7 @@
     "warnings": [
       {
         "id": "linalg.cov2cor.nonfinite-diagonal",
-        "when": "(pending)",
+        "when": "a diagonal variance is zero, negative or missing",
         "message": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
         "evidence": [
           "runtime",
@@ -112,11 +112,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

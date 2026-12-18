@@ -26,8 +26,9 @@
  * checks them; a machine list is merged field by field, so a description written later by a person or the LLM stays.
  *
  * Warnings (1.47.0 W5): errors.warnings from spec/rstats-cs/warning-evidence.json (build-warning-evidence.mjs): an item
- * per catalogue ID the function emits in the runtime audit or reaches statically, `when` pending; an empty list when the
- * implementation reaches no warning machinery; pending when the evidence cannot tell. A machine list is merged item by
+ * per catalogue ID the function emits in the runtime audit or reaches statically, its `when` from
+ * spec/rstats-cs/warning-when.json (fill-warning-when.mjs, one per ID, provenance llm) or pending; an empty list when
+ * the implementation reaches no warning machinery; pending when the evidence cannot tell. A machine list is merged item by
  * item; a hand-written list is kept, and an empty one the evidence contradicts is reported (warningListsToReview).
  *
  * --check writes no spec (only generated/scaffold-report.check.json) and exits 1 when a file would change.
@@ -68,6 +69,9 @@ const comparisons = readJson("test/comparisons.json");
 // warnings stay pending.
 const warningEvidencePath = "spec/rstats-cs/warning-evidence.json";
 const warningEvidence = existsSync(resolve(root, warningEvidencePath)) ? readJson(warningEvidencePath) : null;
+// The `when` of each catalogue ID (scripts/rstats-cs/fill-warning-when.mjs); an ID without one stays pending.
+const warningWhenPath = "spec/rstats-cs/warning-when.json";
+const warningWhen = existsSync(resolve(root, warningWhenPath)) ? readJson(warningWhenPath).items : {};
 
 const report = {
   functions: 0, overloads: 0, arguments: 0, options: 0,
@@ -599,19 +603,23 @@ function leadingDocComment(ts, declaration) {
 /**
  * errors.warnings from the warning evidence (1.47.0 W5): one item per catalogue ID the function emits in the
  * runtime audit or reaches statically (`evidence`: runtime, static), with the catalogue's English template as the
- * message, and one per uncatalogued message the audit saw (its shape); `when` is left pending (the condition needs
- * judgement). An empty list when the implementation reaches no warning machinery at all; null (pending) when the
- * evidence names no warning but cannot rule them out, or there is no evidence.
+ * message, and one per uncatalogued message the audit saw (its shape); `when` from warning-when.json, else pending
+ * (the condition needs judgement). An empty list when the implementation reaches no warning machinery at all; null
+ * (pending) when the evidence names no warning but cannot rule them out, or there is no evidence.
  */
 function warningItems(name) {
   const evidence = warningEvidence?.functions?.[name];
   if (!evidence) return null;
   if (evidence.noWarnings) return [];
   const ids = sortedUnique([...evidence.runtime, ...evidence.static]);
-  const items = ids.map((id) => withMeta({
-    id, when: "(pending)", message: warningEvidence.catalogue[id] ?? id,
-    evidence: ["runtime", "static"].filter((kind) => evidence[kind].includes(id)),
-  }, { id: "scaffold", when: "scaffold", message: "scaffold", evidence: "scaffold" }, ["when"]));
+  const items = ids.map((id) => {
+    const when = Object.hasOwn(warningWhen, id) ? warningWhen[id] : undefined;
+    return withMeta({
+      id, when: when ?? "(pending)", message: warningEvidence.catalogue[id] ?? id,
+      evidence: ["runtime", "static"].filter((kind) => evidence[kind].includes(id)),
+    }, { id: "scaffold", when: when === undefined ? "scaffold" : "llm", message: "scaffold", evidence: "scaffold" },
+    when === undefined ? ["when"] : []);
+  });
   for (const shape of evidence.uncatalogued ?? []) {
     items.push(withMeta({ when: "(pending)", message: shape, evidence: ["runtime"] },
       { when: "scaffold", message: "scaffold", evidence: "scaffold" }, ["when"]));

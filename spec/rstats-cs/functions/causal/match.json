@@ -714,7 +714,7 @@
     "warnings": [
       {
         "id": "causal.match.no-valid-matches",
-        "when": "(pending)",
+        "when": "matching finds no treated unit paired with any control",
         "message": "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
         "evidence": [
           "runtime",
@@ -724,15 +724,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "causal.match.unequal-control-dropped",
-        "when": "(pending)",
+        "when": "control group is larger than treated group under ATC without replacement",
         "message": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some obs will be dropped.  You may want to estimate ATC instead",
         "evidence": [
           "runtime",
@@ -742,15 +739,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "causal.match.unequal-control-treated",
-        "when": "(pending)",
+        "when": "control group is larger than treated group under ATE without replacement",
         "message": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
         "evidence": [
           "runtime",
@@ -760,15 +754,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "causal.match.unequal-treated-control",
-        "when": "(pending)",
+        "when": "treated group is larger than control group without replacement when not estimating ATC",
         "message": "replace==FALSE, but there are more (weighted) treated obs than control obs.  Some treated obs will not be matched.  You may want to estimate ATC instead.",
         "evidence": [
           "runtime",
@@ -778,11 +769,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

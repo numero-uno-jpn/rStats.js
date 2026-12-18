@@ -590,7 +590,7 @@
     "warnings": [
       {
         "id": "meta.nan-produced",
-        "when": "(pending)",
+        "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
           "static"
@@ -599,15 +599,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.glm.zero-weight-dispersion",
-        "when": "(pending)",
+        "when": "some observations have zero weight while the dispersion is estimated from residuals",
         "message": "observations with zero weight not used for calculating dispersion",
         "evidence": [
           "static"
@@ -616,15 +613,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.lm.perfect-fit",
-        "when": "(pending)",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
         "message": "essentially perfect fit: summary may be unreliable",
         "evidence": [
           "static"
@@ -633,15 +627,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.sandwich.hc-singular-hat-values",
-        "when": "(pending)",
+        "when": "HC0 or HC1 has observations with hat values close to 1",
         "message": "{type} covariances become (close to) singular if hat values are (close to) {value} as for observation(s) {observations}",
         "evidence": [
           "runtime",
@@ -651,15 +642,12 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       },
       {
         "id": "models.sandwich.hc-unstable-hat-values",
-        "when": "(pending)",
+        "when": "HC2 to HC5 has observations with hat values close to or equal to 1",
         "message": "{type} covariances are numerically unstable for hat values close to {value} (and undefined if exactly {value}) as for observation(s) {observations}",
         "evidence": [
           "runtime",
@@ -669,11 +657,8 @@
           "evidence": "scaffold",
           "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
