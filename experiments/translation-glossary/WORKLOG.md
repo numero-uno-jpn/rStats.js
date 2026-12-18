@@ -284,3 +284,30 @@ The glossary now has **123 entries** (48 initial result labels + 27 core result 
 3. Continue tracing translation-only label keys and audit the nine English-only label fallbacks.
 4. Consider a reproducible validator for the 123-entry glossary and API translation inventory; keep it under `experiments/translation-glossary/` and avoid runtime changes.
 5. Continue resolving Japanese terminology issues and maintain explicit review status.
+
+
+## Reproducible validation tooling
+
+Added `experiments/translation-glossary/validate.mjs` and documented its use in `PROCEDURE.md`. Run from the repository root with:
+
+```sh
+node experiments/translation-glossary/validate.mjs
+```
+
+The script uses the TypeScript compiler API (already a project dev dependency) to read the static locale maps and checks:
+- glossary JSON shape, unique IDs, required definitions/context, and all eight non-empty language values;
+- exact source string equality for glossary entries;
+- placeholder parity across translations;
+- seven-locale `FormatLocale.terms` and `FormatLocale.labels` key-set parity;
+- every Japanese API JSON file for parsing and non-empty English/Japanese text;
+- protected-token parity, preserving the single documented `MetaResult.studlab#summary` inline-code formatting mismatch as an explicit exception.
+
+The script has been reviewed against the source object shapes and the manual checks performed in this session, but it has **not yet been executed in a repository checkout**. Do not report it as a passing test until it is run locally or in CI. If it fails, inspect the precise source/value mismatch rather than broadening exceptions.
+
+## Current restart point
+
+1. Run `node experiments/translation-glossary/validate.mjs` from the repository root and fix script defects (not source translations) if any.
+2. Independently review the 29 test definitions and the 19 fallback-label definitions, especially the context-sensitive notes.
+3. Continue auditing the remaining term dictionary entries and translation-only label keys.
+4. Audit the nine English-only labels and the treatment terminology inconsistency in meta-analysis.
+5. Keep the branch documentation-only unless a separate explicit authorization is given to change API translation JSON or runtime locale dictionaries.
