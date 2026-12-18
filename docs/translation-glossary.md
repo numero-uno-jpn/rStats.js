@@ -4,7 +4,7 @@ This reference starts from translations that are already present in rStats.js. I
 
 ## Sources and scope
 
-- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts: 67 result-property labels and 133 result terms, test/procedure names, and power/design labels, plus 17 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
+- [`translation-glossary.json`](translation-glossary.json) contains 162 selected statistical and model-output concepts: 67 result-property labels and 141 result terms, test/procedure names, and power/design labels, plus 29 source-phrase variants attached to existing concepts. Each entry records the English source key/display text, a definition and context, and the existing translations in all seven non-English locales. All entries are marked as transcribed but not independently reviewed. English is included as the source-language term, not as a claim that its runtime locale has higher status.
 - The English labels come from `src/format/locale.ts`; the translations come from `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - These are actual `format()` / `print()` result-display strings, not translations generated for this glossary. The JSON records the source path and key for each entry.
 
@@ -68,7 +68,7 @@ The test-name coverage was further extended with 17 procedures: Mood's two-sampl
 Two additional distinctions are now explicit: Campbell's Pearson `N-1` chi-squared variant (scaled by `(N - 1) / N`, without continuity correction) and the exact one-sample Kolmogorov-Smirnov test. These are kept separate from the ordinary Pearson test and the exact two-sample Kolmogorov-Smirnov procedure.
 
 
-The latest expansion adds the distribution-location parameter, the Brunner-Munzel relative-effect quantity, ROC AUC labels, (pseudo)median differences, t/z statistic labels, and network-meta-analysis `treatment` / `TE` terminology. Ten concepts also record 17 alternate English source phrases (e.g. `difference in means`, `difference in AUC`) with their own exact seven-locale values. These variants are stored under their shared concept rather than duplicated as separate concepts.
+The latest expansion adds the distribution-location parameter, the Brunner-Munzel relative-effect quantity, ROC AUC labels, (pseudo)median differences, t/z statistic labels, and network-meta-analysis `treatment` / `TE` terminology. Fifteen concepts also record 29 alternate English source phrases (e.g. `difference in means`, `difference in AUC`) with their own exact seven-locale values. These variants are stored under their shared concept rather than duplicated as separate concepts.
 
 A cross-locale terminology warning is recorded for network meta-analysis: `treatment` and `TE` are not consistently rendered across the API and locale dictionaries. In particular, the Japanese `TE` term currently reads 「効果量」 although the API defines it as a treatment-effect contrast; Simplified Chinese and Korean also use wording closer to generic effect size. This remains an explicit review issue, not a silent translation change.
 
@@ -80,3 +80,6 @@ Four additional time-series terms are included: autoregressive spectrum, smoothe
 
 
 The latest additions cover equivalence testing (TOST), the classical equal-variance two-sample t test, one-way mean analysis (classical and Welch variants), regression coefficient t/z tests, Tamhane T2', a chi-squared goodness-of-fit test for specified probabilities, and the median of paired differences. Exact source variants preserve the one-sample/paired/Welch TOST designs, equal/unequal-variance one-way labels, coefficient t/z labels, one-sample t-test hyphenation, and exact/continuity-corrected Wilcoxon result names.
+
+
+The latest expansion adds one- and two-sample z tests, Weibull and logistic distribution families, logit and identity link functions, Euclidean distance, and Fisher's mid-p test. Additional source variants preserve exact/asymptotic Kolmogorov-Smirnov methods, continuity-corrected/uncorrected McNemar and proportion tests, corrected G-test and Mantel-Haenszel methods, and the three regression variants for funnel-plot asymmetry.
