@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 535,
-    "needsMethodReview": 298,
+    "linked": 544,
+    "needsMethodReview": 289,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4987,9 +4987,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cronbach-alpha.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cronbach1951",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cronbach coefficient alpha and its internal-consistency interpretation"
+        },
+        {
+          "id": "guttman1945",
+          "role": "theoretical-background",
+          "appliesTo": "Guttman lambda 6 returned alongside alpha"
+        }
+      ],
+      "evidence": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.crr",
@@ -5796,9 +5809,37 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/icc-upper.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shrout_fleiss1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Six ICC forms and their ANOVA-based estimators"
+        },
+        {
+          "id": "mcgraw_wong1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Inference, tests and confidence intervals for ICC forms"
+        },
+        {
+          "id": "searle_casella_mcculloch1992_book",
+          "role": "theoretical-background",
+          "appliesTo": "Variance-component models and REML likelihood for balanced random-effects models"
+        },
+        {
+          "id": "robertson_wright_dykstra1988_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Weighted isotonic regression under nonnegative variance-component constraints"
+        },
+        {
+          "id": "bates2015",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Profiled REML criterion used for unbalanced/missing-rating fits"
+        }
+      ],
+      "evidence": [
+        "src/htest/iccPsych.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.icc",
@@ -5806,9 +5847,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/icc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shrout_fleiss1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Six one-way/two-way, single/average, random/mixed intraclass-correlation forms"
+        },
+        {
+          "id": "mcgraw_wong1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "F tests and confidence intervals for intraclass correlations"
+        }
+      ],
+      "evidence": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.jonckheere-test",
@@ -5834,9 +5888,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kappa2.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1960",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Unweighted Cohen kappa for two raters on a nominal scale"
+        },
+        {
+          "id": "cohen1968",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Weighted Cohen kappa with provision for scaled disagreement"
+        }
+      ],
+      "evidence": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kappam-fleiss",
@@ -5844,9 +5911,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kappam-fleiss.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fleiss1971",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fleiss kappa for nominal agreement among multiple raters"
+        },
+        {
+          "id": "conger1980",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Conger's exact multiple-rater kappa variant"
+        }
+      ],
+      "evidence": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kendall-w",
@@ -5854,9 +5934,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kendall-w.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": [],
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kendall_babington_smith1939",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kendall's coefficient of concordance W for multiple rankings, including ties"
+        }
+      ],
+      "evidence": [
+        "src/htest/scheffe.ts"
+      ],
       "reviewNote": "公開実装ファイル上で関数定義を確認できず。API inventory の由来と export 実体を再照合するまで文献を割り当てない。"
     },
     {
@@ -6210,9 +6298,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/mauchly-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mauchly1940",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Mauchly's likelihood-ratio test of sphericity for a multivariate normal distribution"
+        }
+      ],
+      "evidence": [
+        "src/models/mauchly.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.mcnemar-sample-size",
@@ -6220,9 +6316,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/mcnemar-sample-size.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "connor1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Conservative sample-size approximation for testing paired-proportion differences using McNemar's test"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.mcnemar-test",
@@ -6987,9 +7091,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/partial-r.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cohen1988",
+          "role": "theoretical-background",
+          "appliesTo": "Partial correlation controlling for the remaining variables; effect-size interpretation"
+        }
+      ],
+      "evidence": [
+        "src/htest/agreement.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pearson-test",
