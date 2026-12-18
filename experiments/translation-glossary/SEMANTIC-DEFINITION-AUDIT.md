@@ -635,3 +635,13 @@ Reviewed `src/htest/types.ts` and `src/descriptive/moments.ts`.
 - `skewness()` and `kurtosis()` use the e1071 sample-moment estimators with a `type` option. Both default to type 3, not the raw unadjusted moment coefficient. Skewness type 1 is `g1 = m3/m2^(3/2)`, type 2 is `g1*sqrt(n(n−1))/(n−2)`, and type 3 is `g1*((n−1)/n)^(3/2)`. Excess kurtosis type 1 is `g2 = m4/m2^2−3`, type 2 is `((n+1)g2+6)(n−1)/((n−2)(n−3))`, and type 3 is `(g2+3)*((n−1)/n)^2−3`.
 
 Updated the four corresponding English definitions/contexts. The `kurtosis` entry continues to identify the displayed quantity as **excess** kurtosis. No locale values or runtime files changed.
+
+## Descriptive mode and regression intercept/slope labels
+
+Inspected `src/descriptive/moments.ts`, `src/models/lm.ts`, and `src/models/glm.ts`.
+
+- `modes()` returns every observed value tied for the maximum sample frequency, sorted in increasing order. If every observed value occurs once, it returns `[NaN]` with a `NaN` frequency rather than inventing a unique mode. The `mode` definition/context now accommodates ties and the undefined-all-unique case.
+- The `intercept` label refers to the constant design-matrix coefficient, not an invariant baseline independent of coding. Its response-scale meaning depends on predictor values/reference levels and, for GLMs, the link and offset. The definition/context now state those dependencies.
+- A `slope` in an ordinary identity-link linear model is a response-scale change per predictor unit, holding other predictors fixed; in a GLM it is ordinarily a coefficient on the linear-predictor scale. The glossary no longer implies every slope is a direct response-scale change.
+
+No locale strings or runtime files changed.
