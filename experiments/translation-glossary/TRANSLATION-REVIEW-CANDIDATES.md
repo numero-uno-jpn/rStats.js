@@ -113,3 +113,24 @@ The current locale values for `freq` duplicate the count sense:
 | ptBR | frequência | Existing value appears appropriate |
 
 Added a separate `spectralFrequency` concept to the glossary rather than merging the two meanings under one English word. This preserves the exact source keys and makes the polysemy visible. The current dictionary values remain unchanged pending locale review.
+
+
+### Mixed-model random effects: variance components versus conditional estimates — `varCorr` and `ranef`
+
+**Context:** `src/models/lmer.ts` and `src/models/glmer.ts` expose two different properties:
+- `varCorr`: variance/correlation parameters for each random-effects term (standard deviations and correlation matrices; corresponds to `VarCorr()`);
+- `ranef`: group-level conditional modes of random effects (corresponds to `ranef()`).
+
+Both English label keys currently display as “random effects”. In six locales the two labels are identical; Simplified Chinese already distinguishes `varCorr` as 「随机效应方差-协方差」 and `ranef` as 「随机效应」. This can obscure the important distinction between a variance-covariance structure and estimated group effects.
+
+| Locale | Current `varCorr` | Candidate direction | Current `ranef` | Candidate direction |
+|---|---|---|---|---|
+| ja | 変量効果 | 変量効果の分散・相関 | 変量効果 | 変量効果の推定値 / 条件付きモード |
+| fr | effets aléatoires | variance-covariance des effets aléatoires | effets aléatoires | modes conditionnels / estimations des effets aléatoires |
+| de | Zufallseffekte | Varianz-Kovarianz der Zufallseffekte | Zufallseffekte | bedingte Modi / geschätzte Zufallseffekte |
+| es | efectos aleatorios | varianzas y correlaciones de los efectos aleatorios | efectos aleatorios | modos condicionales / efectos aleatorios estimados |
+| zhHans | 随机效应方差-协方差 | Existing value appears appropriately specific | 随机效应 | 随机效应估计值 / 条件模式 |
+| ko | 변량효과 | 변량효과의 분산·상관 | 변량효과 | 변량효과 추정값 / 조건부 모드 |
+| ptBR | efeitos aleatórios | variâncias e correlações dos efeitos aleatórios | efeitos aleatórios | modos condicionais / estimativas dos efeitos aleatórios |
+
+Added separate glossary concepts `randomEffectsVarianceComponents` and `randomEffectsConditionalModes` using the exact source keys. The current locale values remain unchanged; proposed phrases are candidates for statistical-language review.
