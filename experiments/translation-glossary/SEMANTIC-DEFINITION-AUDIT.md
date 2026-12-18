@@ -431,3 +431,16 @@ A critical source mismatch was found in the glossary entry `medianUnbiasedMidPIn
 For a 2 × 2 table, the (1, 1) cell X follows Fisher's noncentral hypergeometric distribution conditional on the margins, with the odds ratio ψ as noncentrality. The median-unbiased estimate solves `Pψ(X ≤ a) = Pψ(X ≥ a)`, equivalently making the two mid-p tails equal to 1/2. The mid-p interval limits solve the opposite one-sided mid-p tail equations at α/2. The same result separately reports the two-sided mid-p p-value (twice the smaller one-sided mid-p tail), Fisher's probability-ordering p-value, and Pearson's chi-squared p-value.
 
 Corrected the concept name, definition, context, and note. The previous binomial-proportion interpretation was wrong and has been removed. No locale translation or runtime source changed.
+
+
+## Pearson chi-squared test: expected counts, Yates, simulation, and N−1
+
+A source review of `src/htest/chisqTest.ts` refined the glossary's generic description of Pearson's chi-squared test.
+
+- **Goodness of fit:** X² = Σ (Oᵢ − Eᵢ)²/Eᵢ, Eᵢ = n pᵢ, df = k − 1.
+- **Independence:** Eᵢⱼ = rowᵢ × columnⱼ / N, df = (r − 1)(c − 1). A one-row or one-column matrix is treated as goodness of fit.
+- **Yates:** only for 2 × 2 tables. The implementation subtracts a continuity correction from absolute observed-minus-expected deviations, capped at the smallest absolute deviation and 0.5.
+- **Simulated p-value:** multinomial samples for goodness of fit and random tables with fixed margins (Patefield's algorithm) for independence. The simulated statistic is uncorrected; p = (1 + number of simulated statistics at least as large as observed)/(B + 1), and df is NaN.
+- **N−1 option:** Campbell's statistic, Pearson's uncorrected statistic multiplied by (N − 1)/N, for contingency tables only; it cannot be combined with Yates correction.
+
+The glossary now records the distinct null setups, expected-count formulas, degrees of freedom, and option-specific inference procedures. No locale values or runtime source changed.
