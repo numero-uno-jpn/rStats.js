@@ -251,3 +251,14 @@ The `studlab` property is an array of study labels/identifiers attached to meta-
 ## Fixed effects in mixed models
 
 The `fixef` property in `src/models/lmer.ts` and `src/models/glmer.ts` contains the estimated fixed-effect coefficients (β). Related properties are `fixefNames` (names of fixed-effect design-matrix columns) and `coefTable` (the coefficient table). The glossary now records the fixed-effects concept separately from random-effects variance/correlation parameters (`varCorr`) and group-level conditional modes (`ranef`).
+
+
+## Linear-model `effects` are QR-transformed response coordinates
+
+The glossary entry for the result label `effects` previously described a generic model effect, estimated contrast, or effect component. Inspection of the actual result type shows that this wording is materially misleading for the built-in linear-model property.
+
+**Source evidence:** `src/models/lm.ts` defines `LmFormulaResult.effects` as the effects `Q'y` of the (weighted) fit, one per row of nonzero weight. The fit is based on the QR decomposition of the model matrix. `src/models/aovTables.ts` likewise distinguishes the fit's QR effects from the term-level projections used to construct ANOVA/model tables. The formatter maps the property name `effects` through `FormatLocale.labels`.
+
+The glossary definition now identifies the vector as the response transformed by the orthogonal factor of the QR decomposition, (Q^\\mathsf{T}y), and explicitly distinguishes it from regression coefficients, treatment/effect-size estimates, and contrasts. The context is tied to `LmFormulaResult.effects` rather than asserting that every use of the English word “effects” denotes the same statistical quantity.
+
+No locale translation values or runtime files changed. The existing translations remain transcription-only and are flagged for a separate language-specific semantic review because literal “effects” wording may suggest treatment effects or effect sizes.
