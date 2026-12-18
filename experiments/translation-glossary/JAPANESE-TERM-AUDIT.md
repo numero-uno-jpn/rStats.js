@@ -89,3 +89,12 @@ Two further terms were added to `docs/ja/api-glossary.md` after comparing the lo
 - Candidate: 「治療効果」 or 「介入効果」. Keep distinct from standardized effect size unless the effect measure is explicitly standardized.
 
 These entries remain marked `要確認`. They describe a real inconsistency across API prose and result-label translations; no runtime/API translation was changed.
+
+
+## ROC fixed-coordinate method labels
+
+The `rocTest` implementation in `src/htest/rocTest.ts` and `coordinateAt` in `src/htest/roc.ts` show that the method names are based on the fixed coordinate:
+- `method: "specificity"` fixes a specificity value and compares sensitivity at that point.
+- `method: "sensitivity"` fixes a sensitivity value and compares specificity at that point.
+
+The current locale labels literally say “Specificity test” / 「特異度の検定」 and “Sensitivity test” / 「感度の検定」, which can be mistaken for the quantity being compared. Japanese documentation now clarifies these as 「特異度を固定した感度の比較検定」 and 「感度を固定した特異度の比較検定」. The source locale dictionaries remain unchanged.
