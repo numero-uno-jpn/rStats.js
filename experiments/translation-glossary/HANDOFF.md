@@ -5,10 +5,10 @@ This file is the compact restart point for continuing the glossary work. Read th
 ## Repository state
 
 - Repository: `numero-uno-jpn/rStats.js`
-- Work branch: `chatgpt/statistical-glossary`; current verified HEAD: `558f4957b86d337aa9b6b239247432bbad614411`
+- Work branch: `chatgpt/statistical-glossary`; last verified WORKLOG tip: `69d55c36fec9b99b4f1420e4a79b73b60e69b3bd`
 - Base branch: `chatgpt/w147-c1`
-- Last verified pre-batch tip: `4df73b4932258562984413c719ea3f82400344bb`; the current batch adds documentation-only commits after that checkpoint. Verify the live branch ref before the next write.
-- At that checkpoint the branch is 205 commits ahead and 3 behind the base; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge or rebase was performed.
+- The latest comparison at the WORKLOG tip was 212 commits ahead and 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Verify the live branch ref before the next write.
+- No merge or rebase was performed.
 - The branch is documentation/reference-only. No pull request has been opened.
 - Do not change runtime code, locale dictionaries, API translation JSON, generated files, or tests on this branch.
 
