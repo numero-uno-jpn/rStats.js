@@ -4,8 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Latest verified HEAD: `dd3e1c01a91eb62d54eab791f7202680f58eefd9`.
-- Latest verified base comparison: 315 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Latest verified HEAD: `b0559d4bed15670bc90aa20ad3cfdc2823ab03e6`.
+- Latest verified base comparison: 327 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
@@ -28,6 +28,8 @@
 - 49 exact source variants, attached to existing concepts.
 - 241 total `FormatLocale.terms` keys: 166 primary concepts + 49 variants + 26 deliberately unselected keys.
 - All 8 language values are populated for each selected concept and variant.
+- All 233 primary entries and 49 variants have all seven exact non-English translation source paths.
+- A fresh structural recount found no duplicate IDs/term keys, no primary/variant overlap, and no missing definitions, contexts, language values, or source paths.
 - All selected source keys and locale values were statically compared with their source dictionaries in the previous coverage pass: 0 missing values and 0 mismatches.
 - The seven non-English format dictionaries each contain 241 term keys and 715 label keys.
 - All records remain transcribed, not independently reviewed.
