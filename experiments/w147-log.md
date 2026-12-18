@@ -121,3 +121,9 @@
   伴う snapshot と手引きの出力 → 私が更新して push (24107e42、39 件通過)。rstats-ui の ③ check-1 (9f9004a) は型 0・試験 0/193 失敗。
 - ③ の W6-8 (prop.mjs の往復): `test` を省くのと既定値 "p" は同じ呼び出しなので、直さない (閉じる)。
 - zh の括弧とコロンは半角にそろえる (rStats.js の format の zh は半角 154・全角 10、rstats-ui は ③ が実行時に半角へ)。① に警告の zh、③ に format の zh を頼む。
+- エージェント 2 回目 (記録 experiments/w147/w1num2/log.md、CHANGELOG の行 experiments/w147/w1num2/changelog-lines.md) を merge (6ace72df):
+  D1425 (メタ分析は欠測の研究を除く、ユーザーの決定どおり。meta の MH の和の誤り D1496 を見つけた)、D1444 (naInterp は外部の読み手の手順で R と
+  一致、残りは R の stl の偶数長の誤り D0800)、tsoutliers・tsclean・nsdiffs、D1443 (系列の端の NA)、D1436 (geeglm)、D1429 (ksmooth)、
+  pageTest の NA の順位 (D0678 → matched。1 ブロックは R も値を返す: D1325 を訂正)、glmConfint の根でない 30 件 (平らなら ±Infinity、
+  別の極大への跳びは NaN、完全な当てはめは Wald: D1500)、差異 D1496〜D1503。全体の試験 Node 24 通過 (docs/r-functions.md を作り直し)。
+  新しい警告の文: thetaf の "n missing value(s) deleted" (最後の監査でカタログへ)。
