@@ -262,3 +262,14 @@ The glossary entry for the result label `effects` previously described a generic
 The glossary definition now identifies the vector as the response transformed by the orthogonal factor of the QR decomposition, Qᵀy, and explicitly distinguishes it from regression coefficients, treatment/effect-size estimates, and contrasts. The context is tied to `LmFormulaResult.effects` rather than asserting that every use of the English word “effects” denotes the same statistical quantity.
 
 No locale translation values or runtime files changed. The existing translations remain transcription-only and are flagged for a separate language-specific semantic review because literal “effects” wording may suggest treatment effects or effect sizes.
+
+
+## Model coefficients are parameter estimates, not generic effects
+
+The glossary's earlier definition “Regression or model coefficients” was too terse to distinguish coefficients from the nearby `effects` label and from substantive effect measures.
+
+**Source evidence:** `src/models/lm.ts` defines `LmResult.coefficients` as the model coefficients in model-matrix order, with the intercept first and `NaN` for aliased columns. Its `coefTable` contains the estimates, standard errors, t statistics, and two-sided p-values for estimable columns. `LmFormulaResult` additionally records `coefNames` as the model-matrix column names. The source therefore supports describing these as fitted-model parameter estimates whose interpretation depends on the design-matrix coding and model parameterization.
+
+The glossary now states that coefficients may represent intercepts, slopes, or coding-dependent contrasts; for a generalized linear model they are ordinarily expressed on the linear-predictor scale. It explicitly cautions that a coefficient is not automatically a marginal or causal effect, and distinguishes coefficients from the QR-transformed `effects` vector and standardized effect sizes.
+
+No locale translation values or runtime files changed. The existing translations remain transcription-only.
