@@ -15,7 +15,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 
 ## Imported bibliography
 
-The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **142 rStats.js-specific records** were added from existing clean-room research notes and source-comment citations, The current YAML has **454 records**; the earlier 294-record count is obsolete. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
+The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. The current YAML contains **454 records** (152 imported records and 302 rStats.js-specific records). Earlier 294-record totals are obsolete. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
 
 The imported bibliography is a valuable starting corpus, not a claim that every rStats.js public method is already covered. Some entries support whole subject areas, while others are method-specific. See the coverage notes before treating a citation as the exact source for a particular implementation.
 
