@@ -312,3 +312,10 @@ The source label `pseudoRSquared` was not yet represented as a selected glossary
 Added the concept `beta-regression pseudo R-squared` with the exact English label and all seven locale values. The definition explicitly says this is not a proportion of variance explained and is not interchangeable with likelihood-based measures such as McFadden's R-squared. This distinction is material: `src/models/tobit.ts` separately documents McFadden's R-squared as `1 - loglik[1] / loglik[0]`, but does not expose that quantity through the `pseudoRSquared` result field.
 
 The locale values were copied directly from `FormatLocale.labels.pseudoRSquared` in each language's source file. No locale dictionary or runtime implementation changed.
+
+
+## Adjusted R-squared in linear models
+
+The explicit label `adjRSquared` was not previously represented as a selected concept. `src/models/lm.ts` calculates `LmResult.adjRSquared` as `1 - (1 - R²) × ((n - d) / dfResidual)`, where `d` is 1 when an intercept is present and 0 otherwise; `n` counts rows with nonzero weight and `dfResidual = n - rank`. The ordinary R² uses the model's weighted or unweighted sums of squares as appropriate. With an intercept-only model, the implementation returns 0 for both R² measures, as R does.
+
+Added the concept with all seven exact locale values and the implementation-specific formula. The definition distinguishes adjusted R-squared from pseudo-R-squared measures, whose formulas depend on the model family. No locale dictionary or runtime source changed.
