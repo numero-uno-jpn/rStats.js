@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.schema.json",
+  "title": "rStats.js public API to statistical reference map",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedFrom",
+    "counts",
+    "entries"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "generatedFrom": {
+      "type": "object",
+      "required": [
+        "packageVersion",
+        "catalog",
+        "catalogFormatVersion",
+        "referenceDatabase"
+      ],
+      "properties": {
+        "packageVersion": {
+          "type": "string"
+        },
+        "catalog": {
+          "type": "string"
+        },
+        "catalogFormatVersion": {
+          "type": "string"
+        },
+        "referenceDatabase": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "apiFunctions",
+        "linked",
+        "needsMethodReview",
+        "notStatisticalMethod"
+      ],
+      "properties": {
+        "apiFunctions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "linked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "needsMethodReview": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notStatisticalMethod": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "area",
+          "spec",
+          "status",
+          "referenceStatus",
+          "references",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "spec": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "scaffold"
+            ]
+          },
+          "referenceStatus": {
+            "enum": [
+              "linked",
+              "needs-method-review",
+              "not-statistical-method"
+            ]
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "role",
+                "appliesTo"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "role": {
+                  "enum": [
+                    "algorithm-or-method-source",
+                    "theoretical-background",
+                    "software-lineage",
+                    "manual"
+                  ]
+                },
+                "appliesTo": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
