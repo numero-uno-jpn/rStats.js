@@ -138,6 +138,10 @@
             "items": {
               "type": "string"
             }
+          },
+          "reviewNote": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "additionalProperties": false
