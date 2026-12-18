@@ -69,3 +69,23 @@ The six terms do not all have the same status:
 - `inactive component` and `inactive treatments` require specialist terminology judgment; the current Japanese phrases should not be treated as validated simply because they exist.
 
 No API translation JSON, runtime source, locale dictionary, or tests were changed by this audit.
+
+## Additional network-meta-analysis terminology
+
+Two further terms were added to `docs/ja/api-glossary.md` after comparing the locale term map with API parameter/result descriptions.
+
+### treatment (network meta-analysis)
+
+- `netmeta#@param TE` and `netmeta#@param options` describe direct treatment-effect estimates and a reference treatment.
+- `pairwise.treat1#summary` and `pairwise.treat2#summary` explicitly describe the first and second treatment as 「治療」.
+- Other descriptions in the same file use 「処理」 for treatment labels and contrasts. Existing Japanese glossary entries also use 「処理」 for treatment in block designs and treatment contrasts.
+- Candidate for network meta-analysis: 「治療」, with 「介入」 as a broader alternative. Do not normalize block-design `treatment` or `treatment contrasts` to this wording.
+
+### treatment effect (TE)
+
+- `netmeta#@param TE`: direct treatment-effect estimates comparing `treat1` with `treat2`.
+- Current API Japanese: 「直接の処理効果の推定値」.
+- Current format term dictionary `TE`: 「効果量」, which can be read as generic or standardized effect size.
+- Candidate: 「治療効果」 or 「介入効果」. Keep distinct from standardized effect size unless the effect measure is explicitly standardized.
+
+These entries remain marked `要確認`. They describe a real inconsistency across API prose and result-label translations; no runtime/API translation was changed.
