@@ -143,3 +143,20 @@ Added separate glossary concepts `randomEffectsVarianceComponents` and `randomEf
 All seven non-English dictionaries currently translate the key as the generic word “studies” (ja 「研究」, fr `études`, de `Studien`, es `estudios`, zh 「研究」, ko `연구`, pt `estudos`). Candidate direction is to make the label/identifier sense explicit: ja 「研究ラベル」/「研究識別子」, fr `étiquettes des études`, de `Studienbezeichnungen`, es `etiquetas de los estudios`, zh 「研究标签」, ko 「연구 라벨」, pt `rótulos dos estudos`.
 
 The separate legacy label key `k.all` also displays as “studies”, but a search of the current source found no built-in result producer for it; it is not promoted as a glossary concept. The new `studyLabels` entry records the active `studlab` field. Current locale values remain unchanged.
+
+
+### Linear-model QR effects — `effects` label
+
+**Context:** The label maps the `effects` property of `LmFormulaResult` in `src/models/lm.ts`. This is the response transformed by the orthogonal factor of the model-matrix QR decomposition (`Q'y`), one value per row of nonzero weight. It is not a treatment effect, standardized effect size, contrast, or coefficient vector. `src/models/aovTables.ts` also uses “effects” in its ANOVA/model-table discussion, where the term-level projections are constructed from the fit's QR effects.
+
+| Locale | Current value | Review concern |
+|---|---|---|
+| ja | 効果 | May be read as a treatment effect or effect size rather than a QR-transformed response coordinate. |
+| fr | effets | May be read as substantive/model effects rather than the QR-decomposition component. |
+| de | Effekte | May be read as substantive effects rather than transformed response coordinates. |
+| es | efectos | May be read as treatment/model effects rather than QR-transformed response coordinates. |
+| zhHans | 效应 | Commonly suggests an effect/impact, not the transformed response vector. |
+| ko | 효과 | May be read as a treatment effect or effect size. |
+| ptBR | efeitos | May be read as substantive effects rather than the QR-transformed response. |
+
+Do not propose literal translations through another locale. Each locale needs a statistical-language reviewer to determine whether an established rendering of the QR “effects” vector exists, or whether a short explanatory label is preferable. Preserve all current dictionary values and the transcription-only review status until that review occurs.
