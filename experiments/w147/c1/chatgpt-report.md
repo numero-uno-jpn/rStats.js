@@ -92,3 +92,34 @@
 - 判断に迷ったもの: ありません。説明は既存の関数説明、型、options 定義に限定しました。
 - モデル ID: GPT-6。
 - クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の公開 API 説明・型・options 定義のみを根拠にしました。
+
+
+## 区切り 5: hypothesis-tests (check-3 後)
+
+- 対象: `missing-descriptions.json` の hypothesis-tests 30 件。
+- 監査結果: 21 件は options のインライン型に既に TSDoc が書かれていました。重複追加はせず、残る 9 件 (aovSummary の 2 オーバーロード、powerRocTest の 3 オーバーロードの引数) に説明を追加しました。
+- 変更: `src/models/anovaSequential.ts`、`src/htest/rocVar.ts` のコメントのみ。検定・計算ロジックは変更していません。
+- 自己チェック: 既存の options プロパティ説明を含め、一覧の 30 件すべてに説明が存在することを確認しました。試験は実行していません。
+- 判断に迷ったもの: ありません。オーバーロードごとに引数の意味を区別して記述しました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の API 説明・型・オーバーロード定義のみを根拠にしました。
+
+## 区切り 6: smoothing (check-3 後)
+
+- 対象: `missing-descriptions.json` の smoothing 29 件、13 関数、7 ファイル。
+- 変更: `src/smoothing/loess.ts`、`ksmooth.ts`、`smoothSpline.ts`、`ppr.ts`、`src/models/splines.ts`、`runmed.ts`、`tukeySmooth.ts` の TSDoc のみ。
+- 内容: loess の比較・予測・平滑化、単調回帰、カーネル回帰、平滑化スプライン、射影追跡回帰の予測、移動中央値、Tukey 平滑化の引数と `predictSpline` の `deriv` を説明しました。
+- 自己チェック: 一覧の 29 件すべてを照合し、未対応 0 件。関数本体のロジックは変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。オプションの意味と既定値は既存の型コメントに合わせました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の API 説明・型・options 定義のみを根拠にしました。
+
+## 区切り 7: descriptive (check-3 後)
+
+- 対象: `missing-descriptions.json` の descriptive 28 件、10 関数、5 ファイル。
+- 変更: `src/data/grouping.ts`、`src/descriptive/qcc.ts`、`table.ts`、`missing.ts`、`qccTools.ts` の TSDoc のみ。
+- 内容: `aggregate`、`split`、`tapply` のグループ化入力、`naOmit` のオーバーロード、区間分割、CUSUM/EWMA 管理図、OC 曲線、工程能力の引数と `shewhartRules` の `runLength` を説明しました。
+- 自己チェック: 一覧の 28 件すべてを照合し、未対応 0 件。関数本体のロジックは変更していません。試験は実行していません。
+- 判断に迷ったもの: ありません。説明は既存の関数説明と型・options 定義に基づきました。
+- モデル ID: GPT-6。
+- クリーンルーム確認: R、R パッケージ、GPL ソースにはアクセスせず、ウェブ検索もしていません。リポジトリ内の API 説明・型・options 定義のみを根拠にしました。
