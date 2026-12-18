@@ -1736,3 +1736,8 @@ This is static source-parity verification only. The repository validator, TypeSc
 ## 2026-12-19 — Cross-checked Japanese translation candidates against API documentation
 
 Used the existing Japanese API descriptions to corroborate five high-risk candidate referents: spectral phase uses 「位相」; binomCI `right` means 「上側の限界」; the median-unbiased mid-p method is an odds-ratio method; beta-regression pseudo R-squared is a squared weighted correlation; and `LmFormulaResult.effects` is Q'y. Added these evidence references to the Japanese term audit and translation-review candidate record. This is Japanese-only source corroboration, not independent translation review and not evidence for the other locales. No translation values or runtime files changed.
+
+
+## 2026-12-19 — Qualified the Japanese review concern for the QR-effects label
+
+The Japanese API description `LmFormulaResult.effects#summary` in `docs/ja/api/linear-models-and-anova.json` already uses 「効果 Q'y」 and explains the QR-transformed response field. Updated the translation candidate note: 「効果」 is an established project rendering of the R-style field and should not be replaced mechanically; the remaining concern is whether the isolated short label is clear enough without its result context. Other locales still require independent review.
