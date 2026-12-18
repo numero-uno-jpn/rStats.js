@@ -964,3 +964,16 @@ The 21 newly promoted locale values were directly compared with the seven source
 - Current totals: 224 concepts, 48 variants, 205/241 term keys covered, 36 unselected.
 - Next: inspect the remaining unselected term keys at actual call sites; review the Brunner-Munzel test/statistic boundary and remaining source-variant concept boundaries; continue the cross-locale semantic audit for treatment/TE, spectral phase, trend/remainder, and ROC fixed-coordinate terminology. Do not change runtime/API translations on this branch.
 - Validator remains unexecuted; do not claim it passes.
+
+
+## Brunner-Munzel test/statistic concept boundary
+
+The previous glossary placed the exact source phrase `Brunner-Munzel Test Statistic` under the `Brunner-Munzel Test` concept as a source variant. This conflated the test procedure with the numerical test statistic it reports. The repository's `src/htest/brunnerMunzelTest.ts` API documentation and result construction make the distinction explicit: the procedure tests the null relative effect P(X<Y)+P(X=Y)/2 = 1/2; `statisticName` is `Brunner-Munzel Test Statistic`; and `estimateNames` is the separate `P(X<Y)+.5*P(X=Y)` relative-effect estimate. The implementation's published-formula comment describes W as a studentized statistic evaluated against a t reference distribution with Satterthwaite degrees of freedom.
+
+The phrase is now a separate `brunnerMunzelStatistic` concept. The original `brunnerMunzelTest` entry remains the test procedure and retains its relative-effect inferential target; the existing `relativeEffect` concept continues to represent the estimate. This produces three correctly separated concepts: procedure, test statistic, and effect estimate.
+
+All seven locale translations of `Brunner-Munzel Test Statistic` were directly compared with their own source dictionaries; all 7 matched. No locale dictionary or runtime/API translation was changed.
+
+Updated totals: **225 concepts** (67 labels + 158 primary term concepts), **47 source variants** attached to 37 concepts; 205 of 241 term keys covered (158 + 47), **36 remain unselected**. The total source-record count remains 272 and there are 271 distinct English display strings.
+
+The repository validator remains unexecuted because there is no checkout/runtime in this workflow. This was a direct source-dictionary comparison and concept audit, not a validator pass or independent linguistic review.
