@@ -1,0 +1,251 @@
+# FormatLocale.terms source inventory
+
+- English source: each English phrase is itself the key in the non-English `terms` maps. `locale.ts` documents the field; the English locale has an empty `terms` map and uses the key unchanged as identity fallback.
+- Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
+- Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
+- Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
+- The 27 terms recently added to `docs/translation-glossary.json` are a selected, definition-backed subset. The remaining keys include test/method names, parameter/value labels, model-family labels, messages, and some near-synonyms. They should be reviewed by context before being added as separate concepts.
+
+## Complete English-key inventory
+
+- `anova`
+- `binary`
+- `classic`
+- `complete`
+- `default`
+- `euclidean`
+- `flexible`
+- `hessian`
+- `identity`
+- `interpolate`
+- `logistic`
+- `logit`
+- `package`
+- `right`
+- `treatment`
+- `variable`
+- `varying`
+- `weibull`
+- `TE`
+- `Welch Two Sample t-test`
+- ` Two Sample t-test`
+- `Two Sample t-test`
+- `One Sample t-test`
+- `One-sample t-test`
+- `Paired t-test`
+- `Two-sample z-Test`
+- `One-sample z-Test`
+- `F test to compare two variances`
+- `Welch Two Sample TOST`
+- ` Two Sample TOST`
+- `Two Sample TOST`
+- `One Sample TOST`
+- `Paired TOST`
+- `Log-transformed Welch Two Sample t-test`
+- `Bootstrapped Welch Two Sample t-test`
+- `Bartlett test of homogeneity of variances`
+- `Fligner-Killeen test of homogeneity of variances`
+- `Ansari-Bradley test`
+- `Mood two-sample test of scale`
+- `Levene's Test for Homogeneity of Variance`
+- `One-way analysis of means`
+- `One-way analysis of means (not assuming equal variances)`
+- `Brunner-Munzel Test`
+- `Mauchly's test of sphericity`
+- `Tamhane's T2-test for unequal variances`
+- `Tamhane's T2'-test for unequal variances`
+- `t tests with pooled SD`
+- `t test of coefficients`
+- `z test of coefficients`
+- `Wilcoxon rank sum exact test`
+- `Wilcoxon rank sum test with continuity correction`
+- `Wilcoxon rank sum test`
+- `Wilcoxon signed rank exact test`
+- `Wilcoxon signed rank test with continuity correction`
+- `Wilcoxon signed rank test`
+- `Kruskal-Wallis rank sum test`
+- `Friedman rank sum test`
+- `Quade test`
+- `Jonckheere-Terpstra test`
+- `Page's ordered aligned rank sum test`
+- `Shirley-Williams test`
+- `Williams trend test`
+- `Conover's all-pairs test for a two-way balanced complete block design`
+- `Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design`
+- `Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design`
+- `Kendall's coefficient of concordance W`
+- `Kendall's coefficient of concordance Wt`
+- `Runs Test`
+- `Exact one-sample Kolmogorov-Smirnov test`
+- `Asymptotic one-sample Kolmogorov-Smirnov test`
+- `Exact two-sample Kolmogorov-Smirnov test`
+- `Asymptotic two-sample Kolmogorov-Smirnov test`
+- `Shapiro-Wilk normality test`
+- `Shapiro-Francia normality test`
+- `Anderson-Darling normality test`
+- `Cramer-von Mises normality test`
+- `Lilliefors (Kolmogorov-Smirnov) normality test`
+- `Pearson chi-square normality test`
+- `Jarque Bera Test`
+- `Grubbs test for one outlier`
+- `Pearson's Chi-squared test`
+- `Pearson's Chi-squared test with Yates' continuity correction`
+- `Pearson's 'N-1' Chi-squared test`
+- `Chi-squared test for given probabilities`
+- `Chi-squared Test for Trend in Proportions`
+- `Fisher's Exact Test for Count Data`
+- `Central Fisher's Exact Test (mid-p version)`
+- `One-sided Fisher's Exact Test (mid-p version)`
+- `Boschloo's Exact Test`
+- `Exact binomial test`
+- `Exact Poisson test`
+- `Comparison of Poisson rates`
+- `McNemar's Chi-squared test`
+- `McNemar's Chi-squared test with continuity correction`
+- `Cochran's Q test`
+- `Cochran-Mantel-Haenszel test`
+- `Stuart-Maxwell test`
+- `Mantel-Haenszel chi-squared test with continuity correction`
+- `Mantel-Haenszel chi-squared test without continuity correction`
+- `Exact conditional test of independence in 2 x 2 x k tables`
+- `Linear-by-Linear Association Test`
+- `1-sample proportions test with continuity correction`
+- `1-sample proportions test without continuity correction`
+- `2-sample test for equality of proportions with continuity correction`
+- `2-sample test for equality of proportions without continuity correction`
+- `Log likelihood ratio (G-test) goodness of fit test`
+- `Log likelihood ratio (G-test) test of independence without correction`
+- `Log likelihood ratio (G-test) test of independence with Williams' correction`
+- `Log likelihood ratio (G-test) test of independence with Yates' correction`
+- `Pearson's product-moment correlation`
+- `Spearman's rank correlation rho`
+- `Kendall's rank correlation tau`
+- `DeLong's test for two ROC curves`
+- `DeLong's test for two correlated ROC curves`
+- `Venkatraman's test for two paired ROC curves`
+- `Venkatraman's test for two unpaired ROC curves`
+- `Bootstrap test for two correlated ROC curves`
+- `Bootstrap test for two ROC curves`
+- `Specificity test for two correlated ROC curves`
+- `Specificity test for two ROC curves`
+- `Sensitivity test for two correlated ROC curves`
+- `Sensitivity test for two ROC curves`
+- `Linear regression test of funnel plot asymmetry`
+- `Linear regression test of funnel plot asymmetry (based on sample size)`
+- `Linear regression test of funnel plot asymmetry (efficient score)`
+- `Linear regression test of funnel plot asymmetry (methods of moment)`
+- `Rank correlation test of funnel plot asymmetry`
+- `Box-Ljung test`
+- `Box-Pierce test`
+- `Augmented Dickey-Fuller Test`
+- `Phillips-Perron Unit Root Test`
+- `Phillips-Ouliaris Cointegration Test`
+- `KPSS Test for Level Stationarity`
+- `KPSS Test for Trend Stationarity`
+- `Two-sample t test power calculation`
+- `One-sample t test power calculation`
+- `Paired t test power calculation`
+- `t test power calculation`
+- `Two-sample comparison of proportions power calculation`
+- `Balanced one-way analysis of variance power calculation`
+- `Chi squared power calculation`
+- `Multiple regression power calculation`
+- `Mean power calculation for normal distribution with known variance`
+- `Difference of proportion power calculation for binomial distribution (arcsine transformation)`
+- `Repeated-measures ANOVA analysis`
+- `Power for correlation`
+- `Power analysis for between-effect test`
+- `Power analysis for within-effect test`
+- `Power analysis for interaction-effect test`
+- `Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)`
+- `difference of proportion power calculation for binomial distribution (arcsine transformation)`
+- `proportion power calculation for binomial distribution (arcsine transformation)`
+- `approximate correlation power calculation (arctangh transformation)`
+- `One ROC curve power calculation`
+- `Two ROC curves power calculation`
+- `Power for McNemar's Exact Test`
+- `n is number in *each* group`
+- `n is number in each group`
+- `N is the number of observations`
+- `different sample sizes`
+- `same sample sizes`
+- `difference in means`
+- `mean difference`
+- `mean`
+- `mean of x`
+- `difference in means between group {a} and group {b}`
+- `mean in group {a}`
+- `mean of y`
+- `mean of the differences`
+- `mean difference (x - y)`
+- `difference in location`
+- `location shift`
+- `location`
+- `(pseudo)median`
+- `difference in (pseudo)median`
+- `odds ratio`
+- `common odds ratio`
+- `ratio of variances`
+- `ratio of scales`
+- `probability of success`
+- `correlation`
+- `rho`
+- `tau`
+- `event rate`
+- `rate ratio`
+- `prop 1`
+- `prop 2`
+- `p`
+- `P(X<Y)+.5*P(X=Y)`
+- `difference in proportions`
+- `AUC difference`
+- `difference in AUC`
+- `variance`
+- `standard deviation`
+- `median of x`
+- `gaussian`
+- `binomial`
+- `poisson`
+- `Gamma`
+- `inverse.gaussian`
+- `quasibinomial`
+- `quasipoisson`
+- `negative.binomial`
+- `Forecasts from {model}`
+- `AR ({p}) spectrum`
+- `Smoothed Periodogram`
+- `Raw Periodogram`
+- `Median of Differences`
+- `Rank-Biserial Correlation`
+- `AUC of {roc}`
+- `difference in proportion`
+- `median-unbiased estimate & mid-p exact CI`
+- `successful convergence`
+- `Hessian is numerically singular: parameters are not uniquely determined`
+- `Not all thresholds are increasing: fit is invalid`
+- `the Hessian is numerically singular`
+- `t value`
+- `z value`
+- `rejected`
+- `not rejected`
+- `exact`
+- `analytical`
+- `categorical`
+- `numeric`
+- `two.sided`
+- `one.sided`
+- `greater`
+- `less`
+- `number of successes`
+- `number of events`
+- `number of trials`
+- `test statistic`
+- `Brunner-Munzel Test Statistic`
+- `num df`
+- `denom df`
+- `time base`
+- `statistic`
+- `increasing`
+- `decreasing`
+- `prop {n}`
+- `parameter`
