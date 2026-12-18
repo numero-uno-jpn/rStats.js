@@ -4899,6 +4899,567 @@
         "ptBR": "delineamento de seleção randomizado de fase II (Simon, Wittes and Ellenberg 1985)"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "moodScaleTest",
+      "concept": "Mood two-sample test of scale",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Mood two-sample test of scale",
+        "translationKey": "Mood two-sample test of scale",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A two-sample rank test for equality of scale parameters between independent distributions.",
+      "context": "Two independent samples; nonparametric scale comparison.",
+      "translations": {
+        "en": "Mood two-sample test of scale",
+        "ja": "尺度の Mood の 2 標本検定",
+        "fr": "test de Mood à deux échantillons sur le paramètre d'échelle",
+        "de": "Mood-Zweistichprobentest auf Skalenparameter",
+        "es": "Prueba de Mood de dos muestras para la escala",
+        "zhHans": "尺度的 Mood 两样本检验",
+        "ko": "척도에 대한 Mood 2표본 검정",
+        "ptBR": "Teste de Mood de escala para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "tamhaneT2Test",
+      "concept": "Tamhane's T2-test for unequal variances",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Tamhane's T2-test for unequal variances",
+        "translationKey": "Tamhane's T2-test for unequal variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A pairwise multiple-comparison procedure for comparing group means when equal variances cannot be assumed.",
+      "context": "Post hoc comparisons after an unequal-variance one-way analysis.",
+      "translations": {
+        "en": "Tamhane's T2-test for unequal variances",
+        "ja": "不等分散の Tamhane の T2 検定",
+        "fr": "test T2 de Tamhane pour variances inégales",
+        "de": "Tamhane-T2-Test für ungleiche Varianzen",
+        "es": "Prueba T2 de Tamhane para varianzas desiguales",
+        "zhHans": "方差不等的 Tamhane T2 检验",
+        "ko": "불등분산에 대한 Tamhane의 T2 검정",
+        "ptBR": "Teste T2 de Tamhane para variâncias desiguais"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "quadeTest",
+      "concept": "Quade test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Quade test",
+        "translationKey": "Quade test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test for treatment differences in a randomized complete-block design, accounting for block effects.",
+      "context": "Blocked or repeated-measures design.",
+      "translations": {
+        "en": "Quade test",
+        "ja": "Quade 検定",
+        "fr": "test de Quade",
+        "de": "Quade-Test",
+        "es": "Prueba de Quade",
+        "zhHans": "Quade 检验",
+        "ko": "Quade 검정",
+        "ptBR": "Teste de Quade"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pageOrderedRankTest",
+      "concept": "Page's ordered aligned rank sum test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Page's ordered aligned rank sum test",
+        "translationKey": "Page's ordered aligned rank sum test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A rank-based test for an ordered treatment effect in a randomized block design.",
+      "context": "Blocked design with a prespecified order of treatments.",
+      "translations": {
+        "en": "Page's ordered aligned rank sum test",
+        "ja": "Page の順序付き整列順位和検定",
+        "fr": "test de Page de la somme des rangs alignés ordonnés",
+        "de": "Pages geordneter ausgerichteter Rangsummentest",
+        "es": "Prueba de suma de rangos alineados ordenados de Page",
+        "zhHans": "Page 有序对齐秩和检验",
+        "ko": "Page의 순서 정렬 순위합 검정",
+        "ptBR": "Teste de Page de soma de postos alinhados ordenados"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "williamsTrendTest",
+      "concept": "Williams trend test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Williams trend test",
+        "translationKey": "Williams trend test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A multiple-comparison trend test designed to detect an ordered dose-response effect relative to a control.",
+      "context": "Dose-response and ordered treatment levels.",
+      "translations": {
+        "en": "Williams trend test",
+        "ja": "Williams の傾向検定",
+        "fr": "test de tendance de Williams",
+        "de": "Williams-Trendtest",
+        "es": "Prueba de tendencia de Williams",
+        "zhHans": "Williams 趋势检验",
+        "ko": "Williams 추세 검정",
+        "ptBR": "Teste de tendência de Williams"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "kendallConcordanceW",
+      "concept": "Kendall's coefficient of concordance W",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Kendall's coefficient of concordance W",
+        "translationKey": "Kendall's coefficient of concordance W",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A coefficient measuring agreement among rankings supplied by multiple judges or raters.",
+      "context": "Inter-rater agreement and concordance of rankings.",
+      "translations": {
+        "en": "Kendall's coefficient of concordance W",
+        "ja": "Kendall の一致係数 W",
+        "fr": "coefficient de concordance de Kendall W",
+        "de": "Kendalls Übereinstimmungskoeffizient W",
+        "es": "Coeficiente de concordancia W de Kendall",
+        "zhHans": "Kendall 一致性系数 W",
+        "ko": "Kendall의 일치계수 W",
+        "ptBR": "Coeficiente de concordância W de Kendall"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "runsTest",
+      "concept": "Runs Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Runs Test",
+        "translationKey": "Runs Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test of randomness in a sequence, often based on runs above and below a reference value such as the median.",
+      "context": "Sequence/randomness assessment.",
+      "translations": {
+        "en": "Runs Test",
+        "ja": "連の検定",
+        "fr": "test des séries (runs)",
+        "de": "Runs-Test",
+        "es": "Prueba de rachas",
+        "zhHans": "游程检验",
+        "ko": "런 검정",
+        "ptBR": "Teste de sequências (runs)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "chiSquareTrendProportions",
+      "concept": "Chi-squared Test for Trend in Proportions",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Chi-squared Test for Trend in Proportions",
+        "translationKey": "Chi-squared Test for Trend in Proportions",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A chi-squared test for an ordered trend in proportions across groups or exposure levels.",
+      "context": "Ordered groups with binary outcomes.",
+      "translations": {
+        "en": "Chi-squared Test for Trend in Proportions",
+        "ja": "比率の傾向のカイ二乗検定",
+        "fr": "test du khi-deux de tendance des proportions",
+        "de": "Chi-Quadrat-Test auf Trend in Anteilen",
+        "es": "Prueba chi-cuadrado de tendencia en proporciones",
+        "zhHans": "比例趋势的卡方检验",
+        "ko": "비율의 추세에 대한 카이제곱 검정",
+        "ptBR": "Teste qui-quadrado para tendência em proporções"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "exactPoissonTest",
+      "concept": "Exact Poisson test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Exact Poisson test",
+        "translationKey": "Exact Poisson test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An exact test of a Poisson event rate or mean against a specified null value.",
+      "context": "Single Poisson rate inference.",
+      "translations": {
+        "en": "Exact Poisson test",
+        "ja": "正確 Poisson 検定",
+        "fr": "test de Poisson exact",
+        "de": "Exakter Poisson-Test",
+        "es": "Prueba de Poisson exacta",
+        "zhHans": "精确泊松检验",
+        "ko": "정확 포아송 검정",
+        "ptBR": "Teste de Poisson exato"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "poissonRatesComparison",
+      "concept": "Comparison of Poisson rates",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Comparison of Poisson rates",
+        "translationKey": "Comparison of Poisson rates",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A test comparing two Poisson event rates, accounting for their exposure amounts.",
+      "context": "Two independent Poisson rates.",
+      "translations": {
+        "en": "Comparison of Poisson rates",
+        "ja": "Poisson 率の比較",
+        "fr": "comparaison de taux de Poisson",
+        "de": "Vergleich von Poisson-Raten",
+        "es": "Comparación de tasas de Poisson",
+        "zhHans": "泊松率的比较",
+        "ko": "포아송 비율의 비교",
+        "ptBR": "Comparação de taxas de Poisson"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "exactConditionalStratifiedIndependence",
+      "concept": "Exact conditional test of independence in 2 x 2 x k tables",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Exact conditional test of independence in 2 x 2 x k tables",
+        "translationKey": "Exact conditional test of independence in 2 x 2 x k tables",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "An exact conditional test of independence in a set of stratified 2-by-2 contingency tables.",
+      "context": "Stratified categorical data with k strata.",
+      "translations": {
+        "en": "Exact conditional test of independence in 2 x 2 x k tables",
+        "ja": "2 x 2 x k 表の独立性の条件付き正確検定",
+        "fr": "test exact conditionnel d'indépendance dans les tableaux 2 x 2 x k",
+        "de": "Exakter bedingter Unabhängigkeitstest in 2 x 2 x k-Tafeln",
+        "es": "Prueba exacta condicional de independencia en tablas 2 x 2 x k",
+        "zhHans": "2 x 2 x k 表独立性的精确条件检验",
+        "ko": "2 x 2 x k 표에서의 독립성에 대한 정확 조건부 검정",
+        "ptBR": "Teste exato condicional de independência em tabelas 2 x 2 x k"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "gTestGoodnessOfFit",
+      "concept": "Log likelihood ratio (G-test) goodness of fit test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Log likelihood ratio (G-test) goodness of fit test",
+        "translationKey": "Log likelihood ratio (G-test) goodness of fit test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A likelihood-ratio (G) test comparing observed categorical counts with expected probabilities under a goodness-of-fit null hypothesis.",
+      "context": "Categorical goodness-of-fit analysis.",
+      "translations": {
+        "en": "Log likelihood ratio (G-test) goodness of fit test",
+        "ja": "対数尤度比 (G 検定) の適合度検定",
+        "fr": "test d'adéquation du rapport de log-vraisemblance (test G)",
+        "de": "Anpassungstest mit Log-Likelihood-Quotient (G-Test)",
+        "es": "Prueba de bondad de ajuste de razón de verosimilitud logarítmica (prueba G)",
+        "zhHans": "对数似然比 (G 检验) 拟合优度检验",
+        "ko": "로그우도비 (G 검정) 적합도 검정",
+        "ptBR": "Teste G de aderência (razão de log-verossimilhança)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "gTestIndependence",
+      "concept": "Log likelihood ratio (G-test) test of independence without correction",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Log likelihood ratio (G-test) test of independence without correction",
+        "translationKey": "Log likelihood ratio (G-test) test of independence without correction",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A likelihood-ratio (G) test of independence between categorical variables in a contingency table, without a continuity correction.",
+      "context": "Contingency-table independence analysis.",
+      "translations": {
+        "en": "Log likelihood ratio (G-test) test of independence without correction",
+        "ja": "対数尤度比 (G 検定) の独立性の検定 (補正なし)",
+        "fr": "test d'indépendance du rapport de log-vraisemblance (test G) sans correction",
+        "de": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) ohne Korrektur",
+        "es": "Prueba de independencia de razón de verosimilitud logarítmica (prueba G) sin corrección",
+        "zhHans": "对数似然比 (G 检验) 独立性检验 (无校正)",
+        "ko": "로그우도비 (G 검정) 독립성 검정 (보정 없음)",
+        "ptBR": "Teste G de independência sem correção (razão de log-verossimilhança)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pearsonYatesTest",
+      "concept": "Pearson's Chi-squared test with Yates' continuity correction",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Pearson's Chi-squared test with Yates' continuity correction",
+        "translationKey": "Pearson's Chi-squared test with Yates' continuity correction",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Pearson's chi-squared test of a 2-by-2 contingency table with Yates' continuity correction.",
+      "context": "2-by-2 categorical tables.",
+      "translations": {
+        "en": "Pearson's Chi-squared test with Yates' continuity correction",
+        "ja": "Pearson のカイ二乗検定 (Yates の連続性補正)",
+        "fr": "test du khi-deux de Pearson avec correction de continuité de Yates",
+        "de": "Pearson-Chi-Quadrat-Test mit Yates-Stetigkeitskorrektur",
+        "es": "Prueba chi-cuadrado de Pearson con corrección de continuidad de Yates",
+        "zhHans": "Pearson 卡方检验 (Yates 连续性校正)",
+        "ko": "Pearson 카이제곱 검정 (Yates 연속성 보정)",
+        "ptBR": "Teste qui-quadrado de Pearson com correção de continuidade de Yates"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mantelHaenszelCorrectedTest",
+      "concept": "Mantel-Haenszel chi-squared test with continuity correction",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Mantel-Haenszel chi-squared test with continuity correction",
+        "translationKey": "Mantel-Haenszel chi-squared test with continuity correction",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A Mantel-Haenszel test of conditional association across strata, using a continuity correction.",
+      "context": "Stratified 2-by-2 tables.",
+      "translations": {
+        "en": "Mantel-Haenszel chi-squared test with continuity correction",
+        "ja": "Mantel-Haenszel のカイ二乗検定 (連続性補正)",
+        "fr": "test du khi-deux de Mantel-Haenszel avec correction de continuité",
+        "de": "Mantel-Haenszel-Chi-Quadrat-Test mit Stetigkeitskorrektur",
+        "es": "Prueba chi-cuadrado de Mantel-Haenszel con corrección de continuidad",
+        "zhHans": "Mantel-Haenszel 卡方检验 (连续性校正)",
+        "ko": "Mantel-Haenszel 카이제곱 검정 (연속성 보정)",
+        "ptBR": "Teste qui-quadrado de Mantel-Haenszel com correção de continuidade"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oneSampleProportionNoCorrection",
+      "concept": "1-sample proportions test without continuity correction",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "1-sample proportions test without continuity correction",
+        "translationKey": "1-sample proportions test without continuity correction",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A one-sample test of a population proportion against a null value, without a continuity correction.",
+      "context": "One-sample binary/proportion inference.",
+      "translations": {
+        "en": "1-sample proportions test without continuity correction",
+        "ja": "1 標本の比率の検定 (連続性補正なし)",
+        "fr": "test de proportion à un échantillon sans correction de continuité",
+        "de": "Einstichproben-Anteilstest ohne Stetigkeitskorrektur",
+        "es": "Prueba de proporciones para 1 muestra sin corrección de continuidad",
+        "zhHans": "单样本比例检验 (无连续性校正)",
+        "ko": "1표본 비율 검정 (연속성 보정 없음)",
+        "ptBR": "Teste de proporções para 1 amostra sem correção de continuidade"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "twoSampleProportionsCorrected",
+      "concept": "2-sample test for equality of proportions with continuity correction",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "2-sample test for equality of proportions with continuity correction",
+        "translationKey": "2-sample test for equality of proportions with continuity correction",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A two-sample test of equality of independent proportions with a continuity correction.",
+      "context": "Two independent binary/proportion samples.",
+      "translations": {
+        "en": "2-sample test for equality of proportions with continuity correction",
+        "ja": "2 標本の比率の等しさの検定 (連続性補正)",
+        "fr": "test d'égalité de deux proportions avec correction de continuité",
+        "de": "Zweistichproben-Test auf Gleichheit der Anteile mit Stetigkeitskorrektur",
+        "es": "Prueba de igualdad de proporciones para 2 muestras con corrección de continuidad",
+        "zhHans": "两样本比例相等检验 (连续性校正)",
+        "ko": "2표본 비율 동등성 검정 (연속성 보정)",
+        "ptBR": "Teste de igualdade de proporções para 2 amostras com correção de continuidade"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
