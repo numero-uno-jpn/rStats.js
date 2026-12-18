@@ -6,11 +6,11 @@ This report classifies the complete source-metadata patterns in `docs/translatio
 
 ## Primary entry patterns
 
-The current 233 primary entries fall into three source patterns:
+The current 234 primary entries fall into three source patterns:
 
 | Pattern | Count | `source.key` | English value |
 |---|---:|---|---|
-| Explicit FormatLocale label | 48 | Exact label key (for example `pValue`, `confInt`) | `displayText` is the explicit value in `FormatLocale.labels` |
+| Explicit FormatLocale label | 49 | Exact label key (for example `pValue`, `confInt`) | `displayText` is the explicit value in `FormatLocale.labels` |
 | English identity-fallback label | 19 | `FormatLocale.labels (English identity fallback)` | `translationKey` is the property key and `displayText` is that same key |
 | FormatLocale term | 166 | `FormatLocale.terms` | `translationKey` is the exact English term key and `displayText` is the key itself |
 
@@ -20,7 +20,7 @@ All 233 primary entries now include:
 - a locale-specific `translationPaths` entry for each of ja, fr, de, es, zhHans, ko, and ptBR;
 - a `source.kind` that identifies the explicit-label, identity-fallback-label, or term-key source pattern.
 
-The 48 explicit label entries previously lacked locale-specific translation paths and an explanatory `kind`. These metadata fields have now been added. The translation values themselves were not changed.
+The 49 explicit label entries now include locale-specific translation paths and an explanatory `kind`. These metadata fields have now been added. The translation values themselves were not changed.
 
 ## Source-variant patterns
 
@@ -40,7 +40,7 @@ Both describe the same structural lookup mechanism. A future validator may accep
 ## Exact inventory checks
 
 - 233 unique primary concept IDs.
-- 67 label concepts (48 explicit labels + 19 English identity-fallback labels).
+- 68 label concepts (49 explicit labels + 19 English identity-fallback labels).
 - 166 primary term concepts.
 - 49 unique source variants, all attached to existing concepts.
 - 241 term keys partitioned as 166 primary + 49 variants + 26 unselected.
