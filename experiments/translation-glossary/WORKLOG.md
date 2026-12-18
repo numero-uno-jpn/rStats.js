@@ -877,3 +877,25 @@ The `statistic` term-map key coexists with the `test statistic` variant on the s
 The glossary now has 221 concepts (67 labels + 154 primary term concepts) and 51 source variants attached to 37 concepts. It represents 205 of 241 term keys (154 + 51), leaving **36** unselected. There are 272 primary/variant source records (221 concepts + 51 variants); 271 distinct English display strings because the term-map `statistic` key shares its spelling with the label-map host. No duplicate concept IDs or duplicate keys within the same source map were introduced.
 
 Manual source checks compared all five new term-map values against the corresponding seven locale dictionaries and the host translations; all 35 comparisons matched. Validator execution remains pending a repository checkout.
+
+
+## Authoritative restart point — current
+
+- Repository: `numero-uno-jpn/rStats.js`.
+- Branch: `chatgpt/statistical-glossary`; comparison branch: `chatgpt/w147-c1`.
+- Verified starting tip for this final audit batch: `5e9574fc1628e94bf73c625cb492a2c843455626`.
+- The branch comparison at that tip was 179 commits ahead and 3 behind the comparison branch; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge or rebase was performed.
+- Current glossary: 221 unique concepts (67 label concepts + 154 primary term concepts), 51 source variants attached to 37 concepts.
+- The 241 `FormatLocale.terms` keys: 205 covered (154 primary term keys + 51 variants); **36 remain unselected**.
+- Source records: 272 (221 primary concept records + 51 variants); 271 distinct English display strings because the `statistic` term-map key shares its spelling with the label-map host. There are no duplicate concept IDs or duplicate keys within the same source map.
+- Five cross-map keys (`mean`, `correlation`, `variance`, `standard deviation`, `statistic`) were compared with their label concepts; all 35 locale-to-host comparisons matched.
+- The three coefficient/probability labels (`p`, `rho`, `tau`) were checked in all seven locale dictionaries and classified as one p-value variant and two distinct coefficient concepts.
+- The four additional display variants (`median of x`, `test statistic`, `num df`, `denom df`) were checked in all seven locale dictionaries.
+- `validate.mjs` has not been executed in a repository checkout. Do not report it as passing.
+- No runtime code, locale dictionaries, API translation JSON, generated files, or tests were modified in this increment.
+
+Next:
+1. Review the remaining 36 keys in their actual call-site contexts; do not add generic options, statuses, messages, or parameter labels without statistical value.
+2. Review all 51 source variants for semantic/context precision, especially corrected/uncorrected, exact/asymptotic, design-specific labels, and map-crossing variants.
+3. Continue the cross-locale semantic audit of treatment/TE, spectral phase, trend/remainder, ROC fixed-coordinate labels, and Japanese API terminology flags.
+4. Run the validator only in an actual repository checkout and record its real output.
