@@ -181,6 +181,12 @@ The following references were identified from rStats.js source comments, method 
 | Bland–Altman limits of agreement and exact confidence intervals | Bland & Altman (1986), `bland1986`; Carkeet (2015), `carkeet2015` | [src/htest/blandAltman.ts](../../src/htest/blandAltman.ts) |
 | Stuart–Maxwell marginal homogeneity and Goodman–Kruskal gamma | Stuart (1955), `stuart1955`; Maxwell (1970), `maxwell1970`; Goodman & Kruskal (1954), `goodman1954`; Agresti (2010), `agresti_ordinal2010_book` | [src/htest/tableTests.ts](../../src/htest/tableTests.ts) |
 | Linear-by-linear association for ordinal tables | Mantel (1963), `mantel1963`; Agresti (2013), `agresti2012` | [src/htest/tableTests.ts](../../src/htest/tableTests.ts) |
+| F test for the ratio of two independent variances | Fisher (1924), `fisher1924_fdistribution` | [src/htest/varTest.ts](../../src/htest/varTest.ts) |
+| Brunner–Munzel relative-effect test | Brunner & Munzel (2000), `brunner2000` | [src/htest/brunnerMunzelTest.ts](../../src/htest/brunnerMunzelTest.ts) |
+| Cohen/Fleiss kappa, ICC, and internal-consistency reliability | Cohen (1960, 1968), `cohen1960`, `cohen1968`; Fleiss (1971), `fleiss1971`; Conger (1980), `conger1980`; Shrout & Fleiss (1979), `shrout_fleiss1979`; McGraw & Wong (1996), `mcgraw_wong1996`; Cronbach (1951), `cronbach1951`; Guttman (1945), `guttman1945` | [src/htest/agreement.ts](../../src/htest/agreement.ts), [src/htest/iccPsych.ts](../../src/htest/iccPsych.ts) |
+| Kendall coefficient of concordance W | Kendall & Babington Smith (1939), `kendall_babington_smith1939` | [src/htest/scheffe.ts](../../src/htest/scheffe.ts) |
+| Mauchly test of sphericity | Mauchly (1940), `mauchly1940` | [src/models/mauchly.ts](../../src/models/mauchly.ts) |
+| McNemar paired-proportion sample size | Connor (1987), `connor1987` | [src/htest/trialSize.ts](../../src/htest/trialSize.ts) |
 | Sample quantiles (types 1–9) | Hyndman & Fan (1996), `hyndman_fan1996` | [src/descriptive/quantile.ts](../../src/descriptive/quantile.ts) |
 | Sample skewness and kurtosis estimators | Joanes & Gill (1998), `joanes_gill1998` | [src/descriptive/moments.ts](../../src/descriptive/moments.ts) |
 | Histogram class-count and bin-width rules | Sturges (1926), `sturges1926`; Scott (1979), `scott1979`; Freedman & Diaconis (1981), `freedman_diaconis1981` | [src/descriptive/hist.ts](../../src/descriptive/hist.ts) |
