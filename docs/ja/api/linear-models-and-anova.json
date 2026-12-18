@@ -1387,7 +1387,7 @@
   "aovSummary(1)#@param fit": {
     "hash": "b57eacdeaef1",
     "en": "Formula-based ANOVA or linear-model fit to summarize.",
-    "ja": ""
+    "ja": "要約する、式で指定した分散分析または線形モデルの当てはめ結果です。"
   },
   "aovSummary(1)#summary": {
     "hash": "e004b093e671",
@@ -1397,7 +1397,7 @@
   "aovSummary(2)#@param fit": {
     "hash": "b495650b2be4",
     "en": "Formula-based ANOVA or error-strata fit to summarize.",
-    "ja": ""
+    "ja": "要約する、式で指定した分散分析または誤差層の当てはめ結果です。"
   },
   "aovSummary(2)#summary": {
     "hash": "3a59471bf32d",
