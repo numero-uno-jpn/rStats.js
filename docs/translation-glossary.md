@@ -118,3 +118,6 @@ Five additional term-map keys (`mean`, `correlation`, `variance`, `standard devi
 
 
 See [SOURCE-VARIANT-REVIEW.md](../experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md) for the semantic audit of all 49 exact source variants. The review distinguishes lexical/display variants from method, design, and alternative-hypothesis variants; it also records source-string defects without silently changing runtime keys.
+
+
+See [UNSELECTED-TERM-AUDIT.md](../experiments/translation-glossary/UNSELECTED-TERM-AUDIT.md) for source-call-site triage of the 32 terms not yet represented as concept entries. See [NETWORK-META-TERMINOLOGY-AUDIT.md](../experiments/translation-glossary/NETWORK-META-TERMINOLOGY-AUDIT.md) for the source-grounded treatment / TE distinction and API terminology inconsistencies.
