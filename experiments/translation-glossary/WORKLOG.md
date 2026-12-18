@@ -1561,3 +1561,12 @@ A source-grounded review found that the existing glossary definition “Effects 
 Updated the `effects` definition, context, and note in `docs/translation-glossary.json` to identify this exact result field and distinguish coefficients, fixed effects, and meta-analytic effect sizes. Added the source evidence to `SEMANTIC-DEFINITION-AUDIT.md` and recorded all seven current locale strings and their semantic risks in `TRANSLATION-REVIEW-CANDIDATES.md`.
 
 No locale dictionary, runtime source, API translation JSON, generated file, or test changed. No translation is promoted to independently reviewed. This is a definition correction and a candidate flag, not a runtime translation fix.
+
+
+## 2026-12-19 — Distinguished fitted-model coefficients from effects and effect sizes
+
+Inspected `src/models/lm.ts` to ground the glossary's `coefficients` concept. `LmResult.coefficients` is the model-matrix coefficient vector (intercept first, with `NaN` for aliased columns); `coefTable` reports estimates, standard errors, t statistics, and two-sided p-values for estimable columns. `LmFormulaResult.coefNames` supplies the corresponding model-matrix column names.
+
+Expanded the glossary definition and context: coefficients are fitted-model parameter estimates whose interpretation depends on design-matrix coding and parameterization; in GLMs they are ordinarily on the linear-predictor scale. Added an explicit distinction from the QR-transformed `effects` vector and from standardized or causal/treatment effects. Recorded the source evidence in `SEMANTIC-DEFINITION-AUDIT.md`.
+
+No translations, runtime code, API translation JSON, generated files, or tests changed. The locale strings remain transcribed and not independently reviewed.
