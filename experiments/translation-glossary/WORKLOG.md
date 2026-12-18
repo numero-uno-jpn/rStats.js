@@ -1355,3 +1355,41 @@ Rechecked `categorical`, `numeric`, and `interpolate`:
 Updated `FORMAT-TERMS-INVENTORY.md` to reconcile the current 215 selected / 26 unselected split. The earlier 32-key triage is retained only as historical context.
 
 Only glossary English definitions/contexts and audit documentation changed. No locale translation, runtime source, API translation JSON, generated file, or test changed. All review statuses remain `transcribed-not-independently-reviewed`.
+
+
+## 2026-12-19 — Translation-risk candidates and complete source provenance
+
+### Context-sensitive translation risks recorded
+
+Created `TRANSLATION-REVIEW-CANDIDATES.md` without changing any locale dictionary. The report prioritizes:
+- spectral `phase`: Japanese 「段階」, Chinese 「阶段」, and Korean 「단계」 denote a stage, while `src/timeseries/spectrum.ts` returns the phase angle of a cross-spectral quantity using `atan2`; candidates are 「位相」, 「相位」, and 「위상」;
+- binomial CI `right`: all seven non-English dictionaries literally translate the right-hand direction, while the API uses it for an upper one-sided confidence limit;
+- network-meta-analysis `TE`: ja/zh/ko values can be read as generic/standardized effect size, while the source defines a direct treatment-effect contrast;
+- `package` and `complete` method values: current translations are literal package/adjective words rather than clear interval-method or complete-linkage names;
+- time-series `remainder` and `trend`: candidates need to be assessed as decomposition-component labels, not generic words.
+
+The candidate report separates clear semantic mismatches from labels that merely need a fuller context-specific phrase. It does not mark any translation as independently reviewed.
+
+### Source metadata completeness
+
+A complete schema-pattern recount found 233 primary entries in four metadata subpatterns:
+- 48 explicit `FormatLocale.labels` entries;
+- 19 English identity-fallback label entries;
+- 166 `FormatLocale.terms` entries, with two established explanatory `source.kind` strings.
+
+All 48 explicit label entries previously lacked locale-specific `translationPaths` and an explanatory `source.kind`. Added the seven exact locale source paths and the kind description to those records. No translation value changed. All 233 primary entries and all 49 variants now carry all seven non-English translation paths.
+
+Created `SOURCE-METADATA-AUDIT.md` with the full schema classification and validator-hardening candidates. The validator itself was not changed: it remains unexecuted in a real repository checkout.
+
+### Static structural recount
+
+A fresh read-only JSON check after the metadata update found:
+- 233 entries (67 labels + 166 primary terms);
+- 49 variants;
+- 215 unique selected term keys and 26 unselected keys (215 + 26 = 241);
+- no duplicate IDs, primary term keys, or variant keys;
+- no primary/variant key overlap;
+- all primary/variant definitions, contexts, eight-language translation maps, and seven locale source paths present;
+- zero structural errors in this custom check.
+
+This structural recount is not the project validator, source-dictionary value comparison, runtime test, or native-speaker review. The prior exact glossary-to-locale source-value comparison remains the recorded result for translation fidelity; the metadata-only change did not alter translation values.
