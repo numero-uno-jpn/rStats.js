@@ -23,8 +23,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (122)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (397)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (225)
-- [意図的な違い](#design-choice) (636)
-- [R に合わせた挙動](#matched) (54)
+- [意図的な違い](#design-choice) (635)
+- [R に合わせた挙動](#matched) (55)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (31)
 - [付録 A: 補足と参照](#appendix-a)
@@ -778,7 +778,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1234 | 1.35.1 | 定数の系列、または 5 個以下の値での ARIMA の当てはめ | (`arima`、`forecastArima`、`autoArima`; 1.35.1): 定数の系列 (差分後も) では、R は最適化または線形代数で停止しますが ("Lapack routine dgesv: system is exactly singular"、"non-finite value supplied by optim"、"initial value in 'vmmin' is not finite"、"system is computationally singular")、rStats.js は定数の当てはめを返します。係数の数と同程度の 5 個以下の値では、尤度は平坦または非有界なので、R の CSS の開始値または最適化は失敗する ("non-stationary AR part from CSS") か、rStats.js とは別の場所で止まります。 | R: R 本体 |
 | D1237 | 1.35.1 | 退化した系列の ar | (`ar`, 1.35.1): method が "ols" で、定数の系列または次数に対して値が少なすぎるとき、R は警告し ("model order: k singularities in the computation of the projection matrix")、特異な次数の AIC を Inf にするか失敗します ("argument is not a matrix"、"non-conformable arguments")。method が "mle" で order.max が 1 未満のとき、R は停止します ("argument must be coercible to non-negative integer"、"all parameters were fixed")。rStats.js はこれらを当てはめます (次数 0 では平均)。 | R: R 本体 |
 | D1239 | 1.35.1 | 1e±300 付近での分解と単純予測 | (`stl`、`mstl`、`naInterp`、`tsoutliers`、`tsclean`、`findfrequency`、`meanf`、`rwf`、`naive`、`snaive`; 1.35.1): R の loess の和はオーバーフローまたはアンダーフローし (系列を 1e300 で割った当てはめが −9.36 のところ、mstl のトレンドは 1.62e301。1e-300 では "zero-variance series")、または失敗し ("missing value where TRUE/FALSE needed"、"NA/NaN/Inf in foreign function call")、単純予測の区間は −Inf と Inf になります (残差の sd がオーバーフローするため)。rStats.js の結果は尺度に依存しません。 | R: R 本体 |
-| D1242 | 1.35.1 | 欠測値のある系列での ets | (`ets`、`ses`、`holt`、`hw`; 1.35.1): R は失敗します ("No model able to be fitted")。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。 |  |
+| D1242 | 1.35.1 | 欠測値のある系列での ets | (`ets`、`ses`、`holt`、`hw`、1.47.0 から `thetaf`; 1.35.1): R は失敗します ("No model able to be fitted"。thetaf では最初の値が欠測の系列で、D1443)。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。 |  |
 | D1245 | 1.35.1 | R のコードが停止する場合の forecastArima と autoArima | : ドリフトと、丸めを除いてそれと共線の回帰変数があると、R の最適化は停止します ("non-finite value supplied by optim")。選ばれたモデルに ARMA 係数、平均、ドリフトがないとき (allowmean または allowdrift が false の ARIMA(0,d,0))、auto.arima は失敗します ("attempt to set an attribute on NULL")。nmodels が開始モデルの数より小さいときの段階的探索は失敗しますが ("subscript out of bounds")、rStats.js はそのうち最初の nmodels 個を当てはめます。rStats.js は当てはめを返します。 | R: R 本体 |
 | D1248 | 1.35.1 | 1000 年より前の暦 | (`easter`、`bizdays`; 1.35.1): R のその年の日付は解釈できないので ("character string is not in a standard unambiguous format")、easter は停止し、bizdays はほかの日を数えるかスタックがあふれます。rStats.js の暦は先発のグレゴリオ暦です (1000 年から R は一致します)。 | R: R 本体; R の誤り: 疑い |
 
@@ -1919,7 +1919,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D1443 |  | decompose・thetaf・pp.test の系列の端の欠測 | (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js はこれらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: tseries |
 | D0694 | 1.11.0 |  | ラグは整数の観測単位です。R の `ts` クラス、暦時間のラグ単位、`frequency` メタデータは表現しません。 |  |
 | D0695 | 1.11.0 | `ccf` | `ccf` は同じ長さの数値配列を受け取り、長さの異なる `ts` の期間を自動整列しません。 |  |
 | D0696 | 1.11.0 |  | `naAction` は `"fail"` とペア単位の `"pass"` のみです。R の欠測値処理の全選択肢は公開していません。 | R: R 本体 |
@@ -1928,7 +1927,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0808 | 1.20.0 | `ets` | `ets`・`hw`・`holtWinters`・`thetaf` と検定は系列の尺度によりません。`arima`・`forecastArima`・`autoArima`・`ar` はふつうの尺度で R と同じ当てはめを返し (R の最適化の許容まで。R の BFGS と reltol 1e-8 は最大の手前で止まることがある。D1034・D1035)、1e±60 を超えても正確です。1e-300 から 2^1000 まで、予測は同変、統計量は不変です。R の ets・hw・HoltWinters は系列を 1e-150 倍すると 2〜40% 動き、R の当てはめと検定の多くは 1e±150 を超えると失敗します。 | R: R 本体 |
 | D0810 | 1.20.0 |  | 共通の値によらない統計量 (単位根と定常性の検定、Box.test、acf、tslm の季節の係数) は、系列に 1e15 を足しても正確です。R はそこで桁を失います (acf は + 1e8 で約 1e-9)。 | R: R 本体 |
 | D0811 | 1.20.0 | `acf` | 無限大の値は、すべての時系列の関数でエラーです (R はさまざまなメッセージで失敗するか NaN を返します)。ただし`acf`・`pacf`・`ccf` と算術のフィルタ (`tsFilter`・`diffinv`・`ma`) は R と同じに振る舞います。 |  |
-| D0812 | 1.20.0 | `arima` | 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、`naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、`tslm`。そのほかでは R と同じくエラーです。 | R: R 本体 |
+| D0812 | 1.20.0 | `arima` | 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、`naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、`tslm`、1.47.0 から `decompose` (端)・`thetaf` (季節の周期なし)・`ppTest` (末尾に 1 つ; D1443)。そのほかでは R と同じくエラーです。 | R: R 本体 |
 | D0814 | 1.20.0 | `ets` | 定数の系列: `ets` はその定数を予測します (指定の模型を出発点のパラメタで)。頑健化した `stl` と `tsoutliers` は完全な当てはめを扱えます (R の結果はそこでは丸め誤差によります)。 | R: R 本体 |
 | D0922 | 1.32.0 | fft | 混合基数と Bluestein のチャープ変換で任意の長さを扱い、角度は正確に約分します。相対誤差は約 1e-15 にとどまり、R の誤差は大きな素因数をもつ長さで約 3e-13 まで増えます (時間はその因数の 2 乗で増える)。両者は相対 1e-12 で一致します。R のインパルスの変換はちょうど 1、ここでは 1e-15 以内です。2 次元以上の配列 (R の行列の fft) は含めず、`mvfft` が列ごとに変換します。 | R: R 本体 |
 | D0925 | 1.32.0 | 欠測のある kernapply | R は fft で畳み込むので、1 つの欠測ですべての値が NA になります。rStats.js は直接に和をとり、窓に欠測を含む値だけが NaN です。 |  |
@@ -2187,6 +2186,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0813 | 1.20.0 | `ets` | 短い系列は R と同じ: `ets` は n ≤ m で季節を落とし、n ≤ (パラメタの数) + 4 の模型は尤度を使わず簡単な初期値で当てはめます。`autoArima` は季節の次数を n / (3m) までにし、4 点未満では AIC を使い、定数や多項式の系列には完全な当てはめ (sigma2 = 0) を返します。`hw` は m + 3 点を要します。R が NA の予測 (2 周期未満での ets の季節の簡単な当てはめ) や NaN の統計量 (3〜5 点の terasvirta と white、3 点の pp、共線な列の po) を返すところは、rStats.js ではエラーです。 | R: R 本体 |
+| D1443 | 1.47.0 | decompose・thetaf・pp.test の系列の端の欠測 | (`decompose`・`thetaf`・`ppTest`、1.43.0。1.47.0 から R と同じ): R の decompose は先頭と末尾の欠測を受け付け (移動平均を通じて伝わり、季節の図の平均からは除かれる)、内部の欠測では止まります ("time series contains internal NAs")。forecast の thetaf は季節の周期がなければ欠測値のまま計算し (ets はフィルタで飛ばし、傾きはその値を除き、警告 "1 missing value deleted" を出す。末尾の欠測では予測値は短くした系列と同じで、区間は違う)、季節の周期があると止まります ("missing values in object")。tseries の pp.test は末尾の欠測 1 つを受け付け (回帰はその行を除き、n − 1・分散の割る数・det(X'X) の n はそれを含む長さ)、ほかでは止まります ("missing value where TRUE/FALSE needed")。1.47.0 から rStats.js も同じです (1e-13 まで一致。thetaf は R の最適化の精度 1e-5 まで)。以前はこれらの関数で欠測値を拒んでいました (D0812)。thetaf の下で R の ets が失敗する所 (最初の値が欠測: "No model able to be fitted") では rStats.js は当てはめます (D1242)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/03-end-missing.R、experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0)。 | R: forecast, tseries |
 
 <a id="matched-linear-algebra"></a>
 

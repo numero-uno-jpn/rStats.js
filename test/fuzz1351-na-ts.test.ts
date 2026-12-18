@@ -114,9 +114,9 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1442 (r-bug, suspected): forecast's dm.test uses the length including the missing end value in the variance's divisor and the small-sample correction: R's statistic is sqrt(k / (k - 1)) times rStats.js's (k observed)",
   },
-  ...["decompose", "thetaf", "pp.test"].map((fn): KnownFuzz => ({
-    fn, when: (c) => c.r.error === undefined && throwsWith(c, /missing/), reason: "D1443: R accepts a missing value at an end of the series there; rStats.js refuses missing values (D0812)",
-  })),
+  // (1.47.0, D1443: decompose with missing values at the ends, thetaf without a seasonal period and pp.test with one
+  // at the end compute as R's)
+  { fn: "thetaf", when: (c) => /No model able to be fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets (under thetaf) finds no model on these series with missing values; rStats.js fits, the missing values skipped by the filter" },
   ...["ses", "holt"].map((fn): KnownFuzz => ({
     fn, when: (c) => /No model able to be fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets finds no model on the series with missing values; rStats.js fits, the missing values skipped by the filter",
   })),

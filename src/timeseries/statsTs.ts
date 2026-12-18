@@ -245,8 +245,16 @@ export function decompose(x: readonly number[], options: DecomposeOptions): Deco
   x = naNumbers(x); // generated: na-normalize.mjs
   options = naOptions(options, ["filter"]); // generated: na-normalize.mjs
   const f = options.frequency; const type = options.type ?? "additive"; const n = x.length;
-  // missing values: an error, as R's (log 107)
-  x = tsInput(x, "decompose");
+  // missing values at the start or the end are accepted, as R's (they propagate through the moving average and are
+  // left out of the figure's means); internal ones are an error, as R's (1.47.0, D1443,
+  // experiments/w147/w1num2/03-end-missing.R; before, any missing value was an error: log 107)
+  x = tsInput(x, "decompose", { missing: "allow" });
+  {
+    let first = 0, last = n - 1;
+    while (first < n && Number.isNaN(x[first]!)) first++;
+    while (last >= 0 && Number.isNaN(x[last]!)) last--;
+    for (let i = first; i <= last; i++) if (Number.isNaN(x[i]!)) throw new RangeError("time series contains internal NAs");
+  }
   if (!(f > 1) || n < 2 * f) throw new RangeError("time series has no or less than 2 periods");
   const filt = options.filter ?? (f % 2 === 0 ? [0.5, ...new Array<number>(f - 1).fill(1), 0.5].map((v) => v / f) : new Array<number>(f).fill(1 / f));
   const trend = tsFilter(x, filt, { sides: 2 });

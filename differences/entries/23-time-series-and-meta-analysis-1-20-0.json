@@ -1308,13 +1308,14 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`; elsewhere they are errors, as in R.",
-        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`。そのほかでは R と同じくエラーです。"
+        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`, and from 1.47.0 `decompose` (at the ends), `thetaf` (without a\n  seasonal period) and `ppTest` (one at the end; D1443); elsewhere they are errors, as in R.",
+        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`、1.47.0 から `decompose` (端)・`thetaf` (季節の周期なし)・`ppTest` (末尾に 1 つ; D1443)。そのほかでは R と同じくエラーです。"
       },
       "functions": [
         "arima",
         "boxCoxLambda",
         "boxTest",
+        "decompose",
         "ets",
         "holt",
         "hw",
@@ -1324,10 +1325,12 @@
         "naive",
         "ndiffs",
         "nsdiffs",
+        "ppTest",
         "rwf",
         "ses",
         "snaive",
         "stlf",
+        "thetaf",
         "tsclean",
         "tslm"
       ],
@@ -2415,14 +2418,15 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`; 1.35.1): R fails (\"No model able to be fitted\"); rStats.js fits, the missing values skipped by the filter (D0812).",
-        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`; 1.35.1): R は失敗します (\"No model able to be fitted\")。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。"
+        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`, and `thetaf` from 1.47.0; 1.35.1): R fails (\"No model able to be fitted\"; thetaf on a series whose first value is missing, D1443); rStats.js fits, the missing values skipped by the filter (D0812).",
+        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`、1.47.0 から `thetaf`; 1.35.1): R は失敗します (\"No model able to be fitted\"。thetaf では最初の値が欠測の系列で、D1443)。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。"
       },
       "functions": [
         "ets",
         "holt",
         "hw",
-        "ses"
+        "ses",
+        "thetaf"
       ],
       "rFunctions": [],
       "links": {
@@ -2437,7 +2441,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-timeseries-expsmooth.json"
+        "experiments/fuzz1351-timeseries-expsmooth.json",
+        "experiments/w147/w1num2/03-end-missing.txt"
       ],
       "followUp": [],
       "review": {

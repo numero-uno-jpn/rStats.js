@@ -133,7 +133,9 @@ describe("time series: invalid and missing values (log 107)", () => {
       ["thetaf", () => thetaf(yNA, { frequency: 12 })], ["ocsbTest", () => ocsbTest(yNA, { frequency: 12 })],
       ["holtWinters", () => holtWinters(yNA, { frequency: 12 })],
     ];
-    for (const [name, f] of calls) expect(f, name).toThrow(/missing/);
+    // (decompose: an internal missing value, R's message "time series contains internal NAs"; 1.47.0 accepts them at
+    // the ends, D1443)
+    for (const [name, f] of calls) expect(f, name).toThrow(name === "decompose" ? /internal NAs/ : /missing/);
   });
   it("boxTest with a missing value: R's (the pairs both observed, n the number observed)", () => {
     expect(Math.abs(boxTest(yNA, { lag: 5, type: "Ljung-Box" }).statistic / R3.na.Box.statistic - 1)).toBeLessThan(1e-13);

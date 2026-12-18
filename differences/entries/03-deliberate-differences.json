@@ -325,10 +325,10 @@
           "全般"
         ]
       },
-      "version": null,
+      "version": "1.47.0",
       "text": {
-        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`;\n  1.43.0): R accepts an NA at the start or the end there (decompose refuses only internal NAs; thetaf and tseries's\n  pp.test compute with a last NA and stop otherwise); rStats.js refuses missing values in these functions (D0812).\n  experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を\n  受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js は\n  これらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`; 1.43.0, as R since 1.47.0): R's decompose accepts missing values at the start and the end (they propagate through the moving average and are left out of the figure's means) and stops on internal ones (\"time series contains internal NAs\"); forecast's thetaf without a seasonal period computes with missing values (ets skips them in its filter, the slope leaves them out, with the warning \"1 missing value deleted\"; with trailing ones the forecasts equal those of the shortened series, but not the intervals) and stops with a seasonal period (\"missing values in object\"); tseries' pp.test accepts one missing value at the end (the regression leaves its row out while n, in n - 1, the variances' divisor and det(X'X), is the length including it) and stops on others (\"missing value where TRUE/FALSE needed\"). From 1.47.0 rStats.js does the same (equal to 1e-13; thetaf to R's optimiser, 1e-5); before, it refused missing values in these functions (D0812). Where R's ets fails under thetaf (a missing first value: \"No model able to be fitted\") rStats.js fits (D1242). experiments/fuzz1351-na-ts.R (1.43.0), experiments/w147/w1num2/03-end-missing.R, experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0).",
+        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0。1.47.0 から R と同じ): R の decompose は先頭と末尾の欠測を受け付け (移動平均を通じて伝わり、季節の図の平均からは除かれる)、内部の欠測では止まります (\"time series contains internal NAs\")。forecast の thetaf は季節の周期がなければ欠測値のまま計算し (ets はフィルタで飛ばし、傾きはその値を除き、警告 \"1 missing value deleted\" を出す。末尾の欠測では予測値は短くした系列と同じで、区間は違う)、季節の周期があると止まります (\"missing values in object\")。tseries の pp.test は末尾の欠測 1 つを受け付け (回帰はその行を除き、n − 1・分散の割る数・det(X'X) の n はそれを含む長さ)、ほかでは止まります (\"missing value where TRUE/FALSE needed\")。1.47.0 から rStats.js も同じです (1e-13 まで一致。thetaf は R の最適化の精度 1e-5 まで)。以前はこれらの関数で欠測値を拒んでいました (D0812)。thetaf の下で R の ets が失敗する所 (最初の値が欠測: \"No model able to be fitted\") では rStats.js は当てはめます (D1242)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/03-end-missing.R、experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0)。"
       },
       "functions": [
         "decompose",
@@ -340,25 +340,34 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num2/03-end-missing.txt",
+        "experiments/w147/w1num2/03b-thetaf-alpha.txt",
+        "test/endMissing147.test.ts",
+        "test/fuzz1351-na-ts.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "pkg:tseries",
-        "topic:missing"
+        "topic:convergence",
+        "topic:intervals",
+        "topic:missing",
+        "topic:output"
       ]
     },
     {

@@ -103,3 +103,34 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   na.interp and tsclean now D0800's (even length with missing values), nsdiffs's removed. 14 time-series test files
   pass.
 - D1444 rewritten: r-bug (confirmed through D0800, linked to R002).
+
+## 3. D1443: decompose, thetaf and pp.test with a missing value at an end (2026-12-18)
+
+- The fixture (fuzz1351-na-ts): decompose gives values with the first or last value missing and stops on internal
+  ones; thetaf gives values in 2 of 10 cases (a last NA, three internal NAs) and fails ("No model able to be fitted")
+  in the others; pp.test gives values with the last value missing only.
+- 03-end-missing.R (3 series of 48, missing 1, 48, 1:2, 47:48, 1 and 48; the same functions on the shortened series):
+  - decompose: R accepts missing values at both ends (first, last, two at either end, both ends), additive and
+    multiplicative. Our moving average with the NaN propagating and the figure's means over the values present
+    (c3-decompose.mts): figure, trend, seasonal and random equal to 2e-15. Implemented: tsInput allows them, an
+    internal one is R's error "time series contains internal NAs".
+  - thetaf: with trailing missing values the forecasts equal thetaf of the shortened series, but not the intervals
+    (1e-2): R runs ets on the series with the NA (skipped in the filter, its likelihood with n the length, D0812);
+    c3-thetaf.mts: ets on the series with the NA, the slope from lm on the observed rows: R's mean and intervals to
+    1e-5 (its optimiser). A first value missing: R fails ("No model able to be fitted", with "1 missing value
+    deleted"); a seasonal ts with any missing value: R stops ("missing values in object").
+  - 03b-thetaf-alpha.R (alpha near 0.2, so that the drift's (1 - alpha)^n shows n): with the last, the last two or an
+    internal value missing, ours within 4e-5 of R's mean with n the length and with n the observed count alike (the
+    optimiser's 1e-5 dominates): n left as the length. Two internal missing values: R fails.
+  - pp.test: one trailing NA gives -19.541 where pp.test of the shortened series gives -19.126. c3-pp.mts: the
+    regression without the row whose response is missing, and n - 1 (47) in n(rho - 1), in the variances' divisor and
+    det(X'X) over all 47 design rows (all observed): R's statistic to 1e-13 in 3 series (four other mixtures 0.06 ..
+    0.9 off). The same rule as kpss's with missing values (kpssMissing, log 108). Two trailing, a leading or an
+    internal NA: R stops ("missing value where TRUE/FALSE needed"; a design row with NA). Implemented so.
+- thetaf now accepts missing values without a seasonal period (ets skips them; the slope's lm on the observed rows;
+  R's warning "n missing value(s) deleted" first, a new warning text) and stops with one ("missing values in object",
+  R's message). Where R's ets fails (a first value missing) rStats.js fits: D1242 extended to thetaf.
+- Tests: test/endMissing147.test.ts (new, 7); fuzz1351-na-ts's D1443 KNOWN replaced by D1242's for thetaf (R's ets
+  fails); fuzz1351-timeseries-expsmooth: the thetaf constant-series KNOWN (D0814) became stale (the constant series
+  with missing values now agree with R) and is left out for thetaf; tsEdge120: decompose's internal NA is R's message.
+- Differences: D1443 rewritten (matched), D1242 and D0812 extended.
