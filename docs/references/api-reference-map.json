@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 769,
-    "needsMethodReview": 36,
+    "linked": 779,
+    "needsMethodReview": 26,
     "notStatisticalMethod": 118
   },
   "entries": [
@@ -13884,9 +13884,22 @@
       "area": "regression",
       "spec": "functions/models/mle-confint.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pawitan2001_book",
+          "role": "theoretical-background",
+          "appliesTo": "likelihood-based confidence intervals and likelihood-ratio cutoffs"
+        },
+        {
+          "id": "venzon_moolgavkar1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "profile-likelihood confidence-interval endpoint computation"
+        }
+      ],
+      "evidence": [
+        "src/models/mle.ts"
+      ]
     },
     {
       "id": "rstats.models.mle-profile",
@@ -13894,9 +13907,22 @@
       "area": "regression",
       "spec": "functions/models/mle-profile.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pawitan2001_book",
+          "role": "theoretical-background",
+          "appliesTo": "profile likelihood as a nuisance-parameter elimination and inference method"
+        },
+        {
+          "id": "venzon_moolgavkar1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "numerical profile-likelihood endpoint search using constrained re-optimization"
+        }
+      ],
+      "evidence": [
+        "src/models/mle.ts"
+      ]
     },
     {
       "id": "rstats.models.mle-summary",
@@ -13904,9 +13930,27 @@
       "area": "regression",
       "spec": "functions/models/mle-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pawitan2001_book",
+          "role": "theoretical-background",
+          "appliesTo": "maximum-likelihood estimates, standard errors and likelihood summaries"
+        },
+        {
+          "id": "akaike1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "AIC reported by the MLE summary"
+        },
+        {
+          "id": "schwarz1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "BIC reported by the MLE summary"
+        }
+      ],
+      "evidence": [
+        "src/models/mle.ts"
+      ]
     },
     {
       "id": "rstats.models.mle",
@@ -13914,9 +13958,17 @@
       "area": "regression",
       "spec": "functions/models/mle.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pawitan2001_book",
+          "role": "theoretical-background",
+          "appliesTo": "generic maximum-likelihood estimation and likelihood-based uncertainty quantification"
+        }
+      ],
+      "evidence": [
+        "src/models/mle.ts"
+      ]
     },
     {
       "id": "rstats.models.model-tables",
@@ -13934,9 +13986,22 @@
       "area": "regression",
       "spec": "functions/models/multinom-anova.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "likelihood-ratio comparisons for nested baseline-category logit models"
+        },
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "nnet multinom analysis-of-deviance behavior"
+        }
+      ],
+      "evidence": [
+        "src/models/multinom.ts"
+      ]
     },
     {
       "id": "rstats.models.multinom-confint",
@@ -13944,9 +14009,17 @@
       "area": "regression",
       "spec": "functions/models/multinom-confint.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "Wald confidence intervals for multinomial logit coefficients and odds ratios"
+        }
+      ],
+      "evidence": [
+        "src/models/multinom.ts"
+      ]
     },
     {
       "id": "rstats.models.multinom-predict",
@@ -13954,9 +14027,17 @@
       "area": "regression",
       "spec": "functions/models/multinom-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "predicted category probabilities and baseline-category logit interpretation"
+        }
+      ],
+      "evidence": [
+        "src/models/multinom.ts"
+      ]
     },
     {
       "id": "rstats.models.multinom-summary",
@@ -13964,9 +14045,32 @@
       "area": "regression",
       "spec": "functions/models/multinom-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "multinomial logit coefficient inference and model fit"
+        },
+        {
+          "id": "mcfadden1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "McFadden likelihood-ratio pseudo-R²"
+        },
+        {
+          "id": "cox_snell1989_book",
+          "role": "theoretical-background",
+          "appliesTo": "Cox–Snell likelihood-based pseudo-R²"
+        },
+        {
+          "id": "nagelkerke1991",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nagelkerke rescaling of Cox–Snell R² to a maximum of one"
+        }
+      ],
+      "evidence": [
+        "src/models/multinom.ts"
+      ]
     },
     {
       "id": "rstats.models.multinom-vcov",
@@ -13974,9 +14078,17 @@
       "area": "regression",
       "spec": "functions/models/multinom-vcov.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "observed-information covariance matrix for multinomial logit coefficient estimates"
+        }
+      ],
+      "evidence": [
+        "src/models/multinom.ts"
+      ]
     },
     {
       "id": "rstats.models.multinom",
@@ -13984,9 +14096,27 @@
       "area": "regression",
       "spec": "functions/models/multinom.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "baseline-category multinomial logistic regression, coefficient interpretation and predicted category probabilities"
+        },
+        {
+          "id": "venables_ripley2002_book",
+          "role": "software-lineage",
+          "appliesTo": "nnet::multinom implementation and fitting behavior"
+        },
+        {
+          "id": "hoerl_kennard1970",
+          "role": "theoretical-background",
+          "appliesTo": "L2 coefficient-decay penalty option; ridge penalty principle, not a multinomial-specific derivation"
+        }
+      ],
+      "evidence": [
+        "src/models/multinom.ts"
+      ]
     },
     {
       "id": "rstats.models.negative-binomial",
