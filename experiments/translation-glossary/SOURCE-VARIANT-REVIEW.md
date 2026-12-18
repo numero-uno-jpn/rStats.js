@@ -112,7 +112,7 @@ The seven non-English translation values and all source keys remain unchanged. A
 
 ## Remaining work
 
-- Review the 32 unselected term keys against exact source call sites and determine whether each belongs in this concept glossary, a message/warning inventory, or an explicit exclusion list.
+- Maintain the 26 deliberately unselected term keys; the focused recheck of `categorical`, `numeric`, and `interpolate` found no built-in scalar result producer. Promote any key only when a concrete source call site and term-render path are demonstrated.
 - Continue independent review of locale values in small, conceptually coherent batches; prioritize high-risk terms whose meaning differs by statistical design or reference distribution.
 - Consider a typed relationship field for variants only after a schema proposal and a validator migration plan. The current free-text `kind` describes source origin and should not be overloaded to encode semantic relationships.
 - Execute the validator and relevant tests in a real checkout before claiming a passing state.
