@@ -1579,7 +1579,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Effects in a model or analysis",
+      "definition": "For a linear-model fit, the `effects` vector is the response transformed by the orthogonal factor of the QR decomposition of the (weighted) model matrix: Qᵀy, with one value per row of nonzero weight. These are projection coordinates used by the fit, not treatment-effect estimates, effect sizes, contrasts, or regression coefficients.",
       "translations": {
         "en": "effects",
         "ja": "効果",
@@ -1591,7 +1591,8 @@
         "ptBR": "efeitos"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in model and comparison results as estimated effects, contrasts, or effect components; the precise target is model-specific."
+      "context": "The `effects` property of `LmFormulaResult` returned by `lm()` and related linear-model fitting paths. It records the QR-transformed response used in the decomposition; do not interpret the label as a generic treatment effect or as the model's coefficient vector.",
+      "note": "This is R-style linear-model terminology for the QR-transformed response. It is distinct from `coefficients` (estimated model parameters), `fixed effects` (mixed-model fixed-effect coefficients), and meta-analytic `effect sizes` (`yi`)."
     },
     {
       "id": "numdf",
