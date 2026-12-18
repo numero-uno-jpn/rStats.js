@@ -2859,3 +2859,54 @@ references:
     package: qcc
     note_ja: |
       <p>本アプリが管理図の計算・作図に用いる R パッケージ qcc の解説論文。</p>
+
+  dufey2020:
+    type: article
+    authors: [Dufey F]
+    year: 2020
+    title: "Derivation of Passing–Bablok regression from Kendall’s tau"
+    journal: "The International Journal of Biostatistics"
+    volume: 16
+    issue: 2
+    pages: "20190157"
+    doi: "10.1515/ijb-2019-0157"
+    pmid: 32780716
+    links:
+      DOI: "https://doi.org/10.1515/ijb-2019-0157"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/32780716/"
+    note_ja: |
+      <p>Passing–Bablok 回帰を Kendall の順位相関係数 τ が 0 となる条件から導出し、傾き・切片・臨床判断点でのバイアスの解析的な分散推定を示した論文。rStats.js の method-comparison regression のうち、解析的信頼区間の理論的根拠として参照する。適用する回帰形式・分散仮定は本文の条件を確認すること。</p>
+
+  zou2013:
+    type: article
+    authors: [Zou GY]
+    year: 2013
+    title: "Confidence interval estimation for the Bland–Altman limits of agreement with multiple observations per individual"
+    journal: "Statistical Methods in Medical Research"
+    volume: 22
+    issue: 6
+    pages: "630-642"
+    doi: "10.1177/0962280211402548"
+    pmid: 21705434
+    links:
+      DOI: "https://doi.org/10.1177/0962280211402548"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/21705434/"
+    note_ja: |
+      <p>個人ごとに複数回の測定がある場合の Bland–Altman 一致限界の信頼区間を提案。真値が個人内で変化する場合と安定している場合を分け、不均衡な反復数にも対応する。分散成分と MOVER による区間構成の根拠。</p>
+
+  obuchowski1997:
+    type: article
+    authors: [Obuchowski NA, McClish DK]
+    year: 1997
+    title: "Sample size determination for diagnostic accuracy studies involving binormal ROC curve indices"
+    journal: "Statistics in Medicine"
+    volume: 16
+    issue: 13
+    pages: "1529-1542"
+    doi: "10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H"
+    pmid: 9249923
+    links:
+      DOI: "https://doi.org/10.1002/(SICI)1097-0258(19970715)16:13<1529::AID-SIM565>3.0.CO;2-H"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9249923/"
+    note_ja: |
+      <p>二項正規 ROC モデルに基づく AUC・部分 AUC・固定 FPR での感度の標本サイズ設計を扱い、ROC パラメータの分散・共分散近似を導出した論文。rStats.js の Obuchowski 法の分散・共分散の研究記録が参照する一次資料。標本サイズ設計の式と観測データに対する区間推定を混同しないこと。</p>
