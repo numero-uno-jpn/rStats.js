@@ -8045,7 +8045,7 @@
       "references": [
         {
           "id": "hairer_noersett_wanner1993_book",
-          "role": "algorithm-or-method-source",
+          "role": "theoretical-background",
           "appliesTo": "general ODE / Runge–Kutta theoretical background; source itself describes Euler, Heun and classical RK4 formulas"
         }
       ],
