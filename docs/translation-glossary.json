@@ -5762,7 +5762,39 @@
         "ko": "Kendall의 일치계수 W",
         "ptBR": "Coeficiente de concordância W de Kendall"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The Wt rendering denotes the tie-corrected form; distinguish it from the uncorrected W label.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Kendall's coefficient of concordance Wt",
+            "translationKey": "Kendall's coefficient of concordance Wt",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Kendall's coefficient of concordance Wt",
+            "ja": "Kendall の一致係数 Wt",
+            "fr": "coefficient de concordance de Kendall Wt",
+            "de": "Kendalls Übereinstimmungskoeffizient Wt",
+            "es": "Coeficiente de concordancia Wt de Kendall",
+            "zhHans": "Kendall 一致性系数 Wt",
+            "ko": "Kendall의 일치계수 Wt",
+            "ptBR": "Coeficiente de concordância Wt de Kendall"
+          },
+          "context": "Tie-corrected rendering of Kendall's coefficient of concordance. The suffix t distinguishes the form corrected for tied ranks from the uncorrected W label."
+        }
+      ]
     },
     {
       "id": "runsTest",
