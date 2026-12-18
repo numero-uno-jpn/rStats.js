@@ -76,7 +76,9 @@
             "enum": [
               "article",
               "book",
+              "chapter",
               "report",
+              "software",
               "webpage"
             ]
           },
@@ -96,7 +98,42 @@
             ]
           },
           "publication": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "journal": {
+                "type": "string"
+              },
+              "containerTitle": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": "string"
+              },
+              "volume": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "issue": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "pages": {
+                "type": "string"
+              },
+              "edition": {
+                "type": [
+                  "integer",
+                  "string"
+                ]
+              },
+              "series": {
+                "type": "string"
+              }
+            }
           },
           "identifiers": {
             "type": "object",
@@ -143,6 +180,9 @@
           },
           "hasJapaneseAnnotation": {
             "type": "boolean"
+          },
+          "version": {
+            "type": "string"
           }
         },
         "additionalProperties": false
