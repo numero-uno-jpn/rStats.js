@@ -6097,3 +6097,268 @@ references:
     series: "Wiley Series in Probability and Mathematical Statistics"
     note_ja: |
       <p>単調性などの順序制約下の推定・検定と isotonic regression を体系化した教科書。src/smoothing/ksmooth.ts の isoreg と PAVA の理論的背景。</p>
+
+  # ─── 数値最適化・数値積分・補間 ───────────────────────────────
+
+  nelder_mead1965:
+    type: article
+    authors: [Nelder JA, Mead R]
+    year: 1965
+    title: "A Simplex Method for Function Minimization"
+    journal: "The Computer Journal"
+    volume: 7
+    issue: 4
+    pages: "308-313"
+    doi: "10.1093/comjnl/7.4.308"
+    links:
+      DOI: "https://doi.org/10.1093/comjnl/7.4.308"
+    note_ja: |
+      <p>単体の反射・拡張・収縮による微分不要最適化法 Nelder–Mead simplex の原著。src/optim/optim.ts の method=Nelder-Mead の根拠。</p>
+
+  fletcher_reeves1964:
+    type: article
+    authors: [Fletcher R, Reeves CM]
+    year: 1964
+    title: "Function Minimization by Conjugate Gradients"
+    journal: "The Computer Journal"
+    volume: 7
+    issue: 2
+    pages: "149-154"
+    doi: "10.1093/comjnl/7.2.149"
+    links:
+      DOI: "https://doi.org/10.1093/comjnl/7.2.149"
+    note_ja: |
+      <p>Fletcher–Reeves 共役勾配更新の原著。src/optim/optim.ts の method=CG, type=Fletcher–Reeves の根拠。</p>
+
+  polak_ribiere1969:
+    type: article
+    authors: [Polak E, Ribiere G]
+    year: 1969
+    title: "Note sur la convergence de méthodes de directions conjuguées"
+    journal: "Revue française d'informatique et de recherche opérationnelle. Série rouge"
+    volume: 3
+    issue: "R1"
+    pages: "35-43"
+    links:
+      NUMDAM: "https://archive.numdam.org/item/M2AN_1969__3_1_35_0/"
+    note_ja: |
+      <p>Polak–Ribiere 共役勾配更新の収束性を扱う原著。src/optim/optim.ts の method=CG, type=Polak–Ribiere の根拠。</p>
+
+  broyden1970:
+    type: article
+    authors: [Broyden CG]
+    year: 1970
+    title: "The Convergence of a Class of Double-Rank Minimization Algorithms: 2. The New Algorithm"
+    journal: "IMA Journal of Applied Mathematics"
+    volume: 6
+    issue: 3
+    pages: "222-231"
+    doi: "10.1093/imamat/6.3.222"
+    links:
+      DOI: "https://doi.org/10.1093/imamat/6.3.222"
+    note_ja: |
+      <p>Broyden 型 rank-two quasi-Newton 更新の原著。src/optim/optim.ts の BFGS 変数計量法の理論的背景。</p>
+
+  fletcher1970:
+    type: article
+    authors: [Fletcher R]
+    year: 1970
+    title: "A New Approach to Variable Metric Algorithms"
+    journal: "The Computer Journal"
+    volume: 13
+    issue: 3
+    pages: "317-322"
+    doi: "10.1093/comjnl/13.3.317"
+    links:
+      DOI: "https://doi.org/10.1093/comjnl/13.3.317"
+    note_ja: |
+      <p>正定値性と収束性を保つ変数計量更新を扱う論文。src/optim/optim.ts の BFGS 更新の理論的背景。</p>
+
+  goldfarb1970:
+    type: article
+    authors: [Goldfarb D]
+    year: 1970
+    title: "A Family of Variable-Metric Methods Derived by Variational Means"
+    journal: "Mathematics of Computation"
+    volume: 24
+    issue: 109
+    pages: "23-26"
+    doi: "10.2307/2004873"
+    links:
+      DOI: "https://doi.org/10.2307/2004873"
+    note_ja: |
+      <p>変分原理から導く変数計量 rank-two 更新の原著。src/optim/optim.ts の BFGS 更新の理論的背景。</p>
+
+  shanno1970:
+    type: article
+    authors: [Shanno DF]
+    year: 1970
+    title: "Conditioning of Quasi-Newton Methods for Function Minimization"
+    journal: "Mathematics of Computation"
+    volume: 24
+    issue: 111
+    pages: "647-656"
+    doi: "10.1090/S0025-5718-1970-0274029-X"
+    links:
+      DOI: "https://doi.org/10.1090/S0025-5718-1970-0274029-X"
+    note_ja: |
+      <p>準 Newton 法の近似 Hessian の条件数と安定性を扱う論文。src/optim/optim.ts の BFGS 更新の理論的背景。</p>
+
+  gay1983:
+    type: article
+    authors: [Gay DM]
+    year: 1983
+    title: "Algorithm 611: Subroutines for Unconstrained Minimization Using a Model/Trust-Region Approach"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 9
+    issue: 4
+    pages: "503-524"
+    doi: "10.1145/356056.356066"
+    links:
+      DOI: "https://doi.org/10.1145/356056.356066"
+      ACM CALGO: "https://www.calgo.org/"
+    note_ja: |
+      <p>PORT の trust-region quasi-Newton 法を記述する Algorithm 611。src/optim/nlminb.ts の R 互換メッセージ・制御値の参照先。rStats.js 自体の最適化エンジンは L-BFGS-B であり、PORT 実装の移植ではない。</p>
+
+  lange1999_book:
+    type: book
+    authors: [Lange K]
+    year: 1999
+    title: "Numerical Analysis for Statisticians"
+    publisher: "Springer"
+    series: "Statistics and Computing"
+    doi: "10.1007/b98850"
+    isbn: "978-0-387-22724-5"
+    links:
+      DOI: "https://doi.org/10.1007/b98850"
+    note_ja: |
+      <p>統計計算の数値最適化、制約付き最適化、数値積分と近似法を扱う教科書。src/optim/constrOptim.ts の log-barrier 制約付き最適化の背景資料。</p>
+
+  nocedal_wright2006_book:
+    type: book
+    authors: [Nocedal J, Wright SJ]
+    year: 2006
+    title: "Numerical Optimization"
+    edition: 2
+    publisher: "Springer"
+    series: "Springer Series in Operations Research and Financial Engineering"
+    doi: "10.1007/978-0-387-40065-5"
+    isbn: "978-0-387-30303-1"
+    links:
+      DOI: "https://doi.org/10.1007/978-0-387-40065-5"
+    note_ja: |
+      <p>非線形最適化、ラインサーチ、準 Newton 法、制約付き最適化の標準的教科書。src/optim の BFGS / L-BFGS-B と収束条件の理論的背景。</p>
+
+  richardson1911:
+    type: article
+    authors: [Richardson LF]
+    year: 1911
+    title: "The Approximate Arithmetical Solution by Finite Differences of Physical Problems Involving Differential Equations, with an Application to the Stresses in a Masonry Dam"
+    journal: "Philosophical Transactions of the Royal Society A"
+    volume: 210
+    pages: "307-357"
+    doi: "10.1098/rsta.1911.0009"
+    links:
+      DOI: "https://doi.org/10.1098/rsta.1911.0009"
+    note_ja: |
+      <p>異なる刻み幅の数値近似を外挿して誤差次数を高める Richardson extrapolation の原著。src/numerics/deriv.ts の Richardson 型数値微分の根拠。</p>
+
+  forsythe_malcolm_moler1977_book:
+    type: book
+    authors: [Forsythe GE, Malcolm MA, Moler CB]
+    year: 1977
+    title: "Computer Methods for Mathematical Computations"
+    publisher: "Prentice-Hall"
+    isbn: "978-0-13-165332-0"
+    links:
+      Netlib bibliography: "https://netlib.sandia.gov/bibnet/authors/f/forsythe-george-elmer.html"
+    note_ja: |
+      <p>三次スプライン補間 fmm の境界条件と数値計算を記述する教科書。src/numerics/interp.ts の method=fmm の根拠。</p>
+
+  hyman1983:
+    type: article
+    authors: [Hyman JM]
+    year: 1983
+    title: "Accurate Monotonicity Preserving Cubic Interpolation"
+    journal: "SIAM Journal on Scientific and Statistical Computing"
+    volume: 4
+    issue: 4
+    pages: "645-654"
+    doi: "10.1137/0904045"
+    links:
+      DOI: "https://doi.org/10.1137/0904045"
+    note_ja: |
+      <p>データの局所単調性を保つ cubic Hermite 補間の傾き制限法の原著。src/numerics/interp.ts の method=hyman の根拠。</p>
+
+  fritsch_carlson1980:
+    type: article
+    authors: [Fritsch FN, Carlson RE]
+    year: 1980
+    title: "Monotone Piecewise Cubic Interpolation"
+    journal: "SIAM Journal on Numerical Analysis"
+    volume: 17
+    issue: 2
+    pages: "238-246"
+    doi: "10.1137/0717021"
+    links:
+      DOI: "https://doi.org/10.1137/0717021"
+    note_ja: |
+      <p>単調データに対して単調性を保つ区分三次 Hermite 補間の原著。src/numerics/interp.ts の method=monoH.FC と splinefunH の根拠。</p>
+
+  jenkins_traub1970:
+    type: article
+    authors: [Jenkins MA, Traub JF]
+    year: 1970
+    title: "A Three-Stage Algorithm for Real Polynomials Using Quadratic Iteration"
+    journal: "SIAM Journal on Numerical Analysis"
+    volume: 7
+    issue: 4
+    pages: "545-566"
+    doi: "10.1137/0707045"
+    links:
+      DOI: "https://doi.org/10.1137/0707045"
+    note_ja: |
+      <p>実係数多項式の全根を求める Jenkins–Traub 三段階法の原著。R の polyroot 参照アルゴリズムの出典。src/numerics/polyroot.ts は companion matrix の固有値を用いるため、実装アルゴリズムとは区別する。</p>
+
+  golub_van_loan2013_book:
+    type: book
+    authors: [Golub GH, Van Loan CF]
+    year: 2013
+    title: "Matrix Computations"
+    edition: 4
+    publisher: "Johns Hopkins University Press"
+    isbn: "978-1-4214-0794-4"
+    doi: "10.56021/9781421407944"
+    links:
+      DOI: "https://doi.org/10.56021/9781421407944"
+      Publisher: "https://press.jhu.edu/books/title/10678/matrix-computations"
+    note_ja: |
+      <p>companion matrix、固有値計算、安定な線形代数アルゴリズムを体系化した教科書。src/numerics/polyroot.ts の companion matrix 固有値による根計算の根拠。</p>
+
+  butcher2008_book:
+    type: book
+    authors: [Butcher JC]
+    year: 2008
+    title: "Numerical Methods for Ordinary Differential Equations"
+    edition: 2
+    publisher: "John Wiley & Sons"
+    isbn: "978-0-470-72335-7"
+    links:
+      Author page: "https://www.math.auckland.ac.nz/~butcher/ODE-book-2008/"
+    note_ja: |
+      <p>Euler、Heun、Runge–Kutta 法の次数・安定性・誤差解析を扱う教科書。src/numerics/ode.ts の euler / rk2 / rk4 の数値積分法の根拠。</p>
+
+  berrut_trefethen2004:
+    type: article
+    authors: [Berrut JP, Trefethen LN]
+    year: 2004
+    title: "Barycentric Lagrange Interpolation"
+    journal: "SIAM Review"
+    volume: 46
+    issue: 3
+    pages: "501-517"
+    doi: "10.1137/S0036144502417715"
+    links:
+      DOI: "https://doi.org/10.1137/S0036144502417715"
+    note_ja: |
+      <p>数値的に安定で高速な barycentric Lagrange 補間公式を解説する論文。src/numerics/interp.ts の barylag の根拠。</p>
