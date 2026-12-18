@@ -1131,3 +1131,19 @@ The result reinforces selective commonality: warning parity already has a runtim
 2. Inspect tests for custom FormatLocale partial dictionaries and explain fallback; preserve the current partial-override capability.
 3. Review the glossary validator for actual schema assumptions and false-positive risks.
 4. Resume semantic review of source variants and unselected term keys with real call-site evidence.
+
+
+## 2026-12-18 — Existing locale test coverage reviewed
+
+Reviewed the relevant existing test files without executing them:
+
+- `test/format.test.ts` covers partial custom locales and English fallback.
+- `test/format1442.test.ts` covers labels-only partial locale, copied locale objects, own-key lookup, and missing explain fallback.
+- `test/formatLocales.test.ts` covers six additional locale tags, dictionary key parity, empty values, message placeholders, and representative output.
+- `test/formatDictionaries.test.ts` checks labels and terms used by generated example result blocks across all eight locales, with explicit fixture allowlists for intentional untranslated values.
+- `test/report-w147.test.ts` exercises report() in all eight bundled locales. It does not appear designed as a complete dictionary schema/parity test; the static 18-key / placeholder comparison supplements it.
+- Warning-related test suites already exist, and warning catalogue initialization itself checks all 402 IDs in all eight dictionaries.
+
+No clear reason was found to alter the runtime API or force complete custom locales. The current ability to supply only selected dictionaries is an intentional usability feature and must be preserved. A report dictionary parity test may be a small future candidate, but first check all existing report-related tests for equivalent assertions.
+
+No source or test files were changed or executed.
