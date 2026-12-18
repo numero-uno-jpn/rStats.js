@@ -1496,3 +1496,14 @@ These refinements are in `docs/translation-glossary.json` and are documented in 
 After refining `differenceInPseudoMedian` to the actual Hodges-Lehmann estimand, compared the current locale wording with that definition. All seven non-English strings read literally as a “difference of (pseudo)medians”, which can imply subtracting two sample medians. For independent samples the implementation's estimate is instead the median of all pairwise cross-sample differences; paired data use within-pair differences; one-sample inference uses the pseudomedian (median of Walsh averages).
 
 Added a language-by-language candidate table to `TRANSLATION-REVIEW-CANDIDATES.md` and a note to the glossary entry. No locale values were changed; proposed replacements remain provisional pending independent statistical-language review.
+
+
+## 2026-12-19 — Split frequency-count and spectral-frequency label concepts
+
+A source-context audit found two different English `FormatLocale.labels` keys with the same display text:
+- `frequency` is a frequency count in descriptive/categorical summaries;
+- `freq` is the spectral-frequency coordinate (cycles per unit time) returned by `spectrum()` and `cpgram()`.
+
+The existing translations for `freq` duplicate the count-sense wording (ja `度数`, fr `effectif`, de `Häufigkeit`, zh `频数`, ko `도수`), which is misleading for a frequency-domain coordinate. Added a distinct `spectralFrequency` glossary concept with the exact `FormatLocale.labels.freq` source key and direct source translations. Scoped the existing `frequency` concept to occurrence counts. Added locale-specific candidate wording to `TRANSLATION-REVIEW-CANDIDATES.md`; no runtime locale values changed.
+
+This raises the glossary to 234 concepts: 68 labels (49 explicit English labels + 19 identity-fallback labels) and 166 terms, with the same 49 term variants and 26 unselected term keys. The new `freq` label was checked against all seven non-English source files and matched exactly.
