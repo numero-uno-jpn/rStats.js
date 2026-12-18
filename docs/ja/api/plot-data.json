@@ -384,10 +384,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "acfPlotData#@param a": {
+    "hash": "2fb646390481",
+    "en": "The autocorrelation result to convert to plot data.",
+    "ja": ""
+  },
   "acfPlotData#summary": {
-    "hash": "c3da0dd2d8b6",
-    "en": "Plot data for an autocorrelation plot from {@link acf} (or {@link pacf}, {@link ccf}): the bars and the band\n+- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf` (white noise).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `bars` (`lag`, `acf`); `band` (`lag`, `lower`, `upper`, over the lags). `meta.clim` is the band's half-width.",
-    "ja": "{@link acf} (または {@link pacf}、{@link ccf}) から自己相関プロットを描くためのデータです: 棒と、R の `plot.acf` における +- qnorm((1 + ci) / 2) / sqrt(n.used) の帯 (ホワイトノイズ) です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `bars` (`lag`、`acf`)、`band` (`lag`、`lower`、`upper`。ラグ全体にわたります)。`meta.clim` は帯の半幅です。"
+    "hash": "dc39a8ab6f8b",
+    "en": "Plot data for an autocorrelation plot from {@link acf} (or {@link pacf}, {@link ccf}): the bars and the band\n+- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf` (white noise).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `bars` (`lag`, `acf`); `band` (`lag`, `lower`, `upper`, over the lags). `meta.clim` is the band's half-width.\n\n *",
+    "ja": "{@link acf} (または {@link pacf}、{@link ccf}) から自己相関プロットを描くためのデータです: 棒と、R の `plot.acf` における +- qnorm((1 + ci) / 2) / sqrt(n.used) の帯 (ホワイトノイズ) です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `bars` (`lag`、`acf`)、`band` (`lag`、`lower`、`upper`。ラグ全体にわたります)。`meta.clim` は帯の半幅です。",
+    "stale": true
   },
   "acfPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -424,10 +430,16 @@
     "en": "The y axis label.",
     "ja": "y 軸のラベルです。"
   },
+  "baujatPlotData#@param fit": {
+    "hash": "ef3c9e2c4530",
+    "en": "The fitted meta-analysis model whose study contributions and influence are plotted.",
+    "ja": ""
+  },
   "baujatPlotData#summary": {
-    "hash": "17b92a0254a8",
-    "en": "Plot data for a Baujat plot of an {@link rmaMh}, {@link rmaPeto} or {@link rma} fit: each study's contribution to Q,\n(y_i - estimate)^2 / v_i, against its influence on the pooled estimate, (estimate - estimate without it)^2 /\nvar(estimate without it). For rma (Viechtbauer 2021): the squared Pearson residual (y_i - fitted_i)^2 / (v_i +\ntau^2) against (fitted_i - fitted_i without the study)^2 / its variance in the fit without the study (tau^2\nestimated again). The values `metafor::baujat()` returns (x, y, ids, slab).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `id`, `label`).",
-    "ja": "{@link rmaMh}、{@link rmaPeto}、または {@link rma} の当てはめの Baujat プロットの描画用のデータです。各研究の Q への寄与 (y_i - 推定値)^2 / v_i を、統合推定値への影響 ((推定値 - その研究を除いた推定値)^2 / その研究を除いた推定値の分散) に対してとります。rma の場合 (Viechtbauer 2021) は、Pearson 残差の二乗 (y_i - fitted_i)^2 / (v_i + tau^2) を、その研究を除いた当てはめでの (fitted_i - その研究を除いた fitted_i)^2 / その分散 (tau^2 は改めて推定) に対してとります。`metafor::baujat()` が返す値 (x、y、ids、slab) です。R の関数ではありません。R の図はこれらの値を返さずに描きます。レイヤー: `studies` (`x`、`y`、`id`、`label`)。"
+    "hash": "ff912715fd73",
+    "en": "Plot data for a Baujat plot of an {@link rmaMh}, {@link rmaPeto} or {@link rma} fit: each study's contribution to Q,\n(y_i - estimate)^2 / v_i, against its influence on the pooled estimate, (estimate - estimate without it)^2 /\nvar(estimate without it). For rma (Viechtbauer 2021): the squared Pearson residual (y_i - fitted_i)^2 / (v_i +\ntau^2) against (fitted_i - fitted_i without the study)^2 / its variance in the fit without the study (tau^2\nestimated again). The values `metafor::baujat()` returns (x, y, ids, slab).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `id`, `label`).\n\n *",
+    "ja": "{@link rmaMh}、{@link rmaPeto}、または {@link rma} の当てはめの Baujat プロットの描画用のデータです。各研究の Q への寄与 (y_i - 推定値)^2 / v_i を、統合推定値への影響 ((推定値 - その研究を除いた推定値)^2 / その研究を除いた推定値の分散) に対してとります。rma の場合 (Viechtbauer 2021) は、Pearson 残差の二乗 (y_i - fitted_i)^2 / (v_i + tau^2) を、その研究を除いた当てはめでの (fitted_i - その研究を除いた fitted_i)^2 / その分散 (tau^2 は改めて推定) に対してとります。`metafor::baujat()` が返す値 (x、y、ids、slab) です。R の関数ではありません。R の図はこれらの値を返さずに描きます。レイヤー: `studies` (`x`、`y`、`id`、`label`)。",
+    "stale": true
   },
   "baujatPlotData.layers#summary": {
     "hash": "0a00ae08db13",
@@ -459,15 +471,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "biplotData#@param fit": {
+    "hash": "5cddfdd1dfc8",
+    "en": "The principal component analysis result whose observation scores and variable loadings are plotted.",
+    "ja": ""
+  },
+  "biplotData#@param options": {
+    "hash": "d249deb2d69f",
+    "en": "The selected components and scaling of the observation scores and variable loadings.",
+    "ja": ""
+  },
   "biplotData#@throws": {
     "hash": "d6f362f55afe",
     "en": "RangeError for components out of range.",
     "ja": "成分が範囲外の場合は RangeError です。"
   },
   "biplotData#summary": {
-    "hash": "02bc3eb84474",
-    "en": "Plot data for a biplot of principal components ({@link prcomp}), as R's `biplot.prcomp`: the observations' scores and\nthe variables' loadings (draw these as arrows from the origin, usually on axes of their own), with lambda the\ncomponents' singular values sdev * sqrt(n).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `observations` (`x`, `y`, `index`, 1-based); `variables` (`x`, `y`, `variable`: 1-based or the name given).",
-    "ja": "主成分のバイプロット ({@link prcomp}) のデータです。R の `biplot.prcomp` と同様に、観測値のスコアと変数の負荷量を返します (通常はそれぞれ独自の軸に描き、負荷量は原点から矢印で示します)。lambda は成分の特異値 sdev * sqrt(n) です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `observations` (`x`、`y`、`index`。1 始まり)、`variables` (`x`、`y`、`variable`: 1 始まりの番号、または指定された名前)。"
+    "hash": "da9d096fb35e",
+    "en": "Plot data for a biplot of principal components ({@link prcomp}), as R's `biplot.prcomp`: the observations' scores and\nthe variables' loadings (draw these as arrows from the origin, usually on axes of their own), with lambda the\ncomponents' singular values sdev * sqrt(n).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `observations` (`x`, `y`, `index`, 1-based); `variables` (`x`, `y`, `variable`: 1-based or the name given).\n\n *",
+    "ja": "主成分のバイプロット ({@link prcomp}) のデータです。R の `biplot.prcomp` と同様に、観測値のスコアと変数の負荷量を返します (通常はそれぞれ独自の軸に描き、負荷量は原点から矢印で示します)。lambda は成分の特異値 sdev * sqrt(n) です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `observations` (`x`、`y`、`index`。1 始まり)、`variables` (`x`、`y`、`variable`: 1 始まりの番号、または指定された名前)。",
+    "stale": true
   },
   "biplotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -504,10 +527,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "blandAltmanPlotData#@param fit": {
+    "hash": "19609008c573",
+    "en": "The Bland-Altman analysis result whose pair differences, mean difference, and limits of agreement are plotted.",
+    "ja": ""
+  },
   "blandAltmanPlotData#summary": {
-    "hash": "ab22c7c0b79e",
-    "en": "Plot data for a Bland-Altman plot from {@link blandAltman}: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).",
-    "ja": "{@link blandAltman} から得た Bland-Altman 図のための描画用のデータです。組の点 (平均、差)、平均の差、一致の限界、そして 3 つすべての信頼区間を含みます (BlandAltmanLeh の `bland.altman.plot` で `conf.int` を指定した場合に相当します)。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x` は組の平均、`y` は差)、`lines` (`y`、`kind` は \"lower limit\"、\"mean difference\"、\"upper limit\" のいずれか)、`intervals` (`kind`、`lower`、`upper`: 各線の信頼区間)。"
+    "hash": "467d9f14bfaf",
+    "en": "Plot data for a Bland-Altman plot from {@link blandAltman}: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).\n\n *",
+    "ja": "{@link blandAltman} から得た Bland-Altman 図のための描画用のデータです。組の点 (平均、差)、平均の差、一致の限界、そして 3 つすべての信頼区間を含みます (BlandAltmanLeh の `bland.altman.plot` で `conf.int` を指定した場合に相当します)。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x` は組の平均、`y` は差)、`lines` (`y`、`kind` は \"lower limit\"、\"mean difference\"、\"upper limit\" のいずれか)、`intervals` (`kind`、`lower`、`upper`: 各線の信頼区間)。",
+    "stale": true
   },
   "blandAltmanPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -564,10 +593,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "boxplotData#@param groups": {
+    "hash": "9cd40bc9f5ec",
+    "en": "A sample or an object mapping group names to samples, with one box produced for each group.",
+    "ja": ""
+  },
+  "boxplotData#@param options": {
+    "hash": "77cd001e4b9c",
+    "en": "The settings for the boxplot whiskers, notches, and outlier handling.",
+    "ja": ""
+  },
   "boxplotData#summary": {
-    "hash": "f57c8ab323f3",
-    "en": "Plot data for box plots of one or more groups, from {@link boxplotStats} (as R's `boxplot()`): a sample, or an\nobject of named samples (one box each, in the object's order).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `boxes` (`group`, `lower` whisker, `q1`, `median`, `q3`, `upper` whisker, `n`, `notchLower`,\n`notchUpper`); `outliers` (`group`, `y`).",
-    "ja": "{@link boxplotStats} から得られる 1 群以上の箱ひげ図のデータです (R の `boxplot()` と同様)。標本、または名前付き標本のオブジェクトを受け取り、オブジェクト内の順序で各群 1 つの箱を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `boxes` (`group`、下側の `lower` ひげ、`q1`、`median`、`q3`、上側の `upper` ひげ、`n`、`notchLower`、`notchUpper`)、`outliers` (`group`、`y`)。"
+    "hash": "ecca39d02d16",
+    "en": "Plot data for box plots of one or more groups, from {@link boxplotStats} (as R's `boxplot()`): a sample, or an\nobject of named samples (one box each, in the object's order).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `boxes` (`group`, `lower` whisker, `q1`, `median`, `q3`, `upper` whisker, `n`, `notchLower`,\n`notchUpper`); `outliers` (`group`, `y`).\n\n *",
+    "ja": "{@link boxplotStats} から得られる 1 群以上の箱ひげ図のデータです (R の `boxplot()` と同様)。標本、または名前付き標本のオブジェクトを受け取り、オブジェクト内の順序で各群 1 つの箱を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `boxes` (`group`、下側の `lower` ひげ、`q1`、`median`、`q3`、上側の `upper` ひげ、`n`、`notchLower`、`notchUpper`)、`outliers` (`group`、`y`)。",
+    "stale": true
   },
   "boxplotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -594,10 +634,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "coefPlotData#@param fit": {
+    "hash": "bb4dd276e8fa",
+    "en": "The fitted linear model whose coefficients and confidence intervals are plotted.",
+    "ja": ""
+  },
+  "coefPlotData#@param options": {
+    "hash": "d6f73b8ea230",
+    "en": "The confidence level and whether to include the intercept.",
+    "ja": ""
+  },
   "coefPlotData#summary": {
-    "hash": "7e7d785bc3e3",
-    "en": "Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval ({@link confint}).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `coefficients`: `term`, `estimate`, `lower`, `upper`, `y` (from the top: the number of coefficients down to 1).",
-    "ja": "線形モデルの係数プロットのデータです: 各係数とその信頼区間 ({@link confint}) を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `coefficients`: `term`、`estimate`、`lower`、`upper`、`y` (上から係数の数を数え、1 まで)。"
+    "hash": "0af8bf020b26",
+    "en": "Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval ({@link confint}).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `coefficients`: `term`, `estimate`, `lower`, `upper`, `y` (from the top: the number of coefficients down to 1).\n\n *",
+    "ja": "線形モデルの係数プロットのデータです: 各係数とその信頼区間 ({@link confint}) を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `coefficients`: `term`、`estimate`、`lower`、`upper`、`y` (上から係数の数を数え、1 まで)。",
+    "stale": true
   },
   "coefPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -624,10 +675,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "coxphForestData#@param fit": {
+    "hash": "2514650d0320",
+    "en": "The formula-based Cox proportional hazards fit whose hazard ratios and confidence limits are plotted.",
+    "ja": ""
+  },
   "coxphForestData#summary": {
-    "hash": "6986c4887838",
-    "en": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph}), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.",
-    "ja": "式 ({@link coxph}) で当てはめた Cox モデルのハザード比のフォレストプロットのためのプロットデータです。survminer の `ggforest` と同じです。係数ごとに 1 行で、そのハザード比、信頼限界、p 値があります。因子の場合は、その参照水準の行もあります (ハザード比 1、限界なし)。また、水準ごとの行数 (使った行のうち) もあります。R の関数ではありません。ggforest はこれらの値を描画しますが、返しはしません。\n\nレイヤー `rows`: `term`、`level` (数値の共変量では `\"\"`)、`coef` (係数の名前。参照では `\"\"`)、`n`、`estimate` (ハザード比)、`lower`、`upper`、`pValue`、`reference`。"
+    "hash": "8f285ee78aa5",
+    "en": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph}), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.\n\n *",
+    "ja": "式 ({@link coxph}) で当てはめた Cox モデルのハザード比のフォレストプロットのためのプロットデータです。survminer の `ggforest` と同じです。係数ごとに 1 行で、そのハザード比、信頼限界、p 値があります。因子の場合は、その参照水準の行もあります (ハザード比 1、限界なし)。また、水準ごとの行数 (使った行のうち) もあります。R の関数ではありません。ggforest はこれらの値を描画しますが、返しはしません。\n\nレイヤー `rows`: `term`、`level` (数値の共変量では `\"\"`)、`coef` (係数の名前。参照では `\"\"`)、`n`、`estimate` (ハザード比)、`lower`、`upper`、`pValue`、`reference`。",
+    "stale": true
   },
   "coxphForestData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -669,10 +726,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cumincPlotData#@param fit": {
+    "hash": "4b3c379642b9",
+    "en": "The competing-risks cumulative incidence result whose group- and cause-specific curves are plotted.",
+    "ja": ""
+  },
   "cumincPlotData#summary": {
-    "hash": "747783eb12ac",
-    "en": "Plot data for cumulative incidence curves of competing risks from {@link cuminc}: one step function per group and\ncause (as `plot.cuminc` of cmprsk), with the pointwise standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),\n`cause`, `stratum`.",
-    "ja": "競合リスクの累積発生率曲線を描くための {@link cuminc} のデータです: 群と原因ごとに 1 つの階段関数を返し、点ごとの標準誤差を含みます (cmprsk の `plot.cuminc` と同様です)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `steps`: `x` (時刻)、`y` (推定値)、`se` (分散の平方根)、`group` (曲線名)、`cause`、`stratum`。"
+    "hash": "7deb3a9d3b58",
+    "en": "Plot data for cumulative incidence curves of competing risks from {@link cuminc}: one step function per group and\ncause (as `plot.cuminc` of cmprsk), with the pointwise standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),\n`cause`, `stratum`.\n\n *",
+    "ja": "競合リスクの累積発生率曲線を描くための {@link cuminc} のデータです: 群と原因ごとに 1 つの階段関数を返し、点ごとの標準誤差を含みます (cmprsk の `plot.cuminc` と同様です)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `steps`: `x` (時刻)、`y` (推定値)、`se` (分散の平方根)、`group` (曲線名)、`cause`、`stratum`。",
+    "stale": true
   },
   "cumincPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -704,10 +767,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "cusumPlotData#@param fit": {
+    "hash": "cc36d771e27d",
+    "en": "The CUSUM chart result containing the cumulative sums and decision boundaries.",
+    "ja": ""
+  },
   "cusumPlotData#summary": {
-    "hash": "73197a2f7310",
-    "en": "Plot data for a CUSUM chart from {@link cusum} (as qcc's plot of a cusum object): the upper and lower cumulative\nsums of each group in standard errors, with the decision boundaries ±h and the points beyond them.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `sums` (`x` the group's 1-based index, `y` the cumulative sum, `side` \"upper\" or \"lower\", `phase`\n\"calibration\" or \"new\", `violation` whether it crosses its boundary); `boundaries` (`y` = h and −h, `side`).",
-    "ja": "{@link cusum} から得た CUSUM 管理図のための描画用のデータです (qcc の cusum オブジェクトの plot と同じです)。各群の上側と下側の累積和を標準誤差の単位で、判定の境界 ±h と、それを超える点とともに示します。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `sums` (`x` は群の 1 始まりの番号、`y` は累積和、`side` は \"upper\" または \"lower\"、`phase` は \"calibration\" または \"new\"、`violation` は境界を越えているかどうか)、`boundaries` (`y` は h と −h、`side`)。"
+    "hash": "75545bad980c",
+    "en": "Plot data for a CUSUM chart from {@link cusum} (as qcc's plot of a cusum object): the upper and lower cumulative\nsums of each group in standard errors, with the decision boundaries ±h and the points beyond them.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `sums` (`x` the group's 1-based index, `y` the cumulative sum, `side` \"upper\" or \"lower\", `phase`\n\"calibration\" or \"new\", `violation` whether it crosses its boundary); `boundaries` (`y` = h and −h, `side`).\n\n *",
+    "ja": "{@link cusum} から得た CUSUM 管理図のための描画用のデータです (qcc の cusum オブジェクトの plot と同じです)。各群の上側と下側の累積和を標準誤差の単位で、判定の境界 ±h と、それを超える点とともに示します。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `sums` (`x` は群の 1 始まりの番号、`y` は累積和、`side` は \"upper\" または \"lower\"、`phase` は \"calibration\" または \"new\"、`violation` は境界を越えているかどうか)、`boundaries` (`y` は h と −h、`side`)。",
+    "stale": true
   },
   "cusumPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -774,10 +843,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "dendrogramData#@param fit": {
+    "hash": "9c8d6d0c3c94",
+    "en": "The hierarchical clustering result represented by the dendrogram.",
+    "ja": ""
+  },
+  "dendrogramData#@param options": {
+    "hash": "59bb34ee04b2",
+    "en": "The fraction of the height range by which each leaf hangs below its merge.",
+    "ja": ""
+  },
   "dendrogramData#summary": {
-    "hash": "2bea48e2920d",
-    "en": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust}): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).",
-    "ja": "階層的クラスタリング ({@link hclust}) の樹形図のデータです: 葉はクラスタリング順に x = 1, ..., n に配置し、各結合はその高さに、結合する 2 つのクラスタの中央に配置します。R の `plot.hclust` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `segments` (`x1`、`y1`、`x2`、`y2`: 樹形図の垂直線と水平線、`merge`: 結合の行番号、1 始まり)、`leaves` (`x`、`y`: 葉の線の端点、`label`、`index`: 観測値、1 始まり)、`nodes` (`x`、`y`、`merge`)。"
+    "hash": "c7cec8405f53",
+    "en": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust}): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).\n\n *",
+    "ja": "階層的クラスタリング ({@link hclust}) の樹形図のデータです: 葉はクラスタリング順に x = 1, ..., n に配置し、各結合はその高さに、結合する 2 つのクラスタの中央に配置します。R の `plot.hclust` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `segments` (`x1`、`y1`、`x2`、`y2`: 樹形図の垂直線と水平線、`merge`: 結合の行番号、1 始まり)、`leaves` (`x`、`y`: 葉の線の端点、`label`、`index`: 観測値、1 始まり)、`nodes` (`x`、`y`、`merge`)。",
+    "stale": true
   },
   "dendrogramData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -819,10 +899,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "densityPlotData#@param options": {
+    "hash": "a4f34d14c7e2",
+    "en": "The kernel density estimation settings, including bandwidth, kernel, and evaluation range.",
+    "ja": ""
+  },
+  "densityPlotData#@param x": {
+    "hash": "6eecc5d37b8e",
+    "en": "The sample for which to estimate the kernel density.",
+    "ja": ""
+  },
   "densityPlotData#summary": {
-    "hash": "7eae53d387e5",
-    "en": "Plot data for a kernel density curve from {@link density}, with a rug of the data.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x`, `y`); `rug` (`x`: the finite values). `meta.bw` and `meta.n` as R's plot title shows them.",
-    "ja": "{@link density} によるカーネル密度曲線と、データのラグを描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `curve` (`x`、`y`)、`rug` (`x`: 有限値)。`meta.bw` と `meta.n` は R のプロットタイトルと同じ情報です。"
+    "hash": "69dcc6aa713a",
+    "en": "Plot data for a kernel density curve from {@link density}, with a rug of the data.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x`, `y`); `rug` (`x`: the finite values). `meta.bw` and `meta.n` as R's plot title shows them.\n\n *",
+    "ja": "{@link density} によるカーネル密度曲線と、データのラグを描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `curve` (`x`、`y`)、`rug` (`x`: 有限値)。`meta.bw` と `meta.n` は R のプロットタイトルと同じ情報です。",
+    "stale": true
   },
   "densityPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -879,10 +970,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "ecdfPlotData#@param x": {
+    "hash": "ea68c8378ad9",
+    "en": "The sample whose empirical distribution function is plotted.",
+    "ja": ""
+  },
   "ecdfPlotData#summary": {
-    "hash": "e63a372957b8",
-    "en": "Plot data for the empirical distribution function of a sample (as R's `plot(ecdf(x))`): the steps at the distinct\nvalues (draw them as steps after each point), each with the fraction of values at or below it.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x`, `y`. Missing values are left out.",
-    "ja": "標本の経験分布関数を描くためのデータです (R の `plot(ecdf(x))` と同様)。異なる値ごとに階段を作り (各点の後で階段状に描画)、その値以下の観測値の割合を示します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `steps`: `x`、`y`。欠測値は除外します。"
+    "hash": "b48837593231",
+    "en": "Plot data for the empirical distribution function of a sample (as R's `plot(ecdf(x))`): the steps at the distinct\nvalues (draw them as steps after each point), each with the fraction of values at or below it.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x`, `y`. Missing values are left out.\n\n *",
+    "ja": "標本の経験分布関数を描くためのデータです (R の `plot(ecdf(x))` と同様)。異なる値ごとに階段を作り (各点の後で階段状に描画)、その値以下の観測値の割合を示します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `steps`: `x`、`y`。欠測値は除外します。",
+    "stale": true
   },
   "ecdfPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -914,10 +1011,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "emmPlotData#@param grid": {
+    "hash": "110dc324fb30",
+    "en": "The estimated marginal means grid to represent.",
+    "ja": ""
+  },
+  "emmPlotData#@param options": {
+    "hash": "a99c75c21221",
+    "en": "The confidence intervals, response-scale back-transformation, and optional comparison arrows.",
+    "ja": ""
+  },
   "emmPlotData#summary": {
-    "hash": "2eb33c6a06f9",
-    "en": "Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one\nrow per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the\nmean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`. With\n`type: \"response\"` the means and limits are back-transformed and `SE` stays on the linear-predictor scale, as R's.\n\nWith `comparisons: true` (R's `comparisons = TRUE`) each row also has `lcmpl` and `rcmpl`, the ends of the mean's\ncomparison arrows (NaN for the left arrow of the lowest mean and the right arrow of the highest, and of the means\ntied with them): two means differ significantly in the pairwise comparisons (`comparisonAdjust`, `alpha`) when\ntheir arrows do not overlap, as far as arrows can show it. The arrows are computed within each `by` group on the\nlinear-predictor scale (their ends back-transformed with `type: \"response\"`) by R's rule, found from its outputs\n(emmeans documents only the aim): a weighted least-squares fit of R_i + L_j = e_ij, the\nmargins of error of the comparisons, that pulls both arrows of each mean towards half its smallest margin, with\nthe arrows that would pass the lowest or highest mean set to the end of the range widened by 2%. Comparisons the\narrows contradict are listed in `meta.warnings` (R's warnings); a negative arrow is an error, as in R.\nEquivalent to `emmeans::plot.emmGrid()` in R.",
-    "ja": "信頼区間つきの推定周辺平均のプロットデータです。R の `plot(emm, plotit = FALSE)` と同じく、平均ごとに 1 行あり、変数、`the.emmean`、`SE`、`df`、`lower.CL`、`upper.CL`、`pri.fac` (平均の主要な変数のラベル) を含みます。点を水平な区間の棒で描くには、`pri.fac` ごとに軸の 1 行を使います。`type: \"response\"` では、平均と限界は逆変換され、`SE` は R と同じく線形予測子の尺度のままです。\n\n`comparisons: true` (R の `comparisons = TRUE`) では、各行に `lcmpl` と `rcmpl` も加わります。平均の比較の矢印の先端です (最も低い平均の左の矢印と最も高い平均の右の矢印、およびそれらと同点の平均の矢印は NaN)。2 つの平均は、矢印で示せる範囲で、矢印が重ならないときにペアごとの比較 (`comparisonAdjust`、`alpha`) で有意に異なります。矢印は `by` の群ごとに線形予測子の尺度で計算し (`type: \"response\"` では先端を逆変換します)、R の出力から特定した R の規則に従います (emmeans が文書にしているのは目的だけです): 比較の誤差の幅 e_ij に対する R_i + L_j = e_ij の重み付き最小二乗の当てはめで、各平均の 2 本の矢印を、その平均の最小の誤差の幅の半分へ引き寄せます。最も低い平均または最も高い平均を越える矢印は、範囲を 2% 広げた端にします。矢印が比較と食い違うものは `meta.warnings` に挙げます (R の警告)。負の矢印は、R と同じくエラーです。R の `emmeans::plot.emmGrid()` と同等です。"
+    "hash": "3e2833fad7b2",
+    "en": "Plot data for estimated marginal means with their confidence intervals, as R's `plot(emm, plotit = FALSE)`: one\nrow per mean with the variables, `the.emmean`, `SE`, `df`, `lower.CL`, `upper.CL` and `pri.fac` (the label of the\nmean's primary variables). Draw the points with horizontal interval bars, one row of the axis per `pri.fac`. With\n`type: \"response\"` the means and limits are back-transformed and `SE` stays on the linear-predictor scale, as R's.\n\nWith `comparisons: true` (R's `comparisons = TRUE`) each row also has `lcmpl` and `rcmpl`, the ends of the mean's\ncomparison arrows (NaN for the left arrow of the lowest mean and the right arrow of the highest, and of the means\ntied with them): two means differ significantly in the pairwise comparisons (`comparisonAdjust`, `alpha`) when\ntheir arrows do not overlap, as far as arrows can show it. The arrows are computed within each `by` group on the\nlinear-predictor scale (their ends back-transformed with `type: \"response\"`) by R's rule, found from its outputs\n(emmeans documents only the aim): a weighted least-squares fit of R_i + L_j = e_ij, the\nmargins of error of the comparisons, that pulls both arrows of each mean towards half its smallest margin, with\nthe arrows that would pass the lowest or highest mean set to the end of the range widened by 2%. Comparisons the\narrows contradict are listed in `meta.warnings` (R's warnings); a negative arrow is an error, as in R.\nEquivalent to `emmeans::plot.emmGrid()` in R.\n\n *",
+    "ja": "信頼区間つきの推定周辺平均のプロットデータです。R の `plot(emm, plotit = FALSE)` と同じく、平均ごとに 1 行あり、変数、`the.emmean`、`SE`、`df`、`lower.CL`、`upper.CL`、`pri.fac` (平均の主要な変数のラベル) を含みます。点を水平な区間の棒で描くには、`pri.fac` ごとに軸の 1 行を使います。`type: \"response\"` では、平均と限界は逆変換され、`SE` は R と同じく線形予測子の尺度のままです。\n\n`comparisons: true` (R の `comparisons = TRUE`) では、各行に `lcmpl` と `rcmpl` も加わります。平均の比較の矢印の先端です (最も低い平均の左の矢印と最も高い平均の右の矢印、およびそれらと同点の平均の矢印は NaN)。2 つの平均は、矢印で示せる範囲で、矢印が重ならないときにペアごとの比較 (`comparisonAdjust`、`alpha`) で有意に異なります。矢印は `by` の群ごとに線形予測子の尺度で計算し (`type: \"response\"` では先端を逆変換します)、R の出力から特定した R の規則に従います (emmeans が文書にしているのは目的だけです): 比較の誤差の幅 e_ij に対する R_i + L_j = e_ij の重み付き最小二乗の当てはめで、各平均の 2 本の矢印を、その平均の最小の誤差の幅の半分へ引き寄せます。最も低い平均または最も高い平均を越える矢印は、範囲を 2% 広げた端にします。矢印が比較と食い違うものは `meta.warnings` に挙げます (R の警告)。負の矢印は、R と同じくエラーです。R の `emmeans::plot.emmGrid()` と同等です。",
+    "stale": true
   },
   "emmPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1014,10 +1122,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "ewmaPlotData#@param fit": {
+    "hash": "5b11bf04a6bf",
+    "en": "The EWMA chart result containing the group statistics, smoothed values, and control limits.",
+    "ja": ""
+  },
   "ewmaPlotData#summary": {
-    "hash": "e7a9a6821c49",
-    "en": "Plot data for an EWMA chart from {@link ewma} (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).",
-    "ja": "{@link ewma} から得た EWMA 管理図のための描画用のデータです (qcc の ewma オブジェクトの plot と同じです)。群の統計量、各点での管理限界つきの指数重み付き移動平均、中心線、そして管理限界の外にある平滑化された値を含みます。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x`、`y` は群の統計量、`phase`)、`smooth` (`x`、`y` は平滑化された値、`lcl`、`ucl`、`violation`)、`center` (`y`)。"
+    "hash": "d26538757848",
+    "en": "Plot data for an EWMA chart from {@link ewma} (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).\n\n *",
+    "ja": "{@link ewma} から得た EWMA 管理図のための描画用のデータです (qcc の ewma オブジェクトの plot と同じです)。群の統計量、各点での管理限界つきの指数重み付き移動平均、中心線、そして管理限界の外にある平滑化された値を含みます。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x`、`y` は群の統計量、`phase`)、`smooth` (`x`、`y` は平滑化された値、`lcl`、`ucl`、`violation`)、`center` (`y`)。",
+    "stale": true
   },
   "ewmaPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1084,10 +1198,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "forecastPlotData#@param fc": {
+    "hash": "8945869b336d",
+    "en": "The forecast result, including point forecasts and prediction intervals.",
+    "ja": ""
+  },
+  "forecastPlotData#@param history": {
+    "hash": "5e4763687e30",
+    "en": "The observed time series used to produce the forecast.",
+    "ja": ""
+  },
+  "forecastPlotData#@param options": {
+    "hash": "d9da81d4a9e7",
+    "en": "The time of the first observation and the number of observations per time unit.",
+    "ja": ""
+  },
   "forecastPlotData#summary": {
-    "hash": "3a9a6627c1e6",
-    "en": "Plot data for a forecast fan, as forecast's `plot.forecast`: the observed series, the point forecasts and their\nprediction intervals (one band per level, widest first), from a forecast of rStats.js ({@link forecast},\n{@link forecastArima}, {@link forecastEts}, ...).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `history` (`x` = time, `y`); `mean` (`x`, `y`); `intervals` (`x`, `level`, `lower`, `upper`).",
-    "ja": "forecast の `plot.forecast` と同様の予測ファンチャートを描くためのデータです: 観測系列、点予測、および予測区間 (水準ごとに 1 つの帯。幅の広いものから順) を、rStats.js の予測結果 ({@link forecast}、{@link forecastArima}、{@link forecastEts}、...) から返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `history` (`x` = 時刻、`y`)、`mean` (`x`、`y`)、`intervals` (`x`、`level`、`lower`、`upper`)。"
+    "hash": "b861dce9adea",
+    "en": "Plot data for a forecast fan, as forecast's `plot.forecast`: the observed series, the point forecasts and their\nprediction intervals (one band per level, widest first), from a forecast of rStats.js ({@link forecast},\n{@link forecastArima}, {@link forecastEts}, ...).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `history` (`x` = time, `y`); `mean` (`x`, `y`); `intervals` (`x`, `level`, `lower`, `upper`).\n\n *",
+    "ja": "forecast の `plot.forecast` と同様の予測ファンチャートを描くためのデータです: 観測系列、点予測、および予測区間 (水準ごとに 1 つの帯。幅の広いものから順) を、rStats.js の予測結果 ({@link forecast}、{@link forecastArima}、{@link forecastEts}、...) から返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `history` (`x` = 時刻、`y`)、`mean` (`x`、`y`)、`intervals` (`x`、`level`、`lower`、`upper`)。",
+    "stale": true
   },
   "forecastPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1129,15 +1259,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "forestPlotData#@param fit": {
+    "hash": "100e32fc52fc",
+    "en": "The meta-analysis or intercept-only meta-regression fit to represent in the forest plot.",
+    "ja": ""
+  },
+  "forestPlotData#@param options": {
+    "hash": "716a3ba82753",
+    "en": "Study labels, study-interval level, estimate transformation, and which pooled estimates or prediction interval to show.",
+    "ja": ""
+  },
   "forestPlotData#@throws": {
     "hash": "51a87aa9bdc3",
     "en": "RangeError for a meta-regression (rma with moderators) or a label count that differs from the studies.",
     "ja": "メタ回帰 (モデレーターを持つ rma) の場合、またはラベル数が研究数と異なる場合は RangeError です。"
   },
   "forestPlotData#summary": {
-    "hash": "36cd54ef432a",
-    "en": "Plot data for a forest plot of a meta-analysis from {@link metagen} (and the other meta functions that return a\n{@link MetaResult}) or of an intercept-only {@link rma} fit: one row per study (from the top: `y` = k, k - 1, ...,\n1), then the pooled estimates below 0.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`label`, `y`, `estimate`, `lower`, `upper`, `se`, `weight` in percent: the random effects\nweights when the random effects estimate is shown, else the common effect ones; for rma 1 / (vi + tau2));\n`pooled` (`label`, `y`, `estimate`, `lower`, `upper`, `type`: \"common\", \"random\", \"prediction\"); `diamonds`\n(closed polygons `x`, `y`, `group`, one per pooled estimate). `meta` carries tau2, I2, Q and its p-value.",
-    "ja": "{@link metagen} (および {@link MetaResult} を返す他の meta 関数) によるメタ分析、または切片のみの {@link rma} の当てはめ結果について、forest plot を描くためのデータです。研究ごとに 1 行 (上から `y` = k, k - 1, ... , 1) を返し、その下の 0 未満に統合推定値を配置します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `studies` (`label`、`y`、`estimate`、`lower`、`upper`、`se`、`weight` はパーセント表示。変量効果の推定値を表示する場合は変量効果の重み、それ以外は共通効果の重み。rma では 1 / (vi + tau2))、`pooled` (`label`、`y`、`estimate`、`lower`、`upper`、`type`: \"common\"、\"random\"、\"prediction\")、`diamonds` (閉じた多角形 `x`、`y`、`group`。統合推定値ごとに 1 つ)。`meta` には tau2、I2、Q とその p 値が含まれます。"
+    "hash": "608ed80db974",
+    "en": "Plot data for a forest plot of a meta-analysis from {@link metagen} (and the other meta functions that return a\n{@link MetaResult}) or of an intercept-only {@link rma} fit: one row per study (from the top: `y` = k, k - 1, ...,\n1), then the pooled estimates below 0.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`label`, `y`, `estimate`, `lower`, `upper`, `se`, `weight` in percent: the random effects\nweights when the random effects estimate is shown, else the common effect ones; for rma 1 / (vi + tau2));\n`pooled` (`label`, `y`, `estimate`, `lower`, `upper`, `type`: \"common\", \"random\", \"prediction\"); `diamonds`\n(closed polygons `x`, `y`, `group`, one per pooled estimate). `meta` carries tau2, I2, Q and its p-value.\n\n *",
+    "ja": "{@link metagen} (および {@link MetaResult} を返す他の meta 関数) によるメタ分析、または切片のみの {@link rma} の当てはめ結果について、forest plot を描くためのデータです。研究ごとに 1 行 (上から `y` = k, k - 1, ... , 1) を返し、その下の 0 未満に統合推定値を配置します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `studies` (`label`、`y`、`estimate`、`lower`、`upper`、`se`、`weight` はパーセント表示。変量効果の推定値を表示する場合は変量効果の重み、それ以外は共通効果の重み。rma では 1 / (vi + tau2))、`pooled` (`label`、`y`、`estimate`、`lower`、`upper`、`type`: \"common\"、\"random\"、\"prediction\")、`diamonds` (閉じた多角形 `x`、`y`、`group`。統合推定値ごとに 1 つ)。`meta` には tau2、I2、Q とその p 値が含まれます。",
+    "stale": true
   },
   "forestPlotData.layers#summary": {
     "hash": "0a00ae08db13",
@@ -1169,10 +1310,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "funnelPlotData#@param fit": {
+    "hash": "7069c49fef08",
+    "en": "The meta-analysis result or fitted meta-analysis model whose study estimates and standard errors are plotted.",
+    "ja": ""
+  },
+  "funnelPlotData#@param options": {
+    "hash": "24171955f54d",
+    "en": "The pseudo-region level and reference, and optional contour levels and centre.",
+    "ja": ""
+  },
   "funnelPlotData#summary": {
-    "hash": "892e5d60f158",
-    "en": "Plot data for a funnel plot from a {@link MetaResult} or an {@link rma} fit: the studies' estimates against their\nstandard errors (plot the y axis reversed, 0 at the top), the reference line and the pseudo confidence region\nreference +- z se for se from 0 to the largest standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x` = estimate, `y` = standard error); `region` (`y`, `xmin`, `xmax`); `reference` (two points\nof the vertical line); `contours` (`level`, `y`, `xmin`, `xmax`).",
-    "ja": "{@link MetaResult} または {@link rma} の当てはめ結果から funnel plot を描くためのデータです: 研究ごとの推定値を標準誤差に対して示し (y 軸は反転し、上端を 0 にします)、基準線と擬似信頼領域 reference +- z se (se は 0 から最大標準誤差まで) を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `studies` (`x` = 推定値、`y` = 標準誤差)、`region` (`y`、`xmin`、`xmax`)、`reference` (垂直線の 2 点)、`contours` (`level`、`y`、`xmin`、`xmax`)。"
+    "hash": "3384cc402480",
+    "en": "Plot data for a funnel plot from a {@link MetaResult} or an {@link rma} fit: the studies' estimates against their\nstandard errors (plot the y axis reversed, 0 at the top), the reference line and the pseudo confidence region\nreference +- z se for se from 0 to the largest standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x` = estimate, `y` = standard error); `region` (`y`, `xmin`, `xmax`); `reference` (two points\nof the vertical line); `contours` (`level`, `y`, `xmin`, `xmax`).\n\n *",
+    "ja": "{@link MetaResult} または {@link rma} の当てはめ結果から funnel plot を描くためのデータです: 研究ごとの推定値を標準誤差に対して示し (y 軸は反転し、上端を 0 にします)、基準線と擬似信頼領域 reference +- z se (se は 0 から最大標準誤差まで) を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `studies` (`x` = 推定値、`y` = 標準誤差)、`region` (`y`、`xmin`、`xmax`)、`reference` (垂直線の 2 点)、`contours` (`level`、`y`、`xmin`、`xmax`)。",
+    "stale": true
   },
   "funnelPlotData.layers#summary": {
     "hash": "0a00ae08db13",
@@ -1224,10 +1376,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "histPlotData#@param options": {
+    "hash": "3168bfb181fd",
+    "en": "The histogram breakpoints and the treatment of observations on interval boundaries.",
+    "ja": ""
+  },
+  "histPlotData#@param x": {
+    "hash": "70b422139aa7",
+    "en": "The sample or histogram result whose bars are plotted.",
+    "ja": ""
+  },
   "histPlotData#summary": {
-    "hash": "6c231b6378f5",
-    "en": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.",
-    "ja": "ヒストグラムのデータです: 標本、hist のオプションを指定した標本、または {@link hist} の結果から得られる棒を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `bars`: `x0`、`x1` (区間の両端)、`mid`、`count`、`density`。"
+    "hash": "a84ed77d39e8",
+    "en": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.\n\n *",
+    "ja": "ヒストグラムのデータです: 標本、hist のオプションを指定した標本、または {@link hist} の結果から得られる棒を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `bars`: `x0`、`x1` (区間の両端)、`mid`、`count`、`density`。",
+    "stale": true
   },
   "histPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1254,10 +1417,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "labbePlotData#@param fit": {
+    "hash": "3e1f00024348",
+    "en": "The Mantel-Haenszel or Peto meta-analysis fit whose two-group outcomes are plotted.",
+    "ja": ""
+  },
+  "labbePlotData#@param options": {
+    "hash": "54b0b3412347",
+    "en": "Which group is placed on each axis and the range of point sizes.",
+    "ja": ""
+  },
   "labbePlotData#summary": {
-    "hash": "56960b2ff51e",
-    "en": "Plot data for a L'Abbé plot of an {@link rmaMh} or {@link rmaPeto} fit: the arm-level outcomes of the two groups\nagainst each other (log odds for OR and PETO, log risks for RR, risks for RD, log rates for IRR, rates for IRD),\nwith the cells corrected as for the fit's study estimates (its first add and to), group 2 on the x axis. The point\nsizes are the inverse standard errors of the study estimates rescaled linearly to plim. The values of\n`metafor::labbe()` (its returned x, y, cex, ids and slab); the lines are the identity and the pooled effect\n(y = x + estimate).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of\nthe points).",
-    "ja": "{@link rmaMh} または {@link rmaPeto} の当てはめの L'Abbé プロットの描画用のデータです。2 群のアウトカムを互いに対してとります (OR と PETO は対数オッズ、RR は対数リスク、RD はリスク、IRR は対数率、IRD は率)。当てはめの研究の推定値と同じ (その最初の add と to) で補正したセルを用います。群 2 は x 軸です。点の大きさは、研究の推定値の逆標準誤差を plim に線形に再尺度化したものです。`metafor::labbe()` の値 (返される x、y、cex、ids、slab) です。線は恒等線と統合効果 (y = x + 推定値) です。R の関数ではありません。R の図はこれらの値を返さずに描きます。レイヤー: `studies` (`x`、`y`、`size`、`id`、`label`)、`identity` と `pooled` (それぞれ 2 点、点の範囲にわたる)。"
+    "hash": "52d4598a989c",
+    "en": "Plot data for a L'Abbé plot of an {@link rmaMh} or {@link rmaPeto} fit: the arm-level outcomes of the two groups\nagainst each other (log odds for OR and PETO, log risks for RR, risks for RD, log rates for IRR, rates for IRD),\nwith the cells corrected as for the fit's study estimates (its first add and to), group 2 on the x axis. The point\nsizes are the inverse standard errors of the study estimates rescaled linearly to plim. The values of\n`metafor::labbe()` (its returned x, y, cex, ids and slab); the lines are the identity and the pooled effect\n(y = x + estimate).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of\nthe points).\n\n *",
+    "ja": "{@link rmaMh} または {@link rmaPeto} の当てはめの L'Abbé プロットの描画用のデータです。2 群のアウトカムを互いに対してとります (OR と PETO は対数オッズ、RR は対数リスク、RD はリスク、IRR は対数率、IRD は率)。当てはめの研究の推定値と同じ (その最初の add と to) で補正したセルを用います。群 2 は x 軸です。点の大きさは、研究の推定値の逆標準誤差を plim に線形に再尺度化したものです。`metafor::labbe()` の値 (返される x、y、cex、ids、slab) です。線は恒等線と統合効果 (y = x + 推定値) です。R の関数ではありません。R の図はこれらの値を返さずに描きます。レイヤー: `studies` (`x`、`y`、`size`、`id`、`label`)、`identity` と `pooled` (それぞれ 2 点、点の範囲にわたる)。",
+    "stale": true
   },
   "labbePlotData.layers#summary": {
     "hash": "0a00ae08db13",
@@ -1309,10 +1483,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "lmDiagnosticsData#@param fit": {
+    "hash": "a7621e1d3f7e",
+    "en": "The fitted linear model whose diagnostic plots are represented.",
+    "ja": ""
+  },
+  "lmDiagnosticsData#@param options": {
+    "hash": "48ddf44c405c",
+    "en": "The number of extreme points to label, Cook's distance contours, and the span of the smooths.",
+    "ja": ""
+  },
   "lmDiagnosticsData#summary": {
-    "hash": "9a960d8caf8d",
-    "en": "Plot data for the four default diagnostic plots of a linear model ({@link lm}), as R's `plot.lm` (`which = c(1, 2,\n3, 5)`), for the rows of non-zero weight (the residuals weighted as in R).\nNot an R function. R's plots draw these values without returning them.\n\nLayers (`index` is the row of the fit, `extreme` flags the `idN` most extreme points as R labels them):\n`residualsFitted` (`x` = fitted, `y` = residual) and its `residualsFittedSmooth`; `qq` (`x` = theoretical\nquantile, `y` = standardized residual); `scaleLocation` (`x` = fitted, `y` = sqrt |standardized residual|) and\n`scaleLocationSmooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverageSmooth`;\n`cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of\nleverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).",
-    "ja": "線形モデル ({@link lm}) の既定の 4 つの診断プロットを描くためのデータです。R の `plot.lm` (`which = c(1, 2,\n3, 5)`) と同様に、重みが 0 でない行を対象とします (残差の重み付けも R と同じです)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 (`index` は当てはめ結果の行、`extreme` は R と同様に `idN` 個の最も極端な点を示します): `residualsFitted` (`x` = 当てはめ値、`y` = 残差) とその `residualsFittedSmooth`、`qq` (`x` = 理論分位点、`y` = 標準化残差)、`scaleLocation` (`x` = 当てはめ値、`y` = sqrt |標準化残差|) と `scaleLocationSmooth`、`leverage` (`x` = てこ比、`y` = 標準化残差、`cooks`) と `leverageSmooth`、`cookContours` (`level`、`side` は +1 または -1、`x`、`y`: Cook の距離が各水準に等しい曲線)。てこ比が 1 の行は、標準化残差を必要とするパネルから除外します (R も警告を出して同様に処理します)。"
+    "hash": "60af16f927f5",
+    "en": "Plot data for the four default diagnostic plots of a linear model ({@link lm}), as R's `plot.lm` (`which = c(1, 2,\n3, 5)`), for the rows of non-zero weight (the residuals weighted as in R).\nNot an R function. R's plots draw these values without returning them.\n\nLayers (`index` is the row of the fit, `extreme` flags the `idN` most extreme points as R labels them):\n`residualsFitted` (`x` = fitted, `y` = residual) and its `residualsFittedSmooth`; `qq` (`x` = theoretical\nquantile, `y` = standardized residual); `scaleLocation` (`x` = fitted, `y` = sqrt |standardized residual|) and\n`scaleLocationSmooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverageSmooth`;\n`cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of\nleverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).\n\n *",
+    "ja": "線形モデル ({@link lm}) の既定の 4 つの診断プロットを描くためのデータです。R の `plot.lm` (`which = c(1, 2,\n3, 5)`) と同様に、重みが 0 でない行を対象とします (残差の重み付けも R と同じです)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 (`index` は当てはめ結果の行、`extreme` は R と同様に `idN` 個の最も極端な点を示します): `residualsFitted` (`x` = 当てはめ値、`y` = 残差) とその `residualsFittedSmooth`、`qq` (`x` = 理論分位点、`y` = 標準化残差)、`scaleLocation` (`x` = 当てはめ値、`y` = sqrt |標準化残差|) と `scaleLocationSmooth`、`leverage` (`x` = てこ比、`y` = 標準化残差、`cooks`) と `leverageSmooth`、`cookContours` (`level`、`side` は +1 または -1、`x`、`y`: Cook の距離が各水準に等しい曲線)。てこ比が 1 の行は、標準化残差を必要とするパネルから除外します (R も警告を出して同様に処理します)。",
+    "stale": true
   },
   "lmDiagnosticsData.layers#summary": {
     "hash": "6b3b104de7a2",
@@ -1379,10 +1564,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "netgraphData#@param fit": {
+    "hash": "6088e15254e9",
+    "en": "The network meta-analysis input or fit containing the treatments and direct comparisons.",
+    "ja": ""
+  },
   "netgraphData#summary": {
-    "hash": "74129ccb740a",
-    "en": "Plot data for the network graph of a network meta-analysis from {@link netmeta}: the treatments on a circle (in\nthe fit's order, starting at the top and going clockwise, netgraph's default circle layout) and one edge per pair of\ntreatments compared directly, with the number of studies that compare them (netgraph's default line width).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `nodes` (`label`, `x`, `y`); `edges` (`from`, `to`, `x1`, `y1`, `x2`, `y2`, `studies`).",
-    "ja": "{@link netmeta} によるネットワークメタ分析のネットワークグラフのデータです: 治療を円周上に配置し (当てはめ結果の順で、上から時計回り。netgraph の既定の円形レイアウト)、直接比較された治療のペアごとに 1 本の辺を作り、比較した研究数を含めます (netgraph の既定の線幅に対応します)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `nodes` (`label`、`x`、`y`)、`edges` (`from`、`to`、`x1`、`y1`、`x2`、`y2`、`studies`)。"
+    "hash": "a627e329715f",
+    "en": "Plot data for the network graph of a network meta-analysis from {@link netmeta}: the treatments on a circle (in\nthe fit's order, starting at the top and going clockwise, netgraph's default circle layout) and one edge per pair of\ntreatments compared directly, with the number of studies that compare them (netgraph's default line width).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `nodes` (`label`, `x`, `y`); `edges` (`from`, `to`, `x1`, `y1`, `x2`, `y2`, `studies`).\n\n *",
+    "ja": "{@link netmeta} によるネットワークメタ分析のネットワークグラフのデータです: 治療を円周上に配置し (当てはめ結果の順で、上から時計回り。netgraph の既定の円形レイアウト)、直接比較された治療のペアごとに 1 本の辺を作り、比較した研究数を含めます (netgraph の既定の線幅に対応します)。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `nodes` (`label`、`x`、`y`)、`edges` (`from`、`to`、`x1`、`y1`、`x2`、`y2`、`studies`)。",
+    "stale": true
   },
   "netgraphData.layers#summary": {
     "hash": "0a00ae08db13",
@@ -1474,10 +1665,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "predictionBandData#@param fit": {
+    "hash": "ed27bd0b8aff",
+    "en": "The fitted linear model used to calculate the fitted line and its intervals.",
+    "ja": ""
+  },
+  "predictionBandData#@param newdata": {
+    "hash": "459263ef18f0",
+    "en": "The new predictor values at which to calculate fitted values and intervals.",
+    "ja": ""
+  },
+  "predictionBandData#@param options": {
+    "hash": "1f2647bd0e69",
+    "en": "The confidence level for both the confidence and prediction intervals.",
+    "ja": ""
+  },
   "predictionBandData#summary": {
-    "hash": "ce37ec3e2951",
-    "en": "Plot data for the fitted line of a linear model with its confidence band (for the mean) and prediction band (for a\nnew observation), from {@link predict}, over the given new predictor values.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.",
-    "ja": "{@link predict} から、指定した新しい説明変数の値に対する線形モデルの当てはめ直線、平均の信頼帯、および新しい観測値の予測帯を描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `band`: `x` (最初の説明変数の値)、`fit`、`confLower`、`confUpper`、`predLower`、`predUpper`。"
+    "hash": "487e0dbd37c7",
+    "en": "Plot data for the fitted line of a linear model with its confidence band (for the mean) and prediction band (for a\nnew observation), from {@link predict}, over the given new predictor values.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.\n\n *",
+    "ja": "{@link predict} から、指定した新しい説明変数の値に対する線形モデルの当てはめ直線、平均の信頼帯、および新しい観測値の予測帯を描くためのデータです。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層 `band`: `x` (最初の説明変数の値)、`fit`、`confLower`、`confUpper`、`predLower`、`predUpper`。",
+    "stale": true
   },
   "predictionBandData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1504,10 +1711,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "qccPlotData#@param fit": {
+    "hash": "8de433631919",
+    "en": "The Shewhart control-chart result containing the group statistics, centre line, and control limits.",
+    "ja": ""
+  },
   "qccPlotData#summary": {
-    "hash": "e27af64542da",
-    "en": "Plot data for a Shewhart control chart from {@link qcc} (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).",
-    "ja": "{@link qcc} から得た Shewhart 管理図のための描画用のデータです (`plot.qcc` と同じです)。校正データと新しいデータの群の統計量、各群での中心線と管理限界 (群の大きさが等しくない場合は階段状)、管理限界の外にある点 (qcc の赤) と、違反の連なりに属する点 (qcc のオレンジ) を含みます。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x` はデータ、続いて newdata の群の 1 始まりの番号、`y` は統計量、`label` は群のラベルまたは番号、`phase` は \"calibration\" または \"new\"、`size` は群の大きさ、`status` は \"beyond limits\"、\"violating run\"、\"in control\" のいずれか)、`limits` (`x`、`center`、`lcl`、`ucl` を群ごとに: 群の位置を中心とした階段状に描いてください)。`meta.calibrationEnd` は最後の校正データの群の番号です (新しいデータが始まる縦線の位置です)。"
+    "hash": "f2c6b40df37d",
+    "en": "Plot data for a Shewhart control chart from {@link qcc} (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).\n\n *",
+    "ja": "{@link qcc} から得た Shewhart 管理図のための描画用のデータです (`plot.qcc` と同じです)。校正データと新しいデータの群の統計量、各群での中心線と管理限界 (群の大きさが等しくない場合は階段状)、管理限界の外にある点 (qcc の赤) と、違反の連なりに属する点 (qcc のオレンジ) を含みます。\nR の関数ではありません。R の図は、これらの値を返さずに描きます。\n\nレイヤー: `points` (`x` はデータ、続いて newdata の群の 1 始まりの番号、`y` は統計量、`label` は群のラベルまたは番号、`phase` は \"calibration\" または \"new\"、`size` は群の大きさ、`status` は \"beyond limits\"、\"violating run\"、\"in control\" のいずれか)、`limits` (`x`、`center`、`lcl`、`ucl` を群ごとに: 群の位置を中心とした階段状に描いてください)。`meta.calibrationEnd` は最後の校正データの群の番号です (新しいデータが始まる縦線の位置です)。",
+    "stale": true
   },
   "qccPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1579,10 +1792,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "qqPlotData#@param y": {
+    "hash": "6c52d57aaac9",
+    "en": "The sample whose values are plotted against normal theoretical quantiles.",
+    "ja": ""
+  },
   "qqPlotData#summary": {
-    "hash": "f6ce05800940",
-    "en": "Plot data for a normal Q-Q plot: the points (theoretical quantile, value) of {@link qqnorm} and the line of\n{@link qqline} through the quartiles, drawn across the range of the theoretical quantiles.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y`, `index`: the position in the data); `line` (two points). `meta.intercept` and\n`meta.slope` give the line. Missing values are left out.",
-    "ja": "正規 Q-Q プロットのデータです: {@link qqnorm} の点 (理論分位点、値) と、理論分位点の範囲にわたって描く {@link qqline} の四分位点を通る直線を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `points` (`x`、`y`、`index`: データ内の位置)、`line` (2 点)。`meta.intercept` と `meta.slope` は直線の切片と傾きです。欠測値は除外します。"
+    "hash": "c0941e81cae9",
+    "en": "Plot data for a normal Q-Q plot: the points (theoretical quantile, value) of {@link qqnorm} and the line of\n{@link qqline} through the quartiles, drawn across the range of the theoretical quantiles.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y`, `index`: the position in the data); `line` (two points). `meta.intercept` and\n`meta.slope` give the line. Missing values are left out.\n\n *",
+    "ja": "正規 Q-Q プロットのデータです: {@link qqnorm} の点 (理論分位点、値) と、理論分位点の範囲にわたって描く {@link qqline} の四分位点を通る直線を返します。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `points` (`x`、`y`、`index`: データ内の位置)、`line` (2 点)。`meta.intercept` と `meta.slope` は直線の切片と傾きです。欠測値は除外します。",
+    "stale": true
   },
   "qqPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1629,10 +1848,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "rocPlotData#@param fit": {
+    "hash": "d1ab38d35311",
+    "en": "The ROC analysis result containing the curve, diagonal, and best Youden-index point.",
+    "ja": ""
+  },
   "rocPlotData#summary": {
-    "hash": "ab92f2a536c4",
-    "en": "Plot data for an ROC curve from {@link roc}: the curve with false positive rate (1 - specificity) and sensitivity,\nordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index\n(sensitivity + specificity - 1; the first such point).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.\n`meta.auc` is the area under the curve.",
-    "ja": "{@link roc} から ROC 曲線を描くためのデータです: 偽陽性率 (1 - specificity) と感度の曲線を (0, 0) から (1, 1) へ線で描ける順序で返します。偶然対角線と、Youden 指数 (感度 + 特異度 - 1) が最大となる点 (同点では最初の点) も含みます。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `curve` (`x` = 1 - specificity、`y` = 感度、`specificity`、`threshold`)、`diagonal`、`best`。`meta.auc` は曲線下面積です。"
+    "hash": "0134312e7b61",
+    "en": "Plot data for an ROC curve from {@link roc}: the curve with false positive rate (1 - specificity) and sensitivity,\nordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index\n(sensitivity + specificity - 1; the first such point).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.\n`meta.auc` is the area under the curve.\n\n *",
+    "ja": "{@link roc} から ROC 曲線を描くためのデータです: 偽陽性率 (1 - specificity) と感度の曲線を (0, 0) から (1, 1) へ線で描ける順序で返します。偶然対角線と、Youden 指数 (感度 + 特異度 - 1) が最大となる点 (同点では最初の点) も含みます。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `curve` (`x` = 1 - specificity、`y` = 感度、`specificity`、`threshold`)、`diagonal`、`best`。`meta.auc` は曲線下面積です。",
+    "stale": true
   },
   "rocPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1684,10 +1909,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "survPlotData#@param fit": {
+    "hash": "e413e2cc1c1a",
+    "en": "The survival-curve fit to represent.",
+    "ja": ""
+  },
+  "survPlotData#@param options": {
+    "hash": "fbb217a51084",
+    "en": "The curve scale and the times to display in the risk table.",
+    "ja": ""
+  },
   "survPlotData#summary": {
-    "hash": "be70ec441e69",
-    "en": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit} or {@link survfitCoxph}: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`).",
-    "ja": "{@link survfit} または {@link survfitCoxph} から Kaplan-Meier (または他の) 生存曲線を描くためのデータです: 信頼帯付きの階段、打ち切りの印、リスク表を返します。各層は時刻 0 (または最初の時刻が負の場合はその時刻) に S = 1 から始まります。R の `plot.survfit` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `steps` (`x`、`y`、`ymin`、`ymax`、`group`)、`censor` (`x`、`y`、`group`、`n`: 打ち切り数)、`riskTable` (`x`、`group`、`nRisk`)。"
+    "hash": "c88a289142f0",
+    "en": "Plot data for Kaplan-Meier (or other) survival curves from {@link survfit} or {@link survfitCoxph}: the steps with\ntheir confidence band, the censoring marks and a risk table. Each stratum starts at time 0 (or its first time if\nthat is negative) with S = 1, as R's `plot.survfit`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);\n`riskTable` (`x`, `group`, `nRisk`).\n\n *",
+    "ja": "{@link survfit} または {@link survfitCoxph} から Kaplan-Meier (または他の) 生存曲線を描くためのデータです: 信頼帯付きの階段、打ち切りの印、リスク表を返します。各層は時刻 0 (または最初の時刻が負の場合はその時刻) に S = 1 から始まります。R の `plot.survfit` と同様です。\nR の関数ではありません。R のプロットはこれらの値を描画しますが、値を返しません。\n\n層: `steps` (`x`、`y`、`ymin`、`ymax`、`group`)、`censor` (`x`、`y`、`group`、`n`: 打ち切り数)、`riskTable` (`x`、`group`、`nRisk`)。",
+    "stale": true
   },
   "survPlotData.layers#summary": {
     "hash": "fa52cf89fb10",
@@ -1734,10 +1970,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "survTableData#@param fit": {
+    "hash": "3f890186ea72",
+    "en": "The survival-curve fit from which to calculate the risk and event tables.",
+    "ja": ""
+  },
+  "survTableData#@param options": {
+    "hash": "5d21af32520b",
+    "en": "The times at which to report the risk and event table.",
+    "ja": ""
+  },
   "survTableData#summary": {
-    "hash": "594305ea57fd",
-    "en": "The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the\nfit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events\nand censored in the interval since the time before (`nEvent`, `nCensor`, as summary.survfit's) and their running\ntotals (`cumEvent`, `cumCensor`, survminer's cumulative tables), the share of the stratum's start at risk, and the\nsurvival, its limits and the cumulative hazard at the time.\nNot an R function. survminer draws these tables without returning them.\n\nLayer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,\n`nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.",
-    "ja": "生存曲線の下に並べる表です (survminer のリスク表、累積イベント数、累積打ち切り数)。R の `summary(fit, times, extend = TRUE)` のように、当てはめから読み取ります。層と時刻ごとに、その時刻のリスク集合の人数、前の時刻からの区間のイベント数と打ち切り数 (`nEvent`、`nCensor`。summary.survfit と同じもの)、その累積和 (`cumEvent`、`cumCensor`。survminer の累積表)、層の開始時点でリスクにある人数に対する割合、そしてその時刻の生存率、その限界、累積ハザードです。R の関数ではありません。survminer はこれらの表を描画しますが、返しはしません。\n\nレイヤー `rows`: `x` (時刻)、`group`、`nRisk`、`pctRisk` (層の開始時の人数に対するパーセント)、`nEvent`、`nCensor`、`cumEvent`、`cumCensor`、`surv`、`lower`、`upper`、`cumhaz`。"
+    "hash": "fe29a8104ebb",
+    "en": "The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the\nfit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events\nand censored in the interval since the time before (`nEvent`, `nCensor`, as summary.survfit's) and their running\ntotals (`cumEvent`, `cumCensor`, survminer's cumulative tables), the share of the stratum's start at risk, and the\nsurvival, its limits and the cumulative hazard at the time.\nNot an R function. survminer draws these tables without returning them.\n\nLayer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,\n`nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.\n\n *",
+    "ja": "生存曲線の下に並べる表です (survminer のリスク表、累積イベント数、累積打ち切り数)。R の `summary(fit, times, extend = TRUE)` のように、当てはめから読み取ります。層と時刻ごとに、その時刻のリスク集合の人数、前の時刻からの区間のイベント数と打ち切り数 (`nEvent`、`nCensor`。summary.survfit と同じもの)、その累積和 (`cumEvent`、`cumCensor`。survminer の累積表)、層の開始時点でリスクにある人数に対する割合、そしてその時刻の生存率、その限界、累積ハザードです。R の関数ではありません。survminer はこれらの表を描画しますが、返しはしません。\n\nレイヤー `rows`: `x` (時刻)、`group`、`nRisk`、`pctRisk` (層の開始時の人数に対するパーセント)、`nEvent`、`nCensor`、`cumEvent`、`cumCensor`、`surv`、`lower`、`upper`、`cumhaz`。",
+    "stale": true
   },
   "survTableData.layers#summary": {
     "hash": "fa52cf89fb10",

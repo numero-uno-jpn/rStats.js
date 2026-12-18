@@ -23,17 +23,16 @@
             "tsType": "LmResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The fitted linear model whose diagnostic plots are represented.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -111,18 +110,17 @@
                 }
               }
             ],
+            "description": "The number of extreme points to label, Cook's distance contours, and the span of the smooths.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmResult, options?: LmDiagnosticsDataOptions): { layers: { residualsFitted: { x: number; y: number; index: number; extreme: boolean; }[]; residualsFittedSmooth: { x: number; y: number; }[]; qq: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocation: { x: number; y: number; index: number; extreme: boolean; }[]; scaleLocationSmooth: { x: number; y: number; }[]; leverage: { x: number; y: number; cooks: number; index: number; extreme: boolean; }[]; leverageSmooth: { x: number; y: number; }[]; cookContours: { level: number; side: number; x: number; y: number; }[]; }; meta: { titles: string[]; rank: number; }; }",
@@ -135,7 +133,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for the four default diagnostic plots of a linear model ({@link lm }), as R's `plot.lm` (`which = c(1, 2,\n3, 5)`), for the rows of non-zero weight (the residuals weighted as in R).\nNot an R function. R's plots draw these values without returning them.\n\nLayers (`index` is the row of the fit, `extreme` flags the `idN` most extreme points as R labels them):\n`residualsFitted` (`x` = fitted, `y` = residual) and its `residualsFittedSmooth`; `qq` (`x` = theoretical\nquantile, `y` = standardized residual); `scaleLocation` (`x` = fitted, `y` = sqrt |standardized residual|) and\n`scaleLocationSmooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverageSmooth`;\n`cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of\nleverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).",
+    "summary": "Plot data for the four default diagnostic plots of a linear model ({@link lm }), as R's `plot.lm` (`which = c(1, 2,\n3, 5)`), for the rows of non-zero weight (the residuals weighted as in R).\nNot an R function. R's plots draw these values without returning them.\n\nLayers (`index` is the row of the fit, `extreme` flags the `idN` most extreme points as R labels them):\n`residualsFitted` (`x` = fitted, `y` = residual) and its `residualsFittedSmooth`; `qq` (`x` = theoretical\nquantile, `y` = standardized residual); `scaleLocation` (`x` = fitted, `y` = sqrt |standardized residual|) and\n`scaleLocationSmooth`; `leverage` (`x` = leverage, `y` = standardized residual, `cooks`) and `leverageSmooth`;\n`cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of\nleverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).\n\n *",
     "details": [
       "Only rows of non-zero weight enter the diagnostics, and the residuals are weighted as in R's plot.lm.",
       "Each layer's index refers to the row of the fitted model, so flagged points can be traced back to the input data.",

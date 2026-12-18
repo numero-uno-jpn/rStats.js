@@ -35,17 +35,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The Mantel-Haenszel or Peto meta-analysis fit whose two-group outcomes are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -96,18 +95,17 @@
                 }
               }
             ],
+            "description": "Which group is placed on each axis and the range of point sizes.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RmaMhResult, options?: LabbePlotDataOptions): { layers: { studies: { x: number; y: number; size: number; id: number; label: string; }[]; identity: { x: number; y: number; }[]; pooled: { x: number; y: number; }[]; }; meta: { measure: \"PETO\" | import(\"../meta/rmaMh.js\").RmaMhMeasure; estimate: number; xLabel: string; yLabel: string; }; }",
@@ -120,7 +118,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a L'Abbé plot of an {@link rmaMh} or {@link rmaPeto} fit: the arm-level outcomes of the two groups\nagainst each other (log odds for OR and PETO, log risks for RR, risks for RD, log rates for IRR, rates for IRD),\nwith the cells corrected as for the fit's study estimates (its first add and to), group 2 on the x axis. The point\nsizes are the inverse standard errors of the study estimates rescaled linearly to plim. The values of\n`metafor::labbe()` (its returned x, y, cex, ids and slab); the lines are the identity and the pooled effect\n(y = x + estimate).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of\nthe points).",
+    "summary": "Plot data for a L'Abbé plot of an {@link rmaMh} or {@link rmaPeto} fit: the arm-level outcomes of the two groups\nagainst each other (log odds for OR and PETO, log risks for RR, risks for RD, log rates for IRR, rates for IRD),\nwith the cells corrected as for the fit's study estimates (its first add and to), group 2 on the x axis. The point\nsizes are the inverse standard errors of the study estimates rescaled linearly to plim. The values of\n`metafor::labbe()` (its returned x, y, cex, ids and slab); the lines are the identity and the pooled effect\n(y = x + estimate).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `size`, `id`, `label`); `identity` and `pooled` (two points each, across the range of\nthe points).\n\n *",
     "details": [
       "The arm-level outcomes use the cell corrections (the first add and to) of the study estimates in the fit, and group 2 is on the x axis by default.",
       "Point sizes are the inverse standard errors of the study estimates, rescaled linearly to the range given by plim (default [0.5, 3.5]).",

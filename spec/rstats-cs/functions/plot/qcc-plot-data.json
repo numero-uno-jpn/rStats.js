@@ -23,17 +23,16 @@
             "tsType": "QccResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The Shewhart control-chart result containing the group statistics, centre line, and control limits.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: QccResult): { layers: { points: { x: number; y: number; label: string; phase: string; size: number; status: string; }[]; limits: { x: number; center: number; lcl: number; ucl: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; nsigmas: null | number; confidenceLevel: null | number; stdDev: number | number[]; beyondLimits: number; violatingRuns: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a Shewhart control chart from {@link qcc } (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).",
+    "summary": "Plot data for a Shewhart control chart from {@link qcc } (as `plot.qcc`): the group statistics of the calibration\ndata and of the new data, the center line and the control limits at each group (steps for unequal group sizes), and\nthe points beyond the limits (qcc's red) and those of violating runs (qcc's orange).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the group's 1-based index over data then newdata, `y` the statistic, `label` the group's\nlabel or its index, `phase` \"calibration\" or \"new\", `size` the group size, `status` \"beyond limits\", \"violating\nrun\" or \"in control\"); `limits` (`x`, `center`, `lcl`, `ucl` per group: draw them as steps centred on the groups).\n`meta.calibrationEnd` is the index of the last calibration group (a vertical line where new data start).\n\n *",
     "details": [
       "The result contains a points layer for the calibration groups followed by the new-data groups, with x numbered 1-based across both.",
       "The limits layer gives center, lcl and ucl for each group, to be drawn as steps centred on the groups, so unequal group sizes yield varying limits.",

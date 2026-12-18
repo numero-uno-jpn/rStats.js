@@ -23,17 +23,16 @@
             "tsType": "RmaMhResult | RmaResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The fitted meta-analysis model whose study contributions and influence are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RmaMhResult | RmaResult): { layers: { studies: { x: number; y: number; id: number; label: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a Baujat plot of an {@link rmaMh}, {@link rmaPeto} or {@link rma} fit: each study's contribution to Q,\n(y_i - estimate)^2 / v_i, against its influence on the pooled estimate, (estimate - estimate without it)^2 /\nvar(estimate without it). For rma (Viechtbauer 2021): the squared Pearson residual (y_i - fitted_i)^2 / (v_i +\ntau^2) against (fitted_i - fitted_i without the study)^2 / its variance in the fit without the study (tau^2\nestimated again). The values `metafor::baujat()` returns (x, y, ids, slab).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `id`, `label`).",
+    "summary": "Plot data for a Baujat plot of an {@link rmaMh}, {@link rmaPeto} or {@link rma} fit: each study's contribution to Q,\n(y_i - estimate)^2 / v_i, against its influence on the pooled estimate, (estimate - estimate without it)^2 /\nvar(estimate without it). For rma (Viechtbauer 2021): the squared Pearson residual (y_i - fitted_i)^2 / (v_i +\ntau^2) against (fitted_i - fitted_i without the study)^2 / its variance in the fit without the study (tau^2\nestimated again). The values `metafor::baujat()` returns (x, y, ids, slab).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `studies` (`x`, `y`, `id`, `label`).\n\n *",
     "details": [
       "The fit must be a result of rmaMh, rmaPeto or rma. For rmaMh and rmaPeto, y is each study's contribution to Q, (y_i - estimate)^2 / v_i, and x is the squared change in the pooled estimate when the study is left out, scaled by the variance of the leave-one-out estimate.",
       "For rma results, y is the squared Pearson residual (y_i - fitted_i)^2 / (v_i + tau^2), and x compares fitted_i with the fitted value from the fit without study i, with tau^2 estimated again in that fit.",

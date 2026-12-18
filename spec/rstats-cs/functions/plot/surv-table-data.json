@@ -23,17 +23,16 @@
             "tsType": "SurvfitResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The survival-curve fit from which to calculate the risk and event tables.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -63,18 +62,17 @@
                 }
               }
             ],
+            "description": "The times at which to report the risk and event table.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: SurvfitResult, options?: SurvTableDataOptions): { layers: { rows: Record<string, number | string>[]; }; meta: { xLabel: string; groups: string[]; times: number[]; }; }",
@@ -87,7 +85,7 @@
     ]
   },
   "semantics": {
-    "summary": "The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the\nfit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events\nand censored in the interval since the time before (`nEvent`, `nCensor`, as summary.survfit's) and their running\ntotals (`cumEvent`, `cumCensor`, survminer's cumulative tables), the share of the stratum's start at risk, and the\nsurvival, its limits and the cumulative hazard at the time.\nNot an R function. survminer draws these tables without returning them.\n\nLayer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,\n`nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.",
+    "summary": "The tables under a survival plot (survminer's risk table, cumulative events and cumulative censored, read off the\nfit as R's `summary(fit, times, extend = TRUE)`): per stratum and time, the number at risk at the time, the events\nand censored in the interval since the time before (`nEvent`, `nCensor`, as summary.survfit's) and their running\ntotals (`cumEvent`, `cumCensor`, survminer's cumulative tables), the share of the stratum's start at risk, and the\nsurvival, its limits and the cumulative hazard at the time.\nNot an R function. survminer draws these tables without returning them.\n\nLayer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,\n`nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.\n\n *",
     "details": [
       "Each row gives one stratum at one time: the number at risk at that time, the events and censored in the interval since the previous time (nEvent, nCensor, as in summary.survfit), and their running totals (cumEvent, cumCensor).",
       "pctRisk is the number at risk as a percentage of the number at risk at the start of the same stratum.",

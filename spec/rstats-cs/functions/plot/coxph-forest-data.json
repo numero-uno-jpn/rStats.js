@@ -23,17 +23,16 @@
             "tsType": "CoxphFormulaResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The formula-based Cox proportional hazards fit whose hazard ratios and confidence limits are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: CoxphFormulaResult): { layers: { rows: Record<string, boolean | number | string>[]; }; meta: { xLabel: string; log: boolean; nevent: number; n: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph }), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.",
+    "summary": "Plot data for a forest plot of the hazard ratios of a Cox model from a formula ({@link coxph }), as survminer's\n`ggforest`: one row per coefficient with its hazard ratio, confidence limits and p-value, and for a factor a row for\nits reference level (hazard ratio 1, no limits), with the number of rows of each level (of the rows used).\nNot an R function. ggforest draws these values without returning them.\n\nLayer `rows`: `term`, `level` (`\"\"` for a numeric covariate), `coef` (the coefficient's name, `\"\"` for a reference),\n`n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.\n\n *",
     "details": [
       "The fit must be a Cox model created by coxph from a formula; a fit made from matrices or vectors is rejected.",
       "Each factor contributes a reference row with level as the reference level, estimate 1, and no confidence limits.",

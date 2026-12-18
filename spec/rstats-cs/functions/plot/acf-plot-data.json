@@ -23,17 +23,16 @@
             "tsType": "AcfResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The autocorrelation result to convert to plot data.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(a: AcfResult): { layers: { bars: { lag: number; acf: number; }[]; band: { lag: number; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; clim: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for an autocorrelation plot from {@link acf } (or {@link pacf }, {@link ccf }): the bars and the band\n+- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf` (white noise).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `bars` (`lag`, `acf`); `band` (`lag`, `lower`, `upper`, over the lags). `meta.clim` is the band's half-width.",
+    "summary": "Plot data for an autocorrelation plot from {@link acf } (or {@link pacf }, {@link ccf }): the bars and the band\n+- qnorm((1 + ci) / 2) / sqrt(n.used) of R's `plot.acf` (white noise).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `bars` (`lag`, `acf`); `band` (`lag`, `lower`, `upper`, over the lags). `meta.clim` is the band's half-width.\n\n *",
     "details": [
       "The input is an AcfResult from acf, pacf or ccf; the function only reshapes it into plot data and does not draw anything.",
       "The bars layer gives one entry per lag with its lag and acf value.",
