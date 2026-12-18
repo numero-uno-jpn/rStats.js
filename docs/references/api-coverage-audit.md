@@ -57,11 +57,11 @@ At the audited 1.46.0 snapshot:
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
 | `linked` | 84 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 814 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `needs-method-review` | 811 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
 | `not-statistical-method` | 25 | I/O, formatting or locale utility; use format/translation provenance rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 84 linked functions carry 170 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 814 pending functions are not claimed to lack literature.
+The 84 linked functions carry 170 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 811 pending functions are not claimed to lack literature.
 
 The normalized [references-index.json](./references-index.json) contains **233 unique records** (152 imported plus 81 rStats.js-specific), including 169 DOI identifiers, 37 PMID identifiers and 13 ISBN identifiers. It is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The index is intended for API lookup; the YAML remains the annotated source.
 
