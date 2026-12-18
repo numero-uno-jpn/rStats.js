@@ -486,3 +486,13 @@ A source review of `src/htest/rankTests.ts` refined Page's ordered aligned rank-
 Within each block, the observations are ranked across treatments; the treatment rank sums Rⱼ are weighted by the prespecified treatment order j, giving L = Σ j Rⱼ. With n blocks and k treatments, the implementation uses E₀(L) = n k(k + 1)²/4, Var₀(L) = n k²(k − 1)(k + 1)²/144, and z = (L − E₀(L) − 0.5)/√Var₀(L). The p-value uses a normal reference for increasing, decreasing, or two-sided alternatives. Treatment order is supplied by levels or sorted labels; missing responses are ranked after observed values within their block, and infinite values are rejected.
 
 The glossary now distinguishes an ordered trend test from an omnibus treatment-difference test and records the implemented statistic and alternative directions.
+
+
+## Williams and Shirley–Williams dose-trend tests
+
+A source review of `src/htest/williams.ts` refined the two dose-response procedures.
+
+- **Williams:** a parametric step-down multiple-comparison trend test for increasing/decreasing dose levels versus a zero-dose control, assuming normal data and a common variance. It obtains order-restricted means by the pool-adjacent-violators algorithm and computes each dose contrast against the control using the pooled SD. The first dose uses a one-sided Student t critical value; later doses use Williams's tabulated one-sided 5% critical values, interpolated in df and adjusted for the control/dose sample-size ratio. It returns critical values and reject decisions, not p-values; critical values require df ≥ 5 and support up to 10 doses.
+- **Shirley–Williams:** a nonparametric version that re-ranks the control and the first i doses separately for each dose comparison, then compares the control mean rank with an extreme weighted mean rank among those doses. The look-up method uses infinite-df Williams critical values and returns no p-values. The bootstrap method permutes all observations and returns p-values; it is two-sided only, and the default two-sided alternative selects it. The first-dose p-value uses a two-sided normal reference, while later p-values are permutation exceedance proportions.
+
+The glossary now distinguishes the parametric normal/common-variance procedure from the nonparametric re-ranking procedure and records the important method/alternative constraints.
