@@ -23,17 +23,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The sample whose empirical distribution function is plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample): { layers: { steps: { x: number; y: number; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for the empirical distribution function of a sample (as R's `plot(ecdf(x))`): the steps at the distinct\nvalues (draw them as steps after each point), each with the fraction of values at or below it.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x`, `y`. Missing values are left out.",
+    "summary": "Plot data for the empirical distribution function of a sample (as R's `plot(ecdf(x))`): the steps at the distinct\nvalues (draw them as steps after each point), each with the fraction of values at or below it.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x`, `y`. Missing values are left out.\n\n *",
     "details": [
       "Missing values are removed from x before the steps are computed, so the fractions use only the non-missing values.",
       "There is one step per distinct value, in ascending order of x. Each y is the fraction of non-missing values less than or equal to that x.",

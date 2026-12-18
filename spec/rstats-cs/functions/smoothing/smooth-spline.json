@@ -23,17 +23,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor values for the smoothing spline.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Response values corresponding to `x`.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -463,18 +461,17 @@
                 }
               }
             ],
+            "description": "Weights, smoothing parameter or target degrees of freedom, and cross-validation settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options?: SmoothSplineOptions): SmoothSplineResult",

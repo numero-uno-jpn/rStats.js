@@ -23,17 +23,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The initial state vector at `times[0]`.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "times",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The time points at which to return the solution.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "func",
@@ -63,17 +61,16 @@
             "tsType": "OdeFunc",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The derivative function, evaluated as `func(t, y, parms)`.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "parms",
@@ -84,18 +81,17 @@
             "default": [],
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Additional parameters passed to `func`.",
             "provenance": {
               "constraints": "llm",
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -133,18 +129,17 @@
                 }
               }
             ],
+            "description": "The integration method to use for each time interval.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: readonly number[], times: readonly number[], func: OdeFunc, parms?: readonly number[], options?: OdeOptions): number[][]",

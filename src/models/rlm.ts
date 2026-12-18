@@ -31,15 +31,15 @@ const PSI_BISQUARE_KEYS = ["deriv", "c"] as const;
 
 
 /** The score function used by robust regression. 
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export type RlmPsi = "huber" | "hampel" | "bisquare";
 
 /** Options shared by the psi functions.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmPsiHuberOptions {
  /** Return the derivative of psi instead of psi(u)/u. Default 0. */
  deriv?: 0 | 1;
@@ -48,9 +48,9 @@ export interface RlmPsiHuberOptions {
 }
 
 /** Options for the Hampel psi function.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmPsiHampelOptions {
  /** Return the derivative of psi instead of psi(u)/u. Default 0. */
  deriv?: 0 | 1;
@@ -63,9 +63,9 @@ export interface RlmPsiHampelOptions {
 }
 
 /** Options for the bisquare psi function.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmPsiBisquareOptions {
  /** Return the derivative of psi instead of psi(u)/u. Default 0. */
  deriv?: 0 | 1;
@@ -92,18 +92,18 @@ export type PsiInput = number | Sample;
 export type PsiResult = PsiOutput | PsiOutput[];
 
 /** Huber's psi function. Equivalent to R's `MASS::psi.huber()`.
-*
-* @param u Standardised residuals.
-* @param options Tuning constant and output selection.
-* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
-*
-* @example
-* ```ts
-* psiHuber([-2, 0, 1, 2]); // [0.6725, 1, 1, 0.6725]
-* ```
-*
-* @category Regression
-*/
+ *
+ * @param u Standardised residuals.
+ * @param options Tuning constant and output selection.
+ * @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
+ *
+ * @example
+ * ```ts
+ * psiHuber([-2, 0, 1, 2]); // [0.6725, 1, 1, 0.6725]
+ * ```
+ *
+ * @category Regression
+ */
 export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResult {
   checkOptions(options, PSI_HUBER_KEYS, "psiHuber"); // generated: option-keys.mjs
   u = naNumbers(naNumber(u)); // generated: na-normalize.mjs
@@ -117,18 +117,18 @@ export function psiHuber(u: PsiInput, options: RlmPsiHuberOptions = {}): PsiResu
 }
 
 /** Hampel's three-part psi function. Equivalent to R's `MASS::psi.hampel()`.
-*
-* @param u Standardised residuals.
-* @param options Three tuning points and output selection.
-* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
-*
-* @example
-* ```ts
-* psiHampel([-5, -2, 0, 5, 9]); // [0.3, 1, 1, 0.3, 0]
-* ```
-*
-* @category Regression
-*/
+ *
+ * @param u Standardised residuals.
+ * @param options Three tuning points and output selection.
+ * @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
+ *
+ * @example
+ * ```ts
+ * psiHampel([-5, -2, 0, 5, 9]); // [0.3, 1, 1, 0.3, 0]
+ * ```
+ *
+ * @category Regression
+ */
 export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): number | number[] {
   checkOptions(options, PSI_HAMPEL_KEYS, "psiHampel"); // generated: option-keys.mjs
   u = naNumbers(naNumber(u)); // generated: na-normalize.mjs
@@ -155,18 +155,18 @@ export function psiHampel(u: PsiInput, options: RlmPsiHampelOptions = {}): numbe
 }
 
 /** Tukey's bisquare psi function. Equivalent to R's `MASS::psi.bisquare()`.
-*
-* @param u Standardised residuals.
-* @param options Tuning constant and output selection.
-* @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
-*
-* @example
-* ```ts
-* psiBisquare([-5, 0, 2]); // [0, 1, 0.668733411888633]
-* ```
-*
-* @category Regression
-*/
+ *
+ * @param u Standardised residuals.
+ * @param options Tuning constant and output selection.
+ * @returns The IRLS weight psi(u)/u, or psi'(u) when deriv is 1; NaN for a missing (NaN) residual, as R's NA.
+ *
+ * @example
+ * ```ts
+ * psiBisquare([-5, 0, 2]); // [0, 1, 0.668733411888633]
+ * ```
+ *
+ * @category Regression
+ */
 export function psiBisquare(u: PsiInput, options: RlmPsiBisquareOptions = {}): number | number[] {
   checkOptions(options, PSI_BISQUARE_KEYS, "psiBisquare"); // generated: option-keys.mjs
   u = naNumbers(naNumber(u)); // generated: na-normalize.mjs
@@ -184,9 +184,9 @@ export function psiBisquare(u: PsiInput, options: RlmPsiBisquareOptions = {}): n
 }
 
 /** Options for `rlm`.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmOptions extends NaActionOptions {
  /** Estimation method. "MM" uses a deterministic S start and a fixed-scale redescending M step. Default "M". */
  method?: "M" | "MM";
@@ -220,9 +220,9 @@ export interface RlmOptions extends NaActionOptions {
 }
 
 /** Data and settings retained by an M fit.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmModel {
  /** Original model formula. */
  formula: string;
@@ -255,9 +255,9 @@ export interface RlmModel {
 }
 
 /** Result of `rlm`: robust coefficients, fitted values, scale and convergence diagnostics.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmResult extends NaActionResult {
  /** Named robust regression coefficients. */
  coefficients: Record<string, number>;
@@ -305,9 +305,9 @@ export interface RlmResult extends NaActionResult {
 }
 
 /** Coefficient table returned by {@link rlmSummary}.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmSummaryResult extends DataUsageResult {
  /** Coefficient names. */
  rows: string[];
@@ -320,9 +320,9 @@ export interface RlmSummaryResult extends DataUsageResult {
 }
 
 /** Covariance matrix returned by {@link rlmVcov}.
-*
-* @category Regression
-*/
+ *
+ * @category Regression
+ */
 export interface RlmVcovResult extends DataUsageResult {
  /** Coefficient names in matrix row order. */
  rows: string[];
@@ -745,19 +745,19 @@ function sStart(
 }
 
 /** Robust M regression. Equivalent to R's `MASS::rlm()`.
-*
-* @param formula A formula such as `"y ~ x1 + x2"`.
-* @param data Columns of equal-length observations.
-* @param options Psi, scale, initial values, observation weights and iteration controls.
-* @returns Coefficients, fitted values, residuals, robust weights, scale and covariance diagnostics.
-*
-* @example
-* ```ts
-* rlm("y ~ x", { y: [1, 2, 2.9, 4.2, 5], x: [1, 2, 3, 4, 5] }).coefficients;
-* ```
-*
-* @category Regression
-*/
+ *
+ * @param formula A formula such as `"y ~ x1 + x2"`.
+ * @param data Columns of equal-length observations.
+ * @param options Psi, scale, initial values, observation weights and iteration controls.
+ * @returns Coefficients, fitted values, residuals, robust weights, scale and covariance diagnostics.
+ *
+ * @example
+ * ```ts
+ * rlm("y ~ x", { y: [1, 2, 2.9, 4.2, 5], x: [1, 2, 3, 4, 5] }).coefficients;
+ * ```
+ *
+ * @category Regression
+ */
 export function rlm(formula: string, data: DataFrame, options: RlmOptions = {}): RlmResult {
   checkOptions(options, RLM_KEYS, "rlm"); // generated: option-keys.mjs
   options = naOptions(options, ["init", "weights"]); // generated: na-normalize.mjs
@@ -964,17 +964,18 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
 }
 
 /** Coefficient table of a robust fit. Equivalent to R's `summary.rlm()`.
-*
-* @param fit A fit returned by {@link rlm}.
-* @returns Coefficients, standard errors and t statistics.
-*
-* @example
-* ```ts
-* rlmSummary(rlm("y ~ x", { y: [1, 2, 2.9, 4.2, 5], x: [1, 2, 3, 4, 5] }));
-* ```
-*
-* @category Regression
-*/
+ *
+ * @param fit A fit returned by {@link rlm}.
+ * @returns Coefficients, standard errors and t statistics.
+ *
+ * @example
+ * ```ts
+ * rlmSummary(rlm("y ~ x", { y: [1, 2, 2.9, 4.2, 5], x: [1, 2, 3, 4, 5] }));
+ * ```
+ *
+ * @category Regression
+ * @param options Reserved for future options; currently this must be an empty object.
+ */
 export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}): RlmSummaryResult {
   checkOptions(options, RLM_SUMMARY_KEYS, "rlmSummary"); // generated: option-keys.mjs
  const rows = fit.model.columnNames;
@@ -987,17 +988,18 @@ export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}):
 }
 
 /** Covariance matrix of robust-regression coefficients. Equivalent to R's `vcov.rlm()`.
-*
-* @param fit A fit returned by {@link rlm}.
-* @returns The covariance matrix in coefficient order.
-*
-* @example
-* ```ts
-* rlmVcov(rlm("y ~ x", { y: [1, 2, 2.9, 4.2, 5], x: [1, 2, 3, 4, 5] }));
-* ```
-*
-* @category Regression
-*/
+ *
+ * @param fit A fit returned by {@link rlm}.
+ * @returns The covariance matrix in coefficient order.
+ *
+ * @example
+ * ```ts
+ * rlmVcov(rlm("y ~ x", { y: [1, 2, 2.9, 4.2, 5], x: [1, 2, 3, 4, 5] }));
+ * ```
+ *
+ * @category Regression
+ * @param options Reserved for future options; currently this must be an empty object.
+ */
 export function rlmVcov(fit: RlmResult, options: Record<string, never> = {}): RlmVcovResult {
   checkOptions(options, RLM_VCOV_KEYS, "rlmVcov"); // generated: option-keys.mjs
  return reported("rlmVcov", {

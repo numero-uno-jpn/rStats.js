@@ -145,18 +145,17 @@
                 }
               }
             ],
+            "description": "SAS transport-file reading settings, including encoding and variable-label handling.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(bytes: FileBytes, options?: ReadSasOptions): DataFileResult",

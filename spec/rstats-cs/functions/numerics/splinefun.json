@@ -23,17 +23,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The x coordinates of the data points.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "y",
@@ -43,17 +42,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The y values corresponding to `x`.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -114,18 +112,17 @@
                 }
               }
             ],
+            "description": "Spline method and tie-handling settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: Sample, y: Sample, options?: SplinefunOptions): SplineFunction",

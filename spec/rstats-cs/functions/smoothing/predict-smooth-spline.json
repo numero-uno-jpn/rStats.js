@@ -23,17 +23,16 @@
             "tsType": "SmoothSplineResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Smoothing-spline fit to evaluate.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "x",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor values at which to evaluate the spline.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -108,18 +106,17 @@
                 }
               }
             ],
+            "description": "Derivative order to evaluate; defaults to the spline itself.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: SmoothSplineResult, x: readonly number[], options?: PredictSmoothSplineOptions): number[]",

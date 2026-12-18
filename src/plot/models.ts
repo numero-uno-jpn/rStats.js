@@ -70,7 +70,9 @@ function smooth(x: readonly number[], y: readonly number[], f: number): {
  * `cookContours` (`level`, `side` +1 or -1, `x`, `y`: the curves where Cook's distance equals each level). Rows of
  * leverage 1 are left out of the panels that need standardized residuals (R does the same, with a warning).
  *
- * @example
+ *  * @param fit The fitted linear model whose diagnostic plots are represented.
+ * @param options The number of extreme points to label, Cook's distance contours, and the span of the smooths.
+@example
  * ```ts
  * const d = lmDiagnosticsData(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7]));
  * d.layers.leverage.length; // 5
@@ -203,7 +205,9 @@ export function lmDiagnosticsData(
  *
  * Layer `coefficients`: `term`, `estimate`, `lower`, `upper`, `y` (from the top: the number of coefficients down to 1).
  *
- * @example
+ *  * @param fit The fitted linear model whose coefficients and confidence intervals are plotted.
+ * @param options The confidence level and whether to include the intercept.
+@example
  * ```ts
  * coefPlotData(lm([1, 2, 3, 4, 10], [1.1, 1.9, 3.2, 3.9, 7])).layers.coefficients[1].term; // "x1"
  * ```
@@ -212,7 +216,7 @@ export function lmDiagnosticsData(
  */
 export function coefPlotData(
   fit: LmResult & { coefNames?: readonly string[] },
-  options: { level?: number; intercept?: boolean } = {},
+  options: { /** Confidence level for the coefficient intervals. Default `0.95`. */ level?: number; /** Whether to include the intercept coefficient. Default `true`. */ intercept?: boolean } = {},
 ) {
   checkOptions(options, COEF_PLOT_DATA_KEYS, "coefPlotData"); // generated: option-keys.mjs
   const ci = confint(fit, { level: levelCheck(options.level ?? 0.95) });
@@ -251,7 +255,10 @@ export function coefPlotData(
  *
  * Layer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.
  *
- * @example
+ *  * @param fit The fitted linear model used to calculate the fitted line and its intervals.
+ * @param newdata The new predictor values at which to calculate fitted values and intervals.
+ * @param options The confidence level for both the confidence and prediction intervals.
+@example
  * ```ts
  * const fit = lm([1, 2, 3, 4, 5], [1.1, 1.9, 3.2, 3.9, 5.1]);
  * predictionBandData(fit, [1, 2, 3, 4, 5]).layers.band.length; // 5
@@ -259,7 +266,7 @@ export function coefPlotData(
  *
  * @category Plot data
  */
-export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample, options: { level?: number } = {}) {
+export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample, options: { /** Confidence level for both intervals. Default `0.95`. */ level?: number } = {}) {
   checkOptions(options, PREDICTION_BAND_DATA_KEYS, "predictionBandData"); // generated: option-keys.mjs
   newdata = naNumbers(newdata); // generated: na-normalize.mjs
   const level = levelCheck(options.level ?? 0.95);
@@ -301,7 +308,8 @@ export function predictionBandData(fit: LmResult, newdata: MatrixInput | Sample,
  *
  * Layers: `bars` (`lag`, `acf`); `band` (`lag`, `lower`, `upper`, over the lags). `meta.clim` is the band's half-width.
  *
- * @example
+ *  * @param a The autocorrelation result to convert to plot data.
+@example
  * ```ts
  * acfPlotData(acf([1, 3, 2, 5, 4, 6, 5, 8, 7, 9])).meta.clim;
  * ```
@@ -363,7 +371,10 @@ export interface ForecastPlotDataOptions {
  *
  * Layers: `history` (`x` = time, `y`); `mean` (`x`, `y`); `intervals` (`x`, `level`, `lower`, `upper`).
  *
- * @example
+ *  * @param history The observed time series used to produce the forecast.
+ * @param fc The forecast result, including point forecasts and prediction intervals.
+ * @param options The time of the first observation and the number of observations per time unit.
+@example
  * ```ts
  * const y = [1, 3, 2, 5, 4, 6, 5, 8, 7, 9];
  * const d = forecastPlotData(y, forecast(arima(y, { order: [1, 0, 0] }), { h: 3 }), { start: 2000 });

@@ -359,17 +359,16 @@
             "tsType": "RocResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "ROC curve whose AUC and case/control sample sizes are used.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -673,17 +672,16 @@
                 }
               }
             ],
+            "description": "Power, sample-size, significance-level, and variance settings for the calculation.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult",
@@ -707,17 +705,16 @@
             "tsType": "RocResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Reference ROC curve in the paired comparison.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "roc2",
@@ -727,17 +724,16 @@
             "tsType": "RocResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Second ROC curve compared with the reference.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -1041,17 +1037,16 @@
                 }
               }
             ],
+            "description": "Power, sample-size, significance-level, and variance settings for the comparison.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult",
@@ -1075,17 +1070,16 @@
             "tsType": "BinormalPairParameters",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Binormal parameters defining the pair of ROC curves.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -1389,17 +1383,16 @@
                 }
               }
             ],
+            "description": "Power, sample-size, significance-level, and variance settings for the comparison.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(parameters: BinormalPairParameters, options: PowerRocTestOptions): PowerRocTestResult",

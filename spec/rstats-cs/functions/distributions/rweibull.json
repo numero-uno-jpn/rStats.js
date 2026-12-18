@@ -84,18 +84,17 @@
                 ]
               }
             ],
+            "description": "Scale parameter settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, shape: number, options?: { scale?: number; }): number[]",

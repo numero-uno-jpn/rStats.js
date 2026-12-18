@@ -23,17 +23,16 @@
             "tsType": "LmResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The fitted linear model used to calculate the fitted line and its intervals.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newdata",
@@ -43,17 +42,16 @@
             "tsType": "MatrixInput | Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The new predictor values at which to calculate fitted values and intervals.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -98,18 +96,17 @@
                 ]
               }
             ],
+            "description": "The confidence level for both the confidence and prediction intervals.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmResult, newdata: MatrixInput | Sample, options?: { level?: number; }): { layers: { band: { x: number; fit: number; confLower: number; confUpper: number; predLower: number; predUpper: number; }[]; }; meta: { level: number; }; }",
@@ -122,7 +119,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for the fitted line of a linear model with its confidence band (for the mean) and prediction band (for a\nnew observation), from {@link predict}, over the given new predictor values.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.",
+    "summary": "Plot data for the fitted line of a linear model with its confidence band (for the mean) and prediction band (for a\nnew observation), from {@link predict}, over the given new predictor values.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `band`: `x` (the first predictor's value), `fit`, `confLower`, `confUpper`, `predLower`, `predUpper`.\n\n *",
     "details": [
       "The output contains one band layer row per value of newdata, with x holding the first predictor's value for that row.",
       "fit is the fitted line; confLower and confUpper bound the confidence band for the mean, and predLower and predUpper bound the prediction band for a new observation.",

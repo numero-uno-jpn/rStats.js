@@ -23,17 +23,16 @@
             "tsType": "WeightitResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Result returned by {@link weightit} whose weights are summarized.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(w: WeightitResult): WeightSummaryResult",

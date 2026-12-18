@@ -245,7 +245,7 @@ export interface KalmanSmoothResult {
  * @param options `nit` selects the initialization / iteration mode (-1 or 0).
  * @category Time series
  */
-export function kalmanSmooth(y: readonly number[], mod: StateSpaceModel, options: { nit?: -1 | 0 } = {}): KalmanSmoothResult {
+export function kalmanSmooth(y: readonly number[], mod: StateSpaceModel, options: { /** Initialization / iteration mode: `-1` predicts before each observation; `0` starts from the first observation. */ nit?: -1 | 0 } = {}): KalmanSmoothResult {
   checkOptions(mod, KALMAN_SMOOTH_KEYS_1, "kalmanSmooth"); // generated: option-keys.mjs
   checkOptions(options, KALMAN_SMOOTH_KEYS_2, "kalmanSmooth"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -306,7 +306,7 @@ export interface KalmanForecastResult {
  * @param options Set `update` to write the forecasted state back into the model.
  * @category Time series
  */
-export function kalmanForecast(nAhead: number, mod: StateSpaceModel, options: { update?: boolean } = {}): KalmanForecastResult {
+export function kalmanForecast(nAhead: number, mod: StateSpaceModel, options: { /** Whether to write the forecasted state and covariance back into the model. Default `false`. */ update?: boolean } = {}): KalmanForecastResult {
   checkOptions(mod, KALMAN_FORECAST_KEYS_1, "kalmanForecast"); // generated: option-keys.mjs
   checkOptions(options, KALMAN_FORECAST_KEYS_2, "kalmanForecast"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs

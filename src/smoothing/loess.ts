@@ -546,6 +546,9 @@ export interface PredictLoessOptions {
  * ```
  *
  * @category Smoothing
+ * @param fit Loess model fit to evaluate.
+ * @param newdata Predictor values at which to obtain predictions, as a vector for one predictor or rows for multiple predictors.
+ * @param options Whether to return standard errors along with predictions.
  */
 export function predictLoess(fit: LoessResult, newdata: readonly number[] | readonly (readonly number[])[], options: PredictLoessOptions = {}): {
   /** The predicted values. */
@@ -621,6 +624,7 @@ export interface AnovaLoessResult extends DataUsageResult {
  *
  * @throws RangeError for fewer than two fits.
  * @category Smoothing
+ * @param fits Nested loess model fits of the same data to compare.
  */
 export function anovaLoess(...fits: LoessResult[]): AnovaLoessResult {
   if (fits.length < 2) throw new RangeError("no models to compare");
@@ -666,6 +670,9 @@ export interface LoessSmoothOptions {
  * ```
  *
  * @category Smoothing
+ * @param x Predictor values of the observations.
+ * @param y Response values corresponding to `x`.
+ * @param options Loess span, degree, family, and number of evaluation points.
  */
 export function loessSmooth(x: readonly number[], y: readonly number[], options: LoessSmoothOptions = {}): {
   /** The evaluation points, evenly spaced over the range of x. */

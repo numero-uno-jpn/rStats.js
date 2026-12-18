@@ -1804,6 +1804,11 @@
     "en": "one row per group, or individual values",
     "ja": "群ごとに 1 行、または個別値"
   },
+  "cusum#@param options": {
+    "hash": "2dfa33d8ab8c",
+    "en": "CUSUM chart settings, including group sizes, target, reference value, and decision interval.",
+    "ja": "群の大きさ、目標値、参照値、判定区間など、CUSUM 管理図の設定です。"
+  },
   "cusum#summary": {
     "hash": "59b578232677",
     "en": "A cusum chart: the tabular cumulative sums of the standardized group means or individual values above and below the\ntarget. The reference value is `seShift / 2`; a sum beyond the decision interval signals.\n\nEquivalent to `qcc::cusum()` in R.",
@@ -1818,6 +1823,16 @@
     "hash": "a11be558edb9",
     "en": "The break points (NaN among them is dropped, as R does; fewer than 2 left are an error), or a\n  number of intervals (at least 2): then equal intervals over the range of `x`, widened by 1/1000 of the range at\n  each end, as R does. That range must be finite.",
     "ja": "区切り点 (NaN は R と同じく除かれます。残りが 2 つ未満の場合はエラーです)、または\n  区間数 (2 以上): この場合は `x` の範囲を、両端をそれぞれ範囲の 1/1000 だけ広げたうえで、\n  等間隔に分割します (R と同じ)。その範囲は有限でなければなりません。"
+  },
+  "cut#@param options": {
+    "hash": "eabec2f0382a",
+    "en": "Whether intervals are right-closed and whether endpoint labels are included.",
+    "ja": "区間を右閉にするかどうかと、端点のラベルを含めるかどうかを指定します。"
+  },
+  "cut#@param x": {
+    "hash": "2d194a0296ab",
+    "en": "Numeric or categorical values to assign to intervals.",
+    "ja": "区間に割り当てる数値またはカテゴリ値です。"
   },
   "cut#summary": {
     "hash": "3f2145df1db1",
@@ -1908,6 +1923,11 @@
     "hash": "02ac77651584",
     "en": "one row per group, or individual values",
     "ja": "群ごとに 1 行、または個別値"
+  },
+  "ewma#@param options": {
+    "hash": "3e74212ba615",
+    "en": "EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.",
+    "ja": "群の大きさ、目標値、平滑化パラメータ、管理限界など、EWMA 管理図の設定です。"
   },
   "ewma#summary": {
     "hash": "dd9f93982179",
@@ -2279,6 +2299,11 @@
     "en": "a result of {@link qcc}",
     "ja": "{@link qcc} の結果"
   },
+  "ocCurves#@param options": {
+    "hash": "451ec7e44891",
+    "en": "Operating-characteristic curve settings, including the shift range and number of points.",
+    "ja": "シフトの範囲や点の数など、動作特性曲線の設定です。"
+  },
   "ocCurves#summary": {
     "hash": "29d0058e83dc",
     "en": "Operating characteristic curves of a chart: the probability that a group's statistic stays within the limits after\na shift of the process. For xbar: the normal model with limits `+- L` (L = nsigmas or the quantile of the\nchart's confidence level); R and S: for each size its own limits (with sigma 1) under a scale change, from the\nrange distribution (ptukey) and chi-square; p and np: the binomial over p = 0, 0.01, ..., 1 with the chart's\nlimits; c: the Poisson over 0, 1, ..., ceiling(c + 10 sqrt(c)); u: the c curve of the counts (limits times n) over\n0, ..., ceiling(n u + 10 sqrt(u)). Equal group sizes only.\n\nEquivalent to `qcc::oc.curves()` in R.",
@@ -2348,6 +2373,11 @@
     "hash": "5ca8426630fe",
     "en": "an xbar or xbar.one chart ({@link qcc})",
     "ja": "xbar または xbar.one 管理図 ({@link qcc})"
+  },
+  "processCapability#@param options": {
+    "hash": "a8093d0f4e74",
+    "en": "Confidence level and other settings for process-capability indices.",
+    "ja": "工程能力指数の信頼水準とその他の設定です。"
   },
   "processCapability#@param specLimits": {
     "hash": "2356c6ebf6d2",
@@ -2760,9 +2790,9 @@
     "ja": "`bin` に含まれる整数 1..nbins の個数 (値は 0 に向かって切り捨てられます。それ以外の値、NaN、無限大の値、\nR の整数範囲を超える値は数えられません)。\nR の `tabulate()` と同等です。`nbins` の既定は max(1, bin) で、R と同じく 0 に向かって切り捨てられます。\n第 2 引数またはオプション `nbins` で指定します (両方を指定すると RangeError になります)。"
   },
   "tabulate(1)#@example": {
-    "hash": "f9f0470955e8",
-    "en": "⟦code1⟧\n *",
-    "ja": "⟦code1⟧\n *"
+    "hash": "f2167be5edf2",
+    "en": "⟦code1⟧",
+    "ja": "⟦code1⟧"
   },
   "tabulate(1)#@param bin": {
     "hash": "341e993f1bda",

@@ -23,17 +23,16 @@
             "tsType": "CusumResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The CUSUM chart result containing the cumulative sums and decision boundaries.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: CusumResult): { layers: { sums: { x: number; y: number; side: string; phase: string; violation: boolean; }[]; boundaries: { y: number; side: string; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; center: number; stdDev: number; decisionInterval: number; seShift: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a CUSUM chart from {@link cusum } (as qcc's plot of a cusum object): the upper and lower cumulative\nsums of each group in standard errors, with the decision boundaries ±h and the points beyond them.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `sums` (`x` the group's 1-based index, `y` the cumulative sum, `side` \"upper\" or \"lower\", `phase`\n\"calibration\" or \"new\", `violation` whether it crosses its boundary); `boundaries` (`y` = h and −h, `side`).",
+    "summary": "Plot data for a CUSUM chart from {@link cusum } (as qcc's plot of a cusum object): the upper and lower cumulative\nsums of each group in standard errors, with the decision boundaries ±h and the points beyond them.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `sums` (`x` the group's 1-based index, `y` the cumulative sum, `side` \"upper\" or \"lower\", `phase`\n\"calibration\" or \"new\", `violation` whether it crosses its boundary); `boundaries` (`y` = h and −h, `side`).\n\n *",
     "details": [
       "The result is a plain data structure with layers (sums and boundaries) and meta; no plotting is performed.",
       "Each sums entry gives one group's upper or lower cumulative sum in standard-error units, with x as the 1-based group index.",

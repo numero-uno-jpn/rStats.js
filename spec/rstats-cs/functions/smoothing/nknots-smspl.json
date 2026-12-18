@@ -23,17 +23,16 @@
             "tsType": "number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Number of unique predictor values.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number): number",

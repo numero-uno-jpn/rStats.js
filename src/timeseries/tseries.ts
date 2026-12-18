@@ -328,7 +328,7 @@ export function jarqueBeraTest(x: readonly number[]): TseriesTest {
  * @param options Select the alternative hypothesis: two-sided (default), less, or greater.
  * @category Time series
  */
-export function runsTest(x: readonly (boolean | number | string)[], options: { alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
+export function runsTest(x: readonly (boolean | number | string)[], options: { /** Alternative hypothesis: `"two.sided"` (default), `"less"`, or `"greater"`. */ alternative?: "two.sided" | "less" | "greater" } = {}): TseriesTest {
   checkOptions(options, RUNS_TEST_KEYS, "runsTest"); // generated: option-keys.mjs
   // (tseries' error for missing values; experiments/fuzz1351-timeseries-urtest.json)
   if (x.some((v) => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v)))) throw new RangeError("NAs in x");

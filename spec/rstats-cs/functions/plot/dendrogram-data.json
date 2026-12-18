@@ -23,17 +23,16 @@
             "tsType": "HclustFit",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The hierarchical clustering result represented by the dendrogram.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -65,18 +64,17 @@
                 }
               }
             ],
+            "description": "The fraction of the height range by which each leaf hangs below its merge.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: HclustFit, options?: DendrogramDataOptions): { layers: { segments: { x1: number; y1: number; x2: number; y2: number; merge: number; }[]; leaves: { x: number; y: number; label: string; index: number; }[]; nodes: { x: number; y: number; merge: number; }[]; }; meta: { yLabel: string; method: import(\"../multivariate/hclust.js\").HclustMethod; }; }",
@@ -89,7 +87,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust }): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).",
+    "summary": "Plot data for the dendrogram of a hierarchical clustering ({@link hclust }): the leaves at x = 1, ..., n in the\nclustering's order, each merge at its height and centred over the two clusters it joins, as R's `plot.hclust`.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `segments` (`x1`, `y1`, `x2`, `y2`: the vertical and horizontal lines of the tree, `merge`: the merge's\nrow, 1-based); `leaves` (`x`, `y`: the end of the leaf's line, `label`, `index`: the observation, 1-based);\n`nodes` (`x`, `y`, `merge`).\n\n *",
     "details": [
       "The leaves are placed at x = 1, ..., n in the order of the clustering, and each merge is placed at its height, centred over the two clusters it joins.",
       "The result is plot data only: it describes the lines and points that R's plot.hclust would draw and is not itself a plot.",

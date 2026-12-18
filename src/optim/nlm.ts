@@ -87,6 +87,9 @@ export type FnValue =
  * an object with the value and its analytic gradient. The estimate agrees with R's to about gradtol (R stops at the
  * same tolerance); the iteration counts are rStats.js's own.
  *
+ * @param f The objective function; it returns a value or a value with its analytic gradient.
+ * @param p The initial parameter vector.
+ * @param options Convergence tolerances, parameter and objective scales, and iteration settings.
  * @example
  * ```ts
  * nlm((x) => (x[0]! - 1) ** 2 + (x[1]! - 2) ** 2, [10, 10]).estimate; // [1, 2]

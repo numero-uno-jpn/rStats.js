@@ -56,17 +56,16 @@
             "tsType": "LmFormulaResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Formula-based ANOVA or linear-model fit to summarize.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmFormulaResult): AnovaTable",
@@ -90,17 +89,16 @@
             "tsType": "AovStrataFit | LmFormulaResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Formula-based ANOVA or error-strata fit to summarize.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: AovStrataFit | LmFormulaResult): AnovaTable | AovStrataSummary",

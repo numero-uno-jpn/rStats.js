@@ -23,17 +23,16 @@
             "tsType": "Kernel",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Smoothing kernel whose coefficient is requested.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "i",
@@ -43,17 +42,16 @@
             "tsType": "number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Integer index of the coefficient, truncated toward zero.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(k: Kernel, i: number): number",

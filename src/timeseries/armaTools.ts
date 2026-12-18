@@ -165,6 +165,7 @@ export function armaToMa(ar: readonly number[] = [], ma: readonly number[] = [],
  * partial autocorrelation. Equivalent to R's `acf2AR()`. Unlike R, a sequence that is not positive definite (a partial
  * autocorrelation of modulus 1 or more) is an error.
  *
+ * @param acf Autocorrelation or autocovariance sequence, starting with lag 0.
  * @example
  * ```ts
  * acf2Ar([1, 0.5, 0.2]); // [[0.5, 0], [0.53333, -0.066667]]

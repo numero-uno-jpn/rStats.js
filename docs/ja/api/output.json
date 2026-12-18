@@ -45,9 +45,9 @@
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
   "FormatOptions.backtransf#@deprecated": {
-    "hash": "2b15decc6ac8",
-    "en": "Alias: true means auto, false means never. Cannot be combined with exponentiate.",
-    "ja": "別名です: true は auto、false は never を意味します。exponentiate と同時には指定できません。"
+    "hash": "713d9ec6b422",
+    "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"`. Cannot be combined with `exponentiate`.",
+    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します。`exponentiate` と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -139,6 +139,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "format#@param options": {
+    "hash": "ed14c99c0b53",
+    "en": "Output format, locale, numeric precision, detail, and effect-scale settings.",
+    "ja": "出力形式、ロケール、数値の精度、詳細度、効果尺度の設定です。"
+  },
+  "format#@param x": {
+    "hash": "1bfd5e685bea",
+    "en": "Statistical result or other value to render as readable text.",
+    "ja": "読みやすいテキストに整形する統計結果またはその他の値です。"
+  },
   "format#summary": {
     "hash": "d609b4392b43",
     "en": "A result as readable text: a test as R prints it, a fitted model with its coefficient table, any other object field\nby field.\nNot an R function. It gives what print gives in R, as easily, without the exact layout.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
@@ -224,10 +234,30 @@
     "en": "The Chinese (Simplified) words of {@link format} and {@link print}: pass `{ locale: localeZh() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
     "ja": "{@link format} と {@link print} の中国語 (簡体字) の語です。`{ locale: localeZh() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
   },
+  "print#@param options": {
+    "hash": "ed14c99c0b53",
+    "en": "Output format, locale, numeric precision, detail, and effect-scale settings.",
+    "ja": "出力形式、ロケール、数値の精度、詳細度、効果尺度の設定です。"
+  },
+  "print#@param x": {
+    "hash": "937b4e3dccbd",
+    "en": "Statistical result or other value to print.",
+    "ja": "出力する統計結果またはその他の値です。"
+  },
   "print#summary": {
     "hash": "2986739c0829",
     "en": "Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not\nshown and how to show them), which are not part of the text.\nNot an R function. It is the counterpart of print in R.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "ja": "{@link format} の文字をコンソールに書き、その後に、プログラムを書く人への案内 (表示していない項目とその出し方) を英語で書きます。案内は文字には含まれません。\nR の関数ではありません。R の print にあたります。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+  },
+  "report#@param options": {
+    "hash": "430b6e67e742",
+    "en": "Reporting style, locale, numeric precision, pooled model, and effect-scale settings.",
+    "ja": "報告形式、ロケール、数値の精度、統合モデル、効果尺度の設定です。"
+  },
+  "report#@param result": {
+    "hash": "634050654be5",
+    "en": "Supported statistical result whose stored values are rendered as an APA-style sentence.",
+    "ja": "保存された値を APA 形式の文に整形する、対応済みの統計結果です。"
   },
   "report#@throws[0]": {
     "hash": "79dda6b432c4",
@@ -273,6 +303,16 @@
     "hash": "d9f68b97324e",
     "en": "A text of {@link toBlocks}' blocks in the words of a locale, as {@link format} writes it: a label, a term, a message\nwith its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English.\nNot an R function. With {@link toBlocks}, it is what a renderer of one's own (HTML, a spreadsheet) needs.",
     "ja": "{@link toBlocks} のブロックの文字を、locale の言葉にして {@link format} と同じように書きます。ラベル・語・差し込みのある文・つなぎ・説明を locale で引き、locale にない語は英語から取ります。\nR の関数ではありません。{@link toBlocks} とあわせて、独自の描画 (HTML・表計算) に必要なものです。"
+  },
+  "toBlocks#@param options": {
+    "hash": "a4dda6ea2eea",
+    "en": "Text, locale, detail, and effect-scale settings for the blocks.",
+    "ja": "ブロックのテキスト、ロケール、詳細度、効果尺度の設定です。"
+  },
+  "toBlocks#@param x": {
+    "hash": "76a56ff6e3cb",
+    "en": "Statistical result or other value to convert into structured output blocks.",
+    "ja": "構造化された出力ブロックに変換する統計結果またはその他の値です。"
   },
   "toBlocks#summary": {
     "hash": "44f3634b9198",

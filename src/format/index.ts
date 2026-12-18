@@ -57,7 +57,7 @@ export interface FormatOptions {
   explain?: boolean;
   /** Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto. */
   exponentiate?: "auto" | "always" | "never";
-  /** @deprecated Alias: true means auto, false means never. Cannot be combined with exponentiate. */
+  /** @deprecated Alias for `exponentiate`: `true` means `"auto"`, `false` means `"never"`. Cannot be combined with `exponentiate`. */
   backtransf?: boolean;
 }
 
@@ -80,6 +80,8 @@ function checkValues(options: FormatOptions, fn: string): void {
  * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
  * @category Output
+ * @param x Statistical result or other value to convert into structured output blocks.
+ * @param options Text, locale, detail, and effect-scale settings for the blocks.
  */
 export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
   checkOptions(options, TO_BLOCKS_KEYS, "toBlocks"); // generated: option-keys.mjs
@@ -106,6 +108,8 @@ export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
  * ```
  *
  * @category Output
+ * @param x Statistical result or other value to render as readable text.
+ * @param options Output format, locale, numeric precision, detail, and effect-scale settings.
  */
 export function format(x: unknown, options: FormatOptions = {}): string {
   checkOptions(options, FORMAT_KEYS, "format"); // generated: option-keys.mjs
@@ -123,6 +127,8 @@ export function format(x: unknown, options: FormatOptions = {}): string {
  * How to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).
  *
  * @category Output
+ * @param x Statistical result or other value to print.
+ * @param options Output format, locale, numeric precision, detail, and effect-scale settings.
  */
 export function print(x: unknown, options: FormatOptions = {}): void {
   checkOptions(options, PRINT_KEYS, "print"); // generated: option-keys.mjs

@@ -46,17 +46,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Non-negative integer whose next admissible transform length is requested.",
             "provenance": {
               "constraints": "verified",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "factors",
@@ -94,18 +93,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Allowed integer factors (each at least 2) of the resulting length.",
             "provenance": {
               "constraints": "verified",
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, factors?: readonly number[]): number",

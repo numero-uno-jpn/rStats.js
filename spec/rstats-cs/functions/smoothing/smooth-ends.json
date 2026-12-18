@@ -23,17 +23,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Running-median-smoothed sequence whose end values are to be replaced.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "k",
@@ -43,8 +42,10 @@
             "tsType": "number",
             "default": 3,
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Largest odd window used for smoothing the ends.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -52,8 +53,7 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
-              "description"
+              "constraints"
             ]
           }
         ],

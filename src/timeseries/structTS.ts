@@ -295,7 +295,7 @@ export interface TsdiagResult {
  * @param options Optional goodness-of-fit diagnostic lag (`gofLag`).
  * @category Time series
  */
-export function tsdiag(fit: StructTSResult | ArimaResult, options: { gofLag?: number } = {}): TsdiagResult {
+export function tsdiag(fit: StructTSResult | ArimaResult, options: { /** Number of lags used for the Ljung-Box goodness-of-fit tests. Default `10`. */ gofLag?: number } = {}): TsdiagResult {
   checkOptions(options, TSDIAG_KEYS, "tsdiag"); // generated: option-keys.mjs
   const gofLag = options.gofLag ?? 10;
   // R stops for gof.lag 0 ("'x' and 'y' lengths differ") and below ("invalid 'length' argument")

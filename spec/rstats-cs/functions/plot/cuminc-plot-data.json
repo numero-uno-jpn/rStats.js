@@ -23,17 +23,16 @@
             "tsType": "CumincResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The competing-risks cumulative incidence result whose group- and cause-specific curves are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: CumincResult): { layers: { steps: { x: number; y: number; se: number; group: string; cause: string; stratum: string; }[]; }; meta: { xLabel: string; yLabel: string; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for cumulative incidence curves of competing risks from {@link cuminc }: one step function per group and\ncause (as `plot.cuminc` of cmprsk), with the pointwise standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),\n`cause`, `stratum`.",
+    "summary": "Plot data for cumulative incidence curves of competing risks from {@link cuminc }: one step function per group and\ncause (as `plot.cuminc` of cmprsk), with the pointwise standard error.\nNot an R function. R's plots draw these values without returning them.\n\nLayer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),\n`cause`, `stratum`.\n\n *",
     "details": [
       "Returns one step function per group and cause of the CumincResult, so each row of layers.steps gives x (time), y (estimate), se (square root of its variance), group (curve name), cause and stratum.",
       "The se field is the pointwise standard error of the cumulative incidence estimate at each time.",

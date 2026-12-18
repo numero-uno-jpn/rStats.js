@@ -100,18 +100,17 @@
                 }
               }
             ],
+            "description": "Operating-characteristic curve settings, including the shift range and number of points.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(chart: QccResult, options?: OcCurvesOptions): OcCurvesResult",

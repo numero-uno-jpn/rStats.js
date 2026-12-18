@@ -179,6 +179,7 @@ const RANK: Record<Kind, number> = { logical: 0, date: 1, numeric: 2, text: 3 };
  * sheet.data;     // { id: [1, 2, 3], group: ["a", "b", "a"], ... }
  * sheet.columns;  // [{ name: "id", type: "numeric" }, ...]
  * ```
+ * @param options Workbook-reading settings such as sheet or cell range, missing-value strings, and the number of rows used to guess column types.
  */
 export function readXlsx(bytes: FileBytes, options: ReadXlsxOptions = {}): ReadXlsxResult {
   checkOptions(options, READ_XLSX_KEYS, "readXlsx"); // generated: option-keys.mjs

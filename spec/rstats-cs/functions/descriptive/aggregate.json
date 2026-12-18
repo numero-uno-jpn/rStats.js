@@ -23,17 +23,16 @@
             "tsType": "string",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Formula specifying the response columns and grouping variables.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "data",
@@ -43,17 +42,16 @@
             "tsType": "DataFrame",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Data frame containing the variables named in `formula`.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "fun",
@@ -63,17 +61,16 @@
             "tsType": "(values: number[]) => AggregateValue",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Function applied to each grouped set of numeric values.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -116,7 +113,7 @@
                 }
               }
             ],
-            "description": "See {@link AggregateOptions} (the order of the groups).",
+            "description": "See {@link AggregateOptions} (the order of the groups).\nGroup ordering and other aggregation settings.",
             "provenance": {
               "description": "tsdoc",
               "id": "typescript",

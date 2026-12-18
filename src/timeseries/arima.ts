@@ -912,7 +912,7 @@ export interface PredictArimaResult {
  * @param nAhead Number of steps to forecast (default `1`).
  * @param options `newxreg` supplies future regressor values; `sigma2` overrides the innovation variance.
  */
-export function predictArima(fit: ArimaResult, nAhead = 1, options: { newxreg?: readonly (readonly number[])[]; sigma2?: number } = {}): PredictArimaResult {
+export function predictArima(fit: ArimaResult, nAhead = 1, options: { /** Future regressor rows, one per forecast horizon. */ newxreg?: readonly (readonly number[])[]; /** Innovation variance used for prediction instead of the fit's estimate. */ sigma2?: number } = {}): PredictArimaResult {
   checkOptions(options, PREDICT_ARIMA_KEYS, "predictArima"); // generated: option-keys.mjs
   nAhead = naNumber(nAhead); // generated: na-normalize.mjs
   options = naOptions(options, ["newxreg"]); // generated: na-normalize.mjs

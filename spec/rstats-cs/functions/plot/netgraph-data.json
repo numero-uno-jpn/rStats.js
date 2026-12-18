@@ -23,17 +23,16 @@
             "tsType": "NetgraphInput",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The network meta-analysis input or fit containing the treatments and direct comparisons.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: NetgraphInput): { layers: { nodes: { x: number; y: number; label: string; }[]; edges: { from: string; to: string; x1: number; y1: number; x2: number; y2: number; studies: number; }[]; }; meta: { treatments: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for the network graph of a network meta-analysis from {@link netmeta }: the treatments on a circle (in\nthe fit's order, starting at the top and going clockwise, netgraph's default circle layout) and one edge per pair of\ntreatments compared directly, with the number of studies that compare them (netgraph's default line width).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `nodes` (`label`, `x`, `y`); `edges` (`from`, `to`, `x1`, `y1`, `x2`, `y2`, `studies`).",
+    "summary": "Plot data for the network graph of a network meta-analysis from {@link netmeta }: the treatments on a circle (in\nthe fit's order, starting at the top and going clockwise, netgraph's default circle layout) and one edge per pair of\ntreatments compared directly, with the number of studies that compare them (netgraph's default line width).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `nodes` (`label`, `x`, `y`); `edges` (`from`, `to`, `x1`, `y1`, `x2`, `y2`, `studies`).\n\n *",
     "details": [
       "Nodes are placed on a circle in the order of the fit's treatments, starting at the top and proceeding clockwise (netgraph's default circular layout).",
       "Each pair of treatments that is compared directly in at least one study gets exactly one edge, so the number of edges equals the number of distinct direct comparisons.",
@@ -131,7 +130,7 @@
         "Plot data"
       ],
       "examples": [
-        "```ts\nconst fit = netmeta([0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.15, 0.2], [\"A\", \"A\", \"B\", \"A\"], [\"B\", \"C\", \"C\", \"B\"],\n  [\"s1\", \"s2\", \"s3\", \"s4\"]);\nnetgraphData(fit).layers.edges.map((e) => e.studies); // [2, 1, 1]\n```"
+        "```ts\nconst fit = netmeta([0.3, 0.5, 0.2, 0.4], [0.1, 0.2, 0.15, 0.2], [\"A\", \"A\", \"B\", \"A\"], [\"B\", \"C\", \"C\", \"B\"],\n[\"s1\", \"s2\", \"s3\", \"s4\"]);\nnetgraphData(fit).layers.edges.map((e) => e.studies); // [2, 1, 1]\n```"
       ]
     },
     "provenance": {

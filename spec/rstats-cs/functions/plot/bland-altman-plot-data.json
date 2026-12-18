@@ -23,17 +23,16 @@
             "tsType": "BlandAltmanResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The Bland-Altman analysis result whose pair differences, mean difference, and limits of agreement are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: BlandAltmanResult): { layers: { points: { x: number; y: number; }[]; lines: { y: number; kind: string; }[]; intervals: { kind: string; lower: number; upper: number; }[]; }; meta: { xLabel: string; yLabel: string; n: number; confLevel: number; two: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a Bland-Altman plot from {@link blandAltman }: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).",
+    "summary": "Plot data for a Bland-Altman plot from {@link blandAltman }: the points (mean, difference) of the pairs, the mean\ndifference and the limits of agreement, and the confidence intervals of all three (as `bland.altman.plot` of\nBlandAltmanLeh with `conf.int`).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x` the mean of the pair, `y` the difference); `lines` (`y`, `kind` \"lower limit\", \"mean\ndifference\" or \"upper limit\"); `intervals` (`kind`, `lower`, `upper`: the confidence interval of each line).\n\n *",
     "details": [
       "The `points` layer holds one entry per pair, with `x` the mean of the pair and `y` the difference.",
       "The `lines` layer holds the lower limit of agreement, the mean difference and the upper limit of agreement, identified by `kind`; the example lists them in that order.",

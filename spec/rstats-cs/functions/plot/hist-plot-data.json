@@ -23,17 +23,16 @@
             "tsType": "HistResult | Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The sample or histogram result whose bars are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -119,18 +118,17 @@
                 }
               }
             ],
+            "description": "The histogram breakpoints and the treatment of observations on interval boundaries.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: HistResult | Sample, options?: HistOptions): { layers: { bars: { x0: number; x1: number; mid: number; count: number; density: number; }[]; }; meta: { yLabel: string; }; }",
@@ -143,7 +141,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.",
+    "summary": "Plot data for a histogram: the bars of {@link hist} (from a sample, with hist's options, or from its result).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.\n\n *",
     "details": [
       "histPlotData is not an R function; it returns the bars that a histogram plot would draw, without drawing them.",
       "The result has layers.bars, where each bar gives x0 and x1 (the ends of the cell), mid (its midpoint), count and density, plus meta.yLabel.",

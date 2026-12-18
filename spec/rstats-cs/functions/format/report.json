@@ -21,7 +21,9 @@
             "type": "typescript-type",
             "required": true,
             "tsType": "unknown",
+            "description": "Supported statistical result whose stored values are rendered as an APA-style sentence.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -29,8 +31,7 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
-              "description"
+              "constraints"
             ]
           },
           {
@@ -212,18 +213,17 @@
                 ]
               }
             ],
+            "description": "Reporting style, locale, numeric precision, pooled model, and effect-scale settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(result: unknown, options?: ReportOptions): string",

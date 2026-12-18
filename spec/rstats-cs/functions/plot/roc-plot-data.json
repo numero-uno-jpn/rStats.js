@@ -23,17 +23,16 @@
             "tsType": "RocResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The ROC analysis result containing the curve, diagonal, and best Youden-index point.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RocResult): { layers: { curve: { x: number; y: number; specificity: number; threshold: number; }[]; diagonal: { x: number; y: number; }[]; best: { x: number; y: number; specificity: number; threshold: number; youden: number; }[]; }; meta: { xLabel: string; yLabel: string; auc: number; direction: import(\"../htest/roc.js\").RocDirection; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for an ROC curve from {@link roc }: the curve with false positive rate (1 - specificity) and sensitivity,\nordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index\n(sensitivity + specificity - 1; the first such point).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.\n`meta.auc` is the area under the curve.",
+    "summary": "Plot data for an ROC curve from {@link roc }: the curve with false positive rate (1 - specificity) and sensitivity,\nordered for drawing as a line from (0, 0) to (1, 1), the chance diagonal, and the point of the largest Youden index\n(sensitivity + specificity - 1; the first such point).\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.\n`meta.auc` is the area under the curve.\n\n *",
     "details": [
       "The curve layer runs from (0, 0) to (1, 1), with x = 1 - specificity and y = sensitivity, and is ordered for drawing as a connected line.",
       "The diagonal layer is the chance line used as a reference for the ROC curve.",

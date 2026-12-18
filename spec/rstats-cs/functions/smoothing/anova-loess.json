@@ -36,18 +36,17 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Nested loess model fits of the same data to compare.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "rest": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(...fits: LoessResult[]): AnovaLoessResult",

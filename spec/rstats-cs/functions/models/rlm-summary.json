@@ -43,18 +43,17 @@
             "default": {},
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Reserved for future options; currently this must be an empty object.",
             "provenance": {
               "constraints": "llm",
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: RlmResult, options?: Record<string, never>): RlmSummaryResult",

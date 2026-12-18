@@ -468,6 +468,7 @@ function checkBytes(bytes: unknown, fn: string): asserts bytes is FileBytes {
  * const bytes = new Uint8Array(await file.arrayBuffer());
  * const { data, variables } = readSas(bytes);
  * ```
+ * @param options SAS data-set settings, including character encoding and date-time conversion.
  */
 export function readSas(bytes: FileBytes, options: ReadSasOptions = {}): DataFileResult {
   checkOptions(options, READ_SAS_KEYS, "readSas"); // generated: option-keys.mjs
@@ -513,6 +514,7 @@ function sasColumns(r: ReturnType<typeof readSas7bdat>): RawColumn[] {
  *
  * @param bytes - the file's bytes
  * @category Data files
+ * @param options SAS transport-file reading settings, including encoding and variable-label handling.
  */
 export function readXpt(bytes: FileBytes, options: ReadSasOptions = {}): DataFileResult {
   checkOptions(options, READ_XPT_KEYS, "readXpt"); // generated: option-keys.mjs
@@ -592,6 +594,7 @@ function spssColumns(variables: readonly {
  * const survey = readSav(readFileSync("survey.sav"));
  * const { data, levels } = asFactor(survey);
  * ```
+ * @param options SPSS data-file settings, including user-defined missing-value handling.
  */
 export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFileResult {
   checkOptions(options, READ_SAV_KEYS, "readSav"); // generated: option-keys.mjs
@@ -623,6 +626,7 @@ export function readSav(bytes: FileBytes, options: ReadSavOptions = {}): DataFil
  *
  * @param bytes - the file's bytes
  * @category Data files
+ * @param options SPSS portable-file settings, including user-defined missing-value handling.
  */
 export function readPor(bytes: FileBytes, options: ReadSpssOptions = {}): DataFileResult {
   checkOptions(options, READ_POR_KEYS, "readPor"); // generated: option-keys.mjs
@@ -717,6 +721,7 @@ function dtaColumns(r: DtaFile): RawColumn[] {
  * auto.data.price;                 // the prices
  * asFactor(auto).levels.foreign;   // ["Domestic", "Foreign"]
  * ```
+ * @param options Stata file-reading settings, including character encoding and handling of extended missing values.
  */
 export function readDta(bytes: FileBytes, options: ReadDtaOptions = {}): DataFileResult {
   checkOptions(options, READ_DTA_KEYS, "readDta"); // generated: option-keys.mjs
@@ -799,6 +804,7 @@ function compareValues(a: number | string, b: number | string): number {
  * f.levels.sex;   // ["male", "female"]
  * asFactor(file, { levels: "both" }).levels.sex;   // ["[1] male", "[2] female"]
  * ```
+ * @param options Settings for converting labelled values to factor levels.
  */
 export function asFactor(file: DataFileResult, options: AsFactorOptions = {}): AsFactorResult {
   checkOptions(options, AS_FACTOR_KEYS, "asFactor"); // generated: option-keys.mjs

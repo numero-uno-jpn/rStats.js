@@ -74,6 +74,7 @@ const uniq = (xs: readonly number[]): number[] => xs.filter((v, i) => xs.indexOf
  *
  * @param chart a result of {@link qcc}
  * @category Descriptive statistics
+ * @param options Operating-characteristic curve settings, including the shift range and number of points.
  */
 export function ocCurves(chart: QccResult, options: OcCurvesOptions = {}): OcCurvesResult {
   checkOptions(options, OC_CURVES_KEYS, "ocCurves"); // generated: option-keys.mjs
@@ -192,6 +193,7 @@ export interface ProcessCapabilityResult {
  * @param chart an xbar or xbar.one chart ({@link qcc})
  * @param specLimits [LSL, USL]; NaN for a one-sided specification
  * @category Descriptive statistics
+ * @param options Confidence level and other settings for process-capability indices.
  */
 export function processCapability(chart: QccResult, specLimits: readonly [number, number] | readonly number[],
   options: ProcessCapabilityOptions = {}): ProcessCapabilityResult {

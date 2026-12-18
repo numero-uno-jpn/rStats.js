@@ -479,6 +479,11 @@
     "en": "a result of {@link readSav}, {@link readPor}, {@link readSas}, {@link readXpt} or {@link readDta}",
     "ja": "{@link readSav}、{@link readPor}、{@link readSas}、{@link readXpt}、{@link readDta} の結果"
   },
+  "asFactor#@param options": {
+    "hash": "3a8ffa803b00",
+    "en": "Settings for converting labelled values to factor levels.",
+    "ja": "ラベル付きの値を因子水準に変換する設定です。"
+  },
   "asFactor#summary": {
     "hash": "d157a8be3bf4",
     "en": "Turns labelled columns into factors, as haven's `as_factor` does: the column of strings and its levels. Each\nvalue is replaced by its label (`levels: \"default\"`, the default; values without a label stay as their text), by\nits label alone (`\"labels\"`), by its text (`\"values\"`) or by both (`\"both\"`). The levels are ordered by value\n(`\"labels\"`: in the file's order) and include the labels of values that the data do not contain; labels given\nto more than one value are one level. Numbers are written as R's as.character writes them. The labels of Stata's\nextended missing values (`.a` to `.z`, from {@link readDta}) are levels too, after those of the values, as in\nhaven. Equivalent to `haven::as_factor()` in R.",
@@ -504,6 +509,11 @@
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
     "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
   },
+  "readCsv#@param options": {
+    "hash": "d94cc56b3cde",
+    "en": "CSV parsing settings, including missing values, column types, and character encoding.",
+    "ja": "欠測値、列の型、文字コードなど、CSV の解析設定です。"
+  },
   "readCsv#summary": {
     "hash": "1ae80f46c0e3",
     "en": "Reads comma-separated values (CSV), as R's `read.csv` does: {@link readTable} with a header, \",\" between the\nfields, quotes \", rows filled, no comments. Equivalent to R's `read.csv()`.",
@@ -513,6 +523,11 @@
     "hash": "b09c279e200f",
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
     "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
+  },
+  "readCsv2#@param options": {
+    "hash": "f4e537572020",
+    "en": "Semicolon-separated parsing settings, including decimal-comma handling and character encoding.",
+    "ja": "小数点のコンマ表記や文字コードなど、セミコロン区切りファイルの解析設定です。"
   },
   "readCsv2#summary": {
     "hash": "1e07b7654e98",
@@ -524,6 +539,11 @@
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
     "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
   },
+  "readDelim#@param options": {
+    "hash": "3bc3accd376c",
+    "en": "Tab-separated parsing settings, including headers, missing values, and character encoding.",
+    "ja": "ヘッダー、欠測値、文字コードなど、タブ区切りファイルの解析設定です。"
+  },
   "readDelim#summary": {
     "hash": "04a4033f2886",
     "en": "Reads tab-separated values (TSV), as R's `read.delim` does. Equivalent to R's `read.delim()`.",
@@ -533,6 +553,11 @@
     "hash": "b09c279e200f",
     "en": "the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)",
     "ja": "テキスト、またはファイルのバイト列 (UTF-8 か Shift_JIS を自動で判定)"
+  },
+  "readDelim2#@param options": {
+    "hash": "d9b7513c8626",
+    "en": "Tab-separated parsing settings with decimal-comma handling and character encoding.",
+    "ja": "小数点のコンマ表記や文字コードに対応する、タブ区切りファイルの解析設定です。"
   },
   "readDelim2#summary": {
     "hash": "b9c180a863a1",
@@ -549,6 +574,11 @@
     "en": "the file's bytes",
     "ja": "ファイルのバイト列"
   },
+  "readDta#@param options": {
+    "hash": "a6ad8525af8e",
+    "en": "Stata file-reading settings, including character encoding and handling of extended missing values.",
+    "ja": "文字コードや拡張欠測値の扱いなど、Stata ファイルの読み込み設定です。"
+  },
   "readDta#summary": {
     "hash": "0f7960cd4fbb",
     "en": "Reads a Stata data file (`.dta`, the formats of Stata 4 to Stata 19: 104 to 121), as haven's `read_dta` does: the\ndata, the variable labels, the value labels (in the file's order), the display formats; dates (%td) as days since\n1970-01-01, date-times (%tc, and %tC with its leap seconds taken out) as seconds since 1970 UTC. Stata's\nextended missing values `.a` to `.z` are null in the data, their letters in the column's `missingTags` (haven's\n`tagged_na`); their labels are kept with the others, and {@link asFactor} turns them into levels as haven does.\nLong strings (strL) are read; strings keep their trailing blanks, which Stata keeps (haven drops them; the labels\nlose theirs, as in haven).\n\nThe formats before 118 do not say their encoding: the strings are read as UTF-8, Shift_JIS or EUC-JP, the one\ntheir bytes fit (with a warning for Shift_JIS and EUC-JP), unless `encoding` says it. Format 120 and 121 (Stata 18's\nalias variables) are read beyond haven; an alias's values are in another frame and are read as missing, with a\nwarning. Formats 102 and 103 (Stata 1 to 3) are not read. Equivalent to `haven::read_dta()` in R.",
@@ -558,6 +588,11 @@
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
     "ja": "ファイルのバイト列"
+  },
+  "readPor#@param options": {
+    "hash": "0b779b899159",
+    "en": "SPSS portable-file settings, including user-defined missing-value handling.",
+    "ja": "利用者定義の欠測値の扱いなど、SPSS ポータブルファイルの読み込み設定です。"
   },
   "readPor#summary": {
     "hash": "23bba604f1ef",
@@ -574,6 +609,11 @@
     "en": "the file's bytes",
     "ja": "ファイルのバイト列"
   },
+  "readSas#@param options": {
+    "hash": "644fcaf7b8d8",
+    "en": "SAS data-set settings, including character encoding and date-time conversion.",
+    "ja": "文字コードや日時の変換など、SAS データセットの読み込み設定です。"
+  },
   "readSas#summary": {
     "hash": "5551e225b9d2",
     "en": "Reads a SAS data set (`.sas7bdat`), as haven's `read_sas` does (without a format catalog): the data, the variable\nlabels, the formats, and dates (by the column's format) as days since 1970-01-01, date-times as seconds since 1970\nUTC and times as seconds. Character columns lose their trailing blanks; a numeric missing value, special ones\n(.A to .Z, ._) included, is null. Compressed data sets (RLE and RDC) are read. Equivalent to `haven::read_sas()`\nin R.",
@@ -588,6 +628,11 @@
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
     "ja": "ファイルのバイト列"
+  },
+  "readSav#@param options": {
+    "hash": "64490c13a11f",
+    "en": "SPSS data-file settings, including user-defined missing-value handling.",
+    "ja": "利用者定義の欠測値の扱いなど、SPSS データファイルの読み込み設定です。"
   },
   "readSav#summary": {
     "hash": "7e3c8b2961e1",
@@ -604,6 +649,11 @@
     "en": "the text, or the bytes of a file",
     "ja": "テキスト、またはファイルのバイト列"
   },
+  "readTable#@param options": {
+    "hash": "0afca6855ed0",
+    "en": "Parsing settings for separators, headers, quoting, missing values, column names, and character encoding.",
+    "ja": "区切り文字、ヘッダー、引用符、欠測値、列名、文字コードなどの解析設定です。"
+  },
   "readTable#summary": {
     "hash": "b9a56d22ab0e",
     "en": "Reads a table of delimited text, as R's `read.table` does (by default whitespace-separated, no header, quotes \" and\n', comments after #). The input is the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically, or as\n`encoding` says; a byte-order mark is dropped). Each column is converted as R's type.convert does: logical (T, F,\nTRUE, FALSE), integer, double, complex (kept as its text), else character (or a factor with stringsAsFactors).\nEquivalent to R's `read.table()`.\n\nBeyond R, for Japanese files: blanks around a number may be full-width (U+3000), and a column whose values are all\nnumbers once full-width digits, signs, point and comma are read as ASCII (１２３, －５, ３．１４) is numeric, with a\nwarning (R keeps both as text). Names and texts that look the same but differ in their Unicode form (NFD, as macOS\nwrites, against NFC) stay apart, as in R, with a warning. Bytes with a UTF-16 byte-order mark (Excel's \"Unicode\ntext\") and ISO-2022-JP are found too; Chinese and Korean encodings are not guessed (give `encoding`).",
@@ -619,6 +669,11 @@
     "en": "the file's bytes",
     "ja": "ファイルのバイト列"
   },
+  "readXlsx#@param options": {
+    "hash": "e2cbb6ddc807",
+    "en": "Workbook-reading settings such as sheet or cell range, missing-value strings, and the number of rows used to guess column types.",
+    "ja": "シートやセル範囲、欠測値を表す文字列、列の型の推定に使う行数など、ブックの読み込み設定です。"
+  },
   "readXlsx#summary": {
     "hash": "f34718a1cf65",
     "en": "Reads a sheet of an Excel workbook (`.xlsx`), as readxl's `read_excel` does: the names from the first row\n(repaired as readxl repairs them: \"...3\" for an empty name, \"x...1\", \"x...3\" for a repeated one), the type of each\ncolumn guessed from its first `guessMax` cells (logical, date, numeric, text, the most general found), and each\ncell coerced to its column's type with readxl's warning when it does not fit. Leading empty rows and columns and\ntrailing ones are left out (unless `range` gives the cells). Dates are date-times: seconds since 1970-01-01 UTC\n(readxl's POSIXct), in the workbook's date system (1900 or 1904).\n\nNot read: the older `.xls` format, formulas (their last computed values are read), cell formatting. Equivalent to\n`readxl::read_excel()` in R. (readxl's `read_xlsx` is the same for .xlsx files.)",
@@ -628,6 +683,11 @@
     "hash": "a00cfe11a8d9",
     "en": "the file's bytes",
     "ja": "ファイルのバイト列"
+  },
+  "readXpt#@param options": {
+    "hash": "f9400add6130",
+    "en": "SAS transport-file reading settings, including encoding and variable-label handling.",
+    "ja": "文字コードや変数ラベルの扱いなど、SAS 転送ファイルの読み込み設定です。"
   },
   "readXpt#summary": {
     "hash": "e5e5fc14ca20",

@@ -23,17 +23,16 @@
             "tsType": "Float64Array<ArrayBufferLike> | readonly T[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Values to divide into groups and summarize.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "index",
@@ -43,17 +42,16 @@
             "tsType": "GroupingLabels | readonly GroupingLabels[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Group labels for each value of `x`, or one label array per grouping factor.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "fun",
@@ -63,17 +61,16 @@
             "tsType": "(values: T[]) => R",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Function applied to the values in each non-empty group.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",

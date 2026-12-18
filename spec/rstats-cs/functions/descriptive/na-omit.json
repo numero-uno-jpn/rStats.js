@@ -21,7 +21,7 @@
             "type": "numeric-vector",
             "required": true,
             "tsType": "Float64Array<ArrayBufferLike> | readonly number[]",
-            "description": "Numeric or categorical vector from which missing values are omitted.",
+            "description": "Numeric or categorical vector from which missing values are omitted.\nNumeric, string, boolean, or nullable vector from which missing values are omitted.",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
             "provenance": {
@@ -92,17 +92,16 @@
             "tsType": "D",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Data frame whose incomplete rows are omitted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",

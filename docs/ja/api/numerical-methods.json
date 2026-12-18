@@ -759,6 +759,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "approx#@param options": {
+    "hash": "c2484e8d76c9",
+    "en": "Interpolation settings, including the output points and method.",
+    "ja": "出力する点と補間方法を含む補間の設定です。"
+  },
+  "approx#@param x": {
+    "hash": "4a8df44e2871",
+    "en": "The x coordinates of the data points.",
+    "ja": "データ点の x 座標です。"
+  },
+  "approx#@param y": {
+    "hash": "aa1aa686cdfa",
+    "en": "The y values corresponding to `x`.",
+    "ja": "`x` に対応する y の値です。"
+  },
   "approx#summary": {
     "hash": "aa5389501b51",
     "en": "Linear or constant interpolation. Equivalent to R's `approx()`.\n\nAs R, it warns (through {@link setWarningHandler}) \"collapsing to unique 'x' values\" where `ties` is not given and\ntwo pairs share an x.",
@@ -779,6 +794,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "barylag#@param x": {
+    "hash": "23405645f489",
+    "en": "The points at which to evaluate the interpolating polynomial.",
+    "ja": "補間多項式を評価する点です。"
+  },
+  "barylag#@param xi": {
+    "hash": "11f5993bc71c",
+    "en": "The interpolation nodes.",
+    "ja": "補間節点です。"
+  },
+  "barylag#@param yi": {
+    "hash": "818ea384df6f",
+    "en": "The values at the corresponding nodes in `xi`.",
+    "ja": "`xi` の各節点に対応する値です。"
+  },
   "barylag#summary": {
     "hash": "af7ddf427b05",
     "en": "Lagrange interpolation in barycentric form through the points (xi, yi). Equivalent to `pracma::barylag()` in R.\nThe points must lie within the range of the nodes.",
@@ -788,6 +818,31 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "constrOptim#@param ci": {
+    "hash": "7f9d8fcd28a8",
+    "en": "The constraint bounds corresponding to the rows of `ui`.",
+    "ja": "`ui` の各行に対応する制約の境界値です。"
+  },
+  "constrOptim#@param f": {
+    "hash": "3574c269cb95",
+    "en": "The objective function to minimize.",
+    "ja": "最小化する目的関数です。"
+  },
+  "constrOptim#@param options": {
+    "hash": "570993b39f48",
+    "en": "Gradient, optimization method, barrier, and outer-iteration settings.",
+    "ja": "勾配、最適化方法、障壁、外側の反復に関する設定です。"
+  },
+  "constrOptim#@param theta": {
+    "hash": "d6d511fac940",
+    "en": "The initial parameter vector, which must lie strictly inside the feasible region.",
+    "ja": "実行可能領域の厳密な内部にある必要がある、初期パラメータベクトルです。"
+  },
+  "constrOptim#@param ui": {
+    "hash": "7422f620c46a",
+    "en": "The constraint matrix; each row defines one linear inequality in `theta`.",
+    "ja": "制約行列です。各行が `theta` に対する 1 つの線形不等式を定義します。"
   },
   "constrOptim#@throws": {
     "hash": "987de9f56cde",
@@ -804,6 +859,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "grad#@param func": {
+    "hash": "0804ebe04be9",
+    "en": "The scalar-valued function to differentiate.",
+    "ja": "微分するスカラー値関数です。"
+  },
+  "grad#@param options": {
+    "hash": "cec8197da0a7",
+    "en": "Finite-difference method and step-size settings.",
+    "ja": "有限差分法とステップ幅の設定です。"
+  },
+  "grad#@param x": {
+    "hash": "e4e2a856ee73",
+    "en": "The point at which to evaluate the gradient.",
+    "ja": "勾配を評価する点です。"
+  },
   "grad#summary": {
     "hash": "531aca15320c",
     "en": "Gradient of a scalar function of a vector. Equivalent to `numDeriv::grad(func, x, method)` in R.",
@@ -813,6 +883,26 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "hermiteInterp#@param di": {
+    "hash": "34abf2b218dc",
+    "en": "The first derivatives at the corresponding nodes in `xi`.",
+    "ja": "`xi` の各節点における 1 階導関数です。"
+  },
+  "hermiteInterp#@param x": {
+    "hash": "a55d94c50027",
+    "en": "The points at which to evaluate the Hermite interpolating polynomial.",
+    "ja": "Hermite 補間多項式を評価する点です。"
+  },
+  "hermiteInterp#@param xi": {
+    "hash": "11f5993bc71c",
+    "en": "The interpolation nodes.",
+    "ja": "補間節点です。"
+  },
+  "hermiteInterp#@param yi": {
+    "hash": "0f953881310d",
+    "en": "The function values at the corresponding nodes in `xi`.",
+    "ja": "`xi` の各節点における関数値です。"
   },
   "hermiteInterp#summary": {
     "hash": "60c73eebff03",
@@ -824,6 +914,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "hessian#@param func": {
+    "hash": "dc6e57c2058e",
+    "en": "The scalar-valued function whose Hessian matrix is computed.",
+    "ja": "ヘッセ行列を計算するスカラー値関数です。"
+  },
+  "hessian#@param options": {
+    "hash": "224c6a33f770",
+    "en": "Richardson step-size settings.",
+    "ja": "Richardson 法のステップ幅の設定です。"
+  },
+  "hessian#@param x": {
+    "hash": "86f6de46fd49",
+    "en": "The point at which to evaluate the Hessian matrix.",
+    "ja": "ヘッセ行列を評価する点です。"
+  },
   "hessian#summary": {
     "hash": "b6a51dfd2791",
     "en": "Hessian matrix of a scalar function of a vector, by Richardson extrapolation (Bates and Watts). Equivalent to\n`numDeriv::hessian(func, x)` in R.",
@@ -833,6 +938,26 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "integrate#@param f": {
+    "hash": "8dcae568b59e",
+    "en": "The function to integrate.",
+    "ja": "積分する関数です。"
+  },
+  "integrate#@param lower": {
+    "hash": "63752b622fd0",
+    "en": "The lower limit of integration.",
+    "ja": "積分区間の下端です。"
+  },
+  "integrate#@param options": {
+    "hash": "ea15cd27f92e",
+    "en": "Integration accuracy and subdivision settings.",
+    "ja": "積分精度と部分区間数の設定です。"
+  },
+  "integrate#@param upper": {
+    "hash": "b51c1cd4c97e",
+    "en": "The upper limit of integration.",
+    "ja": "積分区間の上端です。"
   },
   "integrate#summary": {
     "hash": "ad2a30ccf67e",
@@ -844,6 +969,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "jacobian#@param func": {
+    "hash": "dc5a1f8315a1",
+    "en": "The vector-valued function to differentiate.",
+    "ja": "微分するベクトル値関数です。"
+  },
+  "jacobian#@param options": {
+    "hash": "cec8197da0a7",
+    "en": "Finite-difference method and step-size settings.",
+    "ja": "有限差分法とステップ幅の設定です。"
+  },
+  "jacobian#@param x": {
+    "hash": "51d59ec59620",
+    "en": "The point at which to evaluate the Jacobian matrix.",
+    "ja": "ヤコビ行列を評価する点です。"
+  },
   "jacobian#summary": {
     "hash": "a5540fc8ad79",
     "en": "Jacobian of a vector function of a vector: row i holds the derivatives of the i-th value. Equivalent to\n`numDeriv::jacobian(func, x, method)` in R.",
@@ -853,6 +993,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "nlm#@param f": {
+    "hash": "96f110b1f7bc",
+    "en": "The objective function; it returns a value or a value with its analytic gradient.",
+    "ja": "目的関数です。値、または値と解析的な勾配を返します。"
+  },
+  "nlm#@param options": {
+    "hash": "04c882c3bef1",
+    "en": "Convergence tolerances, parameter and objective scales, and iteration settings.",
+    "ja": "収束許容誤差、パラメータと目的関数の尺度、反復の設定です。"
+  },
+  "nlm#@param p": {
+    "hash": "63bb7309836f",
+    "en": "The initial parameter vector.",
+    "ja": "初期パラメータベクトルです。"
   },
   "nlm#@throws": {
     "hash": "1614563502fd",
@@ -869,6 +1024,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "nlminb#@param objective": {
+    "hash": "3574c269cb95",
+    "en": "The objective function to minimize.",
+    "ja": "最小化する目的関数です。"
+  },
+  "nlminb#@param options": {
+    "hash": "a2652a039b51",
+    "en": "Parameter bounds, scaling, optional derivatives, and optimization controls.",
+    "ja": "パラメータの境界、尺度化、任意の導関数、最適化制御の設定です。"
+  },
+  "nlminb#@param start": {
+    "hash": "63bb7309836f",
+    "en": "The initial parameter vector.",
+    "ja": "初期パラメータベクトルです。"
+  },
   "nlminb#@throws": {
     "hash": "241f9e5d76c9",
     "en": "RangeError for an empty start, a scale not positive and finite, lower > upper, a non-finite objective at the\n  start, or a gradient of the wrong length or with missing values (a control value out of its range is not an error:\n  the start is returned with convergence 1, as R, see {@link NlminbControl}).",
@@ -883,6 +1053,31 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "ode#@param func": {
+    "hash": "260cea77e407",
+    "en": "The derivative function, evaluated as `func(t, y, parms)`.",
+    "ja": "`func(t, y, parms)` として評価する導関数関数です。"
+  },
+  "ode#@param options": {
+    "hash": "73086e160df1",
+    "en": "The integration method to use for each time interval.",
+    "ja": "各時間区間で使用する積分方法です。"
+  },
+  "ode#@param parms": {
+    "hash": "1ce3625d82f3",
+    "en": "Additional parameters passed to `func`.",
+    "ja": "`func` に渡す追加パラメータです。"
+  },
+  "ode#@param times": {
+    "hash": "b9e4403050a7",
+    "en": "The time points at which to return the solution.",
+    "ja": "解を返す時点です。"
+  },
+  "ode#@param y": {
+    "hash": "1f0e18690253",
+    "en": "The initial state vector at `times[0]`.",
+    "ja": "`times[0]` における初期状態ベクトルです。"
   },
   "ode#@returns": {
     "hash": "61d535f03465",
@@ -899,6 +1094,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "optim#@param fn": {
+    "hash": "380ec3801fd9",
+    "en": "The objective function to minimize or maximize.",
+    "ja": "最小化または最大化する目的関数です。"
+  },
+  "optim#@param options": {
+    "hash": "dade10dafabd",
+    "en": "Optimization method, bounds, gradient, Hessian, and control settings.",
+    "ja": "最適化方法、境界、勾配、ヘッセ行列、制御の設定です。"
+  },
+  "optim#@param par": {
+    "hash": "63bb7309836f",
+    "en": "The initial parameter vector.",
+    "ja": "初期パラメータベクトルです。"
+  },
   "optim#summary": {
     "hash": "903cde0d2e31",
     "en": "General-purpose minimisation of `fn` from the starting point `par`. Equivalent to R's `optim()`. The same methods\nwith the same iterations, so the same results and counts, except CG: after an accepted step it tries the minimum of\nthe parabola through the start and the accepted point, where R's cgmin always tries the midpoint (so CG's path,\nresults and counts differ from R's).",
@@ -909,6 +1119,26 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "optimHess#@param control": {
+    "hash": "c37632f83d37",
+    "en": "Scaling and finite-difference step settings.",
+    "ja": "尺度化と有限差分のステップ幅の設定です。"
+  },
+  "optimHess#@param fn": {
+    "hash": "1d434ecbe091",
+    "en": "The objective function whose Hessian is computed.",
+    "ja": "ヘッセ行列を計算する目的関数です。"
+  },
+  "optimHess#@param gr": {
+    "hash": "e2c5cbf65fa4",
+    "en": "The gradient function; when omitted, the gradient is computed numerically.",
+    "ja": "勾配関数です。省略すると勾配を数値的に計算します。"
+  },
+  "optimHess#@param par": {
+    "hash": "2e7ed80d3f84",
+    "en": "The parameter vector at which to compute the Hessian.",
+    "ja": "ヘッセ行列を計算する位置のパラメータベクトルです。"
+  },
   "optimHess#summary": {
     "hash": "deebb7aec5c6",
     "en": "Numerically differentiated Hessian of fn at par, from central differences of the gradient (gr, or the numerical\ngradient of fn). Equivalent to R's `optimHess()`. `control` uses `fnscale`, `parscale` and `ndeps`.",
@@ -918,6 +1148,26 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "optimize#@param f": {
+    "hash": "f5d54992f5cc",
+    "en": "The scalar-valued function to minimize or maximize.",
+    "ja": "最小化または最大化するスカラー値関数です。"
+  },
+  "optimize#@param lower": {
+    "hash": "e55ecd45e22d",
+    "en": "The finite lower endpoint of the search interval.",
+    "ja": "探索区間の有限な下端です。"
+  },
+  "optimize#@param options": {
+    "hash": "4d61a7b40e8d",
+    "en": "Settings for minimization or maximization and search accuracy.",
+    "ja": "最小化または最大化と探索精度の設定です。"
+  },
+  "optimize#@param upper": {
+    "hash": "e52c634fec1f",
+    "en": "The finite upper endpoint of the search interval.",
+    "ja": "探索区間の有限な上端です。"
   },
   "optimize#summary": {
     "hash": "b055a4008627",
@@ -938,6 +1188,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "polyroot#@param z": {
+    "hash": "812ad445f827",
+    "en": "The polynomial coefficients in increasing order of power, from the constant term through the highest-degree term.",
+    "ja": "定数項から最高次項まで、べきの昇順に並べた多項式の係数です。"
   },
   "polyroot#@throws": {
     "hash": "f6d68d97c38c",
@@ -964,6 +1219,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "spline#@param options": {
+    "hash": "7c821ced75d9",
+    "en": "Spline method and output-point settings.",
+    "ja": "スプラインの方法と出力点の設定です。"
+  },
+  "spline#@param x": {
+    "hash": "4a8df44e2871",
+    "en": "The x coordinates of the data points.",
+    "ja": "データ点の x 座標です。"
+  },
+  "spline#@param y": {
+    "hash": "aa1aa686cdfa",
+    "en": "The y values corresponding to `x`.",
+    "ja": "`x` に対応する y の値です。"
+  },
   "spline#summary": {
     "hash": "95970a491bd0",
     "en": "Cubic spline interpolation at given or equally spaced points. Equivalent to R's `spline()`.\n\nAs R, it warns (through {@link setWarningHandler}) \"collapsing to unique 'x' values\" where `ties` is not given and\ntwo pairs share an x, and with `method: \"periodic\"` \"spline: first and last y values differ - using y[1] for both\"\nwhere they differ.",
@@ -984,6 +1254,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "splinefun#@param options": {
+    "hash": "719c7ec9be12",
+    "en": "Spline method and tie-handling settings.",
+    "ja": "スプラインの方法と同値の処理の設定です。"
+  },
+  "splinefun#@param x": {
+    "hash": "4a8df44e2871",
+    "en": "The x coordinates of the data points.",
+    "ja": "データ点の x 座標です。"
+  },
+  "splinefun#@param y": {
+    "hash": "aa1aa686cdfa",
+    "en": "The y values corresponding to `x`.",
+    "ja": "`x` に対応する y の値です。"
+  },
   "splinefun#summary": {
     "hash": "2bcbcba33966",
     "en": "The cubic spline through the points, as a function of `x` and the order of derivative (0 to 3; a fraction is\ntruncated, as R does). Equivalent to R's `splinefun()`. Except that the third derivative of `\"monoH.FC\"` is the\nexact one (see {@link splinefunH}). The order of derivative is the second argument of the function or its option\n`deriv` ({@link SplineFunction}).\n\nAs R, it warns (through {@link setWarningHandler}) when the function is made: \"collapsing to unique 'x' values\"\nwhere `ties` is not given and two pairs share an x, and with `method: \"periodic\"` \"spline: first and last y values\ndiffer - using y[1L] for both\" where they differ.",
@@ -994,6 +1279,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "splinefunH#@param m": {
+    "hash": "28f5db36a2db",
+    "en": "The slopes at the corresponding nodes in `x`.",
+    "ja": "`x` の各節点における傾きです。"
+  },
+  "splinefunH#@param x": {
+    "hash": "11f5993bc71c",
+    "en": "The interpolation nodes.",
+    "ja": "補間節点です。"
+  },
+  "splinefunH#@param y": {
+    "hash": "c980f7068104",
+    "en": "The function values at the corresponding nodes in `x`.",
+    "ja": "`x` の各節点における関数値です。"
+  },
   "splinefunH#summary": {
     "hash": "3a5a639ae4be",
     "en": "The cubic Hermite spline with values `y` and slopes `m` at the points `x`, as a function of `x` and the order of\nderivative (0 to 3; a fraction is truncated, as R does); linear outside the data. Equivalent to R's `splinefunH()`.\nExcept for the third derivative: on [x_i, x_{i+1}] it is the exact (6 m_i + 6 m_{i+1} - 12 delta) / h^2, with\nh = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, where R divides by h only once (the two agree when h = 1). The\norder of derivative is the second argument of the function or its option `deriv` ({@link SplineFunction}).",
@@ -1003,6 +1303,26 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "uniroot#@param f": {
+    "hash": "bee2a5577e7c",
+    "en": "The scalar-valued function whose root is sought.",
+    "ja": "根を求めるスカラー値関数です。"
+  },
+  "uniroot#@param lower": {
+    "hash": "0ae6bb93ba3e",
+    "en": "The lower endpoint of the interval containing the root.",
+    "ja": "根を含む区間の下端です。"
+  },
+  "uniroot#@param options": {
+    "hash": "d38e8f84a232",
+    "en": "Root-search accuracy, iteration limit, and interval-extension settings.",
+    "ja": "根の探索精度、反復回数の上限、区間拡張の設定です。"
+  },
+  "uniroot#@param upper": {
+    "hash": "9284233026b9",
+    "en": "The upper endpoint of the interval containing the root.",
+    "ja": "根を含む区間の上端です。"
   },
   "uniroot#summary": {
     "hash": "c70577a0932a",

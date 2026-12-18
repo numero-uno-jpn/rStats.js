@@ -929,6 +929,7 @@ function read(fn: string, input: string | FileBytes, options: ReadTableOptions, 
  * t.data;      // { x: [1, 2], y: ["a", "b"] }
  * t.columns;   // [{ name: "x", type: "integer" }, { name: "y", type: "character" }]
  * ```
+ * @param options Parsing settings for separators, headers, quoting, missing values, column names, and character encoding.
  */
 export function readTable(input: string | FileBytes, options: ReadTableOptions = {}): ReadTableResult {
   checkOptions(options, READ_TABLE_KEYS, "readTable"); // generated: option-keys.mjs
@@ -946,6 +947,7 @@ export function readTable(input: string | FileBytes, options: ReadTableOptions =
  * const t = readCsv("id,group,score\n1,a,3.5\n2,b,NA\n");
  * t.data;   // { id: [1, 2], group: ["a", "b"], score: [3.5, null] }
  * ```
+ * @param options CSV parsing settings, including missing values, column types, and character encoding.
  */
 export function readCsv(input: string | FileBytes, options: ReadTableOptions = {}): ReadTableResult {
   checkOptions(options, READ_CSV_KEYS, "readCsv"); // generated: option-keys.mjs
@@ -957,6 +959,7 @@ export function readCsv(input: string | FileBytes, options: ReadTableOptions = {
  *
  * @param input - the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
  * @category Data files
+ * @param options Semicolon-separated parsing settings, including decimal-comma handling and character encoding.
  */
 export function readCsv2(input: string | FileBytes, options: ReadTableOptions = {}): ReadTableResult {
   checkOptions(options, READ_CSV2_KEYS, "readCsv2"); // generated: option-keys.mjs
@@ -968,6 +971,7 @@ export function readCsv2(input: string | FileBytes, options: ReadTableOptions = 
  *
  * @param input - the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
  * @category Data files
+ * @param options Tab-separated parsing settings, including headers, missing values, and character encoding.
  */
 export function readDelim(input: string | FileBytes, options: ReadTableOptions = {}): ReadTableResult {
   checkOptions(options, READ_DELIM_KEYS, "readDelim"); // generated: option-keys.mjs
@@ -979,6 +983,7 @@ export function readDelim(input: string | FileBytes, options: ReadTableOptions =
  *
  * @param input - the text, or the bytes of a file (UTF-8 or Shift_JIS, found automatically)
  * @category Data files
+ * @param options Tab-separated parsing settings with decimal-comma handling and character encoding.
  */
 export function readDelim2(input: string | FileBytes, options: ReadTableOptions = {}): ReadTableResult {
   checkOptions(options, READ_DELIM2_KEYS, "readDelim2"); // generated: option-keys.mjs

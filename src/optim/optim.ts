@@ -604,6 +604,10 @@ function annealing(s: Scaled, start: readonly number[], maxit: number, perTemper
  * Numerically differentiated Hessian of fn at par, from central differences of the gradient (gr, or the numerical
  * gradient of fn). Equivalent to R's `optimHess()`. `control` uses `fnscale`, `parscale` and `ndeps`.
  *
+ * @param par The parameter vector at which to compute the Hessian.
+ * @param fn The objective function whose Hessian is computed.
+ * @param gr The gradient function; when omitted, the gradient is computed numerically.
+ * @param control Scaling and finite-difference step settings.
  * @example
  * ```ts
  * optimHess([1, 2], (x) => x[0] ** 2 + 3 * x[0] * x[1] + x[1] ** 2); // [[2, 3], [3, 2]]
@@ -679,6 +683,9 @@ const METHODS: readonly OptimMethod[] = ["Nelder-Mead", "BFGS", "CG", "L-BFGS-B"
  * the parabola through the start and the accepted point, where R's cgmin always tries the midpoint (so CG's path,
  * results and counts differ from R's).
  *
+ * @param par The initial parameter vector.
+ * @param fn The objective function to minimize or maximize.
+ * @param options Optimization method, bounds, gradient, Hessian, and control settings.
  * @example
  * ```ts
  * const rosen = (x: number[]) => 100 * (x[1] - x[0] ** 2) ** 2 + (1 - x[0]) ** 2;

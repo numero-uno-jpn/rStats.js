@@ -145,18 +145,17 @@
                 }
               }
             ],
+            "description": "SPSS portable-file settings, including user-defined missing-value handling.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(bytes: FileBytes, options?: ReadSpssOptions): DataFileResult",

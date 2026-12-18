@@ -23,17 +23,16 @@
             "tsType": "EwmaResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The EWMA chart result containing the group statistics, smoothed values, and control limits.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: EwmaResult): { layers: { points: { x: number; y: number; phase: string; }[]; smooth: { x: number; y: number; lcl: number; ucl: number; violation: boolean; }[]; center: { y: number; }[]; }; meta: { title: string; xLabel: string; yLabel: string; calibrationEnd: number; lambda: number; nsigmas: number; stdDev: number; }; }",
@@ -46,7 +45,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for an EWMA chart from {@link ewma } (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).",
+    "summary": "Plot data for an EWMA chart from {@link ewma } (as qcc's plot of an ewma object): the group statistics, the\nexponentially weighted moving average with its control limits at each point, the center, and the smoothed values\noutside their limits.\nNot an R function. R's plots draw these values without returning them.\n\nLayers: `points` (`x`, `y` the group statistic, `phase`); `smooth` (`x`, `y` the smoothed value, `lcl`, `ucl`,\n`violation`); `center` (`y`).\n\n *",
     "details": [
       "The function is not an R function. R's plots draw these values without returning them, so this function exposes the plotted data as a result object.",
       "The points layer holds the group statistics, each tagged with its phase.",

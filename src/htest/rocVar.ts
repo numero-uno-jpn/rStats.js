@@ -527,11 +527,27 @@ function checkProb(v: number, name: string): void {
  * @category Hypothesis tests
  */
 export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
-/** One curve from {@link roc}: its AUC and sizes. */
+/**
+ * One curve from {@link roc}: its AUC and sizes.
+ *
+ * @param curve ROC curve whose AUC and case/control sample sizes are used.
+ * @param options Power, sample-size, significance-level, and variance settings for the calculation.
+ */
 export function powerRocTest(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
-/** Two paired curves from {@link roc}. */
+/**
+ * Two paired curves from {@link roc}.
+ *
+ * @param roc1 Reference ROC curve in the paired comparison.
+ * @param roc2 Second ROC curve compared with the reference.
+ * @param options Power, sample-size, significance-level, and variance settings for the comparison.
+ */
 export function powerRocTest(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
-/** Two curves from their binormal parameters. */
+/**
+ * Two curves from their binormal parameters.
+ *
+ * @param parameters Binormal parameters defining the pair of ROC curves.
+ * @param options Power, sample-size, significance-level, and variance settings for the comparison.
+ */
 export function powerRocTest(parameters: BinormalPairParameters, options: PowerRocTestOptions): PowerRocTestResult;
 export function powerRocTest(
   a: PowerRocTestOptions | RocResult | BinormalPairParameters,

@@ -591,7 +591,7 @@ export function polySpline(s: SplineObject): PolySpline {
  * @param options Optional derivative order (`deriv`), default 0 for the function itself.
  * @category Smoothing
  */
-export function predictSpline(s: SplineObject, x: readonly number[], options: { deriv?: number } = {}): {
+export function predictSpline(s: SplineObject, x: readonly number[], options: { /** Derivative order to evaluate: 0 (default) for the spline itself, or 1 to 3. */ deriv?: number } = {}): {
   /** The points the spline was evaluated at (the input `x`). */
   x: number[];
   /** The values of the spline (or of its derivative) at `x`. */

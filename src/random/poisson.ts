@@ -221,6 +221,7 @@ function poissonOfGamma(sz: number, num: number, den: number): number {
  * @param size Target number of successes (dispersion parameter; need not be an integer).
  * @param options.prob Probability of success in each trial. Give exactly one of `prob` and `mu`.
  * @param options.mu Mean (alternative parametrization). Give exactly one of `prob` and `mu`.
+ * @param options Choose the `prob` or `mu` parameterization.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  * @throws TypeError unless exactly one of `prob` and `mu` is given.
  *
@@ -233,7 +234,7 @@ function poissonOfGamma(sz: number, num: number, den: number): number {
  *
  * @category Random numbers
  */
-export function rnbinom(n: number, size: number, options: { prob?: number; mu?: number }): number[] {
+export function rnbinom(n: number, size: number, options: { /** Probability of success in each trial. Give exactly one of `prob` and `mu`. */ prob?: number; /** Mean (alternative parameterization). Give exactly one of `prob` and `mu`. */ mu?: number }): number[] {
   checkOptions(options, RNBINOM_KEYS, "rnbinom"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   size = naNumber(size); // generated: na-normalize.mjs

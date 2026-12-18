@@ -2389,6 +2389,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "acf2Ar#@param acf": {
+    "hash": "8259ced2ac83",
+    "en": "Autocorrelation or autocovariance sequence, starting with lag 0.",
+    "ja": "ラグ 0 から始まる自己相関または自己共分散の系列です。"
+  },
   "acf2Ar#@throws": {
     "hash": "c9a1037ba1e6",
     "en": "RangeError for fewer than 2 values, missing values, or a sequence that is not positive definite.",
@@ -2494,6 +2499,11 @@
     "en": "Simulates an ARIMA process, drawing as R does (the burn-in first, then the n innovations, from R's random stream; see\n{@link setSeed}), so the values equal R's for the same seed. Equivalent to R's `arima.sim()`. The output has n values,\nor n + d with d integrations (the first d are 0). Unlike R, an `innov` shorter than n, unknown model fields and a\nnon-integer n are errors.",
     "ja": "ARIMA 過程をシミュレートします。乱数は R と同じ順序で引くため (先に助走 (バーンイン)、次に n 個のイノベーション。R の乱数の流れから。{@link setSeed} を参照)、同じシードなら値は R と一致します。R の `arima.sim()` と同等です。出力は n 個の値です。d 回の積分がある場合は n + d 個です (先頭の d 個は 0)。R と違い、n より短い `innov`、未知のモデルのフィールド、整数でない n はエラーです。"
   },
+  "arimaorder#@param fit": {
+    "hash": "57af1da219c6",
+    "en": "ARIMA model fit whose orders are to be returned.",
+    "ja": "次数を取得する ARIMA モデルの当てはめ結果です。"
+  },
   "arimaorder#summary": {
     "hash": "a3f5d7c90575",
     "en": "The (p, d, q) or (p, d, q, P, D, Q, frequency) of an ARIMA fit (forecast's `arimaorder()`). Equivalent to `forecast::arimaorder()` in R.",
@@ -2578,6 +2588,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "bandwidthKernel#@param k": {
+    "hash": "8dbd9dc6db9c",
+    "en": "Smoothing kernel whose bandwidth is calculated.",
+    "ja": "帯域幅を計算する平滑化カーネルです。"
   },
   "bandwidthKernel#summary": {
     "hash": "fa78bfabc793",
@@ -2739,6 +2754,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "convolve#@param options": {
+    "hash": "a26720685fdc",
+    "en": "Correlation or convolution mode and output type.",
+    "ja": "相関または畳み込みのモードと出力型を指定します。"
+  },
+  "convolve#@param x": {
+    "hash": "4d6267702e52",
+    "en": "First input sequence.",
+    "ja": "1 つ目の入力系列です。"
+  },
+  "convolve#@param y": {
+    "hash": "5fb4d2291107",
+    "en": "Second input sequence.",
+    "ja": "2 つ目の入力系列です。"
+  },
   "convolve#@throws": {
     "hash": "3cb47171111f",
     "en": "RangeError for unequal lengths with \"circular\", an empty x or y with \"open\" or \"filter\", or y longer than x with\n  \"filter\".",
@@ -2869,6 +2899,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "dfKernel#@param k": {
+    "hash": "55df327e1487",
+    "en": "Smoothing kernel whose equivalent degrees of freedom are calculated.",
+    "ja": "等価自由度を計算する平滑化カーネルです。"
+  },
   "dfKernel#summary": {
     "hash": "a0e1863d46bd",
     "en": "The equivalent degrees of freedom of a smoothing kernel, 2 / sum k[i]^2. Equivalent to R's `df.kernel()`.",
@@ -2974,6 +3009,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "fft#@param options": {
+    "hash": "2b66d6437afb",
+    "en": "Whether to compute the unnormalised inverse transform.",
+    "ja": "正規化しない逆変換を計算するかどうかを指定します。"
+  },
+  "fft#@param z": {
+    "hash": "b8a7e8ae3752",
+    "en": "Real-valued input vector or complex vector to transform.",
+    "ja": "変換する実数ベクトルまたは複素数ベクトルです。"
+  },
   "fft#summary": {
     "hash": "bd5c3ecbac1e",
     "en": "The discrete Fourier transform y[h] = sum_k z[k] exp(-2 pi i k h / n) of a real or complex vector of any length (the\ninverse with +, not divided by n). Equivalent to R's `fft()`. A vector only; agrees with R to 1e-12 relative (R's\nerror for a length with a large prime factor is about 1e-13; rStats.js's stays about 1e-15). A missing value makes\nevery value NaN (R leaves some values finite).",
@@ -3047,7 +3092,7 @@
   "forecastFromArima#summary": {
     "hash": "fccd4e1e5745",
     "en": "Point forecasts and prediction intervals from a {@link forecastArima} or stats {@link arima} fit. A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
-    "ja": "{@link forecastArima} の当てはめから点予測と予測区間を求めます (forecast の `forecast.Arima()`)。1 未満の予測期間 `h` は (R と同じく) エラーで、小数は切り捨てられます。\nR の `forecast::forecast()` と同等です。"
+    "ja": "{@link forecastArima} または stats の {@link arima} の当てはめから点予測と予測区間を求めます。予測期間 `h` が 1 未満の場合は (R と同じく) エラーになり、小数の場合は切り捨てられます。\nR の `forecast::forecast()` と同等です。"
   },
   "forecastStlm#@param fit": {
     "hash": "6450ffa18f85",
@@ -3284,6 +3329,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kernapply(0)#@param k": {
+    "hash": "24028d84614e",
+    "en": "Smoothing kernel applied to the series, or the second kernel to convolve.",
+    "ja": "系列に適用する平滑化カーネル、または畳み込みに使う 2 つ目のカーネルです。"
+  },
+  "kernapply(0)#@param options": {
+    "hash": "5757699b6384",
+    "en": "Whether to wrap the series around its ends when smoothing.",
+    "ja": "平滑化の際に系列の両端をつなげて扱うかどうかを指定します。"
+  },
+  "kernapply(0)#@param x": {
+    "hash": "e996799e4e2f",
+    "en": "Numeric series, matrix-like columns, or a kernel to combine with `k`.",
+    "ja": "数値系列、行列状の列、または `k` と組み合わせるカーネルです。"
+  },
   "kernapply(0)#@throws": {
     "hash": "5181d4df8141",
     "en": "RangeError when the series is shorter than the kernel (2m + 1), also with `circular`.",
@@ -3298,6 +3358,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "kernapply(1)#@param k": {
+    "hash": "24028d84614e",
+    "en": "Smoothing kernel applied to the series, or the second kernel to convolve.",
+    "ja": "系列に適用する平滑化カーネル、または畳み込みに使う 2 つ目のカーネルです。"
+  },
+  "kernapply(1)#@param options": {
+    "hash": "5757699b6384",
+    "en": "Whether to wrap the series around its ends when smoothing.",
+    "ja": "平滑化の際に系列の両端をつなげて扱うかどうかを指定します。"
+  },
+  "kernapply(1)#@param x": {
+    "hash": "e996799e4e2f",
+    "en": "Numeric series, matrix-like columns, or a kernel to combine with `k`.",
+    "ja": "数値系列、行列状の列、または `k` と組み合わせるカーネルです。"
   },
   "kernapply(1)#@throws": {
     "hash": "5181d4df8141",
@@ -3314,6 +3389,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kernapply(2)#@param k": {
+    "hash": "24028d84614e",
+    "en": "Smoothing kernel applied to the series, or the second kernel to convolve.",
+    "ja": "系列に適用する平滑化カーネル、または畳み込みに使う 2 つ目のカーネルです。"
+  },
+  "kernapply(2)#@param x": {
+    "hash": "e996799e4e2f",
+    "en": "Numeric series, matrix-like columns, or a kernel to combine with `k`.",
+    "ja": "数値系列、行列状の列、または `k` と組み合わせるカーネルです。"
+  },
   "kernapply(2)#@throws": {
     "hash": "5181d4df8141",
     "en": "RangeError when the series is shorter than the kernel (2m + 1), also with `circular`.",
@@ -3328,6 +3413,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "kernel#@param coef": {
+    "hash": "affabc2239c1",
+    "en": "Kernel name or its coefficient sequence.",
+    "ja": "カーネル名または係数の系列です。"
+  },
+  "kernel#@param options": {
+    "hash": "f06aea8d1d02",
+    "en": "Kernel construction settings, including the half-width or order where required.",
+    "ja": "必要に応じて半幅や次数を含む、カーネルの構築設定です。"
   },
   "kernel#@throws": {
     "hash": "42db5228f184",
@@ -3344,6 +3439,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "kernelCoefficients#@param k": {
+    "hash": "f4bc7a05faa9",
+    "en": "Smoothing kernel whose coefficients are returned.",
+    "ja": "係数を取得する平滑化カーネルです。"
+  },
   "kernelCoefficients#summary": {
     "hash": "e07a3fe75625",
     "en": "The kernel's coefficients on -m..m. Not an R function. R writes `k[-m:m]`.",
@@ -3353,6 +3453,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "kernelValue#@param i": {
+    "hash": "15f14338ac6f",
+    "en": "Integer index of the coefficient, truncated toward zero.",
+    "ja": "係数の整数インデックスです。小数は 0 に向かって切り捨てられます。"
+  },
+  "kernelValue#@param k": {
+    "hash": "ee92d34885ff",
+    "en": "Smoothing kernel whose coefficient is requested.",
+    "ja": "係数を取得する平滑化カーネルです。"
   },
   "kernelValue#summary": {
     "hash": "08f36fb6e96b",
@@ -3519,6 +3629,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "mvfft#@param columns": {
+    "hash": "0ae3d918e1e5",
+    "en": "Input vectors, one per column, to transform.",
+    "ja": "変換する入力ベクトルです。列ごとに 1 つ指定します。"
+  },
+  "mvfft#@param options": {
+    "hash": "2b66d6437afb",
+    "en": "Whether to compute the unnormalised inverse transform.",
+    "ja": "正規化しない逆変換を計算するかどうかを指定します。"
+  },
   "mvfft#@throws": {
     "hash": "1348e80a8b42",
     "en": "RangeError when the columns differ in length.",
@@ -3578,6 +3698,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "nextn#@param factors": {
+    "hash": "018b1e0c3355",
+    "en": "Allowed integer factors (each at least 2) of the resulting length.",
+    "ja": "結果の長さを構成できる、許可された整数の因数です (それぞれ 2 以上)。"
+  },
+  "nextn#@param n": {
+    "hash": "9bf2bbcc1940",
+    "en": "Non-negative integer whose next admissible transform length is requested.",
+    "ja": "次に使える変換長を求める、0 以上の整数です。"
   },
   "nextn#@throws": {
     "hash": "98759ca5b300",

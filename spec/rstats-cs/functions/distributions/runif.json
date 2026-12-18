@@ -87,18 +87,17 @@
                 ]
               }
             ],
+            "description": "Lower and upper limits of the interval.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(n: number, options?: { min?: number; max?: number; }): number[]",

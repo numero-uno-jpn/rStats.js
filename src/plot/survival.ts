@@ -60,7 +60,9 @@ export interface SurvStepRow {
  * Layers: `steps` (`x`, `y`, `ymin`, `ymax`, `group`); `censor` (`x`, `y`, `group`, `n`: the number censored);
  * `riskTable` (`x`, `group`, `nRisk`).
  *
- * @example
+ *  * @param fit The survival-curve fit to represent.
+ * @param options The curve scale and the times to display in the risk table.
+@example
  * ```ts
  * const fit = survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
  * const { layers } = survPlotData(fit);
@@ -142,7 +144,8 @@ export function survPlotData(
  * Layer `steps`: `x` (time), `y` (the estimate), `se` (the square root of its variance), `group` (the curve's name),
  * `cause`, `stratum`.
  *
- * @example
+ *  * @param fit The competing-risks cumulative incidence result whose group- and cause-specific curves are plotted.
+@example
  * ```ts
  * cumincPlotData(cuminc([1, 2, 3, 4], [1, 2, 1, 0])).layers.steps;
  * ```
@@ -191,7 +194,8 @@ export function cumincPlotData(fit: CumincResult) {
  * Layers: `curve` (`x` = 1 - specificity, `y` = sensitivity, `specificity`, `threshold`); `diagonal`; `best`.
  * `meta.auc` is the area under the curve.
  *
- * @example
+ *  * @param fit The ROC analysis result containing the curve, diagonal, and best Youden-index point.
+@example
  * ```ts
  * const r = roc([0, 0, 1, 1, 0, 1], [0.1, 0.4, 0.35, 0.8, 0.2, 0.9]);
  * rocPlotData(r).meta.auc; // r.auc
@@ -274,7 +278,9 @@ export interface SurvTableDataOptions {
  * Layer `rows`: `x` (time), `group`, `nRisk`, `pctRisk` (percent of the stratum's number at the start), `nEvent`,
  * `nCensor`, `cumEvent`, `cumCensor`, `surv`, `lower`, `upper`, `cumhaz`.
  *
- * @example
+ *  * @param fit The survival-curve fit from which to calculate the risk and event tables.
+ * @param options The times at which to report the risk and event table.
+@example
  * ```ts
  * const fit = survfit([5, 8, 12, 12, 20], [1, 0, 1, 1, 0]);
  * survTableData(fit, { times: [0, 10, 20] }).layers.rows.map((r) => r.nRisk); // [5, 3, 1]
@@ -361,7 +367,8 @@ export function survTableData(fit: SurvfitResult, options: SurvTableDataOptions 
  * Layer `rows`: `term`, `level` (`""` for a numeric covariate), `coef` (the coefficient's name, `""` for a reference),
  * `n`, `estimate` (the hazard ratio), `lower`, `upper`, `pValue`, `reference`.
  *
- * @example
+ *  * @param fit The formula-based Cox proportional hazards fit whose hazard ratios and confidence limits are plotted.
+@example
  * ```ts
  * const d = { time: [5, 3, 8, 1, 9, 4, 7, 2], status: [1, 1, 0, 1, 0, 1, 1, 1], g: ["a", "b", "a", "b", "a", "b", "a", "b"] };
  * coxphForestData(coxph("Surv(time, status) ~ g", d)).layers.rows.map((r) => r.level); // ["a", "b"]

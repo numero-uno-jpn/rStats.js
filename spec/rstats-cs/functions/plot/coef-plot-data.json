@@ -23,17 +23,16 @@
             "tsType": "LmResult & { coefNames?: readonly string[]; }",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The fitted linear model whose coefficients and confidence intervals are plotted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -100,18 +99,17 @@
                 ]
               }
             ],
+            "description": "The confidence level and whether to include the intercept.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: LmResult & { coefNames?: readonly string[]; }, options?: { level?: number; intercept?: boolean; }): { layers: { coefficients: { term: string; estimate: number; lower: number; upper: number; y: number; }[]; }; meta: { xLabel: string; }; }",
@@ -124,7 +122,7 @@
     ]
   },
   "semantics": {
-    "summary": "Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval ({@link confint}).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `coefficients`: `term`, `estimate`, `lower`, `upper`, `y` (from the top: the number of coefficients down to 1).",
+    "summary": "Plot data for a coefficient plot of a linear model: each coefficient with its confidence interval ({@link confint}).\nNot an R function. R's plots draw these values without returning them.\n\nLayer `coefficients`: `term`, `estimate`, `lower`, `upper`, `y` (from the top: the number of coefficients down to 1).\n\n *",
     "details": [
       "The result has one layer, coefficients, with one row per coefficient: term, estimate, lower, upper and y.",
       "lower and upper are the confidence limits of confint(fit) at the requested level, which defaults to 0.95.",

@@ -1109,6 +1109,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "match#@param options": {
+    "hash": "a913d1835c62",
+    "en": "Matching estimand, number of matches, caliper, and tie-handling settings.",
+    "ja": "マッチングの推定対象、マッチ数、キャリパー、同順位の処理方法を指定します。"
+  },
+  "match#@param tr": {
+    "hash": "a76bce68cbb0",
+    "en": "Treatment indicator for each unit (boolean, numeric, or string labels).",
+    "ja": "各対象の処置指標です (真偽値、数値、または文字列ラベル)。"
+  },
+  "match#@param x": {
+    "hash": "ffdcc91beaa5",
+    "en": "Numeric score used to calculate distances between units.",
+    "ja": "対象間の距離の計算に使う数値スコアです。"
+  },
   "match#summary": {
     "hash": "cd53eb7170b0",
     "en": "Nearest-neighbour matching on a scalar score, without replacement and with random tie-breaking. Equivalent to\n`Matching::Match()` in R. The call followed is\n`Match(Tr = tr, X = x, estimand, M, caliper, ties = FALSE, replace = FALSE)`, used with the linear predictor\n`logit(PS)` of a propensity score model.\n\nThe matched units (the treated for ATT, the controls for ATC, all for ATE) are processed in data order. Each takes\nits matches from the units of the other group not yet used: every available unit within the M-th smallest distance\nis a candidate (within the caliper when one is given), and when there are more candidates than M, M of them are\ndrawn at random. A unit with fewer than M available candidates is dropped. Pairs are listed in the order of the\nmatched units, the controls of one treated unit (ATT) in row order.\n\nRandom draws use rStats.js's generator (`setSeed`): one uniform `u` for each pick, and the candidate at 0-based\nindex `floor(k (1 - u))` among the `k` remaining (in row order) is taken. Without ties no random number is used and\nthe pairs are R's; with sets of two candidates the rule is R's (the second when `u < 0.5`). Known differences from\nR: larger tie sets are broken differently (R's rule is not documented), and distances count as tied only when\nexactly equal (R also treats distances within `distance.tolerance = 1e-5` as ties). `M` below 1 is an error (R\nwarns and uses 1).",
@@ -1118,6 +1133,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "matchWeights#@param m": {
+    "hash": "4f925827d47a",
+    "en": "Matching result containing the matched treated-control pairs.",
+    "ja": "マッチした処置群と対照群のペアを含むマッチング結果です。"
   },
   "matchWeights#summary": {
     "hash": "d0a3eb63c7f4",
@@ -1334,15 +1354,40 @@
     "en": "Standardised mean difference of one variable between two groups. Equivalent to `tableone::ExtractSmd()` in R. The\ncall followed is `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` with two groups. Missing values (`NaN`,\n`null`) are left out.\n\nNumeric: `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` with the groups' SDs (divisor `n − 1`). Categorical\n(`factor: true`): Yang and Dalton's `sqrt(d' S⁻¹ d)`, `d` the differences of the proportions of the levels after the\nfirst, `S` the mean of the two groups' multinomial covariance matrices `p_k (δ_kl − p_l)`; with two levels\n`|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)`. 0 when both the difference and the spread are 0, but NaN (tableone's\n`NA`) for numbers when a group has fewer than two values (no SD). When `S` is\nsingular (a level in one group only) the generalised inverse is used, as tableone; when `S` is 0 (one level in each\ngroup) the result is NaN, as tableone.",
     "ja": "1 つの変数の 2 群間の標準化平均差です。R の `tableone::ExtractSmd()` と同等です。2 群での `ExtractSmd(CreateTableOne(vars, strata, data, factorVars))` の呼び方に従います。欠測値 (`NaN`、`null`) は除きます。\n\n数値: 各群の SD (割る数 `n − 1`) を使って `|mean1 − mean0| / sqrt((s1² + s0²) / 2)` です。カテゴリー (`factor: true`): Yang と Dalton の `sqrt(d' S⁻¹ d)` です。`d` は最初の水準を除いた各水準の割合の差、`S` は 2 群の多項分布の共分散行列 `p_k (δ_kl − p_l)` の平均です。水準が 2 つなら `|p1 − p0| / sqrt((p1(1 − p1) + p0(1 − p0)) / 2)` です。差とばらつきがともに 0 なら 0 ですが、数値で群の値が 2 つ未満 (SD がない) のときは NaN (tableone の `NA`) です。`S` が特異 (ある水準が片方の群にしかない) のときは tableone と同じく一般化逆行列を使い、`S` が 0 (各群に水準が 1 つずつ) のときは tableone と同じく NaN です。"
   },
+  "trimWeights(0)#@param options": {
+    "hash": "ec31063df2aa",
+    "en": "Quantile threshold and whether to trim the lower tail as well.",
+    "ja": "分位点のしきい値と、下側の裾もトリミングするかどうかを指定します。"
+  },
+  "trimWeights(0)#@param w": {
+    "hash": "025aadfaae9b",
+    "en": "Weightit result or numeric vector of weights to trim.",
+    "ja": "トリミングする weightit の結果、または重みの数値ベクトルです。"
+  },
   "trimWeights(0)#summary": {
     "hash": "81352aca2936",
     "en": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.\n\nThe quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls\nfor ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the\nreturned object is a copy with the trimmed weights.",
     "ja": "極端な重みを切り詰めます (winsorize): 分位点より大きい重みを、`lower` のときは反対側の分位点より小さい重みも、その値にします。R の `WeightIt::trim()` と同等です。weightit の結果または重みのベクトルに対する `trim(w, at, lower = TRUE)` の呼び方に従います。\n\n分位点は、推定対象が固定しない重みについての R の type 3 です: ATE と ATO ではすべての単位、ATT では対照群、ATC では処置群です。ほかの重みは変わりません (正規化し直しません)。weightit の結果に対しては、重みを切り詰めた写しを返します。"
   },
+  "trimWeights(1)#@param options": {
+    "hash": "ec31063df2aa",
+    "en": "Quantile threshold and whether to trim the lower tail as well.",
+    "ja": "分位点のしきい値と、下側の裾もトリミングするかどうかを指定します。"
+  },
+  "trimWeights(1)#@param w": {
+    "hash": "025aadfaae9b",
+    "en": "Weightit result or numeric vector of weights to trim.",
+    "ja": "トリミングする weightit の結果、または重みの数値ベクトルです。"
+  },
   "trimWeights(1)#summary": {
     "hash": "81352aca2936",
     "en": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.\n\nThe quantile is R's type 3 of the weights that are not fixed by the estimand: all units for ATE and ATO, the controls\nfor ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the\nreturned object is a copy with the trimmed weights.",
     "ja": "極端な重みを切り詰めます (winsorize): 分位点より大きい重みを、`lower` のときは反対側の分位点より小さい重みも、その値にします。R の `WeightIt::trim()` と同等です。weightit の結果または重みのベクトルに対する `trim(w, at, lower = TRUE)` の呼び方に従います。\n\n分位点は、推定対象が固定しない重みについての R の type 3 です: ATE と ATO ではすべての単位、ATT では対照群、ATC では処置群です。ほかの重みは変わりません (正規化し直しません)。weightit の結果に対しては、重みを切り詰めた写しを返します。"
+  },
+  "weightSummary#@param w": {
+    "hash": "259593dcfbe0",
+    "en": "Result returned by {@link weightit} whose weights are summarized.",
+    "ja": "重みを要約する対象の {@link weightit} の結果です。"
   },
   "weightSummary#summary": {
     "hash": "be9fed1cef5e",
@@ -1353,6 +1398,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "weightit#@param covariates": {
+    "hash": "58944b08bded",
+    "en": "Named covariate columns used to estimate or balance treatment groups.",
+    "ja": "処置群の推定またはバランス調整に使う、名前付きの共変量列です。"
+  },
+  "weightit#@param options": {
+    "hash": "d24dd4d8e832",
+    "en": "Weighting method, estimand, link, and stabilization settings.",
+    "ja": "重み付け方法、推定対象、リンク関数、安定化の設定を指定します。"
+  },
+  "weightit#@param tr": {
+    "hash": "00fb22c008d7",
+    "en": "Binary treatment indicator for each unit.",
+    "ja": "各対象の二値の処置指標です。"
   },
   "weightit#summary": {
     "hash": "83e438557dbd",

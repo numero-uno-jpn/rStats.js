@@ -462,7 +462,7 @@ export function shewhartRules(
   statistics: readonly number[],
   center: number | readonly number[],
   limits: { lcl: readonly number[]; ucl: readonly number[] },
-  options: { runLength?: number } = {},
+  options: { /** Number of consecutive points on one side of the centre that constitute a run. Default `7`. */ runLength?: number } = {},
 ): QccViolations {
   checkOptions(limits, SHEWHART_RULES_KEYS_2, "shewhartRules"); // generated: option-keys.mjs
   checkOptions(options, SHEWHART_RULES_KEYS_3, "shewhartRules"); // generated: option-keys.mjs
@@ -705,6 +705,7 @@ function baseChart(data: QccData, o: { sizes?: number | readonly number[]; cente
  *
  * @param data one row per group, or individual values
  * @category Descriptive statistics
+ * @param options CUSUM chart settings, including group sizes, target, reference value, and decision interval.
  */
 export function cusum(data: QccData, options: CusumOptions = {}): CusumResult {
   checkOptions(options, CUSUM_KEYS, "cusum"); // generated: option-keys.mjs
@@ -802,6 +803,7 @@ export interface EwmaResult {
  *
  * @param data one row per group, or individual values
  * @category Descriptive statistics
+ * @param options EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.
  */
 export function ewma(data: QccData, options: EwmaOptions = {}): EwmaResult {
   checkOptions(options, EWMA_KEYS, "ewma"); // generated: option-keys.mjs
