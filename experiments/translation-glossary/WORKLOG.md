@@ -1746,3 +1746,10 @@ The Japanese API description `LmFormulaResult.effects#summary` in `docs/ja/api/l
 ## 2026-12-19 — Refreshed the remaining audit priorities
 
 Revised the semantic-audit queue to account for the work completed in this session: exact binomial/Fisher/conditional CMH procedures, G-test correction methods, ROC bootstrap and paired/unpaired Venkatraman permutations, the QM single-coefficient case, and the sampleSize/nobs distinction. Remaining work is explicitly limited to other procedure-specific inference conventions, unreviewed model-comparison tests, design-specific assumptions, independent locale review, unselected-label evidence, and executable validation in a real checkout.
+
+
+## 2026-12-19 — Refined Pearson chi-squared test definition
+
+Reviewed `src/htest/chisqTest.ts`. Recorded the separate goodness-of-fit and independence expected-count formulas and degrees of freedom; the 2 × 2-only Yates correction (capped at 0.5 and the smallest absolute O − E); simulated p-values using multinomial samples or fixed-margin random tables with the +1 correction; and Campbell's N−1 statistic, which scales uncorrected Pearson X² by (N−1)/N for contingency tables and cannot be combined with Yates.
+
+Updated the `pearsonChiSquaredTest` definition, context, and note and documented the source evidence in the semantic audit. No locale values or runtime source changed.
