@@ -57,13 +57,13 @@ At the audited 1.46.0 snapshot:
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
 | `linked` | 87 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 811 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `needs-method-review` | 812 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
 | `not-statistical-method` | 25 | I/O, formatting or locale utility; use format/translation provenance rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 87 linked functions carry 172 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 811 pending functions are not claimed to lack literature.
+The 87 linked functions carry 173 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 811 pending functions are not claimed to lack literature.
 
-The normalized [references-index.json](./references-index.json) contains **233 unique records** (152 imported plus 81 rStats.js-specific), including 169 DOI identifiers, 37 PMID identifiers and 13 ISBN identifiers. It is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The index is intended for API lookup; the YAML remains the annotated source.
+The normalized [references-index.json](./references-index.json) contains **235 unique records** (152 imported plus 83 rStats.js-specific), including 171 DOI identifiers, 37 PMID identifiers and 13 ISBN identifiers. It is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The index is intended for API lookup; the YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -75,7 +75,7 @@ Important provenance decisions in this pass:
 
 ## Verified bibliography additions made in this audit
 
-Seventy new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+Seventy-two new records were added to `references.yaml` during this audit after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -99,7 +99,7 @@ The following grouped list shows additional representative sources added for pub
 - **Causal inference and weighting:** `imai_keele_tingley2010`, `imai_ratkovic2014`, `graham_pinto_egel2012`, `hainmueller2012`, `li_morgan_zaslavsky2018`.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **233 records: 152 imported records and 81 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The resulting bibliography has **235 records: 152 imported records and 83 rStats.js-specific additions**.
 
 ## Explicit coverage gaps and next references to verify
 
@@ -125,7 +125,7 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 
 ## Audit status and interpretation
 
-- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 70 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 72 missing source-cited references were added; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
 - **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
 - **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
 
