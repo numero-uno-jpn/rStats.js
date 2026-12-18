@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 501,
-    "needsMethodReview": 391,
+    "linked": 499,
+    "needsMethodReview": 393,
     "notStatisticalMethod": 31
   },
   "entries": [
@@ -1431,7 +1431,7 @@
         }
       ],
       "evidence": [
-        "src/htest/correlationTests.ts"
+        "src/htest/cor.ts"
       ]
     },
     {
@@ -1454,7 +1454,7 @@
         }
       ],
       "evidence": [
-        "src/htest/tableTests.ts"
+        "src/htest/fisherTest.ts"
       ]
     },
     {
@@ -1510,7 +1510,9 @@
         }
       ],
       "evidence": [
-        "src/htest/normalityTests.ts"
+        "src/htest/ksTest.ts",
+        "src/htest/core/kolmogorov.ts",
+        "src/htest/core/smirnov.ts"
       ]
     },
     {
@@ -2670,11 +2672,6 @@
           "id": "copenhaver_holland1988",
           "role": "algorithm-or-method-source",
           "appliesTo": "studentized-range distribution integral and quantile computation"
-        },
-        {
-          "id": "tukey1953",
-          "role": "theoretical-background",
-          "appliesTo": "studentized-range distribution for multiple comparisons"
         }
       ],
       "evidence": [
@@ -2880,11 +2877,6 @@
           "id": "copenhaver_holland1988",
           "role": "algorithm-or-method-source",
           "appliesTo": "studentized-range distribution integral and quantile computation"
-        },
-        {
-          "id": "tukey1953",
-          "role": "theoretical-background",
-          "appliesTo": "studentized-range distribution for multiple comparisons"
         }
       ],
       "evidence": [
@@ -4205,7 +4197,8 @@
         }
       ],
       "evidence": [
-        "src/htest/rankTests.ts"
+        "src/htest/ansariTest.ts",
+        "src/htest/core/ansari.ts"
       ]
     },
     {
@@ -4296,8 +4289,7 @@
         }
       ],
       "evidence": [
-        "src/htest/binomTest.ts",
-        "src/htest/propTest.ts"
+        "src/htest/binomCI.ts"
       ]
     },
     {
@@ -4338,7 +4330,7 @@
         }
       ],
       "evidence": [
-        "src/htest/equivalence.ts"
+        "src/htest/tostExtra.ts"
       ]
     },
     {
@@ -4414,6 +4406,7 @@
         }
       ],
       "evidence": [
+        "src/htest/boschlooTest.ts",
         "src/htest/twoByTwo.ts"
       ]
     },
@@ -4472,7 +4465,7 @@
         }
       ],
       "evidence": [
-        "src/htest/tableTests.ts"
+        "src/htest/rankTests.ts"
       ]
     },
     {
@@ -4881,8 +4874,8 @@
         }
       ],
       "evidence": [
-        "src/htest/multipleComparisons.ts",
-        "src/htest/dunnett.ts"
+        "src/htest/dunnett.ts",
+        "src/htest/multipleComparisons.ts"
       ]
     },
     {
@@ -5060,7 +5053,7 @@
         }
       ],
       "evidence": [
-        "src/htest/varTest.ts"
+        "src/htest/rankTests.ts"
       ]
     },
     {
@@ -5239,7 +5232,6 @@
         }
       ],
       "evidence": [
-        "src/htest/multipleComparisons.ts",
         "src/htest/dunnett.ts"
       ]
     },
@@ -5399,17 +5391,10 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/goodman-kruskal-gamma.json",
       "status": "scaffold",
-      "referenceStatus": "linked",
-      "references": [
-        {
-          "id": "goodman1954",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Goodman–Kruskal gamma association measure"
-        }
-      ],
-      "evidence": [
-        "src/htest/correlationTests.ts"
-      ]
+      "referenceStatus": "needs-method-review",
+      "references": [],
+      "evidence": [],
+      "reviewNote": "公開実装ファイル上で関数定義を確認できず。API inventory の由来と export 実体を再照合するまで文献を割り当てない。"
     },
     {
       "id": "rstats.hypothesis.grubbs-test",
@@ -5431,7 +5416,7 @@
         }
       ],
       "evidence": [
-        "src/htest/outlierTests.ts"
+        "src/htest/grubbs.ts"
       ]
     },
     {
@@ -5561,17 +5546,10 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kendall-w.json",
       "status": "scaffold",
-      "referenceStatus": "linked",
-      "references": [
-        {
-          "id": "kendall1939",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Kendall coefficient of concordance W for multiple rankings"
-        }
-      ],
-      "evidence": [
-        "src/htest/correlationTests.ts"
-      ]
+      "referenceStatus": "needs-method-review",
+      "references": [],
+      "evidence": [],
+      "reviewNote": "公開実装ファイル上で関数定義を確認できず。API inventory の由来と export 実体を再照合するまで文献を割り当てない。"
     },
     {
       "id": "rstats.hypothesis.kruskal-test",
@@ -5711,7 +5689,7 @@
         }
       ],
       "evidence": [
-        "src/htest/varTest.ts"
+        "src/htest/leveneTest.ts"
       ]
     },
     {
@@ -5940,7 +5918,7 @@
         }
       ],
       "evidence": [
-        "src/htest/tableTests.ts"
+        "src/htest/mcnemarTest.ts"
       ]
     },
     {
@@ -6659,7 +6637,7 @@
         }
       ],
       "evidence": [
-        "src/htest/tTest.ts"
+        "src/htest/pairwise.ts"
       ]
     },
     {
@@ -6707,7 +6685,7 @@
         }
       ],
       "evidence": [
-        "src/htest/tableTests.ts"
+        "src/htest/normalityTests.ts"
       ]
     },
     {
@@ -6730,7 +6708,7 @@
         }
       ],
       "evidence": [
-        "src/htest/outlierTests.ts"
+        "src/htest/grubbs.ts"
       ]
     },
     {
@@ -7130,7 +7108,7 @@
         }
       ],
       "evidence": [
-        "src/htest/outlierTests.ts"
+        "src/htest/grubbs.ts"
       ]
     },
     {
@@ -7511,7 +7489,7 @@
         }
       ],
       "evidence": [
-        "src/htest/multipleComparisons.ts"
+        "src/htest/scheffe.ts"
       ]
     },
     {
@@ -7529,7 +7507,7 @@
         }
       ],
       "evidence": [
-        "src/htest/multipleComparisons.ts"
+        "src/htest/scheffe.ts"
       ]
     },
     {
@@ -7881,7 +7859,7 @@
         }
       ],
       "evidence": [
-        "src/htest/equivalence.ts"
+        "src/htest/tTOST.ts"
       ]
     },
     {
@@ -8137,6 +8115,7 @@
         }
       ],
       "evidence": [
+        "src/htest/tTOST.ts",
         "src/htest/equivalence.ts"
       ]
     },
@@ -8165,6 +8144,7 @@
         }
       ],
       "evidence": [
+        "src/htest/tTOST.ts",
         "src/htest/equivalence.ts"
       ]
     },
@@ -8206,7 +8186,7 @@
         }
       ],
       "evidence": [
-        "src/htest/equivalence.ts"
+        "src/htest/tostExtra.ts"
       ]
     },
     {
@@ -8324,7 +8304,7 @@
         }
       ],
       "evidence": [
-        "src/htest/trendTests.ts"
+        "src/htest/williams.ts"
       ]
     },
     {
