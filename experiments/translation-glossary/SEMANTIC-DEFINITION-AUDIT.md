@@ -189,3 +189,10 @@ The `differenceInLocation` entry was previously described only as a difference b
 The definition now identifies the estimate as the median of all pairwise first-sample-minus-second-sample differences, with the common-shape/location-shift assumption stated. It explicitly distinguishes this estimator from the difference between sample means or sample medians. The related `differenceInPseudoMedian` entry now cross-references the rank-sum wording while retaining the separate paired and one-sample cases.
 
 No locale values or runtime code changed.
+
+
+## Difference in proportions
+
+The `differenceInProportions` definition now states that it is a signed two-group contrast, ordinarily first-group proportion minus second-group proportion. The context and note make the group ordering explicit and distinguish this additive contrast from a risk ratio, odds ratio, and one-sample proportion estimate. Reversing the group order reverses the sign.
+
+No locale translations or runtime code changed.
