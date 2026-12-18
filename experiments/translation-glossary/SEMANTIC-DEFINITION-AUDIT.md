@@ -284,3 +284,13 @@ A focused source review separated three procedures that the glossary had describ
 - **Bartlett:** `src/htest/varTest.ts` defines Bartlett's test for several normal samples. The glossary now makes the independent-normal-population assumption explicit and retains the warning that non-normality can distort the test.
 
 The three definitions now distinguish the mean/median centering choice, the rank-based robust procedure, and Bartlett's normality-sensitive calibration. No locale translation values or runtime files changed.
+
+
+## Two-sample rank tests of scale: Mood and Ansari–Bradley
+
+The Mood and Ansari–Bradley entries were checked against their implementations to make their rank scores and estimands explicit.
+
+- **Mood:** `src/htest/rankTests.ts` assigns pooled observations squared scores based on their distance in rank position from the center of the pooled ordering. Tied positions receive the average score. The sum for the first sample is standardized using its null mean and variance and compared with the normal distribution. The glossary now identifies this as a two-sample scale/spread test, not a location or mean comparison.
+- **Ansari–Bradley:** `src/htest/ansariTest.ts` assigns each pooled rank (r) the symmetric score (min(r, N+1-r)) and sums the scores for the first sample. The glossary now records the score construction and distinguishes the scale comparison from mean/median tests. When its optional interval is requested, the reported estimate is the scale ratio (s_x/s_y), with locations taken as zero; the implementation can return undefined limits when the samples differ in location.
+
+No locale translations or runtime source changed.
