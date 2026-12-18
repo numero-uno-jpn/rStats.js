@@ -3561,37 +3561,7 @@
         "ptBR": "Teste de Brunner-Munzel"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "sourceVariants": [
-        {
-          "source": {
-            "path": "src/format/locale.ts",
-            "key": "FormatLocale.terms",
-            "displayText": "Brunner-Munzel Test Statistic",
-            "translationKey": "Brunner-Munzel Test Statistic",
-            "translationPaths": {
-              "ja": "src/format/ja.ts",
-              "fr": "src/format/fr.ts",
-              "de": "src/format/de.ts",
-              "es": "src/format/es.ts",
-              "zhHans": "src/format/zh.ts",
-              "ko": "src/format/ko.ts",
-              "ptBR": "src/format/pt.ts"
-            },
-            "kind": "English source phrase is the map key; English locale uses identity fallback."
-          },
-          "translations": {
-            "en": "Brunner-Munzel Test Statistic",
-            "ja": "Brunner-Munzel 検定統計量",
-            "fr": "statistique de Brunner-Munzel",
-            "de": "Brunner-Munzel-Prüfgröße",
-            "es": "estadístico de Brunner-Munzel",
-            "zhHans": "Brunner-Munzel 检验统计量",
-            "ko": "Brunner-Munzel 검정통계량",
-            "ptBR": "estatística de Brunner-Munzel"
-          },
-          "context": "Result display label for the Brunner-Munzel test statistic; distinguish it from the relative-effect estimate P(X<Y)+P(X=Y)/2."
-        }
-      ]
+      "sourceVariants": []
     },
     {
       "id": "mauchlySphericityTest",
@@ -8450,6 +8420,39 @@
         "zhHans": "Welch 两样本 TOST",
         "ko": "Welch 2표본 TOST",
         "ptBR": "TOST de Welch para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "brunnerMunzelStatistic",
+      "concept": "Brunner-Munzel test statistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Brunner-Munzel Test Statistic",
+        "translationKey": "Brunner-Munzel Test Statistic",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The studentized Brunner-Munzel statistic W for comparing two independent samples' relative effect with the null value 1/2; it is evaluated against a t reference distribution with Satterthwaite degrees of freedom.",
+      "context": "Reported as the Brunner-Munzel test's statistic, distinct from the estimated relative effect P(X<Y)+.5*P(X=Y).",
+      "translations": {
+        "en": "Brunner-Munzel Test Statistic",
+        "ja": "Brunner-Munzel 検定統計量",
+        "fr": "statistique de Brunner-Munzel",
+        "de": "Brunner-Munzel-Prüfgröße",
+        "es": "estadístico de Brunner-Munzel",
+        "zhHans": "Brunner-Munzel 检验统计量",
+        "ko": "Brunner-Munzel 검정통계량",
+        "ptBR": "estatística de Brunner-Munzel"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
     }
