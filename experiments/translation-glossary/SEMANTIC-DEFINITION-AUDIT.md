@@ -477,3 +477,12 @@ The glossary now makes the binary response, paired complete-block design, null h
 A source review of `src/htest/rankTests.ts` refined the Quade entry. The implementation ranks observations within each complete block, ranks the blocks by their within-block ranges, and weights each block's centered treatment ranks by that range rank. With b complete blocks and k treatments, the reported statistic is F = (b − 1)B/(A − B), with numerator df k − 1 and denominator df (b − 1)(k − 1). Incomplete blocks are dropped before b is counted.
 
 This distinguishes Quade from Friedman, which uses within-block ranks and reports a tie-corrected chi-squared statistic with k − 1 degrees of freedom. The glossary now makes the block-range weighting and F reference explicit.
+
+
+## Page test: ordered treatment trend and rank-sum statistic
+
+A source review of `src/htest/rankTests.ts` refined Page's ordered aligned rank-sum test.
+
+Within each block, the observations are ranked across treatments; the treatment rank sums Rⱼ are weighted by the prespecified treatment order j, giving L = Σ j Rⱼ. With n blocks and k treatments, the implementation uses E₀(L) = n k(k + 1)²/4, Var₀(L) = n k²(k − 1)(k + 1)²/144, and z = (L − E₀(L) − 0.5)/√Var₀(L). The p-value uses a normal reference for increasing, decreasing, or two-sided alternatives. Treatment order is supplied by levels or sorted labels; missing responses are ranked after observed values within their block, and infinite values are rejected.
+
+The glossary now distinguishes an ordered trend test from an omnibus treatment-difference test and records the implemented statistic and alternative directions.
