@@ -81,7 +81,7 @@ The current translations in all seven locales read literally as a “difference 
 
 | Locale | Current value | Candidate direction |
 |---|---|---|
-| ja | (疑似) 中央値の差 | ホッジス–レーマン推定量 (or 差の中央値 with explicit context) |
+| ja | (疑似) 中央値の差 | Hodges-Lehmann 推定値 (consistent with `docs/ja/api-glossary.md`; or 差の中央値 with explicit context) |
 | fr | différence de (pseudo-)médianes | estimateur de Hodges-Lehmann |
 | de | Differenz der (Pseudo-)Mediane | Hodges-Lehmann-Schätzer |
 | es | diferencia de pseudomedianas | estimador de Hodges-Lehmann |
