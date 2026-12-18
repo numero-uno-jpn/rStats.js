@@ -5460,6 +5460,74 @@
         "ptBR": "Teste de igualdade de proporções para 2 amostras com correção de continuidade"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pearsonNMinusOneChiSquare",
+      "concept": "Pearson's 'N-1' Chi-squared test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Pearson's 'N-1' Chi-squared test",
+        "translationKey": "Pearson's 'N-1' Chi-squared test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Campbell's N-1 chi-squared test for a contingency table, using the Pearson chi-squared statistic multiplied by (N - 1) / N and no continuity correction.",
+      "context": "Contingency tables with at least two rows and two columns; a distinct scaled statistic from the ordinary Pearson test.",
+      "translations": {
+        "en": "Pearson's 'N-1' Chi-squared test",
+        "ja": "Pearson の 'N-1' カイ二乗検定",
+        "fr": "test du khi-deux de Pearson « N-1 »",
+        "de": "Pearson-Chi-Quadrat-Test mit „N-1“",
+        "es": "Prueba chi-cuadrado de Pearson 'N-1'",
+        "zhHans": "Pearson 的 'N-1' 卡方检验",
+        "ko": "Pearson 'N-1' 카이제곱 검정",
+        "ptBR": "Teste qui-quadrado de Pearson 'N-1'"
+      },
+      "note": "The rStats.js API describes this as Campbell (2007)'s N-1 statistic; it is not the usual Pearson chi-squared test.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "exactOneSampleKsTest",
+      "concept": "Exact one-sample Kolmogorov-Smirnov test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Exact one-sample Kolmogorov-Smirnov test",
+        "translationKey": "Exact one-sample Kolmogorov-Smirnov test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The exact one-sample Kolmogorov-Smirnov test of whether a sample follows a specified continuous distribution, using the exact null distribution of the one-sample statistic.",
+      "context": "One-sample goodness-of-fit against a specified continuous distribution.",
+      "translations": {
+        "en": "Exact one-sample Kolmogorov-Smirnov test",
+        "ja": "1 標本 Kolmogorov-Smirnov 検定 (正確)",
+        "fr": "test exact de Kolmogorov-Smirnov à un échantillon",
+        "de": "Exakter Einstichproben-Kolmogorov-Smirnov-Test",
+        "es": "Prueba exacta de Kolmogorov-Smirnov para una muestra",
+        "zhHans": "单样本 Kolmogorov-Smirnov 精确检验",
+        "ko": "정확 일표본 Kolmogorov-Smirnov 검정",
+        "ptBR": "Teste exato de Kolmogorov-Smirnov para uma amostra"
+      },
+      "note": "Exact p-value computation is distinct from the asymptotic approximation for the same test.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
