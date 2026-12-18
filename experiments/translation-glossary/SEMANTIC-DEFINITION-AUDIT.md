@@ -53,3 +53,26 @@ Continue checking definitions where the mathematical meaning can be reversed or 
 - model coefficient tests versus omnibus/model-comparison tests.
 
 Do not mark a definition reviewed merely because its wording sounds plausible. Record the exact implementation/API evidence and any assumptions required for the interpretation.
+
+
+## Core inferential and effect-measure definitions refined
+
+A second source-grounded batch tightened definitions that were previously too terse to distinguish concepts reliably:
+
+- **Confidence interval (`confInt`)** now describes an interval estimate and its relationship to repeated-sampling coverage, without implying that the fixed parameter has a probability of lying in the realized interval.
+- **Confidence level (`confLevel`)** now explicitly means the nominal long-run coverage target of the interval procedure under its assumptions.
+- **Standard error (`se`)** now identifies the sampling variability of an estimator and distinguishes it from dispersion among individual observations.
+- **Standard deviation (`sd`)** now identifies the nonnegative square root of variance and states that it is on the same scale as the underlying quantity.
+- **Residual standard error (`sigma`)** now describes an estimate of residual standard deviation and gives the ordinary least-squares expression `sqrt(RSS / dfResidual)`, while allowing weighted/specialized model families to use their corresponding fitting quantities.
+- **Odds ratio (`oddsRatio`)** now explicitly defines odds as `p / (1 - p)`, makes group ordering explicit, and notes that reversing the groups takes the reciprocal.
+- **Event rate (`eventRate`)** now explicitly uses event count divided by exposure and distinguishes a rate from an event probability.
+- **Rate ratio (`rateRatio`)** now states the first-group rate divided by the second-group rate and records the `poissonTest` estimate `(x1/T1)/(x2/T2)`; reversing group order takes the reciprocal.
+
+### Implementation evidence
+
+- `src/format/locale.ts` supplies the distinct labels `confidence interval`, `confidence level`, `standard error`, `standard deviation`, and `residual standard error`.
+- `src/models/lm.ts` computes residual variance as `rss / dfResidual`, takes its square root for `sigma`, and derives coefficient standard errors from the coefficient covariance diagonal times residual variance.
+- `src/htest/poissonTest.ts` defines the two-sample estimate as `(x1 / T1) / (x2 / T2)`, returns the label `rate ratio`, and returns the one-sample estimate as event count divided by its time base.
+- `src/htest/fisherTest.ts` identifies the 2×2 Fisher estimate as a conditional maximum-likelihood odds ratio and labels the result accordingly.
+
+Only English definitions and contexts in the glossary changed. Existing locale strings, source metadata, runtime code, API translations, generated files, and tests were not changed. Translation review statuses remain unchanged.
