@@ -160,3 +160,20 @@ The separate legacy label key `k.all` also displays as “studies”, but a sear
 | ptBR | efeitos | May be read as substantive effects rather than the QR-transformed response. |
 
 Do not propose literal translations through another locale. Each locale needs a statistical-language reviewer to determine whether an established rendering of the QR “effects” vector exists, or whether a short explanatory label is preferable. Preserve all current dictionary values and the transcription-only review status until that review occurs.
+
+
+### Beta-regression pseudo R-squared — `pseudoRSquared`
+
+**Context:** The `pseudoRSquared` field in `BetaregResult` and `BetaregSummaryResult` is specifically the squared weighted correlation between the mean-model linear predictor and the response transformed by the selected mean link. It is not McFadden's likelihood-based R-squared. The English label is generic, and the seven locale labels likewise use generic “pseudo R-squared” terminology.
+
+| Locale | Current value |
+|---|---|
+| ja | 疑似決定係数 |
+| fr | pseudo R² |
+| de | Pseudo-R² |
+| es | pseudo R² |
+| zhHans | 伪 R² |
+| ko | 의사 R² |
+| ptBR | pseudo R² |
+
+No replacement wording is proposed at this stage. The review concern is contextual: make sure the surrounding result-family label identifies beta regression, so users do not infer that the measure is McFadden's R² or a generic variance-explained statistic. Preserve the existing strings pending locale-specific statistical review.
