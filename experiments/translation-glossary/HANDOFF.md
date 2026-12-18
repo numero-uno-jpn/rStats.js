@@ -51,7 +51,7 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 1. Continue systematic definition review, prioritizing effect-size/estimand and design-specific test definitions that remain generic or ambiguous.
 2. Work through `TRANSLATION-REVIEW-CANDIDATES.md` in small, language-specific batches. Keep candidate corrections separate from exact current values; do not use pivot translations or promote review status without independent review.
 3. Keep the 26 unselected term keys excluded unless new evidence identifies a built-in result producer and term-render path. The focused recheck of `categorical`, `numeric`, and `interpolate` found no such producer; see `UNSELECTED-TERM-AUDIT.md`.
-4. Reproduce the possible `AliasResult.complete` label gap in a real checkout; inspect `partial` at the same time. Do not fix runtime code on this branch.
+4. Reproduce both `AliasResult.complete` and `AliasResult.partial` label gaps in a real checkout using the fixture guidance in `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md`. Do not fix runtime code on this branch.
 5. Keep validator hardening as a separate, testable tooling change; source metadata patterns and current validator gaps are documented in `SOURCE-METADATA-AUDIT.md`.
 6. Obtain a real repository checkout before claiming that the validator, TypeScript compiler, or test suite has run successfully.
 
