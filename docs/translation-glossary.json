@@ -649,7 +649,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Median",
+      "definition": "A 0.5 quantile of a distribution or sample: at least half of the probability mass or observations are at or below it, and at least half are at or above it.",
       "translations": {
         "en": "median",
         "ja": "中央値",
@@ -661,7 +661,7 @@
         "ptBR": "mediana"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in descriptive summaries and rank-based procedures as the middle order statistic.",
+      "context": "Displayed in descriptive summaries and rank-based procedures as a measure of central location. The sample estimator's interpolation convention depends on the procedure.",
       "sourceVariants": [
         {
           "source": {
@@ -712,7 +712,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Variance",
+      "definition": "The expected squared deviation from the mean, measuring dispersion in squared units. A sample variance estimates this population quantity using a specified divisor.",
       "translations": {
         "en": "variance",
         "ja": "分散",
@@ -724,7 +724,7 @@
         "ptBR": "variância"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed as a dispersion measure or model variance component; interpretation depends on the result family.",
+      "context": "Displayed as a dispersion measure or a model variance component; the exact estimator or component interpretation depends on the result family.",
       "sourceVariants": [
         {
           "source": {
@@ -2623,8 +2623,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The count of observations classified as successes.",
-      "context": "Binomial and proportion procedures.",
+      "definition": "The count of trials that produce the designated success outcome in a binomial or proportion sample.",
+      "context": "Binomial and proportion procedures. The success category is defined by the model or test, not by a value judgment.",
       "translations": {
         "en": "number of successes",
         "ja": "成功数",
@@ -2635,7 +2635,7 @@
         "ko": "성공 횟수",
         "ptBR": "número de sucessos"
       },
-      "note": "The definition of success is specified by the model or test.",
+      "note": "Distinguish the number of successes from the number of observations when each observation represents multiple trials.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
