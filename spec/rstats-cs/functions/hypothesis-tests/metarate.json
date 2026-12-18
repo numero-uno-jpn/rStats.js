@@ -154,7 +154,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"BJ\" | \"J\" | \"QP\"",
-                "default": "J",
                 "description": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
                 "acceptedValues": [
                   "QP",
@@ -168,7 +167,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -1812,12 +1810,14 @@
     "tests": [
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/meta.test.ts",
       "test/metaEdge120.test.ts",
       "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/meta.json"
     ],
@@ -1829,6 +1829,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "metarate.null",
+        "cases": 12
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-vec",

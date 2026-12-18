@@ -2096,6 +2096,22 @@
         }
       },
       {
+        "id": "nuisance",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The nuisance factors among them (R's `nuisance`; its summaries count them, \"1 nuisance factors\").",
+        "required": false,
+        "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "methDesc",
         "type": "string",
         "tsType": "string",
@@ -4150,6 +4166,7 @@
       "test/emmeans135.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
+      "test/fuzz1351-gaps-emm.test.ts",
       "test/guide02.test.ts",
       "test/ordinal125.test.ts",
       "test/resultWarnings134b.test.ts"

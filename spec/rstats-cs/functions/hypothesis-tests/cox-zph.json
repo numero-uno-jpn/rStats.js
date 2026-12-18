@@ -923,11 +923,13 @@
       "test/fitState.test.ts",
       "test/formula122.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/fuzz1351-gaps-surv.test.ts",
       "test/guide04.test.ts",
       "test/levels146Same.test.ts"
     ],
     "fixtures": [
-      "test/fixtures/coxZph.json"
+      "test/fixtures/coxZph.json",
+      "test/fixtures/fuzz1351/gaps.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -936,9 +938,18 @@
         "fixture": "test/fixtures/coxZph.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "cox.zph.w4",
+        "cases": 28
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

@@ -1108,6 +1108,7 @@
     "tests": [
       "test/dataUsage146.test.ts",
       "test/fuzz135-htest.test.ts",
+      "test/fuzz1351-gaps-htest.test.ts",
       "test/htest-basic.test.ts",
       "test/htestWarnings.test.ts",
       "test/issue44.test.ts",
@@ -1117,6 +1118,7 @@
       "test/wilcox46.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/htestWarnings.json"
     ],
@@ -1128,6 +1130,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "pairwise.wilcox.test",
+        "cases": 108
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-group",

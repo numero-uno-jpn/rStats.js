@@ -1990,6 +1990,7 @@
       "test/degenerate134b-models.test.ts",
       "test/fitState.test.ts",
       "test/formatAnova1451.test.ts",
+      "test/fuzz1351-gaps-emm.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",
       "test/guide03.test.ts",
       "test/levels146Same.test.ts",

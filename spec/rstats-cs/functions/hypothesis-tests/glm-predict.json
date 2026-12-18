@@ -828,6 +828,7 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz135-models.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/glm.test.ts",
       "test/glmformula.test.ts",
       "test/glmnb142.test.ts",
@@ -841,7 +842,8 @@
       "test/scaleInvarianceModels.test.ts"
     ],
     "fixtures": [
-      "test/fixtures/formula122.json"
+      "test/fixtures/formula122.json",
+      "test/fixtures/fuzz1351/gaps.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -850,9 +852,18 @@
         "fixture": "test/fixtures/formula122.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "predict.glm.w4",
+        "cases": 60
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

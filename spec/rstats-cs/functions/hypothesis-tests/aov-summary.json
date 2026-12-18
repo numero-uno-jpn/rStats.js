@@ -382,6 +382,7 @@
       "test/anovaLm.test.ts",
       "test/aovStrata.test.ts",
       "test/etaSquaredRm.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-tests-Banova.test.ts",
       "test/fuzz1351-tests-Bes.test.ts",
       "test/guide01.test.ts",
@@ -397,6 +398,7 @@
     ],
     "fixtures": [
       "test/fixtures/aovStrata.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json"
     ],
     "oracle": [],
@@ -407,6 +409,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "aov.w4",
+        "cases": 33
+      },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",
         "experiment": "fuzz1351-tests-Banova",

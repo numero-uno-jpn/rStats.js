@@ -3311,6 +3311,7 @@
       "test/formula122edge2.test.ts",
       "test/formulasDoc.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/fuzz1351-gaps-surv.test.ts",
       "test/fuzz1351-mixed-coxme.test.ts",
       "test/fuzz1351-tests-surv.test.ts",
       "test/guide04.test.ts",
@@ -3334,6 +3335,7 @@
     ],
     "fixtures": [
       "test/fixtures/coxph.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/mixed.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/fuzz1351/tests.json"
@@ -3346,6 +3348,30 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "cox.zph.w4",
+        "cases": 28
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "coxph.arr",
+        "cases": 44
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "coxph.form",
+        "cases": 27
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "survfit.cox.w4",
+        "cases": 18
+      },
       {
         "fixture": "test/fixtures/fuzz1351/mixed.json",
         "experiment": "fuzz1351-mixed-coxme",

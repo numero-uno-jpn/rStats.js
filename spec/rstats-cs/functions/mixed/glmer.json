@@ -1933,6 +1933,7 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
+      "test/fuzz1351-gaps-mixed.test.ts",
       "test/fuzz1351-mixed-post.test.ts",
       "test/glmer.test.ts",
       "test/glmerAgq.test.ts",
@@ -1956,6 +1957,7 @@
       "test/naaction143review.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/glmer.json"
     ],
@@ -1967,6 +1969,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-mixed",
+        "rFunction": "glmer.w4",
+        "cases": 99
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-model",

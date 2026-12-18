@@ -197,3 +197,9 @@
   7 (simple "each"/"all" と emtrends の順序の確率のモード) は **Claude が実装** → W4 のエージェントに続けて依頼 (w147num を 136d94723 に早送り)。
   Issue #551 は D1547 を書いてユーザーの了承で閉じた。
 - ChatGPT ui-030 の直し (25f8ffa) を check-4 で検査中。
+- **rstats-ui の往復 (ui-030 の T3) が見つけた rStats.js の抽出の誤り:** 条件つきの既定値 ("default "J" for DL, else "QP""、stl の "Default 1 with
+  `robust`, otherwise 2") を最初の値で既定値と読んでいた。UI は既定値と同じ値を渡さないので、画面の値と計算の値が違っていた (metagen など 4 つの
+  methodTauCi、stl の inner・outer で結果が変わった)。build-api-inventory.mjs の documentedDefault に「default X for/with/when/if/under/in …
+  else/otherwise …」は既定なしの規則を足した。消えた既定値 14 (すべて条件つきと確かめた: optim・mle・constrOptim の maxit、structTS の type と
+  optimControl.maxit、kappa の norm、moderatedMediation の method、survivalROC の method、meta 4 つの methodTauCi、stl の inner・outer)。
+  spec:ui-metadata と scaffold を流し直した (契約 73: 既定値の削除と W4 の gaps の照合の参照)、spec:validate 通過。

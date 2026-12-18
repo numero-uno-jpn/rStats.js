@@ -2133,6 +2133,7 @@
       "test/fix135-survival.test.ts",
       "test/formula122.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/fuzz1351-gaps-surv.test.ts",
       "test/iptwEdge.test.ts",
       "test/levels1451.test.ts",
       "test/levels146Binary.test.ts",
@@ -2140,7 +2141,8 @@
       "test/survfitCoxph.test.ts"
     ],
     "fixtures": [
-      "test/fixtures/formula122.json"
+      "test/fixtures/formula122.json",
+      "test/fixtures/fuzz1351/gaps.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -2149,9 +2151,18 @@
         "fixture": "test/fixtures/formula122.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "survfitCoxph.arr",
+        "cases": 29
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

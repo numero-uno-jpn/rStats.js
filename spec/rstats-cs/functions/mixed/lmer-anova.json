@@ -1219,6 +1219,7 @@
   "verification": {
     "tests": [
       "test/formatAnova1451.test.ts",
+      "test/fuzz1351-gaps-mixed.test.ts",
       "test/issue08.test.ts",
       "test/issue10.test.ts",
       "test/issue300.test.ts",
@@ -1231,6 +1232,7 @@
       "test/reviewModels14.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/lmerCompare.json"
     ],
     "oracle": [],
@@ -1240,9 +1242,24 @@
         "fixture": "test/fixtures/lmerCompare.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-mixed",
+        "rFunction": "anova.lmer.w4",
+        "cases": 24
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-mixed",
+        "rFunction": "anova.lmer2.w4",
+        "cases": 18
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

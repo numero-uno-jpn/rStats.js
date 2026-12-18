@@ -333,6 +333,10 @@ function documentedDefault(rawDescription, type) {
   if (new Set(stated).size > 1) return { known: false };
   // alternatives ("Default 8 or 4.685", rlm's c by psi function): the default depends on other options
   if (new RegExp(ARTICLE + String.raw`\bdefaults?(?:\s+(?:to|is|value))?\s*:?[ \t]+(?:` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|[^\s,;.)]+)\s*,?\s+or\s`, "i").test(description)) return { known: false };
+  // a default for some cases only ("default "J" for DL, else "QP"", stl's "Default 1 with `robust`, otherwise 2"): the
+  // default depends on other options (an application that leaves the value out when it equals the default would
+  // otherwise compute with the other one; found by rstats-ui's round trip, 1.47.0)
+  if (new RegExp(ARTICLE + String.raw`\bdefaults?(?:\s+(?:to|is|value))?\s*:?[ \t]+(?:` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|[^\s,;.)]+)\s+(?:for|with|when|if|under|in)\b[^.;\n]*?\b(?:else|otherwise)\b`, "i").test(description)) return { known: false };
   // another function's default ("readTable's default false"): the default depends on the function
   if (/\b[A-Za-z][\w.]*(?:'s|’s)\s+defaults?\b/.test(description)) return { known: false };
   const explicit = new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+` + "`([^`]+)`", "i").exec(description) ??

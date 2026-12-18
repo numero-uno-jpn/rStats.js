@@ -1146,12 +1146,14 @@
   "verification": {
     "tests": [
       "test/check1351Fixes-bsel.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-tests-Bsel.test.ts",
       "test/glmnb142generics.test.ts",
       "test/step.test.ts",
       "test/stepEdge.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/step.json"
     ],
@@ -1163,6 +1165,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "stepAIC.w4",
+        "cases": 37
+      },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",
         "experiment": "fuzz1351-tests-Bsel",

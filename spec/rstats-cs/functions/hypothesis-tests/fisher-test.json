@@ -391,8 +391,23 @@
         "fixture": "test/fixtures/fisherTest.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "fisher.exact",
+        "cases": 55
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "fisher.test",
+        "cases": 65
+      }
+    ],
     "provenance": {
-      "comparisons": "scaffold"
+      "comparisons": "scaffold",
+      "fuzz": "scaffold"
     }
   },
   "documentation": {

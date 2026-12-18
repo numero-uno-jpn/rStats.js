@@ -1493,6 +1493,30 @@
     ],
     "fuzz": [
       {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "glm.str",
+        "cases": 126
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "predict.glm.w4",
+        "cases": 60
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "step.w4",
+        "cases": 36
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "stepAIC.w4",
+        "cases": 37
+      },
+      {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-model",
         "rFunction": "glm",

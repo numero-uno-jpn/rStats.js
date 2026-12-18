@@ -1446,11 +1446,13 @@
     "tests": [
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/guide05.test.ts",
       "test/meta127.test.ts",
       "test/meta127edge.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/meta127.json"
     ],
     "oracle": [],
@@ -1460,9 +1462,18 @@
         "fixture": "test/fixtures/meta127.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "rma.peto.n",
+        "cases": 18
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

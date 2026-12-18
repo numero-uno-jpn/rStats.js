@@ -1041,11 +1041,13 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/fuzz1351-gaps-surv.test.ts",
       "test/levels146Same.test.ts",
       "test/survreg.predict-residual.fixture.test.ts",
       "test/survreg.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/survregPredict.json"
     ],
     "oracle": [],
@@ -1055,9 +1057,18 @@
         "fixture": "test/fixtures/survregPredict.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "predict.survreg.arr",
+        "cases": 24
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

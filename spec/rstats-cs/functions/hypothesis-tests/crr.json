@@ -1880,6 +1880,7 @@
       "test/competingRisks.test.ts",
       "test/crrCengroup.test.ts",
       "test/diag135SurvivalEdge.test.ts",
+      "test/fuzz1351-gaps-surv.test.ts",
       "test/fuzz1351-tests-Csurv.test.ts",
       "test/fuzz1351-tests-surv.test.ts",
       "test/survival-numerical-audit.test.ts"
@@ -1887,6 +1888,7 @@
     "fixtures": [
       "test/fixtures/crr.json",
       "test/fixtures/crrCengroup.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json"
     ],
     "oracle": [],
@@ -1901,6 +1903,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "crr.w4",
+        "cases": 24
+      },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",
         "experiment": "fuzz1351-tests-Csurv",

@@ -1492,6 +1492,7 @@
     "tests": [
       "test/debug144.test.ts",
       "test/degenerate134b-netmeta.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-Cnet.test.ts",
       "test/meta1443.test.ts",
       "test/metaEdge120.test.ts",
@@ -1504,6 +1505,7 @@
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/netmeta.json"
     ],
@@ -1515,6 +1517,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "netmeta.ref",
+        "cases": 36
+      },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",
         "experiment": "fuzz1351-tests-Cnet",

@@ -285,6 +285,7 @@
     "tests": [
       "test/degenerate134-models.test.ts",
       "test/fuzz135-models.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/glm.test.ts",
       "test/glmnb142.test.ts",
       "test/glmnb142generics.test.ts",
@@ -295,6 +296,7 @@
       "test/scaleInvarianceModels.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/glm.json"
     ],
     "oracle": [],
@@ -304,9 +306,18 @@
         "fixture": "test/fixtures/glm.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "cooks.distance.w4",
+        "cases": 60
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

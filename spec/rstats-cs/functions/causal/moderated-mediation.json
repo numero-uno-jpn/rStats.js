@@ -189,7 +189,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"mediate\" | \"monteCarlo\"",
-                "default": "monteCarlo",
                 "description": "`\"monteCarlo\"` (draws of all the coefficients of both models) or `\"mediate\"` ({@link mediate} at the two moderator\nvalues on the same random stream). Default: `\"monteCarlo\"` when both models are linear, else `\"mediate\"`, as\nReactiveStat.",
                 "acceptedValues": [
                   "monteCarlo",
@@ -202,7 +201,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

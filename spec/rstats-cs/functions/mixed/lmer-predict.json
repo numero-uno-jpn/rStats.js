@@ -813,11 +813,13 @@
       "test/debug144.test.ts",
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
+      "test/fuzz1351-gaps-mixed.test.ts",
       "test/glmerEdgeNumeric.test.ts",
       "test/mixed1443.test.ts",
       "test/mixedPredict.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/mixedPredict.json"
     ],
     "oracle": [],
@@ -827,9 +829,18 @@
         "fixture": "test/fixtures/mixedPredict.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-mixed",
+        "rFunction": "predict.lmer.w4",
+        "cases": 27
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

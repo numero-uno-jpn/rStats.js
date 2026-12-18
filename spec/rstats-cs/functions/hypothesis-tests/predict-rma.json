@@ -503,6 +503,7 @@
       "test/cs145Lib.test.ts",
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/guide05.test.ts",
       "test/meta1443.test.ts",
       "test/metaAnalysis.test.ts",
@@ -511,6 +512,7 @@
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/guide05.json",
       "test/fixtures/metafor135.json"
     ],
@@ -525,9 +527,18 @@
         "fixture": "test/fixtures/metafor135.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "predict.rma.w4",
+        "cases": 12
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

@@ -185,7 +185,6 @@
                     "type": "number",
                     "required": false,
                     "tsType": "number",
-                    "default": 500,
                     "description": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
@@ -216,7 +215,6 @@
                     "provenance": {
                       "conditional": "llm",
                       "constraints": "verified",
-                      "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",

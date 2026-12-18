@@ -2920,6 +2920,7 @@
       "test/formula122edge2.test.ts",
       "test/formulasDoc.test.ts",
       "test/fuzz135-survival.test.ts",
+      "test/fuzz1351-gaps-surv.test.ts",
       "test/fuzz1351-tests-surv.test.ts",
       "test/guide04.test.ts",
       "test/guide16.test.ts",
@@ -2945,6 +2946,7 @@
       "test/survival2.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/survfitCounting.json"
@@ -2957,6 +2959,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-surv",
+        "rFunction": "survfit.cox.w4",
+        "cases": 18
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-model",

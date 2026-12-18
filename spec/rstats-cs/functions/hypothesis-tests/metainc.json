@@ -277,7 +277,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"BJ\" | \"J\" | \"QP\"",
-                "default": "J",
                 "description": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
                 "acceptedValues": [
                   "QP",
@@ -291,7 +290,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

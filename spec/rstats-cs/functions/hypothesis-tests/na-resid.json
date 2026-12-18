@@ -181,12 +181,14 @@
   },
   "verification": {
     "tests": [
+      "test/fuzz1351-gaps-models.test.ts",
       "test/guide.test.ts",
       "test/guide14.test.ts",
       "test/naaction143.test.ts",
       "test/naaction143review.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/naaction143.json"
     ],
     "oracle": [],
@@ -196,9 +198,18 @@
         "fixture": "test/fixtures/naaction143.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "naresid",
+        "cases": 29
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

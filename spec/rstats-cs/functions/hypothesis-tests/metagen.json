@@ -173,7 +173,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"BJ\" | \"J\" | \"QP\"",
-                "default": "J",
                 "description": "The tau2 interval: \"QP\" (Q-profile), \"J\" (Jackson) or \"BJ\" (Biggerstaff-Jackson); default \"J\" for DL, else \"QP\".",
                 "acceptedValues": [
                   "QP",
@@ -187,7 +186,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -1759,6 +1757,7 @@
       "test/formatB2146-stage3.test.ts",
       "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-Cmeta.test.ts",
       "test/meta.test.ts",
       "test/meta127.test.ts",
@@ -1777,6 +1776,7 @@
       "test/unresolved147.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/meta.json"
     ],
@@ -1788,6 +1788,24 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "metacum.w4",
+        "cases": 108
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "metainf.w4",
+        "cases": 108
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "trimfill.w4",
+        "cases": 85
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-vec",

@@ -1154,12 +1154,14 @@
     "tests": [
       "test/degenerate134-mvsmooth.test.ts",
       "test/factanal.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/issue21.test.ts",
       "test/review48.test.ts",
       "test/unknownOptions.test.ts"
     ],
     "fixtures": [
-      "test/fixtures/factanal.json"
+      "test/fixtures/factanal.json",
+      "test/fixtures/fuzz1351/gaps.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -1168,9 +1170,18 @@
         "fixture": "test/fixtures/factanal.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "factanal.w4",
+        "cases": 59
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

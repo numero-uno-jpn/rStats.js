@@ -261,6 +261,7 @@
       "test/fuzz1351-descriptive-basic.test.ts",
       "test/fuzz1351-distributions-extra.test.ts",
       "test/fuzz1351-distributions-random.test.ts",
+      "test/fuzz1351-gaps-htest.test.ts",
       "test/fuzz1351-multivariate-models.test.ts",
       "test/fuzz1351-na-elem.test.ts",
       "test/fuzz1351-numerics-nlm.test.ts",
@@ -357,6 +358,7 @@
       "test/fixtures/fuzz1351/causal.json",
       "test/fixtures/fuzz1351/descriptive.json",
       "test/fixtures/fuzz1351/distributions.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/multivariate.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/fuzz1351/numerics.json",
@@ -389,6 +391,18 @@
         "experiment": "fuzz1351-distributions-random",
         "rFunction": "set.seed",
         "cases": 84
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "chisq.test",
+        "cases": 62
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "fisher.test",
+        "cases": 65
       },
       {
         "fixture": "test/fixtures/fuzz1351/multivariate.json",

@@ -951,6 +951,7 @@
     "tests": [
       "test/fix135-models.test.ts",
       "test/fuzz135-models.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/glmConfint.test.ts",
       "test/glmnb142.test.ts",
       "test/glmnb142edge.test.ts",
@@ -962,6 +963,7 @@
       "test/scaleInvarianceModels.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/glmConfint.json"
     ],
     "oracle": [],
@@ -971,9 +973,18 @@
         "fixture": "test/fixtures/glmConfint.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "confint.glm.w4",
+        "cases": 36
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

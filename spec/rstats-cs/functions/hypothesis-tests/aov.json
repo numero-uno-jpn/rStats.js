@@ -1528,6 +1528,7 @@
       "test/degenerate134b-followups.test.ts",
       "test/etaSquaredRm.test.ts",
       "test/formula122.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",
       "test/fuzz1351-tests-Banova.test.ts",
       "test/fuzz1351-tests-Bes.test.ts",
@@ -1551,6 +1552,7 @@
     ],
     "fixtures": [
       "test/fixtures/anovaLm.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/fuzz1351/tests.json"
     ],
@@ -1562,6 +1564,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "aov.w4",
+        "cases": 33
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-group",

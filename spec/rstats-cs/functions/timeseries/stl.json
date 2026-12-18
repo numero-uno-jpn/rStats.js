@@ -387,7 +387,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 1,
                 "description": "The number of inner (loess) iterations (truncated; below 1 leaves the components 0, as R). Default 1 with `robust`, otherwise 2.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -395,7 +394,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -408,7 +406,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 15,
                 "description": "The number of outer (robustness) iterations (truncated; below 0 is 0, as R). Default 15 with `robust`, otherwise 0.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -416,7 +413,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

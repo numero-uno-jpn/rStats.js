@@ -2424,6 +2424,7 @@
       "test/check1351Fixes.test.ts",
       "test/cs145Lib.test.ts",
       "test/debug144.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-Cmvpost.test.ts",
       "test/fuzz1351-tests-metamv.test.ts",
       "test/guide05.test.ts",
@@ -2438,6 +2439,7 @@
       "test/unresolved147.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/guide05.json",
       "test/fixtures/rmamv135.json"
@@ -2454,6 +2456,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "rma.mv.w4",
+        "cases": 21
+      },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",
         "experiment": "fuzz1351-tests-metamv",

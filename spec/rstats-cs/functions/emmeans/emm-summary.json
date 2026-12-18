@@ -941,6 +941,7 @@
       "test/format1442.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
+      "test/fuzz1351-gaps-emm.test.ts",
       "test/glmnb142generics.test.ts",
       "test/guide02.test.ts",
       "test/guide03.test.ts",
@@ -960,6 +961,7 @@
     "fixtures": [
       "test/fixtures/emmeans135.json",
       "test/fixtures/fuzz1351/emmeans.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/guide03.json"
     ],
     "oracle": [],
@@ -997,6 +999,24 @@
         "experiment": "fuzz1351-emmeans-new",
         "rFunction": "summary.emmGrid",
         "cases": 172
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-emm",
+        "rFunction": "contrast.w4",
+        "cases": 281
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-emm",
+        "rFunction": "pairs.w4",
+        "cases": 48
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-emm",
+        "rFunction": "regrid.w4",
+        "cases": 12
       }
     ],
     "provenance": {

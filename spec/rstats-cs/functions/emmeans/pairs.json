@@ -128,7 +128,7 @@
                 "type": "string-scalar-or-vector",
                 "required": false,
                 "tsType": "readonly string[] | string",
-                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables. emmeans' `\"each\"` and `\"all\"`\nare not supported (an error).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -147,7 +147,7 @@
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Reverse the order of pairwise differences (pairs and pairwise only).",
+                "description": "Reverse the direction of the comparisons: pairwise differences (pairs, and also pairwise and revpairwise here,\nwhere emmeans' contrast ignores it), the control minus each treatment (trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk,\ndunnett), each level minus the next (consec), the mean changes negated (mean_chg), as emmeans. Ignored by eff,\ndel.eff, poly and identity, as in emmeans.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -475,6 +475,20 @@
         "tsType": "string[]",
         "description": "The variables averaged over.",
         "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nuisance",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The nuisance factors among them (R's `nuisance`; its summaries count them, \"1 nuisance factors\").",
+        "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
@@ -1131,6 +1145,7 @@
       "test/emmeans135.test.ts",
       "test/fix135-emmixed.test.ts",
       "test/fuzz1351-emmeans-new.test.ts",
+      "test/fuzz1351-gaps-emm.test.ts",
       "test/glmnb142generics.test.ts",
       "test/guide02.test.ts",
       "test/guide03.test.ts",
@@ -1144,7 +1159,8 @@
     "fixtures": [
       "test/fixtures/emmeans123edge.json",
       "test/fixtures/emmeans135.json",
-      "test/fixtures/fuzz1351/emmeans.json"
+      "test/fixtures/fuzz1351/emmeans.json",
+      "test/fixtures/fuzz1351/gaps.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -1169,6 +1185,12 @@
         "experiment": "fuzz1351-emmeans-new",
         "rFunction": "summary.emmGrid",
         "cases": 172
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-emm",
+        "rFunction": "pairs.w4",
+        "cases": 48
       }
     ],
     "provenance": {

@@ -162,7 +162,6 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"KM\" | \"NNE\"",
-                "default": "NNE",
                 "description": "The estimator: `\"KM\"` (Kaplan-Meier) or `\"NNE\"` (Akritas' nearest-neighbour estimator of the conditional survival,\nR's default). Default: `\"NNE\"` when `span` or `lambda` is given, otherwise `\"KM\"` (R stops when neither is given).",
                 "acceptedValues": [
                   "KM",
@@ -175,7 +174,6 @@
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

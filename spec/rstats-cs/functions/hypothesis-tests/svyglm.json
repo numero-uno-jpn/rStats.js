@@ -1408,6 +1408,7 @@
   },
   "verification": {
     "tests": [
+      "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-tests-Bsvy.test.ts",
       "test/glmnb142generics.test.ts",
       "test/iptwEdge.test.ts",
@@ -1416,6 +1417,7 @@
       "test/svyglm.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/weightit.json"
     ],
@@ -1427,6 +1429,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "svyglm.w4",
+        "cases": 114
+      },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",
         "experiment": "fuzz1351-tests-Bsvy",

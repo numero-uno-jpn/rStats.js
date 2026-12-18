@@ -314,7 +314,7 @@
                     "type": "number",
                     "required": false,
                     "tsType": "number",
-                    "description": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
+                    "description": "The upper end of the root search for tau^2 of the PM and PMM estimators (not EB's, as metafor).",
                     "conditional": "method == \"EB\" or method == \"PM\" or method == \"PMM\"",
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
@@ -675,7 +675,7 @@
                     "type": "number",
                     "required": false,
                     "tsType": "number",
-                    "description": "The upper end of the root search for tau^2 of the EB, PM and PMM estimators.",
+                    "description": "The upper end of the root search for tau^2 of the PM and PMM estimators (not EB's, as metafor).",
                     "conditional": "method == \"EB\" or method == \"PM\" or method == \"PMM\"",
                     "llmModel": "anthropic/claude-haiku-5.5",
                     "constraints": [],
@@ -2287,6 +2287,7 @@
       "test/formatB2146-stage4.test.ts",
       "test/fuzz135-meta.test.ts",
       "test/fuzz1351-emmeans-krprep.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/fuzz1351-tests-meta.test.ts",
       "test/guide05.test.ts",
       "test/meta127.test.ts",
@@ -2303,6 +2304,7 @@
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/emmeans.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/tests.json",
       "test/fixtures/metaIntervals.json",
       "test/fixtures/metafor135.json"
@@ -2324,6 +2326,18 @@
         "experiment": "fuzz1351-emmeans-krprep",
         "rFunction": "emmprep",
         "cases": 100
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "predict.rma.w4",
+        "cases": 12
+      },
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "rma.control",
+        "cases": 28
       },
       {
         "fixture": "test/fixtures/fuzz1351/tests.json",

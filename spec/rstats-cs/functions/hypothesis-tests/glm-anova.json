@@ -919,6 +919,7 @@
       "test/degenerate134-models.test.ts",
       "test/fix135-models.test.ts",
       "test/fuzz135-models.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/glm.test.ts",
       "test/glmAnova.test.ts",
       "test/glmformula.test.ts",
@@ -937,6 +938,7 @@
       "test/scaleInvarianceModels.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/glmAnova.json"
     ],
     "oracle": [],
@@ -946,9 +948,18 @@
         "fixture": "test/fixtures/glmAnova.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "anova.glm.w4",
+        "cases": 75
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

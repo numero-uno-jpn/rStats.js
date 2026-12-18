@@ -60,7 +60,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "defaultExpression": "3/8",
                 "description": "The offset, in [0, 1] in practice (R does not check it). Default `3/8` for n <= 10, else `1/2`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -80,7 +79,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "defaultExpression": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
