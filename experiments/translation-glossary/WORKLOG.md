@@ -1695,3 +1695,13 @@ Updated the five ROC method definitions/contexts/notes and recorded the implemen
 Reviewed `src/htest/mantelhaenTest.ts` and `src/htest/core/mantelhaen.ts`. For 2 × 2 × K tables, the exact test conditions on all margins; the sum of the (1, 1) cells has a distribution formed by convolving stratum-specific noncentral hypergeometrics with the common odds ratio as noncentrality. Under H0 the noncentrality is 1. One-sided p-values use conditional tails; the two-sided p-value uses probability ordering over the sum statistic. The estimate is the conditional MLE, and interval limits solve one-sided tail equations. Exact mode requires integer counts and is only applied to 2 × 2 × K tables.
 
 Refined the exact conditional and general Cochran–Mantel–Haenszel glossary entries and recorded the source distinction from the asymptotic/generalized procedures in the semantic audit. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Refined G-test definitions and correction distinctions
+
+Reviewed `src/htest/tableTests.ts`.
+
+- For contingency-table independence, G = 2 Σ Oᵢⱼ log(Oᵢⱼ/Eᵢⱼ), df = (r − 1)(c − 1); Williams correction divides by a q factor derived from row/column margins, while Yates changes the 2 × 2 counts by 0.5 toward expected counts.
+- For goodness of fit, G = 2 Σ Oᵢ log(Oᵢ/Eᵢ), Eᵢ = n pᵢ, df = k − 1; Williams uses q = 1 + (k + 1)/(6n), while Yates is available only for two categories.
+
+Updated both G-test definitions/contexts/notes and recorded the exact distinctions in the semantic audit. No locale values or runtime source changed.
