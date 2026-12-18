@@ -4033,8 +4033,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of the null hypothesis that several groups have equal variances, with sensitivity to departures from normality.",
-      "context": "Homogeneity of variance across groups.",
+      "definition": "A test of the null hypothesis that several independent normal populations have equal variances. Its likelihood-based statistic is compared with a chi-squared reference distribution; the test is sensitive to departures from normality.",
+      "context": "The `bartlettTest()` result for homogeneity of variance across groups. Its normal-population assumption is important: non-normality can distort its calibration, so robust alternatives such as median-centered Levene/Brown–Forsythe or Fligner–Killeen may be preferable when normality is doubtful.",
       "translations": {
         "en": "Bartlett test of homogeneity of variances",
         "ja": "分散の均一性の Bartlett 検定",
@@ -4066,8 +4066,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based Fligner-Killeen test of homogeneity of variances across groups, using deviations from group medians and remaining robust under non-normality.",
-      "context": "Comparing group variances when normality is doubtful.",
+      "definition": "A rank-based test of the null hypothesis that several groups have equal variances. It takes absolute deviations from each group median, ranks the pooled deviations, transforms the ranks to normal scores, and compares the group mean scores using a chi-squared reference distribution. It is designed to be robust to departures from normality.",
+      "context": "The `flignerTest()` result for homogeneity of variance across groups. The implementation uses median-centered absolute deviations and the Fligner–Killeen normal-score rank statistic with k − 1 degrees of freedom.",
       "translations": {
         "en": "Fligner-Killeen test of homogeneity of variances",
         "ja": "分散の均一性の Fligner-Killeen 検定",
@@ -4132,8 +4132,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test of equality of variances across groups based on deviations from group centers.",
-      "context": "Homogeneity of variance across groups.",
+      "definition": "A test of the null hypothesis that several groups have equal variances. It applies a one-way analysis of variance to the absolute deviations of observations from their group centers; the default center is the group median (the Brown–Forsythe form), and the group mean is an available alternative.",
+      "context": "The `leveneTest()` result for homogeneity of variance across groups. The `center` option selects `median` (default) or `mean`; the median-centered version is less sensitive to non-normality than the mean-centered version.",
       "translations": {
         "en": "Levene's Test for Homogeneity of Variance",
         "ja": "分散の均一性の Levene 検定",
