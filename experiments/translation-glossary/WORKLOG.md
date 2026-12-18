@@ -349,3 +349,18 @@ Current structural check:
 - No missing source or language fields detected in this structural pass.
 
 The contexts are descriptive, not specialist approval. In particular, context-sensitive labels such as `scale`, `frequency`, `rank`, `lower`, and `upper` explicitly retain their ambiguity and direct reviewers to the result context.
+
+
+## Property-label fallback semantics and excluded generic keys
+
+Inspected `src/format/render.ts` to establish actual label resolution: selected-locale exact key → English exact key → selected-locale trimmed key → English trimmed key → raw property name. Consequently, the nine English-only labels (`aic`, `AIC`, `bic`, `BIC`, `alpha`, `beta`, `auc`, `lambda`, `Q`) correctly fall back to the English display label, including uppercase `AIC`/`BIC`/`AUC`; their absence from non-English maps is not itself a defect.
+
+Reviewed the seven remaining translation-only label keys and documented why they are not standalone glossary concepts:
+- `note` / `notes`: presentation annotations;
+- `start`: starting values or times, depending on the result;
+- `adjusted`: generic adjective whose adjustment target varies;
+- `inference`: a result grouping for iid representations/standard errors, not the general concept of statistical inference;
+- `length`: JavaScript array length;
+- `exact`: a flag indicating exact p-value computation.
+These are intentional scope exclusions. Updated `FORMAT-LABELS-INVENTORY.md` with source-backed rationale.
+
