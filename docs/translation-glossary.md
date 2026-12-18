@@ -71,3 +71,6 @@ Two additional distinctions are now explicit: Campbell's Pearson `N-1` chi-squar
 The latest expansion adds the distribution-location parameter, the Brunner-Munzel relative-effect quantity, ROC AUC labels, (pseudo)median differences, t/z statistic labels, and network-meta-analysis `treatment` / `TE` terminology. Four existing concepts also record seven alternate English source phrases (e.g. `difference in means`, `difference in AUC`) with their own exact seven-locale values. These variants are stored under their shared concept rather than duplicated as separate concepts.
 
 A cross-locale terminology warning is recorded for network meta-analysis: `treatment` and `TE` are not consistently rendered across the API and locale dictionaries. In particular, the Japanese `TE` term currently reads 「効果量」 although the API defines it as a treatment-effect contrast; Simplified Chinese and Korean also use wording closer to generic effect size. This remains an explicit review issue, not a silent translation change.
+
+
+The JSON is now schema version 2. It records the source kind and exact translation paths for identity-fallback labels and supports `sourceVariants` so alternate source phrases can share one concept without losing their exact locale strings. The validator checks both primary entries and variants.
