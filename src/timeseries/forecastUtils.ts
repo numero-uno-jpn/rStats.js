@@ -151,7 +151,7 @@ export function accuracy(training: AccuracyTraining, options: AccuracyOptions = 
  * @param options Set `centre` to use a centered 2-by-order average for even orders.
  * @category Time series
  */
-export function ma(x: readonly number[], order: number, options: { centre?: boolean } = {}): number[] {
+export function ma(x: readonly number[], order: number, options: { /** Whether to centre the moving average; for even orders this uses a 2-by-order average. Default `false`. */ centre?: boolean } = {}): number[] {
   checkOptions(options, MA_KEYS, "ma"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   order = naNumber(order); // generated: na-normalize.mjs
@@ -580,7 +580,7 @@ function invertSmall(A: number[][]): number[][] {
  * @param options Optional seasonal frequency and model degrees of freedom; see the Ljung-Box lag rule in this description.
  * @category Time series
  */
-export function checkresiduals(residuals: readonly number[], options: { frequency?: number; df?: number } = {}): {
+export function checkresiduals(residuals: readonly number[], options: { /** Seasonal frequency of the residual series; values above 1 select the seasonal lag rule. */ frequency?: number; /** Number of fitted ARMA coefficients used in the minimum-lag rule. Default `0`. */ df?: number } = {}): {
   /** The Ljung-Box statistic. */
   statistic: number;
   /** The degrees of freedom (lag - df). */
@@ -628,7 +628,7 @@ export function armaCoefficients(fit: ArimaResult): number { return fit.arma[0] 
  * @param options Set `h` to the forecast horizon (default 1).
  * @category Time series
  */
-export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options: { h?: number } = {}): number[][] {
+export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number) => readonly number[], options: { /** Number of future observations forecast at each origin. Default `1`. */ h?: number } = {}): number[][] {
   checkOptions(options, TS_CV_KEYS, "tsCV"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   const h = Math.floor(options.h ?? 1); const n = y.length;
@@ -644,6 +644,7 @@ export function tsCV(y: readonly number[], forecastFun: (y: number[], h: number)
 /**
  * The (p, d, q) or (p, d, q, P, D, Q, frequency) of an ARIMA fit (forecast's `arimaorder()`). Equivalent to `forecast::arimaorder()` in R.
  *
+ * @param fit ARIMA model fit whose orders are to be returned.
  * @category Time series
  */
 export function arimaorder(fit: ArimaResult): Record<string, number> {
@@ -808,7 +809,7 @@ function approxRule2(x: readonly number[]): number[] {
  * @param options Optional seasonal frequency used for the seasonal adjustment before interpolation.
  * @category Time series
  */
-export function naInterp(x: readonly number[], options: { frequency?: number } = {}): number[] {
+export function naInterp(x: readonly number[], options: { /** Seasonal frequency used by the interpolation procedure. */ frequency?: number } = {}): number[] {
   checkOptions(options, NA_INTERP_KEYS, "naInterp"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   x = tsInput(x, "naInterp", { missing: "allow" });
@@ -892,7 +893,7 @@ function outlierPass(x: readonly number[], m: number): number[] {
  * @param options Seasonal frequency and number of detection passes; `iterate` defaults to 2.
  * @category Time series
  */
-export function tsoutliers(x: readonly number[], options: { frequency?: number; iterate?: number } = {}): {
+export function tsoutliers(x: readonly number[], options: { /** Seasonal frequency used to identify seasonal structure. */ frequency?: number; /** Number of outlier-detection passes. Default `2`. */ iterate?: number } = {}): {
   /** The 0-based positions of the outliers, increasing. */
   index: number[];
   /** The values that replace them, in the same order. */
