@@ -78,6 +78,19 @@ This is a verified subset of the API areas, not a complete inventory of every fi
 - `deviance` and `kurtosis` need their precise statistical definitions retained; in particular, the English output label is `excess kurtosis`, not simply `kurtosis`.
 - Do not invent translations for languages that do not yet have a repository translation. Add only actual source pairs, and keep proposed translations separate from established ones.
 
+## Audit of uncertain 1.47.0 Japanese API terms
+
+Compared the six terms marked `(要確認)` in the 1.47.0 section with the actual translated API descriptions:
+
+- **person-time**: repeated API descriptions (`EscalcOptions.t1i`, `metainc`, `metarate`, `rmaMh`, and others) consistently use 「人時」. Updated the glossary to 「人時」 and distinguished concrete units such as 人年 and 人月.
+- **inactive component**: `discomb#@param options` uses 「不活性成分」. Updated the candidate to that exact wording but retained `(要確認)` because the domain meaning still merits review.
+- **inactive treatments**: `netcomb#@param options` uses 「使用されていない処理」. Updated the candidate to the actual wording and retained `(要確認)`; the best rendering of *treatment* is domain-dependent.
+- **transition (width, midpoint)**: `SSfpl` uses 「移行の幅」 while `SSlogis` uses 「遷移の幅」. Recorded the inconsistency rather than silently choosing one.
+- **matched set**: `clogit#summary` uses 「マッチした組」. Updated the candidate to that wording but retained `(要確認)` pending terminology review.
+- **training prefix**: `tsCV#@param forecastFun` uses 「訓練用の前半部分」. Updated the candidate to that wording but retained `(要確認)` pending review of established Japanese terminology.
+
+The remaining `wave (column)` entry has not yet been located in the checked API descriptions and remains unresolved. No API translation JSON or implementation file was changed; only the glossary row text was aligned with existing translations.
+
 ## Next work
 
 1. Inventory the remaining `docs/ja/api/*.json` files and their coverage without assuming the six checked files are exhaustive.
