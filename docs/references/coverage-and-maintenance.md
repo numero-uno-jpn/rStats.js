@@ -1,5 +1,9 @@
 # Coverage and maintenance notes
 
+## Public API coverage audit
+
+The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-audit.md). It enumerates the root entry and all 17 statistical subpaths, separates statistical methods from I/O/formatting/locale utilities, records the historical export-inventory count with its version limitation, and lists method families that still need primary-source verification. Do not treat topical coverage as a per-function citation mapping.
+
 ## What is covered now
 
 The imported ReactiveStat bibliography has 152 records in 35 topical sections. Eleven additional rStats.js-specific records have been added (three method papers from preserved research notes and eight numerical-algorithm papers cited in source comments), for 163 records total. The current sections cover:
