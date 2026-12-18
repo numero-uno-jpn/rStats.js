@@ -7461,6 +7461,201 @@
         "ptBR": "Teste de Nemenyi-Wilcoxon-Wilcox-Miller de comparações com um controle para delineamento de blocos completos balanceado de dois fatores"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "bootstrapRocComparison",
+      "concept": "Bootstrap test for two ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Bootstrap test for two ROC curves",
+        "translationKey": "Bootstrap test for two ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A bootstrap test of the difference between two ROC curves' full or partial AUCs, using paired resampling for correlated curves and independent resampling otherwise.",
+      "context": "Comparing two ROC curves by their (partial) areas under the curve.",
+      "note": "The source phrase has a correlated-curve variant in sourceVariants.",
+      "translations": {
+        "en": "Bootstrap test for two ROC curves",
+        "ja": "2 つの ROC 曲線のブートストラップ検定",
+        "fr": "test bootstrap pour deux courbes ROC",
+        "de": "Bootstrap-Test für zwei ROC-Kurven",
+        "es": "Prueba bootstrap para dos curvas ROC",
+        "zhHans": "两条 ROC 曲线的 Bootstrap 检验",
+        "ko": "두 ROC 곡선에 대한 부트스트랩 검정",
+        "ptBR": "Teste bootstrap para duas curvas ROC"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Bootstrap test for two correlated ROC curves",
+            "translationKey": "Bootstrap test for two correlated ROC curves",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Bootstrap test for two correlated ROC curves",
+            "ja": "相関のある 2 つの ROC 曲線のブートストラップ検定",
+            "fr": "test bootstrap pour deux courbes ROC corrélées",
+            "de": "Bootstrap-Test für zwei korrelierte ROC-Kurven",
+            "es": "Prueba bootstrap para dos curvas ROC correlacionadas",
+            "zhHans": "两条相关 ROC 曲线的 Bootstrap 检验",
+            "ko": "상관된 두 ROC 곡선에 대한 부트스트랩 검정",
+            "ptBR": "Teste bootstrap para duas curvas ROC correlacionadas"
+          },
+          "context": "The two ROC curves are correlated/paired; bootstrap resampling uses the same sampled controls and cases for both curves."
+        }
+      ]
+    },
+    {
+      "id": "fixedSpecificityRocTest",
+      "concept": "Specificity test for two ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Specificity test for two ROC curves",
+        "translationKey": "Specificity test for two ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A bootstrap comparison of the sensitivities of two ROC curves at a specified common specificity.",
+      "context": "ROC comparison at a fixed specificity coordinate.",
+      "note": "The method label 'Specificity test' names the fixed coordinate: the statistic is sensitivity at that specificity. A clearer description is 'sensitivity at fixed specificity'. The sourceVariants field records correlated curves.",
+      "translations": {
+        "en": "Specificity test for two ROC curves",
+        "ja": "2 つの ROC 曲線の特異度の検定",
+        "fr": "test de spécificité pour deux courbes ROC",
+        "de": "Spezifitätstest für zwei ROC-Kurven",
+        "es": "Prueba de especificidad para dos curvas ROC",
+        "zhHans": "两条 ROC 曲线的特异度检验",
+        "ko": "두 ROC 곡선의 특이도 검정",
+        "ptBR": "Teste de especificidade para duas curvas ROC"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Specificity test for two correlated ROC curves",
+            "translationKey": "Specificity test for two correlated ROC curves",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Specificity test for two correlated ROC curves",
+            "ja": "相関のある 2 つの ROC 曲線の特異度の検定",
+            "fr": "test de spécificité pour deux courbes ROC corrélées",
+            "de": "Spezifitätstest für zwei korrelierte ROC-Kurven",
+            "es": "Prueba de especificidad para dos curvas ROC correlacionadas",
+            "zhHans": "两条相关 ROC 曲线的特异度检验",
+            "ko": "상관된 두 ROC 곡선의 특이도 검정",
+            "ptBR": "Teste de especificidade para duas curvas ROC correlacionadas"
+          },
+          "context": "The curves are correlated/paired; compare sensitivity at the specified common specificity."
+        }
+      ]
+    },
+    {
+      "id": "fixedSensitivityRocTest",
+      "concept": "Sensitivity test for two ROC curves",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Sensitivity test for two ROC curves",
+        "translationKey": "Sensitivity test for two ROC curves",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A bootstrap comparison of the specificities of two ROC curves at a specified common sensitivity.",
+      "context": "ROC comparison at a fixed sensitivity coordinate.",
+      "note": "The method label 'Sensitivity test' names the fixed coordinate: the statistic is specificity at that sensitivity. A clearer description is 'specificity at fixed sensitivity'. The sourceVariants field records correlated curves.",
+      "translations": {
+        "en": "Sensitivity test for two ROC curves",
+        "ja": "2 つの ROC 曲線の感度の検定",
+        "fr": "test de sensibilité pour deux courbes ROC",
+        "de": "Sensitivitätstest für zwei ROC-Kurven",
+        "es": "Prueba de sensibilidad para dos curvas ROC",
+        "zhHans": "两条 ROC 曲线的灵敏度检验",
+        "ko": "두 ROC 곡선의 민감도 검정",
+        "ptBR": "Teste de sensibilidade para duas curvas ROC"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Sensitivity test for two correlated ROC curves",
+            "translationKey": "Sensitivity test for two correlated ROC curves",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Sensitivity test for two correlated ROC curves",
+            "ja": "相関のある 2 つの ROC 曲線の感度の検定",
+            "fr": "test de sensibilité pour deux courbes ROC corrélées",
+            "de": "Sensitivitätstest für zwei korrelierte ROC-Kurven",
+            "es": "Prueba de sensibilidad para dos curvas ROC correlacionadas",
+            "zhHans": "两条相关 ROC 曲线的灵敏度检验",
+            "ko": "상관된 두 ROC 곡선의 민감도 검정",
+            "ptBR": "Teste de sensibilidade para duas curvas ROC correlacionadas"
+          },
+          "context": "The curves are correlated/paired; compare specificity at the specified common sensitivity."
+        }
+      ]
     }
   ],
   "languagePolicy": {
