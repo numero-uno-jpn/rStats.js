@@ -1819,6 +1819,39 @@
       "context": "The `studlab` property returned by meta-analysis procedures. In network meta-analysis, labels may repeat across multiple treatment contrasts belonging to the same multi-arm study."
     },
     {
+      "id": "fixedEffects",
+      "concept": "fixed effects",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "fixef",
+        "displayText": "fixed effects",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The model coefficients that describe the predictor effects shared across groups, as opposed to group-specific random effects.",
+      "translations": {
+        "en": "fixed effects",
+        "ja": "固定効果",
+        "fr": "effets fixes",
+        "de": "feste Effekte",
+        "es": "efectos fijos",
+        "zhHans": "固定效应",
+        "ko": "고정효과",
+        "ptBR": "efeitos fixos"
+      },
+      "note": "Fixed effects are population-level model coefficients; random-effects variance/correlation parameters and group-level conditional estimates are separate quantities.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `fixef` estimates in linear and generalized linear mixed models. In `lmer` and `glmer`, related fields include `fixefNames` (coefficient names) and `coefTable` (the fixed-effect coefficient table)."
+    },
+    {
       "id": "randomEffectsVarianceComponents",
       "concept": "random-effects variance components",
       "source": {
