@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 487,
-    "withDOI": 379,
-    "withPMID": 69,
-    "withISBN": 53,
-    "withJapaneseNotes": 487,
-    "linkedToApi": 378
+    "records": 494,
+    "withDOI": 383,
+    "withPMID": 73,
+    "withISBN": 54,
+    "withJapaneseNotes": 494,
+    "linkedToApi": 385
   },
   "records": [
     {
@@ -18799,6 +18799,302 @@
       ],
       "sourceFiles": [
         "src/htest/effectSize.ts"
+      ]
+    },
+    {
+      "id": "wang_tsiatis1987",
+      "citationKey": "wang_tsiatis1987",
+      "type": "article",
+      "title": "Approximately Optimal One-Parameter Boundaries for Group Sequential Trials",
+      "authors": [
+        "Wang SK",
+        "Tsiatis AA"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 43,
+        "issue": 1,
+        "pages": "193-199"
+      },
+      "identifiers": {
+        "PMID": "3567304"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/3567304/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3567304/"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2531952"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>群逐次検定の効力境界を一つのパラメータで表す Wang–Tsiatis family を導入した原著。src/htest/gsdesign.ts の Pocock 型から O'Brien–Fleming 型までの境界の根拠。</p>",
+      "apiFunctions": [
+        "gsdesignBinomial",
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "pampallona_tsiatis1994",
+      "citationKey": "pampallona_tsiatis1994",
+      "type": "article",
+      "title": "Group Sequential Designs for One-Sided and Two-Sided Hypothesis Testing with Provision for Early Stopping in Favor of the Null Hypothesis",
+      "authors": [
+        "Pampallona S",
+        "Tsiatis AA"
+      ],
+      "year": 1994,
+      "publication": {
+        "journal": "Journal of Statistical Planning and Inference",
+        "volume": 42,
+        "issue": "1-2",
+        "pages": "19-35"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0378-3758(94)90187-2"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0378-3758(94)90187-2",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0378-3758(94)90187-2"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>帰無仮説を支持する場合の早期中止も許す群逐次境界を導入した論文。src/htest/gsdesign.ts の non-binding futility boundary の根拠。</p>",
+      "apiFunctions": [
+        "gsdesignBinomial",
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "armitage_mcpherson_rowe1969",
+      "citationKey": "armitage_mcpherson_rowe1969",
+      "type": "article",
+      "title": "Repeated Significance Tests on Accumulating Data",
+      "authors": [
+        "Armitage P",
+        "McPherson CK",
+        "Rowe BC"
+      ],
+      "year": 1969,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series A",
+        "volume": 132,
+        "issue": 2,
+        "pages": "235-244"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2343787"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2343787",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2343787"
+        },
+        {
+          "label": "Oxford Academic",
+          "url": "https://academic.oup.com/jrsssa/article/132/2/235/7104382"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>データ蓄積中に有意性検定を繰り返すと第一種過誤率が増大することを示し、群逐次検定の基礎を築いた論文。src/htest/gsdesign.ts の累積データに対する crossing probability の背景。</p>",
+      "apiFunctions": [
+        "gsdesignNormal"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "jennison_turnbull2000_book",
+      "citationKey": "jennison_turnbull2000_book",
+      "type": "book",
+      "title": "Group Sequential Methods with Applications to Clinical Trials",
+      "authors": [
+        "Jennison C",
+        "Turnbull BW"
+      ],
+      "year": 2000,
+      "publication": {
+        "publisher": "Chapman & Hall/CRC"
+      },
+      "identifiers": {
+        "ISBN": "0-8493-0316-8"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=k47sxwEACAAJ"
+        },
+        {
+          "label": "CiNii",
+          "url": "https://cir.nii.ac.jp/crid/1971149384820166706"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>群逐次試験の効力境界、独立増分スコア過程、境界通過確率の再帰積分を体系化した専門書。src/htest/gsdesign.ts の crossing probability 計算の理論的根拠。</p>",
+      "apiFunctions": [
+        "gsdesignNormal",
+        "gsdesignSurvival"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "casagrande_pike1978",
+      "citationKey": "casagrande_pike1978",
+      "type": "article",
+      "title": "An Improved Approximate Formula for Calculating Sample Sizes for Comparing Two Binomial Distributions",
+      "authors": [
+        "Casagrande JT",
+        "Pike MC"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 34,
+        "issue": 3,
+        "pages": "483-486"
+      },
+      "identifiers": {
+        "PMID": "719125"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/719125/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/719125/"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2530614"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二つの二項比率を比較する試験の標本数近似式を改良した論文。src/htest/gsdesign.ts の CPS 連続性補正の根拠。</p>",
+      "apiFunctions": [
+        "gsdesignBinomial"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "fleiss_tytun_ury1980",
+      "citationKey": "fleiss_tytun_ury1980",
+      "type": "article",
+      "title": "A Simple Approximation for Calculating Sample Sizes for Comparing Independent Proportions",
+      "authors": [
+        "Fleiss JL",
+        "Tytun A",
+        "Ury HK"
+      ],
+      "year": 1980,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 36,
+        "issue": 2,
+        "pages": "343-346"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2529990",
+        "PMID": "26625475"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2529990",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/26625475/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2529990"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26625475/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>独立二群の比率差を検出する標本数について、Casagrande–Pike の近似を不均等割付へ拡張した論文。src/htest/gsdesign.ts の CPS 補正で r が 1 でない場合の根拠。</p>",
+      "apiFunctions": [
+        "gsdesignBinomial"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "schoenfeld1983",
+      "citationKey": "schoenfeld1983",
+      "type": "article",
+      "title": "Sample-Size Formula for the Proportional-Hazards Regression Model",
+      "authors": [
+        "Schoenfeld DA"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 39,
+        "issue": 2,
+        "pages": "499-503"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2531021",
+        "PMID": "6354290"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2531021",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/6354290/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2531021"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6354290/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Cox 比例ハザードモデルで共変量を含む検定に必要な標本数を導く論文。src/htest/gsdesign.ts と src/htest/sampleSize.ts の必要イベント数の根拠。</p>",
+      "apiFunctions": [
+        "gsdesignSurvival"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/gsdesign.ts"
       ]
     }
   ]
