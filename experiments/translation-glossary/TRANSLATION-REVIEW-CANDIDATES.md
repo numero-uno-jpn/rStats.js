@@ -64,3 +64,10 @@ The current Japanese 「傾向」 is understandable, but the output is specifica
 4. Prefer an established statistical term in the target language over a literal word-for-word translation.
 5. If a correction is approved, update the relevant locale dictionary and glossary value together in a separately scoped translation change, with tests and a record of the reviewer/rationale.
 6. Do not change `reviewStatus` until actual independent linguistic/statistical review has occurred.
+
+
+### Poisson GLM family — `poissonFamily`
+
+**Context:** The value is the GLM response-family name `poisson`, whose implemented variance function is `Var(Y|μ)=μ`. The Japanese API glossary's distribution-name convention uses katakana for distribution names (for example, 「ポアソン分布」), and the current format-term value 「Poisson」 differs from that established Japanese wording.
+
+Candidate Japanese value: 「ポアソン」. This is a consistency candidate rather than a confirmed error because the displayed value names a GLM family, not a prose mention of the distribution. Confirm against the established Japanese GLM-family terminology before changing the locale dictionary.
