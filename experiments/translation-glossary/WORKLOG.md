@@ -1603,3 +1603,12 @@ Directly compared the current glossary values with the exact keys in each locale
 Reviewed `src/htest/mantelhaenTest.ts` and refined `commonOddsRatio` beyond the generic “shared effect across strata” wording. For asymptotic 2 × 2 × K tables, the Mantel–Haenszel estimate is `Σ(aₖdₖ/nₖ) / Σ(bₖcₖ/nₖ)`. The exact conditional version instead reports the conditional maximum-likelihood estimate for the common odds-ratio noncentrality parameter in the conditional distribution given all margins. The result is not an unweighted mean of the separate stratum odds ratios, and its orientation follows the table's row/column order.
 
 Updated the glossary definition, context, and note, and recorded the exact source formula and estimator distinction in `SEMANTIC-DEFINITION-AUDIT.md`. No locale translations or runtime source changed.
+
+
+## 2026-12-19 — Added the missing beta-regression pseudo R-squared concept
+
+A source audit of explicit `FormatLocale.labels` fields found `pseudoRSquared` was not yet selected in the glossary. Its producer is `src/models/betareg.ts`: `BetaregResult` and `BetaregSummaryResult` expose the field, and the implementation computes the squared weighted correlation between the mean-model linear predictor and the response transformed by the selected mean link. This differs from McFadden's likelihood-based R-squared; `src/models/tobit.ts` documents McFadden's formula separately and does not expose the same result field.
+
+Added `betaRegressionPseudoRSquared` concept semantics under the stable source-field ID `pseudoRSquared`, with the exact English label, all seven locale values, source paths, definition, context, and a note preventing conflation with other pseudo-R-squared measures. All seven non-English values were read directly from their respective `src/format/*.ts` dictionaries. Added the concept to the label inventory and recorded the source distinction in the semantic audit and translation-review candidates.
+
+Updated current dataset counts from 238 to 239 concepts and from 72 to 73 selected labels (54 explicit English labels + 19 identity-fallback labels). The 166 term concepts, 49 variants, 215 selected term keys, and 26 unselected term keys are unchanged. No runtime source, locale dictionary, API translation JSON, generated file, or test changed.
