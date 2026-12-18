@@ -17505,7 +17505,12 @@
         {
           "id": "bloomfield1976_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "bandwidth formula for Daniell/modified-Daniell spectral windows"
+          "appliesTo": "bandwidth formula for Daniell/modified-Daniell spectral windows; complementary spectral-window treatment in Brockwell & Davis (1991)"
+        },
+        {
+          "id": "brockwell_davis1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "spectral-window smoothing and effective degrees of freedom for the kernel family"
         }
       ],
       "evidence": [
@@ -17764,7 +17769,12 @@
         {
           "id": "bloomfield1976_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "effective degrees-of-freedom calculation for spectral smoothing kernels"
+          "appliesTo": "effective degrees-of-freedom calculation for spectral smoothing kernels; complementary spectral-window treatment in Brockwell & Davis (1991)"
+        },
+        {
+          "id": "brockwell_davis1991_book",
+          "role": "theoretical-background",
+          "appliesTo": "spectral-window smoothing and effective degrees of freedom for the kernel family"
         }
       ],
       "evidence": [
@@ -19369,7 +19379,7 @@
         },
         {
           "id": "hyndman_khandakar2008",
-          "role": "algorithm-or-method-source",
+          "role": "software-lineage",
           "appliesTo": "forecast-package tsclean/tsoutliers method lineage"
         },
         {
@@ -19454,7 +19464,7 @@
         },
         {
           "id": "hyndman_khandakar2008",
-          "role": "algorithm-or-method-source",
+          "role": "software-lineage",
           "appliesTo": "forecast-package tsoutliers method lineage"
         },
         {
