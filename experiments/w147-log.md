@@ -180,3 +180,15 @@
 - W2 の上流の追随 (2026-12-18 に CRAN と R を確かめた): **forecast 9.1.0 が CRAN に 2026-12-10** に出て、R008・R044 (D0801、forecast.ets) と D1442
   (dm.test) の直しが入った (NEWS)。報告の fixedIn と D0801・D1442 の followUp を直した。照合のイメージは forecast 9.0.2 なので、9.1.0 で照合し直す
   (次のエージェント)。未公開のまま: R043・R069・D0078・D0101 (R-devel だけ、最新は R 4.6.2)、R003 (emmeans の GitHub だけ、CRAN は 2.0.5 = 11-23)。
+- **W4 (エージェント) を merge (2c8001590)**: todo.json の functions・options・values が 1/236/265 → 0/0/0 (新しい分野 gaps: experiments/fuzz1351-gaps-
+  {htest,models,mixed,surv,meta,emm}.R、計 4450 件、fixture test/fixtures/fuzz1351/gaps.json。既存の分野の fixture の作り直しは数時間かかるので分けた)。
+  除外 4 (exempt.json に理由: chisqTest の nMinus1・survreg の confLevel は rStats.js だけ、glmRstandard の dispersion は R にない、survfitCoxph の confLevel は
+  曲線に効かない)。直した: coxph の tolerChol の警告、survreg の Rayleigh の警告、coxZph の行名、contrast の reverse (trt.vs.ctrl*・dunnett・consec・mean_chg)、
+  simple "each" はエラーに、emtrends の順序の確率のモードは黙って 0 → エラー、emmTest(joint) は推定できる部分で (注 e)、cov.keep の共変量の入れ子 (288 → 48 行)、
+  注の文、rmaMh・rmaPeto の混ぜた与え方、rma の EB が tau2Max で止まらない、metabias の既定 (counts のオッズ比は Harbord)。差異 D1536〜D1546。
+  未解明 UNRESOLVED-W4-1〜W4-7。残り (数十行を超える実装): emtrends の確率のモード、simple "each"/"all"、interaction での exclude/include、emtrends の
+  response 以外の regrid。新しい警告 2・注 3 (W4 の log.md の末尾、W10 でカタログへ)。エージェントの全体の試験 (Node 24、環境変数なし) 13572 通過。
+  記録 experiments/w147/w4/log.md、CHANGELOG の行 experiments/w147/w4/changelog-lines.md。生成物 (差異の文書) の衝突は作り直しで解いた。
+- Issue #551 を D1547 (r-inaccurate) として足した (2e03cc05a)。Issue を閉じるのはユーザーの了承の後。
+- ChatGPT ui-030: SHA を取り違えて main の 63e613f を報告した (ブランチには T1〜T4 の 75 コミット、範囲は守った)。check-3 (bc8f2ec): 型 10・試験 2/196・
+  ブラウザ通過。直しを依頼。
