@@ -5003,3 +5003,19 @@ references:
       Library catalogue: "https://www.vgls.vic.gov.au/client/en_AU/vgls/search/detailnonmodal?d=ent%3A%2F%2FSD_ILS%2F0%2FSD_ILS%3A231604~~0"
     note_ja: |
       <p>競合リスク、累積発生率、打ち切り生存データと比例ハザードモデルの基礎を扱う初版教科書。src/models/competingRisks.ts の競合リスク理論の出典。2002 年第2版とは別レコード。</p>
+
+  cochran1954:
+    type: article
+    authors: [Cochran WG]
+    year: 1954
+    title: "The Combination of Estimates from Different Experiments"
+    journal: "Biometrics"
+    volume: 10
+    issue: 1
+    pages: "101-129"
+    doi: "10.2307/3001666"
+    links:
+      DOI: "https://doi.org/10.2307/3001666"
+      JSTOR: "https://www.jstor.org/stable/3001666"
+    note_ja: |
+      <p>複数研究の推定値と標準誤差を統合する方法、および Cochran の異質性 Q 統計量の基礎となる原著。src/meta/metagen.ts の Q / Q-test と重み付き統合の根拠。</p>
