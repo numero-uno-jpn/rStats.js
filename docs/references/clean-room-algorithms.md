@@ -137,6 +137,14 @@ The following references were identified directly in rStats.js source comments a
 | Neural-network nonlinearity tests for time series | Teräsvirta, Lin & Granger (1993), `terasvirta_lin_granger1993`; White (1989), `white1989` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
 | Wald–Wolfowitz runs test | Wald & Wolfowitz (1940), `wald_wolfowitz1940` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
 
+| Nadaraya–Watson kernel regression | Nadaraya (1964), `nadaraya1964`; Watson (1964), `watson1964`; Silverman (1986), `silverman1986_book`; Wand & Jones (1995), `wand_jones1995_book` | [src/smoothing/ksmooth.ts](../../src/smoothing/ksmooth.ts) |
+| LOESS local polynomial regression and robust iterations | Cleveland (1979), `cleveland1979`; Cleveland & Devlin (1988), `cleveland_devlin1988`; Cleveland & Grosse (1991), `cleveland_grosse1991`; Cleveland, Grosse & Shyu (1992), `cleveland_grosse_shyu1992` | [src/smoothing/loess.ts](../../src/smoothing/loess.ts) |
+| Isotonic regression / PAVA | Ayer et al. (1955), `ayer_brunk_ewing_reid_silverman1955`; Barlow et al. (1972), `barlow_bartholomew_bremner_brunk1972_book` | [src/smoothing/ksmooth.ts](../../src/smoothing/ksmooth.ts) |
+| Projection pursuit regression | Friedman & Stuetzle (1981), `friedman_stuetzle1981`; Friedman (1984), `friedman1984_report` | [src/smoothing/ppr.ts](../../src/smoothing/ppr.ts) |
+| Tukey running-median smoothers | Tukey (1977), `tukey1977_book` | [src/smoothing/runmed.ts](../../src/smoothing/runmed.ts), [src/smoothing/tukeySmooth.ts](../../src/smoothing/tukeySmooth.ts) |
+| Cubic smoothing splines | Reinsch (1967), `reinsch1967`; Green & Silverman (1994), `green_silverman1994_book`; Eilers & Marx (1996), `eilers_marx1996` | [src/smoothing/smoothSpline.ts](../../src/smoothing/smoothSpline.ts) |
+| B-spline bases, interpolation and periodic splines | de Boor (1978), `de_boor1978_book`; Hastie & Tibshirani (1990), `hastie_tibshirani1990_book`; Green & Silverman (1994), `green_silverman1994_book` | [src/models/splines.ts](../../src/models/splines.ts) |
+
 ## Additional algorithm citations already visible in source comments
 
 The source comments also name the original Fisher/Jenks class-interval work, optimal one-dimensional clustering, smoothing/forecasting references, numerical optimization and integration algorithms, Kenward–Roger inference, and Cox frailty estimation. Their records and source links are listed above. The API crosswalk records the exact function and method-option scope where it has been confirmed. Hommel (1988) was added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
