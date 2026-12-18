@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The imported ReactiveStat bibliography has 152 records in 35 topical sections. Eleven additional rStats.js-specific records have been added (three method papers from preserved research notes and eight numerical-algorithm papers cited in source comments), for 163 records total. The current sections cover:
+The imported ReactiveStat bibliography has 152 records in 35 topical sections. Forty-one rStats.js-specific records are now included (three method papers from preserved research notes, eight original random-number/SVD algorithm papers, and 30 further method/algorithm sources identified during the public-API audit), for 193 records total. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -34,11 +34,11 @@ The clean-room research files already identify at least the following primary pa
 2. Zou (2013), DOI 10.1177/0962280211402548 — repeated-measures Bland–Altman limits of agreement.
 3. Obuchowski & McClish (1997), *Statistics in Medicine*, 16, 1529–1542 — ROC variance and covariance.
 
-These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowski1997`, with DOI/PMID links and method-specific notes. Existing records such as `passing1983`, `bland1986`, `bland1999`, and `delong1988` should be cross-checked rather than duplicated.
+These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowski1997`, with DOI/PMID links and method-specific notes. The public-API audit subsequently added sources for multiple-testing procedures, Loader's binomial probability algorithm, optimal 1-D clustering, class-interval styles, mixed-model inference, optimization, numerical integration, time-series algorithms, and Cox frailty models. Existing records such as `passing1983`, `bland1986`, `bland1999`, and `delong1988` should be cross-checked rather than duplicated.
 
-## Important boundary: this is not yet a method-to-API map
+## Important boundary: method-to-API coverage is still not exhaustive
 
-The user explicitly deferred API association. Therefore this first pass does not add citation fields to function metadata, generated bindings, or public API declarations. It also does not claim one citation per exported function.
+The public-API audit now includes an entry-point and method-family map in `api-coverage-audit.md`, plus source-to-paper links for identified algorithms in `clean-room-algorithms.md`. It does not yet add citation fields to function metadata, generated bindings, or public API declarations, nor does it claim one verified citation per exported function/overload.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
