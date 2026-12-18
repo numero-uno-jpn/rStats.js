@@ -26,11 +26,11 @@ This file is the compact restart point for continuing the glossary work. Read th
 `docs/translation-glossary.json` is schema version 2.
 
 - **221 concepts** total: 67 result-property labels and 154 statistical/model-output terms and procedure concepts.
-- **46 source variants** are attached to 33 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **51 source variants** are attached to 37 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
-- Of the 241 `FormatLocale.terms` keys, 200 are represented by 154 primary concepts plus 46 source variants; **41 remain unselected**. Do not add the remaining keys mechanically.
+- Of the 241 `FormatLocale.terms` keys, 205 are represented by 154 primary concepts plus 51 source variants; **36 remain unselected**. Do not add the remaining keys mechanically.
 
 ### Recent terminology decision
 
@@ -39,8 +39,8 @@ This file is the compact restart point for continuing the glossary work. Read th
 ## Manual validation status
 
 - 221 unique concept IDs.
-- 41 source variants.
-- 267 exact source phrases checked against the eight language values (the previous 259 plus the Wt variant).
+- 51 source variants.
+- 272 primary/variant source records checked against the eight language values (221 concepts + 51 variants); one term-map key shares its display spelling with a label-map key.
 - 0 source mismatches and 0 placeholder mismatches in the manual checks.
 - No duplicate selected source keys or missing definitions/contexts.
 - The seven `FormatLocale.terms` maps have identical 241-key sets.
@@ -79,8 +79,8 @@ It checks schema v2, exact locale source values, source variants, placeholder pa
 
 ## Next actions
 
-1. Review all 46 source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
-2. Review the 40 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
+1. Review all 51 source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
+2. Review the 36 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
 3. Continue the Japanese API glossary audit and cross-locale semantic review, recording evidence and candidate terms without changing runtime/API translations.
 4. Run the validator only in a real repository checkout and record its actual output.
 5. Refresh this handoff and the work log after each substantial batch.
@@ -120,3 +120,8 @@ A final JSON recount confirmed that the 45 variants are attached to **32** conce
 - `tau` is the Kendall rank-correlation coefficient symbol, represented as `kendallTau`.
 
 Current totals: 221 concepts (67 labels + 154 primary terms), 46 variants attached to 33 concepts; 200 of 241 term keys covered; 41 remain unselected. Exact source values were checked in all seven locale dictionaries. The symbols `rho` and `tau` are identical across locales; definitions and context distinguish their statistical meanings.
+
+
+## Latest cross-map key reconciliation
+
+Five `FormatLocale.terms` keys share their exact wording and all seven locale translations with existing label concepts: `mean`, `correlation`, `variance`, `standard deviation`, and `statistic`. They are preserved as term-map source variants, not duplicate concepts. Current totals: 221 concepts (67 labels + 154 primary term concepts), 51 source variants attached to 37 concepts; 205 of 241 term keys covered; 36 remain unselected. Source records total 272 (221 primary + 51 variants); there are 271 distinct English display strings because the `statistic` term key shares its spelling with the label-map host. The five new variants passed 35 direct locale-to-host comparisons. The validator has not been executed in a repository checkout.
