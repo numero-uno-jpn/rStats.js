@@ -543,3 +543,18 @@ The p-value calculation caps epsilon_HF at 1. If the denominator condition `d - 
 The source also distinguishes computability conditions. GG can be defined for a nonzero error matrix even when it is singular; HF additionally requires its denominator condition. Mauchly's W requires a nonsingular error SSP matrix. Thus a singular error matrix can leave epsilon corrections available while making Mauchly's test unavailable. If the error SSP matrix is zero or only at the rounding level of the data, the implementation reports no sphericity corrections and leaves p-values uncorrected. The source warns when an HF epsilon is undefined and when an HF estimate exceeds 1 (the p-value calculation uses 1).
 
 This supplements the Mauchly entry's distinction between testing sphericity and correcting the univariate F approximation. No new locale term was added: the existing glossary has no selected source concept for the `GG eps` and `HF eps` table headings, and no new concept is justified without a separate source-key/inventory review. No locale values or runtime source changed.
+
+
+## Satterthwaite degrees of freedom in linear mixed-model inference
+
+A source review of `src/models/lmerTest.ts` and `src/models/lmerAnova.ts` refined the generic `df` entry's context and note. In `lmerSummary()`, each fixed-effect coefficient is tested with a contrast-specific Satterthwaite t reference; in `lmerAnova()`, each fixed-effect term is tested jointly with an F reference and Satterthwaite denominator degrees of freedom. These are not generally the model's residual degrees of freedom and need not be integers.
+
+For a coefficient contrast with estimated variance v, gradient g of that variance with respect to the variance parameters (random-effect covariance parameters and residual scale), and asymptotic covariance matrix A of those variance-parameter estimates, the implementation uses
+
+`df = 2 v^2 / (g' A g)`.
+
+Here A is twice the generalized inverse of the Hessian of the deviance in the variance parameters, evaluated at the fitted optimum. Consequently the approximate degrees of freedom depend on the particular coefficient contrast and the uncertainty/curvature of the estimated variance parameters; two coefficients in the same model can have different denominator df. This is distinct from simply substituting the residual df.
+
+For joint tests, the implementation diagonalizes the covariance of the tested contrasts, tests the resulting independent rotated contrasts, and combines their Satterthwaite degrees of freedom. When those component df differ, the combination uses a further approximation; equal component df reduce to their common value. The result's numerator df is the rank of the hypothesis. A rank-zero hypothesis has no test. The optional `ddf: "lme4"` summary path returns lme4's coefficient table without denominator df or p-values; it is not a second Satterthwaite formula.
+
+The glossary's generic df definition remains generic, but its context/note now warn against interpreting mixed-model denominator df as integer residual df and give the implementation-specific coefficient formula. No locale values or runtime source changed.
