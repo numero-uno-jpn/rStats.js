@@ -7532,3 +7532,35 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/25650900/"
     note_ja: |
       <p>Bland–Altman の一致限界について、差の正規性を仮定した厳密なパラメトリック信頼区間を導く論文。src/htest/blandAltman.ts の exact interval の根拠。</p>
+
+
+  agresti_ordinal2010_book:
+    type: book
+    authors: [Agresti A]
+    year: 2010
+    title: "Analysis of Ordinal Categorical Data"
+    publisher: "Wiley"
+    edition: "2nd"
+    series: "Wiley Series in Probability and Statistics"
+    isbn: "978-0-470-08289-8"
+    links:
+      Publisher: "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470594001"
+      National Diet Library: "https://ndlsearch.ndl.go.jp/books/R100000002-I000011250424"
+    note_ja: |
+      <p>順序カテゴリデータの記述・推測、順序尺度の関連指標とその標準誤差を体系的に扱う教科書。src/htest/tableTests.ts の Goodman–Kruskal gamma の ASE1 と順序関連の理論的根拠。</p>
+
+  mantel1963:
+    type: article
+    authors: [Mantel N]
+    year: 1963
+    title: "Chi-Square Tests with One Degree of Freedom: Extensions of the Mantel-Haenszel Procedure"
+    journal: "Journal of the American Statistical Association"
+    volume: 58
+    issue: 303
+    pages: "690-700"
+    doi: "10.2307/2282717"
+    links:
+      DOI: "https://doi.org/10.2307/2282717"
+      JSTOR: "https://www.jstor.org/stable/2282717"
+    note_ja: |
+      <p>順序付け可能な行・列スコアを用いる線形関連の1自由度カイ二乗検定を導く論文。src/htest/tableTests.ts の linear-by-linear association test の原典。</p>
