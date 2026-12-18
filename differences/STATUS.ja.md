@@ -10,8 +10,8 @@
 |---|---|---|
 | `r-inaccurate` | 225 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 397 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 122 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 634 | rStats.js の設計上の選択 |
+| `r-bug` | 123 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 633 | rStats.js の設計上の選択 |
 | `matched` | 56 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
 | `note` | 31 | 背景の説明 |
@@ -20,8 +20,8 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1365 | 該当しない |
-| `suspected` | 73 | 疑い |
+| `n/a` | 1364 | 該当しない |
+| `suspected` | 74 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 298 | 10 | 26 | 13 | 235 | 5 |  | 9 |
+| 意図的な違い | 298 | 10 | 26 | 14 | 234 | 5 |  | 9 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 | 1 |  | 1 | 15 |  | 11 |  |
 | 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
@@ -81,7 +81,7 @@
 | 確率分布 (`distributions`) | 204 | 84 | 63 | 7 | 41 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | 特殊関数 (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 64 | 7 | 21 | 2 | 29 | 4 |  | 1 |
+| 記述統計 (`descriptive-statistics`) | 63 | 7 | 21 | 2 | 28 | 4 |  | 1 |
 | データフレーム (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | データファイル (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
 | 検定 (`hypothesis-tests`) | 180 | 37 | 45 | 20 | 66 | 9 | 1 | 2 |
@@ -99,7 +99,7 @@
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
 | 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
-| 平滑化 (`smoothing`) | 39 |  | 5 | 10 | 21 |  | 1 | 2 |
+| 平滑化 (`smoothing`) | 39 |  | 5 | 11 | 20 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
 | 数値計算 (`numerical-methods`) | 68 | 2 | 33 | 12 | 12 | 6 | 2 | 1 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 447 | 56 | 111 | 35 | 219 | 12 | 6 | 8 |
+| `base-r` | 448 | 56 | 111 | 37 | 218 | 12 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
@@ -204,16 +204,16 @@
 | `overflow` | 312 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 165 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 97 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 230 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 18 | 113 | 9 | 1 | 12 |
-| `missing` | 153 | 欠測値 (データの NA・NaN) | 1 | 56 | 13 | 71 | 8 | 2 | 2 |
+| `degenerate` | 228 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 59 | 17 | 113 | 9 | 1 | 12 |
+| `missing` | 153 | 欠測値 (データの NA・NaN) | 1 | 56 | 14 | 70 | 8 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 215 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 13 | 157 | 10 | 1 | 1 |
-| `convergence` | 229 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 16 | 93 | 10 | 3 | 12 |
+| `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 157 | 10 | 1 | 1 |
+| `convergence` | 228 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 16 | 93 | 9 | 3 | 12 |
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
-| `large` | 69 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 10 | 39 | 1 |  |  |
+| `large` | 68 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 39 | 1 |  |  |
 | `interface` | 99 | 入出力: 名前、引数、オプション、結果の形 | 1 | 18 | 5 | 68 | 4 | 3 |  |
-| `output` | 207 | メッセージ、警告、表示、ラベル | 7 | 40 | 16 | 126 | 9 | 1 | 8 |
+| `output` | 206 | メッセージ、警告、表示、ラベル | 7 | 40 | 16 | 126 | 8 | 1 | 8 |
 | `intervals` | 141 | 信頼区間と予測区間 | 16 | 35 | 17 | 58 | 8 | 5 | 2 |
 | `p-values` | 98 | p 値と検定統計量 | 18 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 68 | R やパッケージの版による | 25 | 11 | 15 | 12 | 4 |  | 1 |
@@ -252,7 +252,7 @@
 | 1.34.0 | 52 | 6 | 9 | 3 | 26 | 1 | 1 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 302 | 43 | 90 | 35 | 109 |  | 5 | 20 |
+| 1.35.1 | 301 | 43 | 90 | 35 | 108 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 9 |  | 3 | 2 | 1 | 3 |  |  |
+| 1.47.0 | 10 |  | 3 | 3 | 1 | 3 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -393,9 +393,10 @@
 | D0374 | 確定 |  | R037 | integrate(f, 0, -Inf)、integrate(f, Inf, 1)、integrate(f, Inf, -Inf)、integrate(f, Inf, Inf) — (0, Inf)、(-Inf … |
 | D1010 | 疑い | survival |  | x2 が定数 (またはリスク集合の中で情報がない) の coxph(Surv(t, s) ~ x1 + x2) で、fit が反復切れになるとき (x1 が事象を順に並べる) — x2 の係数を 0 … |
 | D1014 | 疑い | survival |  | summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE)) の頑健なスコア検定 — 初期値でのスコア残差に offset を含めない (1.34.1 … |
-| D1444 | 確定 | forecast, outliers | R002 | 偶数の長さの系列の欠測と na.interp (naInterp・tsclean・tsoutliers・nsdiffs、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 … |
+| D1444 | 確定 | base-r, forecast, outliers | R002 | 偶数の長さの系列の欠測と na.interp (naInterp・tsclean・tsoutliers・nsdiffs、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 … |
 | D1449 | 疑い | MASS | R076 | 行列に na.omit・na.exclude を渡した MASS の lda (lda、1.43.0): x かグループに欠測があると、lda(x, grouping, na.action = na.omit) と … |
 | D0989 | 確定 | base-r | R036 | qbeta(p, 0, 0, lower.tail = FALSE) (Beta(0, 0): 0 と 1 に 1/2 ずつ): R は下側の答えを返します (p = 0.25 で 0)。rStats.js … |
+| D1429 | 疑い | base-r |  | 欠測値のある ksmooth (ksmooth、1.43.0。1.47.0 で見直し): R の ksmooth は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js … |
 | D1479 | 疑い | base-r |  | 小数の maxiter の uniroot (1.45.0 の点検): R の uniroot(function(x) x^2 - 2, c(0, 2), maxiter = 1.5) は "invalid … |
 | D1082 | 疑い | TOSTER | R067 | bootTTOST (TOSTER の boot_t_TOST、1.35.0) は、各再標本をそれ自身の標準誤差でスチューデント化します (Efron and Tibshirani 1993 のアルゴリズム … |
 | D1087 | 確定 | mcr |  | 傾きが数千の大きさの "TS" の mcreg: mcr の既定の準線形のアルゴリズム (methodlarge = TRUE) は、2 点間の傾きの中央値を外すことがあります。20 点で y を 1000 … |
@@ -566,6 +567,7 @@
 - D1025 r-bug (confirmed) without a report: | `rma(yi, vi, mods = x, intercept = FALSE)` | QE is not the sum of the model's 
 - D1010 r-bug (suspected) without a report: | `coxph(Surv(t, s) ~ x1 + x2)` with x2 constant (or without information in the 
 - D1014 r-bug (suspected) without a report: | `summary(coxph(Surv(t, s) ~ x1 + f + offset(x2), robust = TRUE))`'s robust sco
+- D1429 r-bug (suspected) without a report: - **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `
 - D1479 r-bug (suspected) without a report: - **uniroot with a fractional `maxiter`** (1.45.0 check): R's `uniroot(function(
 - D1087 r-bug (confirmed) without a report: - **mcreg with "TS" and slopes in the thousands:** mcr's default quasilinear alg
 - D1069 r-bug (suspected) without a report: - **mcreg with "PaBaLarge" and too few points** (1.35.0): where Passing-Bablok's

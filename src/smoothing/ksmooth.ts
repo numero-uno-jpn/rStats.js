@@ -37,8 +37,9 @@ export interface KsmoothOptions {
 /**
  * Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the
  * observations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut
- * off at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's
- * values are NA from some evaluation point on when a value is missing: D1429).
+ * off at 4 standard deviations. NaN where no observation has weight. A missing y makes the values NaN at the points
+ * whose window holds its x, as R's; a pair with a missing x is left out (R counts its y at the upper evaluation
+ * points: D1429; 1.47.0).
  *
  * @example
  * ```ts
@@ -63,9 +64,11 @@ export function ksmooth(x: readonly number[], y: readonly number[], options: Ksm
   const kernel = options.kernel ?? "box";
   if (kernel !== "box" && kernel !== "normal") throw new RangeError("'kernel' must be \"box\" or \"normal\"");
   const bw = options.bandwidth ?? 0.5;
-  // the complete pairs in increasing x (1.43.0: a pair with a missing x or y is left out; it made every value missing,
-  // or the y propagated NaN to the points near it)
-  const pairs = x.map((v, i) => [v, y[i]!] as const).filter(([v, w]) => !Number.isNaN(v) && !Number.isNaN(w)).sort((a, b) => a[0] - b[0]);
+  // the pairs with an observed x in increasing x. A missing y makes the points whose kernel window holds its x NaN, as
+  // R's (1.47.0, D1429: experiments/w147/w1num2/05-ksmooth.R; from 1.43.0 the pair was left out); a pair with a missing x
+  // is left out: R sorts it last and counts its y at the upper evaluation points (the box kernel's averages there
+  // include it, the normal kernel's are NA), not imitated
+  const pairs = x.map((v, i) => [v, y[i]!] as const).filter(([v]) => !Number.isNaN(v)).sort((a, b) => a[0] - b[0]);
   let pts: number[];
   if (options.xPoints !== undefined) {
     pts = Array.from(options.xPoints).filter((v) => !Number.isNaN(v)).sort((a, b) => a - b);

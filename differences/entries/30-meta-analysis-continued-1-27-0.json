@@ -1668,9 +1668,13 @@
       "tags": [
         "area:meta-analysis",
         "pkg:meta",
-        "topic:degenerate",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:degenerate"
+        ]
+      }
     },
     {
       "id": "D1460",

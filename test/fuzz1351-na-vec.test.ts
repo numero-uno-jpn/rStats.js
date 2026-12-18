@@ -261,13 +261,13 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "ksmooth",
     when: (c) => {
-      // checked: rStats.js's values are those of the complete pairs
+      // checked: rStats.js's values are those of the pairs with an observed x (a missing y propagates, as R's)
       const x = nums(c.input.x), y = nums(c.input.y), o = { kernel: "normal" as const, bandwidth: 3, xPoints: [7, 10, 13] };
-      const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));
+      const keep = x.map((v) => !Number.isNaN(v));
       const a = A.ksmooth(x, y, o).y, b = A.ksmooth(x.filter((_, i) => keep[i]), y.filter((_, i) => keep[i]), o).y;
       return keep.includes(false) && (a as number[]).every((v: number, i: number) => Object.is(v, (b as number[])[i]));
     },
-    reason: "D1429: R's ksmooth is NA from some evaluation point on (the NA sorted last); rStats.js leaves out the pairs with a missing x or y (1.43.0)",
+    reason: "D1429 (r-bug, suspected): R's ksmooth sorts a missing x last and counts its y at the upper evaluation points (NA with the normal kernel); rStats.js leaves out a pair with a missing x (a missing y gives NaN near its x, as R's, from 1.47.0)",
   },
 ];
 

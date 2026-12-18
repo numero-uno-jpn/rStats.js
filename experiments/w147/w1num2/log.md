@@ -147,3 +147,19 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   KNOWN and agree (no new probe needed). gee.test.ts's "drops rows with missing ... ids" expected NaN at the input
   row: now length 3, and geePredict under exclude gives 4 with NaN at the row left out. 20 gee test files pass.
 - D1436 rewritten (matched).
+
+## 5. D1429: ksmooth with missing values (2026-12-18)
+
+- 05-ksmooth.R (12 pairs, x.points 0 .. 14 by 0.5, box and normal, bandwidth 1 and 3; a missing y at 1, 4, 12, two;
+  a missing x at 1, 4, 12, NA and NaN; and n.points 9): a missing y gives NA exactly at the points whose kernel window
+  holds its x (box: |x - x0| <= bw/2; normal: within 4 sd), the other values those of the complete pairs: NA
+  propagation, reasonable. A missing x: the box kernel's values at the upper points change (x[4] NA, bw 1: 5.5 at 12.5
+  and 13 for 7.7 = the mean of 7.7 and y[4] = 3.3, the pair whose x is missing counted there), the normal kernel's are
+  NA there; with n.points R stops ("'from' must be a finite number", range(x) NA). Not reasonable to imitate.
+- Change: pairs with an observed x are kept (a missing y propagates NaN as R's), pairs with a missing x left out (as
+  before). c5-ksmooth.mts: every y case equal to R's, every x case equal to the pairs with an observed x.
+- Tests: smooth130ksmooth (a missing y: NaN at the points near it, normal and box); fuzz1351-na-vec's KNOWN now for a
+  missing x only (checked against the refit); fuzz1351-smoothing-fns's KNOWN for ksmooth became stale (its cases have
+  missing y only, now equal to R) and was removed. 7 ksmooth test files pass.
+- D1429 rewritten: r-bug (suspected) for the missing x; the missing y matched. Tags corrected (D1429, D1443, D1444,
+  D1499: the rules had added r-version, degenerate, large, output and convergence from words of the new texts).

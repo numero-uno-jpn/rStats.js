@@ -67,11 +67,13 @@ describe("ksmooth", () => {
     check(ksmooth(x, y, { kernel: "normal", bandwidth: 1e9, xPoints: x }), K.bw_huge_n);
     check(ksmooth(x, y, { kernel: "normal", bandwidth: 1e-9, xPoints: x }), K.bw_tiny);
     check(ksmooth([2], [5], { kernel: "normal", bandwidth: 1, nPoints: 3 }), K.n1);
-    // a pair with a missing x or y is left out (1.43.0, the user's decision, D1429; R's values are NA from some point
-    // on): the values are those of the complete pairs on the same grid, which spans every x not missing (R's range(x))
+    // a missing y makes the points whose window holds its x NaN, as R's (1.47.0, D1429; from 1.43.0 the pair was left
+    // out); a pair with a missing x is left out (R counts its y at the upper points): the values are those of the
+    // pairs with an observed x on the same grid, which spans every x not missing (R's range(x))
     const complete = ksmooth([1, 3], [1, 3], { kernel: "normal", bandwidth: 2, xPoints: [1, 2, 3] });
     expect(complete.y.every(Number.isFinite)).toBe(true);
-    expect(ksmooth([1, 2, 3], [1, NaN, 3], { kernel: "normal", bandwidth: 2, xPoints: [1, 2, 3] })).toEqual(complete);
+    expect(ksmooth([1, 2, 3], [1, NaN, 3], { kernel: "normal", bandwidth: 2, xPoints: [1, 2, 3] }).y).toEqual([NaN, NaN, NaN]);
+    expect(ksmooth([1, 2, 3], [1, NaN, 3], { kernel: "box", bandwidth: 1, xPoints: [1, 2, 3] }).y).toEqual([1, NaN, 3]);
     expect(ksmooth([1, NaN, 3], [1, 2, 3], { kernel: "normal", bandwidth: 2, xPoints: [1, 2, 3] })).toEqual(complete);
     expect(ksmooth([1, NaN, 3, 7], [1, 2, 3, NaN], { kernel: "box", bandwidth: 2, nPoints: 5 }))
       .toEqual(ksmooth([1, 3], [1, 3], { kernel: "box", bandwidth: 2, xPoints: [1, 2.5, 4, 5.5, 7] })); // the x 7 of a missing y spans the grid

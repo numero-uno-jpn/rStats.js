@@ -364,11 +364,15 @@
         "area:time-series",
         "pkg:forecast",
         "pkg:tseries",
-        "topic:convergence",
         "topic:intervals",
-        "topic:missing",
-        "topic:output"
-      ]
+        "topic:missing"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:convergence",
+          "topic:output"
+        ]
+      }
     },
     {
       "id": "D1444",
@@ -427,13 +431,21 @@
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:base-r",
         "pkg:forecast",
         "pkg:outliers",
-        "topic:degenerate",
-        "topic:large",
-        "topic:missing",
-        "topic:validation"
-      ]
+        "topic:missing"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:base-r"
+        ],
+        "remove": [
+          "topic:degenerate",
+          "topic:large",
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D1446",
@@ -3491,41 +3503,49 @@
           "乱数"
         ]
       },
-      "version": "1.35.1",
+      "version": "1.47.0",
       "text": {
-        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y\n  (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete\n  pairs. experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `ksmooth` gives NA at the evaluation points whose kernel window holds the x of a missing y; since 1.47.0 rStats.js does the same (before, it left the pair out). A missing x R sorts last and then counts its pair's y at the upper evaluation points: the box kernel's averages there include it (x = c(1, 2.5, 3, NA, 5, ...), bandwidth 1: 5.5 at 12.5 for 7.7 of the other pairs, the mean of 7.7 and the 3.3 whose x is missing) and the normal kernel gives NA there; with `n.points` R stops (\"'from' must be a finite number\", from range(x)). rStats.js leaves out a pair with a missing x (its grid spans the x that are not missing). experiments/fuzz1351-na-vec.R (1.43.0), experiments/w147/w1num2/05-ksmooth.R (1.47.0).",
+        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0。1.47.0 で見直し): R の `ksmooth` は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js も同じです (以前はその組を除いていました)。欠測の x は R では最後に並べられ、その組の y が上側の評価点で数えられます。箱型の核ではそこの平均にその y が入り (x = c(1, 2.5, 3, NA, 5, ...)、bandwidth 1 で、12.5 の値がほかの組では 7.7 のところ 5.5。7.7 と x が欠測の 3.3 の平均)、正規の核ではそこが NA です。`n.points` では R は止まります (\"'from' must be a finite number\"。range(x) から)。rStats.js は x が欠測の組を除きます (評価点の格子は欠測でない x にわたる)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/05-ksmooth.R (1.47.0)。"
       },
       "functions": [
-        "ksmooth",
-        "mean"
+        "ksmooth"
       ],
       "rFunctions": [],
       "links": {
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
+        "verdict": "suspected",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num2/05-ksmooth.txt",
+        "test/smooth130ksmooth.test.ts",
+        "test/fuzz1351-na-vec.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
-        "area:descriptive-statistics",
         "area:smoothing",
         "pkg:base-r",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version",
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D1432",
