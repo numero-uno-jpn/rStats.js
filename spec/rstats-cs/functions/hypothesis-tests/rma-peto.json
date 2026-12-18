@@ -280,7 +280,6 @@
                 "type": "numeric-scalar-or-vector",
                 "required": false,
                 "tsType": "number | readonly number[]",
-                "default": 1,
                 "description": "The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -288,7 +287,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

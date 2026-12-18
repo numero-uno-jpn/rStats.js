@@ -410,7 +410,6 @@
                     "type": "number",
                     "required": false,
                     "tsType": "number",
-                    "default": 2,
                     "description": "Tolerance of the pivots of the Cholesky factorisation. Default 2^-39 (eps^0.75 for the machine eps 2^-52).",
                     "conditional": "fitClass == null",
                     "llmModel": "anthropic/claude-haiku-5.5",
@@ -418,7 +417,6 @@
                     "provenance": {
                       "conditional": "verified",
                       "constraints": "llm",
-                      "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",

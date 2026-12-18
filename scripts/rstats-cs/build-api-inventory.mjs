@@ -328,7 +328,8 @@ function documentedDefault(rawDescription, type) {
   // "the default `from`" names another value's default (densityPlotData's cut: "How many bandwidths beyond the data
   // the default `from` and `to` reach. Default `3`."): a default after an article or a possessive is not a statement
   const ARTICLE = String.raw`(?<!\b(?:the|a|an|its|their|whose)\s+)`;
-  const stated = [...description.matchAll(new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)`, "gi"))]
+  // a number is a default only when no expression goes on after it ("Default 2^-39", coxph's tolerChol, is not 2)
+  const stated = [...description.matchAll(new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?![\w^*/(]))`, "gi"))]
     .map((match) => match[1].replace(/^`|`$/g, ""));
   if (new Set(stated).size > 1) return { known: false };
   // alternatives ("Default 8 or 4.685", rlm's c by psi function): the default depends on other options
@@ -340,7 +341,7 @@ function documentedDefault(rawDescription, type) {
   // another function's default ("readTable's default false"): the default depends on the function
   if (/\b[A-Za-z][\w.]*(?:'s|’s)\s+defaults?\b/.test(description)) return { known: false };
   const explicit = new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+` + "`([^`]+)`", "i").exec(description) ??
-    new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)`, "i").exec(description);
+    new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?![\w^*/(]))`, "i").exec(description);
   const quotedBeforeDefault = /["']([^"']+)["']\s*,?\s*\(?\s*default\b/i.exec(description.replace(/`/g, ""));
   const rawValue = explicit?.[1] ?? quotedBeforeDefault?.[1];
   if (!rawValue) return { known: false };

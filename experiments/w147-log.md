@@ -204,3 +204,6 @@
   optimControl.maxit、kappa の norm、moderatedMediation の method、survivalROC の method、meta 4 つの methodTauCi、stl の inner・outer)。
   spec:ui-metadata と scaffold を流し直した (契約 73: 既定値の削除と W4 の gaps の照合の参照)、spec:validate 通過。
 - W4 の merge と D1547 の後の全体の試験 (Node 24、2e03cc05a の時点): 1158 ファイル・13572 件通過、失敗 0。ui-030 の check-4 (fe285ce): 型 2・試験 1 (16 呼び出し: 抽出の誤り 5・呼び出しの誤り 11) → 直しを依頼。
+- 同じ往復 (ui-030 の check-5) で 2 つ目の抽出の誤り: 「Default 2^-39」を 2、「default 1/2」を 1 と読んでいた (数の後に式が続く)。数の後に
+  [\w^*/(] が続くなら既定値と読まない規則を足した。消えた誤った既定値 6: coxph・survfitCoxph の control.tolerChol (2)、escalc・rmaMh・rmaPeto の add (1)。
+  契約 4 を更新 (escalc は実装の 0.5 が契約にあった)、保留の既定値 0 のまま、spec:validate 通過。
