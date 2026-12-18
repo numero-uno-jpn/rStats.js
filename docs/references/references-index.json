@@ -881,13 +881,28 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>統計的検出力解析の古典的教科書（第 2 版）。</p>\n<p>効果量の概念を体系化し、d (平均値差)・f (ANOVA)・\nw (カイ二乗)・r (相関) など多数の効果量指標と、\nそれぞれの「小・中・大」の解釈基準を提示した。</p>\n<p>\"Cohen's d\" という名称の命名元であり、効果量を\n統計報告の必須要素として普及させた。</p>\n<p>t 検定・F 検定・カイ二乗検定・相関分析などの\n検出力・サンプルサイズ計算の理論と計算表を網羅。</p>\n<p>発表から 30 年以上経過した現在も、効果量研究の出発点として\n引用が途絶えない古典的文献。</p>\n<p>ただし「中」効果量の基準 (d=0.5 等) は行動科学データから\n経験的に導出されており、医学・生物学分野では\n文脈に応じた解釈が必要であることに注意。</p>",
       "apiFunctions": [
-        "partialR"
+        "cohenES",
+        "esH",
+        "esW1",
+        "esW2",
+        "partialR",
+        "pwr2p2nTest",
+        "pwr2pTest",
+        "pwrAnovaTest",
+        "pwrChisqTest",
+        "pwrF2Test",
+        "pwrNormTest",
+        "pwrPTest",
+        "pwrRTest",
+        "pwrT2nTest",
+        "pwrTTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/agreement.ts"
+        "src/htest/agreement.ts",
+        "src/htest/pwr.ts"
       ]
     },
     {
