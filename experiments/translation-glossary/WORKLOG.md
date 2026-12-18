@@ -219,3 +219,22 @@ Added `experiments/translation-glossary/JAPANESE-TERM-AUDIT.md` with source-back
 3. Reconcile `treatment` in network meta-analysis with the 35/11 「治療」/「処理」 split and distinguish it from regression treatment contrasts. Keep API JSON untouched until separately authorized.
 4. Consider a uniform validator script in the experiment directory to reproduce the 75-entry source checks and 27-file API structural/token checks.
 5. Continue Japanese API glossary audit and record any remaining terminology decisions with source path/key and context.
+
+
+## Result-property label dictionary inventory
+
+Added `experiments/translation-glossary/FORMAT-LABELS-INVENTORY.md` after inspecting all eight `labels` dictionaries:
+- English `src/format/locale.ts`: 698 keys.
+- Each of the seven non-English locale files: 715 keys; the seven non-English key sets are identical.
+- Union of all keys: 724.
+- Nine keys are English-only: `aic`, `AIC`, `bic`, `BIC`, `alpha`, `beta`, `auc`, `lambda`, `Q`.
+- Twenty-six keys are present in all seven non-English dictionaries but absent from the English dictionary: `times`, `note`, `notes`, `strata`, `seasonal`, `points`, `trend`, `stress`, `band`, `term`, `start`, `adjusted`, `inference`, `lag`, `component`, `stratum`, `phase`, `proportion`, `length`, `series`, `period`, `error`, `iteration`, `exact`, `deviation`, `remainder`.
+- These asymmetries are recorded, not automatically classified as defects. The English-only keys may be abbreviations/symbols intended to stay unchanged; translation-only keys use property-name fallback as the English source and need call-site context.
+
+## Current restart point
+
+1. Audit the 26 translation-only label keys by tracing their actual result-property usages and English fallback output. Identify which are stable statistical concepts and which are generic/context-specific labels.
+2. Audit the nine English-only label keys for intended fallback behavior and capitalization; do not add translations without evidence.
+3. Select additional high-value concepts from the 241 `terms` keys and 715 non-English label keys, keeping definitions and domain context explicit.
+4. Re-run source-exact validation for all 75 glossary entries after any edits; keep all seven non-English locales equal.
+5. Consider a reproducible validator once the source mapping schema is stable, then continue the Japanese term audit and treatment terminology review.
