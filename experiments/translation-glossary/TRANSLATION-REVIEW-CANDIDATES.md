@@ -228,3 +228,16 @@ No replacement terms are proposed without locale-specific review. The surroundin
 | ptBR | estimativa medianamente não viesada e IC exato mid-p |
 
 No replacement strings are proposed. Review whether the surrounding odds-ratio result context is sufficiently clear in each locale; do not infer that this is a generic median-unbiased estimate or a binomial interval.
+
+
+## Japanese API documentation corroboration (Japanese locale only)
+
+The following checks use the Japanese API descriptions as evidence for Japanese terminology only. They do not establish the correctness of any other locale and do not change runtime dictionaries.
+
+- `spectralPhase`: `docs/ja/api/time-series.json`, `SpecResult.phase#summary`, explicitly uses 「位相」 for the spectral phase field. This supports 「位相」 as the Japanese candidate against the current format label 「段階」.
+- `binomCIUpperSided`: `docs/ja/api/hypothesis-tests.json`, `BinomCIOptions.sides#summary`, defines `right` as 「上側の限界のみ」. This confirms that the option means the upper one-sided limit, not a spatial right direction.
+- `medianUnbiasedMidPInterval`: `docs/ja/api/hypothesis-tests.json`, `oddsRatio#summary`, explicitly places the median-unbiased estimate and mid-p exact interval under the 2 × 2 odds-ratio method and identifies the conditional noncentral hypergeometric distribution.
+- `pseudoRSquared`: `docs/ja/api/regression.json`, `BetaregResult.pseudoRSquared#summary`, describes the squared (weighted) correlation of the linear predictor and link-transformed response, matching the implementation-specific glossary definition.
+- `effects`: `docs/ja/api/linear-models-and-anova.json`, `LmFormulaResult.effects#summary`, describes the weighted-fit effects as Q'y, one per nonzero-weight row. This corroborates the result-field referent; it does not by itself resolve whether the short display label 「効果」 is sufficiently clear to users.
+
+These are source/documentation consistency checks, not independent linguistic review. Keep the current strings and review status unchanged until a language-specific review approves a change.
