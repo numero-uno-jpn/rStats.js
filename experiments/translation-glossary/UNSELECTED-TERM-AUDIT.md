@@ -63,8 +63,9 @@ The five sample-size/design strings and four convergence/fit strings have direct
 
 ## Review status
 
-- Source call sites verified for 21 of 32 keys or key groups in this pass.
-- `complete`, `rejected`, `not rejected`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package` still require further producer/render-path tracing.
+- Producer or source-role references were identified for most key groups, but this does not mean that the exact `FormatLocale.terms` rendering path has been verified for every key.
+- Exact producer/render-path tracing remains open for `complete`, `rejected`, `not rejected`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`.
+- In particular, the `alias()` result's `complete` field is a property name; that alone does not prove the `terms.complete` value is rendered. The trim-and-fill `right` value is currently emitted through a label node, not a term node.
 - No unselected key has been added to the glossary in this pass.
 - No locale dictionary, runtime source, generated file, or test has been changed.
 - This audit is source-structure work, not an independent translation review.
