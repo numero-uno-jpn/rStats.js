@@ -3252,7 +3252,38 @@
         "ko": "Brunner-Munzel 검정",
         "ptBR": "Teste de Brunner-Munzel"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Brunner-Munzel Test Statistic",
+            "translationKey": "Brunner-Munzel Test Statistic",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Brunner-Munzel Test Statistic",
+            "ja": "Brunner-Munzel 検定統計量",
+            "fr": "statistique de Brunner-Munzel",
+            "de": "Brunner-Munzel-Prüfgröße",
+            "es": "estadístico de Brunner-Munzel",
+            "zhHans": "Brunner-Munzel 检验统计量",
+            "ko": "Brunner-Munzel 검정통계량",
+            "ptBR": "estatística de Brunner-Munzel"
+          },
+          "context": "Result display label for the Brunner-Munzel test statistic; distinguish it from the relative-effect estimate P(X<Y)+P(X=Y)/2."
+        }
+      ]
     },
     {
       "id": "mauchlySphericityTest",
@@ -7967,6 +7998,40 @@
         "zhHans": "Hessian 矩阵",
         "ko": "헤세 행렬",
         "ptBR": "matriz Hessiana"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "timeBase",
+      "concept": "time base",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "time base",
+        "translationKey": "time base",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The exposure duration associated with a count in a Poisson rate model; a rate is interpreted relative to this time base.",
+      "context": "One-sample and two-sample Poisson rate tests; each sample may have its own positive finite time base.",
+      "note": "The API uses this as the T parameter in PoissonTestOptions and as the one-sample result parameter.",
+      "translations": {
+        "en": "time base",
+        "ja": "時間の基準",
+        "fr": "base de temps",
+        "de": "Zeitbasis",
+        "es": "base temporal",
+        "zhHans": "时间基准",
+        "ko": "시간 기준",
+        "ptBR": "base de tempo"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
     }
