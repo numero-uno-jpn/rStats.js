@@ -1,0 +1,1047 @@
+{
+  "schemaVersion": 1,
+  "title": "Statistical terminology from existing result-display translations",
+  "purpose": "A source-grounded starting glossary for translation work and audits. These entries are transcribed from the actual format()/print() locale dictionaries; they are not yet independently reviewed as preferred translations.",
+  "languages": {
+    "en": "English",
+    "ja": "Japanese",
+    "fr": "French",
+    "de": "German",
+    "es": "Spanish",
+    "zhHans": "Chinese (Simplified)",
+    "ko": "Korean",
+    "ptBR": "Portuguese (Brazil)"
+  },
+  "sources": {
+    "en": "src/format/locale.ts",
+    "ja": "src/format/ja.ts",
+    "fr": "src/format/fr.ts",
+    "de": "src/format/de.ts",
+    "es": "src/format/es.ts",
+    "zhHans": "src/format/zh.ts",
+    "ko": "src/format/ko.ts",
+    "ptBR": "src/format/pt.ts"
+  },
+  "entries": [
+    {
+      "id": "pValue",
+      "concept": "p-value",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "pValue",
+        "displayText": "p-value"
+      },
+      "definition": "p-value reported by a statistical test",
+      "translations": {
+        "en": "p-value",
+        "ja": "p 値",
+        "fr": "valeur p",
+        "de": "p-Wert",
+        "es": "valor p",
+        "zhHans": "p 值",
+        "ko": "p 값",
+        "ptBR": "valor-p"
+      },
+      "note": "The locale uses the spacing and punctuation conventions of each language.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "statistic",
+      "concept": "statistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "statistic",
+        "displayText": "statistic"
+      },
+      "definition": "A statistic reported by a test or model",
+      "translations": {
+        "en": "statistic",
+        "ja": "統計量",
+        "fr": "statistique",
+        "de": "Prüfgröße",
+        "es": "estadístico",
+        "zhHans": "统计量",
+        "ko": "통계량",
+        "ptBR": "estatística"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "estimate",
+      "concept": "estimate",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "estimate",
+        "displayText": "estimate"
+      },
+      "definition": "An estimated quantity or parameter",
+      "translations": {
+        "en": "estimate",
+        "ja": "推定値",
+        "fr": "estimation",
+        "de": "Schätzwert",
+        "es": "estimación",
+        "zhHans": "估计值",
+        "ko": "추정값",
+        "ptBR": "estimativa"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "confInt",
+      "concept": "confidence interval",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "confInt",
+        "displayText": "confidence interval"
+      },
+      "definition": "An interval estimate",
+      "translations": {
+        "en": "confidence interval",
+        "ja": "信頼区間",
+        "fr": "intervalle de confiance",
+        "de": "Konfidenzintervall",
+        "es": "intervalo de confianza",
+        "zhHans": "置信区间",
+        "ko": "신뢰구간",
+        "ptBR": "intervalo de confiança"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "confLevel",
+      "concept": "confidence level",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "confLevel",
+        "displayText": "confidence level"
+      },
+      "definition": "The confidence level associated with an interval",
+      "translations": {
+        "en": "confidence level",
+        "ja": "信頼水準",
+        "fr": "niveau de confiance",
+        "de": "Konfidenzniveau",
+        "es": "nivel de confianza",
+        "zhHans": "置信水平",
+        "ko": "신뢰수준",
+        "ptBR": "nível de confiança"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "lower",
+      "concept": "lower bound",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "lower",
+        "displayText": "lower"
+      },
+      "definition": "Lower endpoint of an interval or range",
+      "translations": {
+        "en": "lower",
+        "ja": "下限",
+        "fr": "borne inférieure",
+        "de": "Untergrenze",
+        "es": "inferior",
+        "zhHans": "下限",
+        "ko": "하한",
+        "ptBR": "inferior"
+      },
+      "note": "The source label is the generic word 'lower'; interpret it in the result layout.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "upper",
+      "concept": "upper bound",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "upper",
+        "displayText": "upper"
+      },
+      "definition": "Upper endpoint of an interval or range",
+      "translations": {
+        "en": "upper",
+        "ja": "上限",
+        "fr": "borne supérieure",
+        "de": "Obergrenze",
+        "es": "superior",
+        "zhHans": "上限",
+        "ko": "상한",
+        "ptBR": "superior"
+      },
+      "note": "The source label is the generic word 'upper'; interpret it in the result layout.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "df",
+      "concept": "degrees of freedom",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "df",
+        "displayText": "df"
+      },
+      "definition": "Degrees of freedom",
+      "translations": {
+        "en": "df",
+        "ja": "自由度",
+        "fr": "ddl",
+        "de": "df",
+        "es": "gl",
+        "zhHans": "自由度",
+        "ko": "자유도",
+        "ptBR": "gl"
+      },
+      "note": "The English display label is abbreviated as 'df'.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "nobs",
+      "concept": "observations",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "nobs",
+        "displayText": "observations"
+      },
+      "definition": "Number of observations",
+      "translations": {
+        "en": "observations",
+        "ja": "観測数",
+        "fr": "observations",
+        "de": "Beobachtungen",
+        "es": "observaciones",
+        "zhHans": "观测数",
+        "ko": "관측값 수",
+        "ptBR": "observações"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "se",
+      "concept": "standard error",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "se",
+        "displayText": "standard error"
+      },
+      "definition": "Standard error of an estimate",
+      "translations": {
+        "en": "standard error",
+        "ja": "標準誤差",
+        "fr": "erreur standard",
+        "de": "Standardfehler",
+        "es": "error estándar",
+        "zhHans": "标准误",
+        "ko": "표준오차",
+        "ptBR": "erro padrão"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "sd",
+      "concept": "standard deviation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "sd",
+        "displayText": "standard deviation"
+      },
+      "definition": "Standard deviation",
+      "translations": {
+        "en": "standard deviation",
+        "ja": "標準偏差",
+        "fr": "écart-type",
+        "de": "Standardabweichung",
+        "es": "desviación estándar",
+        "zhHans": "标准差",
+        "ko": "표준편차",
+        "ptBR": "desvio padrão"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mean",
+      "concept": "mean",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "mean",
+        "displayText": "mean"
+      },
+      "definition": "Arithmetic mean",
+      "translations": {
+        "en": "mean",
+        "ja": "平均",
+        "fr": "moyenne",
+        "de": "Mittelwert",
+        "es": "media",
+        "zhHans": "均值",
+        "ko": "평균",
+        "ptBR": "média"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mode",
+      "concept": "mode",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "mode",
+        "displayText": "mode"
+      },
+      "definition": "Statistical mode (most frequent value)",
+      "translations": {
+        "en": "mode",
+        "ja": "最頻値",
+        "fr": "mode",
+        "de": "Modus",
+        "es": "moda",
+        "zhHans": "众数",
+        "ko": "최빈값",
+        "ptBR": "moda"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "skewness",
+      "concept": "skewness",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "skewness",
+        "displayText": "skewness"
+      },
+      "definition": "Measure of distributional asymmetry",
+      "translations": {
+        "en": "skewness",
+        "ja": "歪度",
+        "fr": "asymétrie",
+        "de": "Schiefe",
+        "es": "asimetría",
+        "zhHans": "偏度",
+        "ko": "왜도",
+        "ptBR": "assimetria"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "kurtosis",
+      "concept": "excess kurtosis",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "kurtosis",
+        "displayText": "excess kurtosis"
+      },
+      "definition": "Excess kurtosis (kurtosis minus 3 for the usual moment definition)",
+      "translations": {
+        "en": "excess kurtosis",
+        "ja": "尖度 (超過)",
+        "fr": "kurtosis en excès",
+        "de": "Exzess-Kurtosis",
+        "es": "exceso de curtosis",
+        "zhHans": "超额峰度",
+        "ko": "초과 첨도",
+        "ptBR": "curtose em excesso"
+      },
+      "note": "The English source explicitly says 'excess kurtosis'; do not shorten this to plain kurtosis.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "median",
+      "concept": "median",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "median",
+        "displayText": "median"
+      },
+      "definition": "Median",
+      "translations": {
+        "en": "median",
+        "ja": "中央値",
+        "fr": "médiane",
+        "de": "Median",
+        "es": "mediana",
+        "zhHans": "中位数",
+        "ko": "중앙값",
+        "ptBR": "mediana"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "variance",
+      "concept": "variance",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "variance",
+        "displayText": "variance"
+      },
+      "definition": "Variance",
+      "translations": {
+        "en": "variance",
+        "ja": "分散",
+        "fr": "variance",
+        "de": "Varianz",
+        "es": "varianza",
+        "zhHans": "方差",
+        "ko": "분산",
+        "ptBR": "variância"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "method",
+      "concept": "method",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "method",
+        "displayText": "method"
+      },
+      "definition": "Method used by the analysis",
+      "translations": {
+        "en": "method",
+        "ja": "手法",
+        "fr": "méthode",
+        "de": "Methode",
+        "es": "método",
+        "zhHans": "方法",
+        "ko": "방법",
+        "ptBR": "método"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "alternative",
+      "concept": "alternative hypothesis",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "alternative",
+        "displayText": "alternative"
+      },
+      "definition": "Alternative hypothesis of a test",
+      "translations": {
+        "en": "alternative",
+        "ja": "対立仮説",
+        "fr": "hypothèse alternative",
+        "de": "Alternativhypothese",
+        "es": "hipótesis alternativa",
+        "zhHans": "备择假设",
+        "ko": "대립가설",
+        "ptBR": "hipótese alternativa"
+      },
+      "note": "The English label is abbreviated to 'alternative' in the result display.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "nullValue",
+      "concept": "null-hypothesis value",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "nullValue",
+        "displayText": "null value"
+      },
+      "definition": "Value specified by the null hypothesis",
+      "translations": {
+        "en": "null value",
+        "ja": "帰無仮説の値",
+        "fr": "valeur de l'hypothèse nulle",
+        "de": "Nullhypothesenwert",
+        "es": "valor de la hipótesis nula",
+        "zhHans": "零假设值",
+        "ko": "귀무가설 값",
+        "ptBR": "valor da hipótese nula"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "coefficients",
+      "concept": "coefficients",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "coefficients",
+        "displayText": "coefficients"
+      },
+      "definition": "Regression or model coefficients",
+      "translations": {
+        "en": "coefficients",
+        "ja": "係数",
+        "fr": "coefficients",
+        "de": "Koeffizienten",
+        "es": "coeficientes",
+        "zhHans": "系数",
+        "ko": "계수",
+        "ptBR": "coeficientes"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "residuals",
+      "concept": "residuals",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "residuals",
+        "displayText": "residuals"
+      },
+      "definition": "Observed minus fitted values, as defined by the model",
+      "translations": {
+        "en": "residuals",
+        "ja": "残差",
+        "fr": "résidus",
+        "de": "Residuen",
+        "es": "residuos",
+        "zhHans": "残差",
+        "ko": "잔차",
+        "ptBR": "resíduos"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "fitted",
+      "concept": "fitted values",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "fitted",
+        "displayText": "fitted values"
+      },
+      "definition": "Values fitted or predicted by a model",
+      "translations": {
+        "en": "fitted values",
+        "ja": "当てはめ値",
+        "fr": "valeurs ajustées",
+        "de": "angepasste Werte",
+        "es": "valores ajustados",
+        "zhHans": "拟合值",
+        "ko": "적합값",
+        "ptBR": "valores ajustados"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "sigma",
+      "concept": "residual standard error",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "sigma",
+        "displayText": "residual standard error"
+      },
+      "definition": "Residual standard error in a fitted model",
+      "translations": {
+        "en": "residual standard error",
+        "ja": "残差の標準誤差",
+        "fr": "erreur standard résiduelle",
+        "de": "Residuenstandardfehler",
+        "es": "error estándar residual",
+        "zhHans": "残差标准误",
+        "ko": "잔차 표준오차",
+        "ptBR": "erro padrão residual"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "rSquared",
+      "concept": "R-squared",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "rSquared",
+        "displayText": "R-squared"
+      },
+      "definition": "Coefficient of determination",
+      "translations": {
+        "en": "R-squared",
+        "ja": "決定係数",
+        "fr": "R²",
+        "de": "R-Quadrat",
+        "es": "R cuadrado",
+        "zhHans": "R²",
+        "ko": "R²",
+        "ptBR": "R²"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "fStatistic",
+      "concept": "F statistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "fStatistic",
+        "displayText": "F statistic"
+      },
+      "definition": "F test statistic",
+      "translations": {
+        "en": "F statistic",
+        "ja": "F 統計量",
+        "fr": "statistique F",
+        "de": "F-Statistik",
+        "es": "estadístico F",
+        "zhHans": "F 统计量",
+        "ko": "F 통계량",
+        "ptBR": "estatística F"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "deviance",
+      "concept": "deviance",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "deviance",
+        "displayText": "deviance"
+      },
+      "definition": "Likelihood-based measure of model lack of fit",
+      "translations": {
+        "en": "deviance",
+        "ja": "逸脱度",
+        "fr": "déviance",
+        "de": "Devianz",
+        "es": "devianza",
+        "zhHans": "偏差",
+        "ko": "이탈도",
+        "ptBR": "deviância"
+      },
+      "note": "Japanese uses '逸脱度'; the Chinese locale currently uses '偏差'.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "family",
+      "concept": "family (GLM)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "family",
+        "displayText": "family"
+      },
+      "definition": "Distribution family used by a generalized linear model",
+      "translations": {
+        "en": "family",
+        "ja": "分布族",
+        "fr": "famille",
+        "de": "Verteilungsfamilie",
+        "es": "familia",
+        "zhHans": "分布族",
+        "ko": "분포족",
+        "ptBR": "família"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "link",
+      "concept": "link function",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "link",
+        "displayText": "link"
+      },
+      "definition": "Link function of a generalized linear model",
+      "translations": {
+        "en": "link",
+        "ja": "リンク関数",
+        "fr": "lien",
+        "de": "Linkfunktion",
+        "es": "enlace",
+        "zhHans": "连接函数",
+        "ko": "연결함수",
+        "ptBR": "função de ligação"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "response",
+      "concept": "response variable",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "response",
+        "displayText": "response"
+      },
+      "definition": "Response or dependent variable",
+      "translations": {
+        "en": "response",
+        "ja": "応答変数",
+        "fr": "réponse",
+        "de": "Antwortvariable",
+        "es": "respuesta",
+        "zhHans": "响应变量",
+        "ko": "반응변수",
+        "ptBR": "resposta"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "intercept",
+      "concept": "intercept",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "intercept",
+        "displayText": "intercept"
+      },
+      "definition": "Regression intercept",
+      "translations": {
+        "en": "intercept",
+        "ja": "切片",
+        "fr": "ordonnée à l'origine",
+        "de": "Achsenabschnitt",
+        "es": "intercepto",
+        "zhHans": "截距",
+        "ko": "절편",
+        "ptBR": "intercepto"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "power",
+      "concept": "statistical power",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "power",
+        "displayText": "power"
+      },
+      "definition": "Probability of rejecting the null hypothesis under a specified alternative",
+      "translations": {
+        "en": "power",
+        "ja": "検出力",
+        "fr": "puissance",
+        "de": "Teststärke",
+        "es": "potencia",
+        "zhHans": "检验效能",
+        "ko": "검정력",
+        "ptBR": "poder"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "sigLevel",
+      "concept": "significance level",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "sigLevel",
+        "displayText": "significance level"
+      },
+      "definition": "Significance level of a test",
+      "translations": {
+        "en": "significance level",
+        "ja": "有意水準",
+        "fr": "niveau de signification",
+        "de": "Signifikanzniveau",
+        "es": "nivel de significación",
+        "zhHans": "显著性水平",
+        "ko": "유의수준",
+        "ptBR": "nível de significância"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "correlation",
+      "concept": "correlation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "correlation",
+        "displayText": "correlation"
+      },
+      "definition": "Correlation between variables",
+      "translations": {
+        "en": "correlation",
+        "ja": "相関",
+        "fr": "corrélation",
+        "de": "Korrelation",
+        "es": "correlación",
+        "zhHans": "相关",
+        "ko": "상관",
+        "ptBR": "correlação"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "covariance",
+      "concept": "covariance",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "covariance",
+        "displayText": "covariance"
+      },
+      "definition": "Covariance between variables",
+      "translations": {
+        "en": "covariance",
+        "ja": "共分散",
+        "fr": "covariance",
+        "de": "Kovarianz",
+        "es": "covarianza",
+        "zhHans": "协方差",
+        "ko": "공분산",
+        "ptBR": "covariância"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "observed",
+      "concept": "observed count",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "observed",
+        "displayText": "observed"
+      },
+      "definition": "Observed frequency/count in a contingency-table result",
+      "translations": {
+        "en": "observed",
+        "ja": "観測度数",
+        "fr": "observé",
+        "de": "beobachtet",
+        "es": "observado",
+        "zhHans": "观测值",
+        "ko": "관측 도수",
+        "ptBR": "observado"
+      },
+      "note": "The English source label is generic ('observed'); several translations make the count context explicit.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "expected",
+      "concept": "expected count",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "expected",
+        "displayText": "expected"
+      },
+      "definition": "Expected frequency/count in a contingency-table result",
+      "translations": {
+        "en": "expected",
+        "ja": "期待度数",
+        "fr": "attendu",
+        "de": "erwartet",
+        "es": "esperado",
+        "zhHans": "期望值",
+        "ko": "기대 도수",
+        "ptBR": "esperado"
+      },
+      "note": "The English source label is generic ('expected'); several translations make the count context explicit.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "counts",
+      "concept": "counts",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "counts",
+        "displayText": "counts"
+      },
+      "definition": "Frequency counts",
+      "translations": {
+        "en": "counts",
+        "ja": "度数",
+        "fr": "effectifs",
+        "de": "Häufigkeiten",
+        "es": "recuentos",
+        "zhHans": "计数",
+        "ko": "도수",
+        "ptBR": "contagens"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "groups",
+      "concept": "groups",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "groups",
+        "displayText": "groups"
+      },
+      "definition": "Groups in a comparison or analysis",
+      "translations": {
+        "en": "groups",
+        "ja": "群",
+        "fr": "groupes",
+        "de": "Gruppen",
+        "es": "grupos",
+        "zhHans": "组",
+        "ko": "집단",
+        "ptBR": "grupos"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "scale",
+      "concept": "scale",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "scale",
+        "displayText": "scale"
+      },
+      "definition": "Scale or measurement scale",
+      "translations": {
+        "en": "scale",
+        "ja": "尺度",
+        "fr": "échelle",
+        "de": "Skala",
+        "es": "escala",
+        "zhHans": "尺度",
+        "ko": "척도",
+        "ptBR": "escala"
+      },
+      "note": "Context-sensitive; do not reuse automatically for a distribution's scale parameter.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "rss",
+      "concept": "residual sum of squares",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "rss",
+        "displayText": "residual sum of squares"
+      },
+      "definition": "Sum of squared residuals",
+      "translations": {
+        "en": "residual sum of squares",
+        "ja": "残差平方和",
+        "fr": "somme des carrés résiduelle",
+        "de": "Residuenquadratsumme",
+        "es": "suma de cuadrados residual",
+        "zhHans": "残差平方和",
+        "ko": "잔차 제곱합",
+        "ptBR": "soma dos quadrados dos resíduos"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "effects",
+      "concept": "effects",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "effects",
+        "displayText": "effects"
+      },
+      "definition": "Effects in a model or analysis",
+      "translations": {
+        "en": "effects",
+        "ja": "効果",
+        "fr": "effets",
+        "de": "Effekte",
+        "es": "efectos",
+        "zhHans": "效应",
+        "ko": "효과",
+        "ptBR": "efeitos"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "numdf",
+      "concept": "numerator degrees of freedom",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "numdf",
+        "displayText": "numerator df"
+      },
+      "definition": "Degrees of freedom in the numerator",
+      "translations": {
+        "en": "numerator df",
+        "ja": "分子の自由度",
+        "fr": "ddl du numérateur",
+        "de": "Zähler-df",
+        "es": "gl del numerador",
+        "zhHans": "分子 df",
+        "ko": "분자 자유도",
+        "ptBR": "gl do numerador"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "dendf",
+      "concept": "denominator degrees of freedom",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "dendf",
+        "displayText": "denominator df"
+      },
+      "definition": "Degrees of freedom in the denominator",
+      "translations": {
+        "en": "denominator df",
+        "ja": "分母の自由度",
+        "fr": "ddl du dénominateur",
+        "de": "Nenner-df",
+        "es": "gl del denominador",
+        "zhHans": "分母 df",
+        "ko": "분모 자유도",
+        "ptBR": "gl do denominador"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "frequency",
+      "concept": "frequency",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "frequency",
+        "displayText": "frequency"
+      },
+      "definition": "Frequency/count of observations",
+      "translations": {
+        "en": "frequency",
+        "ja": "度数",
+        "fr": "effectif",
+        "de": "Häufigkeit",
+        "es": "frecuencia",
+        "zhHans": "频数",
+        "ko": "도수",
+        "ptBR": "frequência"
+      },
+      "note": "Japanese and Korean use '度数'; distinguish from the generic English word 'frequency' where needed.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "rank",
+      "concept": "rank (rank-based statistic)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "rank",
+        "displayText": "rank"
+      },
+      "definition": "Rank assigned to an observation in a rank-based method",
+      "translations": {
+        "en": "rank",
+        "ja": "順位",
+        "fr": "rang",
+        "de": "Rang",
+        "es": "rango",
+        "zhHans": "秩",
+        "ko": "랭크",
+        "ptBR": "posto"
+      },
+      "note": "Japanese '順位' is appropriate for rank-based tests; matrix rank is 'ランク' in the API glossary.",
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "slope",
+      "concept": "slope",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "slope",
+        "displayText": "slope"
+      },
+      "definition": "Slope coefficient in a regression model",
+      "translations": {
+        "en": "slope",
+        "ja": "傾き",
+        "fr": "pente",
+        "de": "Steigung",
+        "es": "pendiente",
+        "zhHans": "斜率",
+        "ko": "기울기",
+        "ptBR": "inclinação"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "sampleSize",
+      "concept": "sample size",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "sampleSize",
+        "displayText": "sample size"
+      },
+      "definition": "Number of observations or experimental units in a sample",
+      "translations": {
+        "en": "sample size",
+        "ja": "標本サイズ",
+        "fr": "taille d'échantillon",
+        "de": "Stichprobenumfang",
+        "es": "tamaño de muestra",
+        "zhHans": "样本量",
+        "ko": "표본 크기",
+        "ptBR": "tamanho da amostra"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    }
+  ]
+}
