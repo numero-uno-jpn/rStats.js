@@ -13,9 +13,15 @@
   `x<column>`, the names of a fit from arrays).
 - `contrast`: `reverse` now reverses trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (the control minus each
   treatment), consec (each level minus the next) and mean_chg (the changes negated), as emmeans; it was ignored there.
-  `simple = "each"` (or `"all"`, or a name that is not a variable of the grid) is an error (it gave an empty table).
-- `emtrends`: the trends of the ordinal probability modes (cum.prob, exc.prob, prob, mean.class) and of a clm with a
-  scale model are an error (they were 0 with standard errors 0).
+  `simple = "each"` gives the simple contrasts of each variable within the levels of the others, bound into one grid
+  as emmeans' data frame of its list of them ("." in the columns a part has none of; each part keeps its families and
+  adjustment, and the summaries list the notes of only some parts after "The following messages apply only to some
+  rows:"); it gave an empty table. A name in `simple` that is not a variable of the grid (`"all"` too) is an error (it
+  gave an empty table).
+- `emtrends`: the trends of the ordinal probability modes (cum.prob, exc.prob, prob, mean.class; clm, clmm, polr) and
+  of a clm with a scale model in every mode are the difference quotients of the mode's values, with the delta-method
+  standard errors from their Jacobians, as emmeans (they were 0 with standard errors 0); `regrid` other than
+  "response" gives the trends of the values on that scale, as emmeans (it was an error), and "identity" is "response".
 - `emmTest` with `joint: true`: a group with non-estimable rows is tested on its estimable part, with the note "e",
   as emmeans and `jointTests` (it was NaN, "nonEst").
 - `emmeans`, `refGrid` and the other grids: a covariate kept as a factor (`covKeep`) takes part in the detection of
@@ -27,7 +33,10 @@
   it gave NaN); `metabias` defaults to the Harbord test for the odds ratio when `counts` are given, as meta (Egger
   before).
 - Differences from R: D1536 (`glmer` fits where lme4's penalised IRLS ends in NaN), D1537 (`survfitCoxph`'s
-  `at.stdErr` is the standard error of the cumulative hazard; R's `summary(fit, times)` gives that of the survival), D1538 (emmeans' emtrends adds the offset argument to the
-  trends), D1539 to D1545 (emmeans: contrast's reverse with pairwise, regrid "identity", the contrasts and trends not
-  supported, the df of a joint test, the mean of the class probabilities, joint_tests' errors, the static offset
-  column), D1546 (netmeta's reference group when none is given).
+  `at.stdErr` is the standard error of the cumulative hazard; R's `summary(fit, times)` gives that of the survival),
+  D1538 (emmeans' emtrends adds the offset argument to the trends), D1539 to D1545 (emmeans: contrast's reverse with
+  pairwise, regrid "identity", the contrasts not supported (exclude/include with interaction contrasts, simple as a
+  list, combine), the df of a joint test, the mean of the class probabilities, joint_tests' errors, the static offset
+  column), D1546 (netmeta's reference group when none is given), D1548 (emmeans' emtrends of a clm with a scale model
+  in the latent, linear.predictor and mean.class modes are not the difference quotients of its own emmeans;
+  rStats.js's are).

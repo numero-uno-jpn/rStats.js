@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1547 件 (箇条書き 1105、表の行 442)、報告 79 件。
+項目 1548 件 (箇条書き 1106、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 233 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 405 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 132 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 133 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 647 | rStats.js の設計上の選択 |
 | `matched` | 62 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1402 | 該当しない |
-| `suspected` | 84 | 疑い |
+| `suspected` | 85 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1547 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1548 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -59,7 +59,7 @@
 | 時系列とメタ分析 (1.20.0) | 59 | 3 | 8 | 12 | 28 | 1 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
-| 推定周辺平均 (1.23.0) | 33 | 4 | 6 | 1 | 17 |  | 4 | 1 |
+| 推定周辺平均 (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
 | 推定周辺平均の続き (1.24.0) | 11 |  | 3 | 1 | 6 |  | 1 |  |
 | 順序のあるモデル (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 32 | 2 | 7 | 4 | 17 |  | 1 | 1 |
@@ -95,7 +95,7 @@
 | 混合モデル (`mixed-models`) | 78 | 7 | 19 | 5 | 44 |  | 2 | 1 |
 | 生存時間解析 (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | メタ分析 (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
-| 推定周辺平均 (`estimated-marginal-means`) | 45 | 6 | 10 | 2 | 21 |  | 5 | 1 |
+| 推定周辺平均 (`estimated-marginal-means`) | 46 | 6 | 10 | 3 | 21 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 65 | 4 | 12 | 11 | 29 | 3 | 1 | 5 |
 | 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
@@ -115,7 +115,7 @@
 | `base-r` | 458 | 59 | 112 | 40 | 220 | 13 | 6 | 8 |
 | `lme4` | 54 | 8 | 10 | 3 | 32 |  | 1 |  |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
-| `emmeans` | 36 | 7 | 9 | 1 | 15 |  | 3 | 1 |
+| `emmeans` | 37 | 7 | 9 | 2 | 15 |  | 3 | 1 |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
@@ -131,7 +131,7 @@
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `ordinal` | 12 | 1 | 4 | 1 | 4 |  | 1 | 1 |
+| `ordinal` | 12 | 1 | 4 | 2 | 4 |  |  | 1 |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
 | `forecast` | 11 |  |  | 3 | 5 | 1 |  | 2 |
@@ -204,16 +204,16 @@
 | `overflow` | 325 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 65 | 2 |  | 4 |
 | `scale` | 172 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 22 | 101 | 1 | 46 |  |  | 2 |
 | `ties` | 70 | 同順位 | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 242 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 18 | 62 | 21 | 117 | 10 | 2 | 12 |
+| `degenerate` | 241 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 18 | 62 | 21 | 117 | 10 | 1 | 12 |
 | `missing` | 160 | 欠測値 (データの NA・NaN) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 213 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 1 | 1 |
+| `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
 | `convergence` | 238 | 反復と最適化: 止まる所、最大点、初期値 | 47 | 51 | 17 | 96 | 11 | 3 | 13 |
 | `random` | 119 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 49 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 71 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  |  |
-| `interface` | 107 | 入出力: 名前、引数、オプション、結果の形 | 1 | 20 | 7 | 72 | 4 | 3 |  |
-| `output` | 217 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 131 | 10 | 1 | 8 |
+| `interface` | 108 | 入出力: 名前、引数、オプション、結果の形 | 1 | 20 | 7 | 72 | 4 | 4 |  |
+| `output` | 218 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
 | `intervals` | 146 | 信頼区間と予測区間 | 16 | 36 | 18 | 61 | 8 | 5 | 2 |
 | `p-values` | 100 | p 値と検定統計量 | 20 | 15 | 12 | 47 | 6 |  |  |
 | `r-version` | 70 | R やパッケージの版による | 26 | 11 | 15 | 12 | 4 |  | 2 |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 61 | 8 | 12 | 12 | 17 | 8 | 1 | 3 |
+| 1.47.0 | 62 | 8 | 12 | 13 | 17 | 8 | 1 | 3 |
 
 ## R やパッケージの作者への報告
 
@@ -453,6 +453,7 @@
 | D1252 | 疑い |  |  | lambda·z + 1 < 0 での invBoxCox のバイアス調整 (invBoxCox, 1.35.1): rStats.js の b (1 + fvar (1 − lambda) / (2 (lambda … |
 | D0962 | 確定 | meta | R064 | 平均 0 の研究がある sm: "ROM" の metacont と sm: "MLN" の metamean: meta はその研究に TE -Inf・重み 0 を与えますが、k には数えます。Q の自由度と … |
 | D1538 | 疑い | emmeans |  | emmeans の offset 引数を付けた emtrends (emtrends; 1.47.0): emmeans は offset の値を傾きに足します (lm でも poisson の glm … |
+| D1548 | 疑い | emmeans, ordinal |  | 尺度のモデルのある clm の emtrends (emtrends; 1.47.0): emmeans の latent・linear.predictor・mean.class の モードの傾きは、自身の … |
 | D0845 | 確定 | equivalence | R003 | 同等性の検定の mvt は統計量の相関を使います (R の誤りは模倣しません)。delta と side 0 の統計量は (\|Q − θ₀\| − δ)/SE で、 境界の近くでは s_j (Q_j − … |
 | D1515 | 疑い | emmeans |  | nesting 引数つきの emmip (emmipData; 1.47.0): emmeans の emmip は nesting を与えると常に止まります ("invalid argument type"。B … |
 | D1096 | 疑い | ordinal |  | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える (clmm, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の … |
@@ -612,6 +613,7 @@
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
 - D1538 r-bug (suspected) without a report: - **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds 
+- D1548 r-bug (suspected) without a report: - **emtrends of a clm with a scale model** (`emtrends`; 1.47.0): emmeans' trends
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (suspected) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
 - D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea
