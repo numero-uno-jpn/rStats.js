@@ -31,7 +31,7 @@
 - All 248 primary entries and 49 variants have all seven exact non-English translation source paths.
 - A fresh structural recount found no duplicate IDs/term keys, no primary/variant overlap, and no missing definitions, contexts, language values, or source paths.
 - All selected source keys and locale values were statically compared with their source dictionaries in the previous coverage pass: 0 missing values and 0 mismatches.
-- The seven non-English format dictionaries each contain 241 term keys and 715 label keys.
+- The seven non-English format dictionaries each contain 241 term keys and 715 label keys. A fresh full comparison across 248 concepts and 49 variants (2,376 language values) found zero missing values and zero source mismatches; the validator itself remains unrun.
 - All records remain transcribed, not independently reviewed.
 
 Do not treat the static source comparison as semantic review, runtime verification, or a successful execution of `validate.mjs`.
