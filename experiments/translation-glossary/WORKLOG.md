@@ -1165,3 +1165,10 @@ Updated `docs/translation-glossary.md` to link the design principles and archite
 - The branch remains documentation/reference-only; no runtime or test changes were made.
 - Live branch comparison immediately before the handoff refresh: 240 ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Recheck after this commit.
 - The validator remains unexecuted. Static comparisons performed in this session: warning dictionaries 402 keys × 8 locales with full parity; report dictionaries 18 keys × 8 locales with full key and placeholder parity. These are source inspections, not runtime test results.
+
+
+## Final branch handoff verification
+
+- Updated handoff with the live ref `fc933f96aa8caa601863be9dbddeeb25e28e447f` and comparison 242 ahead / 3 behind.
+- The handoff refresh itself committed as `c0104a684ed263a99c3be9eb83353e8ad26209ea`.
+- The next conversation must verify the live ref again before any write. No runtime/test files were changed; validator execution is still pending a real checkout.
