@@ -909,6 +909,11 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "anovaLoess#@param fits": {
+    "hash": "4b9753b7d118",
+    "en": "Nested loess model fits of the same data to compare.",
+    "ja": ""
+  },
   "anovaLoess#@throws": {
     "hash": "66280eb601c6",
     "en": "RangeError for fewer than two fits.",
@@ -999,6 +1004,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "isoreg#@param x": {
+    "hash": "eb7ac12e6365",
+    "en": "Predictor values; when omitted, the positions 1 through n are used.",
+    "ja": ""
+  },
+  "isoreg#@param y": {
+    "hash": "65dcebbd74aa",
+    "en": "Response values to fit with a nondecreasing sequence; omitted to use `x` as the response.",
+    "ja": ""
+  },
   "isoreg#@throws": {
     "hash": "10c8349b1ae5",
     "en": "RangeError for missing values, an infinite sum of y, or lengths that differ.",
@@ -1013,6 +1028,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "ksmooth#@param options": {
+    "hash": "9669c922d458",
+    "en": "Kernel type, bandwidth, and evaluation-grid settings.",
+    "ja": ""
+  },
+  "ksmooth#@param x": {
+    "hash": "f60da406e3db",
+    "en": "Predictor values of the observations to smooth.",
+    "ja": ""
+  },
+  "ksmooth#@param y": {
+    "hash": "d2f1cd501b01",
+    "en": "Response values corresponding to `x`.",
+    "ja": ""
   },
   "ksmooth#@throws": {
     "hash": "ba2293d81346",
@@ -1094,6 +1124,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "loessSmooth#@param options": {
+    "hash": "47a88e9a1ce4",
+    "en": "Loess span, degree, family, and number of evaluation points.",
+    "ja": ""
+  },
+  "loessSmooth#@param x": {
+    "hash": "b83b7404aee7",
+    "en": "Predictor values of the observations.",
+    "ja": ""
+  },
+  "loessSmooth#@param y": {
+    "hash": "d2f1cd501b01",
+    "en": "Response values corresponding to `x`.",
+    "ja": ""
+  },
   "loessSmooth#summary": {
     "hash": "f676e466c0e2",
     "en": "The loess curve at evenly spaced points over the range of x (R's scatter.smooth curve). Equivalent to R's\n`loess.smooth()`. A symmetric loess of degree 1 and span 2/3 by default, evaluated at 50 points. Pairs with a\nmissing or infinite value are left out, as R.",
@@ -1113,6 +1158,11 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "nknotsSmspl#@param n": {
+    "hash": "fd6bd79f3b75",
+    "en": "Number of unique predictor values.",
+    "ja": ""
   },
   "nknotsSmspl#summary": {
     "hash": "c5c0734184f5",
@@ -1244,6 +1294,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "pprPredict#@param fit": {
+    "hash": "87bb73026373",
+    "en": "Projection-pursuit regression fit returned by {@link ppr}.",
+    "ja": ""
+  },
+  "pprPredict#@param newx": {
+    "hash": "30233215fd4d",
+    "en": "New rows of predictor values at which to calculate predictions.",
+    "ja": ""
+  },
   "pprPredict#summary": {
     "hash": "ad53b7c2bc55",
     "en": "Predictions of a ppr fit at new rows of the predictors: each ridge function interpolated linearly between the fitted\ncases and held constant beyond them. Equivalent to R's `predict.ppr()`.",
@@ -1273,6 +1333,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "predictLoess#@param fit": {
+    "hash": "ecd1e31318f9",
+    "en": "Loess model fit to evaluate.",
+    "ja": ""
+  },
+  "predictLoess#@param newdata": {
+    "hash": "3ca12789cbb5",
+    "en": "Predictor values at which to obtain predictions, as a vector for one predictor or rows for multiple predictors.",
+    "ja": ""
+  },
+  "predictLoess#@param options": {
+    "hash": "7fada7f5820d",
+    "en": "Whether to return standard errors along with predictions.",
+    "ja": ""
   },
   "predictLoess#summary": {
     "hash": "fcc33e985f7d",
@@ -1308,6 +1383,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "predictSmoothSpline#@param fit": {
+    "hash": "163421fe0a79",
+    "en": "Smoothing-spline fit to evaluate.",
+    "ja": ""
+  },
+  "predictSmoothSpline#@param options": {
+    "hash": "d60526d57737",
+    "en": "Derivative order to evaluate; defaults to the spline itself.",
+    "ja": ""
+  },
+  "predictSmoothSpline#@param x": {
+    "hash": "78141e7d2180",
+    "en": "Predictor values at which to evaluate the spline.",
+    "ja": ""
   },
   "predictSmoothSpline#@throws": {
     "hash": "e83eee5425a7",
@@ -1364,6 +1454,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "runmed#@param k": {
+    "hash": "1371c6fc7722",
+    "en": "Span of the running-median window; an even value is increased to the next odd value.",
+    "ja": ""
+  },
+  "runmed#@param options": {
+    "hash": "6fe9b61f4ecb",
+    "en": "End-rule and missing-value handling settings.",
+    "ja": ""
+  },
+  "runmed#@param x": {
+    "hash": "daf2fb1112ea",
+    "en": "Numeric sequence to smooth with running medians.",
+    "ja": ""
+  },
   "runmed#@throws": {
     "hash": "1f88c2b14f09",
     "en": "RangeError for a negative k, or a missing value with `naAction: \"fail\"`.",
@@ -1379,6 +1484,16 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "smoothEnds#@param k": {
+    "hash": "cb5b1eba6690",
+    "en": "Largest odd window used for smoothing the ends.",
+    "ja": ""
+  },
+  "smoothEnds#@param y": {
+    "hash": "6908fb1c874a",
+    "en": "Running-median-smoothed sequence whose end values are to be replaced.",
+    "ja": ""
+  },
   "smoothEnds#@throws": {
     "hash": "a906dd3b49cf",
     "en": "RangeError for a k that is not odd and positive.",
@@ -1393,6 +1508,21 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "smoothSpline#@param options": {
+    "hash": "e9e0d5668dfc",
+    "en": "Weights, smoothing parameter or target degrees of freedom, and cross-validation settings.",
+    "ja": ""
+  },
+  "smoothSpline#@param x": {
+    "hash": "8f9bc4bd61ce",
+    "en": "Predictor values for the smoothing spline.",
+    "ja": ""
+  },
+  "smoothSpline#@param y": {
+    "hash": "d2f1cd501b01",
+    "en": "Response values corresponding to `x`.",
+    "ja": ""
   },
   "smoothSpline#@throws": {
     "hash": "115b83d2c1f4",
@@ -1508,6 +1638,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "tukeySmooth#@param options": {
+    "hash": "c7522feb1209",
+    "en": "Smoother sequence, twicing, end-rule, and end-splitting settings.",
+    "ja": ""
+  },
+  "tukeySmooth#@param x": {
+    "hash": "dfab2cbfecd0",
+    "en": "Numeric sequence to smooth with Tukey's running-median procedure.",
+    "ja": ""
   },
   "tukeySmooth#@throws": {
     "hash": "657e8a9aa44e",

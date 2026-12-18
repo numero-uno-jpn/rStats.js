@@ -319,9 +319,9 @@ function cox(x: Obj, d: Dict, digits: number, pDigits: number, markdown: boolean
  * @throws RangeError for invalid options or a meta-analysis without an explicit pooled model.
  * @throws TypeError when the result shape is unsupported or lacks the fields needed for a truthful report.
  * @category Output
-  * @param result Supported statistical result whose stored values are rendered as an APA-style sentence.
+ * @param result Supported statistical result whose stored values are rendered as an APA-style sentence.
  * @param options Reporting style, locale, numeric precision, pooled model, and effect-scale settings.
-*/
+ */
 export function report(result: unknown, options: ReportOptions = {}): string {
   checkOptions(options, REPORT_KEYS, "report"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), REPORT_LOCALE_KEYS, "report", "locale"); // generated: option-keys.mjs

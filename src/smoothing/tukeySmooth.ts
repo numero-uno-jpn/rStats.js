@@ -174,9 +174,9 @@ function smoothOnce(x: readonly number[], kind: TukeySmoothKind, tukey: boolean,
  *
  * @throws RangeError for missing values or an unknown kind.
  * @category Smoothing
-  * @param x Numeric sequence to smooth with Tukey's running-median procedure.
+ * @param x Numeric sequence to smooth with Tukey's running-median procedure.
  * @param options Smoother sequence, twicing, end-rule, and end-splitting settings.
-*/
+ */
 export function tukeySmooth(x: readonly number[], options: TukeySmoothOptions = {}): TukeySmoothResult {
   checkOptions(options, TUKEY_SMOOTH_KEYS, "tukeySmooth"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs

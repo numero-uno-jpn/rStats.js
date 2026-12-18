@@ -1384,10 +1384,20 @@
     "en": "The table of an analysis of variance fitted by {@link aov}. Equivalent to R's `summary()`. As R's\n`summary(aov(formula, data))` for a fit without `Error()`: the rows of {@link anova}'s\nsequential table, except that without residual degrees of freedom there is no `Residuals` row and no `F value` and\n`Pr(>F)` columns. For a fit with an `Error()` term, the tables of the strata (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`), without the intercept stratum. As R 4.6, `warnings` has \"essentially perfect\nfit for ‘1’: summary may be unreliable\" where the residual variance of the fit (or of a stratum) is below 1e-30\ntimes the mean square of its fitted values.",
     "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。"
   },
+  "aovSummary(1)#@param fit": {
+    "hash": "b57eacdeaef1",
+    "en": "Formula-based ANOVA or linear-model fit to summarize.",
+    "ja": ""
+  },
   "aovSummary(1)#summary": {
     "hash": "e004b093e671",
     "en": "The ANOVA table for a formula-based fit without error strata.",
     "ja": "誤差層を含まない、数式形式の当てはめに対する分散分析表です。"
+  },
+  "aovSummary(2)#@param fit": {
+    "hash": "b495650b2be4",
+    "en": "Formula-based ANOVA or error-strata fit to summarize.",
+    "ja": ""
   },
   "aovSummary(2)#summary": {
     "hash": "3a59471bf32d",

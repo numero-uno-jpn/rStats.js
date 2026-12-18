@@ -319,10 +319,10 @@ const METHOD_NAME = { cbps: "covariate balancing propensity score weighting", ip
  * w.ps[0]; // 0.48529828581084455
  * w.weights[0]; // 2.0605883623289194 (1 / ps for a treated unit)
  * ```
-  * @param tr Binary treatment indicator for each unit.
+ * @param tr Binary treatment indicator for each unit.
  * @param covariates Named covariate columns used to estimate or balance treatment groups.
  * @param options Weighting method, estimand, link, and stabilization settings.
-*/
+ */
 export function weightit(tr: readonly (number | string | boolean | null)[], covariates: Readonly<Record<string, CovariateColumn>>,
   options: WeightitOptions = {}): WeightitResult {
     checkOptions(options, WEIGHTIT_KEYS, "weightit"); // generated: option-keys.mjs
@@ -484,9 +484,9 @@ const ALL_SAME_GROUPS = "Weights are all the same in each treatment group and wi
  * for ATT, the treated for ATC. The other weights do not change (no renormalisation). For a weightit result the
  * returned object is a copy with the trimmed weights.
  * @category Causal inference
-  * @param w Weightit result or numeric vector of weights to trim.
+ * @param w Weightit result or numeric vector of weights to trim.
  * @param options Quantile threshold and whether to trim the lower tail as well.
-*/
+ */
 export function trimWeights(w: WeightitResult, options: TrimWeightsOptions): WeightitResult;
 export function trimWeights(w: readonly number[], options: TrimWeightsOptions): number[];
 export function trimWeights(w: WeightitResult | readonly number[], options: TrimWeightsOptions): WeightitResult | number[] {
@@ -597,8 +597,8 @@ function groupSummary(w: readonly number[], index: readonly number[]): WeightSum
  * Summary of balancing weights by group: range, largest weights, coefficient of variation, scaled MAD, negative
  * entropy, zeros and Kish's effective sample size. Equivalent to `WeightIt::summary.weightit()` in R.
  * @category Causal inference
-  * @param w Result returned by {@link weightit} whose weights are summarized.
-*/
+ * @param w Result returned by {@link weightit} whose weights are summarized.
+ */
 export function weightSummary(w: WeightitResult): WeightSummaryResult {
   const treated = w.treat.flatMap((t, i) => (t ? [i] : [])), control = w.treat.flatMap((t, i) => (t ? [] : [i]));
   // summary.weightit gives no warnings of its own (experiments/check134-C2-causal.json)

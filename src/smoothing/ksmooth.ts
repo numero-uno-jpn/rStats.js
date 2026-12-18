@@ -49,10 +49,10 @@ export interface KsmoothOptions {
  *
  * @throws RangeError when x and y differ in length (R reads beyond y), or for a decreasing `rangeX`.
  * @category Smoothing
-  * @param x Predictor values of the observations to smooth.
+ * @param x Predictor values of the observations to smooth.
  * @param y Response values corresponding to `x`.
  * @param options Kernel type, bandwidth, and evaluation-grid settings.
-*/
+ */
 export function ksmooth(x: readonly number[], y: readonly number[], options: KsmoothOptions = {}): {
   /** The evaluation points: `xPoints`, or `nPoints` evenly spaced points. */
   x: number[];
@@ -146,9 +146,9 @@ export interface IsoregResult {
  *
  * @throws RangeError for missing values, an infinite sum of y, or lengths that differ.
  * @category Smoothing
-  * @param x Predictor values; when omitted, the positions 1 through n are used.
+ * @param x Predictor values; when omitted, the positions 1 through n are used.
  * @param y Response values to fit with a nondecreasing sequence; omitted to use `x` as the response.
-*/
+ */
 export function isoreg(x: readonly number[], y?: readonly number[]): IsoregResult {
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

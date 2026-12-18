@@ -31,8 +31,8 @@ const TABLE_ONE_SMD_KEYS = ["factor", "levels"] as const;
  * ```ts
  * matchWeights(match([1, 0, 1, 0, 0], [0.2, 0.1, 1.5, 1.4, 3])); // [1, 1, 1, 1, 0]
  * ```
-  * @param m Matching result containing the matched treated-control pairs.
-*/
+ * @param m Matching result containing the matched treated-control pairs.
+ */
 export function matchWeights(m: MatchResult): number[] {
   const w = new Array<number>(m.nobs).fill(0);
   m.indexTreated.forEach((t, i) => {

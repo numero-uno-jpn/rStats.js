@@ -705,8 +705,8 @@ function baseChart(data: QccData, o: { sizes?: number | readonly number[]; cente
  *
  * @param data one row per group, or individual values
  * @category Descriptive statistics
-  * @param options CUSUM chart settings, including group sizes, target, reference value, and decision interval.
-*/
+ * @param options CUSUM chart settings, including group sizes, target, reference value, and decision interval.
+ */
 export function cusum(data: QccData, options: CusumOptions = {}): CusumResult {
   checkOptions(options, CUSUM_KEYS, "cusum"); // generated: option-keys.mjs
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs
@@ -803,8 +803,8 @@ export interface EwmaResult {
  *
  * @param data one row per group, or individual values
  * @category Descriptive statistics
-  * @param options EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.
-*/
+ * @param options EWMA chart settings, including group sizes, target, smoothing parameter, and control limits.
+ */
 export function ewma(data: QccData, options: EwmaOptions = {}): EwmaResult {
   checkOptions(options, EWMA_KEYS, "ewma"); // generated: option-keys.mjs
   options = naOptions(options, ["sizes", "newsizes"]); // generated: na-normalize.mjs
