@@ -4760,3 +4760,35 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/7216345/"
     note_ja: |
       <p>層別 2×2 表の Mantel–Haenszel 推定、Breslow–Day 異質性検定と関連する条件付き解析を体系的に扱う教科書。src/meta/rmaMh.ts の Breslow–Day 検定の背景資料。</p>
+
+  birch1964:
+    type: article
+    authors: [Birch MW]
+    year: 1964
+    title: "The Detection of Partial Association, I: The 2 × 2 Case"
+    journal: "Journal of the Royal Statistical Society: Series B (Methodological)"
+    volume: 26
+    issue: 2
+    pages: "313-324"
+    doi: "10.1111/j.2517-6161.1964.tb00564.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2517-6161.1964.tb00564.x"
+      Publisher: "https://academic.oup.com/jrsssb/article/26/2/313/7028070"
+    note_ja: |
+      <p>層別 2×2 表における条件付き独立性検定と共通オッズ比の条件付き分布を扱う原著。src/htest/mantelhaenTest.ts の exact conditional test の根拠。</p>
+
+  landis_heyman_koch1978:
+    type: article
+    authors: [Landis JR, Heyman ER, Koch GG]
+    year: 1978
+    title: "Average Partial Association in Three-Way Contingency Tables: A Review and Discussion of Alternative Tests"
+    journal: "International Statistical Review"
+    volume: 46
+    issue: 3
+    pages: "237-254"
+    doi: "10.2307/1402373"
+    links:
+      DOI: "https://doi.org/10.2307/1402373"
+      JSTOR: "https://www.jstor.org/stable/1402373"
+    note_ja: |
+      <p>三元分割表における平均部分関連の検定と一般化 Cochran–Mantel–Haenszel 統計量を扱う論文。src/htest/mantelhaenTest.ts の I×J×K 表の一般化統計量の根拠。</p>
