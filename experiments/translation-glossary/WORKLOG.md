@@ -977,3 +977,36 @@ All seven locale translations of `Brunner-Munzel Test Statistic` were directly c
 Updated totals: **225 concepts** (67 labels + 158 primary term concepts), **47 source variants** attached to 37 concepts; 205 of 241 term keys covered (158 + 47), **36 remain unselected**. The total source-record count remains 272 and there are 271 distinct English display strings.
 
 The repository validator remains unexecuted because there is no checkout/runtime in this workflow. This was a direct source-dictionary comparison and concept audit, not a validator pass or independent linguistic review.
+
+
+## Correction: distinguish the `labels.p` and `terms.p` source maps
+
+A complete source-map audit exposed an error in the earlier coefficient-symbol review. The `p` label was incorrectly read from `FormatLocale.labels` and then attributed to the separate `FormatLocale.terms` key. These are distinct dictionaries and, despite sharing the English key, their values differ in every non-English locale:
+
+- `FormatLocale.labels.p`: p-value translations (`p 値`, `valeur p`, `p-Wert`, `valor p`, `p 值`, `p 값`, `valor-p`).
+- `FormatLocale.terms.p`: the literal `p` in all seven locales.
+
+The `pValue` primary concept remains correct because it is sourced from the result-property label `pValue`. The erroneous `p` source variant has been removed. The term-map key `p` is now correctly left among the unselected inventory keys pending a call-site that establishes whether it denotes a probability parameter, a result-name symbol, or something else. No speculative concept was created.
+
+This correction also triggered a full source-to-glossary audit. I fetched all seven locale dictionaries and parsed their `labels` and `terms` objects separately, then compared every primary entry and source variant against its exact source map and translation key:
+
+- 225 unique concept IDs; 67 label concepts and 158 primary term concepts.
+- 46 source variants attached to 35 concepts.
+- 271 source records × 7 locales = **1,897 exact comparisons; zero mismatches**.
+- The seven dictionaries each have 241 `terms` keys and 715 `labels` keys; all seven term key sets are identical.
+- 204 of 241 term keys are covered (158 primary + 46 variants); **37 remain unselected**, including the term-map `p` key.
+- There are 271 source records and 266 distinct English display strings. Exactly five strings are shared across the label and term maps: `mean`, `correlation`, `variance`, `standard deviation`, and `statistic`. These are separate source-map records, not duplicate keys within a map.
+- No missing concept IDs, empty primary contexts, or empty primary locale values were found.
+
+The earlier statement that the term-map `p` key is a p-value variant is superseded and must not be reused. The source-map distinction is now documented in `FORMAT-TERMS-INVENTORY.md` and `PROCEDURE.md`, and the current counts are refreshed in the overview and handoff.
+
+Validation boundary: this was a direct, programmatic comparison of the connector-fetched source dictionary objects against the glossary. It is not execution of `validate.mjs` in a repository checkout and is not an independent specialist-language review. The validator remains unexecuted.
+
+### Current restart point after source-map audit
+
+- Branch: `chatgpt/statistical-glossary`; comparison branch: `chatgpt/w147-c1`.
+- Latest preceding commit before this WORKLOG entry: `2c1c467c667c7585e8f4e343d34e0c6c2ff632df`.
+- Current totals: 225 concepts (67 labels + 158 primary terms), 46 variants attached to 35 concepts, 271 source records, 266 distinct English display strings.
+- Term coverage: 204/241; 37 unselected, including `p` pending actual call-site context.
+- Direct locale audit: 1,897 comparisons, zero mismatches; validator not executed.
+- Next: inspect actual source call sites for the remaining 37 term keys; continue checking concept boundaries and specialist terminology. Preserve the distinction between `FormatLocale.labels` and `FormatLocale.terms` throughout all audits.
