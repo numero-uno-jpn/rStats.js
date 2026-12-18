@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The glossary currently contains 154 selected, definition-backed concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 46 separately tracked source-phrase variants. The remaining 41 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 154 selected, definition-backed concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 51 separately tracked source-phrase variants. The remaining 36 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
@@ -269,3 +269,15 @@ The remaining 44 keys were not added mechanically. They include generic method/o
 - `p` is translated as a p-value in all seven locales, so it is recorded as a source variant of the existing `pValue` concept rather than as generic probability.
 
 The locale values for `rho` and `tau` are the same mathematical symbols in all seven dictionaries; the source mapping nevertheless records each locale independently. The `p` locale values are `p 値`, `valeur p`, `p-Wert`, `valor p`, `p 值`, `p 값`, and `valor-p` (ja, fr, de, es, zh-Hans, ko, pt-BR).
+
+
+### Term keys shared with result-property labels
+
+The following five English keys also occur as existing `FormatLocale.labels` concepts. Their seven non-English `FormatLocale.terms` values were checked individually and exactly match the label translations. They are recorded as term-map source variants under the existing concepts, rather than as duplicate statistical concepts:
+- `mean` → `mean`
+- `correlation` → `correlation`
+- `variance` → `variance`
+- `standard deviation` → `sd`
+- `statistic` → `statistic`
+
+This preserves the distinction between dictionary provenance and concept identity. The source key `statistic` already has the separate `test statistic` variant; the additional `statistic` term-map key is not a duplicate within the same dictionary because the host primary entry comes from the label map.
