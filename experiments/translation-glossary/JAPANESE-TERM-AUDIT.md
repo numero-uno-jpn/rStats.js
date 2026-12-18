@@ -103,3 +103,12 @@ The current locale labels literally say “Specificity test” / 「特異度の
 ## Network meta-analysis terminology cross-reference
 
 The treatment / TE issue has now been traced through the implementation and all relevant Japanese API records. See [NETWORK-META-TERMINOLOGY-AUDIT.md](NETWORK-META-TERMINOLOGY-AUDIT.md) for the distinction between intervention treatment and the direct treatment-effect contrast, the mixed 「処理」/「治療」 API wording, and the risk of translating TE as generic 「効果量」. No runtime translation was changed.
+
+
+## Frequency label polysemy (2026-12-19)
+
+The English label map has two distinct keys with the same display text:
+- `frequency`: occurrence count, currently Japanese 「度数」;
+- `freq`: spectral frequency coordinate in cycles per unit time, also currently 「度数」.
+
+The latter is returned by `spectrum()` and `cpgram()` and should be reviewed as 「周波数」. The glossary now has separate `frequency` and `spectralFrequency` concepts; see `TRANSLATION-REVIEW-CANDIDATES.md`. No locale dictionary was changed.
