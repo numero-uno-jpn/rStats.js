@@ -186,6 +186,10 @@ function comparedGlm(fit: GlmResult): ComparedModel {
  * @category Mixed models
  */
 export function glmerAnova(fit: GlmerResult, options?: GlmerAnovaOptions): GlmerAnovaTable;
+/** Compare a set of generalized or linear mixed-model fits by likelihood-ratio tests.
+ * @param fits At least two original fits of {@link glmer}, {@link lmer}, or {@link glm}, including at least one mixed-model fit.
+ * @param options See {@link LmerCompareOptions}; controls refitting and model names.
+ */
 export function glmerAnova(fits: readonly (GlmerResult | LmerResult | GlmResult)[], options?: LmerCompareOptions): LmerCompareTable;
 export function glmerAnova(
   fit: GlmerResult | readonly (GlmerResult | LmerResult | GlmResult)[],
