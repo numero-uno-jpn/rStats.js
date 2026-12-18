@@ -4039,3 +4039,33 @@ references:
       dlanv2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
     note_ja: |
       <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>
+
+  linwei1989:
+    type: article
+    authors: [Lin DY, Wei LJ]
+    year: 1989
+    title: "The Robust Inference for the Cox Proportional Hazards Model"
+    journal: "Journal of the American Statistical Association"
+    volume: 84
+    issue: 408
+    pages: "1074-1078"
+    doi: "10.1080/01621459.1989.10478874"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1989.10478874"
+    note_ja: |
+      <p>モデル誤指定を許す Cox 比例ハザードモデルのロバスト共分散推定量と推論の原著。src/models/coxph.ts の cluster / robust sandwich variance の根拠。</p>
+
+  therneau_gramsch_pankratz2003:
+    type: article
+    authors: [Therneau TM, Grambsch PM, Pankratz VS]
+    year: 2003
+    title: "Penalized Survival Models and Frailty"
+    journal: "Journal of Computational and Graphical Statistics"
+    volume: 12
+    issue: 1
+    pages: "156-175"
+    doi: "10.1198/1061860031365"
+    links:
+      DOI: "https://doi.org/10.1198/1061860031365"
+    note_ja: |
+      <p>Cox モデルにおける penalized likelihood と gamma / Gaussian frailty の計算方法を扱う論文。src/models/coxme.ts の Gaussian frailty、penalized partial likelihood と Laplace 近似の背景資料。</p>
