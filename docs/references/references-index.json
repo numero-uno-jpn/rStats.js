@@ -1,18 +1,22 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "source": {
     "path": "docs/references/references.yaml",
-    "description": "Normalized search index generated from the bibliography records; references.yaml remains the authoritative annotation source."
+    "apiMap": "docs/references/api-reference-map.json",
+    "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
     "records": 236,
     "withDOI": 171,
     "withPMID": 37,
-    "withISBN": 13
+    "withISBN": 13,
+    "withJapaneseNotes": 236,
+    "linkedToApi": 76
   },
   "records": [
     {
       "id": "boschloo1970",
+      "citationKey": "boschloo1970",
       "type": "article",
       "title": "Raised conditional level of significance for the 2×2-table when testing the equality of two probabilities",
       "authors": [
@@ -24,10 +28,14 @@
         "volume": 24,
         "pages": "1-9"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>非条件付き正確検定 (Boschloo 検定) の原著論文。</p>\n<p>Fisher 検定が行合計・列合計の両方を固定して確率を計算する\n「条件付き」アプローチをとるのに対し、Boschloo 検定は\n行合計のみを固定し、Fisher 検定の p 値を検定統計量として\nヌイサンスパラメータ (真の成功確率) について最大化する。</p>\n<p>数学的に「Fisher 検定より常に検出力が高い」ことが証明できる\n唯一の 2×2 正確検定として、Lydersen et al. (2009) に\n「ゴールドスタンダード」と位置づけられた。</p>\n<p>計算負荷が大きいため長年普及しなかったが、現代の計算機環境\nでは実用的になっている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "campbell2007",
+      "citationKey": "campbell2007",
       "type": "article",
       "title": "Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations",
       "authors": [
@@ -52,10 +60,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/17315184/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>2×2 分割表の 7 種類の検定手法を網羅的にシミュレーション比較した\n影響力の大きい論文。主な貢献は 2 点。</p>\n<p>(1) Fisher 正確確率検定が過度に保守的になる問題 (真に差があるのに\n検出できない第二種過誤の増大) を定量的に示した。</p>\n<p>(2) N-1 カイ二乗検定 (Pearson カイ二乗統計量に (N-1)/N を乗じた\nE.S. Pearson の補正) が、小標本でも第一種過誤率・検出力の両面で\n優れていることを示し、期待度数 ≥ 1 の場合の第一推奨手法とした。</p>\n<p>また、\"期待度数 5 未満→Fisher\" という Cochran (1954) 由来の\nルールがカイ二乗近似の精度に関する話であり「Fisher を使う根拠」\nとはならないことを明確に指摘した。</p>\n<p>Campbell 自身が \"期待度数 5 未満\" という閾値は\nCochran が恣意的に選んだものであると指摘している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "lydersen2009",
+      "citationKey": "lydersen2009",
       "type": "article",
       "title": "Recommended tests for association in 2×2 tables",
       "authors": [
@@ -82,10 +94,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/19170020/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>2×2 分割表に対する多数の検定手法を広範なシミュレーションで比較し、\n実践的な推奨手法を提示した論文。主な結論は以下の通り。</p>\n<p>(1) Boschloo 検定が「最も検出力の高い 2×2 正確検定」であり、\n数学的に Fisher 条件付き正確検定より常に高い検出力を持つ。</p>\n<p>(2) Fisher mid-p 法は計算がシンプルで Boschloo に準ずる検出力を\n持ち、「実用的な代替手法」として推奨できる。</p>\n<p>(3) Yates の連続性補正・Fisher 条件付き正確検定の日常的な使用は\n過度に保守的になるため推奨しない。</p>\n<p>Campbell (2007) と本論文が 2×2 分割表における\n「現代的推奨」の二大根拠論文となっている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fagerland2017_book",
+      "citationKey": "fagerland2017_book",
       "type": "book",
       "title": "Statistical Analysis of Contingency Tables",
       "authors": [
@@ -97,10 +113,14 @@
       "publication": {
         "publisher": "Chapman and Hall/CRC"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>分割表の統計解析に関する包括的な教科書。2×2 表から\n多次元分割表まで、各種検定・効果量・信頼区間の理論と実装を\n詳述している。Boschloo 検定・mid-p 法などの現代的手法についても\n詳しく解説されており、査読者への反論根拠として引用できる\n権威ある書籍。著者 3 名は Lydersen et al. (2009) の執筆者と同一。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "agresti2002",
+      "citationKey": "agresti2002",
       "type": "book",
       "title": "Categorical Data Analysis",
       "authors": [
@@ -111,10 +131,14 @@
         "publisher": "Wiley",
         "edition": 2
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 2 版）。</p>\n<p>ロジスティック回帰、順序回帰、対数線形モデル、\n一般化線形モデルなど広範なトピックを網羅する。</p>\n<p>分割表の検定・効果量・信頼区間についての理論的背景を\n詳述しており、当該分野で最も広く参照される教科書の一つ。</p>\n<p>2012 年に第 3 版が刊行されており、\n新規の引用には第 3 版 (agresti2012) を推奨。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "zou2004",
+      "citationKey": "zou2004",
       "type": "article",
       "title": "A modified Poisson regression approach to prospective studies with binary data",
       "authors": [
@@ -137,10 +161,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/15033648/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>2 値アウトカムのリスク比を推定するための修正ポアソン回帰を提案した論文。</p>\n<p>ポアソン回帰 (log リンク) にロバスト標準誤差 (サンドイッチ推定) を組み合わせることで、\nlog-binomial モデルの収束の難しさを避けつつ、正しいリスク比とその信頼区間を得る方法を示した。</p>\n<p>コホート研究・横断研究でオッズ比ではなくリスク比を直接推定したい場合の\n標準的手法として広く用いられる。PMID: 15033648。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "agresti2012",
+      "citationKey": "agresti2012",
       "type": "book",
       "title": "Categorical Data Analysis",
       "authors": [
@@ -151,10 +179,14 @@
         "publisher": "Wiley",
         "edition": 3
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>\n<p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや\nベイズ的アプローチなど、より現代的な手法が追加されている。</p>\n<p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "yates1934",
+      "citationKey": "yates1934",
       "type": "article",
       "title": "Contingency tables involving small numbers and the χ² test",
       "authors": [
@@ -177,10 +209,14 @@
           "url": "https://doi.org/10.2307/2983604"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>2×2 分割表のカイ二乗検定に対する連続性補正 (Yates の補正) を提案した論文。</p>\n<p>離散的な度数を連続分布で近似する誤差を減らすため、観測度数と期待度数の差から 0.5 を差し引く。</p>\n<p>現在では保守的になりすぎるとして日常的な使用は推奨されない (Campbell 2007・Lydersen 2009)。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fisher1935",
+      "citationKey": "fisher1935",
       "type": "article",
       "title": "The logic of inductive inference",
       "authors": [
@@ -203,10 +239,14 @@
           "url": "https://doi.org/10.2307/2342435"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>周辺度数を固定した条件のもとで 2×2 分割表の正確な確率を求める考え方 (Fisher の正確確率検定) を論じた論文。</p>\n<p>同時期に Irwin (1935) も同じ検定を独立に示しており、両者の名を取って Fisher-Irwin 検定とも呼ばれる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "irwin1935",
+      "citationKey": "irwin1935",
       "type": "article",
       "title": "Tests of significance for differences between percentages based on small numbers",
       "authors": [
@@ -218,10 +258,14 @@
         "volume": 12,
         "pages": "83-94"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Fisher (1935) と独立に、2 群の比率の差に対する正確検定を示した論文。</p>\n<p>Campbell (2007) は、両側 p 値を「観測された表以下の確率を持つ表の確率の合計」で求める方式を Fisher-Irwin 検定と呼んでいる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "pearson1947",
+      "citationKey": "pearson1947",
       "type": "article",
       "title": "The choice of statistical tests illustrated on the interpretation of data classed in a 2×2 table",
       "authors": [
@@ -244,10 +288,14 @@
           "url": "https://doi.org/10.1093/biomet/34.1-2.139"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>2×2 分割表の検定の選び方を論じた論文。</p>\n<p>カイ二乗統計量に (N-1)/N を掛ける N-1 カイ二乗検定の出典であり、Campbell (2007) が小標本での第一推奨とした手法の原点にあたる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cochran1954",
+      "citationKey": "cochran1954",
       "type": "article",
       "title": "Some methods for strengthening the common χ² tests",
       "authors": [
@@ -270,10 +318,14 @@
           "url": "https://doi.org/10.2307/3001616"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>カイ二乗検定の使い方を総合的に論じた論文。</p>\n<p>「期待度数 5 未満のセルがあればカイ二乗近似を避ける」という広く引用される目安の出典であり、比率の傾向の検定 (後の Cochran-Armitage 検定) も提案している。</p>\n<p>期待度数の目安は近似の精度に関する経験則で、Campbell (2007) はこの閾値に強い根拠がないことを指摘している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "armitage1955",
+      "citationKey": "armitage1955",
       "type": "article",
       "title": "Tests for linear trends in proportions and frequencies",
       "authors": [
@@ -296,10 +348,14 @@
           "url": "https://doi.org/10.2307/3001775"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>順序のある群に沿って比率が直線的に増える (または減る) 傾向を検定する方法を示した論文。</p>\n<p>Cochran (1954) とあわせて Cochran-Armitage 検定と呼ばれ、用量反応関係の検討などに用いられる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "lancaster1961",
+      "citationKey": "lancaster1961",
       "type": "article",
       "title": "Significance tests in discrete distributions",
       "authors": [
@@ -322,10 +378,14 @@
           "url": "https://doi.org/10.1080/01621459.1961.10482105"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>離散分布にもとづく検定で mid-p 値を提案した論文。</p>\n<p>観測値と同じ確率の部分を半分だけ数えることで、Fisher の正確確率検定などの保守性を緩和する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "haberman1973",
+      "citationKey": "haberman1973",
       "type": "article",
       "title": "The analysis of residuals in cross-classified tables",
       "authors": [
@@ -348,10 +408,14 @@
           "url": "https://doi.org/10.2307/2529686"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>分割表の調整済み残差 (adjusted residuals) を示した論文。</p>\n<p>カイ二乗検定で有意になったとき、どのセルが期待より多い (少ない) かを調べる事後の分析に用いられる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kendall1938",
+      "citationKey": "kendall1938",
       "type": "article",
       "title": "A new measure of rank correlation",
       "authors": [
@@ -374,10 +438,14 @@
           "url": "https://doi.org/10.1093/biomet/30.1-2.81"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Kendall の順位相関係数 (τ) の原著論文。</p>\n<p>2 つの順位の組で、順序が一致するペアと不一致のペアの数の差から相関を測る。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "goodman1954",
+      "citationKey": "goodman1954",
       "type": "article",
       "title": "Measures of association for cross classifications",
       "authors": [
@@ -401,10 +469,14 @@
           "url": "https://doi.org/10.1080/01621459.1954.10501231"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>分割表の関連の指標を体系的に整理した論文。</p>\n<p>順序のある分割表の関連を測る Goodman-Kruskal のガンマ (γ) の出典。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "richardson2011",
+      "citationKey": "richardson2011",
       "type": "article",
       "title": "The analysis of 2 × 2 contingency tables—Yet again",
       "authors": [
@@ -427,10 +499,14 @@
           "url": "https://doi.org/10.1002/sim.4116"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Campbell (2007) の推奨を支持し、2×2 分割表では N-1 カイ二乗検定を用いるべきだと論じた短報。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "mcnemar1947",
+      "citationKey": "mcnemar1947",
       "type": "article",
       "title": "Note on the sampling error of the difference between correlated proportions or percentages",
       "authors": [
@@ -453,10 +529,14 @@
           "url": "https://doi.org/10.1007/BF02295996"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>マクネマー検定の原著論文。対応のある 2 値データにおける\n相関比率間の差の標本誤差について論じ、現在「マクネマー検定」\nと呼ばれる検定統計量 χ² = (b-c)² / (b+c) の基礎を提示した。</p>\n<p>論文自体は短い技術的ノートであり、統計量の提案が主目的。</p>\n<p>実際に広く使われるようになったのは後年のことで、\n現在では対応のある 2 値データ比較の標準手法として確立している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "connor1987",
+      "citationKey": "connor1987",
       "type": "article",
       "title": "Sample size for testing differences in proportions for the paired-sample design",
       "authors": [
@@ -479,10 +559,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/3567305/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>マクネマー検定 (対応のある 2 値データの比較) のサンプルサイズ・検出力の計算式を示した論文。\n不一致の割合 (b/N・c/N) から必要なペア数を求める。</p>\n<p>連続性補正なしのカイ二乗検定を前提とした正規近似の式で、本サイトの McNemar 検定のサンプルサイズ・検出力の計算はこの式による。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fagerland2013",
+      "citationKey": "fagerland2013",
       "type": "article",
       "title": "The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional",
       "authors": [
@@ -508,10 +592,14 @@
           "url": "https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-13-91"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>マクネマー検定の 4 手法 (漸近検定、連続性補正付き漸近検定、\n正確検定、mid-p 検定) を広範なシミュレーションで比較した\n決定的論文。BMC オープンアクセスで誰でも全文取得可能。</p>\n<p>主な知見は以下の通り。</p>\n<p>(1) Mid-p 検定が第一種過誤率・検出力のバランスで最も優れており、\nあらゆるサンプルサイズで推奨できる第一選択手法である。</p>\n<p>(2) 正確検定 (Exact test) は理論的に正確だが、離散性により\n過度に保守的になり検出力が著しく低い。b+c < 6 では\n必ず非有意 (p > 0.05) になるという致命的な欠陥がある。</p>\n<p>(3) 連続性補正付き漸近検定も過度に保守的であり推奨しない。</p>\n<p>(4) 大サンプル (b+c ≥ 30) では漸近検定も許容できる。</p>\n<p>R の mcnemar.test() は連続性補正あり (correct=TRUE) がデフォルトで\nあり、推奨されない手法が R の標準として使われているという問題を\n指摘する文脈でも引用される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fagerland2014",
+      "citationKey": "fagerland2014",
       "type": "article",
       "title": "Recommended tests and confidence intervals for paired binomial proportions",
       "authors": [
@@ -536,10 +624,14 @@
           "url": "https://doi.org/10.1002/sim.6148"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>対応のある二値比率に対する推定（区間推定）に関する論文。</p>\n<p>fagerland2013 が検定の比較であるのに対し、\n本論文は信頼区間の構成法を網羅的に比較している。</p>\n<p>効果量の区間推定を重視する現代の論文報告規準において、\nマクネマー検定の補完情報として参照価値が高い。</p>\n<p>著者 3 名は Lydersen et al. (2009) および fagerland2013 と同一。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fleiss2003",
+      "citationKey": "fleiss2003",
       "type": "book",
       "title": "Statistical Methods for Rates and Proportions",
       "authors": [
@@ -552,10 +644,14 @@
         "publisher": "Wiley",
         "edition": 3
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>率・比率の統計解析に関する包括的な教科書（第 3 版）。</p>\n<p>2×2 分割表・マクネマー検定・カッパ統計量・生存分析など\n医学・疫学で頻繁に用いられる手法を詳述。</p>\n<p>サンプルサイズ計算の章も充実しており、\n標準的な参考書として広く引用される。</p>\n<p>Fleiss は Kappa 統計量の普及にも貢献した著者として知られる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "austin2011",
+      "citationKey": "austin2011",
       "type": "article",
       "title": "Comparing paired vs non-paired statistical methods of analyses when making inferences about absolute risk reductions in propensity-score matched samples",
       "authors": [
@@ -578,10 +674,14 @@
           "url": "https://doi.org/10.1002/sim.4200"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>傾向スコアマッチング (PSM) 後の解析手法をシミュレーションで\n比較した論文。二値アウトカム（リスク差・絶対リスク減少）に\n限定した研究であり、1:1 マッチング後に対応のある手法\n(McNemar 検定) を使うことで、対応なしの手法より\n適切な第一種過誤率と信頼区間のカバー率が得られることを示した。</p>\n<p>PSM 後の解析において「対応あり」検定を選ぶ根拠として広く引用される。</p>\n<p>PSM の普及に伴い実証研究での引用が急増した重要論文の一つ。</p>\n<p>著者の Austin は PSM に関する方法論論文を多数発表しており、\nこの分野の第一人者として知られる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "austin2011caliper",
+      "citationKey": "austin2011caliper",
       "type": "article",
       "title": "Optimal caliper widths for propensity-score matching when estimating differences in means and differences in proportions in observational studies",
       "authors": [
@@ -604,10 +704,14 @@
           "url": "https://doi.org/10.1002/pst.433"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>傾向スコアマッチングの caliper (許容差) の幅をシミュレーションで比較した論文。\n傾向スコアのロジットについて、処理群と対照群の標準偏差をプールしたものの\n0.2 倍を caliper とすることを推奨した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "simon1985",
+      "citationKey": "simon1985",
       "type": "article",
       "title": "Randomized phase II clinical trials",
       "authors": [
@@ -632,10 +736,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/4075313/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>無作為化第 2 相試験における Selection Design の原著論文。</p>\n<p>複数の治療群から「最も有望な 1 つ」を第 3 相試験に進めるための\n試験デザインを提案し、そのために必要なサンプルサイズを\n正解確率 PCS (Probability of Correct Selection) で設計する\n枠組みを示した。PCS の目標値は試験ごとに設定するものとされており、\n後の実践では 0.80〜0.90 が多く用いられている。</p>\n<p>現代の第 2 相試験設計の理論的基礎を築いた論文。</p>\n<p>腫瘍学・臨床試験の文脈で現在も広く引用されており、\nアメリカ国立がん研究所 (NCI) のメンバーによる論文であることから\n信頼性・権威性が高い。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cohen1988",
+      "citationKey": "cohen1988",
       "type": "book",
       "title": "Statistical Power Analysis for the Behavioral Sciences",
       "authors": [
@@ -652,10 +760,14 @@
           "url": "https://www.utstat.toronto.edu/~brunner/oldclass/378f16/readings/CohenPower.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>統計的検出力解析の古典的教科書（第 2 版）。</p>\n<p>効果量の概念を体系化し、d (平均値差)・f (ANOVA)・\nw (カイ二乗)・r (相関) など多数の効果量指標と、\nそれぞれの「小・中・大」の解釈基準を提示した。</p>\n<p>\"Cohen's d\" という名称の命名元であり、効果量を\n統計報告の必須要素として普及させた。</p>\n<p>t 検定・F 検定・カイ二乗検定・相関分析などの\n検出力・サンプルサイズ計算の理論と計算表を網羅。</p>\n<p>発表から 30 年以上経過した現在も、効果量研究の出発点として\n引用が途絶えない古典的文献。</p>\n<p>ただし「中」効果量の基準 (d=0.5 等) は行動科学データから\n経験的に導出されており、医学・生物学分野では\n文脈に応じた解釈が必要であることに注意。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "nakagawa2007",
+      "citationKey": "nakagawa2007",
       "type": "article",
       "title": "Effect size, confidence interval and statistical significance: a practical guide for biologists",
       "authors": [
@@ -679,10 +791,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/17944619/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>効果量・信頼区間・統計的有意性の実践的な扱い方を\n生物学者向けに解説した影響力の大きい解説論文。</p>\n<p>p 値のみへの依存を批判し、効果量と信頼区間の報告を強く推奨した。</p>\n<p>統計的有意性と生物学的意義の違いを実例で示し、\n「有意でない = 効果なし」という誤解を指摘している。</p>\n<p>生物学・生態学分野での効果量普及に大きく貢献した論文であり、\n医学分野でも広く参照される。PMID: 17944619。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "sullivan2012",
+      "citationKey": "sullivan2012",
       "type": "article",
       "title": "Using effect size—or why the P value is not enough",
       "authors": [
@@ -710,10 +826,14 @@
           "url": "https://doi.org/10.4300/JGME-D-12-00156.1"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>p 値だけでなく効果量を使うべき理由を医学教育の文脈で解説した\n短い解説論文。統計的有意性 (p < 0.05) と臨床的意義は\n別物であることを実例とともに分かりやすく示している。</p>\n<p>大サンプルでは統計的に有意でも臨床的に無意味な差が\n検出されうること、逆に小サンプルでは臨床的に重要な差でも\n有意にならないことを強調している。</p>\n<p>PMC でオープンアクセスで公開されており入手容易。</p>\n<p>医学系の読者・査読者に説明する際に引用しやすい論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "mizumoto2008",
+      "citationKey": "mizumoto2008",
       "type": "article",
       "title": "研究論文における効果量の報告のために―基礎的概念と注意点―",
       "authors": [
@@ -732,10 +852,14 @@
           "url": "http://www.mizumot.com/files/EffectSize_KELES31.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>日本語で書かれた効果量の解説論文。</p>\n<p>Cohen の各種効果量 (d・η²・ω²・r 等) の基本的な概念と\n計算方法、解釈の注意点を日本語で丁寧に解説している。</p>\n<p>英語文献に不慣れな読者が効果量の概念を理解するための\n入門論文として適している。</p>\n<p>外国語教育研究の文脈で書かれているが、内容は統計手法の\n一般的な解説であり他分野でも参照価値がある。</p>\n<p>PDF はオープンアクセスで公開されている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "apa2020",
+      "citationKey": "apa2020",
       "type": "book",
       "title": "Publication Manual of the American Psychological Association",
       "authors": [
@@ -755,10 +879,14 @@
           "url": "https://doi.org/10.1037/0000165-000"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>APA が定める論文執筆・投稿の標準ガイドライン（第 7 版）。</p>\n<p>効果量の報告義務、信頼区間の記載、p 値の表記方法など\n現代の論文報告規準を規定している。</p>\n<p>心理学・教育学・社会科学分野では APA スタイルが\nデファクトスタンダードであり、他分野でも参照される。</p>\n<p>第 7 版 (2020) では \"p = .001\" のようなゼロなし表記や\n\"they\" の包括的使用など多数の改訂が行われた。</p>\n<p>効果量報告の根拠として引用する際は\n具体的なセクション番号 (例: §7.36) を指定するとよい。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "jpa_manual",
+      "citationKey": "jpa_manual",
       "type": "webpage",
       "title": "執筆・投稿の手びき",
       "authors": [
@@ -771,10 +899,14 @@
           "url": "https://psych.or.jp/manual/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>日本心理学会が定める論文執筆・投稿の規準。</p>\n<p>APA スタイルを基本としつつ、日本語論文固有の\n表記ルール (全角・半角の使い分け等) を規定している。</p>\n<p>日本語論文を心理学系雑誌に投稿する際の\n主要な参照先として引用される。</p>\n<p>APA 第 7 版に対応した最新版が公開されている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "icmje",
+      "citationKey": "icmje",
       "type": "webpage",
       "title": "Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals",
       "authors": [
@@ -787,10 +919,14 @@
           "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>医学雑誌への投稿に関する国際統一基準\n(いわゆる「バンクーバースタイル」) を定めた組織の勧告。</p>\n<p>NEJM・JAMA・Lancet・BMJ など主要医学誌が採択している。</p>\n<p>統計報告の章では、効果量・信頼区間の記載、\n有意水準の明示、多重比較の扱いなどを規定している。</p>\n<p>「なぜ信頼区間と効果量を報告すべきか」の根拠として\n査読対応・倫理審査対応の文脈で引用できる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kaplan1958",
+      "citationKey": "kaplan1958",
       "type": "article",
       "title": "Nonparametric Estimation from Incomplete Observations",
       "authors": [
@@ -814,10 +950,14 @@
           "url": "https://www.jstor.org/stable/2281868"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Kaplan-Meier 生存曲線の原著論文。打ち切りを含む生存データから\nノンパラメトリックに生存関数を推定する積極限推定量 (product-limit estimator)\nを提案した。生存分析の最も基本的な手法として現在も広く使用されており、\n医学・統計学全体を通じて最も多く引用される論文のひとつとされる。</p>\n<p>「Kaplan-Meier 曲線」の命名元。</p>\n<p>データが少なくても、打ち切りが多くても適用できる点が\n臨床研究への普及を促した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cox1972",
+      "citationKey": "cox1972",
       "type": "article",
       "title": "Regression Models and Life-Tables",
       "authors": [
@@ -836,10 +976,20 @@
           "url": "https://www.jstor.org/stable/2985181"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Cox 比例ハザード回帰モデルの原著論文。</p>\n<p>生存時間に対する共変量の影響をハザード比として推定する\n半パラメトリックモデルを提案した。</p>\n<p>ベースラインハザードを推定せずに回帰係数を推定できる\n「部分尤度 (partial likelihood)」という革新的な考え方を導入している。</p>\n<p>ランダム化されていない観察研究において交絡を調整しながら\n生存時間を解析する標準手法として確立しており、\n医学研究で極めて広く使用されている。</p>\n<p>Cox は生存分析以外にも多大な貢献をした統計学者として知られ、\nこの論文は統計学の歴史上最も影響力の大きい論文のひとつとされる。</p>",
+      "apiFunctions": [
+        "coxph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxph.ts"
+      ]
     },
     {
       "id": "klein2007",
+      "citationKey": "klein2007",
       "type": "article",
       "title": "Analyzing survival curves at a fixed point in time",
       "authors": [
@@ -865,10 +1015,14 @@
           "url": "https://doi.org/10.1002/sim.2864"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>生存曲線を固定時点で群間比較する検定法の原著論文。</p>\n<p>Kaplan-Meier 推定値などを「特定の時点」で比較する pointwise な検定\n(2 群の差の検定・3 群以上のカイ二乗検定) を定式化した。\n各時点の推定値とその分散に基づき、曲線全体ではなく臨床的に意味のある\n固定時点 (例: 1 年・3 年) で群間差を評価できる。</p>\n<p>currentSurvival パッケージの現在寛解生存 (CLFS)・現在累積発生率 (CCI)\nの群間比較 (pvals) がこの手法を実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fine1999",
+      "citationKey": "fine1999",
       "type": "article",
       "title": "A Proportional Hazards Model for the Subdistribution of a Competing Risk",
       "authors": [
@@ -892,10 +1046,14 @@
           "url": "https://doi.org/10.1080/01621459.1999.10474144"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>競合リスク解析における Fine-Gray モデルの原著論文。</p>\n<p>競合リスクが存在する場合、通常の Cox 回帰は各イベントの\n原因別ハザード (cause-specific hazard) を推定するが、\nこれは累積発生率 (CIF: Cumulative Incidence Function) と\n単純な対応をしないという問題がある。</p>\n<p>Fine & Gray は累積発生率の部分分布ハザード (subdistribution hazard)\nに対して比例ハザードモデルを定式化し、共変量が\n実際の累積発生率に与える効果を直接推定できるようにした。</p>\n<p>R の cmprsk パッケージの crr() 関数がこのモデルを実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "gray1988",
+      "citationKey": "gray1988",
       "type": "article",
       "title": "A Class of K-Sample Tests for Comparing the Cumulative Incidence of a Competing Risk",
       "authors": [
@@ -918,10 +1076,14 @@
           "url": "https://doi.org/10.1214/aos/1176350951"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>競合リスクにおける Gray 検定の原著論文。</p>\n<p>複数群間で特定のイベントの累積発生率 (CIF) を比較するための\nノンパラメトリック検定を提案した。</p>\n<p>通常の log-rank 検定が原因別ハザードを比較するのに対し、\nGray 検定は累積発生率そのものを比較する点が異なる。</p>\n<p>競合リスクが存在する場合、原因別ハザードが等しくても\nCIF が異なる (または逆に CIF が等しくても\n原因別ハザードが異なる) ことがあり、\n研究目的に応じて適切な検定を選択する必要がある。</p>\n<p>R の cmprsk パッケージの cuminc() 関数がこの検定を実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "blanche2013",
+      "citationKey": "blanche2013",
       "type": "article",
       "title": "Estimating and comparing time-dependent areas under receiver operating characteristic curves for censored event times with competing risks",
       "authors": [
@@ -948,10 +1110,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/24027076/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>打ち切りと競合リスクがある生存時間データに対する\n時変 AUC (time-dependent ROC/AUC) の推定・比較手法を提案した論文。</p>\n<p>バイオマーカーや予測モデルの識別能力を特定の時点で評価する場合、\n通常の ROC 解析ではなく時変 ROC が必要となる。</p>\n<p>本論文では逆確率重み付け (IPW) を用いた推定量を定式化し、\n信頼区間の構成と群間比較のための検定統計量を提案している。</p>\n<p>R の timeROC パッケージがこの手法を実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "liang1986",
+      "citationKey": "liang1986",
       "type": "article",
       "title": "Longitudinal Data Analysis Using Generalized Linear Models",
       "authors": [
@@ -975,10 +1141,14 @@
           "url": "https://doi.org/10.1093/biomet/73.1.13"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一般化推定方程式 (GEE: Generalized Estimating Equations) の原著論文。</p>\n<p>繰り返し測定や縦断データに対して、個体内相関を\n「作業相関行列 (working correlation matrix)」として\n指定しながら周辺モデル (marginal model) の回帰係数を\n頑健に推定する手法を提案した。</p>\n<p>GEE は「対象集団全体における平均的な効果」(population-averaged effect)\nを推定する手法であり、個体ごとの効果を推定する\n混合モデル (subject-specific effect) とは解釈が異なる。</p>\n<p>作業相関行列が誤指定されていても、サンプルサイズが大きければ\n頑健標準誤差 (サンドイッチ推定量) により正確な推論が可能な点が\n実用上の強みである。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "bates2015",
+      "citationKey": "bates2015",
       "type": "article",
       "title": "Fitting Linear Mixed-Effects Models Using lme4",
       "authors": [
@@ -1004,10 +1174,14 @@
           "url": "https://www.jstatsoft.org/article/view/v067i01"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の lme4 パッケージの設計・実装を詳述した論文であり、\n線形混合効果モデル (LMM) および一般化線形混合効果モデル (GLMM)\nを R で実装する際の標準的な引用文献。</p>\n<p>lme4 は繰り返し測定・クラスター化データ・階層データに対する\n混合モデルの推定に広く使われており、現在最も引用される\n統計 R パッケージのひとつ。</p>\n<p>制限付き最大尤度法 (REML) による推定、\nランダム効果の共分散構造の柔軟な指定、\n大規模データへのスパース行列演算による効率化など\n実装上の重要な技術的決定を説明している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "hojsgaard2006",
+      "citationKey": "hojsgaard2006",
       "type": "article",
       "title": "The R Package geepack for Generalized Estimating Equations",
       "authors": [
@@ -1032,10 +1206,14 @@
           "url": "https://www.jstatsoft.org/article/view/v015i02"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の geepack パッケージの設計・実装を解説した論文。</p>\n<p>一般化推定方程式 (GEE) を R で実行する際の標準的な引用文献。</p>\n<p>独立・交換可能・AR(1)・非構造化など\n主要な作業相関構造に対応しており、\n二値・連続・カウントデータに適用可能。</p>\n<p>Liang & Zeger (1986) の GEE 理論を R で実装したパッケージとして\ngee・geepack・geeM など複数が存在するが、\ngeepack は柔軟なモデル指定と頑健標準誤差の出力で広く使われている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "muthen1994",
+      "citationKey": "muthen1994",
       "type": "article",
       "title": "Multilevel Covariance Structure Analysis",
       "authors": [
@@ -1052,10 +1230,14 @@
         "DOI": "10.1177/0049124194022003006"
       },
       "canonicalDOI": "https://doi.org/10.1177/0049124194022003006",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>共分散行列を個人内と集団間に分解し、それぞれに構造方程式モデルを当てはめるマルチレベル共分散構造分析を体系化した論文。個人内のプールした共分散行列と集団平均の共分散行列を用いる推定法 (MUML) を示した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "preacher2010",
+      "citationKey": "preacher2010",
       "type": "article",
       "title": "A general multilevel SEM framework for assessing multilevel mediation",
       "authors": [
@@ -1074,10 +1256,14 @@
         "DOI": "10.1037/a0020141"
       },
       "canonicalDOI": "https://doi.org/10.1037/a0020141",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>マルチレベル SEM で変数を個人内成分と集団間成分に分けて扱う枠組みを示し、集団平均中心化した回帰では個人内と集団間の効果が混ざる問題を解説した論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "shojima2022_book",
+      "citationKey": "shojima2022_book",
       "type": "book",
       "title": "Test Data Engineering: Latent Rank Analysis, Biclustering, and Bayesian Network",
       "authors": [
@@ -1091,10 +1277,14 @@
         "DOI": "10.1007/978-981-16-9986-3"
       },
       "canonicalDOI": "https://doi.org/10.1007/978-981-16-9986-3",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>潜在ランク理論の提唱者によるテストデータ分析の教科書。潜在ランク分析のモデル・推定法 (SOM・GTM)・テスト参照プロファイルや項目参照プロファイルの指標・適合度を体系的に解説している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kosugi2026",
+      "citationKey": "kosugi2026",
       "type": "article",
       "title": "exametrika: Test Data Engineering with R",
       "authors": [
@@ -1112,10 +1302,14 @@
         "DOI": "10.32614/RJ-2026-023"
       },
       "canonicalDOI": "https://doi.org/10.32614/RJ-2026-023",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>潜在ランク分析などのテストデータ分析を R で行う exametrika パッケージを解説した論文。本アプリの計算に使用している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "rosseel2012",
+      "citationKey": "rosseel2012",
       "type": "article",
       "title": "lavaan: An R Package for Structural Equation Modeling",
       "authors": [
@@ -1138,10 +1332,14 @@
           "url": "https://www.jstatsoft.org/article/view/v048i02"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の lavaan パッケージの設計・実装を解説した論文であり、\n構造方程式モデリング (SEM) および確認的因子分析 (CFA) を\nR で実施する際の標準的な引用文献。</p>\n<p>lavaan は Mplus・LISREL・EQS などの商用 SEM ソフトウェアの\nR 上でのオープンソース代替として設計されており、\nモデル指定のための直感的な構文を提供している。</p>\n<p>最大尤度法 (ML)・加重最小二乗法 (WLS)・対角加重最小二乗法 (DWLS) など\n多数の推定法、CFI・TLI・RMSEA・SRMR などの適合度指標、\n修正指標 (modification indices) の出力に対応している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "tibshirani1996",
+      "citationKey": "tibshirani1996",
       "type": "article",
       "title": "Regression Shrinkage and Selection via the Lasso",
       "authors": [
@@ -1164,10 +1362,14 @@
           "url": "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>LASSO (Least Absolute Shrinkage and Selection Operator) の原著論文。</p>\n<p>L1 正則化を用いて回帰係数を縮小し、一部の係数を正確にゼロに\n押しつぶすことで変数選択と推定を同時に行う手法を提案した。</p>\n<p>Ridge 回帰 (L2 正則化) が係数を縮小するがゼロにはしないのに対し、\nLASSO はスパースな解を生成でき、予測変数が多い状況での\nモデルの解釈可能性を向上させる。</p>\n<p>発表後に医学・バイオインフォマティクス・経済学など\n広い分野で応用され、現代の統計的機械学習の基礎を築いた\n最も影響力のある統計論文のひとつ。</p>\n<p>Elastic Net (LASSO と Ridge のハイブリッド) は\nZou & Hastie (2005) によって拡張されている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "friedman2010",
+      "citationKey": "friedman2010",
       "type": "article",
       "title": "Regularization Paths for Generalized Linear Models via Coordinate Descent",
       "authors": [
@@ -1192,10 +1394,14 @@
           "url": "https://www.jstatsoft.org/article/view/v033i01"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の glmnet パッケージの原論文であり、正則化回帰を実行する際の\n標準的な引用文献。座標降下法 (coordinate descent) による\n高速な LASSO/Ridge/Elastic Net の正則化パス計算アルゴリズムを提案した。</p>\n<p>線形回帰・ロジスティック回帰・ポアソン回帰など\nGLM ファミリー全般に適用可能なアルゴリズムを一般化しており、\n10 万変数を超える高次元データでも実用的な速度で動作する。</p>\n<p>クロスバリデーションによる正則化パラメータ選択 (cv.glmnet) や\n標準化処理なども実装されており、現在最も広く使われている\n正則化回帰の R 実装となっている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "linzer2011",
+      "citationKey": "linzer2011",
       "type": "article",
       "title": "poLCA: An R Package for Polytomous Variable Latent Class Analysis",
       "authors": [
@@ -1219,10 +1425,14 @@
           "url": "https://www.jstatsoft.org/article/view/v042i10"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の poLCA パッケージの設計・実装を解説した論文であり、\n潜在クラス分析 (LCA) を R で実施する際の標準的な引用文献。</p>\n<p>LCA はカテゴリカル変数の背後にある潜在的なサブグループ (クラス) を\n発見するための統計モデルであり、観測された変数が\n潜在クラスに条件付けて独立であるという「局所独立」の仮定に基づく。</p>\n<p>EM アルゴリズムによるパラメータ推定、BIC による最適クラス数選択、\n多項ロジットモデルとの結合、事後確率に基づくクラス割り当てなどを\n実装している。医学・疫学における患者サブグループ特定、\n社会科学における態度・行動パターンの分類などに応用される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "scrucca2016",
+      "citationKey": "scrucca2016",
       "type": "article",
       "title": "mclust 5: Clustering, Classification and Density Estimation Using Gaussian Finite Mixture Models",
       "authors": [
@@ -1248,10 +1458,14 @@
           "url": "https://journal.r-project.org/archive/2016/RJ-2016-021/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の mclust パッケージのバージョン 5 の機能・実装を解説した論文。</p>\n<p>ガウス混合モデル (GMM: Gaussian Finite Mixture Model) に基づく\nクラスタリング・分類・密度推定を実施する際の標準的な引用文献。</p>\n<p>BIC (Bayesian Information Criterion) によるモデル選択で\nクラスタ数と共分散構造 (球形・対角・楕円など 14 種) を同時に決定できる。</p>\n<p>EM アルゴリズムによる最尤推定、不確実性の可視化、\n密度推定、判別分析機能なども含む。</p>\n<p>GMM は K-means と異なり楕円形のクラスタに対応でき、\n確率的なクラスタ割り当てにより「周辺的なデータ点」を扱える点が強み。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "vanbuuren2011",
+      "citationKey": "vanbuuren2011",
       "type": "article",
       "title": "mice: Multivariate Imputation by Chained Equations in R",
       "authors": [
@@ -1275,10 +1489,14 @@
           "url": "https://www.jstatsoft.org/article/view/v045i03"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の mice パッケージの設計・実装を解説した論文であり、\n多重代入法 (Multiple Imputation: MI) を R で実施する際の\n標準的な引用文献。</p>\n<p>MICE (Multivariate Imputation by Chained Equations) は\n完全条件付き特定化 (FCS: Fully Conditional Specification) とも呼ばれ、\n各変数を他の変数で回帰することで反復的に欠損値を補完する手法。</p>\n<p>連続変数・二値変数・カテゴリ変数・カウント変数など\n異なるデータ型に応じた補完モデルを変数ごとに指定できる柔軟性が\n最大の特長。Rubin の規則に基づく多重補完後の統合推定 (pool) も実装されている。</p>\n<p>単一補完 (mean/median 補完) や完全ケース分析 (listwise deletion) と異なり、\n欠損が完全にランダムでない (MAR) 場合でも妥当な推論が可能。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "rucker2012",
+      "citationKey": "rucker2012",
       "type": "article",
       "title": "Network Meta-Analysis, Electrical Networks and Graph Theory",
       "authors": [
@@ -1301,10 +1519,14 @@
           "url": "https://doi.org/10.1002/jrsm.1058"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ネットワークメタ解析 (NMA: Network Meta-Analysis) を\n電気回路・グラフ理論の枠組みで定式化した論文。</p>\n<p>直接比較と間接比較を統合して各治療法の効果を推定する\n一貫性モデルを「電気回路のキルヒホッフ則」に対応させることで\n分かりやすく可視化した。NMA の数学的構造を明快に整理した論文として\n広く引用されており、R の netmeta パッケージの理論的基盤となっている。</p>\n<p>また、一貫性 (consistency) と非一貫性 (inconsistency) の検定手法についても\n議論している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "balduzzi2023",
+      "citationKey": "balduzzi2023",
       "type": "article",
       "title": "netmeta: An R Package for Network Meta-Analysis Using Frequentist Methods",
       "authors": [
@@ -1333,10 +1555,14 @@
           "url": "https://www.jstatsoft.org/article/view/v106i02"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の netmeta パッケージの設計・実装を解説した論文であり、\n頻度論的ネットワークメタ解析を R で実施する際の標準的な引用文献。</p>\n<p>直接比較・間接比較・混合比較を統合した NMA の固定効果・\nランダム効果モデル、一貫性検定 (Rücker の分解法・Q-based 検定)、\nネットワーク図・フォレストプロット・ランキング (SUCRA/P-score) の\n可視化機能を提供する。Bayesian NMA と比較して、\n事前分布の設定が不要で計算が速い頻度論的アプローチを採用している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "robins2000",
+      "citationKey": "robins2000",
       "type": "article",
       "title": "Marginal Structural Models and Causal Inference in Epidemiology",
       "authors": [
@@ -1361,10 +1587,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/10955408/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>周辺構造モデル (MSM: Marginal Structural Model) と\nIPTW (Inverse Probability of Treatment Weighting) を用いた\n因果推論の理論的枠組みを提示した論文。</p>\n<p>観察研究において時変交絡 (time-varying confounding) が\n存在する場合、通常の多変量解析では適切に交絡を調整できない問題に対し、\n治療確率の逆数を重みとして使用することで\n「仮想的なランダム化」を実現する手法を提案した。</p>\n<p>IPTW の理論的基礎として広く引用されており、\n時点が1つの横断的な設定でも応用されている。</p>\n<p>著者の Robins は因果推論理論の第一人者として知られる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "austin2015",
+      "citationKey": "austin2015",
       "type": "article",
       "title": "Moving towards best practice when using inverse probability of treatment weighting (IPTW) using the propensity score to estimate causal treatment effects in observational studies",
       "authors": [
@@ -1388,10 +1618,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26238958/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>傾向スコアを用いた IPTW のベストプラクティスをまとめた実践的な論文。</p>\n<p>安定化重み (stabilized weights) の使用・重みの極端値のトリミング・\n共変量バランスの評価 (SMD の使用) など、\nIPTW を適切に適用するための具体的な推奨事項を提示している。</p>\n<p>特に重みの極端値がもたらす推定の不安定性と、その対策としての\n安定化重みやトリミングの効果をシミュレーションで示した。</p>\n<p>austin2011 (PSM 後の解析に関する論文) と同じ著者 Austin による論文であり、\n傾向スコア手法のベストプラクティス文献として対で引用されることが多い。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "robin2011",
+      "citationKey": "robin2011",
       "type": "article",
       "title": "pROC: an open-source package for R and S+ to analyze and compare ROC curves",
       "authors": [
@@ -1421,10 +1655,14 @@
           "url": "https://doi.org/10.1186/1471-2105-12-77"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の pROC パッケージの設計・実装を解説した論文であり、\nROC 曲線の解析・比較を行う際の標準的な引用文献。</p>\n<p>AUC の推定・信頼区間の計算・2つの ROC 曲線の統計的比較など、\n診断精度研究で必要な一連の解析を提供する。</p>\n<p>DeLong 法・bootstrap 法・Venkatraman 法など\n複数の AUC 比較検定に対応しており、\n部分 AUC の計算や最適カットオフ点の選択機能も実装している。</p>\n<p>BMC オープンアクセス誌での公開のため全文が無料で入手可能。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "balduzzi2019",
+      "citationKey": "balduzzi2019",
       "type": "article",
       "title": "How to perform a meta-analysis with R: a practical tutorial",
       "authors": [
@@ -1451,10 +1689,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/31563865/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の meta パッケージを使ったメタ解析の実践的チュートリアル論文であり、\nmeta パッケージを用いてメタ解析を実施する際の標準的な引用文献。</p>\n<p>固定効果モデル・ランダム効果モデル (DerSimonian-Laird 法・\nHartung-Knapp 補正など)・異質性の評価 (I²・τ²)・\n出版バイアスの検定 (Egger 検定・Begg 検定)・\nフォレストプロット・ファネルプロットの作成までを\n段階的に解説している。</p>\n<p>Evidence-Based Mental Health 誌掲載であり、\n臨床研究者が実際の論文執筆で参照しやすい実践志向の論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "zeileis2020",
+      "citationKey": "zeileis2020",
       "type": "article",
       "title": "Various Versatile Variances: An Object-Oriented Implementation of Clustered Covariances in R",
       "authors": [
@@ -1479,10 +1721,14 @@
           "url": "https://www.jstatsoft.org/article/view/v095i01"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の sandwich パッケージのクラスタロバスト共分散行列推定量の\n実装を解説した論文であり、差分の差分法 (DiD) などの\nパネルデータ・クラスター化データの解析において\nクラスタロバスト標準誤差を使用する際の引用文献。</p>\n<p>クラスター構造・空間相関・時系列相関を考慮した\n共分散推定量 (HC・HAC・CL 系列) を統一的な\nオブジェクト指向フレームワークで実装している。</p>\n<p>DiD 推定では OLS の標準誤差がクラスター内相関を無視するため\n過小推定になる問題があり、クラスタロバスト標準誤差の使用が\n標準的なベストプラクティスとなっている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "nenadic2007",
+      "citationKey": "nenadic2007",
       "type": "article",
       "title": "Correspondence Analysis in R, with Two- and Three-Dimensional Graphics: The ca Package",
       "authors": [
@@ -1506,10 +1752,14 @@
           "url": "https://www.jstatsoft.org/article/view/v020i03"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の ca パッケージの設計・実装を解説した論文であり、\n対応分析 (CA: Correspondence Analysis) を R で実施する際の\n標準的な引用文献。</p>\n<p>単純対応分析 (Simple CA) と多重対応分析 (Multiple CA) の両方に対応し、\n2次元・3次元のバイプロット (biplot) を描画できる。</p>\n<p>Greenacre はコレスポンデンス分析の普及に大きく貢献した\n統計学者として知られており、本パッケージは\n同著者の教科書 \"Correspondence Analysis in Practice\" の\nR 実装として開発された。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "le2008",
+      "citationKey": "le2008",
       "type": "article",
       "title": "FactoMineR: A Package for Multivariate Analysis",
       "authors": [
@@ -1534,10 +1784,14 @@
           "url": "https://www.jstatsoft.org/article/view/v025i01"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の FactoMineR パッケージの設計・実装を解説した論文であり、\n多重対応分析 (MCA: Multiple Correspondence Analysis) を含む\n多変量解析を R で実施する際の標準的な引用文献。</p>\n<p>主成分分析 (PCA)・対応分析 (CA)・多重対応分析 (MCA)・\n因子分析 (FA) など、探索的多変量解析の主要手法を統一的に扱える。</p>\n<p>特に MCA はカテゴリカル変数が多い医学・社会科学データの\n次元削減・可視化に有用であり、可視化拡張パッケージ factoextra\n(Kassambara 作; FactoMineR とは独立した別パッケージ) と\n組み合わせて広く使われている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "therneau2000_book",
+      "citationKey": "therneau2000_book",
       "type": "book",
       "title": "Modeling Survival Data: Extending the Cox Model",
       "authors": [
@@ -1548,10 +1802,20 @@
       "publication": {
         "publisher": "Springer"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>R の survival パッケージの設計思想と統計的背景を詳述した書籍。</p>\n<p>survival パッケージを使用した解析を論文に報告する際の\n標準的な引用文献として CRAN が推奨している。</p>\n<p>Cox 比例ハザード回帰の拡張として、\n時変共変量・層別化モデル・条件付きロジスティック回帰 (clogit)・\nフレイルティモデルなどを理論・実装両面から解説している。</p>\n<p>傾向スコアマッチング後の条件付きロジスティック回帰や\n層別化比例ハザード回帰など、マッチドデータの生存解析にも対応する内容を含む。</p>",
+      "apiFunctions": [
+        "coxme"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/coxme.ts"
+      ]
     },
     {
       "id": "wilcoxon1945",
+      "citationKey": "wilcoxon1945",
       "type": "article",
       "title": "Individual Comparisons by Ranking Methods",
       "authors": [
@@ -1574,10 +1838,14 @@
           "url": "https://www.jstor.org/stable/3001968"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Wilcoxon 符号順位検定および Wilcoxon 順位和検定の原著論文。</p>\n<p>対応のある2標本の比較 (符号順位検定) と\n独立な2標本の比較 (順位和検定) の両手法を提案した。</p>\n<p>正規性を仮定せずに中央値の差を検定できるノンパラメトリック手法として\n広く使われており、Mann-Whitney の U 検定と数学的に等価である。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "mann1947",
+      "citationKey": "mann1947",
       "type": "article",
       "title": "On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other",
       "authors": [
@@ -1601,10 +1869,14 @@
           "url": "https://doi.org/10.1214/aoms/1177730491"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Mann-Whitney U 検定の原著論文。</p>\n<p>独立した2標本の観測値の間で、一方が他方より確率的に大きいかどうかを\n検定する手法を提案した。Wilcoxon 順位和検定と数学的に等価であり、\n対応のない2群比較のノンパラメトリック検定として広く使われている。</p>\n<p>正規性の仮定が成り立たない場合や外れ値が多い場合に\nt 検定の代替として用いられる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kruskal1952",
+      "citationKey": "kruskal1952",
       "type": "article",
       "title": "Use of Ranks in One-Criterion Variance Analysis",
       "authors": [
@@ -1628,10 +1900,14 @@
           "url": "https://doi.org/10.1080/01621459.1952.10483441"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Kruskal-Wallis 検定の原著論文。</p>\n<p>3群以上の独立標本を順位に基づいて比較するノンパラメトリック手法を提案した。</p>\n<p>一元配置分散分析 (one-way ANOVA) のノンパラメトリック版であり、\n各群が正規分布に従わない場合や外れ値が多い場合に\nANOVA の代替として使用される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "friedman1937",
+      "citationKey": "friedman1937",
       "type": "article",
       "title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance",
       "authors": [
@@ -1654,10 +1930,14 @@
           "url": "https://doi.org/10.1080/01621459.1937.10503522"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Friedman 検定の原著論文。</p>\n<p>対応のある k 群 (反復測定・ブロックデザイン) を順位に基づいて比較する\nノンパラメトリック手法を提案した。</p>\n<p>反復測定 ANOVA のノンパラメトリック版であり、\n正規性の仮定が成り立たない場合に使用される。</p>\n<p>著者の Milton Friedman は後にノーベル経済学賞を受賞した経済学者であり、\n統計学者としても重要な業績を残した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "pearson1895",
+      "citationKey": "pearson1895",
       "type": "article",
       "title": "Notes on Regression and Inheritance in the Case of Two Parents",
       "authors": [
@@ -1679,10 +1959,14 @@
           "url": "https://doi.org/10.1098/rspl.1895.0041"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Pearson 積率相関係数 (r) の概念を定式化した論文。</p>\n<p>Francis Galton が導入した相関の概念を発展させ、\n2変数の線形関係の強さと方向を -1 から 1 の値で表す\n相関係数の定義を与えた。</p>\n<p>統計学において最も基本的かつ広く使用される指標のひとつであり、\nPearson はその後も χ² 検定など多くの統計手法を確立した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "pearson1900",
+      "citationKey": "pearson1900",
       "type": "article",
       "title": "On the Criterion that a Given System of Deviations from the Probable in the Case of a Correlated System of Variables Is Such that It Can Be Reasonably Supposed to Have Arisen from Random Sampling",
       "authors": [
@@ -1705,10 +1989,14 @@
           "url": "https://doi.org/10.1080/14786440009463897"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Pearson の χ² 適合度検定の原著論文。</p>\n<p>観測度数と期待度数の差を χ² 統計量として定式化し、\n適合度検定・独立性検定の理論的基礎を与えた。</p>\n<p>統計的検定の黎明期における最も基礎的な論文のひとつであり、\nχ² 分布の利用を統計学に導入した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "spearman1904",
+      "citationKey": "spearman1904",
       "type": "article",
       "title": "The Proof and Measurement of Association between Two Things",
       "authors": [
@@ -1731,10 +2019,14 @@
           "url": "https://www.jstor.org/stable/1412159"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Spearman の順位相関係数 (ρ) の原著論文。</p>\n<p>2変数をそれぞれ順位に変換してから Pearson 相関係数を計算する\nノンパラメトリックな相関指標を提案した。</p>\n<p>正規性を仮定しない相関の指標として広く使われており、\n単調な非線形関係も捉えることができる。</p>\n<p>著者の Charles Spearman は心理学者であり、\n知能の一般因子 (g 因子) の提唱者としても知られる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "shapiro1965",
+      "citationKey": "shapiro1965",
       "type": "article",
       "title": "An Analysis of Variance Test for Normality (Complete Samples)",
       "authors": [
@@ -1758,10 +2050,14 @@
           "url": "https://doi.org/10.1093/biomet/52.3-4.591"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Shapiro-Wilk 検定の原著論文。</p>\n<p>データが正規分布に従うかどうかを検定する手法を提案した。</p>\n<p>順序統計量の期待値を利用した W 統計量を構成し、\n小～中程度のサンプルサイズにおいて\n最も検出力の高い正規性検定のひとつとして広く使用されている。</p>\n<p>R の shapiro.test() 関数がこの検定を実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "royston1995",
+      "citationKey": "royston1995",
       "type": "article",
       "title": "Remark AS R94: A remark on Algorithm AS 181: The W-test for normality",
       "authors": [
@@ -1784,10 +2080,14 @@
           "url": "https://doi.org/10.2307/2986146"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Shapiro-Wilk 検定を大標本 (n ≤ 5000) に対応させるアルゴリズム改良 (Algorithm AS R94)。</p>\n<p>R の shapiro.test() は本論文の実装を採用しており、原論文 (Shapiro & Wilk 1965) の n ≤ 50 制約を超えて大標本にも適用可能。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "levene1960",
+      "citationKey": "levene1960",
       "type": "book_chapter",
       "title": "Robust Tests for Equality of Variances",
       "authors": [
@@ -1798,10 +2098,14 @@
         "publisher": "Stanford University Press",
         "pages": "278-292"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Levene 検定の原著論文 (書籍章)。</p>\n<p>複数群の分散が等しいかどうかを検定する等分散性検定を提案した。</p>\n<p>F 検定のような検定と比べて正規性からの乖離に対して頑健であり、\n分散分析 (ANOVA) の前提条件の確認として広く使われている。</p>\n<p>R の car パッケージの leveneTest() 関数がこの検定を実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "bartlett1937",
+      "citationKey": "bartlett1937",
       "type": "article",
       "title": "Properties of Sufficiency and Statistical Tests",
       "authors": [
@@ -1823,10 +2127,14 @@
           "url": "https://doi.org/10.1098/rspa.1937.0109"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Bartlett 検定の原著論文。</p>\n<p>複数群の分散の均一性 (等分散性) を検定する手法を提案した。</p>\n<p>Levene 検定と同じく等分散性の確認に使われるが、\nBartlett 検定はデータが正規分布に従うことを前提としており、\n正規性が満たされない場合は Levene 検定より信頼性が低下する。</p>\n<p>R の bartlett.test() 関数がこの検定を実装している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "anderson1954",
+      "citationKey": "anderson1954",
       "type": "article",
       "title": "A Test of Goodness of Fit",
       "authors": [
@@ -1850,10 +2158,14 @@
           "url": "https://doi.org/10.1080/01621459.1954.10501232"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Anderson-Darling 検定の原著論文。</p>\n<p>観測データが特定の分布 (正規分布など) に従うかどうかを\n検定する適合度検定を提案した。</p>\n<p>Kolmogorov-Smirnov 検定と比べて分布の裾部分に対する感度が高く、\n正規性検定において Shapiro-Wilk 検定と並んで使用される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "tukey1949",
+      "citationKey": "tukey1949",
       "type": "article",
       "title": "Comparing Individual Means in the Analysis of Variance",
       "authors": [
@@ -1876,10 +2188,21 @@
           "url": "https://www.jstor.org/stable/3001913"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Tukey の HSD (Honestly Significant Difference) 検定の原著論文。</p>\n<p>分散分析後の多重比較において、全ペア間の比較を行いながら\n第1種の過誤を指定した水準以下に制御する手法を提案した。</p>\n<p>スチューデント化範囲分布を用いた棄却域の構成により、\n全比較の同時信頼区間を与える。</p>\n<p>事後多重比較の標準的手法として現在も広く使用されている。</p>",
+      "apiFunctions": [
+        "TukeyHSD",
+        "tukeyTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "dunnett1955",
+      "citationKey": "dunnett1955",
       "type": "article",
       "title": "A Multiple Comparison Procedure for Comparing Several Treatments with a Control",
       "authors": [
@@ -1906,10 +2229,22 @@
           "url": "https://doi.org/10.2307/2281208"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Dunnett 検定の原著論文。書誌データベースで確認できる DOI 表記が複数あるため、出版社の DOI と JSTOR の識別子を両方保持した。</p>\n<p>src/htest/multipleComparisons.ts と src/htest/dunnett.ts の Dunnett 法の根拠。</p>\n<p>複数の処理群とひとつの対照群を比較する多重比較手法を提案した。</p>\n<p>全ペア間の比較ではなく「各処理群 vs 対照群」という\nk-1 通りの比較のみを行うため、\nTukey 法と比べて各比較の検出力が高い。</p>\n<p>臨床試験における複数用量対プラセボ比較などに適している。</p>",
+      "apiFunctions": [
+        "dunnettTest",
+        "glhtDunnett"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/dunnett.ts",
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "mantel1966",
+      "citationKey": "mantel1966",
       "type": "article",
       "title": "Evaluation of Survival Data and Two New Rank Order Statistics Arising in Its Consideration",
       "authors": [
@@ -1932,10 +2267,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/5910392/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Log-rank 検定の原著論文。</p>\n<p>打ち切りを含む2群の生存時間データを比較するための\nノンパラメトリック検定を提案した。</p>\n<p>各イベント時点での期待値と観測値の差を集計した統計量を用いる。</p>\n<p>Kaplan-Meier 生存曲線の群間比較の標準的手法として\n広く使用されており、「log-rank 検定」とも呼ばれる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "nelson1972",
+      "citationKey": "nelson1972",
       "type": "article",
       "title": "Theory and Applications of Hazard Plotting for Censored Failure Data",
       "authors": [
@@ -1958,10 +2297,14 @@
           "url": "https://doi.org/10.1080/00401706.1972.10488991"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Nelson-Aalen 推定量の基礎となる論文。</p>\n<p>打ち切りを含む生存データからハザード関数をプロットする手法を提案した。</p>\n<p>後に Aalen (1978) が厳密な統計的枠組みを与え、\n組み合わせて「Nelson-Aalen 累積ハザード推定量」と呼ばれる。</p>\n<p>Kaplan-Meier 推定量の代替として特に小サンプルで有用であり、\nR の survival パッケージで実装されている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "aalen1978",
+      "citationKey": "aalen1978",
       "type": "article",
       "title": "Nonparametric Inference for a Family of Counting Processes",
       "authors": [
@@ -1984,10 +2327,14 @@
           "url": "https://doi.org/10.1214/aos/1176344247"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Nelson-Aalen 累積ハザード推定量の理論的基礎を与えた論文。</p>\n<p>計数過程 (counting process) の枠組みで生存時間データの\nノンパラメトリック推論を定式化し、\n累積ハザード関数の推定量を厳密に構成した。</p>\n<p>Nelson (1972) と合わせて「Nelson-Aalen 推定量」と呼ばれる\n累積ハザード推定量の標準的な理論的根拠とされている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "delong1988",
+      "citationKey": "delong1988",
       "type": "article",
       "title": "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach",
       "authors": [
@@ -2012,10 +2359,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/3203132/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>DeLong 法の原著論文。</p>\n<p>2つ以上の相関する ROC 曲線の AUC を比較するノンパラメトリック手法を提案した。</p>\n<p>同一被験者で複数の検査を行った場合など、AUC に相関がある状況での\n検定方法を与える。R の pROC パッケージの roc.test() 関数がこの手法を実装しており、\n診断精度研究での2モデル比較の標準的手法として広く使用されている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "youden1950",
+      "citationKey": "youden1950",
       "type": "article",
       "title": "Index for Rating Diagnostic Tests",
       "authors": [
@@ -2038,10 +2389,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/15405679/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Youden 指数の原著論文。</p>\n<p>感度と特異度のバランスから診断検査の性能を単一の指標で評価する\n「Youden J 統計量 (= 感度 + 特異度 - 1)」を提案した。</p>\n<p>ROC 曲線上で Youden 指数を最大化する点が\n最適カットオフ値の候補のひとつとして広く使われている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "dersimonian1986",
+      "citationKey": "dersimonian1986",
       "type": "article",
       "title": "Meta-Analysis in Clinical Trials",
       "authors": [
@@ -2067,10 +2422,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/3802833/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>DerSimonian-Laird 法の原著論文。</p>\n<p>メタ解析におけるランダム効果モデルの推定法として\n現在最も広く使われているモーメント法による τ² 推定量を提案した。</p>\n<p>各研究間の異質性 (heterogeneity) をランダム効果として扱い、\n研究間分散 τ² を推定してから効果量の重み付き平均を求める。</p>\n<p>医学研究のメタ解析で標準的に使用されており、\n引用回数は数万件に達する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "higgins2002",
+      "citationKey": "higgins2002",
       "type": "article",
       "title": "Quantifying heterogeneity in a meta-analysis",
       "authors": [
@@ -2096,10 +2455,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/12111919/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>I² 統計量の原著論文。</p>\n<p>メタ解析における異質性 (heterogeneity) を定量化する指標として\nI² = (Q - df)/Q × 100% を提案した。</p>\n<p>I² は Cochran's Q 統計量と自由度から計算され、\n観察された効果推定値の総変動のうち、偶然 (サンプリング誤差) では\n説明できず研究間の真の異質性に起因する割合を示す。</p>\n<p>研究数や効果指標の種類に依存しない異質性指標として\n現在のメタ解析で標準的に報告される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "higgins2003",
+      "citationKey": "higgins2003",
       "type": "article",
       "title": "Measuring inconsistency in meta-analyses",
       "authors": [
@@ -2131,10 +2494,14 @@
           "url": "https://www.bmj.com/content/327/7414/557"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>I² 統計量の解釈基準を提案した論文。</p>\n<p>Higgins & Thompson (2002) で提案された I² 統計量について、\n実践的な解釈の指針として「25%・50%・75%」を目安とする\n\"rough guide\" を示した。</p>\n<p>この解釈バンドは後に Cochrane Handbook (Section 10.10.2) に\n引き継がれ、0-40%: 重要でない可能性 / 30-60%: 中程度 /\n50-90%: 実質的 / 75-100%: かなり、という重なりを持つ\n区分として広く知られるようになった。</p>\n<p>注意点として、I² の値は研究数が少ない場合に\n信頼区間が広くなること、また異質性の有無だけでなく\n効果の方向や大きさと合わせて解釈すべきことが強調されている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cochrane_handbook_v6",
+      "citationKey": "cochrane_handbook_v6",
       "type": "book",
       "title": "Cochrane Handbook for Systematic Reviews of Interventions",
       "authors": [
@@ -2157,10 +2524,14 @@
           "url": "https://training.cochrane.org/handbook/current"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Cochrane 共同計画による系統的レビュー・メタ解析の標準的教科書\n(Version 6.4, updated August 2023)。</p>\n<p>メタ解析の実施・報告に関する国際的な方法論的基準を定めており、\n医学研究におけるメタ解析の references としてほぼ必須の文献。</p>\n<p>Chapter 10 (Analysing data and undertaking meta-analyses) では\n固定効果・ランダム効果モデルの選択、異質性の評価 (I², τ², Q 検定)、\n出版バイアスの評価などの方法論が詳述されている。</p>\n<p>オンライン版は無料で公開されており、定期的に更新される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "egger1997",
+      "citationKey": "egger1997",
       "type": "article",
       "title": "Bias in Meta-Analysis Detected by a Simple, Graphical Test",
       "authors": [
@@ -2186,10 +2557,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/9310563/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Egger 検定の原著論文。</p>\n<p>ファネルプロットの非対称性を定量的に検定することで\nメタ解析における出版バイアスを検出する回帰ベースの手法を提案した。</p>\n<p>効果量をその標準誤差の逆数で回帰した切片が\nゼロから有意に乖離するかどうかで非対称性を評価する。</p>\n<p>メタ解析の出版バイアス評価の標準的手法として広く使われている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "begg1994",
+      "citationKey": "begg1994",
       "type": "article",
       "title": "Operating Characteristics of a Rank Correlation Test for Publication Bias",
       "authors": [
@@ -2213,10 +2588,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/7786990/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Begg 検定の原著論文。</p>\n<p>ファネルプロットの非対称性を順位相関に基づいて検定することで\n出版バイアスを検出する手法を提案した。</p>\n<p>効果量の推定値と分散の間の Kendall の順位相関を用いる。</p>\n<p>Egger 検定と並んでメタ解析の出版バイアス評価に使われるが、\n小規模メタ解析では検出力が低い点が知られている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "brunner2000",
+      "citationKey": "brunner2000",
       "type": "article",
       "title": "The Nonparametric Behrens-Fisher Problem: Asymptotic Theory and a Small-Sample Approximation",
       "authors": [
@@ -2234,10 +2613,14 @@
         "DOI": "10.1002/(SICI)1521-4036(200001)42:1<17::AID-BIMJ17>3.0.CO;2-U"
       },
       "canonicalDOI": "https://doi.org/10.1002/(SICI)1521-4036(200001)42:1<17::AID-BIMJ17>3.0.CO;2-U",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Brunner-Munzel 検定の原著論文。</p>\n<p>2群の分布が等しいかどうかを、等分散性も正規性も仮定せずに検定する\nノンパラメトリック手法を提案した。</p>\n<p>「確率的優越性 (stochastic superiority)」— 一方の群からランダムに選んだ値が\n他方の群の値より大きい確率 — を効果量として推定する。</p>\n<p>Wilcoxon 検定と異なり、分布の形状が異なる場合でも\n第1種の過誤をより厳密に制御できる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "jonckheere1954",
+      "citationKey": "jonckheere1954",
       "type": "article",
       "title": "A Distribution-Free k-Sample Test Against Ordered Alternatives",
       "authors": [
@@ -2260,10 +2643,14 @@
           "url": "https://doi.org/10.1093/biomet/41.1-2.133"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Jonckheere-Terpstra 検定の原著論文 (Jonckheere 側)。</p>\n<p>k 群の独立標本に対して、群の順序に沿った単調傾向 (例: 用量反応関係) を\n検出するノンパラメトリック検定を提案した。</p>\n<p>Terpstra (1952) と独立に同様の検定を提案しており、\n組み合わせて「Jonckheere-Terpstra 検定」と呼ばれる。</p>\n<p>Kruskal-Wallis 検定が群間の任意の差を検出するのに対し、\n本検定は単調な傾向に対して高い検出力を持つ。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "terpstra1952",
+      "citationKey": "terpstra1952",
       "type": "article",
       "title": "The Asymptotic Normality and Consistency of Kendall's Test Against Trend, When Ties Are Present in One Ranking",
       "authors": [
@@ -2275,10 +2662,14 @@
         "volume": 14,
         "pages": "327-333"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Jonckheere-Terpstra 検定の原著論文 (Terpstra 側)。</p>\n<p>Jonckheere (1954) と独立に、順序付きの対立仮説に対する\nノンパラメトリック傾向検定を提案した。</p>\n<p>組み合わせて「Jonckheere-Terpstra 検定」と呼ばれ、\n用量反応解析や順序カテゴリ群の傾向検定に用いられる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cochran1950",
+      "citationKey": "cochran1950",
       "type": "article",
       "title": "The Comparison of Percentages in Matched Samples",
       "authors": [
@@ -2301,10 +2692,14 @@
           "url": "https://doi.org/10.1093/biomet/37.3-4.256"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Cochran の Q 検定の原著論文。</p>\n<p>対応のある k 群の二値アウトカムを比較するノンパラメトリック検定を提案した。</p>\n<p>McNemar 検定 (2群の対応ある二値比較) を k 群 (k ≥ 2) に拡張した検定であり、\n反復測定デザインや対照研究における二値アウトカムの群間比較に使われる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "deming1943",
+      "citationKey": "deming1943",
       "type": "book",
       "title": "Statistical Adjustment of Data",
       "authors": [
@@ -2314,10 +2709,14 @@
       "publication": {
         "publisher": "Wiley"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Deming 回帰の理論的基礎となる書籍。</p>\n<p>両変数に測定誤差がある場合の回帰直線の推定法 (直交回帰・エラー変数モデル) を扱う。</p>\n<p>通常の最小二乗回帰は従属変数のみに誤差があると仮定するが、\nDeming 回帰は独立変数にも測定誤差を許容するため、\n臨床化学における測定方法の比較研究 (Bland-Altman 法との組み合わせなど) で\n広く使われている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "passing1983",
+      "citationKey": "passing1983",
       "type": "article",
       "title": "A New Biometrical Procedure for Testing the Equality of Measurements from Two Different Analytical Methods",
       "authors": [
@@ -2341,10 +2740,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/6655447/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Passing-Bablok 回帰の原著論文。</p>\n<p>2つの測定方法の一致性を評価するノンパラメトリック回帰手法を提案した。</p>\n<p>順位に基づく推定量を用いるため、外れ値や正規性からの乖離に対して頑健であり、\n臨床検査における測定方法の比較研究の標準的手法として広く使われている。</p>\n<p>傾きが 1・切片が 0 かどうかの検定により、\n比例誤差・一定誤差の有無を評価できる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "bland1986",
+      "citationKey": "bland1986",
       "type": "article",
       "title": "Statistical methods for assessing agreement between two methods of clinical measurement",
       "authors": [
@@ -2370,10 +2773,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/2868172/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Bland-Altman プロットと一致限界 (limits of agreement) を提唱した原著論文。</p>\n<p>測定法の比較に相関係数を使うことの誤りを指摘した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "bland1999",
+      "citationKey": "bland1999",
       "type": "article",
       "title": "Measuring agreement in method comparison studies",
       "authors": [
@@ -2399,10 +2806,14 @@
           "url": "https://doi.org/10.1177/096228029900800204"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一致限界の信頼区間・比例誤差への対処・反復測定の扱いなどを整理した総説。本アプリの信頼区間はこの近似式による。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "mauchly1940",
+      "citationKey": "mauchly1940",
       "type": "article",
       "title": "Significance Test for Sphericity of a Normal n-Variate Distribution",
       "authors": [
@@ -2425,10 +2836,14 @@
           "url": "https://doi.org/10.1214/aoms/1177731915"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Mauchly の球面性検定の原著論文。</p>\n<p>繰り返し測定データの共分散行列が球面性の仮定\n(各時点間の分散が等しく、各対の共分散も等しい) を満たすかどうかを\n検定する手法を提案した。</p>\n<p>反復測定 ANOVA の前提条件の確認として標準的に実施される検定であり、\n球面性が棄却された場合は Greenhouse-Geisser 補正または Huynh-Feldt 補正を使用する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "greenhouse1959",
+      "citationKey": "greenhouse1959",
       "type": "article",
       "title": "On Methods in the Analysis of Profile Data",
       "authors": [
@@ -2452,10 +2867,14 @@
           "url": "https://doi.org/10.1007/BF02289823"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Greenhouse-Geisser 補正の原著論文。</p>\n<p>反復測定 ANOVA で球面性の仮定が満たされない場合に\n自由度を補正するε係数 (Greenhouse-Geisser ε) を提案した。</p>\n<p>ε < 1 のとき自由度を下方修正することで\n第1種の過誤が膨張する問題を補正する。</p>\n<p>Mauchly 検定で球面性が棄却された場合の標準的な対処法として\nHuynh-Feldt 補正とともに広く使われている。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "huynh1976",
+      "citationKey": "huynh1976",
       "type": "article",
       "title": "Estimation of the Box Correction for Degrees of Freedom from Sample Data in Randomized Block and Split-Plot Designs",
       "authors": [
@@ -2479,10 +2898,14 @@
           "url": "https://doi.org/10.3102/10769986001001069"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Huynh-Feldt 補正の原著論文。</p>\n<p>反復測定 ANOVA で球面性の仮定が満たされない場合の\n自由度補正ε係数の推定改良版を提案した。</p>\n<p>Greenhouse-Geisser ε が真の ε を過小推定する傾向があることを示し、\nより偏りの少ない推定量を与えた。</p>\n<p>Greenhouse-Geisser 補正が保守的すぎる場合の代替として使われるが、\nε の推定値が 1 を超えることがあるため、実際には min(ε̂, 1) が使われる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "bowker1948",
+      "citationKey": "bowker1948",
       "type": "article",
       "title": "A Test for Symmetry in Contingency Tables",
       "authors": [
@@ -2505,10 +2928,14 @@
           "url": "https://doi.org/10.1080/01621459.1948.10483284"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Bowker 検定の原著論文。</p>\n<p>正方分割表で、対称な位置のセルの確率が等しい\n(p<sub>ij</sub> = p<sub>ji</sub>、対称性) かを検定する手法を提案した。</p>\n<p>McNemar 検定 (2×2 表) を k×k 表に拡張した検定であり、\n反復測定カテゴリカルデータの対称性検定として使われる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "stuart1955",
+      "citationKey": "stuart1955",
       "type": "article",
       "title": "A Test for Homogeneity of the Marginal Distributions in a Two-Way Classification",
       "authors": [
@@ -2531,10 +2958,14 @@
           "url": "https://doi.org/10.1093/biomet/42.3-4.412"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Stuart-Maxwell 検定の原著論文 (Stuart 側)。</p>\n<p>k×k 対応表において行と列の周辺分布が等しいかどうかを\n(周辺同質性) 検定する手法を提案した。</p>\n<p>Maxwell (1970) が後に同様の検定を提案し、\n組み合わせて「Stuart-Maxwell 検定」と呼ばれる。</p>\n<p>McNemar 検定を k×k 表 (k 個のカテゴリ) に拡張した周辺同質性の検定として、\n同じ対象を 2 回分類したデータ (前後比較・2 人の評価者など) に使われる。\nカテゴリは名義尺度として扱う。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "maxwell1970",
+      "citationKey": "maxwell1970",
       "type": "article",
       "title": "Comparing the Classification of Subjects by Two Independent Judges",
       "authors": [
@@ -2563,10 +2994,14 @@
           "url": "https://doi.org/10.1192/bjp.116.535.651"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Stuart-Maxwell 検定の原著論文 (Maxwell 側)。</p>\n<p>2人の評価者によるカテゴリカル分類の一致度と\n周辺分布の同質性を検定する手法を提案した。</p>\n<p>Stuart (1955) と同等の検定統計量を示しており、\n組み合わせて「Stuart-Maxwell 検定」と呼ばれる。</p>\n<p>対応のある k×k 分割表における周辺同質性検定として使われる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "hoenig1995",
+      "citationKey": "hoenig1995",
       "type": "article",
       "title": "Analysing differences between two age determination methods by tests of symmetry",
       "authors": [
@@ -2591,10 +3026,14 @@
           "url": "https://doi.org/10.1139/f95-038"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Bowker の対称性検定を、2 つの方法による分類の比較に用いる方法を示した論文\n(もとは魚の年齢査定で、2 つの方法や 2 人の査定者の結果を比べる文脈)。</p>\n<p>対称な 2 セルがともに 0 件のペアは情報を持たないため、\n統計量から除き、その数だけ自由度を減らす扱いを示した。</p>\n<p>Stata の symmetry コマンドの既定、SAS PROC FREQ の DFSYM=ADJUST オプションが\nこの扱いに従っている。本アプリの Bowker 検定もこの扱いで計算している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cohen1960",
+      "citationKey": "cohen1960",
       "type": "article",
       "title": "A Coefficient of Agreement for Nominal Scales",
       "authors": [
@@ -2617,10 +3056,14 @@
           "url": "https://doi.org/10.1177/001316446002000104"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Cohen の κ 係数の原著論文。</p>\n<p>2 人の評価者が同じ対象を名義尺度で分類したときの一致の度合いを、\n偶然による一致を差し引いて表す係数を提案した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cohen1968",
+      "citationKey": "cohen1968",
       "type": "article",
       "title": "Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit",
       "authors": [
@@ -2643,10 +3086,14 @@
           "url": "https://doi.org/10.1037/h0026256"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>重み付き κ 係数の原著論文。</p>\n<p>不一致の重大さ (どのカテゴリとどのカテゴリの取り違えか) に重みを付けて\n一致度を評価する方法を提案した。順序のあるカテゴリで使われる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fleiss1969",
+      "citationKey": "fleiss1969",
       "type": "article",
       "title": "Large Sample Standard Errors of Kappa and Weighted Kappa",
       "authors": [
@@ -2671,10 +3118,14 @@
           "url": "https://doi.org/10.1037/h0028106"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>κ と重み付き κ の標準誤差の式を示した論文。</p>\n<p>それまでの文献の標準誤差の式に誤りがあったことを指摘し、\n大標本での正しい分散の近似式を示した。本アプリの Kappa 係数の\n標準誤差・信頼区間はこの式による。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fleiss1971",
+      "citationKey": "fleiss1971",
       "type": "article",
       "title": "Measuring nominal scale agreement among many raters",
       "authors": [
@@ -2697,10 +3148,14 @@
           "url": "https://doi.org/10.1037/h0031619"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Fleiss の κ 係数の原著論文。</p>\n<p>2 人の評価者の κ を、各対象を同じ人数の評価者が評価する場合\n(対象ごとに評価者が同じ人でなくてよい) へ一般化した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fleiss1973",
+      "citationKey": "fleiss1973",
       "type": "article",
       "title": "The Equivalence of Weighted Kappa and the Intraclass Correlation Coefficient as Measures of Reliability",
       "authors": [
@@ -2724,10 +3179,14 @@
           "url": "https://doi.org/10.1177/001316447303300309"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二乗の重み (Quadratic) を使った重み付き κ が、\n級内相関係数 (ICC) と同等になることを示した論文。</p>\n<p>順序カテゴリの一致度で二乗の重みが標準的に使われる根拠の 1 つ。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "landis1977",
+      "citationKey": "landis1977",
       "type": "article",
       "title": "The Measurement of Observer Agreement for Categorical Data",
       "authors": [
@@ -2751,10 +3210,14 @@
           "url": "https://doi.org/10.2307/2529310"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>カテゴリデータの観察者間の一致を評価する方法論の論文。</p>\n<p>κ の値の解釈の目安 (slight・fair・moderate・substantial・almost perfect)\nを示したことで広く引用される。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "mchugh2012",
+      "citationKey": "mchugh2012",
       "type": "article",
       "title": "Interrater reliability: the kappa statistic",
       "authors": [
@@ -2777,10 +3240,14 @@
           "url": "https://doi.org/10.11613/BM.2012.031"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>κ 係数の解説論文。</p>\n<p>医療の研究では従来の目安は甘すぎるとして、より保守的な解釈の区分\n(0.60 未満は一致が不十分、0.80〜0.90 で strong、0.90 超で almost perfect)\nを提案した。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "ioannidis2005",
+      "citationKey": "ioannidis2005",
       "type": "article",
       "title": "Why Most Published Research Findings Are False",
       "authors": [
@@ -2809,10 +3276,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16060722/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>統計学・疫学・医学研究の世界に大きな衝撃を与えた論文。\n発表から 20 年経った現在も最も広く読まれ引用される医学統計論文のひとつ。</p>\n<p>Ioannidis は確率的な枠組みを用いて、\n研究における検出力・有意水準・バイアス・多重検定・研究者間の競争などの要因が\nどのように組み合わさると、発表された「有意な結果」の大半が偽陽性になりうるかを示した。</p>\n<p>特に重要な指摘は以下の通り。</p>\n<p>(1) 事前確率 (研究仮説が真である確率) が低いほど、有意な結果でも偽陽性の割合が高くなる。</p>\n<p>(2) サンプルサイズが小さく検出力が低い研究では、有意差が出た場合でも\nその効果量が誇張されている可能性が高い (「勝者の呪い」)。</p>\n<p>(3) 柔軟なデータ解析 (p ハッキング・選択的報告) がバイアスを増幅させる。</p>\n<p>(4) 同分野の研究者数が多いほど競争が激化し、偽陽性が出版されやすくなる逆説。</p>\n<p>本論文は「再現性の危機 (replication crisis)」の理論的背景として\n頻繁に引用されており、統計手法の適切な選択が医学エビデンスの質に\n直結することを示す根拠論文として位置づけられる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "brant1990",
+      "citationKey": "brant1990",
       "type": "article",
       "title": "Assessing proportionality in the proportional odds model for ordinal logistic regression",
       "authors": [
@@ -2835,10 +3306,14 @@
           "url": "https://doi.org/10.2307/2532457"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>順序ロジスティック回帰の平行性 (比例オッズ) 仮定を検定する Brant 検定の原著論文。brant パッケージが実装する手法そのもの。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fox2019_book",
+      "citationKey": "fox2019_book",
       "type": "book",
       "title": "An R Companion to Applied Regression",
       "authors": [
@@ -2860,10 +3335,14 @@
           "url": "https://www.john-fox.ca/Companion/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>car パッケージの公式解説書。回帰診断・Type II/III ANOVA (car::Anova)・Box-Cox 変換などに使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kaufman1990_book",
+      "citationKey": "kaufman1990_book",
       "type": "book",
       "title": "Finding Groups in Data: An Introduction to Cluster Analysis",
       "authors": [
@@ -2885,10 +3364,14 @@
           "url": "https://doi.org/10.1002/9780470316801"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>cluster パッケージが実装する各手法 (silhouette, PAM 等) の理論的基盤となる書籍。階層/非階層クラスタ分析で使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "hothorn2008a",
+      "citationKey": "hothorn2008a",
       "type": "article",
       "title": "Implementing a class of permutation tests: The coin package",
       "authors": [
@@ -2914,10 +3397,14 @@
           "url": "https://doi.org/10.18637/jss.v028.i08"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>並べ替え検定 (条件付き推測) の統一的枠組みを実装した coin パッケージの解説論文。線形連関検定などに使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "dunn1964",
+      "citationKey": "dunn1964",
       "type": "article",
       "title": "Multiple Comparisons Using Rank Sums",
       "authors": [
@@ -2940,10 +3427,22 @@
           "url": "https://doi.org/10.1080/00401706.1964.10490181"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>順位和を用いた多重比較 (Dunn 検定) の原著論文。dunn.test パッケージおよび src/htest/multipleComparisons.ts の Dunn 法の根拠。</p>",
+      "apiFunctions": [
+        "dunnTest",
+        "kwAllPairsDunnTest",
+        "kwManyOneDunnTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "benshachar2020",
+      "citationKey": "benshachar2020",
       "type": "article",
       "title": "effectsize: Estimation of Effect Size Indices and Standardized Parameters",
       "authors": [
@@ -2968,10 +3467,14 @@
           "url": "https://doi.org/10.21105/joss.02815"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>効果量 (eta 二乗・omega 二乗等) の推定に使用する effectsize パッケージの解説論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "schuirmann1987",
+      "citationKey": "schuirmann1987",
       "type": "article",
       "title": "A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability",
       "authors": [
@@ -2994,10 +3497,14 @@
           "url": "https://doi.org/10.1007/BF01068419"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>同等性検定 (TOST: 二つの片側検定) の原著論文。equivalence パッケージの tost() が実装する手法。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "fay2010",
+      "citationKey": "fay2010",
       "type": "article",
       "title": "Two-sided Exact Tests and Matching Confidence Intervals for Discrete Data",
       "authors": [
@@ -3020,10 +3527,14 @@
           "url": "https://doi.org/10.32614/RJ-2010-008"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>離散データの両側正確検定と整合する信頼区間を扱う exact2x2 パッケージの解説論文。mid-p 法などに使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "bernaards2005",
+      "citationKey": "bernaards2005",
       "type": "article",
       "title": "Gradient Projection Algorithms and Software for Arbitrary Rotation Criteria in Factor Analysis",
       "authors": [
@@ -3047,10 +3558,14 @@
           "url": "https://doi.org/10.1177/0013164404272507"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>因子分析の任意回転基準を扱う勾配射影アルゴリズムの解説論文。GPArotation パッケージが実装する手法。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "moritz2017",
+      "citationKey": "moritz2017",
       "type": "article",
       "title": "imputeTS: Time Series Missing Value Imputation in R",
       "authors": [
@@ -3074,10 +3589,14 @@
           "url": "https://doi.org/10.32614/RJ-2017-009"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>時系列データの欠損値補完に使用する imputeTS パッケージの解説論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "hui2008",
+      "citationKey": "hui2008",
       "type": "article",
       "title": "lawstat: An R Package for Law, Public Policy and Biostatistics",
       "authors": [
@@ -3102,10 +3621,14 @@
           "url": "https://doi.org/10.18637/jss.v028.i03"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Brunner-Munzel 検定などを含む lawstat パッケージの解説論文。群間検定に使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kuznetsova2017",
+      "citationKey": "kuznetsova2017",
       "type": "article",
       "title": "lmerTest Package: Tests in Linear Mixed Effects Models",
       "authors": [
@@ -3130,10 +3653,14 @@
           "url": "https://doi.org/10.18637/jss.v082.i13"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>線形混合効果モデルの固定効果に p 値を与える lmerTest パッケージの解説論文。LMM/HLM で使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "zeileis2002",
+      "citationKey": "zeileis2002",
       "type": "article",
       "title": "Diagnostic Checking in Regression Relationships",
       "authors": [
@@ -3153,10 +3680,14 @@
           "url": "https://CRAN.R-project.org/doc/Rnews/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>回帰関係の診断検定 (係数検定等) を提供する lmtest パッケージの解説記事。頑健推定と併用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kruskal1964",
+      "citationKey": "kruskal1964",
       "type": "article",
       "title": "Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis",
       "authors": [
@@ -3179,10 +3710,14 @@
           "url": "https://doi.org/10.1007/BF02289565"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>非計量多次元尺度法とストレス値 (Stress-1) の原典。ストレス値による適合度の\n慣用基準 (0.20=poor, 0.10=fair, 0.05=good, 0.025=excellent, 0.00=perfect) の出典。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "venables2002_book",
+      "citationKey": "venables2002_book",
       "type": "book",
       "title": "Modern Applied Statistics with S",
       "authors": [
@@ -3213,10 +3748,14 @@
           "url": "https://doi.org/10.3758/BRM.42.3.847"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>MASS・nnet パッケージの公式解説書。Box-Cox 変換・多項ロジット (multinom)・LDA・順序回帰などに使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "choi2011_lordif",
+      "citationKey": "choi2011_lordif",
       "type": "article",
       "title": "lordif: An R Package for Detecting Differential Item Functioning Using Iterative Hybrid Ordinal Logistic Regression/Item Response Theory and Monte Carlo Simulations",
       "authors": [
@@ -3241,10 +3780,14 @@
           "url": "https://doi.org/10.18637/jss.v039.i08"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>順序ロジスティック回帰と IRT を組み合わせた反復的 DIF 検出を行う lordif パッケージの解説論文。本アプリの多値 DIF に使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "chalmers2012_mirt",
+      "citationKey": "chalmers2012_mirt",
       "type": "article",
       "title": "mirt: A Multidimensional Item Response Theory Package for the R Environment",
       "authors": [
@@ -3267,10 +3810,14 @@
           "url": "https://doi.org/10.18637/jss.v048.i06"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>項目反応理論 (IRT) を包括的に扱う mirt パッケージの解説論文。二値・多値モデル・DIF・情報関数に使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "leisch2004_flexmix",
+      "citationKey": "leisch2004_flexmix",
       "type": "article",
       "title": "FlexMix: A General Framework for Finite Mixture Models and Latent Class Regression in R",
       "authors": [
@@ -3293,10 +3840,14 @@
           "url": "https://doi.org/10.18637/jss.v011.i08"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>有限混合モデル・潜在クラス回帰を扱う flexmix パッケージの解説論文。混合分布回帰に使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "sekhon2011",
+      "citationKey": "sekhon2011",
       "type": "article",
       "title": "Multivariate and Propensity Score Matching Software with Automated Balance Optimization: The Matching Package for R",
       "authors": [
@@ -3319,10 +3870,14 @@
           "url": "https://doi.org/10.18637/jss.v042.i07"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>傾向スコア・遺伝的マッチングを行う Matching パッケージの解説論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "hothorn2008b",
+      "citationKey": "hothorn2008b",
       "type": "article",
       "title": "Simultaneous Inference in General Parametric Models",
       "authors": [
@@ -3347,10 +3902,14 @@
           "url": "https://doi.org/10.1002/bimj.200810425"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一般パラメトリックモデルの同時推測 (Dunnett 型多重比較等) を扱う multcomp パッケージの解説論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "pinheiro2000_book",
+      "citationKey": "pinheiro2000_book",
       "type": "book",
       "title": "Mixed-Effects Models in S and S-PLUS",
       "authors": [
@@ -3371,10 +3930,14 @@
           "url": "https://doi.org/10.1007/b98882"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>nlme パッケージの公式解説書。分散不均一を許す一般化最小二乗 (gls) などに使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "lumley2004",
+      "citationKey": "lumley2004",
       "type": "article",
       "title": "Analysis of Complex Survey Samples",
       "authors": [
@@ -3397,10 +3960,14 @@
           "url": "https://doi.org/10.18637/jss.v009.i08"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>複雑標本 (重み付け) の解析を扱う survey パッケージの解説論文。重み付きロジスティック回帰に使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "uno2014",
+      "citationKey": "uno2014",
       "type": "article",
       "title": "Moving Beyond the Hazard Ratio in Quantifying the Between-Group Difference in Survival Analysis",
       "authors": [
@@ -3428,10 +3995,14 @@
           "url": "https://doi.org/10.1200/JCO.2014.55.2208"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>制限付き平均生存時間 (RMST) による群間差の定量化を提唱した論文。survRM2 パッケージが実装する手法。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "anderson1983",
+      "citationKey": "anderson1983",
       "type": "article",
       "title": "Analysis of survival by tumor response",
       "authors": [
@@ -3456,10 +4027,14 @@
           "url": "https://doi.org/10.1200/JCO.1983.1.11.710"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>腫瘍の奏効の有無で生存を比較するときの不死時間バイアスを指摘し、Landmark 法を提唱した論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "wei1992",
+      "citationKey": "wei1992",
       "type": "article",
       "title": "The accelerated failure time model: a useful alternative to the Cox regression model in survival analysis",
       "authors": [
@@ -3482,10 +4057,14 @@
           "url": "https://doi.org/10.1002/sim.4780111409"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>加速故障時間 (AFT) モデルを Cox 回帰の代替として紹介し、時間比による効果の解釈の利点を論じた論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "collett2015_book",
+      "citationKey": "collett2015_book",
       "type": "book",
       "title": "Modelling Survival Data in Medical Research",
       "authors": [
@@ -3496,10 +4075,14 @@
         "publisher": "CRC Press",
         "edition": 3
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>医学研究における生存時間解析の標準的教科書。Weibull・対数ロジスティック等のパラメトリックモデルと AFT モデルの解釈を詳しく扱う。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "chow2008_book",
+      "citationKey": "chow2008_book",
       "type": "book",
       "title": "Sample Size Calculations in Clinical Research",
       "authors": [
@@ -3523,10 +4106,14 @@
           "url": "https://doi.org/10.1201/9781584889830"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>TrialSize パッケージが章立てで実装する各種サンプルサイズ計算式の原典書籍。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kowarik2016",
+      "citationKey": "kowarik2016",
       "type": "article",
       "title": "Imputation with the R Package VIM",
       "authors": [
@@ -3550,10 +4137,14 @@
           "url": "https://doi.org/10.18637/jss.v074.i07"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>欠損値の可視化と補完を扱う VIM パッケージの解説論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "zhang2018_book",
+      "citationKey": "zhang2018_book",
       "type": "book",
       "title": "Practical Statistical Power Analysis Using WebPower and R",
       "authors": [
@@ -3574,10 +4165,14 @@
           "url": "https://doi.org/10.35566/power"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>WebPower パッケージの公式解説書。反復測定 ANOVA・相関などのサンプルサイズ計算に使用。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "montgomery2019_book",
+      "citationKey": "montgomery2019_book",
       "type": "book",
       "title": "Introduction to Statistical Quality Control",
       "authors": [
@@ -3588,10 +4183,14 @@
         "publisher": "Wiley",
         "edition": 8
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>統計的品質管理の標準的教科書。計量値管理図 (Xbar-R/S・I-MR) と計数値管理図 (p/np/c/u)、工程能力分析を体系的に扱う。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "griffin1995",
+      "citationKey": "griffin1995",
       "type": "article",
       "title": "Correlational analysis of dyad-level data in the exchangeable case",
       "authors": [
@@ -3609,10 +4208,14 @@
         "DOI": "10.1037/0033-2909.118.3.430"
       },
       "canonicalDOI": "https://doi.org/10.1037/0033-2909.118.3.430",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>区別できない (交換可能な) ペアのデータに対するペアワイズ相関分析を提案した原典。級内相関・包括的相関・クロス級内相関の検定と、個人レベル・二者関係レベルの相関への分解を示している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "gonzalez1999",
+      "citationKey": "gonzalez1999",
       "type": "article",
       "title": "The correlational analysis of dyad-level data in the distinguishable case",
       "authors": [
@@ -3630,10 +4233,14 @@
         "DOI": "10.1111/j.1475-6811.1999.tb00203.x"
       },
       "canonicalDOI": "https://doi.org/10.1111/j.1475-6811.1999.tb00203.x",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ペアワイズ相関分析を区別できるペアに拡張した論文。役割を統制したペアワイズ偏相関を用いる。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "ishimori2004",
+      "citationKey": "ishimori2004",
       "type": "article",
       "title": "二者間データ分析へのペアワイズ・アプローチ",
       "authors": [
@@ -3656,10 +4263,14 @@
           "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4001/jjisp_04_127.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ペアワイズ相関分析の手順を日本語で解説し、男女カップルのデータに適用した論文。本アプリの検定式・分解式はこの論文と Griffin & Gonzalez (1995) に従う。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kenny2006_book",
+      "citationKey": "kenny2006_book",
       "type": "book",
       "title": "Dyadic Data Analysis",
       "authors": [
@@ -3671,10 +4282,14 @@
       "publication": {
         "publisher": "Guilford Press"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ペアデータ分析の標準的教科書。非独立性の測定、区別できる/できないペアの扱い、APIM の推定 (構造方程式モデリング・マルチレベルモデル) を体系的に解説している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cook2005",
+      "citationKey": "cook2005",
       "type": "article",
       "title": "The Actor-Partner Interdependence Model: A model of bidirectional effects in developmental studies",
       "authors": [
@@ -3692,10 +4307,14 @@
         "DOI": "10.1080/01650250444000405"
       },
       "canonicalDOI": "https://doi.org/10.1080/01650250444000405",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>APIM (行為者-パートナー相互依存モデル) の考え方と推定法を解説した論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "kenny2010",
+      "citationKey": "kenny2010",
       "type": "article",
       "title": "Detecting, measuring, and testing dyadic patterns in the actor-partner interdependence model",
       "authors": [
@@ -3713,10 +4332,14 @@
         "DOI": "10.1037/a0019651"
       },
       "canonicalDOI": "https://doi.org/10.1037/a0019651",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>パートナー効果と行為者効果の比 k によって、カップル型・行為者のみ型・対比型などの効果のパターンを判定する方法を提案した論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "mccullagh1989_book",
+      "citationKey": "mccullagh1989_book",
       "type": "book",
       "title": "Generalized Linear Models",
       "authors": [
@@ -3728,10 +4351,14 @@
         "publisher": "Chapman and Hall",
         "edition": 2
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一般化線形モデル (GLM) の標準的教科書。二項回帰・リンク関数・逸脱度・過分散 (準尤度) を体系的に扱う。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "collett2003_book",
+      "citationKey": "collett2003_book",
       "type": "book",
       "title": "Modelling Binary Data",
       "authors": [
@@ -3742,10 +4369,14 @@
         "publisher": "Chapman and Hall/CRC",
         "edition": 2
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二値・二項データのモデリングの教科書。集計データのロジスティック回帰、リンク関数の選択、過分散の扱いを詳しく解説している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "williams1982",
+      "citationKey": "williams1982",
       "type": "article",
       "title": "Extra-binomial variation in logistic linear models",
       "authors": [
@@ -3762,10 +4393,14 @@
         "DOI": "10.2307/2347977"
       },
       "canonicalDOI": "https://doi.org/10.2307/2347977",
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二項データの過分散 (二項分布で期待されるより大きなばらつき) をロジスティック回帰で扱う方法を示した論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "shimizu2016",
+      "citationKey": "shimizu2016",
       "type": "article",
       "title": "フリーの統計分析ソフト HAD: 機能の紹介と統計学習・教育，研究実践における利用方法の提案",
       "authors": [
@@ -3783,10 +4418,14 @@
           "url": "https://repository.tku.ac.jp/dspace/bitstream/11150/10815/1/JMIC01-05.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Excel 上で動く統計分析ソフト HAD の紹介論文。HAD を使った分析を論文で報告するときの引用先。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "had_software",
+      "citationKey": "had_software",
       "type": "webpage",
       "title": "HAD: 統計分析ソフト (Excel VBA)",
       "authors": [
@@ -3799,10 +4438,14 @@
           "url": "https://norimune.net/had"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>清水裕士氏が開発・無償配布している Excel 上の統計分析ソフト。ペアワイズ相関分析 (HAD 5.0 で追加) と APIM (HAD 10.40 で追加) を備える。</p>\n<p>本サイトのペアデータ分析では、HAD 18.020 の VBA 実装と照合した「HAD 互換の値」を参考として併記している。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "scrucca2004",
+      "citationKey": "scrucca2004",
       "type": "article",
       "title": "qcc: an R package for quality control charting and statistical process control",
       "authors": [
@@ -3815,10 +4458,14 @@
         "issue": 1,
         "pages": "11-17"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>本アプリが管理図の計算・作図に用いる R パッケージ qcc の解説論文。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "dufey2020",
+      "citationKey": "dufey2020",
       "type": "article",
       "title": "Derivation of Passing–Bablok regression from Kendall’s tau",
       "authors": [
@@ -3847,10 +4494,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/32780716/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Passing–Bablok 回帰を Kendall の順位相関係数 τ が 0 となる条件から導出し、傾き・切片・臨床判断点でのバイアスの解析的な分散推定を示した論文。rStats.js の method-comparison regression のうち、解析的信頼区間の理論的根拠として参照する。適用する回帰形式・分散仮定は本文の条件を確認すること。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "zou2013",
+      "citationKey": "zou2013",
       "type": "article",
       "title": "Confidence interval estimation for the Bland–Altman limits of agreement with multiple observations per individual",
       "authors": [
@@ -3879,10 +4530,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/21705434/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>個人ごとに複数回の測定がある場合の Bland–Altman 一致限界の信頼区間を提案。真値が個人内で変化する場合と安定している場合を分け、不均衡な反復数にも対応する。分散成分と MOVER による区間構成の根拠。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "obuchowski1997",
+      "citationKey": "obuchowski1997",
       "type": "article",
       "title": "Sample size determination for diagnostic accuracy studies involving binormal ROC curve indices",
       "authors": [
@@ -3912,10 +4567,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/9249923/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二項正規 ROC モデルに基づく AUC・部分 AUC・固定 FPR での感度の標本サイズ設計を扱い、ROC パラメータの分散・共分散近似を導出した論文。rStats.js の Obuchowski 法の分散・共分散の研究記録が参照する一次資料。標本サイズ設計の式と観測データに対する区間推定を混同しないこと。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "ahrens_dieter1982_gamma",
+      "citationKey": "ahrens_dieter1982_gamma",
       "type": "article",
       "title": "Generating gamma variates by a modified rejection technique",
       "authors": [
@@ -3935,10 +4594,23 @@
           "url": "https://tugraz.elsevierpure.com/en/publications/generating-gamma-variates-by-a-modified-rejection-technique/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ガンマ乱数生成の棄却法 GD の原著論文。rStats.js の shape ≥ 1 のガンマ乱数生成で出典として明記されている。</p>",
+      "apiFunctions": [
+        "rchisq",
+        "rf",
+        "rgamma",
+        "rt"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/gamma.ts"
+      ]
     },
     {
       "id": "dieter_ahrens1974",
+      "citationKey": "dieter_ahrens1974",
       "type": "article",
       "title": "Computer methods for sampling from gamma, beta, Poisson and binomial distributions",
       "authors": [
@@ -3962,10 +4634,23 @@
           "url": "https://doi.org/10.1007/BF02293108"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ガンマ・ベータ・ポアソン・二項分布の乱数生成法を扱う論文。rStats.js の小さい shape に対するガンマ乱数生成 GS、および関連する分布乱数法の根拠。</p>",
+      "apiFunctions": [
+        "rchisq",
+        "rf",
+        "rgamma",
+        "rt"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/gamma.ts"
+      ]
     },
     {
       "id": "ahrens_dieter1982_poisson",
+      "citationKey": "ahrens_dieter1982_poisson",
       "type": "article",
       "title": "Computer generation of Poisson deviates from modified normal distributions",
       "authors": [
@@ -3979,10 +4664,22 @@
         "issue": 2,
         "pages": "163-179"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>修正正規分布を用いたポアソン乱数生成法 PD の原著論文。rStats.js のポアソン乱数生成で、平均の大きさに応じた棄却法・反転法の根拠として明記されている。</p>",
+      "apiFunctions": [
+        "rgeom",
+        "rnbinom",
+        "rpois"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/poisson.ts"
+      ]
     },
     {
       "id": "kachitvichyanukul_schmeiser1988",
+      "citationKey": "kachitvichyanukul_schmeiser1988",
       "type": "article",
       "title": "Binomial random variate generation",
       "authors": [
@@ -3996,10 +4693,21 @@
         "issue": 2,
         "pages": "216-222"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二項乱数生成の BTPE 法を提案した論文。rStats.js の二項乱数生成で BTPE と小さい側の反転法の出典として明記されている。</p>",
+      "apiFunctions": [
+        "rbinom",
+        "rmultinom"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/binomial.ts"
+      ]
     },
     {
       "id": "cheng1978",
+      "citationKey": "cheng1978",
       "type": "article",
       "title": "Generating beta variates with nonintegral shape parameters",
       "authors": [
@@ -4012,10 +4720,20 @@
         "issue": 4,
         "pages": "317-322"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>非整数の形状母数を持つベータ分布の乱数生成法 BB・BC の原著論文。rStats.js のベータ乱数生成の根拠として明記されている。</p>",
+      "apiFunctions": [
+        "rbeta"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/beta.ts"
+      ]
     },
     {
       "id": "kachitvichyanukul_schmeiser1985",
+      "citationKey": "kachitvichyanukul_schmeiser1985",
       "type": "article",
       "title": "Computer generation of hypergeometric random variates",
       "authors": [
@@ -4029,10 +4747,20 @@
         "issue": 1,
         "pages": "127-145"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>超幾何乱数生成の HIN・H2PE 法を扱う論文。rStats.js の超幾何乱数生成の根拠として明記されている。</p>",
+      "apiFunctions": [
+        "rhyper"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/hyper.ts"
+      ]
     },
     {
       "id": "matsumoto_nishimura1998",
+      "citationKey": "matsumoto_nishimura1998",
       "type": "article",
       "title": "Mersenne Twister: A 623-dimensionally equidistributed uniform pseudorandom number generator",
       "authors": [
@@ -4056,10 +4784,20 @@
           "url": "https://doi.org/10.1145/272991.272995"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>MT19937 (Mersenne Twister) の原著論文。rStats.js の乱数生成器のアルゴリズム根拠として明記されている。</p>",
+      "apiFunctions": [
+        "getRandomSeed"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/mt.ts"
+      ]
     },
     {
       "id": "golub_reinsch1970",
+      "citationKey": "golub_reinsch1970",
       "type": "article",
       "title": "Singular value decomposition and least squares solutions",
       "authors": [
@@ -4082,10 +4820,26 @@
           "url": "https://doi.org/10.1007/BF02163327"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>特異値分解を Householder 変換による二重対角化と暗黙的 QR 法で計算する古典的論文。rStats.js の SVD 実装で Golub–Reinsch 法の根拠として明記されている。</p>",
+      "apiFunctions": [
+        "ginv",
+        "kappa",
+        "prcomp",
+        "svd"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/kappa.ts",
+        "src/linalg/lu.ts",
+        "src/linalg/solve.ts",
+        "src/linalg/svd.ts"
+      ]
     },
     {
       "id": "loader2000",
+      "citationKey": "loader2000",
       "type": "report",
       "title": "Fast and Accurate Computation of Binomial Probabilities",
       "authors": [
@@ -4101,10 +4855,14 @@
           "url": "https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。rStats.js の dbinom 系内部関数で使う Loader 法の数値計算上の根拠。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "holm1979",
+      "citationKey": "holm1979",
       "type": "article",
       "title": "A simple sequentially rejective multiple test procedure",
       "authors": [
@@ -4122,10 +4880,20 @@
           "url": "https://www.jstor.org/stable/4615733"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Holm の step-down 法による family-wise error rate (FWER) 制御の原著論文。pAdjust の holm 法の根拠。</p>",
+      "apiFunctions": [
+        "pAdjust"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/pAdjust.ts"
+      ]
     },
     {
       "id": "hochberg1988",
+      "citationKey": "hochberg1988",
       "type": "article",
       "title": "A sharper Bonferroni procedure for multiple tests of significance",
       "authors": [
@@ -4148,10 +4916,20 @@
           "url": "https://doi.org/10.1093/biomet/75.4.800"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Hochberg の step-up 型 Bonferroni 手順の原著論文。pAdjust の hochberg 法の根拠。依存構造に関する適用条件は原著と実装の双方で確認する。</p>",
+      "apiFunctions": [
+        "pAdjust"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/pAdjust.ts"
+      ]
     },
     {
       "id": "hommel1988",
+      "citationKey": "hommel1988",
       "type": "article",
       "title": "A stagewise rejective multiple test procedure based on a modified Bonferroni test",
       "authors": [
@@ -4174,10 +4952,20 @@
           "url": "https://doi.org/10.1093/biomet/75.2.383"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Hommel の stagewise rejective procedure の原著論文。pAdjust の hommel 法の根拠。</p>",
+      "apiFunctions": [
+        "pAdjust"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/pAdjust.ts"
+      ]
     },
     {
       "id": "benjamini_hochberg1995",
+      "citationKey": "benjamini_hochberg1995",
       "type": "article",
       "title": "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing",
       "authors": [
@@ -4201,10 +4989,20 @@
           "url": "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>独立な検定統計量の下で false discovery rate (FDR) を制御する Benjamini–Hochberg 法の原著論文。pAdjust の BH / fdr 法の根拠。依存性がある場合の保証をこの論文だけから一般化しない。</p>",
+      "apiFunctions": [
+        "pAdjust"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/pAdjust.ts"
+      ]
     },
     {
       "id": "benjamini_yekutieli2001",
+      "citationKey": "benjamini_yekutieli2001",
       "type": "article",
       "title": "The control of the false discovery rate in multiple testing under dependency",
       "authors": [
@@ -4228,10 +5026,20 @@
           "url": "https://doi.org/10.1214/aos/1013699998"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>依存関係のある検定に対する FDR 制御を扱う論文。pAdjust の BY 法の根拠。</p>",
+      "apiFunctions": [
+        "pAdjust"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/pAdjust.ts"
+      ]
     },
     {
       "id": "wright1992",
+      "citationKey": "wright1992",
       "type": "article",
       "title": "Adjusted P-values for simultaneous inference",
       "authors": [
@@ -4254,10 +5062,20 @@
           "url": "https://doi.org/10.2307/2532694"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>同時推論における adjusted p-value の考え方を解説。pAdjust の調整済み p 値の提示・解釈の背景として参照する。個々の調整手順の原著論文 (Holm、Hochberg、Benjamini–Hochberg 等) の代替ではない。</p>",
+      "apiFunctions": [
+        "pAdjust"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/pAdjust.ts"
+      ]
     },
     {
       "id": "ckmeans2011",
+      "citationKey": "ckmeans2011",
       "type": "article",
       "title": "Ckmeans.1d.dp: Optimal k-means Clustering in One Dimension by Dynamic Programming",
       "authors": [
@@ -4285,10 +5103,20 @@
           "url": "https://journal.r-project.org/articles/RJ-2011-015/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一次元の最適 k-means を動的計画法で求める方法の論文。src/multivariate/ckmeans.ts の Ckmeans.1d.dp 系アルゴリズムの根拠。一般の多次元 k-means の最適性を意味しない。</p>",
+      "apiFunctions": [
+        "ckmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/ckmeans.ts"
+      ]
     },
     {
       "id": "jiang2013",
+      "citationKey": "jiang2013",
       "type": "article",
       "title": "Head/Tail Breaks: A New Classification Scheme for Data with a Heavy-Tailed Distribution",
       "authors": [
@@ -4311,10 +5139,20 @@
           "url": "https://doi.org/10.1080/00330124.2012.700499"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>裾の重い分布を持つデータの分類法 head/tail breaks の原著。src/multivariate/classIntervals.ts の headtails スタイルの根拠。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/classIntervals.ts"
+      ]
     },
     {
       "id": "leisch1999",
+      "citationKey": "leisch1999",
       "type": "report",
       "title": "Bagged clustering",
       "authors": [
@@ -4336,10 +5174,20 @@
           "url": "https://doi.org/10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ブートストラップ標本上のクラスタリングを集約する bagged clustering の研究報告。src/multivariate/classIntervals.ts の bclust スタイルの出典。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/classIntervals.ts"
+      ]
     },
     {
       "id": "wand1997",
+      "citationKey": "wand1997",
       "type": "article",
       "title": "Data-Based Choice of Histogram Bin Width",
       "authors": [
@@ -4362,10 +5210,20 @@
           "url": "https://doi.org/10.1080/00031305.1997.10473591"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>データ駆動型のヒストグラム・ビン幅選択法を提案。src/multivariate/classIntervals.ts の dpih スタイルの根拠。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/classIntervals.ts"
+      ]
     },
     {
       "id": "kenward_roger1997",
+      "citationKey": "kenward_roger1997",
       "type": "article",
       "title": "Small sample inference for fixed effects from restricted maximum likelihood",
       "authors": [
@@ -4395,10 +5253,20 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/9333350/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>REML による線形混合モデルの固定効果に対する小標本推論と Kenward–Roger 補正の原著。src/models/kenwardRoger.ts の共分散補正・自由度近似の一次資料。</p>",
+      "apiFunctions": [
+        "kenwardRoger"
+      ],
+      "apiAreas": [
+        "emmeans"
+      ],
+      "sourceFiles": [
+        "src/models/kenwardRoger.ts"
+      ]
     },
     {
       "id": "halekoh_hojsgaard2014",
+      "citationKey": "halekoh_hojsgaard2014",
       "type": "article",
       "title": "A Kenward-Roger Approximation and Parametric Bootstrap Methods for Tests in Linear Mixed Models: The R Package pbkrtest",
       "authors": [
@@ -4426,10 +5294,20 @@
           "url": "https://www.jstatsoft.org/article/view/v059i09"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Kenward–Roger 近似とパラメトリック・ブートストラップによる線形混合モデルの検定、および pbkrtest 実装を説明する論文。src/models/kenwardRoger.ts の実装比較・補助的根拠。理論原著の Kenward & Roger (1997) と併記する。</p>",
+      "apiFunctions": [
+        "kenwardRoger"
+      ],
+      "apiAreas": [
+        "emmeans"
+      ],
+      "sourceFiles": [
+        "src/models/kenwardRoger.ts"
+      ]
     },
     {
       "id": "quadpack1983_book",
+      "citationKey": "quadpack1983_book",
       "type": "book",
       "title": "QUADPACK: A Subroutine Package for Automatic Integration",
       "authors": [
@@ -4452,10 +5330,14 @@
           "url": "https://doi.org/10.1007/978-3-642-61786-7"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>自動数値積分ライブラリ QUADPACK のアルゴリズム資料。src/integrate/quadpack.ts の dqagse / dqagie と src/numerics/integrate.ts の有限・無限区間積分の根拠。SciPy の移植元と QUADPACK の数学的出典を区別する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "byrd_lu_nocedal_zhu1995",
+      "citationKey": "byrd_lu_nocedal_zhu1995",
       "type": "article",
       "title": "A Limited Memory Algorithm for Bound Constrained Optimization",
       "authors": [
@@ -4481,10 +5363,14 @@
           "url": "https://doi.org/10.1137/0916069"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>境界制約付き大規模最適化の limited-memory BFGS 法の原著。src/optim/lbfgsb.ts の L-BFGS-B の理論的根拠。Fortran 実装論文 Zhu et al. (1997) と併せて参照する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "zhu_byrd_lu_nocedal1997",
+      "citationKey": "zhu_byrd_lu_nocedal1997",
       "type": "article",
       "title": "Algorithm 778: L-BFGS-B: Fortran Subroutines for Large-Scale Bound-Constrained Optimization",
       "authors": [
@@ -4510,10 +5396,14 @@
           "url": "https://doi.org/10.1145/279232.279236"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>L-BFGS-B version 2.1 の Fortran サブルーチンと実装上の詳細を示す論文。src/optim/lbfgsb.ts が参照する Netlib 版コードとアルゴリズムの出典。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "dennis_schnabel1983_book",
+      "citationKey": "dennis_schnabel1983_book",
       "type": "book",
       "title": "Numerical Methods for Unconstrained Optimization and Nonlinear Equations",
       "authors": [
@@ -4527,10 +5417,14 @@
       "identifiers": {
         "ISBN": "0-13-627216-9"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>非制約最適化・非線形方程式の数値解法に関する標準的教科書。src/optim/nlm.ts が参照する最適化法の背景資料。第2版・SIAM 再刊 (1996) と初版 (1983) を区別する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "brent1973_book",
+      "citationKey": "brent1973_book",
       "type": "book",
       "title": "Algorithms for Minimization without Derivatives",
       "authors": [
@@ -4540,10 +5434,14 @@
       "publication": {
         "publisher": "Prentice-Hall"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>導関数を用いない最小化・一次元求根アルゴリズムの古典的教科書。src/numerics/integrate.ts の Brent 法による optimize / uniroot の根拠。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "nash1990_book",
+      "citationKey": "nash1990_book",
       "type": "book",
       "title": "Compact Numerical Methods for Computers: Linear Algebra and Function Minimisation",
       "authors": [
@@ -4557,10 +5455,14 @@
       "identifiers": {
         "ISBN": "0-85274-318-1"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>線形代数と関数最小化のコンパクトな数値アルゴリズムをまとめた教科書。src/optim/optim.ts の Nelder–Mead、BFGS、共役勾配法に対応する Algorithms 19・21・22 の出典。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "belisle1992",
+      "citationKey": "belisle1992",
       "type": "article",
       "title": "Convergence theorems for a class of simulated annealing algorithms on R^d",
       "authors": [
@@ -4583,10 +5485,14 @@
           "url": "https://doi.org/10.2307/3214721"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>適応的な冷却スケジュールを含む simulated annealing アルゴリズムの収束定理。src/optim/optim.ts の SANN 法の理論的根拠。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "cleveland1990_stl",
+      "citationKey": "cleveland1990_stl",
       "type": "article",
       "title": "STL: A Seasonal-Trend Decomposition Procedure Based on Loess",
       "authors": [
@@ -4608,10 +5514,20 @@
           "url": "https://math.unm.edu/~lil/Stat581/STL.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>LOESS による季節・トレンド分解 STL の原著論文。src/timeseries/stl.ts の stl 実装の一次資料。</p>",
+      "apiFunctions": [
+        "stl"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/stl.ts"
+      ]
     },
     {
       "id": "friedman1984_report",
+      "citationKey": "friedman1984_report",
       "type": "report",
       "title": "A Variable Span Smoother",
       "authors": [
@@ -4629,10 +5545,23 @@
           "url": "https://www.slac.stanford.edu/pubs/slacpubs/3250/slac-pub-3477.pdf"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>局所線形近似と局所交差検証によって平滑化幅を変化させる SUPSMU の技術報告。src/timeseries/stl.ts の supsmu 実装の出典。学術誌論文ではなく技術報告として記録。</p>",
+      "apiFunctions": [
+        "ppr",
+        "supsmu"
+      ],
+      "apiAreas": [
+        "smoothing",
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/smoothing/ppr.ts",
+        "src/timeseries/stl.ts"
+      ]
     },
     {
       "id": "hyndman2008_book",
+      "citationKey": "hyndman2008_book",
       "type": "book",
       "title": "Forecasting with Exponential Smoothing: The State Space Approach",
       "authors": [
@@ -4655,10 +5584,20 @@
           "url": "https://doi.org/10.1007/978-3-540-71918-2"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>指数平滑法を状態空間モデルとして定式化し、尤度推定・予測区間を扱う教科書。src/timeseries/ets.ts の ETS モデルと予測の主要な根拠。</p>",
+      "apiFunctions": [
+        "ets"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/ets.ts"
+      ]
     },
     {
       "id": "brockwell_davis1996_book",
+      "citationKey": "brockwell_davis1996_book",
       "type": "book",
       "title": "Introduction to Time Series and Forecasting",
       "authors": [
@@ -4679,10 +5618,29 @@
           "url": "https://doi.org/10.1007/978-1-4757-2526-1"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>定常・非定常時系列、ARMA/ARIMA、モデル構築と予測の標準的教科書。src/timeseries/arima.ts のモデル理論の背景。</p>",
+      "apiFunctions": [
+        "arima",
+        "arima0",
+        "forecastArima",
+        "forecastFromArima",
+        "kalmanForecast",
+        "kalmanLike",
+        "kalmanRun",
+        "kalmanSmooth",
+        "makeArima"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/arima.ts",
+        "src/timeseries/kalman.ts"
+      ]
     },
     {
       "id": "durbin_koopman2001_book",
+      "citationKey": "durbin_koopman2001_book",
       "type": "book",
       "title": "Time Series Analysis by State Space Methods",
       "authors": [
@@ -4693,10 +5651,29 @@
       "publication": {
         "publisher": "Oxford University Press"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>状態空間時系列モデル、カルマンフィルタ、平滑化、尤度計算の体系的教科書。src/timeseries/arima.ts の状態空間表現・カルマンフィルタの理論的根拠。2001 年初版を記録。</p>",
+      "apiFunctions": [
+        "arima",
+        "arima0",
+        "forecastArima",
+        "forecastFromArima",
+        "kalmanForecast",
+        "kalmanLike",
+        "kalmanRun",
+        "kalmanSmooth",
+        "makeArima"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/arima.ts",
+        "src/timeseries/kalman.ts"
+      ]
     },
     {
       "id": "gardner_harvey_phillips1980",
+      "citationKey": "gardner_harvey_phillips1980",
       "type": "article",
       "title": "An Algorithm for Exact Maximum Likelihood Estimation of Autoregressive-Moving Average Models by Means of Kalman Filtering",
       "authors": [
@@ -4721,10 +5698,29 @@
           "url": "https://doi.org/10.2307/2346910"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>カルマンフィルタによる ARMA モデルの厳密最尤推定アルゴリズム AS 154。src/timeseries/arima.ts が参照する exact likelihood の出典。</p>",
+      "apiFunctions": [
+        "arima",
+        "arima0",
+        "forecastArima",
+        "forecastFromArima",
+        "kalmanForecast",
+        "kalmanLike",
+        "kalmanRun",
+        "kalmanSmooth",
+        "makeArima"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/arima.ts",
+        "src/timeseries/kalman.ts"
+      ]
     },
     {
       "id": "jones1980_arma",
+      "citationKey": "jones1980_arma",
       "type": "article",
       "title": "Maximum Likelihood Fitting of ARMA Models to Time Series With Missing Observations",
       "authors": [
@@ -4747,10 +5743,29 @@
           "url": "https://doi.org/10.1080/00401706.1980.10486171"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>欠測を含む時系列の ARMA 尤度を状態空間表現・カルマン再帰で計算する方法。src/timeseries/arima.ts の欠測対応と初期状態共分散の背景資料。</p>",
+      "apiFunctions": [
+        "arima",
+        "arima0",
+        "forecastArima",
+        "forecastFromArima",
+        "kalmanForecast",
+        "kalmanLike",
+        "kalmanRun",
+        "kalmanSmooth",
+        "makeArima"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/arima.ts",
+        "src/timeseries/kalman.ts"
+      ]
     },
     {
       "id": "ripatti_palmgren2000",
+      "citationKey": "ripatti_palmgren2000",
       "type": "article",
       "title": "Estimation of Multivariate Frailty Models Using Penalized Partial Likelihood",
       "authors": [
@@ -4780,10 +5795,20 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/11129456/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>多変量対数正規フレイルティモデルを penalized partial likelihood と Laplace 近似で推定する方法。src/models/coxme.ts のランダム効果 Cox モデルの根拠。</p>",
+      "apiFunctions": [
+        "coxme"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/coxme.ts"
+      ]
     },
     {
       "id": "fisher1958",
+      "citationKey": "fisher1958",
       "type": "article",
       "title": "On Grouping for Maximum Homogeneity",
       "authors": [
@@ -4806,10 +5831,20 @@
           "url": "https://doi.org/10.1080/01621459.1958.10501479"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>群内分散を最小化する数値群分けと自動計算手順を扱う原著論文。src/multivariate/classIntervals.ts の Fisher 分類スタイルおよび一次元の最適分割に関する歴史的根拠。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/classIntervals.ts"
+      ]
     },
     {
       "id": "jenks1977",
+      "citationKey": "jenks1977",
       "type": "report",
       "title": "Optimal Data Classification for Choropleth Maps",
       "authors": [
@@ -4821,10 +5856,20 @@
         "issue": 2,
         "series": "University of Kansas Department of Geography-Meteorology Occasional Paper"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>コロプレス地図のための最適データ分類を扱う研究報告。src/multivariate/classIntervals.ts の jenks スタイルの出典。シリーズ番号を記録し、資料間で異なるページ数表記は採用しない。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/classIntervals.ts"
+      ]
     },
     {
       "id": "steel1960",
+      "citationKey": "steel1960",
       "type": "article",
       "title": "A Rank Sum Test for Comparing All Pairs of Treatments",
       "authors": [
@@ -4847,10 +5892,20 @@
           "url": "https://doi.org/10.1080/00401706.1960.10489894"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一元配置における全ペアの順位和比較法の原著。src/htest/multipleComparisons.ts の Steel 法の根拠。</p>",
+      "apiFunctions": [
+        "dscfAllPairsTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "huber1981_book",
+      "citationKey": "huber1981_book",
       "type": "book",
       "title": "Robust Statistics",
       "authors": [
@@ -4863,10 +5918,20 @@
       "identifiers": {
         "ISBN": "0-471-41805-6"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>M 推定、影響関数、ロバスト共分散推定などの理論を体系化した教科書。src/models/rlm.ts の Huber 型 M 推定・共分散の背景資料。</p>",
+      "apiFunctions": [
+        "rlm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "hampel1986_book",
+      "citationKey": "hampel1986_book",
       "type": "book",
       "title": "Robust Statistics: The Approach Based on Influence Functions",
       "authors": [
@@ -4882,10 +5947,20 @@
       "identifiers": {
         "ISBN": "0-471-82921-8"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>影響関数・ロバスト推定・尺度・回帰の体系的教科書。src/models/rlm.ts のロバスト M 推定と影響関数の理論的根拠。</p>",
+      "apiFunctions": [
+        "rlm"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rlm.ts"
+      ]
     },
     {
       "id": "koenker_bassett1978",
+      "citationKey": "koenker_bassett1978",
       "type": "article",
       "title": "Regression Quantiles",
       "authors": [
@@ -4909,10 +5984,20 @@
           "url": "https://doi.org/10.2307/1913643"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>条件付き分位点を線形計画問題として推定する分位点回帰の原著。src/models/rq.ts の最適化問題の定式化の根拠。</p>",
+      "apiFunctions": [
+        "rq"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rq.ts"
+      ]
     },
     {
       "id": "portnoy_koenker1997",
+      "citationKey": "portnoy_koenker1997",
       "type": "article",
       "title": "The Gaussian Hare and the Laplacian Tortoise: Computability of Squared-Error versus Absolute-Error Estimators",
       "authors": [
@@ -4936,10 +6021,20 @@
           "url": "https://doi.org/10.1214/ss/1030037960"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>二乗誤差推定と絶対誤差推定の計算可能性・アルゴリズムを比較する論文。src/models/rq.ts の primal-dual interior-point 法の実装背景。</p>",
+      "apiFunctions": [
+        "rq"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/rq.ts"
+      ]
     },
     {
       "id": "efron1977",
+      "citationKey": "efron1977",
       "type": "article",
       "title": "The Efficiency of Cox's Likelihood Function for Censored Data",
       "authors": [
@@ -4962,10 +6057,20 @@
           "url": "https://doi.org/10.1080/01621459.1977.10480613"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>打ち切りデータに対する Cox 部分尤度の効率と近似を扱う論文。src/models/coxph.ts の Efron tie handling の根拠。</p>",
+      "apiFunctions": [
+        "coxph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxph.ts"
+      ]
     },
     {
       "id": "breslow1974",
+      "citationKey": "breslow1974",
       "type": "article",
       "title": "Covariance Analysis of Censored Survival Data",
       "authors": [
@@ -4977,10 +6082,20 @@
         "volume": 30,
         "pages": "89-99"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>打ち切り生存データの共分散解析を扱う論文。src/models/coxph.ts の Breslow tie handling の理論的背景。</p>",
+      "apiFunctions": [
+        "coxph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxph.ts"
+      ]
     },
     {
       "id": "andersen_gill1982",
+      "citationKey": "andersen_gill1982",
       "type": "article",
       "title": "Cox's Regression Model for Counting Processes: A Large Sample Study",
       "authors": [
@@ -5004,10 +6119,20 @@
           "url": "https://doi.org/10.1214/aos/1176345976"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>カウント過程と時変共変量を含む Cox 回帰の大標本理論。src/models/coxph.ts の counting-process risk set の根拠。</p>",
+      "apiFunctions": [
+        "coxph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxph.ts"
+      ]
     },
     {
       "id": "imai_keele_tingley2010",
+      "citationKey": "imai_keele_tingley2010",
       "type": "article",
       "title": "A General Approach to Causal Mediation Analysis",
       "authors": [
@@ -5038,10 +6163,20 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/20954780/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>線形・非線形モデルにまたがる因果媒介効果の定義、識別、推定、感度分析を統一的に扱う論文。src/causal/mediate.ts の mediation アルゴリズムの根拠。</p>",
+      "apiFunctions": [
+        "mediate"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/mediate.ts"
+      ]
     },
     {
       "id": "imai_ratkovic2014",
+      "citationKey": "imai_ratkovic2014",
       "type": "article",
       "title": "Covariate Balancing Propensity Score",
       "authors": [
@@ -5065,10 +6200,20 @@
           "url": "https://doi.org/10.1111/rssb.12027"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>共変量バランス条件と処置割当モデルを同時に用いる CBPS の原著。src/causal/weightit.ts の cbps 法の根拠。</p>",
+      "apiFunctions": [
+        "weightit"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/weightit.ts"
+      ]
     },
     {
       "id": "graham_pinto_egel2012",
+      "citationKey": "graham_pinto_egel2012",
       "type": "article",
       "title": "Inverse Probability Tilting for Moment Condition Models with Missing Data",
       "authors": [
@@ -5093,10 +6238,20 @@
           "url": "https://doi.org/10.1093/restud/rdr047"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>モーメント条件モデルに対する inverse probability tilting 推定量の原著。src/causal/weightit.ts の ipt 法の根拠。</p>",
+      "apiFunctions": [
+        "weightit"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/weightit.ts"
+      ]
     },
     {
       "id": "hainmueller2012",
+      "citationKey": "hainmueller2012",
       "type": "article",
       "title": "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies",
       "authors": [
@@ -5119,10 +6274,20 @@
           "url": "https://doi.org/10.1093/pan/mpr025"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>観察研究の共変量モーメントをバランスさせる entropy balancing の原著。src/causal/weightit.ts の ebal 法の根拠。</p>",
+      "apiFunctions": [
+        "weightit"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/weightit.ts"
+      ]
     },
     {
       "id": "li_morgan_zaslavsky2018",
+      "citationKey": "li_morgan_zaslavsky2018",
       "type": "article",
       "title": "Balancing Covariates via Propensity Score Weighting",
       "authors": [
@@ -5147,10 +6312,20 @@
           "url": "https://doi.org/10.1080/01621459.2016.1260466"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>処置群間の共変量分布をバランスさせる一般的重みと overlap weights の原著。src/causal/weightit.ts の overlap weighting の根拠。</p>",
+      "apiFunctions": [
+        "weightit"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/weightit.ts"
+      ]
     },
     {
       "id": "imhof1961",
+      "citationKey": "imhof1961",
       "type": "article",
       "title": "Computing the Distribution of Quadratic Forms in Normal Variables",
       "authors": [
@@ -5173,10 +6348,22 @@
           "url": "https://doi.org/10.1093/biomet/48.3-4.419"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>正規変数の二次形式の分布を数値積分で計算する方法の原著。src/meta/metagen.ts の重み付きカイ二乗分布の積分に用いる理論的根拠。</p>",
+      "apiFunctions": [
+        "genqInterval",
+        "heterogeneityIntervals",
+        "pWeightedChisq"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts"
+      ]
     },
     {
       "id": "harville1977",
+      "citationKey": "harville1977",
       "type": "article",
       "title": "Maximum Likelihood Approaches to Variance Component Estimation and to Related Problems",
       "authors": [
@@ -5199,10 +6386,14 @@
           "url": "https://doi.org/10.1080/01621459.1977.10480998"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>分散成分の ML / REML 推定と関連問題を体系的に扱う論文。src/meta/rmaMv.ts の分散成分推定の理論的背景。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "green_silverman1994_book",
+      "citationKey": "green_silverman1994_book",
       "type": "book",
       "title": "Nonparametric Regression and Generalized Linear Models: A Roughness Penalty Approach",
       "authors": [
@@ -5216,10 +6407,20 @@
       "identifiers": {
         "ISBN": "0-412-30040-0"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>粗さペナルティによる非パラメトリック回帰と平滑化スプラインを扱う教科書。src/smoothing/smoothSpline.ts の三次スプライン基底・曲率ペナルティの理論的根拠。</p>",
+      "apiFunctions": [
+        "smoothSpline"
+      ],
+      "apiAreas": [
+        "smoothing"
+      ],
+      "sourceFiles": [
+        "src/smoothing/smoothSpline.ts"
+      ]
     },
     {
       "id": "jackson2013",
+      "citationKey": "jackson2013",
       "type": "article",
       "title": "Confidence Intervals for the Between-Study Variance in Random Effects Meta-Analysis Using Generalised Cochran Heterogeneity Statistics",
       "authors": [
@@ -5248,10 +6449,21 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26053842/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一般化 Cochran Q 統計量を反転してランダム効果メタ解析の τ² の信頼区間を求める方法。src/meta/metagen.ts の generalized Q interval の根拠。</p>",
+      "apiFunctions": [
+        "genqInterval",
+        "heterogeneityIntervals"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts"
+      ]
     },
     {
       "id": "ruecker2012",
+      "citationKey": "ruecker2012",
       "type": "article",
       "title": "Network Meta-Analysis, Electrical Networks and Graph Theory",
       "authors": [
@@ -5280,10 +6492,20 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26053424/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>ネットワークメタ解析をグラフ・電気回路として定式化し、ラプラシアン行列の Moore–Penrose 逆行列で整合的な治療効果を推定する方法。src/meta/netmeta.ts の graph-theoretic frequentist NMA の根拠。</p>",
+      "apiFunctions": [
+        "netmeta"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "white_barrett_jackson_higgins2012",
+      "citationKey": "white_barrett_jackson_higgins2012",
       "type": "article",
       "title": "Consistency and Inconsistency in Network Meta-Analysis: Model Estimation Using Multivariate Meta-Regression",
       "authors": [
@@ -5315,10 +6537,14 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26062085/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>多腕試験を含むネットワークメタ解析で整合性・非整合性モデルを多変量ランダム効果メタ回帰として推定する方法。src/meta/netmeta.ts の multivariate meta-regression による整合性評価の候補出典。ソースコメントの著者表記 (Jackson, White and Riley) とは一致しないため、実装側の参照先との対応は要確認。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "ruecker_schwarzer2015",
+      "citationKey": "ruecker_schwarzer2015",
       "type": "article",
       "title": "Ranking Treatments in Frequentist Network Meta-Analysis Works without Resampling Methods",
       "authors": [
@@ -5347,10 +6573,20 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/26227148/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>頻度論的ネットワークメタ解析の治療順位指標 P-score を導入する論文。src/meta/netmeta.ts の P-score 計算の根拠。</p>",
+      "apiFunctions": [
+        "netrank"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "ruecker_petropoulou_schwarzer2020",
+      "citationKey": "ruecker_petropoulou_schwarzer2020",
       "type": "article",
       "title": "Network Meta-Analysis of Multicomponent Interventions",
       "authors": [
@@ -5381,10 +6617,21 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/31021449/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>治療を構成要素の組合せとして扱う component network meta-analysis を説明。src/meta/netmeta.ts の additive component model の根拠。</p>",
+      "apiFunctions": [
+        "discomb",
+        "netcomb"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/netmeta.ts"
+      ]
     },
     {
       "id": "linpack1979_book",
+      "citationKey": "linpack1979_book",
       "type": "book",
       "title": "LINPACK Users' Guide",
       "authors": [
@@ -5406,10 +6653,33 @@
           "url": "https://epubs.siam.org/doi/book/10.1137/1.9781611971811"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>LINPACK の公式ユーザーズガイド。src/linalg/qr.ts の LINPACK dqrdc 型 Householder QR（限定ピボット）に対応する。実装は独立に記述され、R のソースコードを移植したものではない。</p>",
+      "apiFunctions": [
+        "kappa",
+        "qr",
+        "qrCoef",
+        "qrFitted",
+        "qrQ",
+        "qrQty",
+        "qrQy",
+        "qrR",
+        "qrResid",
+        "qrSolve",
+        "qrX"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/kappa.ts",
+        "src/linalg/qr.ts",
+        "src/linalg/solve.ts",
+        "src/linalg/svd.ts"
+      ]
     },
     {
       "id": "lapack1999_book",
+      "citationKey": "lapack1999_book",
       "type": "book",
       "title": "LAPACK Users' Guide",
       "authors": [
@@ -5443,10 +6713,39 @@
           "url": "https://www.netlib.org/lapack/lug/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>LAPACK の公式ユーザーズガイド第3版。LAPACK の LU・Cholesky・QR・固有値計算のアルゴリズムと API を確認するための包括的資料。rStats.js の実装で版を特定できるルーチンは、別レコードの LAPACK 3.12.0 / 3.12.1 ソーススナップショットに分けて示す。なお eigen.ts の固有値計算本体は EISPACK 系であり、LAPACK の dsyevr/dgeev の移植ではない。</p>",
+      "apiFunctions": [
+        "chol",
+        "chol2inv",
+        "eigen",
+        "lu",
+        "qr",
+        "qrCoef",
+        "qrFitted",
+        "qrQ",
+        "qrQty",
+        "qrQy",
+        "qrR",
+        "qrResid",
+        "qrSolve",
+        "qrX",
+        "schur"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/balance.ts",
+        "src/linalg/chol.ts",
+        "src/linalg/eigen.ts",
+        "src/linalg/lu.ts",
+        "src/linalg/qr.ts",
+        "src/linalg/schur.ts"
+      ]
     },
     {
       "id": "eispack1976_book",
+      "citationKey": "eispack1976_book",
       "type": "book",
       "title": "Matrix Eigensystem Routines — EISPACK Guide",
       "authors": [
@@ -5476,10 +6775,25 @@
           "url": "https://doi.org/10.1007/3-540-07546-1"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>EISPACK の固有値・固有ベクトル計算ルーチンの公式ガイド。src/linalg/eigen.ts の対称三重対角化・QL 法および非対称 Hessenberg 化・QR 法、src/linalg/svd.ts の EISPACK 系 SVD 手順のアルゴリズム系譜を示す。</p>",
+      "apiFunctions": [
+        "eigen",
+        "schur",
+        "svd"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/balance.ts",
+        "src/linalg/eigen.ts",
+        "src/linalg/schur.ts",
+        "src/linalg/svd.ts"
+      ]
     },
     {
       "id": "higham2005",
+      "citationKey": "higham2005",
       "type": "article",
       "title": "The Scaling and Squaring Method for the Matrix Exponential Revisited",
       "authors": [
@@ -5506,10 +6820,21 @@
           "url": "https://eprints.maths.manchester.ac.uk/634/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>行列指数関数をスケーリング・二乗法と Padé 近似で計算する方法の誤差解析と次数選択を示す論文。src/linalg/expm.ts の Higham08 / Higham08.b 系列（次数 3, 5, 7, 9, 13）の根拠。</p>",
+      "apiFunctions": [
+        "expm"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/balance.ts",
+        "src/linalg/expm.ts"
+      ]
     },
     {
       "id": "forsythe_malcolm_moler1977_book",
+      "citationKey": "forsythe_malcolm_moler1977_book",
       "type": "book",
       "title": "Computer Methods for Mathematical Computations",
       "authors": [
@@ -5524,10 +6849,21 @@
       "identifiers": {
         "ISBN": "0-13-165332-6"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>数値計算の標準的教科書。src/numerics/interp.ts が明記する fmm 三次スプライン係数の出典（第4.4節）および自然・周期境界条件の定式化の参考文献。</p>",
+      "apiFunctions": [
+        "spline",
+        "splinefun"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "fritsch_carlson1980",
+      "citationKey": "fritsch_carlson1980",
       "type": "article",
       "title": "Monotone Piecewise Cubic Interpolation",
       "authors": [
@@ -5551,10 +6887,21 @@
           "url": "https://doi.org/10.1137/0717021"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>単調性を保つ区分三次補間の原著。src/numerics/interp.ts の monoH.FC 法の根拠。</p>",
+      "apiFunctions": [
+        "spline",
+        "splinefun"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "hyman1983",
+      "citationKey": "hyman1983",
       "type": "article",
       "title": "Accurate Monotonicity Preserving Cubic Interpolation",
       "authors": [
@@ -5577,10 +6924,21 @@
           "url": "https://doi.org/10.1137/0904045"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>局所単調性を保つ三次 Hermite 補間の原著。src/numerics/interp.ts の hyman 法の根拠。</p>",
+      "apiFunctions": [
+        "spline",
+        "splinefun"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/numerics/interp.ts"
+      ]
     },
     {
       "id": "hairer_noersett_wanner1993_book",
+      "citationKey": "hairer_noersett_wanner1993_book",
       "type": "book",
       "title": "Solving Ordinary Differential Equations I: Nonstiff Problems",
       "authors": [
@@ -5606,10 +6964,20 @@
           "url": "https://doi.org/10.1007/978-3-540-78862-1"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>非 stiff 常微分方程式の数値解法を扱う教科書。Runge–Kutta 法を含む ODE 数値積分の理論的背景。src/numerics/ode.ts の固定刻み Euler・Heun (rk2)・古典的 RK4 の一般的な参考資料であり、各係数の直接の実装出典とまでは主張しない。</p>",
+      "apiFunctions": [
+        "ode"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/numerics/ode.ts"
+      ]
     },
     {
       "id": "cephes_doubledoc",
+      "citationKey": "cephes_doubledoc",
       "type": "software",
       "title": "Cephes Mathematical Library: Double Precision Special Functions",
       "authors": [
@@ -5630,10 +6998,27 @@
           "url": "https://netlib.sandia.gov/cephes/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/ndtri.ts および erf.ts が Cephes 由来の近似式・有理関数を含むことを示すアルゴリズム系譜の資料。個々の実装は SciPy xsf の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>",
+      "apiFunctions": [
+        "erf",
+        "erfc",
+        "gammainc",
+        "qnorm"
+      ],
+      "apiAreas": [
+        "distributions",
+        "special"
+      ],
+      "sourceFiles": [
+        "src/distributions/normal.ts",
+        "src/special/erf.ts",
+        "src/special/igam.ts",
+        "src/special/ndtri.ts"
+      ]
     },
     {
       "id": "scipy_xsf_c6a3afe",
+      "citationKey": "scipy_xsf_c6a3afe",
       "type": "software",
       "title": "SciPy XSF special-functions source snapshot c6a3afe",
       "authors": [
@@ -5650,10 +7035,27 @@
           "url": "https://github.com/scipy/xsf/commit/c6a3afef194c58892c67266c28d52773e7a61389"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>src/special/ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>",
+      "apiFunctions": [
+        "erf",
+        "erfc",
+        "gammainc",
+        "qnorm"
+      ],
+      "apiAreas": [
+        "distributions",
+        "special"
+      ],
+      "sourceFiles": [
+        "src/distributions/normal.ts",
+        "src/special/erf.ts",
+        "src/special/igam.ts",
+        "src/special/ndtri.ts"
+      ]
     },
     {
       "id": "boost_math_bessel_0a0fb4e",
+      "citationKey": "boost_math_bessel_0a0fb4e",
       "type": "software",
       "title": "Boost.Math Bessel-function implementation source snapshot 0a0fb4e",
       "authors": [
@@ -5676,10 +7078,24 @@
           "url": "https://www.boost.org/doc/libs/1_61_0/libs/math/doc/html/math_toolkit/credits.html"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>src/special/besselJY.ts と besselIK.ts のヘッダーに記録された Boost.Math 移植元コミット。J/Y および I/K の数値アルゴリズムの直接のソフトウェア由来を示す。個々の特殊関数の数学的原著を置き換える文献ではない。</p>",
+      "apiFunctions": [
+        "besselI",
+        "besselJ",
+        "besselK",
+        "besselY"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/special/besselIK.ts",
+        "src/special/besselJY.ts"
+      ]
     },
     {
       "id": "games_howell1976",
+      "citationKey": "games_howell1976",
       "type": "article",
       "title": "Pairwise Multiple Comparison Procedures with Unequal N's and/or Variances: A Monte Carlo Study",
       "authors": [
@@ -5703,10 +7119,20 @@
           "url": "https://doi.org/10.3102/10769986001002113"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>不等標本数・不等分散の条件下でのペアワイズ多重比較手順を比較した論文。src/htest/multipleComparisons.ts の Games–Howell 法の根拠。</p>",
+      "apiFunctions": [
+        "gamesHowellTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "critchlow_fligner1991",
+      "citationKey": "critchlow_fligner1991",
       "type": "article",
       "title": "On Distribution-Free Multiple Comparisons in the One-Way Analysis of Variance",
       "authors": [
@@ -5730,10 +7156,20 @@
           "url": "https://doi.org/10.1080/03610929108830487"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一元配置における分布自由な多重比較を扱い、Steel–Dwass 法を含むペアワイズ順位比較の漸近近似と同時信頼区間を論じた論文。src/htest/multipleComparisons.ts の Critchlow–Fligner 法の根拠。</p>",
+      "apiFunctions": [
+        "dscfAllPairsTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "steel1959",
+      "citationKey": "steel1959",
       "type": "article",
       "title": "A Multiple Comparison Rank Sum Test: Treatments versus Control",
       "authors": [
@@ -5756,10 +7192,20 @@
           "url": "https://doi.org/10.2307/2527654"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>順位和に基づき複数処置群を対照群と比較する Steel 法の原著。src/htest/multipleComparisons.ts の Steel many-to-one 法の根拠。Steel (1960) の全ペア比較論文とは別文献。</p>",
+      "apiFunctions": [
+        "manyOneUTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "dwass1960",
+      "citationKey": "dwass1960",
       "type": "chapter",
       "title": "Some k-Sample Rank-Order Tests",
       "authors": [
@@ -5771,10 +7217,20 @@
         "publisher": "Stanford University Press",
         "pages": "198-202"
       },
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>k 標本の順位検定を扱う論文集所収章。src/htest/multipleComparisons.ts の Dwass 法の出典。</p>",
+      "apiFunctions": [
+        "dscfAllPairsTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "ruben1962",
+      "citationKey": "ruben1962",
       "type": "article",
       "title": "Probability Content of Regions Under Spherical Normal Distributions, IV: The Distribution of Homogeneous and Non-Homogeneous Quadratic Functions of Normal Variables",
       "authors": [
@@ -5797,10 +7253,20 @@
           "url": "https://doi.org/10.1214/aoms/1177704580"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>正規変数の二次形式の分布に対する Ruben の級数展開の原著。src/meta/genq.ts の weighted chi-square 分布の級数計算の根拠。</p>",
+      "apiFunctions": [
+        "pWeightedChisq"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts"
+      ]
     },
     {
       "id": "dersimonian_kacker2007",
+      "citationKey": "dersimonian_kacker2007",
       "type": "article",
       "title": "Random-effects Model for Meta-analysis of Clinical Trials: An Update",
       "authors": [
@@ -5830,10 +7296,21 @@
           "url": "https://pubmed.ncbi.nlm.nih.gov/16807131/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一般化 Q 統計量を含むランダム効果メタ解析の方法モーメント推定量を整理した論文。src/meta/genq.ts の GENQ 法の根拠。</p>",
+      "apiFunctions": [
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts"
+      ]
     },
     {
       "id": "jackson_turner_rhodes_viechtbauer2014",
+      "citationKey": "jackson_turner_rhodes_viechtbauer2014",
       "type": "article",
       "title": "Methods for Calculating Confidence and Credible Intervals for the Residual Between-Study Variance in Random Effects Meta-Regression Models",
       "authors": [
@@ -5862,10 +7339,21 @@
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4160560/"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>一般化 Cochran Q 統計量とそのモーメントをメタ回帰へ拡張する方法を提示した論文。src/meta/genq.ts の moderators を含む GENQM 系の根拠。Jackson (2013) の単純メタ解析における Q-profile 区間とは区別する。</p>",
+      "apiFunctions": [
+        "rma",
+        "rmaMv"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts"
+      ]
     },
     {
       "id": "lapack3121_source",
+      "citationKey": "lapack3121_source",
       "type": "software",
       "title": "LAPACK Reference Source, Release v3.12.1",
       "authors": [
@@ -5906,10 +7394,22 @@
           "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.1/SRC/dorm2r.f"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>src/linalg/qr.ts が lapack:true の分岐で明記する LAPACK 3.12.1 の列ピボット QR 参照実装。dgeqp3/dlaqp2/dlarfg/dlarf1f/dorm2r の版を固定して参照する。Cholesky、balancing、Schur、solve の各実装は LAPACK 3.12.0 と明記されているため、別レコードに分けた。</p>",
+      "apiFunctions": [
+        "lu",
+        "qr"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/lu.ts",
+        "src/linalg/qr.ts"
+      ]
     },
     {
       "id": "lapack3120_source",
+      "citationKey": "lapack3120_source",
       "type": "software",
       "title": "LAPACK Reference Source, Release v3.12.0",
       "authors": [
@@ -5974,10 +7474,36 @@
           "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>",
+      "apiFunctions": [
+        "chol",
+        "chol2inv",
+        "det",
+        "determinant",
+        "eigen",
+        "expm",
+        "kappa",
+        "rcond",
+        "schur",
+        "solve"
+      ],
+      "apiAreas": [
+        "linalg"
+      ],
+      "sourceFiles": [
+        "src/linalg/balance.ts",
+        "src/linalg/chol.ts",
+        "src/linalg/eigen.ts",
+        "src/linalg/expm.ts",
+        "src/linalg/kappa.ts",
+        "src/linalg/schur.ts",
+        "src/linalg/solve.ts",
+        "src/linalg/svd.ts"
+      ]
     },
     {
       "id": "linwei1989",
+      "citationKey": "linwei1989",
       "type": "article",
       "title": "The Robust Inference for the Cox Proportional Hazards Model",
       "authors": [
@@ -6001,10 +7527,20 @@
           "url": "https://doi.org/10.1080/01621459.1989.10478874"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>モデル誤指定を許す Cox 比例ハザードモデルのロバスト共分散推定量と推論の原著。src/models/coxph.ts の cluster / robust sandwich variance の根拠。</p>",
+      "apiFunctions": [
+        "coxph"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/coxph.ts"
+      ]
     },
     {
       "id": "therneau_gramsch_pankratz2003",
+      "citationKey": "therneau_gramsch_pankratz2003",
       "type": "article",
       "title": "Penalized Survival Models and Frailty",
       "authors": [
@@ -6029,7 +7565,16 @@
           "url": "https://doi.org/10.1198/1061860031365"
         }
       ],
-      "hasJapaneseAnnotation": true
+      "noteJa": "<p>Cox モデルにおける penalized likelihood と gamma / Gaussian frailty の計算方法を扱う論文。src/models/coxme.ts の Gaussian frailty、penalized partial likelihood と Laplace 近似の背景資料。</p>",
+      "apiFunctions": [
+        "coxme"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/coxme.ts"
+      ]
     }
   ]
 }
