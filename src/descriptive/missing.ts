@@ -59,9 +59,8 @@ export function completeCases(...args: (MissingVector | DataFrame)[]): boolean[]
  * naOmit([1, NaN, 3]); // [1, 3]
  * ```
  *
- * @param x Numeric or categorical vector from which missing values are omitted.
- * @category Data frames
  * @param x Numeric, string, boolean, or nullable vector from which missing values are omitted.
+ * @category Data frames
  */
 export function naOmit(x: readonly number[] | Float64Array): number[];
 export function naOmit<T extends string | boolean | number>(x: readonly (T | null)[]): T[];
