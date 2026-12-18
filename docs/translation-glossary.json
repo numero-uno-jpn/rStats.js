@@ -4587,8 +4587,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "Pearson's chi-squared test using count data: a goodness-of-fit test for a vector of counts, or a test of independence for a contingency table.",
-      "context": "Categorical count data; the null hypothesis depends on whether the input is a count vector or a contingency table.",
+      "definition": "Pearson's chi-squared test for categorical counts. For a goodness-of-fit vector, X² = Σ (Oᵢ − Eᵢ)² / Eᵢ with Eᵢ = n pᵢ and k − 1 degrees of freedom. For a contingency table, Eᵢⱼ is the product of the row and column totals divided by N, and the degrees of freedom are (r − 1)(c − 1).",
+      "context": "The `chisqTest()` result. A count vector tests goodness of fit; a contingency table tests independence (a one-row or one-column matrix is treated as goodness of fit). The default asymptotic p-value is the upper tail of the chi-squared reference distribution.",
       "translations": {
         "en": "Pearson's Chi-squared test",
         "ja": "Pearson のカイ二乗検定",
@@ -4599,7 +4599,8 @@
         "ko": "Pearson 카이제곱 검정",
         "ptBR": "Teste qui-quadrado de Pearson"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "Yates' continuity correction is applied only to 2 × 2 tables (with the correction capped by the smallest absolute observed-minus-expected difference). `simulatePValue: true` uses multinomial samples for goodness of fit or random tables with fixed margins for independence; the simulated statistic is uncorrected and the reported p-value uses (1 + exceedances)/(B + 1). `nMinus1: true` instead scales the uncorrected Pearson statistic by (N − 1)/N for contingency tables and cannot be combined with Yates correction."
     },
     {
       "id": "fisherExactCountTest",
