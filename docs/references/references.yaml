@@ -1,0 +1,2861 @@
+# references.yaml
+# ReactiveStat プロジェクト — 統計手法の参考文献データベース
+#
+# ID 規則: 筆頭著者姓 (小文字) + 西暦4桁
+#          同一著者・同年の場合は末尾に a/b を付加
+#          書籍は末尾に _book を付加
+#
+# type: article | book | report | webpage
+#
+# links: ラベル → URL のマッピング。複数指定可。
+#   使用例: PubMed / DOI / Full text / PDF / Web
+#
+# DokuWiki ページでの使用方法:
+#   <php>
+#   $references = ['campbell2007', 'lydersen2009'];
+#   include(SCRIPTDIR . '/stats/resources/render_references.php');
+#   </php>
+
+references:
+
+  # ─── 2×2 分割表 ───────────────────────────────────────────────
+
+  boschloo1970:
+    type: article
+    authors: [Boschloo RD]
+    year: 1970
+    title: "Raised conditional level of significance for the 2×2-table when testing the equality of two probabilities"
+    journal: "Statistica Neerlandica"
+    volume: 24
+    pages: "1-9"
+    note_ja: |
+      <p>非条件付き正確検定 (Boschloo 検定) の原著論文。</p>
+      <p>Fisher 検定が行合計・列合計の両方を固定して確率を計算する
+      「条件付き」アプローチをとるのに対し、Boschloo 検定は
+      行合計のみを固定し、Fisher 検定の p 値を検定統計量として
+      ヌイサンスパラメータ (真の成功確率) について最大化する。</p>
+      <p>数学的に「Fisher 検定より常に検出力が高い」ことが証明できる
+      唯一の 2×2 正確検定として、Lydersen et al. (2009) に
+      「ゴールドスタンダード」と位置づけられた。</p>
+      <p>計算負荷が大きいため長年普及しなかったが、現代の計算機環境
+      では実用的になっている。</p>
+
+  campbell2007:
+    type: article
+    authors: [Campbell I]
+    year: 2007
+    title: "Chi-squared and Fisher-Irwin tests of two-by-two tables with small sample recommendations"
+    journal: "Statistics in Medicine"
+    volume: 26
+    issue: 19
+    pages: "3661-3675"
+    doi: "10.1002/sim.2832"
+    pmid: 17315184
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/17315184/"
+    note_ja: |
+      <p>2×2 分割表の 7 種類の検定手法を網羅的にシミュレーション比較した
+      影響力の大きい論文。主な貢献は 2 点。</p>
+      <p>(1) Fisher 正確確率検定が過度に保守的になる問題 (真に差があるのに
+      検出できない第二種過誤の増大) を定量的に示した。</p>
+      <p>(2) N-1 カイ二乗検定 (Pearson カイ二乗統計量に (N-1)/N を乗じた
+      E.S. Pearson の補正) が、小標本でも第一種過誤率・検出力の両面で
+      優れていることを示し、期待度数 ≥ 1 の場合の第一推奨手法とした。</p>
+      <p>また、"期待度数 5 未満→Fisher" という Cochran (1954) 由来の
+      ルールがカイ二乗近似の精度に関する話であり「Fisher を使う根拠」
+      とはならないことを明確に指摘した。</p>
+      <p>Campbell 自身が "期待度数 5 未満" という閾値は
+      Cochran が恣意的に選んだものであると指摘している。</p>
+
+  lydersen2009:
+    type: article
+    authors: [Lydersen S, Fagerland MW, Laake P]
+    year: 2009
+    title: "Recommended tests for association in 2×2 tables"
+    journal: "Statistics in Medicine"
+    volume: 28
+    issue: 7
+    pages: "1159-1175"
+    doi: "10.1002/sim.3531"
+    pmid: 19170020
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/19170020/"
+    note_ja: |
+      <p>2×2 分割表に対する多数の検定手法を広範なシミュレーションで比較し、
+      実践的な推奨手法を提示した論文。主な結論は以下の通り。</p>
+      <p>(1) Boschloo 検定が「最も検出力の高い 2×2 正確検定」であり、
+      数学的に Fisher 条件付き正確検定より常に高い検出力を持つ。</p>
+      <p>(2) Fisher mid-p 法は計算がシンプルで Boschloo に準ずる検出力を
+      持ち、「実用的な代替手法」として推奨できる。</p>
+      <p>(3) Yates の連続性補正・Fisher 条件付き正確検定の日常的な使用は
+      過度に保守的になるため推奨しない。</p>
+      <p>Campbell (2007) と本論文が 2×2 分割表における
+      「現代的推奨」の二大根拠論文となっている。</p>
+
+  fagerland2017_book:
+    type: book
+    authors: [Fagerland MW, Lydersen S, Laake P]
+    year: 2017
+    title: "Statistical Analysis of Contingency Tables"
+    publisher: "Chapman and Hall/CRC"
+    note_ja: |
+      <p>分割表の統計解析に関する包括的な教科書。2×2 表から
+      多次元分割表まで、各種検定・効果量・信頼区間の理論と実装を
+      詳述している。Boschloo 検定・mid-p 法などの現代的手法についても
+      詳しく解説されており、査読者への反論根拠として引用できる
+      権威ある書籍。著者 3 名は Lydersen et al. (2009) の執筆者と同一。</p>
+
+  agresti2002:
+    type: book
+    authors: [Agresti A]
+    year: 2002
+    title: "Categorical Data Analysis"
+    edition: 2
+    publisher: "Wiley"
+    note_ja: |
+      <p>カテゴリカルデータ解析の標準的教科書（第 2 版）。</p>
+      <p>ロジスティック回帰、順序回帰、対数線形モデル、
+      一般化線形モデルなど広範なトピックを網羅する。</p>
+      <p>分割表の検定・効果量・信頼区間についての理論的背景を
+      詳述しており、当該分野で最も広く参照される教科書の一つ。</p>
+      <p>2012 年に第 3 版が刊行されており、
+      新規の引用には第 3 版 (agresti2012) を推奨。</p>
+
+  zou2004:
+    type: article
+    authors: [Zou G]
+    year: 2004
+    title: "A modified Poisson regression approach to prospective studies with binary data"
+    journal: "American Journal of Epidemiology"
+    volume: 159
+    issue: 7
+    pages: "702-706"
+    pmid: 15033648
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/15033648/"
+    note_ja: |
+      <p>2 値アウトカムのリスク比を推定するための修正ポアソン回帰を提案した論文。</p>
+      <p>ポアソン回帰 (log リンク) にロバスト標準誤差 (サンドイッチ推定) を組み合わせることで、
+      log-binomial モデルの収束の難しさを避けつつ、正しいリスク比とその信頼区間を得る方法を示した。</p>
+      <p>コホート研究・横断研究でオッズ比ではなくリスク比を直接推定したい場合の
+      標準的手法として広く用いられる。PMID: 15033648。</p>
+
+  agresti2012:
+    type: book
+    authors: [Agresti A]
+    year: 2012
+    title: "Categorical Data Analysis"
+    edition: 3
+    publisher: "Wiley"
+    note_ja: |
+      <p>カテゴリカルデータ解析の標準的教科書（第 3 版）。</p>
+      <p>第 2 版 (2002) の改訂・拡充版。一般化線形混合モデルや
+      ベイズ的アプローチなど、より現代的な手法が追加されている。</p>
+      <p>2024年に第4版が刊行済み。新規の引用は最新版を確認すること。</p>
+
+  yates1934:
+    type: article
+    authors: [Yates F]
+    year: 1934
+    title: "Contingency tables involving small numbers and the χ² test"
+    journal: "Supplement to the Journal of the Royal Statistical Society"
+    volume: 1
+    issue: 2
+    pages: "217-235"
+    doi: "10.2307/2983604"
+    links:
+      DOI: "https://doi.org/10.2307/2983604"
+    note_ja: |
+      <p>2×2 分割表のカイ二乗検定に対する連続性補正 (Yates の補正) を提案した論文。</p>
+      <p>離散的な度数を連続分布で近似する誤差を減らすため、観測度数と期待度数の差から 0.5 を差し引く。</p>
+      <p>現在では保守的になりすぎるとして日常的な使用は推奨されない (Campbell 2007・Lydersen 2009)。</p>
+
+  fisher1935:
+    type: article
+    authors: [Fisher RA]
+    year: 1935
+    title: "The logic of inductive inference"
+    journal: "Journal of the Royal Statistical Society"
+    volume: 98
+    issue: 1
+    pages: "39-82"
+    doi: "10.2307/2342435"
+    links:
+      DOI: "https://doi.org/10.2307/2342435"
+    note_ja: |
+      <p>周辺度数を固定した条件のもとで 2×2 分割表の正確な確率を求める考え方 (Fisher の正確確率検定) を論じた論文。</p>
+      <p>同時期に Irwin (1935) も同じ検定を独立に示しており、両者の名を取って Fisher-Irwin 検定とも呼ばれる。</p>
+
+  irwin1935:
+    type: article
+    authors: [Irwin JO]
+    year: 1935
+    title: "Tests of significance for differences between percentages based on small numbers"
+    journal: "Metron"
+    volume: 12
+    pages: "83-94"
+    note_ja: |
+      <p>Fisher (1935) と独立に、2 群の比率の差に対する正確検定を示した論文。</p>
+      <p>Campbell (2007) は、両側 p 値を「観測された表以下の確率を持つ表の確率の合計」で求める方式を Fisher-Irwin 検定と呼んでいる。</p>
+
+  pearson1947:
+    type: article
+    authors: [Pearson ES]
+    year: 1947
+    title: "The choice of statistical tests illustrated on the interpretation of data classed in a 2×2 table"
+    journal: "Biometrika"
+    volume: 34
+    issue: "1-2"
+    pages: "139-167"
+    doi: "10.1093/biomet/34.1-2.139"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/34.1-2.139"
+    note_ja: |
+      <p>2×2 分割表の検定の選び方を論じた論文。</p>
+      <p>カイ二乗統計量に (N-1)/N を掛ける N-1 カイ二乗検定の出典であり、Campbell (2007) が小標本での第一推奨とした手法の原点にあたる。</p>
+
+  cochran1954:
+    type: article
+    authors: [Cochran WG]
+    year: 1954
+    title: "Some methods for strengthening the common χ² tests"
+    journal: "Biometrics"
+    volume: 10
+    issue: 4
+    pages: "417-451"
+    doi: "10.2307/3001616"
+    links:
+      DOI: "https://doi.org/10.2307/3001616"
+    note_ja: |
+      <p>カイ二乗検定の使い方を総合的に論じた論文。</p>
+      <p>「期待度数 5 未満のセルがあればカイ二乗近似を避ける」という広く引用される目安の出典であり、比率の傾向の検定 (後の Cochran-Armitage 検定) も提案している。</p>
+      <p>期待度数の目安は近似の精度に関する経験則で、Campbell (2007) はこの閾値に強い根拠がないことを指摘している。</p>
+
+  armitage1955:
+    type: article
+    authors: [Armitage P]
+    year: 1955
+    title: "Tests for linear trends in proportions and frequencies"
+    journal: "Biometrics"
+    volume: 11
+    issue: 3
+    pages: "375-386"
+    doi: "10.2307/3001775"
+    links:
+      DOI: "https://doi.org/10.2307/3001775"
+    note_ja: |
+      <p>順序のある群に沿って比率が直線的に増える (または減る) 傾向を検定する方法を示した論文。</p>
+      <p>Cochran (1954) とあわせて Cochran-Armitage 検定と呼ばれ、用量反応関係の検討などに用いられる。</p>
+
+  lancaster1961:
+    type: article
+    authors: [Lancaster HO]
+    year: 1961
+    title: "Significance tests in discrete distributions"
+    journal: "Journal of the American Statistical Association"
+    volume: 56
+    issue: 294
+    pages: "223-234"
+    doi: "10.1080/01621459.1961.10482105"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1961.10482105"
+    note_ja: |
+      <p>離散分布にもとづく検定で mid-p 値を提案した論文。</p>
+      <p>観測値と同じ確率の部分を半分だけ数えることで、Fisher の正確確率検定などの保守性を緩和する。</p>
+
+  haberman1973:
+    type: article
+    authors: [Haberman SJ]
+    year: 1973
+    title: "The analysis of residuals in cross-classified tables"
+    journal: "Biometrics"
+    volume: 29
+    issue: 1
+    pages: "205-220"
+    doi: "10.2307/2529686"
+    links:
+      DOI: "https://doi.org/10.2307/2529686"
+    note_ja: |
+      <p>分割表の調整済み残差 (adjusted residuals) を示した論文。</p>
+      <p>カイ二乗検定で有意になったとき、どのセルが期待より多い (少ない) かを調べる事後の分析に用いられる。</p>
+
+  kendall1938:
+    type: article
+    authors: [Kendall MG]
+    year: 1938
+    title: "A new measure of rank correlation"
+    journal: "Biometrika"
+    volume: 30
+    issue: "1-2"
+    pages: "81-93"
+    doi: "10.1093/biomet/30.1-2.81"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/30.1-2.81"
+    note_ja: |
+      <p>Kendall の順位相関係数 (τ) の原著論文。</p>
+      <p>2 つの順位の組で、順序が一致するペアと不一致のペアの数の差から相関を測る。</p>
+
+  goodman1954:
+    type: article
+    authors: [Goodman LA, Kruskal WH]
+    year: 1954
+    title: "Measures of association for cross classifications"
+    journal: "Journal of the American Statistical Association"
+    volume: 49
+    issue: 268
+    pages: "732-764"
+    doi: "10.1080/01621459.1954.10501231"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1954.10501231"
+    note_ja: |
+      <p>分割表の関連の指標を体系的に整理した論文。</p>
+      <p>順序のある分割表の関連を測る Goodman-Kruskal のガンマ (γ) の出典。</p>
+
+  richardson2011:
+    type: article
+    authors: [Richardson JTE]
+    year: 2011
+    title: "The analysis of 2 × 2 contingency tables—Yet again"
+    journal: "Statistics in Medicine"
+    volume: 30
+    issue: 8
+    pages: "890"
+    doi: "10.1002/sim.4116"
+    links:
+      DOI: "https://doi.org/10.1002/sim.4116"
+    note_ja: |
+      <p>Campbell (2007) の推奨を支持し、2×2 分割表では N-1 カイ二乗検定を用いるべきだと論じた短報。</p>
+
+  # ─── マクネマー検定 ───────────────────────────────────────────
+
+  mcnemar1947:
+    type: article
+    authors: [McNemar Q]
+    year: 1947
+    title: "Note on the sampling error of the difference between correlated proportions or percentages"
+    journal: "Psychometrika"
+    volume: 12
+    issue: 2
+    pages: "153-157"
+    doi: "10.1007/BF02295996"
+    links:
+      DOI: "https://doi.org/10.1007/BF02295996"
+    note_ja: |
+      <p>マクネマー検定の原著論文。対応のある 2 値データにおける
+      相関比率間の差の標本誤差について論じ、現在「マクネマー検定」
+      と呼ばれる検定統計量 χ² = (b-c)² / (b+c) の基礎を提示した。</p>
+      <p>論文自体は短い技術的ノートであり、統計量の提案が主目的。</p>
+      <p>実際に広く使われるようになったのは後年のことで、
+      現在では対応のある 2 値データ比較の標準手法として確立している。</p>
+
+  connor1987:
+    type: article
+    authors: [Connor RJ]
+    year: 1987
+    title: "Sample size for testing differences in proportions for the paired-sample design"
+    journal: "Biometrics"
+    volume: 43
+    issue: 1
+    pages: "207-211"
+    pmid: 3567305
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/3567305/"
+    note_ja: |
+      <p>マクネマー検定 (対応のある 2 値データの比較) のサンプルサイズ・検出力の計算式を示した論文。
+      不一致の割合 (b/N・c/N) から必要なペア数を求める。</p>
+      <p>連続性補正なしのカイ二乗検定を前提とした正規近似の式で、本サイトの McNemar 検定のサンプルサイズ・検出力の計算はこの式による。</p>
+
+  fagerland2013:
+    type: article
+    authors: [Fagerland MW, Lydersen S, Laake P]
+    year: 2013
+    title: "The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional"
+    journal: "BMC Medical Research Methodology"
+    volume: 13
+    pages: "91"
+    doi: "10.1186/1471-2288-13-91"
+    pmid: 23848987
+    links:
+      Full text: "https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-13-91"
+    note_ja: |
+      <p>マクネマー検定の 4 手法 (漸近検定、連続性補正付き漸近検定、
+      正確検定、mid-p 検定) を広範なシミュレーションで比較した
+      決定的論文。BMC オープンアクセスで誰でも全文取得可能。</p>
+      <p>主な知見は以下の通り。</p>
+      <p>(1) Mid-p 検定が第一種過誤率・検出力のバランスで最も優れており、
+      あらゆるサンプルサイズで推奨できる第一選択手法である。</p>
+      <p>(2) 正確検定 (Exact test) は理論的に正確だが、離散性により
+      過度に保守的になり検出力が著しく低い。b+c < 6 では
+      必ず非有意 (p > 0.05) になるという致命的な欠陥がある。</p>
+      <p>(3) 連続性補正付き漸近検定も過度に保守的であり推奨しない。</p>
+      <p>(4) 大サンプル (b+c ≥ 30) では漸近検定も許容できる。</p>
+      <p>R の mcnemar.test() は連続性補正あり (correct=TRUE) がデフォルトで
+      あり、推奨されない手法が R の標準として使われているという問題を
+      指摘する文脈でも引用される。</p>
+
+  fagerland2014:
+    type: article
+    authors: [Fagerland MW, Lydersen S, Laake P]
+    year: 2014
+    title: "Recommended tests and confidence intervals for paired binomial proportions"
+    journal: "Statistics in Medicine"
+    volume: 33
+    issue: 16
+    pages: "2850-2875"
+    doi: "10.1002/sim.6148"
+    links:
+      DOI: "https://doi.org/10.1002/sim.6148"
+    note_ja: |
+      <p>対応のある二値比率に対する推定（区間推定）に関する論文。</p>
+      <p>fagerland2013 が検定の比較であるのに対し、
+      本論文は信頼区間の構成法を網羅的に比較している。</p>
+      <p>効果量の区間推定を重視する現代の論文報告規準において、
+      マクネマー検定の補完情報として参照価値が高い。</p>
+      <p>著者 3 名は Lydersen et al. (2009) および fagerland2013 と同一。</p>
+
+  fleiss2003:
+    type: book
+    authors: [Fleiss JL, Levin B, Paik MC]
+    year: 2003
+    title: "Statistical Methods for Rates and Proportions"
+    edition: 3
+    publisher: "Wiley"
+    note_ja: |
+      <p>率・比率の統計解析に関する包括的な教科書（第 3 版）。</p>
+      <p>2×2 分割表・マクネマー検定・カッパ統計量・生存分析など
+      医学・疫学で頻繁に用いられる手法を詳述。</p>
+      <p>サンプルサイズ計算の章も充実しており、
+      標準的な参考書として広く引用される。</p>
+      <p>Fleiss は Kappa 統計量の普及にも貢献した著者として知られる。</p>
+
+  # ─── 傾向スコアマッチング ──────────────────────────────────────
+
+  austin2011:
+    type: article
+    authors: [Austin PC]
+    year: 2011
+    title: "Comparing paired vs non-paired statistical methods of analyses when making inferences about absolute risk reductions in propensity-score matched samples"
+    journal: "Statistics in Medicine"
+    volume: 30
+    issue: 11
+    pages: "1292-1301"
+    doi: "10.1002/sim.4200"
+    links:
+      DOI: "https://doi.org/10.1002/sim.4200"
+    note_ja: |
+      <p>傾向スコアマッチング (PSM) 後の解析手法をシミュレーションで
+      比較した論文。二値アウトカム（リスク差・絶対リスク減少）に
+      限定した研究であり、1:1 マッチング後に対応のある手法
+      (McNemar 検定) を使うことで、対応なしの手法より
+      適切な第一種過誤率と信頼区間のカバー率が得られることを示した。</p>
+      <p>PSM 後の解析において「対応あり」検定を選ぶ根拠として広く引用される。</p>
+      <p>PSM の普及に伴い実証研究での引用が急増した重要論文の一つ。</p>
+      <p>著者の Austin は PSM に関する方法論論文を多数発表しており、
+      この分野の第一人者として知られる。</p>
+
+  austin2011caliper:
+    type: article
+    authors: [Austin PC]
+    year: 2011
+    title: "Optimal caliper widths for propensity-score matching when estimating differences in means and differences in proportions in observational studies"
+    journal: "Pharmaceutical Statistics"
+    volume: 10
+    issue: 2
+    pages: "150-161"
+    doi: "10.1002/pst.433"
+    links:
+      DOI: "https://doi.org/10.1002/pst.433"
+    note_ja: |
+      <p>傾向スコアマッチングの caliper (許容差) の幅をシミュレーションで比較した論文。
+      傾向スコアのロジットについて、処理群と対照群の標準偏差をプールしたものの
+      0.2 倍を caliper とすることを推奨した。</p>
+
+  # ─── サンプルサイズ計算: Selection Design ────────────────────────
+
+  simon1985:
+    type: article
+    authors: [Simon R, Wittes RE, Ellenberg SS]
+    year: 1985
+    title: "Randomized phase II clinical trials"
+    journal: "Cancer Treatment Reports"
+    volume: 69
+    issue: 12
+    pages: "1375-1381"
+    pmid: 4075313
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/4075313/"
+    note_ja: |
+      <p>無作為化第 2 相試験における Selection Design の原著論文。</p>
+      <p>複数の治療群から「最も有望な 1 つ」を第 3 相試験に進めるための
+      試験デザインを提案し、そのために必要なサンプルサイズを
+      正解確率 PCS (Probability of Correct Selection) で設計する
+      枠組みを示した。PCS の目標値は試験ごとに設定するものとされており、
+      後の実践では 0.80〜0.90 が多く用いられている。</p>
+      <p>現代の第 2 相試験設計の理論的基礎を築いた論文。</p>
+      <p>腫瘍学・臨床試験の文脈で現在も広く引用されており、
+      アメリカ国立がん研究所 (NCI) のメンバーによる論文であることから
+      信頼性・権威性が高い。</p>
+
+  # ─── 効果量 ──────────────────────────────────────────────────
+
+  cohen1988:
+    type: book
+    authors: [Cohen J]
+    year: 1988
+    title: "Statistical Power Analysis for the Behavioral Sciences"
+    edition: 2
+    publisher: "Lawrence Erlbaum Associates"
+    links:
+      PDF: "https://www.utstat.toronto.edu/~brunner/oldclass/378f16/readings/CohenPower.pdf"
+    note_ja: |
+      <p>統計的検出力解析の古典的教科書（第 2 版）。</p>
+      <p>効果量の概念を体系化し、d (平均値差)・f (ANOVA)・
+      w (カイ二乗)・r (相関) など多数の効果量指標と、
+      それぞれの「小・中・大」の解釈基準を提示した。</p>
+      <p>"Cohen's d" という名称の命名元であり、効果量を
+      統計報告の必須要素として普及させた。</p>
+      <p>t 検定・F 検定・カイ二乗検定・相関分析などの
+      検出力・サンプルサイズ計算の理論と計算表を網羅。</p>
+      <p>発表から 30 年以上経過した現在も、効果量研究の出発点として
+      引用が途絶えない古典的文献。</p>
+      <p>ただし「中」効果量の基準 (d=0.5 等) は行動科学データから
+      経験的に導出されており、医学・生物学分野では
+      文脈に応じた解釈が必要であることに注意。</p>
+
+  nakagawa2007:
+    type: article
+    authors: [Nakagawa S, Cuthill IC]
+    year: 2007
+    title: "Effect size, confidence interval and statistical significance: a practical guide for biologists"
+    journal: "Biological Reviews"
+    volume: 82
+    issue: 4
+    pages: "591-605"
+    pmid: 17944619
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/17944619/"
+    note_ja: |
+      <p>効果量・信頼区間・統計的有意性の実践的な扱い方を
+      生物学者向けに解説した影響力の大きい解説論文。</p>
+      <p>p 値のみへの依存を批判し、効果量と信頼区間の報告を強く推奨した。</p>
+      <p>統計的有意性と生物学的意義の違いを実例で示し、
+      「有意でない = 効果なし」という誤解を指摘している。</p>
+      <p>生物学・生態学分野での効果量普及に大きく貢献した論文であり、
+      医学分野でも広く参照される。PMID: 17944619。</p>
+
+  sullivan2012:
+    type: article
+    authors: [Sullivan GM, Feinn R]
+    year: 2012
+    title: "Using effect size—or why the P value is not enough"
+    journal: "Journal of Graduate Medical Education"
+    volume: 4
+    issue: 3
+    pages: "279-282"
+    doi: "10.4300/JGME-D-12-00156.1"
+    links:
+      Full text: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3444174/"
+      DOI: "https://doi.org/10.4300/JGME-D-12-00156.1"
+    note_ja: |
+      <p>p 値だけでなく効果量を使うべき理由を医学教育の文脈で解説した
+      短い解説論文。統計的有意性 (p < 0.05) と臨床的意義は
+      別物であることを実例とともに分かりやすく示している。</p>
+      <p>大サンプルでは統計的に有意でも臨床的に無意味な差が
+      検出されうること、逆に小サンプルでは臨床的に重要な差でも
+      有意にならないことを強調している。</p>
+      <p>PMC でオープンアクセスで公開されており入手容易。</p>
+      <p>医学系の読者・査読者に説明する際に引用しやすい論文。</p>
+
+  mizumoto2008:
+    type: article
+    authors: [水本篤, 竹内理]
+    year: 2008
+    title: "研究論文における効果量の報告のために―基礎的概念と注意点―"
+    journal: "関西英語教育学会紀要 英語教育研究"
+    volume: 31
+    pages: "57-66"
+    links:
+      PDF: "http://www.mizumot.com/files/EffectSize_KELES31.pdf"
+    note_ja: |
+      <p>日本語で書かれた効果量の解説論文。</p>
+      <p>Cohen の各種効果量 (d・η²・ω²・r 等) の基本的な概念と
+      計算方法、解釈の注意点を日本語で丁寧に解説している。</p>
+      <p>英語文献に不慣れな読者が効果量の概念を理解するための
+      入門論文として適している。</p>
+      <p>外国語教育研究の文脈で書かれているが、内容は統計手法の
+      一般的な解説であり他分野でも参照価値がある。</p>
+      <p>PDF はオープンアクセスで公開されている。</p>
+
+  apa2020:
+    type: book
+    authors: [American Psychological Association]
+    year: 2020
+    title: "Publication Manual of the American Psychological Association"
+    edition: 7
+    doi: "10.1037/0000165-000"
+    links:
+      DOI: "https://doi.org/10.1037/0000165-000"
+    note_ja: |
+      <p>APA が定める論文執筆・投稿の標準ガイドライン（第 7 版）。</p>
+      <p>効果量の報告義務、信頼区間の記載、p 値の表記方法など
+      現代の論文報告規準を規定している。</p>
+      <p>心理学・教育学・社会科学分野では APA スタイルが
+      デファクトスタンダードであり、他分野でも参照される。</p>
+      <p>第 7 版 (2020) では "p = .001" のようなゼロなし表記や
+      "they" の包括的使用など多数の改訂が行われた。</p>
+      <p>効果量報告の根拠として引用する際は
+      具体的なセクション番号 (例: §7.36) を指定するとよい。</p>
+
+  jpa_manual:
+    type: webpage
+    authors: [日本心理学会]
+    year: ~
+    title: "執筆・投稿の手びき"
+    links:
+      Web: "https://psych.or.jp/manual/"
+    note_ja: |
+      <p>日本心理学会が定める論文執筆・投稿の規準。</p>
+      <p>APA スタイルを基本としつつ、日本語論文固有の
+      表記ルール (全角・半角の使い分け等) を規定している。</p>
+      <p>日本語論文を心理学系雑誌に投稿する際の
+      主要な参照先として引用される。</p>
+      <p>APA 第 7 版に対応した最新版が公開されている。</p>
+
+  icmje:
+    type: webpage
+    authors: [International Committee of Medical Journal Editors]
+    year: ~
+    title: "Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals"
+    links:
+      Web: "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html"
+    note_ja: |
+      <p>医学雑誌への投稿に関する国際統一基準
+      (いわゆる「バンクーバースタイル」) を定めた組織の勧告。</p>
+      <p>NEJM・JAMA・Lancet・BMJ など主要医学誌が採択している。</p>
+      <p>統計報告の章では、効果量・信頼区間の記載、
+      有意水準の明示、多重比較の扱いなどを規定している。</p>
+      <p>「なぜ信頼区間と効果量を報告すべきか」の根拠として
+      査読対応・倫理審査対応の文脈で引用できる。</p>
+
+  # ─── 生存分析 ──────────────────────────────────────────────────
+
+  kaplan1958:
+    type: article
+    authors: [Kaplan EL, Meier P]
+    year: 1958
+    title: "Nonparametric Estimation from Incomplete Observations"
+    journal: "Journal of the American Statistical Association"
+    volume: 53
+    issue: 282
+    pages: "457-481"
+    doi: "10.2307/2281868"
+    links:
+      JSTOR: "https://www.jstor.org/stable/2281868"
+    note_ja: |
+      <p>Kaplan-Meier 生存曲線の原著論文。打ち切りを含む生存データから
+      ノンパラメトリックに生存関数を推定する積極限推定量 (product-limit estimator)
+      を提案した。生存分析の最も基本的な手法として現在も広く使用されており、
+      医学・統計学全体を通じて最も多く引用される論文のひとつとされる。</p>
+      <p>「Kaplan-Meier 曲線」の命名元。</p>
+      <p>データが少なくても、打ち切りが多くても適用できる点が
+      臨床研究への普及を促した。</p>
+
+  cox1972:
+    type: article
+    authors: [Cox DR]
+    year: 1972
+    title: "Regression Models and Life-Tables"
+    journal: "Journal of the Royal Statistical Society Series B"
+    volume: 34
+    issue: 2
+    pages: "187-202"
+    links:
+      JSTOR: "https://www.jstor.org/stable/2985181"
+    note_ja: |
+      <p>Cox 比例ハザード回帰モデルの原著論文。</p>
+      <p>生存時間に対する共変量の影響をハザード比として推定する
+      半パラメトリックモデルを提案した。</p>
+      <p>ベースラインハザードを推定せずに回帰係数を推定できる
+      「部分尤度 (partial likelihood)」という革新的な考え方を導入している。</p>
+      <p>ランダム化されていない観察研究において交絡を調整しながら
+      生存時間を解析する標準手法として確立しており、
+      医学研究で極めて広く使用されている。</p>
+      <p>Cox は生存分析以外にも多大な貢献をした統計学者として知られ、
+      この論文は統計学の歴史上最も影響力の大きい論文のひとつとされる。</p>
+
+  klein2007:
+    type: article
+    authors: [Klein JP, Logan B, Harhoff M, Andersen PK]
+    year: 2007
+    title: "Analyzing survival curves at a fixed point in time"
+    journal: "Statistics in Medicine"
+    volume: 26
+    issue: 24
+    pages: "4505-4519"
+    doi: "10.1002/sim.2864"
+    links:
+      DOI: "https://doi.org/10.1002/sim.2864"
+    note_ja: |
+      <p>生存曲線を固定時点で群間比較する検定法の原著論文。</p>
+      <p>Kaplan-Meier 推定値などを「特定の時点」で比較する pointwise な検定
+      (2 群の差の検定・3 群以上のカイ二乗検定) を定式化した。
+      各時点の推定値とその分散に基づき、曲線全体ではなく臨床的に意味のある
+      固定時点 (例: 1 年・3 年) で群間差を評価できる。</p>
+      <p>currentSurvival パッケージの現在寛解生存 (CLFS)・現在累積発生率 (CCI)
+      の群間比較 (pvals) がこの手法を実装している。</p>
+
+  fine1999:
+    type: article
+    authors: [Fine JP, Gray RJ]
+    year: 1999
+    title: "A Proportional Hazards Model for the Subdistribution of a Competing Risk"
+    journal: "Journal of the American Statistical Association"
+    volume: 94
+    issue: 446
+    pages: "496-509"
+    doi: "10.1080/01621459.1999.10474144"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1999.10474144"
+    note_ja: |
+      <p>競合リスク解析における Fine-Gray モデルの原著論文。</p>
+      <p>競合リスクが存在する場合、通常の Cox 回帰は各イベントの
+      原因別ハザード (cause-specific hazard) を推定するが、
+      これは累積発生率 (CIF: Cumulative Incidence Function) と
+      単純な対応をしないという問題がある。</p>
+      <p>Fine & Gray は累積発生率の部分分布ハザード (subdistribution hazard)
+      に対して比例ハザードモデルを定式化し、共変量が
+      実際の累積発生率に与える効果を直接推定できるようにした。</p>
+      <p>R の cmprsk パッケージの crr() 関数がこのモデルを実装している。</p>
+
+  gray1988:
+    type: article
+    authors: [Gray RJ]
+    year: 1988
+    title: "A Class of K-Sample Tests for Comparing the Cumulative Incidence of a Competing Risk"
+    journal: "Annals of Statistics"
+    volume: 16
+    issue: 3
+    pages: "1141-1154"
+    doi: "10.1214/aos/1176350951"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1176350951"
+    note_ja: |
+      <p>競合リスクにおける Gray 検定の原著論文。</p>
+      <p>複数群間で特定のイベントの累積発生率 (CIF) を比較するための
+      ノンパラメトリック検定を提案した。</p>
+      <p>通常の log-rank 検定が原因別ハザードを比較するのに対し、
+      Gray 検定は累積発生率そのものを比較する点が異なる。</p>
+      <p>競合リスクが存在する場合、原因別ハザードが等しくても
+      CIF が異なる (または逆に CIF が等しくても
+      原因別ハザードが異なる) ことがあり、
+      研究目的に応じて適切な検定を選択する必要がある。</p>
+      <p>R の cmprsk パッケージの cuminc() 関数がこの検定を実装している。</p>
+
+  blanche2013:
+    type: article
+    authors: [Blanche P, Dartigues JF, Jacqmin-Gadda H]
+    year: 2013
+    title: "Estimating and comparing time-dependent areas under receiver operating characteristic curves for censored event times with competing risks"
+    journal: "Statistics in Medicine"
+    volume: 32
+    issue: 30
+    pages: "5381-5397"
+    doi: "10.1002/sim.5958"
+    pmid: 24027076
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/24027076/"
+    note_ja: |
+      <p>打ち切りと競合リスクがある生存時間データに対する
+      時変 AUC (time-dependent ROC/AUC) の推定・比較手法を提案した論文。</p>
+      <p>バイオマーカーや予測モデルの識別能力を特定の時点で評価する場合、
+      通常の ROC 解析ではなく時変 ROC が必要となる。</p>
+      <p>本論文では逆確率重み付け (IPW) を用いた推定量を定式化し、
+      信頼区間の構成と群間比較のための検定統計量を提案している。</p>
+      <p>R の timeROC パッケージがこの手法を実装している。</p>
+
+  # ─── 混合モデル・縦断データ ────────────────────────────────────
+
+  liang1986:
+    type: article
+    authors: [Liang KY, Zeger SL]
+    year: 1986
+    title: "Longitudinal Data Analysis Using Generalized Linear Models"
+    journal: "Biometrika"
+    volume: 73
+    issue: 1
+    pages: "13-22"
+    doi: "10.1093/biomet/73.1.13"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/73.1.13"
+    note_ja: |
+      <p>一般化推定方程式 (GEE: Generalized Estimating Equations) の原著論文。</p>
+      <p>繰り返し測定や縦断データに対して、個体内相関を
+      「作業相関行列 (working correlation matrix)」として
+      指定しながら周辺モデル (marginal model) の回帰係数を
+      頑健に推定する手法を提案した。</p>
+      <p>GEE は「対象集団全体における平均的な効果」(population-averaged effect)
+      を推定する手法であり、個体ごとの効果を推定する
+      混合モデル (subject-specific effect) とは解釈が異なる。</p>
+      <p>作業相関行列が誤指定されていても、サンプルサイズが大きければ
+      頑健標準誤差 (サンドイッチ推定量) により正確な推論が可能な点が
+      実用上の強みである。</p>
+
+  bates2015:
+    type: article
+    authors: [Bates D, Mächler M, Bolker B, Walker S]
+    year: 2015
+    title: "Fitting Linear Mixed-Effects Models Using lme4"
+    journal: "Journal of Statistical Software"
+    volume: 67
+    issue: 1
+    pages: "1-48"
+    doi: "10.18637/jss.v067.i01"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v067i01"
+    note_ja: |
+      <p>R の lme4 パッケージの設計・実装を詳述した論文であり、
+      線形混合効果モデル (LMM) および一般化線形混合効果モデル (GLMM)
+      を R で実装する際の標準的な引用文献。</p>
+      <p>lme4 は繰り返し測定・クラスター化データ・階層データに対する
+      混合モデルの推定に広く使われており、現在最も引用される
+      統計 R パッケージのひとつ。</p>
+      <p>制限付き最大尤度法 (REML) による推定、
+      ランダム効果の共分散構造の柔軟な指定、
+      大規模データへのスパース行列演算による効率化など
+      実装上の重要な技術的決定を説明している。</p>
+
+  hojsgaard2006:
+    type: article
+    authors: [Højsgaard S, Halekoh U, Yan J]
+    year: 2006
+    title: "The R Package geepack for Generalized Estimating Equations"
+    journal: "Journal of Statistical Software"
+    volume: 15
+    issue: 2
+    pages: "1-11"
+    doi: "10.18637/jss.v015.i02"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v015i02"
+    note_ja: |
+      <p>R の geepack パッケージの設計・実装を解説した論文。</p>
+      <p>一般化推定方程式 (GEE) を R で実行する際の標準的な引用文献。</p>
+      <p>独立・交換可能・AR(1)・非構造化など
+      主要な作業相関構造に対応しており、
+      二値・連続・カウントデータに適用可能。</p>
+      <p>Liang & Zeger (1986) の GEE 理論を R で実装したパッケージとして
+      gee・geepack・geeM など複数が存在するが、
+      geepack は柔軟なモデル指定と頑健標準誤差の出力で広く使われている。</p>
+
+  # ─── 構造方程式・因子分析 ──────────────────────────────────────
+
+  muthen1994:
+    type: article
+    authors: [Muthén BO]
+    year: 1994
+    title: "Multilevel Covariance Structure Analysis"
+    journal: "Sociological Methods & Research"
+    volume: 22
+    issue: 3
+    pages: "376-398"
+    doi: "10.1177/0049124194022003006"
+    note_ja: |
+      <p>共分散行列を個人内と集団間に分解し、それぞれに構造方程式モデルを当てはめるマルチレベル共分散構造分析を体系化した論文。個人内のプールした共分散行列と集団平均の共分散行列を用いる推定法 (MUML) を示した。</p>
+
+  preacher2010:
+    type: article
+    authors: [Preacher KJ, Zyphur MJ, Zhang Z]
+    year: 2010
+    title: "A general multilevel SEM framework for assessing multilevel mediation"
+    journal: "Psychological Methods"
+    volume: 15
+    issue: 3
+    pages: "209-233"
+    doi: "10.1037/a0020141"
+    note_ja: |
+      <p>マルチレベル SEM で変数を個人内成分と集団間成分に分けて扱う枠組みを示し、集団平均中心化した回帰では個人内と集団間の効果が混ざる問題を解説した論文。</p>
+
+  shojima2022_book:
+    type: book
+    authors: [Shojima K]
+    year: 2022
+    title: "Test Data Engineering: Latent Rank Analysis, Biclustering, and Bayesian Network"
+    publisher: "Springer"
+    doi: "10.1007/978-981-16-9986-3"
+    note_ja: |
+      <p>潜在ランク理論の提唱者によるテストデータ分析の教科書。潜在ランク分析のモデル・推定法 (SOM・GTM)・テスト参照プロファイルや項目参照プロファイルの指標・適合度を体系的に解説している。</p>
+
+  kosugi2026:
+    type: article
+    authors: [Kosugi K, Shojima K]
+    year: 2026
+    title: "exametrika: Test Data Engineering with R"
+    journal: "The R Journal"
+    volume: 18
+    issue: 2
+    pages: "85-102"
+    doi: "10.32614/RJ-2026-023"
+    note_ja: |
+      <p>潜在ランク分析などのテストデータ分析を R で行う exametrika パッケージを解説した論文。本アプリの計算に使用している。</p>
+
+  rosseel2012:
+    type: article
+    authors: [Rosseel Y]
+    year: 2012
+    title: "lavaan: An R Package for Structural Equation Modeling"
+    journal: "Journal of Statistical Software"
+    volume: 48
+    issue: 2
+    pages: "1-36"
+    doi: "10.18637/jss.v048.i02"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v048i02"
+    note_ja: |
+      <p>R の lavaan パッケージの設計・実装を解説した論文であり、
+      構造方程式モデリング (SEM) および確認的因子分析 (CFA) を
+      R で実施する際の標準的な引用文献。</p>
+      <p>lavaan は Mplus・LISREL・EQS などの商用 SEM ソフトウェアの
+      R 上でのオープンソース代替として設計されており、
+      モデル指定のための直感的な構文を提供している。</p>
+      <p>最大尤度法 (ML)・加重最小二乗法 (WLS)・対角加重最小二乗法 (DWLS) など
+      多数の推定法、CFI・TLI・RMSEA・SRMR などの適合度指標、
+      修正指標 (modification indices) の出力に対応している。</p>
+
+  # ─── 正則化回帰 ─────────────────────────────────────────────────
+
+  tibshirani1996:
+    type: article
+    authors: [Tibshirani R]
+    year: 1996
+    title: "Regression Shrinkage and Selection via the Lasso"
+    journal: "Journal of the Royal Statistical Society Series B"
+    volume: 58
+    issue: 1
+    pages: "267-288"
+    doi: "10.1111/j.2517-6161.1996.tb02080.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2517-6161.1996.tb02080.x"
+    note_ja: |
+      <p>LASSO (Least Absolute Shrinkage and Selection Operator) の原著論文。</p>
+      <p>L1 正則化を用いて回帰係数を縮小し、一部の係数を正確にゼロに
+      押しつぶすことで変数選択と推定を同時に行う手法を提案した。</p>
+      <p>Ridge 回帰 (L2 正則化) が係数を縮小するがゼロにはしないのに対し、
+      LASSO はスパースな解を生成でき、予測変数が多い状況での
+      モデルの解釈可能性を向上させる。</p>
+      <p>発表後に医学・バイオインフォマティクス・経済学など
+      広い分野で応用され、現代の統計的機械学習の基礎を築いた
+      最も影響力のある統計論文のひとつ。</p>
+      <p>Elastic Net (LASSO と Ridge のハイブリッド) は
+      Zou & Hastie (2005) によって拡張されている。</p>
+
+  friedman2010:
+    type: article
+    authors: [Friedman JH, Hastie T, Tibshirani R]
+    year: 2010
+    title: "Regularization Paths for Generalized Linear Models via Coordinate Descent"
+    journal: "Journal of Statistical Software"
+    volume: 33
+    issue: 1
+    pages: "1-22"
+    doi: "10.18637/jss.v033.i01"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v033i01"
+    note_ja: |
+      <p>R の glmnet パッケージの原論文であり、正則化回帰を実行する際の
+      標準的な引用文献。座標降下法 (coordinate descent) による
+      高速な LASSO/Ridge/Elastic Net の正則化パス計算アルゴリズムを提案した。</p>
+      <p>線形回帰・ロジスティック回帰・ポアソン回帰など
+      GLM ファミリー全般に適用可能なアルゴリズムを一般化しており、
+      10 万変数を超える高次元データでも実用的な速度で動作する。</p>
+      <p>クロスバリデーションによる正則化パラメータ選択 (cv.glmnet) や
+      標準化処理なども実装されており、現在最も広く使われている
+      正則化回帰の R 実装となっている。</p>
+
+  # ─── 潜在クラス・混合分布モデル ───────────────────────────────────
+
+  linzer2011:
+    type: article
+    authors: [Linzer DA, Lewis JB]
+    year: 2011
+    title: "poLCA: An R Package for Polytomous Variable Latent Class Analysis"
+    journal: "Journal of Statistical Software"
+    volume: 42
+    issue: 10
+    pages: "1-29"
+    doi: "10.18637/jss.v042.i10"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v042i10"
+    note_ja: |
+      <p>R の poLCA パッケージの設計・実装を解説した論文であり、
+      潜在クラス分析 (LCA) を R で実施する際の標準的な引用文献。</p>
+      <p>LCA はカテゴリカル変数の背後にある潜在的なサブグループ (クラス) を
+      発見するための統計モデルであり、観測された変数が
+      潜在クラスに条件付けて独立であるという「局所独立」の仮定に基づく。</p>
+      <p>EM アルゴリズムによるパラメータ推定、BIC による最適クラス数選択、
+      多項ロジットモデルとの結合、事後確率に基づくクラス割り当てなどを
+      実装している。医学・疫学における患者サブグループ特定、
+      社会科学における態度・行動パターンの分類などに応用される。</p>
+
+  scrucca2016:
+    type: article
+    authors: [Scrucca L, Fop M, Murphy TB, Raftery AE]
+    year: 2016
+    title: "mclust 5: Clustering, Classification and Density Estimation Using Gaussian Finite Mixture Models"
+    journal: "The R Journal"
+    volume: 8
+    issue: 1
+    pages: "289-317"
+    doi: "10.32614/RJ-2016-021"
+    links:
+      Full text: "https://journal.r-project.org/archive/2016/RJ-2016-021/"
+    note_ja: |
+      <p>R の mclust パッケージのバージョン 5 の機能・実装を解説した論文。</p>
+      <p>ガウス混合モデル (GMM: Gaussian Finite Mixture Model) に基づく
+      クラスタリング・分類・密度推定を実施する際の標準的な引用文献。</p>
+      <p>BIC (Bayesian Information Criterion) によるモデル選択で
+      クラスタ数と共分散構造 (球形・対角・楕円など 14 種) を同時に決定できる。</p>
+      <p>EM アルゴリズムによる最尤推定、不確実性の可視化、
+      密度推定、判別分析機能なども含む。</p>
+      <p>GMM は K-means と異なり楕円形のクラスタに対応でき、
+      確率的なクラスタ割り当てにより「周辺的なデータ点」を扱える点が強み。</p>
+
+  # ─── 欠損値補完 ──────────────────────────────────────────────────
+
+  vanbuuren2011:
+    type: article
+    authors: [van Buuren S, Groothuis-Oudshoorn K]
+    year: 2011
+    title: "mice: Multivariate Imputation by Chained Equations in R"
+    journal: "Journal of Statistical Software"
+    volume: 45
+    issue: 3
+    pages: "1-67"
+    doi: "10.18637/jss.v045.i03"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v045i03"
+    note_ja: |
+      <p>R の mice パッケージの設計・実装を解説した論文であり、
+      多重代入法 (Multiple Imputation: MI) を R で実施する際の
+      標準的な引用文献。</p>
+      <p>MICE (Multivariate Imputation by Chained Equations) は
+      完全条件付き特定化 (FCS: Fully Conditional Specification) とも呼ばれ、
+      各変数を他の変数で回帰することで反復的に欠損値を補完する手法。</p>
+      <p>連続変数・二値変数・カテゴリ変数・カウント変数など
+      異なるデータ型に応じた補完モデルを変数ごとに指定できる柔軟性が
+      最大の特長。Rubin の規則に基づく多重補完後の統合推定 (pool) も実装されている。</p>
+      <p>単一補完 (mean/median 補完) や完全ケース分析 (listwise deletion) と異なり、
+      欠損が完全にランダムでない (MAR) 場合でも妥当な推論が可能。</p>
+
+  # ─── ネットワークメタ解析 ────────────────────────────────────────
+
+  rucker2012:
+    type: article
+    authors: [Rücker G]
+    year: 2012
+    title: "Network Meta-Analysis, Electrical Networks and Graph Theory"
+    journal: "Research Synthesis Methods"
+    volume: 3
+    issue: 4
+    pages: "312-324"
+    doi: "10.1002/jrsm.1058"
+    links:
+      DOI: "https://doi.org/10.1002/jrsm.1058"
+    note_ja: |
+      <p>ネットワークメタ解析 (NMA: Network Meta-Analysis) を
+      電気回路・グラフ理論の枠組みで定式化した論文。</p>
+      <p>直接比較と間接比較を統合して各治療法の効果を推定する
+      一貫性モデルを「電気回路のキルヒホッフ則」に対応させることで
+      分かりやすく可視化した。NMA の数学的構造を明快に整理した論文として
+      広く引用されており、R の netmeta パッケージの理論的基盤となっている。</p>
+      <p>また、一貫性 (consistency) と非一貫性 (inconsistency) の検定手法についても
+      議論している。</p>
+
+  balduzzi2023:
+    type: article
+    authors: [Balduzzi S, Rücker G, Nikolakopoulou A, Papakonstantinou T, Salanti G, Efthimiou O, Schwarzer G]
+    year: 2023
+    title: "netmeta: An R Package for Network Meta-Analysis Using Frequentist Methods"
+    journal: "Journal of Statistical Software"
+    volume: 106
+    issue: 2
+    pages: "1-40"
+    doi: "10.18637/jss.v106.i02"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v106i02"
+    note_ja: |
+      <p>R の netmeta パッケージの設計・実装を解説した論文であり、
+      頻度論的ネットワークメタ解析を R で実施する際の標準的な引用文献。</p>
+      <p>直接比較・間接比較・混合比較を統合した NMA の固定効果・
+      ランダム効果モデル、一貫性検定 (Rücker の分解法・Q-based 検定)、
+      ネットワーク図・フォレストプロット・ランキング (SUCRA/P-score) の
+      可視化機能を提供する。Bayesian NMA と比較して、
+      事前分布の設定が不要で計算が速い頻度論的アプローチを採用している。</p>
+
+  # ─── 観察研究の交絡調整 (IPTW) ──────────────────────────────────
+
+  robins2000:
+    type: article
+    authors: [Robins JM, Hernán MÁ, Brumback B]
+    year: 2000
+    title: "Marginal Structural Models and Causal Inference in Epidemiology"
+    journal: "Epidemiology"
+    volume: 11
+    issue: 5
+    pages: "550-560"
+    pmid: 10955408
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/10955408/"
+    note_ja: |
+      <p>周辺構造モデル (MSM: Marginal Structural Model) と
+      IPTW (Inverse Probability of Treatment Weighting) を用いた
+      因果推論の理論的枠組みを提示した論文。</p>
+      <p>観察研究において時変交絡 (time-varying confounding) が
+      存在する場合、通常の多変量解析では適切に交絡を調整できない問題に対し、
+      治療確率の逆数を重みとして使用することで
+      「仮想的なランダム化」を実現する手法を提案した。</p>
+      <p>IPTW の理論的基礎として広く引用されており、
+      時点が1つの横断的な設定でも応用されている。</p>
+      <p>著者の Robins は因果推論理論の第一人者として知られる。</p>
+
+  austin2015:
+    type: article
+    authors: [Austin PC, Stuart EA]
+    year: 2015
+    title: "Moving towards best practice when using inverse probability of treatment weighting (IPTW) using the propensity score to estimate causal treatment effects in observational studies"
+    journal: "Statistics in Medicine"
+    volume: 34
+    issue: 28
+    pages: "3661-3679"
+    pmid: 26238958
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26238958/"
+    note_ja: |
+      <p>傾向スコアを用いた IPTW のベストプラクティスをまとめた実践的な論文。</p>
+      <p>安定化重み (stabilized weights) の使用・重みの極端値のトリミング・
+      共変量バランスの評価 (SMD の使用) など、
+      IPTW を適切に適用するための具体的な推奨事項を提示している。</p>
+      <p>特に重みの極端値がもたらす推定の不安定性と、その対策としての
+      安定化重みやトリミングの効果をシミュレーションで示した。</p>
+      <p>austin2011 (PSM 後の解析に関する論文) と同じ著者 Austin による論文であり、
+      傾向スコア手法のベストプラクティス文献として対で引用されることが多い。</p>
+
+  # ─── ROC 曲線 ───────────────────────────────────────────────────
+
+  robin2011:
+    type: article
+    authors: [Robin X, Turck N, Hainard A, Tiberti N, Lisacek F, Sanchez JC, Müller M]
+    year: 2011
+    title: "pROC: an open-source package for R and S+ to analyze and compare ROC curves"
+    journal: "BMC Bioinformatics"
+    volume: 12
+    pages: "77"
+    doi: "10.1186/1471-2105-12-77"
+    pmid: 21414208
+    links:
+      DOI: "https://doi.org/10.1186/1471-2105-12-77"
+    note_ja: |
+      <p>R の pROC パッケージの設計・実装を解説した論文であり、
+      ROC 曲線の解析・比較を行う際の標準的な引用文献。</p>
+      <p>AUC の推定・信頼区間の計算・2つの ROC 曲線の統計的比較など、
+      診断精度研究で必要な一連の解析を提供する。</p>
+      <p>DeLong 法・bootstrap 法・Venkatraman 法など
+      複数の AUC 比較検定に対応しており、
+      部分 AUC の計算や最適カットオフ点の選択機能も実装している。</p>
+      <p>BMC オープンアクセス誌での公開のため全文が無料で入手可能。</p>
+
+  # ─── メタ解析 ───────────────────────────────────────────────────
+
+  balduzzi2019:
+    type: article
+    authors: [Balduzzi S, Rücker G, Schwarzer G]
+    year: 2019
+    title: "How to perform a meta-analysis with R: a practical tutorial"
+    journal: "Evidence-Based Mental Health"
+    volume: 22
+    issue: 4
+    pages: "153-160"
+    doi: "10.1136/ebmental-2019-300117"
+    pmid: 31563865
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/31563865/"
+    note_ja: |
+      <p>R の meta パッケージを使ったメタ解析の実践的チュートリアル論文であり、
+      meta パッケージを用いてメタ解析を実施する際の標準的な引用文献。</p>
+      <p>固定効果モデル・ランダム効果モデル (DerSimonian-Laird 法・
+      Hartung-Knapp 補正など)・異質性の評価 (I²・τ²)・
+      出版バイアスの検定 (Egger 検定・Begg 検定)・
+      フォレストプロット・ファネルプロットの作成までを
+      段階的に解説している。</p>
+      <p>Evidence-Based Mental Health 誌掲載であり、
+      臨床研究者が実際の論文執筆で参照しやすい実践志向の論文。</p>
+
+  # ─── 差分の差分法 ───────────────────────────────────────────────
+
+  zeileis2020:
+    type: article
+    authors: [Zeileis A, Köll S, Graham N]
+    year: 2020
+    title: "Various Versatile Variances: An Object-Oriented Implementation of Clustered Covariances in R"
+    journal: "Journal of Statistical Software"
+    volume: 95
+    issue: 1
+    pages: "1-36"
+    doi: "10.18637/jss.v095.i01"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v095i01"
+    note_ja: |
+      <p>R の sandwich パッケージのクラスタロバスト共分散行列推定量の
+      実装を解説した論文であり、差分の差分法 (DiD) などの
+      パネルデータ・クラスター化データの解析において
+      クラスタロバスト標準誤差を使用する際の引用文献。</p>
+      <p>クラスター構造・空間相関・時系列相関を考慮した
+      共分散推定量 (HC・HAC・CL 系列) を統一的な
+      オブジェクト指向フレームワークで実装している。</p>
+      <p>DiD 推定では OLS の標準誤差がクラスター内相関を無視するため
+      過小推定になる問題があり、クラスタロバスト標準誤差の使用が
+      標準的なベストプラクティスとなっている。</p>
+
+  # ─── 対応分析 ───────────────────────────────────────────────────
+
+  nenadic2007:
+    type: article
+    authors: [Nenadic O, Greenacre M]
+    year: 2007
+    title: "Correspondence Analysis in R, with Two- and Three-Dimensional Graphics: The ca Package"
+    journal: "Journal of Statistical Software"
+    volume: 20
+    issue: 3
+    pages: "1-13"
+    doi: "10.18637/jss.v020.i03"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v020i03"
+    note_ja: |
+      <p>R の ca パッケージの設計・実装を解説した論文であり、
+      対応分析 (CA: Correspondence Analysis) を R で実施する際の
+      標準的な引用文献。</p>
+      <p>単純対応分析 (Simple CA) と多重対応分析 (Multiple CA) の両方に対応し、
+      2次元・3次元のバイプロット (biplot) を描画できる。</p>
+      <p>Greenacre はコレスポンデンス分析の普及に大きく貢献した
+      統計学者として知られており、本パッケージは
+      同著者の教科書 "Correspondence Analysis in Practice" の
+      R 実装として開発された。</p>
+
+  le2008:
+    type: article
+    authors: [Lê S, Josse J, Husson F]
+    year: 2008
+    title: "FactoMineR: A Package for Multivariate Analysis"
+    journal: "Journal of Statistical Software"
+    volume: 25
+    issue: 1
+    pages: "1-18"
+    doi: "10.18637/jss.v025.i01"
+    links:
+      Full text: "https://www.jstatsoft.org/article/view/v025i01"
+    note_ja: |
+      <p>R の FactoMineR パッケージの設計・実装を解説した論文であり、
+      多重対応分析 (MCA: Multiple Correspondence Analysis) を含む
+      多変量解析を R で実施する際の標準的な引用文献。</p>
+      <p>主成分分析 (PCA)・対応分析 (CA)・多重対応分析 (MCA)・
+      因子分析 (FA) など、探索的多変量解析の主要手法を統一的に扱える。</p>
+      <p>特に MCA はカテゴリカル変数が多い医学・社会科学データの
+      次元削減・可視化に有用であり、可視化拡張パッケージ factoextra
+      (Kassambara 作; FactoMineR とは独立した別パッケージ) と
+      組み合わせて広く使われている。</p>
+
+  # ─── 生存分析 (条件付きロジスティック回帰・層別化 Cox) ───────────────
+
+  therneau2000_book:
+    type: book
+    authors: [Therneau TM, Grambsch PM]
+    year: 2000
+    title: "Modeling Survival Data: Extending the Cox Model"
+    publisher: "Springer"
+    note_ja: |
+      <p>R の survival パッケージの設計思想と統計的背景を詳述した書籍。</p>
+      <p>survival パッケージを使用した解析を論文に報告する際の
+      標準的な引用文献として CRAN が推奨している。</p>
+      <p>Cox 比例ハザード回帰の拡張として、
+      時変共変量・層別化モデル・条件付きロジスティック回帰 (clogit)・
+      フレイルティモデルなどを理論・実装両面から解説している。</p>
+      <p>傾向スコアマッチング後の条件付きロジスティック回帰や
+      層別化比例ハザード回帰など、マッチドデータの生存解析にも対応する内容を含む。</p>
+
+  # ─── ノンパラメトリック検定 ────────────────────────────────────────
+
+  wilcoxon1945:
+    type: article
+    authors: [Wilcoxon F]
+    year: 1945
+    title: "Individual Comparisons by Ranking Methods"
+    journal: "Biometrics Bulletin"
+    volume: 1
+    issue: 6
+    pages: "80-83"
+    doi: "10.2307/3001968"
+    links:
+      JSTOR: "https://www.jstor.org/stable/3001968"
+    note_ja: |
+      <p>Wilcoxon 符号順位検定および Wilcoxon 順位和検定の原著論文。</p>
+      <p>対応のある2標本の比較 (符号順位検定) と
+      独立な2標本の比較 (順位和検定) の両手法を提案した。</p>
+      <p>正規性を仮定せずに中央値の差を検定できるノンパラメトリック手法として
+      広く使われており、Mann-Whitney の U 検定と数学的に等価である。</p>
+
+  mann1947:
+    type: article
+    authors: [Mann HB, Whitney DR]
+    year: 1947
+    title: "On a Test of Whether One of Two Random Variables Is Stochastically Larger than the Other"
+    journal: "Annals of Mathematical Statistics"
+    volume: 18
+    issue: 1
+    pages: "50-60"
+    doi: "10.1214/aoms/1177730491"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177730491"
+    note_ja: |
+      <p>Mann-Whitney U 検定の原著論文。</p>
+      <p>独立した2標本の観測値の間で、一方が他方より確率的に大きいかどうかを
+      検定する手法を提案した。Wilcoxon 順位和検定と数学的に等価であり、
+      対応のない2群比較のノンパラメトリック検定として広く使われている。</p>
+      <p>正規性の仮定が成り立たない場合や外れ値が多い場合に
+      t 検定の代替として用いられる。</p>
+
+  kruskal1952:
+    type: article
+    authors: [Kruskal WH, Wallis WA]
+    year: 1952
+    title: "Use of Ranks in One-Criterion Variance Analysis"
+    journal: "Journal of the American Statistical Association"
+    volume: 47
+    issue: 260
+    pages: "583-621"
+    doi: "10.1080/01621459.1952.10483441"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1952.10483441"
+    note_ja: |
+      <p>Kruskal-Wallis 検定の原著論文。</p>
+      <p>3群以上の独立標本を順位に基づいて比較するノンパラメトリック手法を提案した。</p>
+      <p>一元配置分散分析 (one-way ANOVA) のノンパラメトリック版であり、
+      各群が正規分布に従わない場合や外れ値が多い場合に
+      ANOVA の代替として使用される。</p>
+
+  friedman1937:
+    type: article
+    authors: [Friedman M]
+    year: 1937
+    title: "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance"
+    journal: "Journal of the American Statistical Association"
+    volume: 32
+    issue: 200
+    pages: "675-701"
+    doi: "10.1080/01621459.1937.10503522"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1937.10503522"
+    note_ja: |
+      <p>Friedman 検定の原著論文。</p>
+      <p>対応のある k 群 (反復測定・ブロックデザイン) を順位に基づいて比較する
+      ノンパラメトリック手法を提案した。</p>
+      <p>反復測定 ANOVA のノンパラメトリック版であり、
+      正規性の仮定が成り立たない場合に使用される。</p>
+      <p>著者の Milton Friedman は後にノーベル経済学賞を受賞した経済学者であり、
+      統計学者としても重要な業績を残した。</p>
+
+  # ─── 相関係数 ────────────────────────────────────────────────────
+
+  pearson1895:
+    type: article
+    authors: [Pearson K]
+    year: 1895
+    title: "Notes on Regression and Inheritance in the Case of Two Parents"
+    journal: "Proceedings of the Royal Society of London"
+    volume: 58
+    pages: "240-242"
+    doi: "10.1098/rspl.1895.0041"
+    links:
+      DOI: "https://doi.org/10.1098/rspl.1895.0041"
+    note_ja: |
+      <p>Pearson 積率相関係数 (r) の概念を定式化した論文。</p>
+      <p>Francis Galton が導入した相関の概念を発展させ、
+      2変数の線形関係の強さと方向を -1 から 1 の値で表す
+      相関係数の定義を与えた。</p>
+      <p>統計学において最も基本的かつ広く使用される指標のひとつであり、
+      Pearson はその後も χ² 検定など多くの統計手法を確立した。</p>
+
+  pearson1900:
+    type: article
+    authors: [Pearson K]
+    year: 1900
+    title: "On the Criterion that a Given System of Deviations from the Probable in the Case of a Correlated System of Variables Is Such that It Can Be Reasonably Supposed to Have Arisen from Random Sampling"
+    journal: "Philosophical Magazine"
+    volume: 50
+    issue: 302
+    pages: "157-175"
+    doi: "10.1080/14786440009463897"
+    links:
+      DOI: "https://doi.org/10.1080/14786440009463897"
+    note_ja: |
+      <p>Pearson の χ² 適合度検定の原著論文。</p>
+      <p>観測度数と期待度数の差を χ² 統計量として定式化し、
+      適合度検定・独立性検定の理論的基礎を与えた。</p>
+      <p>統計的検定の黎明期における最も基礎的な論文のひとつであり、
+      χ² 分布の利用を統計学に導入した。</p>
+
+  spearman1904:
+    type: article
+    authors: [Spearman C]
+    year: 1904
+    title: "The Proof and Measurement of Association between Two Things"
+    journal: "The American Journal of Psychology"
+    volume: 15
+    issue: 1
+    pages: "72-101"
+    doi: "10.2307/1412159"
+    links:
+      JSTOR: "https://www.jstor.org/stable/1412159"
+    note_ja: |
+      <p>Spearman の順位相関係数 (ρ) の原著論文。</p>
+      <p>2変数をそれぞれ順位に変換してから Pearson 相関係数を計算する
+      ノンパラメトリックな相関指標を提案した。</p>
+      <p>正規性を仮定しない相関の指標として広く使われており、
+      単調な非線形関係も捉えることができる。</p>
+      <p>著者の Charles Spearman は心理学者であり、
+      知能の一般因子 (g 因子) の提唱者としても知られる。</p>
+
+  # ─── 正規性・等分散性の検定 ──────────────────────────────────────
+
+  shapiro1965:
+    type: article
+    authors: [Shapiro SS, Wilk MB]
+    year: 1965
+    title: "An Analysis of Variance Test for Normality (Complete Samples)"
+    journal: "Biometrika"
+    volume: 52
+    issue: "3-4"
+    pages: "591-611"
+    doi: "10.1093/biomet/52.3-4.591"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/52.3-4.591"
+    note_ja: |
+      <p>Shapiro-Wilk 検定の原著論文。</p>
+      <p>データが正規分布に従うかどうかを検定する手法を提案した。</p>
+      <p>順序統計量の期待値を利用した W 統計量を構成し、
+      小～中程度のサンプルサイズにおいて
+      最も検出力の高い正規性検定のひとつとして広く使用されている。</p>
+      <p>R の shapiro.test() 関数がこの検定を実装している。</p>
+
+  royston1995:
+    type: article
+    authors: [Royston P]
+    year: 1995
+    title: "Remark AS R94: A remark on Algorithm AS 181: The W-test for normality"
+    journal: "Journal of the Royal Statistical Society Series C (Applied Statistics)"
+    volume: 44
+    issue: 4
+    pages: "547-551"
+    doi: "10.2307/2986146"
+    links:
+      DOI: "https://doi.org/10.2307/2986146"
+    note_ja: |
+      <p>Shapiro-Wilk 検定を大標本 (n ≤ 5000) に対応させるアルゴリズム改良 (Algorithm AS R94)。</p>
+      <p>R の shapiro.test() は本論文の実装を採用しており、原論文 (Shapiro & Wilk 1965) の n ≤ 50 制約を超えて大標本にも適用可能。</p>
+
+  levene1960:
+    type: book_chapter
+    authors: [Levene H]
+    year: 1960
+    title: "Robust Tests for Equality of Variances"
+    book: "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling"
+    editors: [Olkin I]
+    publisher: "Stanford University Press"
+    pages: "278-292"
+    note_ja: |
+      <p>Levene 検定の原著論文 (書籍章)。</p>
+      <p>複数群の分散が等しいかどうかを検定する等分散性検定を提案した。</p>
+      <p>F 検定のような検定と比べて正規性からの乖離に対して頑健であり、
+      分散分析 (ANOVA) の前提条件の確認として広く使われている。</p>
+      <p>R の car パッケージの leveneTest() 関数がこの検定を実装している。</p>
+
+  bartlett1937:
+    type: article
+    authors: [Bartlett MS]
+    year: 1937
+    title: "Properties of Sufficiency and Statistical Tests"
+    journal: "Proceedings of the Royal Society of London Series A"
+    volume: 160
+    pages: "268-282"
+    doi: "10.1098/rspa.1937.0109"
+    links:
+      DOI: "https://doi.org/10.1098/rspa.1937.0109"
+    note_ja: |
+      <p>Bartlett 検定の原著論文。</p>
+      <p>複数群の分散の均一性 (等分散性) を検定する手法を提案した。</p>
+      <p>Levene 検定と同じく等分散性の確認に使われるが、
+      Bartlett 検定はデータが正規分布に従うことを前提としており、
+      正規性が満たされない場合は Levene 検定より信頼性が低下する。</p>
+      <p>R の bartlett.test() 関数がこの検定を実装している。</p>
+
+  anderson1954:
+    type: article
+    authors: [Anderson TW, Darling DA]
+    year: 1954
+    title: "A Test of Goodness of Fit"
+    journal: "Journal of the American Statistical Association"
+    volume: 49
+    issue: 268
+    pages: "765-769"
+    doi: "10.1080/01621459.1954.10501232"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1954.10501232"
+    note_ja: |
+      <p>Anderson-Darling 検定の原著論文。</p>
+      <p>観測データが特定の分布 (正規分布など) に従うかどうかを
+      検定する適合度検定を提案した。</p>
+      <p>Kolmogorov-Smirnov 検定と比べて分布の裾部分に対する感度が高く、
+      正規性検定において Shapiro-Wilk 検定と並んで使用される。</p>
+
+  # ─── 多重比較 ────────────────────────────────────────────────────
+
+  tukey1949:
+    type: article
+    authors: [Tukey JW]
+    year: 1949
+    title: "Comparing Individual Means in the Analysis of Variance"
+    journal: "Biometrics"
+    volume: 5
+    issue: 2
+    pages: "99-114"
+    doi: "10.2307/3001913"
+    links:
+      JSTOR: "https://www.jstor.org/stable/3001913"
+    note_ja: |
+      <p>Tukey の HSD (Honestly Significant Difference) 検定の原著論文。</p>
+      <p>分散分析後の多重比較において、全ペア間の比較を行いながら
+      第1種の過誤を指定した水準以下に制御する手法を提案した。</p>
+      <p>スチューデント化範囲分布を用いた棄却域の構成により、
+      全比較の同時信頼区間を与える。</p>
+      <p>事後多重比較の標準的手法として現在も広く使用されている。</p>
+
+  dunnett1955:
+    type: article
+    authors: [Dunnett CW]
+    year: 1955
+    title: "A Multiple Comparison Procedure for Comparing Several Treatments with a Control"
+    journal: "Journal of the American Statistical Association"
+    volume: 50
+    issue: 272
+    pages: "1096-1121"
+    doi: "10.1080/01621459.1955.10501294"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1955.10501294"
+    note_ja: |
+      <p>Dunnett 検定の原著論文。</p>
+      <p>複数の処理群とひとつの対照群を比較する多重比較手法を提案した。</p>
+      <p>全ペア間の比較ではなく「各処理群 vs 対照群」という
+      k-1 通りの比較のみを行うため、
+      Tukey 法と比べて各比較の検出力が高い。</p>
+      <p>臨床試験における複数用量対プラセボ比較などに適している。</p>
+
+  # ─── 生存分析 ────────────────────────────────────────────────────
+
+  mantel1966:
+    type: article
+    authors: [Mantel N]
+    year: 1966
+    title: "Evaluation of Survival Data and Two New Rank Order Statistics Arising in Its Consideration"
+    journal: "Cancer Chemotherapy Reports"
+    volume: 50
+    issue: 3
+    pages: "163-170"
+    pmid: 5910392
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/5910392/"
+    note_ja: |
+      <p>Log-rank 検定の原著論文。</p>
+      <p>打ち切りを含む2群の生存時間データを比較するための
+      ノンパラメトリック検定を提案した。</p>
+      <p>各イベント時点での期待値と観測値の差を集計した統計量を用いる。</p>
+      <p>Kaplan-Meier 生存曲線の群間比較の標準的手法として
+      広く使用されており、「log-rank 検定」とも呼ばれる。</p>
+
+  nelson1972:
+    type: article
+    authors: [Nelson W]
+    year: 1972
+    title: "Theory and Applications of Hazard Plotting for Censored Failure Data"
+    journal: "Technometrics"
+    volume: 14
+    issue: 4
+    pages: "945-966"
+    doi: "10.1080/00401706.1972.10488991"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1972.10488991"
+    note_ja: |
+      <p>Nelson-Aalen 推定量の基礎となる論文。</p>
+      <p>打ち切りを含む生存データからハザード関数をプロットする手法を提案した。</p>
+      <p>後に Aalen (1978) が厳密な統計的枠組みを与え、
+      組み合わせて「Nelson-Aalen 累積ハザード推定量」と呼ばれる。</p>
+      <p>Kaplan-Meier 推定量の代替として特に小サンプルで有用であり、
+      R の survival パッケージで実装されている。</p>
+
+  aalen1978:
+    type: article
+    authors: [Aalen OO]
+    year: 1978
+    title: "Nonparametric Inference for a Family of Counting Processes"
+    journal: "Annals of Statistics"
+    volume: 6
+    issue: 4
+    pages: "701-726"
+    doi: "10.1214/aos/1176344247"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1176344247"
+    note_ja: |
+      <p>Nelson-Aalen 累積ハザード推定量の理論的基礎を与えた論文。</p>
+      <p>計数過程 (counting process) の枠組みで生存時間データの
+      ノンパラメトリック推論を定式化し、
+      累積ハザード関数の推定量を厳密に構成した。</p>
+      <p>Nelson (1972) と合わせて「Nelson-Aalen 推定量」と呼ばれる
+      累積ハザード推定量の標準的な理論的根拠とされている。</p>
+
+  # ─── ROC 曲線 ───────────────────────────────────────────────────
+
+  delong1988:
+    type: article
+    authors: [DeLong ER, DeLong DM, Clarke-Pearson DL]
+    year: 1988
+    title: "Comparing the Areas under Two or More Correlated Receiver Operating Characteristic Curves: A Nonparametric Approach"
+    journal: "Biometrics"
+    volume: 44
+    issue: 3
+    pages: "837-845"
+    pmid: 3203132
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/3203132/"
+    note_ja: |
+      <p>DeLong 法の原著論文。</p>
+      <p>2つ以上の相関する ROC 曲線の AUC を比較するノンパラメトリック手法を提案した。</p>
+      <p>同一被験者で複数の検査を行った場合など、AUC に相関がある状況での
+      検定方法を与える。R の pROC パッケージの roc.test() 関数がこの手法を実装しており、
+      診断精度研究での2モデル比較の標準的手法として広く使用されている。</p>
+
+  youden1950:
+    type: article
+    authors: [Youden WJ]
+    year: 1950
+    title: "Index for Rating Diagnostic Tests"
+    journal: "Cancer"
+    volume: 3
+    issue: 1
+    pages: "32-35"
+    pmid: 15405679
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/15405679/"
+    note_ja: |
+      <p>Youden 指数の原著論文。</p>
+      <p>感度と特異度のバランスから診断検査の性能を単一の指標で評価する
+      「Youden J 統計量 (= 感度 + 特異度 - 1)」を提案した。</p>
+      <p>ROC 曲線上で Youden 指数を最大化する点が
+      最適カットオフ値の候補のひとつとして広く使われている。</p>
+
+  # ─── メタ解析 ───────────────────────────────────────────────────
+
+  dersimonian1986:
+    type: article
+    authors: [DerSimonian R, Laird N]
+    year: 1986
+    title: "Meta-Analysis in Clinical Trials"
+    journal: "Controlled Clinical Trials"
+    volume: 7
+    issue: 3
+    pages: "177-188"
+    pmid: 3802833
+    doi: "10.1016/0197-2456(86)90046-2"
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/3802833/"
+    note_ja: |
+      <p>DerSimonian-Laird 法の原著論文。</p>
+      <p>メタ解析におけるランダム効果モデルの推定法として
+      現在最も広く使われているモーメント法による τ² 推定量を提案した。</p>
+      <p>各研究間の異質性 (heterogeneity) をランダム効果として扱い、
+      研究間分散 τ² を推定してから効果量の重み付き平均を求める。</p>
+      <p>医学研究のメタ解析で標準的に使用されており、
+      引用回数は数万件に達する。</p>
+
+  higgins2002:
+    type: article
+    authors: [Higgins JPT, Thompson SG]
+    year: 2002
+    title: "Quantifying heterogeneity in a meta-analysis"
+    journal: "Statistics in Medicine"
+    volume: 21
+    issue: 11
+    pages: "1539-1558"
+    doi: "10.1002/sim.1186"
+    pmid: 12111919
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/12111919/"
+    note_ja: |
+      <p>I² 統計量の原著論文。</p>
+      <p>メタ解析における異質性 (heterogeneity) を定量化する指標として
+      I² = (Q - df)/Q × 100% を提案した。</p>
+      <p>I² は Cochran's Q 統計量と自由度から計算され、
+      観察された効果推定値の総変動のうち、偶然 (サンプリング誤差) では
+      説明できず研究間の真の異質性に起因する割合を示す。</p>
+      <p>研究数や効果指標の種類に依存しない異質性指標として
+      現在のメタ解析で標準的に報告される。</p>
+
+  higgins2003:
+    type: article
+    authors: [Higgins JPT, Thompson SG, Deeks JJ, Altman DG]
+    year: 2003
+    title: "Measuring inconsistency in meta-analyses"
+    journal: "BMJ"
+    volume: 327
+    issue: 7414
+    pages: "557-560"
+    doi: "10.1136/bmj.327.7414.557"
+    pmid: 12958120
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/12958120/"
+      Full text: "https://www.bmj.com/content/327/7414/557"
+    note_ja: |
+      <p>I² 統計量の解釈基準を提案した論文。</p>
+      <p>Higgins & Thompson (2002) で提案された I² 統計量について、
+      実践的な解釈の指針として「25%・50%・75%」を目安とする
+      "rough guide" を示した。</p>
+      <p>この解釈バンドは後に Cochrane Handbook (Section 10.10.2) に
+      引き継がれ、0-40%: 重要でない可能性 / 30-60%: 中程度 /
+      50-90%: 実質的 / 75-100%: かなり、という重なりを持つ
+      区分として広く知られるようになった。</p>
+      <p>注意点として、I² の値は研究数が少ない場合に
+      信頼区間が広くなること、また異質性の有無だけでなく
+      効果の方向や大きさと合わせて解釈すべきことが強調されている。</p>
+
+  cochrane_handbook_v6:
+    type: book
+    authors: [Higgins JPT, Thomas J, Chandler J, Cumpston M, Li T, Page MJ, Welch VA]
+    year: 2023
+    title: "Cochrane Handbook for Systematic Reviews of Interventions"
+    edition: 2
+    publisher: "Wiley"
+    links:
+      Web: "https://training.cochrane.org/handbook/current"
+    note_ja: |
+      <p>Cochrane 共同計画による系統的レビュー・メタ解析の標準的教科書
+      (Version 6.4, updated August 2023)。</p>
+      <p>メタ解析の実施・報告に関する国際的な方法論的基準を定めており、
+      医学研究におけるメタ解析の references としてほぼ必須の文献。</p>
+      <p>Chapter 10 (Analysing data and undertaking meta-analyses) では
+      固定効果・ランダム効果モデルの選択、異質性の評価 (I², τ², Q 検定)、
+      出版バイアスの評価などの方法論が詳述されている。</p>
+      <p>オンライン版は無料で公開されており、定期的に更新される。</p>
+
+  egger1997:
+    type: article
+    authors: [Egger M, Davey Smith G, Schneider M, Minder C]
+    year: 1997
+    title: "Bias in Meta-Analysis Detected by a Simple, Graphical Test"
+    journal: "BMJ"
+    volume: 315
+    issue: 7109
+    pages: "629-634"
+    pmid: 9310563
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9310563/"
+    note_ja: |
+      <p>Egger 検定の原著論文。</p>
+      <p>ファネルプロットの非対称性を定量的に検定することで
+      メタ解析における出版バイアスを検出する回帰ベースの手法を提案した。</p>
+      <p>効果量をその標準誤差の逆数で回帰した切片が
+      ゼロから有意に乖離するかどうかで非対称性を評価する。</p>
+      <p>メタ解析の出版バイアス評価の標準的手法として広く使われている。</p>
+
+  begg1994:
+    type: article
+    authors: [Begg CB, Mazumdar M]
+    year: 1994
+    title: "Operating Characteristics of a Rank Correlation Test for Publication Bias"
+    journal: "Biometrics"
+    volume: 50
+    issue: 4
+    pages: "1088-1101"
+    pmid: 7786990
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/7786990/"
+    note_ja: |
+      <p>Begg 検定の原著論文。</p>
+      <p>ファネルプロットの非対称性を順位相関に基づいて検定することで
+      出版バイアスを検出する手法を提案した。</p>
+      <p>効果量の推定値と分散の間の Kendall の順位相関を用いる。</p>
+      <p>Egger 検定と並んでメタ解析の出版バイアス評価に使われるが、
+      小規模メタ解析では検出力が低い点が知られている。</p>
+
+  # ─── その他の検定 ────────────────────────────────────────────────
+
+  brunner2000:
+    type: article
+    authors: [Brunner E, Munzel U]
+    year: 2000
+    title: "The Nonparametric Behrens-Fisher Problem: Asymptotic Theory and a Small-Sample Approximation"
+    journal: "Biometrical Journal"
+    volume: 42
+    issue: 1
+    pages: "17-25"
+    doi: "10.1002/(SICI)1521-4036(200001)42:1<17::AID-BIMJ17>3.0.CO;2-U"
+    note_ja: |
+      <p>Brunner-Munzel 検定の原著論文。</p>
+      <p>2群の分布が等しいかどうかを、等分散性も正規性も仮定せずに検定する
+      ノンパラメトリック手法を提案した。</p>
+      <p>「確率的優越性 (stochastic superiority)」— 一方の群からランダムに選んだ値が
+      他方の群の値より大きい確率 — を効果量として推定する。</p>
+      <p>Wilcoxon 検定と異なり、分布の形状が異なる場合でも
+      第1種の過誤をより厳密に制御できる。</p>
+
+  jonckheere1954:
+    type: article
+    authors: [Jonckheere AR]
+    year: 1954
+    title: "A Distribution-Free k-Sample Test Against Ordered Alternatives"
+    journal: "Biometrika"
+    volume: 41
+    issue: "1-2"
+    pages: "133-145"
+    doi: "10.1093/biomet/41.1-2.133"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/41.1-2.133"
+    note_ja: |
+      <p>Jonckheere-Terpstra 検定の原著論文 (Jonckheere 側)。</p>
+      <p>k 群の独立標本に対して、群の順序に沿った単調傾向 (例: 用量反応関係) を
+      検出するノンパラメトリック検定を提案した。</p>
+      <p>Terpstra (1952) と独立に同様の検定を提案しており、
+      組み合わせて「Jonckheere-Terpstra 検定」と呼ばれる。</p>
+      <p>Kruskal-Wallis 検定が群間の任意の差を検出するのに対し、
+      本検定は単調な傾向に対して高い検出力を持つ。</p>
+
+  terpstra1952:
+    type: article
+    authors: [Terpstra TJ]
+    year: 1952
+    title: "The Asymptotic Normality and Consistency of Kendall's Test Against Trend, When Ties Are Present in One Ranking"
+    journal: "Indagationes Mathematicae"
+    volume: 14
+    pages: "327-333"
+    note_ja: |
+      <p>Jonckheere-Terpstra 検定の原著論文 (Terpstra 側)。</p>
+      <p>Jonckheere (1954) と独立に、順序付きの対立仮説に対する
+      ノンパラメトリック傾向検定を提案した。</p>
+      <p>組み合わせて「Jonckheere-Terpstra 検定」と呼ばれ、
+      用量反応解析や順序カテゴリ群の傾向検定に用いられる。</p>
+
+  cochran1950:
+    type: article
+    authors: [Cochran WG]
+    year: 1950
+    title: "The Comparison of Percentages in Matched Samples"
+    journal: "Biometrika"
+    volume: 37
+    issue: "3-4"
+    pages: "256-266"
+    doi: "10.1093/biomet/37.3-4.256"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/37.3-4.256"
+    note_ja: |
+      <p>Cochran の Q 検定の原著論文。</p>
+      <p>対応のある k 群の二値アウトカムを比較するノンパラメトリック検定を提案した。</p>
+      <p>McNemar 検定 (2群の対応ある二値比較) を k 群 (k ≥ 2) に拡張した検定であり、
+      反復測定デザインや対照研究における二値アウトカムの群間比較に使われる。</p>
+
+  # ─── 測定法比較・回帰 ────────────────────────────────────────────
+
+  deming1943:
+    type: book
+    authors: [Deming WE]
+    year: 1943
+    title: "Statistical Adjustment of Data"
+    publisher: "Wiley"
+    note_ja: |
+      <p>Deming 回帰の理論的基礎となる書籍。</p>
+      <p>両変数に測定誤差がある場合の回帰直線の推定法 (直交回帰・エラー変数モデル) を扱う。</p>
+      <p>通常の最小二乗回帰は従属変数のみに誤差があると仮定するが、
+      Deming 回帰は独立変数にも測定誤差を許容するため、
+      臨床化学における測定方法の比較研究 (Bland-Altman 法との組み合わせなど) で
+      広く使われている。</p>
+
+  passing1983:
+    type: article
+    authors: [Passing H, Bablok W]
+    year: 1983
+    title: "A New Biometrical Procedure for Testing the Equality of Measurements from Two Different Analytical Methods"
+    journal: "Journal of Clinical Chemistry and Clinical Biochemistry"
+    volume: 21
+    issue: 11
+    pages: "709-720"
+    pmid: 6655447
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/6655447/"
+    note_ja: |
+      <p>Passing-Bablok 回帰の原著論文。</p>
+      <p>2つの測定方法の一致性を評価するノンパラメトリック回帰手法を提案した。</p>
+      <p>順位に基づく推定量を用いるため、外れ値や正規性からの乖離に対して頑健であり、
+      臨床検査における測定方法の比較研究の標準的手法として広く使われている。</p>
+      <p>傾きが 1・切片が 0 かどうかの検定により、
+      比例誤差・一定誤差の有無を評価できる。</p>
+
+  bland1986:
+    type: article
+    authors: [Bland JM, Altman DG]
+    year: 1986
+    title: "Statistical methods for assessing agreement between two methods of clinical measurement"
+    journal: "Lancet"
+    volume: 1
+    issue: 8476
+    pages: "307-310"
+    pmid: 2868172
+    doi: "10.1016/S0140-6736(86)90837-8"
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/2868172/"
+    note_ja: |
+      <p>Bland-Altman プロットと一致限界 (limits of agreement) を提唱した原著論文。</p>
+      <p>測定法の比較に相関係数を使うことの誤りを指摘した。</p>
+
+  bland1999:
+    type: article
+    authors: [Bland JM, Altman DG]
+    year: 1999
+    title: "Measuring agreement in method comparison studies"
+    journal: "Statistical Methods in Medical Research"
+    volume: 8
+    issue: 2
+    pages: "135-160"
+    pmid: 10501650
+    doi: "10.1177/096228029900800204"
+    links:
+      DOI: "https://doi.org/10.1177/096228029900800204"
+    note_ja: |
+      <p>一致限界の信頼区間・比例誤差への対処・反復測定の扱いなどを整理した総説。本アプリの信頼区間はこの近似式による。</p>
+
+  # ─── 反復測定 ANOVA の球面性補正 ────────────────────────────────
+
+  mauchly1940:
+    type: article
+    authors: [Mauchly JW]
+    year: 1940
+    title: "Significance Test for Sphericity of a Normal n-Variate Distribution"
+    journal: "Annals of Mathematical Statistics"
+    volume: 11
+    issue: 2
+    pages: "204-209"
+    doi: "10.1214/aoms/1177731915"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177731915"
+    note_ja: |
+      <p>Mauchly の球面性検定の原著論文。</p>
+      <p>繰り返し測定データの共分散行列が球面性の仮定
+      (各時点間の分散が等しく、各対の共分散も等しい) を満たすかどうかを
+      検定する手法を提案した。</p>
+      <p>反復測定 ANOVA の前提条件の確認として標準的に実施される検定であり、
+      球面性が棄却された場合は Greenhouse-Geisser 補正または Huynh-Feldt 補正を使用する。</p>
+
+  greenhouse1959:
+    type: article
+    authors: [Greenhouse SW, Geisser S]
+    year: 1959
+    title: "On Methods in the Analysis of Profile Data"
+    journal: "Psychometrika"
+    volume: 24
+    issue: 2
+    pages: "95-112"
+    doi: "10.1007/BF02289823"
+    links:
+      DOI: "https://doi.org/10.1007/BF02289823"
+    note_ja: |
+      <p>Greenhouse-Geisser 補正の原著論文。</p>
+      <p>反復測定 ANOVA で球面性の仮定が満たされない場合に
+      自由度を補正するε係数 (Greenhouse-Geisser ε) を提案した。</p>
+      <p>ε < 1 のとき自由度を下方修正することで
+      第1種の過誤が膨張する問題を補正する。</p>
+      <p>Mauchly 検定で球面性が棄却された場合の標準的な対処法として
+      Huynh-Feldt 補正とともに広く使われている。</p>
+
+  huynh1976:
+    type: article
+    authors: [Huynh H, Feldt LS]
+    year: 1976
+    title: "Estimation of the Box Correction for Degrees of Freedom from Sample Data in Randomized Block and Split-Plot Designs"
+    journal: "Journal of Educational Statistics"
+    volume: 1
+    issue: 1
+    pages: "69-82"
+    doi: "10.3102/10769986001001069"
+    links:
+      DOI: "https://doi.org/10.3102/10769986001001069"
+    note_ja: |
+      <p>Huynh-Feldt 補正の原著論文。</p>
+      <p>反復測定 ANOVA で球面性の仮定が満たされない場合の
+      自由度補正ε係数の推定改良版を提案した。</p>
+      <p>Greenhouse-Geisser ε が真の ε を過小推定する傾向があることを示し、
+      より偏りの少ない推定量を与えた。</p>
+      <p>Greenhouse-Geisser 補正が保守的すぎる場合の代替として使われるが、
+      ε の推定値が 1 を超えることがあるため、実際には min(ε̂, 1) が使われる。</p>
+
+  # ─── 対応のある分割表 ────────────────────────────────────────────
+
+  bowker1948:
+    type: article
+    authors: [Bowker AH]
+    year: 1948
+    title: "A Test for Symmetry in Contingency Tables"
+    journal: "Journal of the American Statistical Association"
+    volume: 43
+    issue: 244
+    pages: "572-574"
+    doi: "10.1080/01621459.1948.10483284"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1948.10483284"
+    note_ja: |
+      <p>Bowker 検定の原著論文。</p>
+      <p>正方分割表で、対称な位置のセルの確率が等しい
+      (p<sub>ij</sub> = p<sub>ji</sub>、対称性) かを検定する手法を提案した。</p>
+      <p>McNemar 検定 (2×2 表) を k×k 表に拡張した検定であり、
+      反復測定カテゴリカルデータの対称性検定として使われる。</p>
+
+  stuart1955:
+    type: article
+    authors: [Stuart A]
+    year: 1955
+    title: "A Test for Homogeneity of the Marginal Distributions in a Two-Way Classification"
+    journal: "Biometrika"
+    volume: 42
+    issue: "3-4"
+    pages: "412-416"
+    doi: "10.1093/biomet/42.3-4.412"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/42.3-4.412"
+    note_ja: |
+      <p>Stuart-Maxwell 検定の原著論文 (Stuart 側)。</p>
+      <p>k×k 対応表において行と列の周辺分布が等しいかどうかを
+      (周辺同質性) 検定する手法を提案した。</p>
+      <p>Maxwell (1970) が後に同様の検定を提案し、
+      組み合わせて「Stuart-Maxwell 検定」と呼ばれる。</p>
+      <p>McNemar 検定を k×k 表 (k 個のカテゴリ) に拡張した周辺同質性の検定として、
+      同じ対象を 2 回分類したデータ (前後比較・2 人の評価者など) に使われる。
+      カテゴリは名義尺度として扱う。</p>
+
+  maxwell1970:
+    type: article
+    authors: [Maxwell AE]
+    year: 1970
+    title: "Comparing the Classification of Subjects by Two Independent Judges"
+    journal: "The British Journal of Psychiatry"
+    volume: 116
+    issue: 535
+    pages: "651-655"
+    pmid: 5452368
+    doi: "10.1192/bjp.116.535.651"
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/5452368/"
+      DOI: "https://doi.org/10.1192/bjp.116.535.651"
+    note_ja: |
+      <p>Stuart-Maxwell 検定の原著論文 (Maxwell 側)。</p>
+      <p>2人の評価者によるカテゴリカル分類の一致度と
+      周辺分布の同質性を検定する手法を提案した。</p>
+      <p>Stuart (1955) と同等の検定統計量を示しており、
+      組み合わせて「Stuart-Maxwell 検定」と呼ばれる。</p>
+      <p>対応のある k×k 分割表における周辺同質性検定として使われる。</p>
+
+  hoenig1995:
+    type: article
+    authors: [Hoenig JM, Morgan MJ, Brown CA]
+    year: 1995
+    title: "Analysing differences between two age determination methods by tests of symmetry"
+    journal: "Canadian Journal of Fisheries and Aquatic Sciences"
+    volume: 52
+    issue: 2
+    pages: "364-368"
+    doi: "10.1139/f95-038"
+    links:
+      DOI: "https://doi.org/10.1139/f95-038"
+    note_ja: |
+      <p>Bowker の対称性検定を、2 つの方法による分類の比較に用いる方法を示した論文
+      (もとは魚の年齢査定で、2 つの方法や 2 人の査定者の結果を比べる文脈)。</p>
+      <p>対称な 2 セルがともに 0 件のペアは情報を持たないため、
+      統計量から除き、その数だけ自由度を減らす扱いを示した。</p>
+      <p>Stata の symmetry コマンドの既定、SAS PROC FREQ の DFSYM=ADJUST オプションが
+      この扱いに従っている。本アプリの Bowker 検定もこの扱いで計算している。</p>
+
+  # ─── 一致度 (Kappa) ──────────────────────────────────────────────
+
+  cohen1960:
+    type: article
+    authors: [Cohen J]
+    year: 1960
+    title: "A Coefficient of Agreement for Nominal Scales"
+    journal: "Educational and Psychological Measurement"
+    volume: 20
+    issue: 1
+    pages: "37-46"
+    doi: "10.1177/001316446002000104"
+    links:
+      DOI: "https://doi.org/10.1177/001316446002000104"
+    note_ja: |
+      <p>Cohen の κ 係数の原著論文。</p>
+      <p>2 人の評価者が同じ対象を名義尺度で分類したときの一致の度合いを、
+      偶然による一致を差し引いて表す係数を提案した。</p>
+
+  cohen1968:
+    type: article
+    authors: [Cohen J]
+    year: 1968
+    title: "Weighted kappa: Nominal scale agreement with provision for scaled disagreement or partial credit"
+    journal: "Psychological Bulletin"
+    volume: 70
+    issue: 4
+    pages: "213-220"
+    doi: "10.1037/h0026256"
+    links:
+      DOI: "https://doi.org/10.1037/h0026256"
+    note_ja: |
+      <p>重み付き κ 係数の原著論文。</p>
+      <p>不一致の重大さ (どのカテゴリとどのカテゴリの取り違えか) に重みを付けて
+      一致度を評価する方法を提案した。順序のあるカテゴリで使われる。</p>
+
+  fleiss1969:
+    type: article
+    authors: [Fleiss JL, Cohen J, Everitt BS]
+    year: 1969
+    title: "Large Sample Standard Errors of Kappa and Weighted Kappa"
+    journal: "Psychological Bulletin"
+    volume: 72
+    issue: 5
+    pages: "323-327"
+    doi: "10.1037/h0028106"
+    links:
+      DOI: "https://doi.org/10.1037/h0028106"
+    note_ja: |
+      <p>κ と重み付き κ の標準誤差の式を示した論文。</p>
+      <p>それまでの文献の標準誤差の式に誤りがあったことを指摘し、
+      大標本での正しい分散の近似式を示した。本アプリの Kappa 係数の
+      標準誤差・信頼区間はこの式による。</p>
+
+  fleiss1971:
+    type: article
+    authors: [Fleiss JL]
+    year: 1971
+    title: "Measuring nominal scale agreement among many raters"
+    journal: "Psychological Bulletin"
+    volume: 76
+    issue: 5
+    pages: "378-382"
+    doi: "10.1037/h0031619"
+    links:
+      DOI: "https://doi.org/10.1037/h0031619"
+    note_ja: |
+      <p>Fleiss の κ 係数の原著論文。</p>
+      <p>2 人の評価者の κ を、各対象を同じ人数の評価者が評価する場合
+      (対象ごとに評価者が同じ人でなくてよい) へ一般化した。</p>
+
+  fleiss1973:
+    type: article
+    authors: [Fleiss JL, Cohen J]
+    year: 1973
+    title: "The Equivalence of Weighted Kappa and the Intraclass Correlation Coefficient as Measures of Reliability"
+    journal: "Educational and Psychological Measurement"
+    volume: 33
+    issue: 3
+    pages: "613-619"
+    doi: "10.1177/001316447303300309"
+    links:
+      DOI: "https://doi.org/10.1177/001316447303300309"
+    note_ja: |
+      <p>二乗の重み (Quadratic) を使った重み付き κ が、
+      級内相関係数 (ICC) と同等になることを示した論文。</p>
+      <p>順序カテゴリの一致度で二乗の重みが標準的に使われる根拠の 1 つ。</p>
+
+  landis1977:
+    type: article
+    authors: [Landis JR, Koch GG]
+    year: 1977
+    title: "The Measurement of Observer Agreement for Categorical Data"
+    journal: "Biometrics"
+    volume: 33
+    issue: 1
+    pages: "159-174"
+    doi: "10.2307/2529310"
+    links:
+      DOI: "https://doi.org/10.2307/2529310"
+    note_ja: |
+      <p>カテゴリデータの観察者間の一致を評価する方法論の論文。</p>
+      <p>κ の値の解釈の目安 (slight・fair・moderate・substantial・almost perfect)
+      を示したことで広く引用される。</p>
+
+  mchugh2012:
+    type: article
+    authors: [McHugh ML]
+    year: 2012
+    title: "Interrater reliability: the kappa statistic"
+    journal: "Biochemia Medica"
+    volume: 22
+    issue: 3
+    pages: "276-282"
+    doi: "10.11613/BM.2012.031"
+    links:
+      DOI: "https://doi.org/10.11613/BM.2012.031"
+    note_ja: |
+      <p>κ 係数の解説論文。</p>
+      <p>医療の研究では従来の目安は甘すぎるとして、より保守的な解釈の区分
+      (0.60 未満は一致が不十分、0.80〜0.90 で strong、0.90 超で almost perfect)
+      を提案した。</p>
+
+  # ─── 研究再現性・出版バイアス ──────────────────────────────────────
+
+  ioannidis2005:
+    type: article
+    authors: [Ioannidis JPA]
+    year: 2005
+    title: "Why Most Published Research Findings Are False"
+    journal: "PLOS Medicine"
+    volume: 2
+    issue: 8
+    pages: "e124"
+    doi: "10.1371/journal.pmed.0020124"
+    pmid: 16060722
+    links:
+      Full text: "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16060722/"
+    note_ja: |
+      <p>統計学・疫学・医学研究の世界に大きな衝撃を与えた論文。
+      発表から 20 年経った現在も最も広く読まれ引用される医学統計論文のひとつ。</p>
+      <p>Ioannidis は確率的な枠組みを用いて、
+      研究における検出力・有意水準・バイアス・多重検定・研究者間の競争などの要因が
+      どのように組み合わさると、発表された「有意な結果」の大半が偽陽性になりうるかを示した。</p>
+      <p>特に重要な指摘は以下の通り。</p>
+      <p>(1) 事前確率 (研究仮説が真である確率) が低いほど、有意な結果でも偽陽性の割合が高くなる。</p>
+      <p>(2) サンプルサイズが小さく検出力が低い研究では、有意差が出た場合でも
+      その効果量が誇張されている可能性が高い (「勝者の呪い」)。</p>
+      <p>(3) 柔軟なデータ解析 (p ハッキング・選択的報告) がバイアスを増幅させる。</p>
+      <p>(4) 同分野の研究者数が多いほど競争が激化し、偽陽性が出版されやすくなる逆説。</p>
+      <p>本論文は「再現性の危機 (replication crisis)」の理論的背景として
+      頻繁に引用されており、統計手法の適切な選択が医学エビデンスの質に
+      直結することを示す根拠論文として位置づけられる。</p>
+
+  # ─── R パッケージ引用 (各統計手法で読み込む R ライブラリの解説文献) ───
+  # package: フィールドで対応する R パッケージ名を明示。
+  # 取得元: CRAN citation ページ / DOI 解決による実在確認済 (2026-07)。
+
+  brant1990:
+    type: article
+    authors: [Brant R]
+    year: 1990
+    title: "Assessing proportionality in the proportional odds model for ordinal logistic regression"
+    journal: "Biometrics"
+    volume: 46
+    issue: 4
+    pages: "1171-1178"
+    doi: "10.2307/2532457"
+    package: brant
+    links:
+      DOI: "https://doi.org/10.2307/2532457"
+    note_ja: |
+      <p>順序ロジスティック回帰の平行性 (比例オッズ) 仮定を検定する Brant 検定の原著論文。brant パッケージが実装する手法そのもの。</p>
+
+  fox2019_book:
+    type: book
+    authors: [Fox J, Weisberg S]
+    year: 2019
+    title: "An R Companion to Applied Regression"
+    edition: 3
+    publisher: "Sage, Thousand Oaks CA"
+    package: car
+    links:
+      CRAN: "https://CRAN.R-project.org/package=car"
+      Web: "https://www.john-fox.ca/Companion/"
+    note_ja: |
+      <p>car パッケージの公式解説書。回帰診断・Type II/III ANOVA (car::Anova)・Box-Cox 変換などに使用。</p>
+
+  kaufman1990_book:
+    type: book
+    authors: [Kaufman L, Rousseeuw PJ]
+    year: 1990
+    title: "Finding Groups in Data: An Introduction to Cluster Analysis"
+    publisher: "Wiley, New York"
+    isbn: "0-471-87876-6"
+    doi: "10.1002/9780470316801"
+    package: cluster
+    links:
+      DOI: "https://doi.org/10.1002/9780470316801"
+    note_ja: |
+      <p>cluster パッケージが実装する各手法 (silhouette, PAM 等) の理論的基盤となる書籍。階層/非階層クラスタ分析で使用。</p>
+
+  hothorn2008a:
+    type: article
+    authors: [Hothorn T, Hornik K, van de Wiel MA, Zeileis A]
+    year: 2008
+    title: "Implementing a class of permutation tests: The coin package"
+    journal: "Journal of Statistical Software"
+    volume: 28
+    issue: 8
+    pages: "1-23"
+    doi: "10.18637/jss.v028.i08"
+    package: coin
+    links:
+      DOI: "https://doi.org/10.18637/jss.v028.i08"
+    note_ja: |
+      <p>並べ替え検定 (条件付き推測) の統一的枠組みを実装した coin パッケージの解説論文。線形連関検定などに使用。</p>
+
+  dunn1964:
+    type: article
+    authors: [Dunn OJ]
+    year: 1964
+    title: "Multiple Comparisons Using Rank Sums"
+    journal: "Technometrics"
+    volume: 6
+    issue: 3
+    pages: "241-252"
+    doi: "10.1080/00401706.1964.10490181"
+    package: dunn.test
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1964.10490181"
+    note_ja: |
+      <p>順位和を用いた多重比較 (Dunn 検定) の原著論文。dunn.test パッケージが実装する手法。</p>
+
+  benshachar2020:
+    type: article
+    authors: [Ben-Shachar MS, Lüdecke D, Makowski D]
+    year: 2020
+    title: "effectsize: Estimation of Effect Size Indices and Standardized Parameters"
+    journal: "Journal of Open Source Software"
+    volume: 5
+    issue: 56
+    pages: "2815"
+    doi: "10.21105/joss.02815"
+    package: effectsize
+    links:
+      DOI: "https://doi.org/10.21105/joss.02815"
+    note_ja: |
+      <p>効果量 (eta 二乗・omega 二乗等) の推定に使用する effectsize パッケージの解説論文。</p>
+
+  schuirmann1987:
+    type: article
+    authors: [Schuirmann DJ]
+    year: 1987
+    title: "A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability"
+    journal: "Journal of Pharmacokinetics and Biopharmaceutics"
+    volume: 15
+    issue: 6
+    pages: "657-680"
+    doi: "10.1007/BF01068419"
+    package: equivalence
+    links:
+      DOI: "https://doi.org/10.1007/BF01068419"
+    note_ja: |
+      <p>同等性検定 (TOST: 二つの片側検定) の原著論文。equivalence パッケージの tost() が実装する手法。</p>
+
+  fay2010:
+    type: article
+    authors: [Fay MP]
+    year: 2010
+    title: "Two-sided Exact Tests and Matching Confidence Intervals for Discrete Data"
+    journal: "The R Journal"
+    volume: 2
+    issue: 1
+    pages: "53-58"
+    doi: "10.32614/RJ-2010-008"
+    package: exact2x2
+    links:
+      DOI: "https://doi.org/10.32614/RJ-2010-008"
+    note_ja: |
+      <p>離散データの両側正確検定と整合する信頼区間を扱う exact2x2 パッケージの解説論文。mid-p 法などに使用。</p>
+
+  bernaards2005:
+    type: article
+    authors: [Bernaards CA, Jennrich RI]
+    year: 2005
+    title: "Gradient Projection Algorithms and Software for Arbitrary Rotation Criteria in Factor Analysis"
+    journal: "Educational and Psychological Measurement"
+    volume: 65
+    issue: 5
+    pages: "676-696"
+    doi: "10.1177/0013164404272507"
+    package: GPArotation
+    links:
+      DOI: "https://doi.org/10.1177/0013164404272507"
+    note_ja: |
+      <p>因子分析の任意回転基準を扱う勾配射影アルゴリズムの解説論文。GPArotation パッケージが実装する手法。</p>
+
+  moritz2017:
+    type: article
+    authors: [Moritz S, Bartz-Beielstein T]
+    year: 2017
+    title: "imputeTS: Time Series Missing Value Imputation in R"
+    journal: "The R Journal"
+    volume: 9
+    issue: 1
+    pages: "207-218"
+    doi: "10.32614/RJ-2017-009"
+    package: imputeTS
+    links:
+      DOI: "https://doi.org/10.32614/RJ-2017-009"
+    note_ja: |
+      <p>時系列データの欠損値補完に使用する imputeTS パッケージの解説論文。</p>
+
+  hui2008:
+    type: article
+    authors: [Hui W, Gel YR, Gastwirth JL]
+    year: 2008
+    title: "lawstat: An R Package for Law, Public Policy and Biostatistics"
+    journal: "Journal of Statistical Software"
+    volume: 28
+    issue: 3
+    pages: "1-26"
+    doi: "10.18637/jss.v028.i03"
+    package: lawstat
+    links:
+      DOI: "https://doi.org/10.18637/jss.v028.i03"
+    note_ja: |
+      <p>Brunner-Munzel 検定などを含む lawstat パッケージの解説論文。群間検定に使用。</p>
+
+  kuznetsova2017:
+    type: article
+    authors: [Kuznetsova A, Brockhoff PB, Christensen RHB]
+    year: 2017
+    title: "lmerTest Package: Tests in Linear Mixed Effects Models"
+    journal: "Journal of Statistical Software"
+    volume: 82
+    issue: 13
+    pages: "1-26"
+    doi: "10.18637/jss.v082.i13"
+    package: lmerTest
+    links:
+      DOI: "https://doi.org/10.18637/jss.v082.i13"
+    note_ja: |
+      <p>線形混合効果モデルの固定効果に p 値を与える lmerTest パッケージの解説論文。LMM/HLM で使用。</p>
+
+  zeileis2002:
+    type: article
+    authors: [Zeileis A, Hothorn T]
+    year: 2002
+    title: "Diagnostic Checking in Regression Relationships"
+    journal: "R News"
+    volume: 2
+    issue: 3
+    pages: "7-10"
+    package: lmtest
+    links:
+      Web: "https://CRAN.R-project.org/doc/Rnews/"
+    note_ja: |
+      <p>回帰関係の診断検定 (係数検定等) を提供する lmtest パッケージの解説記事。頑健推定と併用。</p>
+
+  kruskal1964:
+    type: article
+    authors: [Kruskal JB]
+    year: 1964
+    title: "Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis"
+    journal: "Psychometrika"
+    volume: 29
+    issue: 1
+    pages: "1-27"
+    doi: "10.1007/BF02289565"
+    links:
+      DOI: "https://doi.org/10.1007/BF02289565"
+    note_ja: |
+      <p>非計量多次元尺度法とストレス値 (Stress-1) の原典。ストレス値による適合度の
+      慣用基準 (0.20=poor, 0.10=fair, 0.05=good, 0.025=excellent, 0.00=perfect) の出典。</p>
+
+  venables2002_book:
+    type: book
+    authors: [Venables WN, Ripley BD]
+    year: 2002
+    title: "Modern Applied Statistics with S"
+    edition: 4
+    publisher: "Springer, New York"
+    isbn: "0-387-95457-0"
+    package: [MASS, nnet]
+    links:
+      Web: "https://www.stats.ox.ac.uk/pub/MASS4/"
+    note_ja: |
+      <p>MASS・nnet パッケージの公式解説書。Box-Cox 変換・多項ロジット (multinom)・LDA・順序回帰などに使用。</p>
+
+  magis2010_difR:
+    type: article
+    authors: [Magis D, Béland S, Tuerlinckx F, De Boeck P]
+    year: 2010
+    title: "A general framework and an R package for the detection of dichotomous differential item functioning"
+    journal: "Behavior Research Methods"
+    volume: 42
+    issue: 3
+    pages: "847-862"
+    doi: "10.3758/BRM.42.3.847"
+    package: difR
+    links:
+      DOI: "https://doi.org/10.3758/BRM.42.3.847"
+    note_ja: |
+      <p>二値項目の DIF 検出を統一的に扱う difR パッケージの解説論文。本アプリの二値 DIF (ロジスティック回帰法) に使用。</p>
+
+  choi2011_lordif:
+    type: article
+    authors: [Choi SW, Gibbons LE, Crane PK]
+    year: 2011
+    title: "lordif: An R Package for Detecting Differential Item Functioning Using Iterative Hybrid Ordinal Logistic Regression/Item Response Theory and Monte Carlo Simulations"
+    journal: "Journal of Statistical Software"
+    volume: 39
+    issue: 8
+    pages: "1-30"
+    doi: "10.18637/jss.v039.i08"
+    package: lordif
+    links:
+      DOI: "https://doi.org/10.18637/jss.v039.i08"
+    note_ja: |
+      <p>順序ロジスティック回帰と IRT を組み合わせた反復的 DIF 検出を行う lordif パッケージの解説論文。本アプリの多値 DIF に使用。</p>
+
+  chalmers2012_mirt:
+    type: article
+    authors: [Chalmers RP]
+    year: 2012
+    title: "mirt: A Multidimensional Item Response Theory Package for the R Environment"
+    journal: "Journal of Statistical Software"
+    volume: 48
+    issue: 6
+    pages: "1-29"
+    doi: "10.18637/jss.v048.i06"
+    package: mirt
+    links:
+      DOI: "https://doi.org/10.18637/jss.v048.i06"
+    note_ja: |
+      <p>項目反応理論 (IRT) を包括的に扱う mirt パッケージの解説論文。二値・多値モデル・DIF・情報関数に使用。</p>
+
+  leisch2004_flexmix:
+    type: article
+    authors: [Leisch F]
+    year: 2004
+    title: "FlexMix: A General Framework for Finite Mixture Models and Latent Class Regression in R"
+    journal: "Journal of Statistical Software"
+    volume: 11
+    issue: 8
+    pages: "1-18"
+    doi: "10.18637/jss.v011.i08"
+    package: flexmix
+    links:
+      DOI: "https://doi.org/10.18637/jss.v011.i08"
+    note_ja: |
+      <p>有限混合モデル・潜在クラス回帰を扱う flexmix パッケージの解説論文。混合分布回帰に使用。</p>
+
+  sekhon2011:
+    type: article
+    authors: [Sekhon JS]
+    year: 2011
+    title: "Multivariate and Propensity Score Matching Software with Automated Balance Optimization: The Matching Package for R"
+    journal: "Journal of Statistical Software"
+    volume: 42
+    issue: 7
+    pages: "1-52"
+    doi: "10.18637/jss.v042.i07"
+    package: Matching
+    links:
+      DOI: "https://doi.org/10.18637/jss.v042.i07"
+    note_ja: |
+      <p>傾向スコア・遺伝的マッチングを行う Matching パッケージの解説論文。</p>
+
+  hothorn2008b:
+    type: article
+    authors: [Hothorn T, Bretz F, Westfall P]
+    year: 2008
+    title: "Simultaneous Inference in General Parametric Models"
+    journal: "Biometrical Journal"
+    volume: 50
+    issue: 3
+    pages: "346-363"
+    doi: "10.1002/bimj.200810425"
+    package: multcomp
+    links:
+      DOI: "https://doi.org/10.1002/bimj.200810425"
+    note_ja: |
+      <p>一般パラメトリックモデルの同時推測 (Dunnett 型多重比較等) を扱う multcomp パッケージの解説論文。</p>
+
+  pinheiro2000_book:
+    type: book
+    authors: [Pinheiro JC, Bates DM]
+    year: 2000
+    title: "Mixed-Effects Models in S and S-PLUS"
+    publisher: "Springer, New York"
+    doi: "10.1007/b98882"
+    package: nlme
+    links:
+      DOI: "https://doi.org/10.1007/b98882"
+    note_ja: |
+      <p>nlme パッケージの公式解説書。分散不均一を許す一般化最小二乗 (gls) などに使用。</p>
+
+  lumley2004:
+    type: article
+    authors: [Lumley T]
+    year: 2004
+    title: "Analysis of Complex Survey Samples"
+    journal: "Journal of Statistical Software"
+    volume: 9
+    issue: 1
+    pages: "1-19"
+    doi: "10.18637/jss.v009.i08"
+    package: survey
+    links:
+      DOI: "https://doi.org/10.18637/jss.v009.i08"
+    note_ja: |
+      <p>複雑標本 (重み付け) の解析を扱う survey パッケージの解説論文。重み付きロジスティック回帰に使用。</p>
+
+  uno2014:
+    type: article
+    authors: [Uno H, Claggett B, Tian L, Inoue E, Gallo P, Wei LJ]
+    year: 2014
+    title: "Moving Beyond the Hazard Ratio in Quantifying the Between-Group Difference in Survival Analysis"
+    journal: "Journal of Clinical Oncology"
+    volume: 32
+    issue: 22
+    pages: "2380-2385"
+    doi: "10.1200/JCO.2014.55.2208"
+    package: survRM2
+    links:
+      DOI: "https://doi.org/10.1200/JCO.2014.55.2208"
+    note_ja: |
+      <p>制限付き平均生存時間 (RMST) による群間差の定量化を提唱した論文。survRM2 パッケージが実装する手法。</p>
+
+  anderson1983:
+    type: article
+    authors: [Anderson JR, Cain KC, Gelber RD]
+    year: 1983
+    title: "Analysis of survival by tumor response"
+    journal: "Journal of Clinical Oncology"
+    volume: 1
+    issue: 11
+    pages: "710-719"
+    doi: "10.1200/JCO.1983.1.11.710"
+    links:
+      DOI: "https://doi.org/10.1200/JCO.1983.1.11.710"
+    note_ja: |
+      <p>腫瘍の奏効の有無で生存を比較するときの不死時間バイアスを指摘し、Landmark 法を提唱した論文。</p>
+
+  wei1992:
+    type: article
+    authors: [Wei LJ]
+    year: 1992
+    title: "The accelerated failure time model: a useful alternative to the Cox regression model in survival analysis"
+    journal: "Statistics in Medicine"
+    volume: 11
+    issue: "14-15"
+    pages: "1871-1879"
+    doi: "10.1002/sim.4780111409"
+    links:
+      DOI: "https://doi.org/10.1002/sim.4780111409"
+    note_ja: |
+      <p>加速故障時間 (AFT) モデルを Cox 回帰の代替として紹介し、時間比による効果の解釈の利点を論じた論文。</p>
+
+  collett2015_book:
+    type: book
+    authors: [Collett D]
+    year: 2015
+    title: "Modelling Survival Data in Medical Research"
+    edition: 3
+    publisher: "CRC Press"
+    note_ja: |
+      <p>医学研究における生存時間解析の標準的教科書。Weibull・対数ロジスティック等のパラメトリックモデルと AFT モデルの解釈を詳しく扱う。</p>
+
+  chow2008_book:
+    type: book
+    authors: [Chow SC, Shao J, Wang H]
+    year: 2008
+    title: "Sample Size Calculations in Clinical Research"
+    edition: 2
+    publisher: "Chapman & Hall/CRC, New York"
+    isbn: "978-1-58488-982-3"
+    doi: "10.1201/9781584889830"
+    package: TrialSize
+    links:
+      DOI: "https://doi.org/10.1201/9781584889830"
+    note_ja: |
+      <p>TrialSize パッケージが章立てで実装する各種サンプルサイズ計算式の原典書籍。</p>
+
+  kowarik2016:
+    type: article
+    authors: [Kowarik A, Templ M]
+    year: 2016
+    title: "Imputation with the R Package VIM"
+    journal: "Journal of Statistical Software"
+    volume: 74
+    issue: 7
+    pages: "1-16"
+    doi: "10.18637/jss.v074.i07"
+    package: VIM
+    links:
+      DOI: "https://doi.org/10.18637/jss.v074.i07"
+    note_ja: |
+      <p>欠損値の可視化と補完を扱う VIM パッケージの解説論文。</p>
+
+  zhang2018_book:
+    type: book
+    authors: [Zhang Z, Yuan KH]
+    year: 2018
+    title: "Practical Statistical Power Analysis Using WebPower and R"
+    publisher: "ISDSA Press, Granger IN"
+    doi: "10.35566/power"
+    package: WebPower
+    links:
+      DOI: "https://doi.org/10.35566/power"
+    note_ja: |
+      <p>WebPower パッケージの公式解説書。反復測定 ANOVA・相関などのサンプルサイズ計算に使用。</p>
+
+  # ─── 品質管理 (管理図) ─────────────────────────────────────────
+
+  montgomery2019_book:
+    type: book
+    authors: [Montgomery DC]
+    year: 2019
+    title: "Introduction to Statistical Quality Control"
+    edition: 8
+    publisher: "Wiley"
+    note_ja: |
+      <p>統計的品質管理の標準的教科書。計量値管理図 (Xbar-R/S・I-MR) と計数値管理図 (p/np/c/u)、工程能力分析を体系的に扱う。</p>
+
+  # ─── ペアデータ分析 (ペアワイズ相関・APIM) ─────────────────────
+
+  griffin1995:
+    type: article
+    authors: [Griffin D, Gonzalez R]
+    year: 1995
+    title: "Correlational analysis of dyad-level data in the exchangeable case"
+    journal: "Psychological Bulletin"
+    volume: 118
+    issue: 3
+    pages: "430-439"
+    doi: "10.1037/0033-2909.118.3.430"
+    note_ja: |
+      <p>区別できない (交換可能な) ペアのデータに対するペアワイズ相関分析を提案した原典。級内相関・包括的相関・クロス級内相関の検定と、個人レベル・二者関係レベルの相関への分解を示している。</p>
+
+  gonzalez1999:
+    type: article
+    authors: [Gonzalez R, Griffin D]
+    year: 1999
+    title: "The correlational analysis of dyad-level data in the distinguishable case"
+    journal: "Personal Relationships"
+    volume: 6
+    issue: 4
+    pages: "449-469"
+    doi: "10.1111/j.1475-6811.1999.tb00203.x"
+    note_ja: |
+      <p>ペアワイズ相関分析を区別できるペアに拡張した論文。役割を統制したペアワイズ偏相関を用いる。</p>
+
+  ishimori2004:
+    type: article
+    authors: [石盛真徳, 清水裕士]
+    year: 2004
+    title: "二者間データ分析へのペアワイズ・アプローチ"
+    journal: "対人社会心理学研究"
+    volume: 4
+    pages: "127-133"
+    doi: "10.18910/4001"
+    links:
+      Full text: "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4001/jjisp_04_127.pdf"
+    note_ja: |
+      <p>ペアワイズ相関分析の手順を日本語で解説し、男女カップルのデータに適用した論文。本アプリの検定式・分解式はこの論文と Griffin & Gonzalez (1995) に従う。</p>
+
+  kenny2006_book:
+    type: book
+    authors: [Kenny DA, Kashy DA, Cook WL]
+    year: 2006
+    title: "Dyadic Data Analysis"
+    publisher: "Guilford Press"
+    note_ja: |
+      <p>ペアデータ分析の標準的教科書。非独立性の測定、区別できる/できないペアの扱い、APIM の推定 (構造方程式モデリング・マルチレベルモデル) を体系的に解説している。</p>
+
+  cook2005:
+    type: article
+    authors: [Cook WL, Kenny DA]
+    year: 2005
+    title: "The Actor-Partner Interdependence Model: A model of bidirectional effects in developmental studies"
+    journal: "International Journal of Behavioral Development"
+    volume: 29
+    issue: 2
+    pages: "101-109"
+    doi: "10.1080/01650250444000405"
+    note_ja: |
+      <p>APIM (行為者-パートナー相互依存モデル) の考え方と推定法を解説した論文。</p>
+
+  kenny2010:
+    type: article
+    authors: [Kenny DA, Ledermann T]
+    year: 2010
+    title: "Detecting, measuring, and testing dyadic patterns in the actor-partner interdependence model"
+    journal: "Journal of Family Psychology"
+    volume: 24
+    issue: 3
+    pages: "359-366"
+    doi: "10.1037/a0019651"
+    note_ja: |
+      <p>パートナー効果と行為者効果の比 k によって、カップル型・行為者のみ型・対比型などの効果のパターンを判定する方法を提案した論文。</p>
+
+  mccullagh1989_book:
+    type: book
+    authors: [McCullagh P, Nelder JA]
+    year: 1989
+    title: "Generalized Linear Models"
+    edition: 2
+    publisher: "Chapman and Hall"
+    note_ja: |
+      <p>一般化線形モデル (GLM) の標準的教科書。二項回帰・リンク関数・逸脱度・過分散 (準尤度) を体系的に扱う。</p>
+
+  collett2003_book:
+    type: book
+    authors: [Collett D]
+    year: 2003
+    title: "Modelling Binary Data"
+    edition: 2
+    publisher: "Chapman and Hall/CRC"
+    note_ja: |
+      <p>二値・二項データのモデリングの教科書。集計データのロジスティック回帰、リンク関数の選択、過分散の扱いを詳しく解説している。</p>
+
+  williams1982:
+    type: article
+    authors: [Williams DA]
+    year: 1982
+    title: "Extra-binomial variation in logistic linear models"
+    journal: "Applied Statistics"
+    volume: 31
+    issue: 2
+    pages: "144-148"
+    doi: "10.2307/2347977"
+    note_ja: |
+      <p>二項データの過分散 (二項分布で期待されるより大きなばらつき) をロジスティック回帰で扱う方法を示した論文。</p>
+
+  shimizu2016:
+    type: article
+    authors: [清水裕士]
+    year: 2016
+    title: "フリーの統計分析ソフト HAD: 機能の紹介と統計学習・教育，研究実践における利用方法の提案"
+    journal: "メディア・情報・コミュニケーション研究"
+    volume: 1
+    pages: "59-73"
+    links:
+      PDF: "https://repository.tku.ac.jp/dspace/bitstream/11150/10815/1/JMIC01-05.pdf"
+    note_ja: |
+      <p>Excel 上で動く統計分析ソフト HAD の紹介論文。HAD を使った分析を論文で報告するときの引用先。</p>
+
+  had_software:
+    type: webpage
+    authors: [清水裕士]
+    year: ~
+    title: "HAD: 統計分析ソフト (Excel VBA)"
+    links:
+      Web: "https://norimune.net/had"
+    note_ja: |
+      <p>清水裕士氏が開発・無償配布している Excel 上の統計分析ソフト。ペアワイズ相関分析 (HAD 5.0 で追加) と APIM (HAD 10.40 で追加) を備える。</p>
+      <p>本サイトのペアデータ分析では、HAD 18.020 の VBA 実装と照合した「HAD 互換の値」を参考として併記している。</p>
+
+  scrucca2004:
+    type: article
+    authors: [Scrucca L]
+    year: 2004
+    title: "qcc: an R package for quality control charting and statistical process control"
+    journal: "R News"
+    volume: 4
+    issue: 1
+    pages: "11-17"
+    package: qcc
+    note_ja: |
+      <p>本アプリが管理図の計算・作図に用いる R パッケージ qcc の解説論文。</p>
