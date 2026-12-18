@@ -25,6 +25,11 @@
  * without records (a scalar, an array, a map, a function, a data frame's index signature) has none. check-exports.mjs
  * checks them; a machine list is merged field by field, so a description written later by a person or the LLM stays.
  *
+ * Warnings (1.47.0 W5): errors.warnings from spec/rstats-cs/warning-evidence.json (build-warning-evidence.mjs): an item
+ * per catalogue ID the function emits in the runtime audit or reaches statically, `when` pending; an empty list when the
+ * implementation reaches no warning machinery; pending when the evidence cannot tell. A machine list is merged item by
+ * item; a hand-written list is kept, and an empty one the evidence contradicts is reported (warningListsToReview).
+ *
  * --check writes no spec (only generated/scaffold-report.check.json) and exits 1 when a file would change.
  * The report goes to stdout and spec/rstats-cs/generated/scaffold-report.json (git-ignored).
  */
@@ -59,6 +64,10 @@ const catalog = readJson("spec/rstats-cs/catalog.json");
 const commonTypes = readJson("spec/rstats-cs/common-types.json");
 const typeById = new Map(commonTypes.types.map((type) => [type.id, type]));
 const comparisons = readJson("test/comparisons.json");
+// The evidence of the warnings each public function emits (scripts/rstats-cs/build-warning-evidence.mjs); absent: the
+// warnings stay pending.
+const warningEvidencePath = "spec/rstats-cs/warning-evidence.json";
+const warningEvidence = existsSync(resolve(root, warningEvidencePath)) ? readJson(warningEvidencePath) : null;
 
 const report = {
   functions: 0, overloads: 0, arguments: 0, options: 0,
@@ -67,6 +76,7 @@ const report = {
   fallbackTypeTexts: {},
   drift: [], warnings: [],
   pending: {},
+  warningListsToReview: [],
   noVerification: [], noComparison: [], noFuzz: [], noTests: [],
 };
 const count = (bucket, key) => { bucket[key] = (bucket[key] ?? 0) + 1; };
@@ -586,6 +596,29 @@ function leadingDocComment(ts, declaration) {
   return (tag < 0 ? lines : lines.slice(0, tag)).join("\n").trim();
 }
 
+/**
+ * errors.warnings from the warning evidence (1.47.0 W5): one item per catalogue ID the function emits in the
+ * runtime audit or reaches statically (`evidence`: runtime, static), with the catalogue's English template as the
+ * message, and one per uncatalogued message the audit saw (its shape); `when` is left pending (the condition needs
+ * judgement). An empty list when the implementation reaches no warning machinery at all; null (pending) when the
+ * evidence names no warning but cannot rule them out, or there is no evidence.
+ */
+function warningItems(name) {
+  const evidence = warningEvidence?.functions?.[name];
+  if (!evidence) return null;
+  if (evidence.noWarnings) return [];
+  const ids = sortedUnique([...evidence.runtime, ...evidence.static]);
+  const items = ids.map((id) => withMeta({
+    id, when: "(pending)", message: warningEvidence.catalogue[id] ?? id,
+    evidence: ["runtime", "static"].filter((kind) => evidence[kind].includes(id)),
+  }, { id: "scaffold", when: "scaffold", message: "scaffold", evidence: "scaffold" }, ["when"]));
+  for (const shape of evidence.uncatalogued ?? []) {
+    items.push(withMeta({ when: "(pending)", message: shape, evidence: ["runtime"] },
+      { when: "scaffold", message: "scaffold", evidence: "scaffold" }, ["when"]));
+  }
+  return items.length > 0 ? items : null;
+}
+
 function buildFresh(fn, identity, verification) {
   const program = publicProgram;
   const found = program.exportedFunctions.get(fn.name);
@@ -625,6 +658,7 @@ function buildFresh(fn, identity, verification) {
 
   const objectResult = results.some((result) => !SCALAR_RESULTS.has(result.type));
   const fields = resultFields(program, found, resultNodes.map((node) => node.id));
+  const warnings = warningItems(fn.name);
   const description = fn.description?.trim();
   const docs = {};
   for (const tag of fn.documentationTags ?? []) {
@@ -649,7 +683,8 @@ function buildFresh(fn, identity, verification) {
     // there is no signature to read
     result: withMeta({ type: results[0].type, fields: fields ?? [] }, { type: "typescript", fields: "scaffold" },
       objectResult && fields === null ? ["fields"] : []),
-    errors: withMeta({ conditions: [], warnings: [] }, { conditions: "scaffold", warnings: "scaffold" }, ["conditions", "warnings"]),
+    errors: withMeta({ conditions: [], warnings: warnings ?? [] }, { conditions: "scaffold", warnings: "scaffold" },
+      warnings === null ? ["conditions", "warnings"] : ["conditions"]),
     interface: withMeta({ controls: [] }, { controls: "scaffold" }, ["controls"]),
     implementations: {
       typescript: withMeta(
@@ -939,10 +974,10 @@ function mergeNode(old, fresh, context, drift, children = {}) {
 }
 
 /** Merge a list of nodes keyed by id (`byIndex` for overloads). */
-function mergeList(itemMerger, { byIndex = false, label }) {
+function mergeList(itemMerger, { byIndex = false, label, keyOf = (item) => item.id }) {
   return (oldList, freshList, context, drift, humanParent) => {
     if (!Array.isArray(oldList)) return freshList;
-    const key = (item, index) => (byIndex ? String(index) : item.id);
+    const key = (item, index) => (byIndex ? String(index) : keyOf(item));
     const oldByKey = new Map(oldList.map((item, index) => [key(item, index), item]));
     const freshKeys = new Set(freshList.map(key));
     const out = [];
@@ -1014,7 +1049,23 @@ function mergeSpec(old, fresh, drift) {
         }
         break;
       }
-      case "function": case "semantics": case "errors": case "interface": case "documentation": case "verification":
+      case "errors": {
+        out.errors = mergeNode(old.errors, fresh.errors, `${context}.errors`, drift);
+        // a machine list of warnings is merged item by item (a `when` a person or the LLM wrote stays)
+        const listSource = sourceOf(old.errors, "warnings");
+        if (listSource === undefined || MACHINE.has(listSource)) {
+          out.errors.warnings = mergeList(mergeNode, { label: "warning", keyOf: (item) => item.id ?? `message:${item.message}` })(
+            old.errors.warnings, fresh.errors.warnings, `${context}.errors.warnings`, drift, false);
+        } else if (warningEvidence) {
+          const evidence = warningEvidence.functions?.[fresh.function.name];
+          const ids = evidence ? sortedUnique([...evidence.runtime, ...evidence.static]) : [];
+          if (old.errors.warnings.length === 0 && ids.length > 0) {
+            report.warningListsToReview.push(`${fresh.function.name}: the hand-written list is empty, the evidence names ${ids.length} (${ids.slice(0, 3).join(", ")}${ids.length > 3 ? ", ..." : ""})`);
+          }
+        }
+        break;
+      }
+      case "function": case "semantics": case "interface": case "documentation": case "verification":
         out[key] = mergeNode(old[key], fresh[key], `${context}.${key}`, drift);
         break;
       default:
@@ -1101,6 +1152,9 @@ for (const kind of ["argument", "option", "result"]) {
 }
 console.log(`  no test file: ${report.noTests.length}; no comparisons.json entry: ${report.noComparison.length}; no fuzz1351 case: ${report.noFuzz.length}; no test or fixture: ${report.noVerification.length}`);
 console.log(`  drift: ${errors.length} error(s), ${report.drift.length - errors.length} warning(s); other warnings: ${report.warnings.length}`);
+if (report.warningListsToReview.length > 0) {
+  console.log(`  ${report.warningListsToReview.length} hand-written empty warning list(s) the warning evidence contradicts (report: warningListsToReview)`);
+}
 for (const item of report.drift) console.log(`  DRIFT ${item.level} ${item.context}: ${item.message}`);
 console.log(`  (${Date.now() - started} ms; report in spec/rstats-cs/generated/scaffold-report.json)`);
 if (CHECK && (changedFiles > 0 || catalogChanged)) {

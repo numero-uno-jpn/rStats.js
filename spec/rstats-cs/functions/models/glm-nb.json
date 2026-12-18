@@ -1387,15 +1387,535 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "(pending)",
+        "message": "NaNs produced",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "(pending)",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "(pending)",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "(pending)",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "(pending)",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm-family.noninteger-binomial-counts",
+        "when": "(pending)",
+        "message": "non-integer counts in a binomial glm!",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm-family.noninteger-binomial-successes",
+        "when": "(pending)",
+        "message": "non-integer #successes in a binomial glm!",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm-family.noninteger-poisson-response",
+        "when": "(pending)",
+        "message": "non-integer x = {value}",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm-nb.alternation-limit",
+        "when": "(pending)",
+        "message": "alternation limit reached",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm-nb.no-overdispersion",
+        "when": "(pending)",
+        "message": "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm.no-informative-observations",
+        "when": "(pending)",
+        "message": "no observations informative at iteration {iteration}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glm.nonfinite-coefficients-iteration",
+        "when": "(pending)",
+        "message": "non-finite coefficients at iteration {iteration}",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "(pending)",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "(pending)",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "(pending)",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "(pending)",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "(pending)",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "(pending)",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.not-converged-iterations",
+        "when": "(pending)",
+        "message": "_NOT_ converged in {count} iterations",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.not-converged-one-iteration",
+        "when": "(pending)",
+        "message": "_NOT_ converged in {count} iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm-fit.non-convergence",
+        "when": "(pending)",
+        "message": "glm.fit: algorithm did not converge",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm-fit.probabilities-boundary",
+        "when": "(pending)",
+        "message": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm-fit.rates-zero",
+        "when": "(pending)",
+        "message": "glm.fit: fitted rates numerically 0 occurred",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.boundary-stop",
+        "when": "(pending)",
+        "message": "glm.fit: algorithm stopped at boundary value",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.irls-inner-loop-3",
+        "when": "(pending)",
+        "message": "inner loop 3; cannot correct step size",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.irls-step-divergence",
+        "when": "(pending)",
+        "message": "step size truncated due to divergence",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.irls-step-increasing-deviance",
+        "when": "(pending)",
+        "message": "step size truncated due to increasing deviance",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.irls-step-out-of-bounds",
+        "when": "(pending)",
+        "message": "step size truncated: out of bounds",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.null-deviance-nonconvergence",
+        "when": "(pending)",
+        "message": "fitting to calculate the null deviance did not converge -- increase 'maxit'?",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.glm.separation-at-convergence",
+        "when": "(pending)",
+        "message": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

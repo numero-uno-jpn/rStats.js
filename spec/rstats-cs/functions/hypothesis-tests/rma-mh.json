@@ -1030,15 +1030,119 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.escalc.large-smd",
+        "when": "(pending)",
+        "message": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "meta.rma-mh.one-study-na-omitted",
+        "when": "(pending)",
+        "message": "1 study with NAs omitted from model fitting.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "meta.rma-mh.some-yi-vi-na",
+        "when": "(pending)",
+        "message": "Some yi/vi values are NA.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "meta.rma-mh.studies-na-omitted",
+        "when": "(pending)",
+        "message": "{count} studies with NAs omitted from model fitting.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.meta-analysis.infinite-yi-vi-recoded",
+        "when": "(pending)",
+        "message": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.meta-analysis.variance-ni-small",
+        "when": "(pending)",
+        "message": "Cannot estimate the sampling variance when ni <= 3.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

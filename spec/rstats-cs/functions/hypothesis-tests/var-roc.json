@@ -379,15 +379,49 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "htest.roc-var.bootstrap-na-count",
+        "when": "(pending)",
+        "message": "{count} NA value(s) produced during bootstrap were ignored.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.roc.variance-perfect-auc",
+        "when": "(pending)",
+        "message": "var() of a ROC curve with AUC == 1 is always 0 and can be misleading.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

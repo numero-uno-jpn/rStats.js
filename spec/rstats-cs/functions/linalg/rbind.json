@@ -151,15 +151,30 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "linalg.bind.columns-length-mismatch",
+        "when": "(pending)",
+        "message": "number of columns of result is not a multiple of vector length (arg {iteration})",
+        "evidence": [
+          "runtime"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

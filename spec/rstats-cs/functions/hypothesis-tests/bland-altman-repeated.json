@@ -882,15 +882,31 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "htest.bland-altman.negative-between-variance",
+        "when": "(pending)",
+        "message": "the between-subject variance of the differences is negative: set to 0",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

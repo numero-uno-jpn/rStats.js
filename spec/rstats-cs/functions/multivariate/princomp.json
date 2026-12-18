@@ -416,15 +416,48 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "linalg.cov2cor.nonfinite-diagonal",
+        "when": "(pending)",
+        "message": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.princomp.x-and-covmat",
+        "when": "(pending)",
+        "message": "both '{first}' and '{second}' were supplied: '{ignored}' will be ignored",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

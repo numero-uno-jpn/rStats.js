@@ -433,15 +433,49 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "descriptive.medpolish.nonconvergence-iterations",
+        "when": "(pending)",
+        "message": "medpolish() did not converge in {count} iterations",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "descriptive.medpolish.nonconvergence-one-iteration",
+        "when": "(pending)",
+        "message": "medpolish() did not converge in {count} iteration",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

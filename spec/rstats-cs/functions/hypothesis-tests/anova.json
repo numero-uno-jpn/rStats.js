@@ -320,15 +320,49 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.anova-sequential.removed-responses",
+        "when": "(pending)",
+        "message": "models with response {responses} removed because response differs from model 1",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.anova.perfect-fit-unreliable",
+        "when": "(pending)",
+        "message": "ANOVA F-tests on an essentially perfect fit are unreliable",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -373,15 +373,32 @@
   },
   "errors": {
     "conditions": [],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.rma-robust.levels-ignored",
+        "when": "(pending)",
+        "message": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "scaffold",
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
-      "warnings"
+      "conditions"
     ]
   },
   "interface": {

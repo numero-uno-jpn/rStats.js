@@ -12,6 +12,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Layout
 
 - `catalog.json`: index of function specifications.
+- `warning-evidence.json`: which public function emits which catalogued warning (generated; see [Warnings](#warnings-errorswarnings)).
 - `common-types.json`: registry of language-neutral type IDs referenced by contracts. Numeric/string/boolean vectors and matrices declare a scalar `elementType`; vectors of records or semantic values declare an `itemType`; string-keyed maps declare a `valueType`. Fixed-length vectors may declare `length`. Records may contain typed, required/optional fields (field IDs preserve public property casing, including uppercase names such as `B`) and may be recursive for syntax trees; semantic variant cycles are rejected. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions. A type may declare `parameters` that every use states (see [Level lists](#level-lists-levels-options)).
 - `schema/`: JSON Schema definitions for catalogues, function contracts, and shared types.
 - `functions/`: one JSON file per function contract.
@@ -130,6 +131,18 @@ of `dropped`. The scaffold writes the field into a contract's `result.fields` fr
 object result declares it (the rest of the list stays pending); the hand-written contracts and the shared record types
 of their results list it too. A function with an overload whose result is an array (the numeric form of
 `trimWeights`, `polrPredict`'s classes, `rqAnova`'s list) does not list it.
+
+## Warnings (errors.warnings)
+
+`errors.warnings` lists the warnings a function can emit, from `warning-evidence.json`, which
+`node scripts/rstats-cs/build-warning-evidence.mjs [--capture <file.jsonl>]` builds (1.47.0): the catalogue of
+`src/format/warningCatalog.ts` (IDs, English templates, patterns), the warning sites of `src/` (texts matching a
+template or pattern, and the audited inventory of `experiments/w147/a/`) reached through the call graph of the
+implementation (`evidence: ["static"]`, it may emit it), and the capture of `npm run warning:audit` with the function
+as the source (`"runtime"`). An item has the catalogue `id`, the English template as `message` (an uncatalogued
+message the audit saw: its shape, no `id`) and `when` pending. A function whose implementation reaches no warning
+machinery at all has an empty list; one whose evidence names none but cannot rule them out stays pending. Rebuild the
+evidence (with a new capture when the warnings changed) before `npm run spec:scaffold`, which runs the static part.
 
 ## Declarative constraint expressions
 

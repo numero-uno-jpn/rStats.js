@@ -758,15 +758,85 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "causal.weightit.all-same-group-weights",
+        "when": "(pending)",
+        "message": "Weights are all the same in each treatment group and will not be trimmed.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "causal.weightit.all-same-weights",
+        "when": "(pending)",
+        "message": "Weights are all the same and will not be trimmed.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "causal.weightit.too-many-trim-focal-units",
+        "when": "(pending)",
+        "message": "`at` must be less than {count}, the number of units for which treat is not {focal}. Weights will not be trimmed.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "causal.weightit.too-many-trim-units",
+        "when": "(pending)",
+        "message": "`at` must be less than {count}, the number of units. Weights will not be trimmed.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

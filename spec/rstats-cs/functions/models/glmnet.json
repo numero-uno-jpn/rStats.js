@@ -2662,15 +2662,49 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.glmnet.few-in-class",
+        "when": "(pending)",
+        "message": "one multinomial or binomial class has fewer than 8  observations; dangerous ground",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.pmax-exceeded",
+        "when": "(pending)",
+        "message": "from glmnet C++ code (error code -{errorCode}); Number of nonzero coefficients along the path exceeds pmax={pmax} at {lambda}th lambda value; solutions for larger lambdas returned",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

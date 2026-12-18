@@ -713,11 +713,35 @@
               "message"
             ],
             "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*$",
+                "description": "The ID of the warning in the catalogue (src/format/warningCatalog.ts); absent for a warning the catalogue does not list."
+              },
               "when": {
                 "type": "string"
               },
               "message": {
-                "type": "string"
+                "type": "string",
+                "description": "The warning: for a catalogued one its English template ({placeholders} for the variable parts); for one the runtime audit saw outside the catalogue its shape (quoted parts as …, numbers as #)."
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "runtime",
+                    "static"
+                  ]
+                },
+                "uniqueItems": true,
+                "minItems": 1,
+                "description": "How the warning was tied to the function (scripts/rstats-cs/build-warning-evidence.mjs): runtime, captured with this function as the source by npm run warning:audit; static, a site of the warning that the implementation reaches in the call graph of src/ (it may emit it)."
+              },
+              "provenance": {
+                "$ref": "#/$defs/provenance"
+              },
+              "pending": {
+                "$ref": "#/$defs/pending"
               }
             },
             "additionalProperties": false
