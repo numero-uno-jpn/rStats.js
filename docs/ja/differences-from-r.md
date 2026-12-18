@@ -21,7 +21,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (123)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (398)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (399)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (226)
 - [意図的な違い](#design-choice) (633)
 - [R に合わせた挙動](#matched) (58)
@@ -855,6 +855,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1166 | 1.35.1 | mu = 0 の constrOptim | (`constrOptim`, 1.35.1): R のバリアの値は NaN です。rStats.js は 0 を返します。 | R: R 本体 |
 | D1170 | 1.35.1 | 時刻が 1 つの ode | (`ode`, 1.35.1): deSolve は停止します ("'hmax' must be a non-negative value": 歩みを進める区間がない)。rStats.js は 1 行 [t, y] を返します。 | R: deSolve |
 | D1171 | 1.35.1 | 欠測の節点または値がある barylag | (`barylag`, 1.35.1): pracma は停止します ("missing value where TRUE/FALSE needed")。rStats.js は欠測値が届くところで NaN を返します。 | R: pracma |
+| D1504 | 1.47.0 | 結節点が約 1e±300 離れたスプライン | (`spline`、`splinefun`; 1.47.0): 結節点の範囲が有限でも [2^-100, 2^100] の外にあると、R の係数と評価で間隔の二乗と三乗がオーバーフローまたはアンダーフローし、R は NaN、無限大、または誤った値を返します (結節点が 1e300 離れた "hyman" のスプラインは値 9.67e299 の結節点で 2.947e300、結節点が 2^-700 離れた natural のスプラインは NaN)。rStats.js は範囲に近い 2^k で割った x / 2^k でスプラインを作り (範囲がオーバーフローする場合の D0319 と同じ)、d 階の導関数を 2^(-d k) で戻します。その値は、その 2 の冪で尺度を変えたデータでの R の値と一致します (網羅の配列の 23 件)。1.47.0 より前の rStats.js はそこで R と同じく誤っていました。experiments/w147/w3/01-spline-scaled.R。 | R: R 本体 |
 
 <a id="r-fails-formulas"></a>
 

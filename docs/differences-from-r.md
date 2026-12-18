@@ -20,7 +20,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (123)
-- [Where R fails and rStats.js returns a value](#r-fails) (398)
+- [Where R fails and rStats.js returns a value](#r-fails) (399)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (226)
 - [Deliberate differences](#design-choice) (633)
 - [Behaviour matched to R](#matched) (58)
@@ -854,6 +854,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1166 | 1.35.1 | constrOptim with mu = 0 | (`constrOptim`, 1.35.1): R's barrier value is NaN; rStats.js gives 0. | R: base R |
 | D1170 | 1.35.1 | ode with one time | (`ode`, 1.35.1): deSolve stops ("'hmax' must be a non-negative value": no interval to take a step from); rStats.js returns the one row [t, y]. | R: deSolve |
 | D1171 | 1.35.1 | barylag with a missing node or value | (`barylag`, 1.35.1): pracma stops ("missing value where TRUE/FALSE needed"); rStats.js returns NaN where the missing value reaches. | R: pracma |
+| D1504 | 1.47.0 | Splines of knots about 1e±300 apart | (`spline`, `splinefun`; 1.47.0): with knots whose range is finite but outside [2^-100, 2^100] the squares and cubes of the spacings overflow or underflow in R's coefficients and evaluation: R gives NaN, infinities or wrong values (a "hyman" spline of knots 1e300 apart 2.947e300 at a knot whose value is 9.67e299; a natural spline of knots 2^-700 apart NaN). rStats.js builds the spline in x / 2^k with 2^k near the range (as for a range that overflows, D0319) and brings a derivative of order d back by 2^(-d k); its values are R's on the data rescaled by that power of 2 (23 cases of the covering arrays). Before 1.47.0 rStats.js was as wrong as R there. experiments/w147/w3/01-spline-scaled.R. | R: base R |
 
 <a id="r-fails-formulas"></a>
 

@@ -1,0 +1,1 @@
+- `spline` and `splinefun` with knots whose range is outside [2^-100, 2^100] (about 1e±30 and beyond) build the spline in x / 2^k, so that the squares and cubes of the spacings no longer overflow or underflow (NaN, infinities or wrong values before, as in R; D1504); a derivative of a spline so rescaled is no longer NaN where it is 0.
