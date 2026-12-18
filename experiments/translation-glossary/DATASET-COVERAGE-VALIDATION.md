@@ -4,7 +4,7 @@
 
 A read-only static comparison was performed on the current branch data and all seven non-English format locale dictionaries.
 
-<badge color="success">Static source comparison: no missing values or mismatches</badge>
+**Static source comparison: no missing values or mismatches.**
 
 | Check | Result |
 |---|---:|
