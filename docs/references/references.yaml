@@ -4792,3 +4792,185 @@ references:
       JSTOR: "https://www.jstor.org/stable/1402373"
     note_ja: |
       <p>三元分割表における平均部分関連の検定と一般化 Cochran–Mantel–Haenszel 統計量を扱う論文。src/htest/mantelhaenTest.ts の I×J×K 表の一般化統計量の根拠。</p>
+
+  # ─── メタ解析の分散推定・効果量・バイアス診断 ────────────────────
+
+  hartung_knapp2001:
+    type: article
+    authors: [Hartung J, Knapp G]
+    year: 2001
+    title: "A Refined Method for the Meta-Analysis of Controlled Clinical Trials with Binary Outcome"
+    journal: "Statistics in Medicine"
+    volume: 20
+    issue: 24
+    pages: "3875-3889"
+    doi: "10.1002/sim.1009"
+    pmid: 11782040
+    links:
+      DOI: "https://doi.org/10.1002/sim.1009"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/11782040/"
+    note_ja: |
+      <p>ランダム効果メタ解析における全体効果検定の Hartung–Knapp 分散補正を提案した論文。src/meta/metagen.ts の t 分布・k−1 自由度による推論の根拠。</p>
+
+  knapp_hartung2003:
+    type: article
+    authors: [Knapp G, Hartung J]
+    year: 2003
+    title: "Improved Tests for a Random Effects Meta-Regression with a Single Covariate"
+    journal: "Statistics in Medicine"
+    volume: 22
+    issue: 17
+    pages: "2693-2710"
+    doi: "10.1002/sim.1482"
+    links:
+      DOI: "https://doi.org/10.1002/sim.1482"
+    note_ja: |
+      <p>ランダム効果メタ回帰における係数検定の小標本補正を扱う論文。src/meta/metagen.ts および metareg の Hartung–Knapp 型推論の根拠。</p>
+
+  sidik_jonkman2005:
+    type: article
+    authors: [Sidik K, Jonkman JN]
+    year: 2005
+    title: "Simple Heterogeneity Variance Estimation for Meta-Analysis"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 54
+    issue: 2
+    pages: "367-384"
+    doi: "10.1111/j.1467-9876.2005.00489.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.1467-9876.2005.00489.x"
+    note_ja: |
+      <p>ランダム効果メタ解析における Sidik–Jonkman 異質性分散推定量の原著。src/meta/metagen.ts の methodTau=SJ の根拠。</p>
+
+  paule_mandel1982:
+    type: article
+    authors: [Paule RC, Mandel J]
+    year: 1982
+    title: "Consensus Values and Weighting Factors"
+    journal: "Journal of Research of the National Bureau of Standards"
+    volume: 87
+    issue: 5
+    pages: "377-385"
+    doi: "10.6028/jres.087.022"
+    pmid: 34566088
+    links:
+      DOI: "https://doi.org/10.6028/jres.087.022"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/34566088/"
+      NIST PDF: "https://nvlpubs.nist.gov/nistpubs/jres/087/5/V87-5.pdf"
+    note_ja: |
+      <p>複数実験の統合値と重みを反復計算する Paule–Mandel 法の原著。src/meta/metagen.ts の methodTau=PM の根拠。</p>
+
+  biggerstaff_jackson2008:
+    type: article
+    authors: [Biggerstaff BJ, Jackson D]
+    year: 2008
+    title: "The Exact Distribution of Cochran's Heterogeneity Statistic in One-Way Random Effects Meta-Analysis"
+    journal: "Statistics in Medicine"
+    volume: 27
+    issue: 29
+    pages: "6093-6110"
+    doi: "10.1002/sim.3428"
+    pmid: 18781561
+    links:
+      DOI: "https://doi.org/10.1002/sim.3428"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/18781561/"
+    note_ja: |
+      <p>ランダム効果モデルにおける Cochran Q の厳密分布と近似分布を導く論文。src/meta/metagen.ts の Biggerstaff–Jackson 型 tau² 区間の根拠。</p>
+
+  hedges1981:
+    type: article
+    authors: [Hedges LV]
+    year: 1981
+    title: "Distribution Theory for Glass's Estimator of Effect Size and Related Estimators"
+    journal: "Journal of Educational Statistics"
+    volume: 6
+    issue: 2
+    pages: "107-128"
+    doi: "10.2307/1164588"
+    links:
+      DOI: "https://doi.org/10.2307/1164588"
+      JSTOR: "https://www.jstor.org/stable/1164588"
+    note_ja: |
+      <p>標準化平均差の小標本分布とバイアス補正を扱う論文。src/meta/metaother.ts の Hedges g と exact J 補正の理論的根拠。</p>
+
+  fisher1921:
+    type: article
+    authors: [Fisher RA]
+    year: 1921
+    title: "On the Probable Error of a Coefficient of Correlation Deduced from a Small Sample"
+    journal: "Metron"
+    volume: 1
+    pages: "3-32"
+    links:
+      University archive: "https://digital.library.adelaide.edu.au/items/002ad8fb-c23c-407b-8a89-f036d8da6030"
+    note_ja: |
+      <p>小標本の相関係数の標本分布と Fisher の z 変換の基礎となる論文。src/meta/metaother.ts の相関係数メタ解析の変換法の背景資料。</p>
+
+  thompson_higgins2002:
+    type: article
+    authors: [Thompson SG, Higgins JPT]
+    year: 2002
+    title: "How Should Meta-Regression Analyses Be Undertaken and Interpreted?"
+    journal: "Statistics in Medicine"
+    volume: 21
+    issue: 11
+    pages: "1559-1573"
+    doi: "10.1002/sim.1187"
+    pmid: 12111920
+    links:
+      DOI: "https://doi.org/10.1002/sim.1187"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/12111920/"
+    note_ja: |
+      <p>メタ回帰の重み付け、異質性、交絡と解釈上の注意を整理した論文。src/meta/metagen.ts と metareg のメタ回帰推論の根拠。</p>
+
+  duval_tweedie2000:
+    type: article
+    authors: [Duval S, Tweedie R]
+    year: 2000
+    title: "Trim and Fill: A Simple Funnel-Plot-Based Method of Testing and Adjusting for Publication Bias in Meta-Analysis"
+    journal: "Biometrics"
+    volume: 56
+    issue: 2
+    pages: "455-463"
+    doi: "10.1111/j.0006-341X.2000.00455.x"
+    pmid: 10877304
+    links:
+      DOI: "https://doi.org/10.1111/j.0006-341X.2000.00455.x"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/10877304/"
+    note_ja: |
+      <p>ファンネルプロットの非対称性と欠落研究を推定する L0 trim-and-fill 法の原著。src/meta/metaextra.ts の trimfill の根拠。</p>
+
+  begg_mazumdar1994:
+    type: article
+    authors: [Begg CB, Mazumdar M]
+    year: 1994
+    title: "Operating Characteristics of a Rank Correlation Test for Publication Bias"
+    journal: "Biometrics"
+    volume: 50
+    issue: 4
+    pages: "1088-1101"
+    doi: "10.2307/2533446"
+    pmid: 7786990
+    links:
+      DOI: "https://doi.org/10.2307/2533446"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/7786990/"
+    note_ja: |
+      <p>メタ解析の出版バイアスを順位相関で検出する Begg–Mazumdar 検定の原著。src/meta/ranktest.ts と metabias の rank-correlation 検定の根拠。</p>
+
+  egger_smith_schneider_minder1997:
+    type: article
+    authors: [Egger M, Davey Smith G, Schneider M, Minder C]
+    year: 1997
+    title: "Bias in Meta-Analysis Detected by a Simple, Graphical Test"
+    journal: "BMJ"
+    volume: 315
+    issue: 7109
+    pages: "629-634"
+    doi: "10.1136/bmj.315.7109.629"
+    pmid: 9310563
+    links:
+      DOI: "https://doi.org/10.1136/bmj.315.7109.629"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9310563/"
+      Full text: "https://www.bmj.com/content/315/7109/629.long"
+    note_ja: |
+      <p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metabias.ts の回帰型出版バイアス検定の根拠。</p>
