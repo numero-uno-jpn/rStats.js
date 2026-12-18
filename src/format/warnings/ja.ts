@@ -363,7 +363,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "optim.nlminb.na-function-evaluation": "NA/NaN の関数評価",
   "timeseries.structts.optim-convergence-problem": "収束に問題がある可能性があります: '{method}' はコード {code}、メッセージ ‘{message}’ を返しました",
   "descriptive.omega.ultra-heywood": "ultra-Heywood ケースが検出されました。結果を慎重に確認してください",
-  "descriptive.omega.one-factor-not-meaningful": "Omega_h と Omega_asymptotic は1因子の場合、意味を持ちません",
+  "descriptive.omega.one-factor-not-meaningful": "Omega_h と Omega_asymptotic は 1因子の場合、意味を持ちません",
   "meta.metagen.zero-seTE-replaced": "seTE の 0 の値を NA に置き換えました",
   "models.nls.iteration-limit": "反復回数の上限に達しました。非線形適合は収束しませんでした",
   "models.nls.step-factor-minimum": "ステップ係数が minFactor を下回りました",
