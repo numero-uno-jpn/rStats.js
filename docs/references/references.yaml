@@ -7294,7 +7294,9 @@ references:
     volume: 23
     issue: 2
     pages: "277-281"
+    doi: "10.1214/aoms/1177729445"
     links:
+      DOI: "https://doi.org/10.1214/aoms/1177729445"
       JSTOR: "https://www.jstor.org/stable/2236454"
     note_ja: |
       <p>経験分布関数の中心化過程の弱収束を示す Donsker の不変原理の論文。src/descriptive の ecdf と経験過程の漸近理論の背景資料。</p>
@@ -7349,3 +7351,35 @@ references:
     isbn: "978-0-471-16240-7"
     note_ja: |
       <p>層化・クラスター・不等確率抽出と重み付き推定量の理論を扱う標準教科書。src/descriptive の weightedMean と標本重み付き要約の背景資料。</p>
+
+
+  cleveland1981:
+    type: article
+    authors: [Cleveland WS]
+    year: 1981
+    title: "LOWESS: A Program for Smoothing Scatterplots by Robust Locally Weighted Regression"
+    journal: "The American Statistician"
+    volume: 35
+    issue: 1
+    pages: "54"
+    doi: "10.2307/2683591"
+    links:
+      DOI: "https://doi.org/10.2307/2683591"
+      JSTOR: "https://www.jstor.org/stable/2683591"
+    note_ja: |
+      <p>ロバスト局所重み付き回帰 LOWESS の実装プログラムと計算手順を示した論文。src/descriptive/lowess.ts の実装アルゴリズムの根拠。</p>
+
+  sturges1926:
+    type: article
+    authors: [Sturges HA]
+    year: 1926
+    title: "The Choice of a Class Interval"
+    journal: "Journal of the American Statistical Association"
+    volume: 21
+    issue: 153
+    pages: "65-66"
+    doi: "10.1080/01621459.1926.10502161"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1926.10502161"
+    note_ja: |
+      <p>度数分布表の階級数・階級幅を選ぶ Sturges の経験則を提示した短報。src/descriptive/hist.ts のヒストグラムの既定階級数ルールの原著。</p>
