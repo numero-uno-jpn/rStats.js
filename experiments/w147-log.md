@@ -148,3 +148,8 @@
 - W3 の 3 回目を merge: 7 件を解決 (metareg・mjca の colcor・isoMDS を MASS と同じ BFGS に・glmConfint・timeROC の警告など、D1528〜D1535)、2 件を絞り込み (reg-4・plot-3)。W3 の残り: mv-2・plot-2・reg-1・reg-2・reg-3・reg-6 と、reg-4・plot-3 (offset の #264)。
 - c1: check-4 (b6a85332) で日本語の API の抽出が止まった (c1 のコメントの行頭の崩れ '  * @' と '*' で TypeDoc が 2 つ目のカテゴリを作った) → 私が直して push (37d6b9de)。説明の残り 101 = distributions 30 (宣言の中の型の説明) と後ろの overload の引数 71 は、どちらも道具の側 (W5 のエージェントに追加で頼んだ)。c1 の残りは日本語の API の訳 (未訳 135・stale 7)。
 - c1 (chatgpt/w147-c1) の check-5 (c78ef261) 通過・訳は未訳 0・stale 0 → dev/w-1.47 に merge。c1 の会話は終わり。
+- W5 の道具のエージェント (記録 experiments/w147/w5/log.md) を merge (衝突した spec 6 件は scaffold で作り直し、1273c7cd): overload の要約 177 → 7、
+  宣言の中の型の説明、後ろの overload の @param、警告の欄 837 → 86 (scripts/rstats-cs/build-warning-evidence.mjs → spec/rstats-cs/warning-evidence.json)、
+  結果の欄 587 → 0 (5429 欄)、形の検査 84 → 1、保留の既定値 0、"omit" の誤読 0。c1 の TSDoc とあわせて、説明の保留は引数 2・選択肢 3・overload 7 だけ。
+  **残りの保留:** llm-fill が扱う欄 (制約 281・表示の条件 56・エラーの条件 12・controls 2・details 2) と、llm-fill がまだ扱わない欄 (警告の when 3153・
+  結果の欄の説明 112・警告の欄 86)。merge の後は tsc 0・spec:validate 通過。全体の試験は次のセッションで流す。

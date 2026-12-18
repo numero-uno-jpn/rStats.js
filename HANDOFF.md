@@ -16,16 +16,10 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
 W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
 
-**動いている / 途中のもの (次のセッションで最初に確かめる):**
-1. **W5 の道具のエージェント** (worktree `.claude/worktrees/w147num`、ブランチ dev/w147-num、土台 128b0078f)。項目 1〜8 (overload の要約・宣言の中の型の
-   説明・警告の欄 837・結果の欄 587・形の検査 84 の一覧・保留の既定値 7・"omit" の誤読・--check の 9 契約) と追加 1 (2 つ目以降の overload の引数は
-   同じ名前の @param を使う)。記録 experiments/w147/w5/log.md。**セッションが切れて止まっていたら**、dev/w147-num のコミット (5b9a7003 まで: 項目 1・2・7)
-   と記録を見て、残りの項目を新しいエージェントに頼む。終わっていたら dev/w-1.47 に merge (`git merge --no-ff dev/w147-num`)。
-2. **ChatGPT c1** (1 会話だけ、ブランチ chatgpt/w147-c1、指示書 briefs/w147/chatgpt-c1.ja.md): TSDoc の説明は済み、いまは日本語の API の訳
-   (未訳 135・stale 7) をしている。SHA が来たら `zsh experiments/w147/tools/check-branch.sh chatgpt/w147-c1 experiments/w147/c1 test/rNames.test.ts
-   test/categories.test.ts test/rIndexDoc.test.ts test/docExamples.test.ts`。通ったら dev/w-1.47 に merge し、scaffold で spec を作り直す。
-   **ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
-3. rstats-ui のブランチ chatgpt/ui-147 (③ の小さな直し・zh の句読点・訳の見直し、試験は通過) は **まだ rstats-ui の main に取り込んでいない**。
+**動いているもの: なし** (セッション 87 の終わりに、W5 の道具のエージェントと ChatGPT c1 の分を dev/w-1.47 に取り込み済み。merge の後の全体の試験は
+まだ流していないので、**次のセッションの最初に全体の試験 (Node 24) を後ろで流す**)。rstats-ui のブランチ chatgpt/ui-147 (③ の小さな直し・zh の句読点・
+訳の見直し、試験は通過) は、まだ rstats-ui の main に取り込んでいない。
+**ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
 
 **残りの作業 (W ごと):**
 - W1: 「R の規則が分からない差」(D1046・D0909 supsmu の cv・lmer の df2・mcr の TS の同順位・free1way の D0942) は外部の読み手への依頼が要る。
@@ -36,7 +30,8 @@ W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差�
   D0616 (glm の式は今はある) の訂正、todo.json の $comment、ROADMAP の古い行。
 - W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
 - W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
-- W5: 道具のエージェントの後、**llm-fill (claude-haiku-5.5、OpenRouter) で判断の欄** (制約・条件・エラーの条件など。ユーザーの決定)。
+- W5: 道具の分と説明の TSDoc は済み (記録の 2026-12-18 の最後の節)。**残り: llm-fill (claude-haiku-5.5、OpenRouter。使う前に費用を確認) で判断の欄** (制約 281・
+  表示の条件 56・エラーの条件 12 など)、llm-fill がまだ扱わない欄 (警告の when 3153・結果の欄の説明 112・警告の欄 86) は llm-fill に作業を足すか haiku か ChatGPT で。
 - W6 (rstats-ui): 警告の表示 (0.3.0)、既定値を渡さない規則の未確認 108 関数、言語のファイルの分け方 (ユーザーの判断)、ui-147 の取り込み。
 - W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、
   report の層の照合 (RB2)、RC4-1 (R の 17 桁の係数で厳しい照合)、D1418 (svyglm の負の二項)、D1493、「対応しない」35 件のうち入れる約 28 件 (表)。
