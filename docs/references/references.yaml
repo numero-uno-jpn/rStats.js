@@ -4080,3 +4080,35 @@ references:
       DOI: "https://doi.org/10.1198/1061860031365"
     note_ja: |
       <p>Cox モデルにおける penalized likelihood と gamma / Gaussian frailty の計算方法を扱う論文。src/models/coxme.ts の Gaussian frailty、penalized partial likelihood と Laplace 近似の背景資料。</p>
+
+  wichura1988:
+    type: article
+    authors: [Wichura MJ]
+    year: 1988
+    title: "The Percentage Points of the Normal Distribution"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 37
+    issue: 3
+    pages: "477-484"
+    doi: "10.2307/2347330"
+    links:
+      DOI: "https://doi.org/10.2307/2347330"
+      Publisher: "https://academic.oup.com/jrsssc/article/37/3/477/6985522"
+    note_ja: |
+      <p>標準正規分布の百分位点を高精度で計算する Algorithm AS 241 (PPND16) の原著。src/random/as241.ts の実装で、rnorm の一様乱数から正規乱数への逆変換に用いる。</p>
+
+  lecuyer1999:
+    type: article
+    authors: [L'Ecuyer P]
+    year: 1999
+    title: "Good Parameters and Implementations for Combined Multiple Recursive Random Number Generators"
+    journal: "Operations Research"
+    volume: 47
+    issue: 1
+    pages: "159-164"
+    doi: "10.1287/opre.47.1.159"
+    links:
+      DOI: "https://doi.org/10.1287/opre.47.1.159"
+      Publisher: "https://pubsonline.informs.org/doi/10.1287/opre.47.1.159"
+    note_ja: |
+      <p>結合多重再帰乱数生成器のパラメータと実装を扱う論文。src/random/lecuyer.ts の MRG32k3a と R の L'Ecuyer-CMRG 乱数種の根拠。</p>
