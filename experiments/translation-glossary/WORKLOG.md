@@ -1712,3 +1712,10 @@ Updated both G-test definitions/contexts/notes and recorded the exact distinctio
 Reviewed `src/htest/sampleSize.ts` and `src/models/lm.ts`. Study-design outputs such as `EpiResult.nTotal`, `nTreat`, and `nControl` represent specified or calculated sample sizes (total or per group, sometimes rounded/unrounded). By contrast, `LmFormulaResult.nObs` counts rows with nonzero weight actually included in the fit; other procedures may omit missing or unusable observations.
 
 Updated `sampleSize` to describe a planned/calculated design quantity and `nobs` to describe the realized analysis count. Added the distinction and repeated-measures caveat to the semantic audit. No translations or runtime code changed.
+
+
+## 2026-12-19 — Corrected a misidentified median-unbiased mid-p concept
+
+A source cross-check of `src/htest/twoByTwo.ts` found that `medianUnbiasedMidPInterval` had been incorrectly described as a binomial-proportion estimate/interval. The label `median-unbiased estimate & mid-p exact CI` is the default `method: "midp"` of `oddsRatio()` for a 2 × 2 table.
+
+The median-unbiased odds-ratio estimate is the noncentrality ψ of the conditional noncentral hypergeometric distribution for the (1, 1) cell that equalizes the lower and upper mid-p tails. The mid-p interval limits solve the corresponding opposite-tail equations at α/2. The result separately reports mid-p, Fisher exact probability-ordering, and Pearson chi-squared p-values. Corrected the glossary concept/definition/context/note and recorded the error in the semantic audit. No locale values or runtime source changed.
