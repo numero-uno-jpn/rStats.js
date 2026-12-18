@@ -27,7 +27,7 @@ rStats.js (R の統計の TypeScript への移植、MIT) の 1.47.0 を「当面
 
 | ファイル | 型 (結果) | 欄 |
 |---|---|---|
-| `src/models/emmGrid.ts` | `EmmGrid` (emmeans・refGrid・contrast・pairs・emtrends・regrid の結果) | model, bhat, cov, covExp, sd, rowDf, type, nullBasis, regridded, labelVars, stillOn, factorVars, rowFam, counterfactuals, multVars, valueBase, nuisance |
+| `src/models/emmGrid.ts` | `EmmGrid` (emmeans・refGrid・contrast・pairs・emtrends・regrid の結果) | model, bhat, cov, covExp, sd, rowDf, type, nullBasis, regridded, labelVars, stillOn, factorVars, rowFam, counterfactuals, multVars, valueBase, simpleParts |
 | `src/multivariate/lda.ts` | lda の結果 | _means, _activeLev, _center, _scaling, _covInverse, _scale, _origin, _spread, _x, _xNames, _tol |
 | `src/multivariate/manova.ts` | manova の結果 | _residualSSPScaled, _termSSPScaled |
 | `src/multivariate/classIntervals.ts` | classIntervals の結果 | style, intervalClosure, dataPrecision, warnings |
