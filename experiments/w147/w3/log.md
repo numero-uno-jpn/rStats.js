@@ -221,3 +221,20 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   1.35.1 probe), and its cov(r1, r1) 0.000518 is not its var(r1). So the NaN is pROC's overflow, but the values behind
   it differ too: the partial-AUC Obuchowski formulas with and without the correction need their own comparison with
   pROC (D0890 records pROC's var(r) != cov(r, r)). Left as UNRESOLVED (d), the reason rewritten.
+
+## Where this batch stopped (2026-12-18)
+
+Resolved or decided: num-1, num-2, num-6, num-9, num-12, desc-1, smooth-1, smooth-2, smooth-3, linalg-1, linalg-2,
+linalg-3, special-1, qcc-1, boottost-1, plot-1, cicoords-1. Narrowed, still UNRESOLVED: num-11 (one NM count),
+htestA-9 (the T2' warning's threshold), Croc-3 (partial-AUC Obuchowski formulas). Not taken up in this batch (their
+reasons unchanged): agree-1, Cmeta-1, Cnet-1, Croc-2, Csurv-1, Ctd-1, Ctd-2, meta-2, meta-3, meta-4, metamv-6, -7, -8,
+models-1, mv-1 .. mv-4, plot-2, plot-3, reg-1 .. reg-6, roc-2, roc-5, surv-1, surv-2, surv-6. (ts-2, -3, -5, -8, -9,
+-10, Cmv-1, roc-1, roc-3 were settled before this batch; only their history remains in comments.)
+
+## The whole suite (Node 24, at 8500b5e4b)
+
+- 1153 files (1 skipped), 13557 tests (36 skipped), 628 s: all pass. tsc --noEmit clean; differences check ok (1516
+  entries); api-ja-extract: 1 stale entry (nlm's ndigit), translated, then 0; docs/r-functions.md (en, ja) unchanged.
+- New error texts: rWishart "'scal' matrix is not positive-definite" (R's); nlm "minimization function has no good
+  digits in nlm" (R's); constrOptim's messages "Objective function increased at outer iteration i" / "... decreased
+  ..." (R's, convergence 11). No warning text added or changed; no line of the warning catalog supplement moved.
