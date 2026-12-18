@@ -2317,7 +2317,7 @@ references:
     links:
       DOI: "https://doi.org/10.1080/00401706.1964.10490181"
     note_ja: |
-      <p>順位和を用いた多重比較 (Dunn 検定) の原著論文。dunn.test パッケージが実装する手法。</p>
+      <p>順位和を用いた多重比較 (Dunn 検定) の原著論文。dunn.test パッケージおよび src/htest/multipleComparisons.ts の Dunn 法の根拠。</p>
 
   benshachar2020:
     type: article
@@ -3431,21 +3431,6 @@ references:
       <p>コロプレス地図のための最適データ分類を扱う研究報告。src/multivariate/classIntervals.ts の jenks スタイルの出典。出版社・シリーズ・ページ数は大学図書館書誌で確認できる範囲を記録。</p>
 
   # ─── ロバスト推定・生存解析・因果推論・メタ解析 ──────────────────────
-
-  dunn1964:
-    type: article
-    authors: [Dunn OJ]
-    year: 1964
-    title: "Multiple Comparisons Using Rank Sums"
-    journal: "Technometrics"
-    volume: 6
-    issue: 3
-    pages: "241-252"
-    doi: "10.1080/00401706.1964.10490181"
-    links:
-      DOI: "https://doi.org/10.1080/00401706.1964.10490181"
-    note_ja: |
-      <p>統合順位に基づく複数群の順位和多重比較法の原著。src/htest/multipleComparisons.ts の Dunn 検定の根拠。</p>
 
   steel1960:
     type: article
