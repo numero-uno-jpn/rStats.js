@@ -1737,7 +1737,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Frequency/count of observations",
+      "definition": "The count of occurrences of a value or category in a dataset.",
       "translations": {
         "en": "frequency",
         "ja": "度数",
@@ -1748,9 +1748,9 @@
         "ko": "도수",
         "ptBR": "frequência"
       },
-      "note": "Japanese and Korean use '度数'; distinguish from the generic English word 'frequency' where needed.",
+      "note": "This is a frequency count, not a frequency-domain coordinate. The spectral frequency axis uses the separate `freq` result property and `spectralFrequency` concept.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in descriptive and categorical summaries as the count of occurrences; in time-series/model contexts, frequency may instead denote observations per cycle."
+      "context": "Displayed in descriptive and categorical summaries as the number of observations in each value/category."
     },
     {
       "id": "spectralFrequency",
