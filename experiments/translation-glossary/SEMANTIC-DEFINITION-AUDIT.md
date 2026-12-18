@@ -303,3 +303,12 @@ The glossary previously defined a common odds ratio only as an estimate across s
 For a 2 × 2 × K table, the asymptotic Mantel–Haenszel estimate is `sum(aₖ dₖ / nₖ) / sum(bₖ cₖ / nₖ)`, where the four cells and stratum total are defined by the table's row/column ordering. The exact conditional procedure uses the conditional distribution of the sum of the first cells given all margins, with the common odds ratio as the noncentrality parameter, and reports its conditional maximum-likelihood estimate. The glossary now records both estimators and warns that the common odds ratio is not the unweighted arithmetic mean of stratum-specific odds ratios.
 
 The row/column orientation is consequential: reversing one variable's category order reciprocates the odds ratio. No locale translation values or runtime code changed.
+
+
+## Beta-regression pseudo R-squared is a model-specific measure
+
+The source label `pseudoRSquared` was not yet represented as a selected glossary concept. Its active producer is `src/models/betareg.ts`, which defines `BetaregResult.pseudoRSquared` and `BetaregSummaryResult.pseudoRSquared`. The implementation calculates the squared weighted correlation between the mean-model linear predictor `eta` and `g(y)`, where `g` is the selected mean link (`gy = y.map(v => l1.fun(v))`).
+
+Added the concept `beta-regression pseudo R-squared` with the exact English label and all seven locale values. The definition explicitly says this is not a proportion of variance explained and is not interchangeable with likelihood-based measures such as McFadden's R-squared. This distinction is material: `src/models/tobit.ts` separately documents McFadden's R-squared as `1 - loglik[1] / loglik[0]`, but does not expose that quantity through the `pseudoRSquared` result field.
+
+The locale values were copied directly from `FormatLocale.labels.pseudoRSquared` in each language's source file. No locale dictionary or runtime implementation changed.
