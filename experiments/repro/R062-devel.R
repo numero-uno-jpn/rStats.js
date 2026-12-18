@@ -21,6 +21,6 @@ out$R062 <- local({
   steps_of_repro[[8]] <- run1(options(op))
   steps_of_repro
 })
-pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme", "urca", "tseries")
+pk <- c("DescTools", "clinfun", "epiR", "Exact", "dunn.test", "nortest", "psych", "expm", "exact2x2", "forecast", "MASS", "emmeans", "mvtnorm", "pROC", "coxme", "urca", "tseries", "PMCMRplus", "meta")
 ver <- c(R = R.version.string, vapply(pk,function(p) tryCatch(as.character(packageVersion(p)), error = function(e) NA_character_), ""))
 cat(toJSON(list(versions = as.list(ver), out = out), auto_unbox = TRUE, digits = NA, na = "string"))
