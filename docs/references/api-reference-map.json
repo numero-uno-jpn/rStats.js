@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 751,
-    "needsMethodReview": 57,
-    "notStatisticalMethod": 115
+    "linked": 755,
+    "needsMethodReview": 51,
+    "notStatisticalMethod": 117
   },
   "entries": [
     {
@@ -2765,9 +2765,32 @@
       "area": "distributions",
       "spec": "functions/distributions/dist-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "johnson_kotz_balakrishnan1994_v1",
+          "role": "theoretical-background",
+          "appliesTo": "closed-form moments, quantiles and modes for continuous univariate distributions in volume 1"
+        },
+        {
+          "id": "johnson_kotz_balakrishnan1995_v2",
+          "role": "theoretical-background",
+          "appliesTo": "closed-form moments, quantiles and modes for continuous univariate distributions in volume 2"
+        },
+        {
+          "id": "johnson_kotz_kemp1992_discrete",
+          "role": "theoretical-background",
+          "appliesTo": "moments, quantiles and modes for binomial, Poisson, geometric, negative-binomial and hypergeometric distributions"
+        },
+        {
+          "id": "quadpack1983_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "adaptive numerical integration for central moments of Weibull and Kumaraswamy distributions when raw-moment formulas are cancellation-prone"
+        }
+      ],
+      "evidence": [
+        "src/distributions/summary.ts"
+      ]
     },
     {
       "id": "rstats.distribution.dmultinom",
@@ -14488,9 +14511,12 @@
       "area": "multivariate",
       "spec": "functions/multivariate/as-dist.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/multivariate/dist.ts"
+      ],
+      "reviewNote": "Converts an already-computed square dissimilarity matrix into condensed lower-triangle storage; it does not define or estimate a distance metric."
     },
     {
       "id": "rstats.multivariate.ca-coord",
@@ -14669,9 +14695,17 @@
       "area": "multivariate",
       "spec": "functions/multivariate/cov-wt.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_covwt_manual",
+          "role": "manual",
+          "appliesTo": "weighted mean and covariance definitions; unbiased divisor 1 − sum(w²) and ML scaling as in stats::cov.wt"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/princomp.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.cov2cor",
@@ -14679,9 +14713,12 @@
       "area": "multivariate",
       "spec": "functions/multivariate/cov2cor.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/multivariate/princomp.ts"
+      ],
+      "reviewNote": "Deterministic elementwise scaling of a covariance matrix into a correlation matrix; this is a matrix conversion, not an independent statistical estimator."
     },
     {
       "id": "rstats.multivariate.cutree",
@@ -14977,9 +15014,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/naive-bayes-predict.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "domingos_pazzani1997",
+          "role": "theoretical-background",
+          "appliesTo": "posterior-probability product rule and zero-one-loss class decision"
+        },
+        {
+          "id": "zhang2004_naive_bayes",
+          "role": "theoretical-background",
+          "appliesTo": "Gaussian naive Bayes posterior classification and optimality conditions"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/naiveBayes.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.naive-bayes",
@@ -14987,9 +15037,22 @@
       "area": "multivariate",
       "spec": "functions/multivariate/naive-bayes.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "domingos_pazzani1997",
+          "role": "theoretical-background",
+          "appliesTo": "conditional-independence naive Bayes classifier and zero-one-loss optimality"
+        },
+        {
+          "id": "zhang2004_naive_bayes",
+          "role": "theoretical-background",
+          "appliesTo": "optimality conditions for naive Bayes including Gaussian predictors"
+        }
+      ],
+      "evidence": [
+        "src/multivariate/naiveBayes.ts"
+      ]
     },
     {
       "id": "rstats.multivariate.princomp-predict",
