@@ -38,6 +38,8 @@ Do not treat the static source comparison as semantic review, runtime verificati
 
 ## Latest semantic corrections
 
+- Mauchly's test of sphericity: the covariance null on the specified orthonormal contrast space, normalized-determinant W statistic, general M/X subspace, optional between-group residualization, asymptotic corrected p-value, and distinction from Greenhouse–Geisser/Huynh–Feldt degrees-of-freedom corrections are now explicit. See the latest WORKLOG entry and `SEMANTIC-DEFINITION-AUDIT.md`.
+
 The latest source-grounded audits corrected or clarified:
 - `relativeEffect`: the source formula `P(X < Y) + 0.5 P(X = Y)` means Y exceeds X, plus half the tie probability; the previous prose reversed the inequality.
 - `meanDifference` and `aucDifference`: the sign/order is explicit (x minus y; roc1 minus roc2).
