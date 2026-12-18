@@ -3462,12 +3462,12 @@
   "survfit(2)#@param fit": {
     "hash": "69e82c4d0681",
     "en": "A Cox model fitted from a formula.",
-    "ja": ""
+    "ja": "式から Cox モデルを当てはめた結果です。"
   },
   "survfit(2)#@param options": {
     "hash": "3cb075ff62b8",
     "en": "See {@link SurvfitCoxphFitOptions}; `newdata` supplies covariate profiles as a data frame.",
-    "ja": ""
+    "ja": "{@link SurvfitCoxphFitOptions} を参照してください。共変量プロファイルは `newdata` にデータフレームで指定します。"
   },
   "survfit(2)#summary": {
     "hash": "f6904bef6dd5",
