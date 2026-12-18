@@ -5312,12 +5312,12 @@
   "powerRocTest(1)#@param curve": {
     "hash": "fc45f9199b14",
     "en": "ROC curve whose AUC and case/control sample sizes are used.",
-    "ja": "AUC と症例群・対照群のサンプルサイズを使う ROC 曲線です。"
+    "ja": "AUC と症例群・対照群の標本サイズを使う ROC 曲線です。"
   },
   "powerRocTest(1)#@param options": {
     "hash": "6523b5a76279",
     "en": "Power, sample-size, significance-level, and variance settings for the calculation.",
-    "ja": "検出力、サンプルサイズ、有意水準、分散の設定です。"
+    "ja": "検出力、標本サイズ、有意水準、分散の設定です。"
   },
   "powerRocTest(1)#summary": {
     "hash": "78dc455e918c",
@@ -5327,7 +5327,7 @@
   "powerRocTest(2)#@param options": {
     "hash": "4143e3a6506b",
     "en": "Power, sample-size, significance-level, and variance settings for the comparison.",
-    "ja": "検出力、サンプルサイズ、有意水準、分散の設定です。"
+    "ja": "検出力、標本サイズ、有意水準、分散の設定です。"
   },
   "powerRocTest(2)#@param roc1": {
     "hash": "f18b078082c3",
@@ -5347,12 +5347,12 @@
   "powerRocTest(3)#@param options": {
     "hash": "4143e3a6506b",
     "en": "Power, sample-size, significance-level, and variance settings for the comparison.",
-    "ja": "検出力、サンプルサイズ、有意水準、分散の設定です。"
+    "ja": "検出力、標本サイズ、有意水準、分散の設定です。"
   },
   "powerRocTest(3)#@param parameters": {
     "hash": "ef74e204d48c",
     "en": "Binormal parameters defining the pair of ROC curves.",
-    "ja": "2 つの ROC 曲線を定義する二項正規モデルのパラメータです。"
+    "ja": "2 つの ROC 曲線を定義する二正規モデルのパラメータです。"
   },
   "powerRocTest(3)#summary": {
     "hash": "100fcdc12656",
