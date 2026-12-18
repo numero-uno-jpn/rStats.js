@@ -402,3 +402,13 @@ The glossary's exact conditional stratified-independence entry was previously de
 For 2 × 2 × K tables, the exact procedure conditions on all row and column margins in every stratum. The sum S of the (1, 1) cells has a distribution formed by convolving the stratum-specific noncentral hypergeometric distributions, with the common odds ratio as the noncentrality parameter. Under the null this parameter is 1. One-sided p-values are conditional tails; the two-sided p-value sums null probabilities of S values no more likely than the observed value (relative slack 1e-7). The estimate is the conditional MLE of the common odds ratio, and the interval limits are noncentralities at which a one-sided tail reaches alpha.
 
 The exact option requires integer counts and applies only to 2 × 2 × K tables; it is ignored for other dimensions. The default asymptotic 2 × 2 × K statistic and the generalized I × J × K statistic are separate procedures. The glossary definitions and contexts now record these distinctions.
+
+
+## G-test: likelihood-ratio statistic and correction methods
+
+A source review of `src/htest/tableTests.ts` refined both G-test entries.
+
+- **Independence:** the uncorrected likelihood-ratio statistic is G = 2 Σ Oᵢⱼ log(Oᵢⱼ/Eᵢⱼ), with expected counts from the row/column margins and chi-squared degrees of freedom (r − 1)(c − 1). Williams correction divides G by a q factor computed from row and column margins. Yates correction changes the observed counts by 0.5 toward expected counts before computing G and is restricted to 2 × 2 tables.
+- **Goodness of fit:** the uncorrected statistic is G = 2 Σ Oᵢ log(Oᵢ/Eᵢ), with Eᵢ = n pᵢ and k − 1 degrees of freedom. Williams correction uses q = 1 + (k + 1)/(6n). Yates correction is available only for two categories and modifies the counts toward their expected values.
+
+Both use the upper tail of a chi-squared reference distribution. The glossary now distinguishes the test nulls, degrees of freedom, and the different meanings of Williams versus Yates correction.
