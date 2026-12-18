@@ -494,3 +494,12 @@ The glossary now contains **189 concepts** (67 labels + 122 terms), with 7 sourc
 4. Recheck cross-locale flags: treatment/TE, spectral phase, trend/remainder, and any new discrepancies.
 5. Run `validate.mjs` in a repository checkout; it now includes source-variant validation but remains unexecuted.
 6. Update this work log and procedure after the next review batch; keep the branch documentation-only.
+
+
+## Japanese API glossary: network treatment and treatment-effect terms
+
+Added two further `要確認` rows to the 1.47.0 Japanese API glossary:
+- `treatment (network meta-analysis)`: candidate 「治療」 with 「介入」 as a broader alternative. This is distinct from block-design `treatment` = 「処理」 and `treatment contrasts` = 「処理対比」.
+- `treatment effect (TE)`: candidate 「治療効果」 / 「介入効果」. The API defines TE as a direct contrast of `treat1` and `treat2`; current Japanese API prose says 「処理効果」, but the format `TE` label says 「効果量」, which risks conflating a treatment effect with a standardized effect size.
+
+Added source-backed detail to `JAPANESE-TERM-AUDIT.md`. The six earlier unresolved rows remain under review; these two additions make eight context-sensitive network/analysis terminology rows in the 1.47.0 section. No API translation JSON or runtime locale dictionary was modified.
