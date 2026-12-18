@@ -4488,8 +4488,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test of the null hypothesis that group distributions are equal against an ordered alternative across multiple independent groups.",
-      "context": "Independent groups with a prespecified ordering; the alternative is increasing or decreasing across that order.",
+      "definition": "A rank-based test of equal distributions across multiple independent groups against an ordered alternative. Its JT statistic sums Mann–Whitney pairwise comparison counts over every ordered pair of groups; a pair contributes 1 when the earlier-group observation is smaller, 0.5 for a tie, and 0 otherwise.",
+      "context": "The `jonckheereTest()` result. Group order is prespecified by `levels` or derived from sorted labels. The alternative may be increasing, decreasing, or two-sided. With no ties and at most 100 observations, the default DescTools variant uses the exact convolution of the pairwise Mann–Whitney distributions.",
       "translations": {
         "en": "Jonckheere-Terpstra test",
         "ja": "Jonckheere-Terpstra 検定",
@@ -4500,7 +4500,8 @@
         "ko": "Jonckheere-Terpstra 검정",
         "ptBR": "Teste de Jonckheere-Terpstra"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "With ties, the exact method is not used; the normal approximation uses a variance adjusted for the observed tie groups. Without ties, the normal variance is Σ nᵢ mᵢ(nᵢ + mᵢ + 1)/12, where mᵢ is the number of observations in later groups. Exact computation has a size/work limit; an explicitly requested exact distribution exceeding it raises an error. This is a test of ordered stochastic differences, not a generic omnibus test."
     },
     {
       "id": "shapiroWilkTest",
