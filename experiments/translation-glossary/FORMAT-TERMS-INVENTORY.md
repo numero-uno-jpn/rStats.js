@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The glossary currently contains 152 selected, definition-backed concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 41 separately tracked source-phrase variants. The remaining 48 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 152 selected, definition-backed concepts from these 241 keys (core statistical terms, test/procedure names, power/design labels, spectral/forecast terms, and rate-exposure terms), plus 45 separately tracked source-phrase variants. The remaining 44 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
@@ -249,3 +249,14 @@
 - `decreasing`
 - `prop {n}`
 - `parameter`
+
+
+### Reviewed variant decisions
+
+The following four remaining keys are now represented as exact source variants rather than separate concepts:
+- `median of x` → `median`: identifies which sample's median is displayed.
+- `test statistic` → `statistic`: explicit wording for the statistic reported by a test.
+- `num df` → `numerator df`: abbreviated numerator degrees-of-freedom label.
+- `denom df` → `denominator df`: abbreviated denominator degrees-of-freedom label.
+
+The remaining 44 keys were not added mechanically. They include generic method/options, explanatory sample-size text, group-indexed proportion labels, hypothesis-direction values, fit-status/error messages, and generic parameter/variable descriptors. Continue to inspect call sites before treating any of these as stable reusable concepts.
