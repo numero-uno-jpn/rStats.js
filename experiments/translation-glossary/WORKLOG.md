@@ -1834,3 +1834,12 @@ Reviewed `src/models/lmerTest.ts` and `src/models/lmerAnova.ts`. `lmerSummary()`
 For a coefficient contrast with estimated variance v and gradient g with respect to the variance parameters, the implementation uses df = 2v²/(g′Ag), where A is the asymptotic covariance of the variance-parameter estimates (twice the generalized inverse of the deviance Hessian at the optimum). For joint tests it rotates the hypothesis through the eigenvectors of L V L′, tests the independent rotated contrasts, and combines their df; the numerator df is the rank of the hypothesis. The optional lme4 summary path omits df and p-values rather than supplying an alternative approximate df.
 
 Updated the df glossary context/note with this important interpretation warning and added the full implementation evidence to SEMANTIC-DEFINITION-AUDIT.md. No locale values, runtime source, API translations, or tests changed. Review status remains transcription-only.
+
+
+## 2026-12-19 — Distinguished model ANOVA tables from classical sums-of-squares decomposition
+
+Reviewed `src/models/lmerAnova.ts` and `src/models/glmerAnova.ts`. The `anova()` model API result family includes multiple table types: one-fit term tests and multi-fit nested-model likelihood-ratio comparisons. A table called ANOVA therefore does not necessarily partition total observed variation.
+
+For multiple mixed-model fits, the implementation checks common observations/data rows, response, and prior weights. REML fits are refitted by ML by default; disabling refit warns when REML and ML fits are mixed. Fits are sorted by parameter count. A likelihood-ratio test is emitted only for consecutive nested pairs with matching family, link, offset, nested fixed-effect column spaces, and nested random-effect terms within the same grouping factor. Non-nested pairs still receive AIC/BIC/logLik but no LR statistic or p-value. For nested pairs, Chisq = 2 max(0, logLik_large − logLik_small), df is the parameter-count difference, and p is the upper-tail chi-squared probability; zero df gives no p-value.
+
+The one-fit `lmerAnova()` path instead tests each fixed-effect term jointly with Satterthwaite denominator df and an F reference. The one-fit `glmerAnova()` path reports sequential Wald sums of squares without p-values because its statistics need not be F-distributed. Updated the `analysisOfVariance` definition/context and added the distinctions to SEMANTIC-DEFINITION-AUDIT.md. No locale values or runtime source changed.
