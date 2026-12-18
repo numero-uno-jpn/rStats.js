@@ -204,3 +204,14 @@ Before classifying a missing locale label as untranslated, inspect `src/format/r
 This means English-only keys may correctly fall back to an English abbreviation, while a key absent from English may fall back to its property name. Do not treat either case as a defect without checking the displayed output.
 
 Generic property names such as `start`, `adjusted`, `note`, `notes`, `exact`, `length`, and result-grouping `inference` may not merit glossary entries. Record deliberate exclusions with API property context so future sessions do not re-audit them unnecessarily.
+
+
+## 15. Power-analysis and design labels
+
+Power-analysis entries should identify the target test/design and the effect or parameter being powered. Keep distinct:
+- one-sample, independent two-sample, and paired designs;
+- proportion tests vs mean tests;
+- between-subject, within-subject, and interaction effects;
+- a single ROC curve vs comparison of two ROC curves;
+- a statistical power calculation vs a trial-selection design (e.g. randomized phase II selection).
+Do not infer a universal sample-size formula from the display name; the calculation's assumptions and effect-size parameter belong in the definition/context only when established by the API.
