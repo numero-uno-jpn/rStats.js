@@ -1172,3 +1172,28 @@ Updated `docs/translation-glossary.md` to link the design principles and archite
 - Updated handoff with the live ref `fc933f96aa8caa601863be9dbddeeb25e28e447f` and comparison 242 ahead / 3 behind.
 - The handoff refresh itself committed as `c0104a684ed263a99c3be9eb83353e8ad26209ea`.
 - The next conversation must verify the live ref again before any write. No runtime/test files were changed; validator execution is still pending a real checkout.
+
+
+## 2026-12-18 — Semantic audit of all 49 source variants
+
+Re-read all 49 `sourceVariants` in `docs/translation-glossary.json` and classified their relationship to the parent concept. Added `experiments/translation-glossary/SOURCE-VARIANT-REVIEW.md`, which records each exact key, its relationship class, and the semantic reason for retaining it as a variant.
+
+Important data-definition defects found and corrected:
+- `fisherMidPTest` previously defined only the central two-sided form while attaching a one-sided method phrase. Its definition/context now cover the shared 2-by-2 mid-p procedure and distinguish the central two-sided and one-sided alternatives.
+- `regressionCoefficientTest` previously defined only a t-reference test while attaching a z-reference phrase. Its definition now covers t and normal-reference coefficient inference.
+- `welchTwoSampleTTest` now clarifies transformed-scale and bootstrap p-value variants.
+- `oneWayAnalysisMeans` now explicitly distinguishes the classical equal-variance F branch from the default Welch unequal-variance branch.
+- Fixed-specificity and fixed-sensitivity ROC concepts now explain that the method name identifies the fixed coordinate, while the other coordinate is compared.
+- Source defects are documented: `arctangh` is a misspelling of `arctanh`; `methods of moment` is grammatically irregular; leading spaces and capitalization remain exact lookup data.
+
+The source review checked implementation evidence in `src/htest/onewayTest.ts`, `tTest.ts`, `tTOST.ts`, `wilcoxTest.ts`, `ksTest.ts`, `propTest.ts`, `rocTest.ts`, `fisherTest.ts`, and `pwr.ts`. No runtime source, locale dictionary, or test was changed. No translation value was changed. All affected records retain their prior review status; this audit is not a native-speaker review of translations.
+
+The glossary remains 227 entries / 49 variants. JSON parsing and counts were checked through the GitHub file response; the project validator and tests were not executed because no repository checkout is available in this session.
+
+### Next exact work
+
+1. Inspect the complete set of 32 unselected term keys at source call sites; distinguish generic labels, messages, options, and genuine concepts.
+2. Review source-language definitions and translations in small semantic batches, beginning with inferential terms that are easy to conflate (standard error vs standard deviation, confidence level vs confidence interval, odds ratio vs risk/rate ratio, treatment vs treatment effect).
+3. Review the API terminology audit's network-meta-analysis `treatment` and `TE` entries against the netmeta implementation and all relevant API descriptions.
+4. Only after source-pattern classification, propose any validator/schema enhancement. Do not overload the existing free-text source `kind` field.
+5. Obtain a real checkout and execute validator/tests before claiming a clean validation result.
