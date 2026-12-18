@@ -225,7 +225,7 @@ const warningTemplatesById: Readonly<Record<string, string>> = warningTemplates;
 const warningSampleValues: Readonly<Record<string, string>> = {
   value: "37", iterations: "7", parameter: "parameter_x", cell: "A1", text: "text_x",
   cluster: "cluster_x", arguments: "arg_a, arg_b", encoding: "UTF-16LE", term: "23", count: "13",
-  ids: "id_a, id_b", variables: "var_a, var_b", message: "message_x", group: "group_x",
+  ids: "id_a, id_b", variables: "var_a, var_b", message: "Model failed to converge: degenerate Hessian with negative eigenvalues", group: "group_x",
   coefficients: "coef_a, coef_b", complete: "17", total: "19", family: "family_x", method: "methodX", norm: "E",
   weight: "0.375", steps: "29", variable: "variable_x", k: "31", names: "name_a, name_b",
   release: "18", lines: "line_x", column: "column_x", fields: "37", namesCount: "41",
@@ -234,7 +234,7 @@ const warningSampleValues: Readonly<Record<string, string>> = {
   focal: "focal_x", errorCode: "67", pmax: "71", lambda: "73", dose: "79", ratio: "0.125",
   classes: "class_a, class_b", nmax: "83", rows: "rows_x", code: "89", first: "first_x", ignored: "x", argument: "c", measure: "OR", matrix: "V", function: "spline", index: "1L", token: "a",
   second: "second_x", target: "0.25", graph: "0.5", n: "97", responses: "response_a, response_b",
-  which: "which_x", rounding: "2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
+  which: "which_x", rounding: "Mean relative difference: 2.5", initial: "-0.5", bounded: "0.9999", omitted: "101",
 };
 
 describe("warning inventory baseline (WA6)", () => {
@@ -402,7 +402,7 @@ describe("warning inventory baseline (WA6)", () => {
   it("requires every typed warning template to match exactly one pattern with one capture per placeholder", () => {
     for (const [id, template] of Object.entries(warningTemplates)) {
       const placeholderNames = [...new Set([...template.matchAll(/\{([A-Za-z][A-Za-z0-9]*)\}/g)].map((match) => match[1]!))];
-      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "variable" ? "x1" : "2");
+      const sample = template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (_match, name: string) => name === "encoding" ? "UTF-16LE" : name === "variable" ? "x1" : name === "message" ? "Model failed to converge: degenerate Hessian with negative eigenvalues" : "2");
       const matches = warningPatternMatchCountForTest(sample);
       if (placeholderNames.length > 0 || matches > 0) {
         expect(matches).toBe(1);
@@ -502,12 +502,13 @@ describe("warning inventory baseline (WA6)", () => {
         const dictionary = warningAuditDictionaries[localeIndex]!;
         const localizedTemplate = dictionary[id];
         expect(localizedTemplate).toBeDefined();
-        const expected = localizedTemplate!.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name: string) => values[name] ?? match);
+        const nestedWarningNames = id === "models.warning.counted" || id === "models.warning.prefixed" ? new Set(["message"]) : id === "htest.fisher.rounded-counts" ? new Set(["rounding"]) : new Set<string>();
+        const expected = localizedTemplate!.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, name: string) => values[name] === undefined ? match : nestedWarningNames.has(name) ? translateWarning(values[name]!, locale) : values[name]!);
         const translated = translateWarning(sample, locale);
         expect(translated).toBe(expected);
         expect(translated.length).toBeGreaterThan(0);
         if (locale.tag !== "en" && id !== "models.clm.iteration-warning") expect(translated).not.toBe(sample);
-        for (const value of Object.values(values)) expect(translated).toContain(value);
+        for (const [name, value] of Object.entries(values)) if (!nestedWarningNames.has(name)) expect(translated).toContain(value);
       }
     }
   });
