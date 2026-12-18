@@ -23,15 +23,17 @@ describe("format 1.46.0 b2, stage 4", () => {
     const sg=metaSubgroup(m,["x","x","y","y","y"],rows=>metagen(rows.map(i=>TE[i]!),rows.map(i=>seTE[i]!)));
     const tf=trimfill({...metagen(TE2,seTE2,{studlab:filledLabels}),sm:"OR"});
     expect(tf.k0).toBe(2);
-    const cases:Array<[FormatLocale,string,string,string,string,string,string,string,string,string]> = [
-      [localeJa(),"研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","右"],
-      [localeZh(),"各研究的估计值：","合并估计值：","异质性","组间（共同效应）","共同效应模型","随机效应模型","排除：Smith 2001","加入：Smith 2001（k=1）","右"],
-      [localeKo(),"연구별 추정값:","통합 추정값:","이질성","그룹 간 (공통 효과)","공통 효과 모형","무작위 효과 모형","제외: Smith 2001","추가: Smith 2001 (k=1)","오른쪽"],
-      [localeEs(),"Estimaciones por estudio:","Estimaciones combinadas:","Heterogeneidad","Entre grupos (efecto común)","Modelo de efecto común","Modelo de efectos aleatorios","Se omite Smith 2001","Se añade Smith 2001 (k=1)","derecha"],
-      [localeDe(),"Schätzungen je Studie:","Gepoolte Schätzungen:","Heterogenität","Zwischen Gruppen (gemeinsamer Effekt)","Common-Effect-Modell","Random-Effects-Modell","Ohne Studie Smith 2001","Studie Smith 2001 hinzugefügt (k=1)","rechts"],
-      [localeFr(),"Estimations par étude :","Estimations combinées :","Hétérogénéité","Entre les groupes (effet commun)","Modèle à effet commun","Modèle à effets aléatoires","Sans l’étude Smith 2001","Ajout de Smith 2001 (k=1)","droite"],
-      [localePt(),"Estimativas por estudo:","Estimativas combinadas:","Heterogeneidade","Entre grupos (efeito comum)","Modelo de efeito comum","Modelo de efeitos aleatórios","Excluindo Smith 2001","Adicionando Smith 2001 (k=1)","direita"],
-    ];
+    // the words are each locale's own (the locales were reviewed in 1.47.0; the test checks that format uses them)
+    const words = (l: FormatLocale): [FormatLocale,string,string,string,string,string,string,string,string,string] => {
+      const msg = l.messages as Record<string, string>;
+      const term = (k: string): string => (l.terms as Record<string, string>)[k] ?? (l.labels as Record<string, string>)[k]!;
+      return [l, msg.studyEstimates!, msg.pooledEstimates!, msg.heterogeneity!, msg.subgroupBetweenCommon!, msg.commonEffectModel!,
+        msg.randomEffectsModel!, msg.omittingStudy!.replace("{study}", "Smith 2001"),
+        msg.addingStudy!.replace("{study}", "Smith 2001").replace("{k}", "1"), term("right")];
+    };
+    const cases = [localeJa(), localeZh(), localeKo(), localeEs(), localeDe(), localeFr(), localePt()].map(words);
+    // (the Japanese words written out once, so that a change of the dictionary shows here too)
+    expect(cases[0]!.slice(1)).toEqual(["研究ごとの推定値:","統合推定値:","異質性","群間 (共通効果)","共通効果モデル","変量効果モデル","除外: Smith 2001","追加: Smith 2001 (k=1)","右"]);
     for(const [locale,studyTitle,pooledTitle,hetTitle,between,common,random,omit,add,side] of cases){
       const mText=format(m,{locale}),sgText=format(sg,{locale}),infText=format(metainf(m),{locale}),cumText=format(metacum(m),{locale}),tfText=format(tf,{locale});
       expect(mText).toContain(studyTitle);

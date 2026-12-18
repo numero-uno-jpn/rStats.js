@@ -43,6 +43,11 @@ function resolveTerm(term: string, locale: FormatLocale): string {
   return s;
 }
 
+/** Adds a space at either edge where a Japanese hypothesis name meets an ASCII letter or digit. */
+function spaceJapaneseName(name: string): string {
+  return name.replace(/^([A-Za-z0-9])/, " $1").replace(/([A-Za-z0-9])$/, "$1 ");
+}
+
 /** A property's label: the locale's, else the English one, else the name itself; R's column names padded with spaces
  * ("   Df" of polr's anova) are looked up trimmed. Own keys only, as for the terms */
 function label(name: string, locale: FormatLocale): string {
@@ -60,7 +65,11 @@ export function resolve(t: Text, locale: FormatLocale): string {
   const own = <T>(d: Readonly<Record<string, T>> | undefined, k: string): T | undefined => (d !== undefined && Object.hasOwn(d, k) ? d[k] : undefined);
   if ("explain" in t) return own(own(locale.explain, t.family), t.explain) ?? own(own(en.explain, t.family), t.explain) ?? "";
   const template = own(locale.messages, t.msg) ?? own(en.messages, t.msg) ?? t.msg;
-  return template.replace(/\{(\w+)\}/g, (m, k: string) => (t.params?.[k] !== undefined ? resolve(t.params[k]!, locale) : m));
+  return template.replace(/\{(\w+)\}/g, (m, k: string) => {
+    if (t.params?.[k] === undefined) return m;
+    const value = resolve(t.params[k]!, locale);
+    return locale.tag === "ja" && k === "name" ? spaceJapaneseName(value) : value;
+  });
 }
 
 /** Columns a string takes in a monospaced font (East Asian wide and fullwidth characters take two) */

@@ -220,7 +220,7 @@ H       1.412   [1; 2.331]
 5    0.05       0.1           29.51%           24.96%
 メタ分析の方法の詳細:
 tau² の推定法       REML
-変量効果の信頼区間  classic
+変量効果の信頼区間  古典的
 tau² の信頼区間     QP
 統合区間の水準      0.95
 n = 5 研究 (除外なし)"
@@ -488,7 +488,7 @@ n = 8 (除外なし)"
 
 exports[`format > fitted models and an analysis-of-variance table 4`] = `
 "式: k ~ x
-分布族: 二項 (リンク関数: logit)
+分布族: 二項 (リンク関数: ロジット)
 係数:
               推定値
 (Intercept)  -0.6492

@@ -4,6 +4,12 @@ import type { FormatLocale } from "./locale.js";
 import { copyLocale } from "./locale.js";
 
 const labels: Record<string, string> = {
+  rating: "評価",
+  treatment: "処理",
+  kept: "保持",
+  internal: "内部",
+  pivot: "ピボット",
+  spec: "仕様",
   pValue: "p 値",
   pvalue: "p 値",
   pval: "p 値",
@@ -831,6 +837,24 @@ const messages: Record<string, string> = {
 
 /** The common method names and names of estimates of the tests (the English strings the results carry) */
 const terms: Record<string, string> = {
+  "anova": "分散分析",
+  "binary": "二値",
+  "classic": "古典的",
+  "complete": "完全",
+  "default": "既定",
+  "euclidean": "ユークリッド",
+  "flexible": "柔軟",
+  "hessian": "ヘッセ行列",
+  "identity": "恒等",
+  "interpolate": "補間",
+  "logistic": "ロジスティック",
+  "logit": "ロジット",
+  "package": "パッケージ",
+  "right": "右",
+  "treatment": "処理",
+  "variable": "変数",
+  "varying": "変動",
+  "weibull": "ワイブル",
   TE: "効果量",
   "Welch Two Sample t-test": "Welch の 2 標本 t 検定",
   " Two Sample t-test": "2 標本 t 検定",
