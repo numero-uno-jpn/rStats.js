@@ -369,3 +369,25 @@ These are intentional scope exclusions. Updated `FORMAT-LABELS-INVENTORY.md` wit
 ## Multi-locale phase terminology flag
 
 The `spectralPhase` entry now records a cross-locale semantic concern. The API key `SpecResult.phase` describes the phase of each pair in spectral analysis, i.e. a phase angle. Current Japanese 「段階」, Simplified Chinese 「阶段」, and Korean 「단계」 denote a stage/step and may be incorrect for this concept. Candidate terms are Japanese 「位相」, Chinese 「相位」, and Korean 「위상」. French, German, Spanish, and Brazilian Portuguese use cognates of phase. This is a review finding only; no runtime locale dictionary was changed.
+
+
+## Power-analysis and trial-design terminology
+
+Added 19 entries from `FormatLocale.terms` for power calculations and design methods:
+- One-/two-sample and paired t-test power.
+- Two-proportion comparison, one-way ANOVA, chi-squared, multiple regression, and normal-mean power with known variance.
+- Binomial proportion-difference power using the arcsine transformation.
+- Repeated-measures ANOVA and between-/within-subject/interaction effect power.
+- Correlation and one-/two-ROC-curve power.
+- Exact McNemar power.
+- Randomized phase II selection design (Simon, Wittes and Ellenberg 1985).
+
+Definitions separate test power calculations from the underlying tests and distinguish paired vs independent samples, within- vs between-subject effects, and ROC performance vs ROC comparison. The glossary now has **162 entries**. Exact extraction and validation across all eight locale values found 0 source mismatches and 0 placeholder mismatches; all 162 IDs are unique, and all entries have non-empty definitions and contexts.
+
+## Current restart point
+
+1. Review the statistical definitions for the 49 test/procedure entries and 19 power/design entries, particularly the assumptions and distinctions noted in `PROCEDURE.md`.
+2. Continue reviewing the remaining `FormatLocale.terms` keys, but prioritize distinct statistical concepts over additional minor test-label variants.
+3. Audit the existing 162 entries for translation consistency and semantic concerns, including the spectral-phase issue.
+4. Run `validate.mjs` in a real repository checkout and record its output; it has not yet been executed.
+5. Keep this branch documentation-only; runtime and API translation corrections require separate authorization.
