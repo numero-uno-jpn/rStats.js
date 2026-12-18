@@ -15,7 +15,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 
 ## Imported bibliography
 
-The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **81 rStats.js-specific records** were added from existing clean-room research notes and source-comment citations, bringing the current total to **233 records**. The imported source records remain intact; no API annotations or runtime integration are introduced.
+The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. A further **83 rStats.js-specific records** were added from existing clean-room research notes and source-comment citations, bringing the current total to **235 records**. The imported source records remain intact; no API annotations or runtime integration are introduced.
 
 The imported bibliography is a valuable starting corpus, not a claim that every rStats.js public method is already covered. Some entries support whole subject areas, while others are method-specific. See the coverage notes before treating a citation as the exact source for a particular implementation.
 
@@ -33,4 +33,4 @@ All imported notes should be checked before publication or reuse in user-facing 
 
 `references.yaml` is the annotated bibliographic catalogue; `references-index.json` is its normalized lookup representation. `api-reference-map.json` is keyed by the current 923-function rStats-CS catalogue and stores links by stable reference ID, plus the source files that establish why the link applies. Each link has an `appliesTo` qualifier so method-specific options (for example `method=hyman`) are not mistaken for blanket support of every overload. Unreviewed functions remain explicitly marked `needs-method-review`; an empty reference list is not evidence that a method has no literature.
 
-At this snapshot, 87 functions have at least one verified mapping (172 function-to-reference links), 811 need method-level review, and 25 are I/O, formatting, or locale functions for which a statistical-method citation is not expected. The crosswalk is a conservative working map—not a claim that the full API has been bibliographically covered.
+At this snapshot, 86 functions have at least one verified mapping (173 function-to-reference links), 812 need method-level review, and 25 are I/O, formatting, or locale functions for which a statistical-method citation is not expected. The crosswalk is a conservative working map—not a claim that the full API has been bibliographically covered.
