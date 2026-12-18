@@ -4,8 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Last verified work HEAD before this handoff refresh: `e103f3e286a023a9b47e9cc26df863e7e778ceaf`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
-- Last verified base comparison before this handoff refresh: 575 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Last verified work HEAD before this handoff refresh: `97c4aab4af17f77aac1baf36a482b74a174faf2a`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
+- Last verified base comparison before this handoff refresh: 632 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
@@ -115,3 +115,14 @@ The locale strings, source code, and tests were not changed. Recent audits also 
 
 - GLM analysis of deviance: the audit now distinguishes sequential one-fit term tests from multi-fit nested-model comparisons, records the family/link/response/weight compatibility requirements and the negative-binomial theta exception, and explains the distinct Chisq/LRT, F, Rao score, and Cp outputs. The `fStatistic` definition now clarifies that a GLM F test need not be a classical mean-square ratio. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entry.
 
+## Latest continuation checkpoint (2026-12-19)
+
+- Reworked the shared `residuals` definition to make residual type and model family explicit. The semantic audit now distinguishes OLS response residuals; GLM response, working, Pearson, and deviance residuals; and Cox score/DFBETA residuals.
+- Added a source-grounded review of leverage, Cook's distance, studentized residuals, DFBETA/DFBETAS, DFFITS, COVRATIO, GLM final-IRLS-step leverage, and one-step approximate GLM DFBETA.
+- Added the detailed GLM analysis-of-deviance review: sequential one-fit tests versus multi-fit nested-model comparisons, compatibility conditions, Rao score tests, F/Chisq/LRT/Cp distinctions, and the negative-binomial theta exception.
+- Refined `fStatistic` so an F reference distribution is not mistaken for a classical mean-square ratio in GLM analysis.
+- Corrected the stale 72-label typo in `PROCEDURE.md`; the dataset has 82 label concepts (63 explicit + 19 identity-fallback).
+- Structural recount: 248 entries, 8 languages, 49 variants, no duplicate IDs/term keys, no primary/variant overlap, and no missing definition/context/language values.
+- Current review status remains transcription-only for all 248 concepts. No independent linguistic review has been represented as complete.
+- Executable validation remains outstanding: attempts to obtain a real checkout were blocked by unavailable GitHub network/DNS from the execution environment. Do not claim `validate.mjs`, TypeScript, or tests passed.
+- Latest verified base comparison: 632 ahead / 3 behind `chatgpt/w147-c1`, merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
