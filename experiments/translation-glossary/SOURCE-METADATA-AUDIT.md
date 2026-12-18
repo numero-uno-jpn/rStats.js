@@ -39,7 +39,7 @@ Both describe the same structural lookup mechanism. A future validator may accep
 
 ## Exact inventory checks
 
-- 236 unique primary concept IDs.
+- 237 unique primary concept IDs.
 - 71 label concepts (52 explicit labels + 19 English identity-fallback labels).
 - 166 primary term concepts.
 - 49 unique source variants, all attached to existing concepts.
