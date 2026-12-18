@@ -412,3 +412,13 @@ A source review of `src/htest/tableTests.ts` refined both G-test entries.
 - **Goodness of fit:** the uncorrected statistic is G = 2 Σ Oᵢ log(Oᵢ/Eᵢ), with Eᵢ = n pᵢ and k − 1 degrees of freedom. Williams correction uses q = 1 + (k + 1)/(6n). Yates correction is available only for two categories and modifies the counts toward their expected values.
 
 Both use the upper tail of a chi-squared reference distribution. The glossary now distinguishes the test nulls, degrees of freedom, and the different meanings of Williams versus Yates correction.
+
+
+## Planned sample size versus observed analysis count
+
+The glossary definitions for `sampleSize` and `nobs` were too close to one another. Source inspection separates a design quantity from a realized analysis count.
+
+- `src/htest/sampleSize.ts` defines study-design outputs such as `EpiResult.nTotal`, `nTreat`, and `nControl`, including rounded and unrounded sizes. These are specified or calculated sample sizes, sometimes per group and sometimes total.
+- `src/models/lm.ts` defines `LmFormulaResult.nObs` as the number of rows with nonzero weight; the model fit excludes zero-weight rows from its observation count. Other analyses may also omit missing or unusable observations.
+
+The glossary now distinguishes a planned/calculated design size from the number of observations actually used in the analysis. It also warns that nobs is not necessarily the number of independent subjects in a repeated-measures design.
