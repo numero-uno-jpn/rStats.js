@@ -5,7 +5,7 @@
 - Union of keys: **724**.
 - All seven non-English dictionaries have the same **715** keys.
 - The English dictionary has 9 keys not present in the non-English dictionaries; the non-English dictionaries have 26 additional keys not present in the English dictionary.
-- The current glossary contains 72 selected label concepts: 53 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
+- The current glossary contains 73 selected label concepts: 54 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
 
 ## English-only keys (present in `locale.ts`, absent from all seven translated maps)
 
@@ -110,3 +110,8 @@ The `fixef` property contains fixed-effect coefficient estimates in `lmer`/`glme
 ## Potential gaps: `AliasResult.complete` and `AliasResult.partial`
 
 A source-based audit found that `AliasResult.complete` and `AliasResult.partial` are object properties, so generic formatting uses label lookup rather than term lookup. `complete` is absent from all labels maps (it exists only in non-English terms maps); `partial` is absent from both labels and terms in all locales. Neither property currently has a label translation. See [FORMAT-LABEL-GAP-ALIAS-COMPLETE.md](FORMAT-LABEL-GAP-ALIAS-COMPLETE.md). This is a candidate narrow runtime issue, not a glossary concept; reproduce both fields and add focused tests before changing code.
+
+
+## Beta-regression pseudo R-squared
+
+The explicit English label `pseudoRSquared: "pseudo R-squared"` is used by `BetaregResult` and `BetaregSummaryResult`. The glossary now records it as a model-specific concept: `src/models/betareg.ts` computes the squared weighted correlation between the mean-model linear predictor and the response transformed by the selected mean link. This must not be conflated with McFadden's likelihood-based R-squared or treated as a universal formula for pseudo R-squared. The seven locale values were read directly from their own `FormatLocale.labels.pseudoRSquared` entries.
