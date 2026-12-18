@@ -5,10 +5,10 @@ This file is the compact restart point for continuing the glossary work. Read th
 ## Repository state
 
 - Repository: `numero-uno-jpn/rStats.js`
-- Work branch: `chatgpt/statistical-glossary`; last full content-audit tip before the final WORKLOG/HANDOFF refresh: `2870d4f7eed3c2ca6a3d8783e47b2614c0796c85`
+- Work branch: `chatgpt/statistical-glossary`; current verified HEAD: `558f4957b86d337aa9b6b239247432bbad614411`
 - Base branch: `chatgpt/w147-c1`
 - Last verified pre-batch tip: `4df73b4932258562984413c719ea3f82400344bb`; the current batch adds documentation-only commits after that checkpoint. Verify the live branch ref before the next write.
-- At that checkpoint the branch was 148 commits ahead and 3 behind the base; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Do not merge or rebase without explicit authorization.
+- At that checkpoint the branch is 205 commits ahead and 3 behind the base; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. No merge or rebase was performed.
 - The branch is documentation/reference-only. No pull request has been opened.
 - Do not change runtime code, locale dictionaries, API translation JSON, generated files, or tests on this branch.
 
@@ -44,7 +44,8 @@ This file is the compact restart point for continuing the glossary work. Read th
 - The Brunner-Munzel test statistic is a separate concept from the Brunner-Munzel test procedure and from its relative-effect estimate; its seven locale values were directly checked (7/7).
 - The three TOST design/method phrases promoted in the latest review match their seven source dictionaries exactly (21/21 locale comparisons).
 - The full direct locale-source comparison covered 271 records × 7 locales = 1,897 values, with 0 mismatches.
-- Placeholder parity was checked for the promoted entries and context-bearing variants; no placeholder change was introduced.
+- Placeholder parity was checked across all 271 source records × 7 locales; **0 mismatches**.
+- No duplicate source keys within either `labels` or `terms` were found when the correct `translationKey` is used.
 - No duplicate concept IDs or duplicate keys within the same source map; no missing definitions/contexts.
 - The seven `FormatLocale.terms` maps have identical 241-key sets.
 - The seven non-English `FormatLocale.labels` maps have identical 715-key sets.
@@ -136,6 +137,7 @@ Five `FormatLocale.terms` keys share their exact wording and all seven locale tr
 - The three promoted entries retain their exact source metadata and locale strings. Direct comparison against the seven locale dictionaries passed for all 21 values.
 - Sixteen source-variant contexts were rewritten to state the relevant contrast direction, sample/design, exact-versus-approximate p-value method, or model/reference-distribution distinction. The generic boilerplate variant-context count is now zero.
 - Current totals after the source-map correction: 225 concepts (67 labels + 158 primary terms), 46 source variants attached to 35 concepts; 204 of 241 term keys represented (158 + 46), 37 unselected. There are 271 source records and 266 distinct English display strings; five exact English strings occur once in the label map and once in the term map.
+- The latest branch comparison is 205 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Do not merge/rebase without explicit authorization.
 - No runtime source, locale dictionary, API translation JSON, generated file, or test was changed. The validator remains unexecuted because this connector workflow does not provide a repository checkout.
 
 
