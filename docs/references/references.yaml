@@ -5734,3 +5734,128 @@ references:
       arXiv: "https://arxiv.org/abs/2107.13462"
     note_ja: |
       <p>複数の季節周期を持つ時系列を STL の反復適用で分解する MSTL の原著プレプリント。src/timeseries/stl.ts の mstl 経路の根拠。</p>
+
+  # ─── 時系列の非線形性・予測方式の追加出典 ─────────────────────
+
+  terasvirta_lin_granger1993:
+    type: article
+    authors: [Teräsvirta T, Lin CF, Granger CWJ]
+    year: 1993
+    title: "Power of the Neural Network Linearity Test"
+    journal: "Journal of Time Series Analysis"
+    volume: 14
+    issue: 2
+    pages: "209-220"
+    doi: "10.1111/j.1467-9892.1993.tb00139.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.1467-9892.1993.tb00139.x"
+    note_ja: |
+      <p>ラグ変数の二次・三次積を加えた補助回帰によるニューラルネットワーク型線形性検定の原著。src/timeseries/tseries.ts の terasvirtaTest の根拠。</p>
+
+  white1989:
+    type: article
+    authors: [White H]
+    year: 1989
+    title: "An Additional Hidden Unit Test for Neglected Nonlinearity in Multilayer Feedforward Networks"
+    booktitle: "Proceedings of the International Joint Conference on Neural Networks"
+    publisher: "IEEE"
+    volume: 2
+    pages: "451-455"
+    doi: "10.1109/IJCNN.1989.118281"
+    links:
+      DOI: "https://doi.org/10.1109/IJCNN.1989.118281"
+    note_ja: |
+      <p>ニューラルネットワークに隠れユニットを追加することによる非線形性検定の原著。src/timeseries/tseries.ts の whiteTest の根拠。</p>
+
+  wald_wolfowitz1940:
+    type: article
+    authors: [Wald A, Wolfowitz J]
+    year: 1940
+    title: "On a Test Whether Two Samples Are from the Same Population"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 11
+    issue: 2
+    pages: "147-162"
+    doi: "10.1214/aoms/1177731909"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177731909"
+      JSTOR: "https://www.jstor.org/stable/2235872"
+    note_ja: |
+      <p>二標本の交互配列に基づく Wald–Wolfowitz runs test の原著。src/timeseries/tseries.ts の runsTest の根拠。</p>
+
+  wang_smith_hyndman2006:
+    type: article
+    authors: [Wang XC, Smith KA, Hyndman RJ]
+    year: 2006
+    title: "Characteristic-Based Clustering for Time Series Data"
+    journal: "Data Mining and Knowledge Discovery"
+    volume: 13
+    issue: 3
+    pages: "335-364"
+    doi: "10.1007/s10618-005-0039-x"
+    links:
+      DOI: "https://doi.org/10.1007/s10618-005-0039-x"
+      Author page: "https://robjhyndman.com/publications/ts-clustering/"
+    note_ja: |
+      <p>時系列のトレンド・季節性・周期性・自己相関などの特徴量を用いる手法を提案した論文。src/timeseries/forecastUtils.ts の findfrequency のスペクトル閾値選択に関する根拠。</p>
+
+  assimakopoulos_nikolopoulos2000:
+    type: article
+    authors: [Assimakopoulos V, Nikolopoulos K]
+    year: 2000
+    title: "The Theta Model: A Decomposition Approach to Forecasting"
+    journal: "International Journal of Forecasting"
+    volume: 16
+    issue: 4
+    pages: "521-530"
+    doi: "10.1016/S0169-2070(00)00066-2"
+    links:
+      DOI: "https://doi.org/10.1016/S0169-2070(00)00066-2"
+    note_ja: |
+      <p>時系列の局所曲率を変えた Theta-line を分解・外挿して再結合する Theta 予測法の原著。src/timeseries/forecastSimple.ts の thetaf の根拠。</p>
+
+  hyndman_billah2003:
+    type: article
+    authors: [Hyndman RJ, Billah B]
+    year: 2003
+    title: "Unmasking the Theta Method"
+    journal: "International Journal of Forecasting"
+    volume: 19
+    issue: 2
+    pages: "287-290"
+    doi: "10.1016/S0169-2070(01)00143-1"
+    links:
+      DOI: "https://doi.org/10.1016/S0169-2070(01)00143-1"
+      Author page: "https://robjhyndman.com/publications/unmasking-the-theta-method/"
+    note_ja: |
+      <p>Theta 法がドリフト付き単純指数平滑法と等価になることを示した論文。src/timeseries/forecastSimple.ts の thetaf の計算・解釈の根拠。</p>
+
+  syntetos_boylan2005:
+    type: article
+    authors: [Syntetos AA, Boylan JE]
+    year: 2005
+    title: "The Accuracy of Intermittent Demand Estimates"
+    journal: "International Journal of Forecasting"
+    volume: 21
+    issue: 2
+    pages: "303-314"
+    doi: "10.1016/j.ijforecast.2004.10.001"
+    links:
+      DOI: "https://doi.org/10.1016/j.ijforecast.2004.10.001"
+    note_ja: |
+      <p>Croston 推定量のバイアスを補正する SBA 法と断続需要予測の精度を扱う論文。src/timeseries/forecastSimple.ts の croston(type="sba") の根拠。</p>
+
+  shale_boylan_johnston2006:
+    type: article
+    authors: [Shale EA, Boylan JE, Johnston FR]
+    year: 2006
+    title: "Forecasting for Intermittent Demand: The Estimation of an Unbiased Average"
+    journal: "Journal of the Operational Research Society"
+    volume: 57
+    issue: 5
+    pages: "588-592"
+    doi: "10.1057/palgrave.jors.2602031"
+    links:
+      DOI: "https://doi.org/10.1057/palgrave.jors.2602031"
+    note_ja: |
+      <p>Poisson 到着過程を仮定した断続需要の不偏平均推定量を導く論文。src/timeseries/forecastSimple.ts の croston(type="sbj") の補正係数の根拠。</p>
