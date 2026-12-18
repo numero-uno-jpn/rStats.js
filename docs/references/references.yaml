@@ -7707,3 +7707,131 @@ references:
       Oxford Academic: "https://academic.oup.com/biomet/article-abstract/38/3-4/330/257875"
     note_ja: |
       <p>分散が等しいと仮定しない一元配置の平均値比較に対する Welch の近似 F 検定を導く原著。src/htest/onewayTest.ts の Welch 統計量と自由度の根拠。</p>
+
+
+  heagerty2000:
+    type: article
+    authors: [Heagerty PJ, Lumley T, Pepe MS]
+    year: 2000
+    title: "Time-Dependent ROC Curves for Censored Survival Data and a Diagnostic Marker"
+    journal: "Biometrics"
+    volume: 56
+    issue: 2
+    pages: "337-344"
+    doi: "10.1111/j.0006-341X.2000.00337.x"
+    pmid: "10877287"
+    links:
+      DOI: "https://doi.org/10.1111/j.0006-341X.2000.00337.x"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/10877287/"
+    note_ja: |
+      <p>打ち切り生存データに対する時点依存 ROC(t) 曲線を定義し、Kaplan–Meier 型と nearest-neighbor 型の推定量を提案した原著。src/htest/timeROC.ts の生存時間 ROC の背景資料。</p>
+
+  obuchowski_lieber_wians2004:
+    type: article
+    authors: [Obuchowski NA, Lieber ML, Wians FH]
+    year: 2004
+    title: "ROC Curves in Clinical Chemistry: Uses, Misuses, and Possible Solutions"
+    journal: "Clinical Chemistry"
+    volume: 50
+    issue: 7
+    pages: "1118-1125"
+    doi: "10.1373/clinchem.2004.031823"
+    pmid: "15142978"
+    links:
+      DOI: "https://doi.org/10.1373/clinchem.2004.031823"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/15142978/"
+    note_ja: |
+      <p>臨床化学における ROC 曲線の設計、比較、検出力と標本数、よくある誤用を整理したレビュー。src/htest/rocVar.ts の ROC 検定・検出力計算の設計根拠。</p>
+
+  sun_xu2014:
+    type: article
+    authors: [Sun X, Xu W]
+    year: 2014
+    title: "Fast Implementation of DeLong's Algorithm for Comparing the Areas under Correlated Receiver Operating Characteristic Curves"
+    journal: "IEEE Signal Processing Letters"
+    volume: 21
+    issue: 11
+    pages: "1389-1393"
+    doi: "10.1109/LSP.2014.2337313"
+    links:
+      DOI: "https://doi.org/10.1109/LSP.2014.2337313"
+    note_ja: |
+      <p>相関した ROC 曲線の AUC 比較に用いる DeLong 法を高速に計算するアルゴリズムを示す論文。src/htest/rocTest.ts の mid-rank placement と共分散計算の実装根拠。</p>
+
+  bland_altman2007:
+    type: article
+    authors: [Bland JM, Altman DG]
+    year: 2007
+    title: "Agreement between Methods of Measurement with Multiple Observations per Individual"
+    journal: "Journal of Biopharmaceutical Statistics"
+    volume: 17
+    issue: 4
+    pages: "571-582"
+    doi: "10.1080/10543400701329422"
+    pmid: "17613642"
+    links:
+      DOI: "https://doi.org/10.1080/10543400701329422"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/17613642/"
+    note_ja: |
+      <p>同一個人から複数回得た測定値に対する一致限界の解析を、真値が変化する場合と一定の場合に分けて扱う論文。src/htest/blandAltmanMore.ts の反復測定対応の根拠。</p>
+
+  linnet1990:
+    type: article
+    authors: [Linnet K]
+    year: 1990
+    title: "Estimation of the Linear Relationship between the Measurements of Two Methods with Proportional Errors"
+    journal: "Statistics in Medicine"
+    volume: 9
+    issue: 12
+    pages: "1463-1473"
+    doi: "10.1002/sim.4780091210"
+    pmid: "2281234"
+    links:
+      DOI: "https://doi.org/10.1002/sim.4780091210"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/2281234/"
+    note_ja: |
+      <p>測定誤差の標準偏差が測定値に比例する場合の重み付き errors-in-variables 回帰を導く論文。src/htest/mcreg.ts の proportional error モデルの根拠。</p>
+
+  linnet1993:
+    type: article
+    authors: [Linnet K]
+    year: 1993
+    title: "Evaluation of Regression Procedures for Methods Comparison Studies"
+    journal: "Clinical Chemistry"
+    volume: 39
+    issue: 3
+    pages: "424-432"
+    doi: "10.1093/clinchem/39.3.424"
+    pmid: "8448852"
+    links:
+      DOI: "https://doi.org/10.1093/clinchem/39.3.424"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/8448852/"
+    note_ja: |
+      <p>測定法比較に用いる OLS、WLS、Deming、weighted Deming、rank 回帰をシミュレーションで比較した論文。src/htest/mcreg.ts の回帰法の選択と性能比較の根拠。</p>
+
+  efron_tibshirani1993_book:
+    type: book
+    authors: [Efron B, Tibshirani RJ]
+    year: 1993
+    title: "An Introduction to the Bootstrap"
+    publisher: "Chapman & Hall"
+    series: "Monographs on Statistics and Applied Probability"
+    isbn: "0-412-04231-2"
+    doi: "10.1007/978-1-4899-4541-9"
+    links:
+      DOI: "https://doi.org/10.1007/978-1-4899-4541-9"
+      Publisher: "https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780429246593"
+    note_ja: |
+      <p>ブートストラップ標準誤差、信頼区間、BCa 法などの理論と実装を体系化した教科書。src/htest/mcreg.ts の bootstrap 信頼区間の根拠。</p>
+
+  strike1991_book:
+    type: book
+    authors: [Strike PW]
+    year: 1991
+    title: "Statistical Methods in Laboratory Medicine"
+    publisher: "Butterworth-Heinemann"
+    isbn: "0-7506-1345-9"
+    links:
+      Publisher: "https://shop.elsevier.com/books/statistical-methods-in-laboratory-medicine/strike/978-0-7506-1345-3"
+    note_ja: |
+      <p>臨床検査法の比較、分析誤差、測定法間の回帰と標準誤差を扱う専門書。src/htest/mcreg.ts の分析法比較における解析的標準誤差の根拠。</p>
