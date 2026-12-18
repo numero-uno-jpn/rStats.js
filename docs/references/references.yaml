@@ -6777,3 +6777,477 @@ references:
       Publisher: "https://shop.elsevier.com/books/multivariate-analysis/mardia/978-0-08-057047-1"
     note_ja: |
       <p>多変量正規標本、Wishart 分布、Bartlett 分解と多変量推測を扱う教科書。src/random/wishart.ts の Bartlett decomposition による Wishart 乱数生成の根拠。</p>
+
+  # ─── 仮説検定・信頼区間・多重比較の原著 ───────────────────────
+
+  student1908:
+    type: article
+    authors: [Student]
+    year: 1908
+    title: "The Probable Error of a Mean"
+    journal: "Biometrika"
+    volume: 6
+    issue: 1
+    pages: "1-25"
+    doi: "10.1093/biomet/6.1.1"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/6.1.1"
+    note_ja: |
+      <p>未知分散の正規母集団平均に対する Student t 分布と小標本推論の原著。src/htest/tTest.ts の one-sample / pooled two-sample t 検定の根拠。</p>
+
+  welch1947:
+    type: article
+    authors: [Welch BL]
+    year: 1947
+    title: "The Generalization of Student's Problem When Several Different Population Variances Are Involved"
+    journal: "Biometrika"
+    volume: 34
+    issue: 1-2
+    pages: "28-35"
+    doi: "10.1093/biomet/34.1-2.28"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/34.1-2.28"
+    note_ja: |
+      <p>等分散を仮定せずに二群平均を比較する Welch t 検定の原著。src/htest/tTest.ts の var.equal=false 経路の根拠。</p>
+
+  satterthwaite1946:
+    type: article
+    authors: [Satterthwaite FE]
+    year: 1946
+    title: "An Approximate Distribution of Estimates of Variance Components"
+    journal: "Biometrics Bulletin"
+    volume: 2
+    issue: 6
+    pages: "110-114"
+    doi: "10.2307/3002019"
+    links:
+      DOI: "https://doi.org/10.2307/3002019"
+    note_ja: |
+      <p>複数の独立分散成分の加重和を近似的な scaled chi-square 分布で表す方法の原著。src/htest/tTest.ts の Welch–Satterthwaite 自由度近似の根拠。</p>
+
+  clopper_pearson1934:
+    type: article
+    authors: [Clopper CJ, Pearson ES]
+    year: 1934
+    title: "The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial"
+    journal: "Biometrika"
+    volume: 26
+    issue: 4
+    pages: "404-413"
+    doi: "10.1093/biomet/26.4.404"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/26.4.404"
+    note_ja: |
+      <p>二項比率の正確な両側信頼区間 (Clopper–Pearson) の原著。src/htest/binomTest.ts と binomial confidence interval API の exact 経路の根拠。</p>
+
+  wilson1927:
+    type: article
+    authors: [Wilson EB]
+    year: 1927
+    title: "Probable Inference, the Law of Succession, and Statistical Inference"
+    journal: "Journal of the American Statistical Association"
+    volume: 22
+    issue: 158
+    pages: "209-212"
+    doi: "10.2307/2276774"
+    links:
+      DOI: "https://doi.org/10.2307/2276774"
+      JSTOR: "https://www.jstor.org/stable/2276774"
+    note_ja: |
+      <p>二項比率の score 型 Wilson 信頼区間の原著。src/htest/propTest.ts と binomial confidence interval API の Wilson 経路の根拠。</p>
+
+  newcombe1998:
+    type: article
+    authors: [Newcombe RG]
+    year: 1998
+    title: "Interval Estimation for the Difference between Independent Proportions: Comparison of Eleven Methods"
+    journal: "Statistics in Medicine"
+    volume: 17
+    issue: 8
+    pages: "873-890"
+    doi: "10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
+    pmid: 9595617
+    links:
+      DOI: "https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8%3C873::AID-SIM779%3E3.0.CO;2-I"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/9595617/"
+    note_ja: |
+      <p>独立二群の比率差に対する複数の信頼区間法を比較し、Wilson score interval を組み合わせる方法を提案した論文。src/htest/propTest.ts の比率差 CI の根拠。</p>
+
+  levene1960:
+    type: chapter
+    authors: [Levene H]
+    year: 1960
+    title: "Robust Tests for Equality of Variances"
+    booktitle: "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling"
+    publisher: "Stanford University Press"
+    pages: "278-292"
+    note_ja: |
+      <p>各群の中心からの絶対偏差に対する一元配置分散分析で等分散性を検定する Levene 法の原著。src/htest/varTest.ts の Levene test の根拠。</p>
+
+  brown_forsythe1974:
+    type: article
+    authors: [Brown MB, Forsythe AB]
+    year: 1974
+    title: "Robust Tests for the Equality of Variances"
+    journal: "Journal of the American Statistical Association"
+    volume: 69
+    issue: 346
+    pages: "364-367"
+    doi: "10.1080/01621459.1974.10482955"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1974.10482955"
+    note_ja: |
+      <p>中央値を中心とする Levene 型検定の頑健性と検出力を評価した論文。src/htest/varTest.ts の Brown–Forsythe 経路の根拠。</p>
+
+  fligner_killeen1976:
+    type: article
+    authors: [Fligner MA, Killeen TJ]
+    year: 1976
+    title: "Distribution-Free Two-Sample Tests for Scale"
+    journal: "Journal of the American Statistical Association"
+    volume: 71
+    issue: 353
+    pages: "210-213"
+    doi: "10.1080/01621459.1976.10481517"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1976.10481517"
+    note_ja: |
+      <p>順位に基づく分布自由な尺度・分散比較検定の原著。src/htest/varTest.ts の Fligner–Killeen 検定の根拠。</p>
+
+  bartlett1937:
+    type: article
+    authors: [Bartlett MS]
+    year: 1937
+    title: "Properties of Sufficiency and Statistical Tests"
+    journal: "Proceedings of the Royal Society of London. Series A"
+    volume: 160
+    issue: 901
+    pages: "268-282"
+    doi: "10.1098/rspa.1937.0109"
+    links:
+      DOI: "https://doi.org/10.1098/rspa.1937.0109"
+    note_ja: |
+      <p>複数正規母集団の分散均一性に対する Bartlett 検定の原著。src/htest/varTest.ts の Bartlett test の根拠。</p>
+
+  ansari_bradley1960:
+    type: article
+    authors: [Ansari AR, Bradley RA]
+    year: 1960
+    title: "Rank-Sum Tests for Dispersions"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 31
+    issue: 4
+    pages: "1174-1189"
+    doi: "10.1214/aoms/1177705688"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177705688"
+    note_ja: |
+      <p>二標本の尺度差を順位和で検定する Ansari–Bradley 法の原著。src/htest/rankTests.ts の Ansari–Bradley test の根拠。</p>
+
+  mood1954:
+    type: article
+    authors: [Mood AM]
+    year: 1954
+    title: "On the Asymptotic Efficiency of Certain Nonparametric Two-Sample Tests"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 25
+    issue: 3
+    pages: "514-522"
+    doi: "10.1214/aoms/1177728719"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177728719"
+    note_ja: |
+      <p>二標本の位置・尺度に関する順位検定の漸近効率を扱う論文。src/htest/rankTests.ts の Mood median/scale test の理論的背景。</p>
+
+  page1963:
+    type: article
+    authors: [Page EB]
+    year: 1963
+    title: "Ordered Hypotheses for Multiple Treatments: A Significance Test for Linear Ranks"
+    journal: "Journal of the American Statistical Association"
+    volume: 58
+    issue: 301
+    pages: "216-230"
+    doi: "10.1080/01621459.1963.10500843"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1963.10500843"
+    note_ja: |
+      <p>複数処置の順序対立仮説に対する線形順位検定 Page 法の原著。src/htest/trendTests.ts の Page test の根拠。</p>
+
+  quade1979:
+    type: article
+    authors: [Quade D]
+    year: 1979
+    title: "Using Weighted Rankings in the Analysis of Complete Blocks with Additive Block Effects"
+    journal: "Journal of the American Statistical Association"
+    volume: 74
+    issue: 367
+    pages: "680-683"
+    doi: "10.1080/01621459.1979.10481646"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1979.10481646"
+    note_ja: |
+      <p>ブロック効果を加法的と仮定して順位に重み付けする Quade 完全ブロック検定の原著。src/htest/rankTests.ts の Quade test の根拠。</p>
+
+  jonckheere1954:
+    type: article
+    authors: [Jonckheere AR]
+    year: 1954
+    title: "A Distribution-Free k-Sample Test Against Ordered Alternatives"
+    journal: "Biometrika"
+    volume: 41
+    issue: 1-2
+    pages: "133-145"
+    doi: "10.1093/biomet/41.1-2.133"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/41.1-2.133"
+    note_ja: |
+      <p>複数独立群の順序対立仮説に対する Jonckheere–Terpstra 順位検定の原著。src/htest/trendTests.ts の Jonckheere–Terpstra test の根拠。</p>
+
+  tamhane1979:
+    type: article
+    authors: [Tamhane AC]
+    year: 1979
+    title: "A Comparison of Procedures for Multiple Comparisons of Means with Unequal Variances"
+    journal: "Journal of the American Statistical Association"
+    volume: 74
+    issue: 366a
+    pages: "471-480"
+    doi: "10.1080/01621459.1979.10482541"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1979.10482541"
+    note_ja: |
+      <p>群間分散が等しくない場合の平均多重比較手順を比較する論文。src/htest/multipleComparisons.ts の Tamhane T2 法の根拠。</p>
+
+  scheffe1953:
+    type: article
+    authors: [Scheffé H]
+    year: 1953
+    title: "A Method for Judging All Contrasts in the Analysis of Variance"
+    journal: "Biometrika"
+    volume: 40
+    issue: 1-2
+    pages: "87-110"
+    doi: "10.1093/biomet/40.1-2.87"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/40.1-2.87"
+    note_ja: |
+      <p>ANOVA における任意の線形対比を同時推論する Scheffé 法の原著。src/htest/multipleComparisons.ts の Scheffé post-hoc の根拠。</p>
+
+  nemenyi1963:
+    type: thesis
+    authors: [Nemenyi P]
+    year: 1963
+    title: "Distribution-Free Multiple Comparisons"
+    publisher: "Princeton University"
+    pages: "254 pages"
+    links:
+      Google Books: "https://books.google.com/books?id=mK7VguPKk-kC"
+    note_ja: |
+      <p>順位に基づく分布自由な多重比較と studentized range による臨界値を体系化した学位論文。src/htest/multipleComparisons.ts の Nemenyi post-hoc の根拠。</p>
+
+  conover1999_book:
+    type: book
+    authors: [Conover WJ]
+    year: 1999
+    title: "Practical Nonparametric Statistics"
+    edition: 3
+    publisher: "John Wiley & Sons"
+    isbn: "978-0-471-16068-7"
+    note_ja: |
+      <p>Kruskal–Wallis、Friedman、順位和、順位相関と多重比較の実務的手順を体系化した教科書。src/htest/multipleComparisons.ts の Conover post-hoc と rank-test tie correction の参照資料。</p>
+
+  grubbs1950:
+    type: article
+    authors: [Grubbs FE]
+    year: 1950
+    title: "Sample Criteria for Testing Outlying Observations"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 21
+    issue: 1
+    pages: "27-58"
+    doi: "10.1214/aoms/1177729885"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177729885"
+    note_ja: |
+      <p>単一外れ値を Studentized deviation で検定する Grubbs 検定の原著。src/htest/outlierTests.ts の Grubbs test の根拠。</p>
+
+  rosner1983:
+    type: article
+    authors: [Rosner B]
+    year: 1983
+    title: "Percentage Points for a Generalized ESD Many-Outlier Procedure"
+    journal: "Technometrics"
+    volume: 25
+    issue: 2
+    pages: "165-172"
+    doi: "10.1080/00401706.1983.10487848"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1983.10487848"
+    note_ja: |
+      <p>複数外れ値に対する generalized extreme Studentized deviate (ESD) 検定の臨界値と逐次手順を与える論文。src/htest/outlierTests.ts の generalized Grubbs / Rosner test の根拠。</p>
+
+  lilliefors1967:
+    type: article
+    authors: [Lilliefors HW]
+    year: 1967
+    title: "On the Kolmogorov-Smirnov Test for Normality with Mean and Variance Unknown"
+    journal: "Journal of the American Statistical Association"
+    volume: 62
+    issue: 318
+    pages: "399-402"
+    doi: "10.1080/01621459.1967.10482916"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1967.10482916"
+    note_ja: |
+      <p>平均・分散を標本から推定した場合の Kolmogorov–Smirnov 正規性検定の臨界値を扱う原著。src/htest/normalityTests.ts の Lilliefors test の根拠。</p>
+
+  anderson_darling1954:
+    type: article
+    authors: [Anderson TW, Darling DA]
+    year: 1954
+    title: "A Test of Goodness of Fit"
+    journal: "Journal of the American Statistical Association"
+    volume: 49
+    issue: 268
+    pages: "765-769"
+    doi: "10.1080/01621459.1954.10501232"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1954.10501232"
+    note_ja: |
+      <p>累積分布関数の重み付き二乗偏差による Anderson–Darling 適合度検定の原著。src/htest/normalityTests.ts の AD test の根拠。</p>
+
+  cramer_von_mises1928:
+    type: article
+    authors: [von Mises R]
+    year: 1928
+    title: "On the Use of the Probability Integral in Frequency Statistics"
+    journal: "Mathematical Proceedings of the Cambridge Philosophical Society"
+    volume: 24
+    issue: 2
+    pages: "125-130"
+    doi: "10.1017/S0305004100015681"
+    links:
+      DOI: "https://doi.org/10.1017/S0305004100015681"
+    note_ja: |
+      <p>経験分布関数と理論分布の二乗距離に基づく Cramér–von Mises 適合度検定の原著。src/htest/normalityTests.ts の CvM test の根拠。</p>
+
+  yates1934:
+    type: article
+    authors: [Yates F]
+    year: 1934
+    title: "Contingency Tables Involving Small Numbers and the χ² Test"
+    journal: "Supplement to the Journal of the Royal Statistical Society"
+    volume: 1
+    issue: 2
+    pages: "217-235"
+    doi: "10.2307/2983604"
+    links:
+      DOI: "https://doi.org/10.2307/2983604"
+    note_ja: |
+      <p>小標本の 2×2 分割表に対する連続性補正付き χ² 検定を扱う論文。src/htest/tableTests.ts の Yates correction の根拠。</p>
+
+  fisher1922:
+    type: article
+    authors: [Fisher RA]
+    year: 1922
+    title: "On the Interpretation of χ² from Contingency Tables, and the Calculation of P"
+    journal: "Journal of the Royal Statistical Society"
+    volume: 85
+    issue: 1
+    pages: "87-94"
+    doi: "10.1111/j.2397-2335.1922.tb00768.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2397-2335.1922.tb00768.x"
+    note_ja: |
+      <p>分割表の χ² と Fisher 型確率計算の解釈を扱う論文。src/htest/tableTests.ts の Fisher exact test の歴史的背景。</p>
+
+  wilks1938:
+    type: article
+    authors: [Wilks SS]
+    year: 1938
+    title: "The Large-Sample Distribution of the Likelihood Ratio for Testing Composite Hypotheses"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 9
+    issue: 1
+    pages: "60-62"
+    doi: "10.1214/aoms/1177732360"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177732360"
+    note_ja: |
+      <p>複合仮説に対する尤度比統計量の漸近 χ² 分布を導く Wilks の定理の原著。src/htest/tableTests.ts の likelihood-ratio G test の根拠。</p>
+
+  boschloo1970:
+    type: article
+    authors: [Boschloo RD]
+    year: 1970
+    title: "Raised Conditional Level of Significance for the 2 × 2-Table When Testing the Equality of Two Probabilities"
+    journal: "Statistica Neerlandica"
+    volume: 24
+    issue: 1
+    pages: "1-9"
+    doi: "10.1111/j.1467-9574.1970.tb00104.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.1467-9574.1970.tb00104.x"
+    note_ja: |
+      <p>Fisher の条件付き検定を無条件検定に変換して検出力を改善する Boschloo exact test の原著。src/htest/twoByTwo.ts の Boschloo test の根拠。</p>
+
+  barnard1947:
+    type: article
+    authors: [Barnard GA]
+    year: 1947
+    title: "Significance Tests for 2 × 2 Tables"
+    journal: "Biometrika"
+    volume: 34
+    issue: 1-2
+    pages: "123-138"
+    doi: "10.1093/biomet/34.1-2.123"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/34.1-2.123"
+    note_ja: |
+      <p>二つの独立二項標本の確率を nuisance parameter 上で最大化する Barnard 無条件 exact test の原著。src/htest/twoByTwo.ts の Barnard test の根拠。</p>
+
+  armitage1955:
+    type: article
+    authors: [Armitage P]
+    year: 1955
+    title: "Tests for Linear Trends in Proportions and Frequencies"
+    journal: "Biometrics"
+    volume: 11
+    issue: 3
+    pages: "375-386"
+    doi: "10.2307/3001775"
+    links:
+      DOI: "https://doi.org/10.2307/3001775"
+    note_ja: |
+      <p>順序群における比率の線形傾向を検定する Cochran–Armitage trend test の原著。src/htest/trendTests.ts の prop.trend.test 系の根拠。</p>
+
+  shirley1977:
+    type: article
+    authors: [Shirley E]
+    year: 1977
+    title: "A Non-Parametric Equivalent of Williams' Test for Contrasting Increasing Dose Levels of a Treatment"
+    journal: "Biometrics"
+    volume: 33
+    issue: 2
+    pages: "386-389"
+    doi: "10.2307/2529789"
+    links:
+      DOI: "https://doi.org/10.2307/2529789"
+    note_ja: |
+      <p>対照群と増加用量群を比較する Williams 型用量反応検定の順位ベース非パラメトリック拡張の原著。src/htest/trendTests.ts の Shirley–Williams test の根拠。</p>
+
+  williams1971:
+    type: article
+    authors: [Williams DA]
+    year: 1971
+    title: "A Test for Differences between Treatment Means When Several Dose Levels Are Compared with a Zero Dose Control"
+    journal: "Biometrics"
+    volume: 27
+    issue: 1
+    pages: "103-117"
+    doi: "10.2307/2528930"
+    links:
+      DOI: "https://doi.org/10.2307/2528930"
+    note_ja: |
+      <p>複数用量とゼロ用量対照群を比較する Williams 多重比較検定の原著。src/htest/trendTests.ts の Williams test の根拠。</p>
