@@ -233,7 +233,8 @@ regression: MASS's `glm.nb` and its family, without lme4's `glmer.nb`. Done in 1
 2026-12-04 left: correlated errors and repeated measures (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and
 `boot.ci`) and generalised additive models (mgcv's `gam`), their order among themselves not decided. Smaller
 candidates found in 1.42.0: car's `Anova` for glm fits (rStats.js's `Anova` takes lm fits only), survey's `svyglm`
-with the negative binomial family (D1418), glm's halving that can report convergence short of the minimum (D1419).
+with the negative binomial family (D1418) (glm's halving that seemed to report convergence short of the minimum,
+D1419, turned out to be R's rounding in 1.42.1).
 Then (1.44.0, the user, 2026-12-11) **sample size and power** to cover EZR's and ReactiveStat's menus: TrialSize,
 WebPower and the selection design. Done in 1.44.0. G*Power's whole range, ReactiveStat's next aim, is a candidate for a
 later version.
