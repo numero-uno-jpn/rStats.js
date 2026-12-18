@@ -23,17 +23,16 @@
             "tsType": "(x: number) => number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The scalar-valued function to minimize or maximize.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "lower",
@@ -43,17 +42,16 @@
             "tsType": "number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The finite lower endpoint of the search interval.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "upper",
@@ -63,17 +61,16 @@
             "tsType": "number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The finite upper endpoint of the search interval.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -138,18 +135,17 @@
                 }
               }
             ],
+            "description": "Settings for minimization or maximization and search accuracy.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(f: (x: number) => number, lower: number, upper: number, options?: OptimizeOptions): { optimum: number; objective: number; }",

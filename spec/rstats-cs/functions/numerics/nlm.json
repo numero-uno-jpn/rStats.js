@@ -23,17 +23,16 @@
             "tsType": "(x: number[]) => FnValue",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The objective function; it returns a value or a value with its analytic gradient.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "p",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The initial parameter vector.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -254,18 +252,17 @@
                 }
               }
             ],
+            "description": "Convergence tolerances, parameter and objective scales, and iteration settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(f: (x: number[]) => FnValue, p: readonly number[], options?: NlmOptions): NlmResult",
