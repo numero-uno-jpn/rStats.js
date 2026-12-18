@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 696,
-    "needsMethodReview": 122,
-    "notStatisticalMethod": 105
+    "linked": 699,
+    "needsMethodReview": 116,
+    "notStatisticalMethod": 108
   },
   "entries": [
     {
@@ -10796,9 +10796,17 @@
       "area": "linalg",
       "spec": "functions/linalg/backsolve.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "triangularSolve: upper/lower and transposed substitution; source comment identifies the procedure with LAPACK 3.12.0 BLAS DTRSM (SIDE='L', DIAG='N')"
+        }
+      ],
+      "evidence": [
+        "src/linalg/basic.ts"
+      ]
     },
     {
       "id": "rstats.linalg.cbind",
@@ -10865,9 +10873,12 @@
       "area": "linalg",
       "spec": "functions/linalg/crossprod.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/basic.ts"
+      ],
+      "reviewNote": "General-purpose matrix product (including cross-product forms); the operation itself is a linear-algebra utility, not a statistical estimator or inferential method. Implementation source inspected."
     },
     {
       "id": "rstats.linalg.det",
@@ -10990,9 +11001,17 @@
       "area": "linalg",
       "spec": "functions/linalg/forwardsolve.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "triangularSolve: upper/lower and transposed substitution; source comment identifies the procedure with LAPACK 3.12.0 BLAS DTRSM (SIDE='L', DIAG='N')"
+        }
+      ],
+      "evidence": [
+        "src/linalg/basic.ts"
+      ]
     },
     {
       "id": "rstats.linalg.ginv",
@@ -11080,9 +11099,12 @@
       "area": "linalg",
       "spec": "functions/linalg/mat-mul.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/ops.ts"
+      ],
+      "reviewNote": "General-purpose matrix product (including cross-product forms); the operation itself is a linear-algebra utility, not a statistical estimator or inferential method. Implementation source inspected."
     },
     {
       "id": "rstats.linalg.matrix",
@@ -11116,9 +11138,23 @@
       "area": "linalg",
       "spec": "functions/linalg/norm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "norm types O/1, I, F/E and M: definitions and scaled sum-of-squares procedure corresponding to LAPACK DLANGE/DLASSQ"
+        },
+        {
+          "id": "golub_reinsch1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "norm type 2 only: spectral norm computed as the largest singular value"
+        }
+      ],
+      "evidence": [
+        "src/linalg/norm.ts",
+        "src/linalg/svd.ts"
+      ]
     },
     {
       "id": "rstats.linalg.outer",
@@ -11533,9 +11569,12 @@
       "area": "linalg",
       "spec": "functions/linalg/tcrossprod.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/linalg/basic.ts"
+      ],
+      "reviewNote": "General-purpose matrix product (including cross-product forms); the operation itself is a linear-algebra utility, not a statistical estimator or inferential method. Implementation source inspected."
     },
     {
       "id": "rstats.locales.locale-de",
