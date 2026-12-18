@@ -112,3 +112,12 @@ The English label map has two distinct keys with the same display text:
 - `freq`: spectral frequency coordinate in cycles per unit time, also currently 「度数」.
 
 The latter is returned by `spectrum()` and `cpgram()` and should be reviewed as 「周波数」. The glossary now has separate `frequency` and `spectralFrequency` concepts; see `TRANSLATION-REVIEW-CANDIDATES.md`. No locale dictionary was changed.
+
+
+## Mixed-model random-effects labels (2026-12-19)
+
+The Japanese labels for both `varCorr` and `ranef` are currently 「変量効果」, but the properties contain different statistical objects:
+- `varCorr`: random-effects variance and correlation parameters (standard deviations and correlation matrices);
+- `ranef`: group-level conditional modes/estimates of the random effects.
+
+Candidate Japanese labels are 「変量効果の分散・相関」 for `varCorr` and 「変量効果の推定値」 or 「変量効果の条件付きモード」 for `ranef`. The Chinese `varCorr` label already distinguishes the variance-covariance structure. See `TRANSLATION-REVIEW-CANDIDATES.md`; no locale dictionary was changed.
