@@ -36,7 +36,7 @@ import {
 } from "../src/entries/tests.js";
 import type { DataFrame } from "../src/models/modelFrame.js";
 import { writeFileSync } from "node:fs";
-import { setWarningHandler } from "../src/index.js";
+import { qnorm, setWarningHandler } from "../src/index.js";
 import { camelOptions, checkFuzz, fuzzCases, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import { compareCall, type Fields } from "./helpers/degenerate.js";
 
@@ -372,7 +372,17 @@ const KNOWN: KnownFuzz[] = [
   // its fits leave the double range, NaN where the computed profile jumps over the cutoff; experiments/w147/w1num2/log.md, item 7)
   { fn: "confint.glm", when: (c) => confintZ(c).js.some((v) => v === Infinity || v === -Infinity), reason: "D1500: a flat profile (separated or saturated binomial data, a quasi-separated logit fit): rStats.js's limit is infinite (the likelihood ratio statistic stays 0 up to where the fits leave the double range); R's is where its grid or its refits end" },
   { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.js.some((v, k) => Number.isNaN(v) && !Number.isNaN(z.r[k]!)); }, reason: "D0470 (unresolved): NaN limits where the restricted fits of the profile still fail after the 1.35.0 fixes of BUG-models-4 and 5 (no valid start even halfway back, or no convergence by either rule: cases 1800 and 1840 with test = \"Rao\", 1852 x1 + x3 nearly collinear, 1907 cloglog), and from 1.47.0 where the computed profile jumps over the cutoff (restricted fits that reach other maxima from other starts: cauchit, inverse Gaussian with the log link; D1500); experiments/check135-fix-probe3.R could not check R's limits there (its own refits fail at them), and where it could (1907) R's other limits are off the cutoff (z -0.42 against 1.96)" },
-  { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.r.some((v, k) => Number.isNaN(v) && !Number.isNaN(z.js[k]!)); }, reason: "UNRESOLVED-models-1 (was NEW-models-6): R's limit NA where rStats.js gives one (logit, cauchit; cases 1868, 1870, 1893, 1908); R's clamped deviance at rStats.js's limit (probe 1: statistic 12 to 30) cannot confirm it" },
+  {
+    fn: "confint.glm",
+    // checked: every limit R leaves NA lies beyond the reach of R's default profile, maxsteps (10) steps of del = zmax / 5
+    // standard errors with zmax = qnorm(1 - (1 - level) / 8) (confint's alpha (1 - level) / 4; ?profile.glm)
+    when: (c) => {
+      const z = confintZ(c), level = (c.opts.level as number | undefined) ?? 0.95, reach = 2 * qnorm(1 - (1 - level) / 8);
+      const na = z.r.map((v, k) => Number.isNaN(v) && !Number.isNaN(z.js[k]!));
+      return na.some(Boolean) && na.every((x, k) => !x || Math.abs(z.js[k]!) > reach);
+    },
+    reason: "D1534 (r-fails; UNRESOLVED-models-1 until 1.47.0): a limit far out (a cauchit fit of five binomial counts: 16.7 to 18.3 standard errors, case 1868; a logit fit of x1 near 1e-8 and its square: 6.6, case 1893): R's default profile ends before the cutoff (maxsteps 10 of zmax / 5 standard errors) and its limit is NA; with maxsteps = 200 R gives rStats.js's limits (experiments/w147/w3/33-confint-glm.R)",
+  },
   { fn: "confint.glm", when: (c) => { const z = confintZ(c); return z.js.every((v, k) => Number.isNaN(v) === Number.isNaN(z.r[k]!)); }, reason: "D0514: R's spline through its profile is off by more than the 4.5e-4 standard errors seen before: up to 0.26 standard errors (probe 1, case 1854; also 1838, 1840, 1862, 1869, 1898); rStats.js's limits give the likelihood ratio statistic of the cutoff exactly" },
 ];
 

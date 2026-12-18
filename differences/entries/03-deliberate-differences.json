@@ -10112,8 +10112,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **`glmConfint`'s limits checked to be roots of the profile** (`glmConfint`; 1.47.0): every limit is checked: the profile is recomputed at the root found and must reach the cutoff (to 1e-4). In the tests' comparisons with R 30 limits had been returned where the computed profile only jumped over the cutoff: on separated or saturated binomial data (and a quasi-separated logit fit) the likelihood ratio statistic stays 0 up to where the fits leave the double range, and the limit was that point (745.14, where exp(-eta) underflows, or up to 2e13); rStats.js now gives an infinite limit there. Where restricted fits from other starts reach other maxima, so that the computed profile jumps over the cutoff (cauchit fits, the inverse Gaussian with the log link, separated poisson data far out: -4.7e14 with z -2.14 at the cutoff -1.96), the limit is NaN (as D0470). For an exact fit with an estimated dispersion (residuals of rounding size, a dispersion of 1e-31) the deviance cannot resolve the profile; rStats.js gives the Wald limits, which the profile's tend to as the interval shrinks. R's confint gives the ends of its grid or of its spline there, or fails. experiments/w147/w1num2/log.md (item 7), experiments/w147/w1num2/c7-profile.mts.",
-        "ja": "- **プロファイルの根であることを確かめた `glmConfint` の限界** (`glmConfint`、1.47.0): すべての限界について、見つけた根でプロファイルを計算し直し、それが閾値に届くこと (1e-4 まで) を確かめます。R との照合の試験では、計算したプロファイルが閾値を飛び越えただけの所を 30 個の限界として返していました。分離した、または飽和した二項のデータ (と準分離したロジットの当てはめ) では、尤度比の統計量は当てはめが倍精度の範囲を出るまで 0 のままで、限界はその点でした (exp(-eta) がアンダーフローする 745.14、または 2e13 まで)。rStats.js はそこで無限大の限界を返すようになりました。制約した当てはめが別の出発点から別の極大に達して、計算したプロファイルが閾値を飛び越える所 (cauchit の当てはめ、log リンクの逆ガウス、遠くの分離した poisson のデータ: 閾値 -1.96 で z -2.14 の -4.7e14) では NaN です (D0470 と同じ)。分散を推定する完全な当てはめ (残差が丸めの大きさ、分散 1e-31) では逸脱度がプロファイルを分解できないので、区間が縮むときプロファイルの限界が近づく Wald の限界を返します。R の confint はそこで格子かスプラインの端を返すか、失敗します。experiments/w147/w1num2/log.md (項目 7)、experiments/w147/w1num2/c7-profile.mts。"
+        "en": "- **`glmConfint`'s limits checked to be roots of the profile** (`glmConfint`; 1.47.0): every limit is checked: the profile is recomputed at the root found and must reach the cutoff (to 1e-4). In the tests' comparisons with R 30 limits had been returned where the computed profile only jumped over the cutoff: on separated or saturated binomial data (and a quasi-separated logit fit) the likelihood ratio statistic stays 0 up to where the fits leave the double range, and the limit was that point (745.14, where exp(-eta) underflows, or up to 2e13); rStats.js now gives an infinite limit there. Where restricted fits from other starts reach other maxima, so that the computed profile jumps over the cutoff (cauchit fits, the inverse Gaussian with the log link), the limit is NaN (as D0470). A profile that levels off below the cutoff (the same signed root, to 1e-9 of the cutoff, at a point and at twice its distance from the estimate) gives an infinite limit (1.47.0, W3): separated poisson data far out (NaN before: -4.7e14 with z -2.14 at the cutoff -1.96, a jump where the fits left the double range) and an inverse Gaussian with the log link whose group coefficient's profile stays at 1.774 < 1.96 as the group's mean grows (fuzz135-models case 1875: 1178 standard errors out before; R's limit NA; experiments/w147/w3/33-confint-glm.R). For an exact fit with an estimated dispersion (residuals of rounding size, a dispersion of 1e-31) the deviance cannot resolve the profile; rStats.js gives the Wald limits, which the profile's tend to as the interval shrinks. R's confint gives the ends of its grid or of its spline there, or fails. experiments/w147/w1num2/log.md (item 7), experiments/w147/w1num2/c7-profile.mts.",
+        "ja": "- **プロファイルの根であることを確かめた `glmConfint` の限界** (`glmConfint`、1.47.0): すべての限界について、見つけた根でプロファイルを計算し直し、それが閾値に届くこと (1e-4 まで) を確かめます。R との照合の試験では、計算したプロファイルが閾値を飛び越えただけの所を 30 個の限界として返していました。分離した、または飽和した二項のデータ (と準分離したロジットの当てはめ) では、尤度比の統計量は当てはめが倍精度の範囲を出るまで 0 のままで、限界はその点でした (exp(-eta) がアンダーフローする 745.14、または 2e13 まで)。rStats.js はそこで無限大の限界を返すようになりました。制約した当てはめが別の出発点から別の極大に達して、計算したプロファイルが閾値を飛び越える所 (cauchit の当てはめ、log リンクの逆ガウス) では NaN です (D0470 と同じ)。閾値より下で平らになるプロファイル (推定値からある距離とその 2 倍の距離で符号つきの根が閾値の 1e-9 まで同じ) では限界は無限大です (1.47.0、W3)。遠くの分離した poisson のデータ (以前は NaN: 閾値 -1.96 で z -2.14 の -4.7e14、当てはめが倍精度の範囲を出た所の飛び) と、群の平均が大きくなるにつれ群の係数のプロファイルが 1.774 < 1.96 にとどまる log リンクの逆ガウス (fuzz135-models の case 1875: 以前は 1178 標準誤差の所。R の限界は NA。experiments/w147/w3/33-confint-glm.R) がその例です。分散を推定する完全な当てはめ (残差が丸めの大きさ、分散 1e-31) では逸脱度がプロファイルを分解できないので、区間が縮むときプロファイルの限界が近づく Wald の限界を返します。R の confint はそこで格子かスプラインの端を返すか、失敗します。experiments/w147/w1num2/log.md (項目 7)、experiments/w147/w1num2/c7-profile.mts。"
       },
       "functions": [
         "glmConfint"
@@ -10133,7 +10133,8 @@
       "evidence": [
         "test/glmConfint.test.ts",
         "test/fuzz135-models.test.ts",
-        "test/degenerate134-models.test.ts"
+        "test/degenerate134-models.test.ts",
+        "experiments/w147/w3/33-confint-glm.txt"
       ],
       "followUp": [],
       "review": {
@@ -10159,6 +10160,57 @@
           "topic:validation"
         ]
       }
+    },
+    {
+      "id": "D1534",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **confint of a glm whose profile reaches the cutoff far from the estimate** (`glmConfint`; 1.47.0): R's profile takes at most `maxsteps` (10) steps of `del` = zmax/5 standard errors from the estimate (?profile.glm), so a limit beyond about 2 zmax standard errors is NA: a cauchit fit of five binomial counts at level 0.99 (its upper limits 18.3, 17.7 and 16.7 standard errors out; R's profile ends at z 1.69 to 1.74) and a logit fit of x1 near 1e−8 and its square (6.6 standard errors; R's profile ends at z 1.55). R's profile with maxsteps = 200 gives rStats.js's limits (z 18.347, 17.720, 16.675 and 6.598). rStats.js's search doubles the distance up to 2^30 standard errors. experiments/w147/w3/33-confint-glm.R (fuzz135-models cases 1868, 1893).",
+        "ja": "- **推定値から遠くで閾値に届くプロファイルでの glm の confint** (`glmConfint`; 1.47.0): R のプロファイルは推定値から最大 `maxsteps` (10) 歩、1 歩 `del` = zmax/5 標準誤差しか進まない (?profile.glm) ため、約 2 zmax 標準誤差より遠い限界は NA になります。水準 0.99 での 5 つの二項の度数の cauchit の当てはめ (上限は 18.3・17.7・16.7 標準誤差先。R のプロファイルは z 1.69〜1.74 で終わる) と、1e−8 付近の x1 とその 2 乗のロジットの当てはめ (6.6 標準誤差。R のプロファイルは z 1.55 で終わる) がその例です。maxsteps = 200 の R のプロファイルは rStats.js の限界を返します (z 18.347・17.720・16.675 と 6.598)。rStats.js の探索は距離を 2^30 標準誤差まで倍にしていきます。experiments/w147/w3/33-confint-glm.R (fuzz135-models の case 1868・1893)。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/33-confint-glm.txt",
+        "test/fuzz135-models.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:intervals",
+        "topic:large"
+      ]
     },
     {
       "id": "D0515",

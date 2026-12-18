@@ -476,3 +476,24 @@ From da53e8f5b.
   2.140822561342536 (baseline B): netmeta closes the study on its alphabetically first treatment; Q and Q.het do not
   change. rStats.js keeps Q.inc = Q - Q.het (names-free, adds up): D1533 (design-choice), comment in netmeta.ts; the
   KNOWN checks that rStats.js's Q.inc with the study closed on the first treatment is R's.
+
+## models-1: confint of a glm where R's limit is NA
+
+- With the KNOWN off: 1868 (cauchit, five binomial counts, level 0.99: rStats.js's upper limits 18.3, 17.7, 16.7
+  standard errors out), 1893 (logit, x1 near 1e-8 and its square: 6.6) and 1875 (inverse Gaussian, log link, y near
+  1e8: 1178 standard errors, and the other limits 2e-3 to 3e-2 off).
+- 33-confint-glm.R: R's default profile ends at z 1.69 to 1.74 (1868) and 1.55 (1893), short of the cutoff, after
+  maxsteps 10 steps of del = zmax / 5 (?profile.glm); profile(maxsteps = 200) gives rStats.js's z to 1e-4 (18.347,
+  17.720, 16.675; 6.598; x1 times 1e8 the same). D1534 (r-fails); the KNOWN checks that every NA limit lies beyond
+  2 zmax standard errors.
+- 1875: R on y / 1e8 gives rStats.js's other limits (to the 5e-4 of R's spline, D0514; the original's are D1012's
+  tiny units) and NA for gb's upper limit with maxsteps 200 too. c45-ig-profile.mts (rStats.js's profile of gb on
+  y / 1e8): z 1.22, 1.68, 1.769, 1.7743 at 2, 5, 10, 20 standard errors, 1.774289 at 50, then 4.18 from 100 on, where
+  the group's mean (e^80 and more) overflows the fits; the doubling took that jump and its root check passed. The
+  profile levels off below 1.96 (the group's deviance tends to sum 1/y), so the limit is infinite. Fixed (a): a
+  profile with the same signed root (to 1e-9 of the cutoff) at a point and at twice its distance, from 4 standard
+  errors out, gives an infinite limit (not for exact fits, whose Wald path stays: degenerate134's gauss_perfect).
+  glmConfint.test's separated poisson data now give -Inf and Inf where NaN was expected (a jump at -4.7e14): the
+  zeros fitted ever closer, the profile level at 0, so infinite as D1500's flat profiles; the test changed. D1500's
+  text extended; 1875 falls under its KNOWN now.
+- Tests: glmConfint.test (the inverse Gaussian profile, the poisson case); the 16 glmConfint test files pass.
