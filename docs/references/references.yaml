@@ -3810,7 +3810,7 @@ references:
     year: 1977
     title: "Computer Methods for Mathematical Computations"
     publisher: "Prentice-Hall"
-    isbn: "0-13-165332-6"
+    isbn: "978-0-13-165332-0"
     links:
       National bibliography: "https://obnb.uk/p11296577-computer-methods-for-mathematical-computations"
       Netlib bibliography: "https://netlib.sandia.gov/bibnet/authors/m/moler-cleve-b.html"
@@ -6263,48 +6263,6 @@ references:
     note_ja: |
       <p>異なる刻み幅の数値近似を外挿して誤差次数を高める Richardson extrapolation の原著。src/numerics/deriv.ts の Richardson 型数値微分の根拠。</p>
 
-  forsythe_malcolm_moler1977_book:
-    type: book
-    authors: [Forsythe GE, Malcolm MA, Moler CB]
-    year: 1977
-    title: "Computer Methods for Mathematical Computations"
-    publisher: "Prentice-Hall"
-    isbn: "978-0-13-165332-0"
-    links:
-      Netlib bibliography: "https://netlib.sandia.gov/bibnet/authors/f/forsythe-george-elmer.html"
-    note_ja: |
-      <p>三次スプライン補間 fmm の境界条件と数値計算を記述する教科書。src/numerics/interp.ts の method=fmm の根拠。</p>
-
-  hyman1983:
-    type: article
-    authors: [Hyman JM]
-    year: 1983
-    title: "Accurate Monotonicity Preserving Cubic Interpolation"
-    journal: "SIAM Journal on Scientific and Statistical Computing"
-    volume: 4
-    issue: 4
-    pages: "645-654"
-    doi: "10.1137/0904045"
-    links:
-      DOI: "https://doi.org/10.1137/0904045"
-    note_ja: |
-      <p>データの局所単調性を保つ cubic Hermite 補間の傾き制限法の原著。src/numerics/interp.ts の method=hyman の根拠。</p>
-
-  fritsch_carlson1980:
-    type: article
-    authors: [Fritsch FN, Carlson RE]
-    year: 1980
-    title: "Monotone Piecewise Cubic Interpolation"
-    journal: "SIAM Journal on Numerical Analysis"
-    volume: 17
-    issue: 2
-    pages: "238-246"
-    doi: "10.1137/0717021"
-    links:
-      DOI: "https://doi.org/10.1137/0717021"
-    note_ja: |
-      <p>単調データに対して単調性を保つ区分三次 Hermite 補間の原著。src/numerics/interp.ts の method=monoH.FC と splinefunH の根拠。</p>
-
   jenkins_traub1970:
     type: article
     authors: [Jenkins MA, Traub JF]
@@ -6873,17 +6831,6 @@ references:
     note_ja: |
       <p>独立二群の比率差に対する複数の信頼区間法を比較し、Wilson score interval を組み合わせる方法を提案した論文。src/htest/propTest.ts の比率差 CI の根拠。</p>
 
-  levene1960:
-    type: chapter
-    authors: [Levene H]
-    year: 1960
-    title: "Robust Tests for Equality of Variances"
-    booktitle: "Contributions to Probability and Statistics: Essays in Honor of Harold Hotelling"
-    publisher: "Stanford University Press"
-    pages: "278-292"
-    note_ja: |
-      <p>各群の中心からの絶対偏差に対する一元配置分散分析で等分散性を検定する Levene 法の原著。src/htest/varTest.ts の Levene test の根拠。</p>
-
   brown_forsythe1974:
     type: article
     authors: [Brown MB, Forsythe AB]
@@ -6913,21 +6860,6 @@ references:
       DOI: "https://doi.org/10.1080/01621459.1976.10481517"
     note_ja: |
       <p>順位に基づく分布自由な尺度・分散比較検定の原著。src/htest/varTest.ts の Fligner–Killeen 検定の根拠。</p>
-
-  bartlett1937:
-    type: article
-    authors: [Bartlett MS]
-    year: 1937
-    title: "Properties of Sufficiency and Statistical Tests"
-    journal: "Proceedings of the Royal Society of London. Series A"
-    volume: 160
-    issue: 901
-    pages: "268-282"
-    doi: "10.1098/rspa.1937.0109"
-    links:
-      DOI: "https://doi.org/10.1098/rspa.1937.0109"
-    note_ja: |
-      <p>複数正規母集団の分散均一性に対する Bartlett 検定の原著。src/htest/varTest.ts の Bartlett test の根拠。</p>
 
   ansari_bradley1960:
     type: article
@@ -6988,21 +6920,6 @@ references:
       DOI: "https://doi.org/10.1080/01621459.1979.10481646"
     note_ja: |
       <p>ブロック効果を加法的と仮定して順位に重み付けする Quade 完全ブロック検定の原著。src/htest/rankTests.ts の Quade test の根拠。</p>
-
-  jonckheere1954:
-    type: article
-    authors: [Jonckheere AR]
-    year: 1954
-    title: "A Distribution-Free k-Sample Test Against Ordered Alternatives"
-    journal: "Biometrika"
-    volume: 41
-    issue: 1-2
-    pages: "133-145"
-    doi: "10.1093/biomet/41.1-2.133"
-    links:
-      DOI: "https://doi.org/10.1093/biomet/41.1-2.133"
-    note_ja: |
-      <p>複数独立群の順序対立仮説に対する Jonckheere–Terpstra 順位検定の原著。src/htest/trendTests.ts の Jonckheere–Terpstra test の根拠。</p>
 
   tamhane1979:
     type: article
@@ -7132,21 +7049,6 @@ references:
     note_ja: |
       <p>経験分布関数と理論分布の二乗距離に基づく Cramér–von Mises 適合度検定の原著。src/htest/normalityTests.ts の CvM test の根拠。</p>
 
-  yates1934:
-    type: article
-    authors: [Yates F]
-    year: 1934
-    title: "Contingency Tables Involving Small Numbers and the χ² Test"
-    journal: "Supplement to the Journal of the Royal Statistical Society"
-    volume: 1
-    issue: 2
-    pages: "217-235"
-    doi: "10.2307/2983604"
-    links:
-      DOI: "https://doi.org/10.2307/2983604"
-    note_ja: |
-      <p>小標本の 2×2 分割表に対する連続性補正付き χ² 検定を扱う論文。src/htest/tableTests.ts の Yates correction の根拠。</p>
-
   fisher1922:
     type: article
     authors: [Fisher RA]
@@ -7177,21 +7079,6 @@ references:
     note_ja: |
       <p>複合仮説に対する尤度比統計量の漸近 χ² 分布を導く Wilks の定理の原著。src/htest/tableTests.ts の likelihood-ratio G test の根拠。</p>
 
-  boschloo1970:
-    type: article
-    authors: [Boschloo RD]
-    year: 1970
-    title: "Raised Conditional Level of Significance for the 2 × 2-Table When Testing the Equality of Two Probabilities"
-    journal: "Statistica Neerlandica"
-    volume: 24
-    issue: 1
-    pages: "1-9"
-    doi: "10.1111/j.1467-9574.1970.tb00104.x"
-    links:
-      DOI: "https://doi.org/10.1111/j.1467-9574.1970.tb00104.x"
-    note_ja: |
-      <p>Fisher の条件付き検定を無条件検定に変換して検出力を改善する Boschloo exact test の原著。src/htest/twoByTwo.ts の Boschloo test の根拠。</p>
-
   barnard1947:
     type: article
     authors: [Barnard GA]
@@ -7206,21 +7093,6 @@ references:
       DOI: "https://doi.org/10.1093/biomet/34.1-2.123"
     note_ja: |
       <p>二つの独立二項標本の確率を nuisance parameter 上で最大化する Barnard 無条件 exact test の原著。src/htest/twoByTwo.ts の Barnard test の根拠。</p>
-
-  armitage1955:
-    type: article
-    authors: [Armitage P]
-    year: 1955
-    title: "Tests for Linear Trends in Proportions and Frequencies"
-    journal: "Biometrics"
-    volume: 11
-    issue: 3
-    pages: "375-386"
-    doi: "10.2307/3001775"
-    links:
-      DOI: "https://doi.org/10.2307/3001775"
-    note_ja: |
-      <p>順序群における比率の線形傾向を検定する Cochran–Armitage trend test の原著。src/htest/trendTests.ts の prop.trend.test 系の根拠。</p>
 
   shirley1977:
     type: article
