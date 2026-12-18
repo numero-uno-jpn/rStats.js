@@ -32,3 +32,10 @@
 - 一覧に含まれる `moodTest`、`pageTest`、`quadeTest`、`polychor`、`powerCT`、`powerEpi`、`numDEpi`、`ssizeCT`、`ssizeEpi`、`powerRocTest`、`propTrendTest`、`rocTest`、`roc`、`step`/`stepAIC`、`survfitCoxph`、`survreg`、`varTest`、`vcovCL`/`vcovHC` などは、宣言直前に適切な overload 別 TSDoc が既にあることを確認し、重複追加しなかった。
 - 変更は TSDoc コメントのみ。型・実装・実行文は変更していない。試験は依頼者側で実行するため未実行。次はこの区切りの check-2 を待ち、生成された日本語 API の未訳項目を処理してから models に進む。
 - クリーンルーム確認: rStats.js リポジトリの TypeScript、TSDoc、仕様一覧、翻訳指示・用語集のみを参照した。R、R パッケージ、GPL ソースは閲覧・想起・引用していない。ウェブ検索も行っていない。
+## check-2 対応: 日本語 API の翻訳
+
+- 対象 check: `ec83ec31c`。依頼者の報告では型検査・試験はすべて成功。仕様検査のログも 925/925 関数の検証と制約式 4518 件の構文検証が成功。
+- 翻訳: 未訳 8 件を訳し、stale 4 件を訳し直して `stale` を削除した。変更ファイルは `agreement-reliability-and-factor-analysis.json`、`hypothesis-tests.json`、`linear-models-and-anova.json`、`multiple-comparisons.json`、`survival-analysis.json`。
+- 自己チェック: 各対象の英語原文・hash・キー順を保持し、対象エントリの `⟦codeN⟧`・`{@link ...}`・インラインコードを一致させた。訳語は既存の用語集に従い、新規用語・(要確認) はなし。
+- 続く分野: 一覧の `regression` と `mixed` は、指示書の「models」に相当するモデル系としてまとめて対応する。
+- クリーンルーム確認: リポジトリ内の TypeScript、TSDoc、仕様一覧、翻訳指示・用語集のみを参照した。R、R パッケージ、GPL ソースは閲覧・想起・引用していない。ウェブ検索も行っていない。
