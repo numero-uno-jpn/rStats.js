@@ -391,3 +391,8 @@ Definitions separate test power calculations from the underlying tests and disti
 3. Audit the existing 162 entries for translation consistency and semantic concerns, including the spectral-phase issue.
 4. Run `validate.mjs` in a real repository checkout and record its output; it has not yet been executed.
 5. Keep this branch documentation-only; runtime and API translation corrections require separate authorization.
+
+
+## Validator source-kind correction
+
+During a schema review, noticed that the 19 English-identity fallback label entries use the explicit source discriminator `FormatLocale.labels (English identity fallback)`, not the shorter `FormatLocale.labels` string. Updated `validate.mjs` to recognize the exact discriminator and validate those keys against the non-English `labels` maps while confirming the key is absent from English `labels`. Updated the procedure to record the exact discriminator. This was a validator defect found by static review; the glossary data itself was already manually source-checked with the correct map selection.
