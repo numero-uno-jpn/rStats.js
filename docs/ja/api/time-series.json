@@ -2392,7 +2392,7 @@
   "acf2Ar#@param acf": {
     "hash": "8259ced2ac83",
     "en": "Autocorrelation or autocovariance sequence, starting with lag 0.",
-    "ja": ""
+    "ja": "ラグ 0 から始まる自己相関または自己共分散の系列です。"
   },
   "acf2Ar#@throws": {
     "hash": "c9a1037ba1e6",
@@ -2502,7 +2502,7 @@
   "arimaorder#@param fit": {
     "hash": "57af1da219c6",
     "en": "ARIMA model fit whose orders are to be returned.",
-    "ja": ""
+    "ja": "次数を取得する ARIMA モデルの当てはめ結果です。"
   },
   "arimaorder#summary": {
     "hash": "a3f5d7c90575",
@@ -2592,7 +2592,7 @@
   "bandwidthKernel#@param k": {
     "hash": "8dbd9dc6db9c",
     "en": "Smoothing kernel whose bandwidth is calculated.",
-    "ja": ""
+    "ja": "帯域幅を計算する平滑化カーネルです。"
   },
   "bandwidthKernel#summary": {
     "hash": "fa78bfabc793",
@@ -2757,17 +2757,17 @@
   "convolve#@param options": {
     "hash": "a26720685fdc",
     "en": "Correlation or convolution mode and output type.",
-    "ja": ""
+    "ja": "相関または畳み込みのモードと出力型を指定します。"
   },
   "convolve#@param x": {
     "hash": "4d6267702e52",
     "en": "First input sequence.",
-    "ja": ""
+    "ja": "1 つ目の入力系列です。"
   },
   "convolve#@param y": {
     "hash": "5fb4d2291107",
     "en": "Second input sequence.",
-    "ja": ""
+    "ja": "2 つ目の入力系列です。"
   },
   "convolve#@throws": {
     "hash": "3cb47171111f",
@@ -2902,7 +2902,7 @@
   "dfKernel#@param k": {
     "hash": "55df327e1487",
     "en": "Smoothing kernel whose equivalent degrees of freedom are calculated.",
-    "ja": ""
+    "ja": "等価自由度を計算する平滑化カーネルです。"
   },
   "dfKernel#summary": {
     "hash": "a0e1863d46bd",
@@ -3012,12 +3012,12 @@
   "fft#@param options": {
     "hash": "2b66d6437afb",
     "en": "Whether to compute the unnormalised inverse transform.",
-    "ja": ""
+    "ja": "正規化しない逆変換を計算するかどうかを指定します。"
   },
   "fft#@param z": {
     "hash": "b8a7e8ae3752",
     "en": "Real-valued input vector or complex vector to transform.",
-    "ja": ""
+    "ja": "変換する実数ベクトルまたは複素数ベクトルです。"
   },
   "fft#summary": {
     "hash": "bd5c3ecbac1e",
@@ -3332,17 +3332,17 @@
   "kernapply(0)#@param k": {
     "hash": "24028d84614e",
     "en": "Smoothing kernel applied to the series, or the second kernel to convolve.",
-    "ja": ""
+    "ja": "系列に適用する平滑化カーネル、または畳み込みに使う 2 つ目のカーネルです。"
   },
   "kernapply(0)#@param options": {
     "hash": "5757699b6384",
     "en": "Whether to wrap the series around its ends when smoothing.",
-    "ja": ""
+    "ja": "平滑化の際に系列の両端をつなげて扱うかどうかを指定します。"
   },
   "kernapply(0)#@param x": {
     "hash": "e996799e4e2f",
     "en": "Numeric series, matrix-like columns, or a kernel to combine with `k`.",
-    "ja": ""
+    "ja": "数値系列、行列状の列、または `k` と組み合わせるカーネルです。"
   },
   "kernapply(0)#@throws": {
     "hash": "5181d4df8141",
@@ -3362,17 +3362,17 @@
   "kernapply(1)#@param k": {
     "hash": "24028d84614e",
     "en": "Smoothing kernel applied to the series, or the second kernel to convolve.",
-    "ja": ""
+    "ja": "系列に適用する平滑化カーネル、または畳み込みに使う 2 つ目のカーネルです。"
   },
   "kernapply(1)#@param options": {
     "hash": "5757699b6384",
     "en": "Whether to wrap the series around its ends when smoothing.",
-    "ja": ""
+    "ja": "平滑化の際に系列の両端をつなげて扱うかどうかを指定します。"
   },
   "kernapply(1)#@param x": {
     "hash": "e996799e4e2f",
     "en": "Numeric series, matrix-like columns, or a kernel to combine with `k`.",
-    "ja": ""
+    "ja": "数値系列、行列状の列、または `k` と組み合わせるカーネルです。"
   },
   "kernapply(1)#@throws": {
     "hash": "5181d4df8141",
@@ -3392,12 +3392,12 @@
   "kernapply(2)#@param k": {
     "hash": "24028d84614e",
     "en": "Smoothing kernel applied to the series, or the second kernel to convolve.",
-    "ja": ""
+    "ja": "系列に適用する平滑化カーネル、または畳み込みに使う 2 つ目のカーネルです。"
   },
   "kernapply(2)#@param x": {
     "hash": "e996799e4e2f",
     "en": "Numeric series, matrix-like columns, or a kernel to combine with `k`.",
-    "ja": ""
+    "ja": "数値系列、行列状の列、または `k` と組み合わせるカーネルです。"
   },
   "kernapply(2)#@throws": {
     "hash": "5181d4df8141",
@@ -3417,12 +3417,12 @@
   "kernel#@param coef": {
     "hash": "affabc2239c1",
     "en": "Kernel name or its coefficient sequence.",
-    "ja": ""
+    "ja": "カーネル名または係数の系列です。"
   },
   "kernel#@param options": {
     "hash": "f06aea8d1d02",
     "en": "Kernel construction settings, including the half-width or order where required.",
-    "ja": ""
+    "ja": "必要に応じて半幅や次数を含む、カーネルの構築設定です。"
   },
   "kernel#@throws": {
     "hash": "42db5228f184",
@@ -3442,7 +3442,7 @@
   "kernelCoefficients#@param k": {
     "hash": "f4bc7a05faa9",
     "en": "Smoothing kernel whose coefficients are returned.",
-    "ja": ""
+    "ja": "係数を取得する平滑化カーネルです。"
   },
   "kernelCoefficients#summary": {
     "hash": "e07a3fe75625",
@@ -3457,12 +3457,12 @@
   "kernelValue#@param i": {
     "hash": "15f14338ac6f",
     "en": "Integer index of the coefficient, truncated toward zero.",
-    "ja": ""
+    "ja": "係数の整数インデックスです。小数は 0 に向かって切り捨てられます。"
   },
   "kernelValue#@param k": {
     "hash": "ee92d34885ff",
     "en": "Smoothing kernel whose coefficient is requested.",
-    "ja": ""
+    "ja": "係数を取得する平滑化カーネルです。"
   },
   "kernelValue#summary": {
     "hash": "08f36fb6e96b",
@@ -3632,12 +3632,12 @@
   "mvfft#@param columns": {
     "hash": "0ae3d918e1e5",
     "en": "Input vectors, one per column, to transform.",
-    "ja": ""
+    "ja": "変換する入力ベクトルです。列ごとに 1 つ指定します。"
   },
   "mvfft#@param options": {
     "hash": "2b66d6437afb",
     "en": "Whether to compute the unnormalised inverse transform.",
-    "ja": ""
+    "ja": "正規化しない逆変換を計算するかどうかを指定します。"
   },
   "mvfft#@throws": {
     "hash": "1348e80a8b42",
@@ -3702,12 +3702,12 @@
   "nextn#@param factors": {
     "hash": "018b1e0c3355",
     "en": "Allowed integer factors (each at least 2) of the resulting length.",
-    "ja": ""
+    "ja": "結果の長さを構成できる、許可された整数の因数です (それぞれ 2 以上)。"
   },
   "nextn#@param n": {
     "hash": "9bf2bbcc1940",
     "en": "Non-negative integer whose next admissible transform length is requested.",
-    "ja": ""
+    "ja": "次に使える変換長を求める、0 以上の整数です。"
   },
   "nextn#@throws": {
     "hash": "98759ca5b300",
