@@ -797,7 +797,7 @@ The glossary now contains **219 concepts** (67 labels + 152 terms) and **41 sour
 - Working branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`.
 - Starting branch tip for this increment: `4df73b4932258562984413c719ea3f82400344bb`.
 - At that comparison, the work branch was 148 commits ahead and 3 behind the base branch (merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`). No merge/rebase was performed.
-- Glossary: 219 concepts (67 labels + 152 terms), 41 source variants attached to 23 concepts.
+- Glossary: 219 concepts (67 labels + 152 terms), 41 source variants attached to 28 concepts.
 - `FormatLocale.terms`: 241 keys; 193 covered (152 primary + 41 variants); 48 remain unselected.
 - Source/placeholder audit: 260 phrases checked across eight languages; 0 mismatches; 219 unique IDs; no duplicate selected keys; no missing definitions or contexts.
 - Japanese API translation inventory: 27 files and 12,201 records; no missing English/Japanese values; one documented protected-token formatting exception.
@@ -811,3 +811,8 @@ Next:
 3. Continue cross-locale semantic review of the flagged concepts.
 4. Run `node experiments/translation-glossary/validate.mjs` only when a repository checkout is available, and record the actual output.
 5. Refresh this handoff's verified content checkpoint and the work log after each substantial batch.
+
+
+### Restart-count correction
+
+A structural recount of `docs/translation-glossary.json` found that the 41 source variants are attached to **28** concept entries, not 23 as stated in the immediately preceding restart note. The concept count, variant count, selected-key count, and remaining-key count are unchanged. The current summary and handoff have been corrected to use the JSON-derived host count.
