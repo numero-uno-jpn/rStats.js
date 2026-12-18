@@ -81,15 +81,15 @@ The current translations in all seven locales read literally as a “difference 
 
 | Locale | Current value | Candidate direction |
 |---|---|---|
-| ja | (疑似) 中央値の差 | 差の中央値 (or a context-appropriate Hodges-Lehmann estimate label) |
-| fr | différence de (pseudo-)médianes | médiane des différences / estimateur de Hodges-Lehmann |
-| de | Differenz der (Pseudo-)Mediane | Median der Differenzen / Hodges-Lehmann-Schätzer |
-| es | diferencia de pseudomedianas | mediana de las diferencias / estimador de Hodges-Lehmann |
-| zhHans | (伪)中位数差异 | 差值的中位数 / Hodges-Lehmann 估计量 |
-| ko | (의사)중앙값의 차이 | 차이값의 중앙값 / Hodges-Lehmann 추정량 |
-| ptBR | diferença de (pseudo)medianas | mediana das diferenças / estimador de Hodges-Lehmann |
+| ja | (疑似) 中央値の差 | ホッジス–レーマン推定量 (or 差の中央値 with explicit context) |
+| fr | différence de (pseudo-)médianes | estimateur de Hodges-Lehmann |
+| de | Differenz der (Pseudo-)Mediane | Hodges-Lehmann-Schätzer |
+| es | diferencia de pseudomedianas | estimador de Hodges-Lehmann |
+| zhHans | (伪)中位数差异 | Hodges-Lehmann 估计量 |
+| ko | (의사)중앙값의 차이 | Hodges-Lehmann 추정량 |
+| ptBR | diferença de (pseudo)medianas | estimador de Hodges-Lehmann |
 
-The candidate wording must preserve the one-sample pseudomedian case as well as the two-sample median-of-pairwise-differences case. A short label may need a fuller explanatory phrase in the surrounding result context. Do not replace these values until each locale has been reviewed directly by a statistical-language specialist.
+The preferred candidate is the established local-language name for the Hodges-Lehmann location estimate. Where that term is not established, an explanatory “median of pairwise differences” phrase can be used for the two-sample case, with the one-sample pseudomedian explained in the surrounding result context. Do not replace these values until each locale has been reviewed directly by a statistical-language specialist.
 
 
 ### Spectral frequency coordinate — `spectralFrequency` (`FormatLocale.labels.freq`)
