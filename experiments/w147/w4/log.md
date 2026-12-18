@@ -223,3 +223,25 @@ The 502 items by function and where they go (the experiment, or an exemption wit
 4. The unresolved items W4-1 to W4-7 above (glmer's PIRLS with the inverse link through 0; joint tests and averaging
    of ordinal fits; jointTests with counterfactuals and with an offset argument; emtrends of a kept covariate;
    trimfill stopped by n.iter.max).
+
+## New warnings, errors and notes (for the catalogue, W10)
+
+- Warning, coxph (and survfitCoxph): "For numerical accuracy, tolerance should be < eps" (control.tolerChol >=
+  control.eps), as R's coxph.control.
+- Warning, survreg: "Rayleigh has a fixed scale, user specified value ignored" (a scale > 0 with dist "rayleigh").
+- Error, contrast and pairs: `contrast: simple = "each" is not supported (give the variables)` (also "all");
+  `contrast: '<name>' in 'simple' is not a variable of the grid`.
+- Error, emtrends: `emtrends: the trends of the ordinal mode "<mode>"[ of a fit with a scale model] are not
+  supported (those of latent and linear.predictor without a scale model are)`.
+- Notes of the summaries (emmSummary and the others): "Results are averaged over the levels of: <k> nuisance
+  factors[, ...]" (in place of the nuisance factors' names); "Degrees-of-freedom method: user-specified" (a df given);
+  emmTest(joint): "e: df1 reduced due to non-estimability" with the note "e" (in place of "nonEst: not estimable").
+- Gone: emmTest(joint)'s note "nonEst" and its message "nonEst: not estimable".
+
+## Counts (2026-12-18)
+
+- todo.json at 40ca9219b: functions 1, options 236, values 265. Now: 0, 0, 0 (pairs and triples rewritten, not in
+  scope). Exempt (briefs/check-1.35.1/exempt.json, with their reasons): 4 options, chisqTest nMinus1 and survreg
+  confLevel (rStats.js's own), glmRstandard dispersion (R's rstandard.glm has none), survfitCoxph confLevel (no effect
+  on the curves, R has none).
+- Six experiments in the new area gaps: 4450 cases (htest 668, models 713, mixed 189, surv 401, meta 559, emm 1920).
