@@ -343,3 +343,12 @@ The same meta-analysis label inventory includes both `H` and `H2`, but they are 
 - `src/models/metaAnalysis.ts` defines `RmaResult.H2` as H²: QE / df for equal-effects/fixed-effects fits, or (tau² + ṽ) / ṽ for random-effects fits, where df = k − p. The implementation reports 1 when df is zero and does not truncate H² below 1.
 
 Added separate `H` and `H2` concepts with the exact locale symbols. Their definitions emphasize the result producer and prevent assuming that H² is always obtained by squaring the displayed H value from a different API.
+
+
+## Linear-model R-squared: centered versus uncentered definition
+
+The glossary previously identified `rSquared` only as the coefficient of determination. The implementation in `src/models/lm.ts` makes the exact convention explicit.
+
+For `LmResult`, R² is model sum of squares divided by model sum of squares plus residual sum of squares. With an intercept, the model sum of squares is the weighted (or unweighted) sum of squared deviations of fitted values from their weighted (or ordinary) mean. Without an intercept, the implementation uses the uncentered sum of squared fitted values. The fit excludes zero-weight rows and applies observation weights when supplied. The glossary now records these distinctions and cautions against assuming that every model family uses the same R² definition.
+
+No locale translations or runtime source changed.
