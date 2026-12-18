@@ -149,7 +149,7 @@ The `FormatLocale.labels` dictionaries have a different key structure from `term
 
 The glossary currently contains 19 selected concepts from translation-only `labels` keys. For these:
 - English display text is the exact property key (identity fallback), not a fabricated English translation.
-- Store `source.key: "FormatLocale.labels"`, `source.translationKey`, and all seven `source.translationPaths`.
+- Store `source.key: "FormatLocale.labels (English identity fallback)"`, `source.translationKey`, and all seven `source.translationPaths`.
 - Definitions must come from API result-property descriptions and formatter context, not the generic property key alone.
 - Preserve exact current locale values while recording semantic concerns in notes. Example: `phase` is used for spectral phase in `SpecResult.phase`, but the Japanese locale value is 「段階」; 「位相」 is a candidate, not an authorized runtime change.
 - Other context-sensitive terms include `trend` (the locale says 「傾向」 while API prose often says 「トレンド」), `remainder` (locale 「残り」 vs API explanation as residual component), and `seasonal` (short label for seasonal component).
