@@ -5,20 +5,22 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-18、セッション 87 の終わり。次のセッションはここから)
+## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-18、セッション 88。次のセッションはここから)
 
 **計画 briefs/w147/completion-plan.ja.md (W0〜W10)**、見直しの表 briefs/w147/completion-triage.ja.md (推奨どおりに決定)、記録
 **experiments/w147-log.md** (時系列。決定もここ)。ユーザーの決定: 範囲は誤り・文書・訳 + 理由不明の差 (UNRESOLVED) + 照合の網羅の残り
 (todo.json のオプションと値) + spec の未記入の欄 + rstats-ui、決定済みの項目はすべて見直す (表のとおり)、小さな機能 (W8) と R への報告の
 仕上げ (W9) は入れ、大きな新分野 (nlme・boot・mgcv など) は入れない、**全部まとめて 1.47.0 と rstats-ui 0.3.0 を 1 回で公開**。
 
-**作業ブランチ dev/w-1.47** (手元だけ、worktree `.claude/worktrees/w147`、先端 8c304f2d)。取り込み済み: A・B・C (1.47.0 の本体)、W0 (警告の
+**作業ブランチ dev/w-1.47** (手元だけ、worktree `.claude/worktrees/w147`、先端は git log で)。取り込み済み: A・B・C (1.47.0 の本体)、W0 (警告の
 カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
 W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
 
-**動いているもの: なし** (セッション 87 の終わりに、W5 の道具のエージェントと ChatGPT c1 の分を dev/w-1.47 に取り込み済み。merge の後の全体の試験は
-まだ流していないので、**次のセッションの最初に全体の試験 (Node 24) を後ろで流す**)。rstats-ui のブランチ chatgpt/ui-147 (③ の小さな直し・zh の句読点・
-訳の見直し、試験は通過) は、まだ rstats-ui の main に取り込んでいない。
+**動いているもの (セッション 88、2026-12-18):** (1) **W4 のエージェント** (worktree w147num・dev/w147-num、土台 40ca9219b、記録
+experiments/w147/w4/log.md・changelog-lines.md。終わったら報告を読み、dev/w-1.47 に merge)。(2) **ChatGPT (1 会話) に W6** = rstats-ui の
+ブランチ chatgpt/ui-030 (9bdaa8c、chatgpt/ui-147 の上、指示書 experiments/ui-147/chatgpt-brief-030.ja.md、依頼文 experiments/w147/request-ui-030.ja.md)。
+SHA が来たら `zsh experiments/w147/tools/check-ui-branch.sh chatgpt/ui-030` (T1 の後は `--browser`)。ui-147 は ui-030 に含まれる。
+セッション 88 で済んだこと: merge の後の全体の試験 (Node 24) 通過、W5 の llm-fill (haiku、188 関数、$0.1346、40ca9219b)。
 **ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
 
 **残りの作業 (W ごと):**
@@ -30,9 +32,10 @@ W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差�
   D0616 (glm の式は今はある) の訂正、todo.json の $comment、ROADMAP の古い行。
 - W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
 - W4: todo.json の関数 1 (naResid)・オプション 236・値 265 を網羅の配列で R と照合 (未着手)。見直しの表の「網羅の配列に 1e±150 と多数の水準」もここ。
-- W5: 道具の分と説明の TSDoc は済み (記録の 2026-12-18 の最後の節)。**残り: llm-fill (claude-haiku-5.5、OpenRouter。使う前に費用を確認) で判断の欄** (制約 281・
-  表示の条件 56・エラーの条件 12 など)、llm-fill がまだ扱わない欄 (警告の when 3153・結果の欄の説明 112・警告の欄 86) は llm-fill に作業を足すか haiku か ChatGPT で。
-- W6 (rstats-ui): 警告の表示 (0.3.0)、既定値を渡さない規則の未確認 108 関数、言語のファイルの分け方 (ユーザーの判断)、ui-147 の取り込み。
+- W5: 道具の分・説明の TSDoc・llm-fill の判断の欄は済み (残りは zTest の y.sigmaY の conditional 1 件)。**残り: llm-fill がまだ扱わない欄**
+  (警告の when 3153・結果の欄の説明 112・警告の欄 86) は llm-fill に作業を足して haiku で (費用はまた確認) か ChatGPT で。
+- W6 (rstats-ui): ChatGPT ui-030 が作業中 (上)。言語のファイルはすでに言語ごと・分野ごとなので判断は不要。0.3.0 の公開のときに Claude が
+  版・依存 (^1.47.0)・メタデータ (1.47.0 から、説明のない 149 欄が埋まる) を作り直す。
 - W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、
   report の層の照合 (RB2)、RC4-1 (R の 17 桁の係数で厳しい照合)、D1418 (svyglm の負の二項)、D1493、「対応しない」35 件のうち入れる約 28 件 (表)。
 - W8: 決定で外した小さな機能 約 20 件 (表と計画。照合のイメージ rstats-oracle-amd64:4.6.2-w147 に statmod・sp・clubSandwich・logcondens を足した)。
