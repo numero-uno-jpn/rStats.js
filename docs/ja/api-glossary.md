@@ -1068,7 +1068,7 @@
 | fill value (scalar) | 埋め値 | 1.47.0。行列の初期値 |
 | study-level | 研究単位 | 1.47.0。研究ごとの効果推定値 |
 | person-time | 人時 | 1.47.0。発生率メタ分析。実際の API 説明で一貫して「人時」を使用 (`EscalcOptions.t1i`、`metainc`、`metarate`、`rmaMh` など)。人年・人月などの具体的な単位はそれぞれ区別する |
-| inactive component | 不活性成分 (要確認) | 1.47.0。ネットワークメタ分析の `discomb`。実際の API 説明 (`discomb#@param options`) では「不活性成分」。用語の専門的な意味は引き続き確認する |
+| inactive component | 不活性として扱う成分 (要確認) | 1.47.0。ネットワークメタ分析の `discomb`。`src/meta/netmeta.ts` の `DiscombOptions.inactive` は、成分を不活性として扱い、成分効果の推定から除外する治療ラベルです。成分自体が本質的に不活性という意味ではありません。 |
 | generalized Q statistic | 一般化 Q 統計量 | 1.47.0。メタ分析 |
 | Harbord/Peters test | Harbord/Peters 検定 | 1.47.0。人名は英字のまま |
 | design matrix | 計画行列 | 1.47.0。回帰モデルの説明変数行列 |
@@ -1078,7 +1078,7 @@
 | null proportion / null rate | 帰無比率 / 帰無率 | 1.47.0。比率・率の帰無仮説 |
 | funnel plot | ファンネルプロット | 1.47.0。出版バイアスの評価 |
 | arm (of a study) | 試験群 | 1.47.0。研究内の群。一般的な group の「群」と区別 |
-| inactive treatments | 使用されていない処理 (要確認) | 1.47.0。ネットワークメタ分析の `netcomb`。実際の API 説明 (`netcomb#@param options`) では「使用されていない処理」。treatment の訳語は分野により異なるため確認を続ける |
+| inactive treatments | 非活性の治療 (要確認) | 1.47.0。ネットワークメタ分析の `netcomb`。`inactive` は不活性として扱う成分を持つ治療ラベルを指します。現在の API 訳「使用されていない処理」は、計算上の処理と誤解されるおそれがあります。`treatment` は同じファイル内でも「治療」と「処理」が混在しているため、専門用語として確認を続ける |
 | fill (trim-and-fill) | 補填 | 1.47.0。trim-and-fill 法 |
 | prespecified | 事前規定された | 1.47.0。解析前に指定した値 |
 | Kaiser normalisation | Kaiser の正規化 | 1.47.0。因子分析 |
@@ -1094,7 +1094,7 @@
 | clearance | クリアランス | 1.47.0。薬物動態 |
 | absorption rate constant | 吸収速度定数 | 1.47.0。薬物動態 |
 | elimination rate constant | 消失速度定数 | 1.47.0。薬物動態 |
-| transition (width, midpoint) | 遷移 (幅・中点) (要確認) | 1.47.0。4 パラメータロジスティックモデル。実際の API 説明では `SSfpl` が「移行の幅」、`SSlogis` が「遷移の幅」と訳しており、表記が揺れている。関数間で統一するか確認する |
+| transition (width, midpoint) | 遷移 (幅・中点) (要確認) | 1.47.0。4 パラメータロジスティックモデル。`SSfpl#@param scal` と `SSlogis#@param scal` は同じ transition width を指します。API 訳は「移行の幅」と「遷移の幅」に揺れていますが、同じリポジトリの `StateSpaceModel.T` は「遷移行列」です。用語集では「遷移」に統一する候補とし、API 訳の修正は別途扱います。 |
 | class (in discriminant analysis) | クラス | 1.47.0。判別分析。群と区別 |
 | supplementary points | 補助点 | 1.47.0。対応分析 |
 | additive correction | 加法補正 | 1.47.0。多次元尺度構成法 |
@@ -1110,7 +1110,7 @@
 | Michaelis constant | ミカエリス定数 | 1.47.0。Michaelis-Menten モデル |
 | precision (parameter of beta regression) | 精度パラメータ | 1.47.0。ベータ回帰。分散と区別 |
 | working correlation | 作業相関 | 1.47.0。GEE |
-| wave (column / value) | ウェーブ列 (列)・時点 (値) (要確認) | 1.47.0。GEE の `geeglm` のデータ列は「ウェーブ列」 (`geeglm#@param data`)、クラスター内の観測順序や wave の値は「時点」 (`GeeOptions.waves`、`GeeResult.waves`)。列名と値を区別する |
+| wave (column / value) | ウェーブ列 (列)・時点 (値) (要確認) | 1.47.0。GEE の `geeglm` のデータ列は「ウェーブ列」 (`geeglm#@param data`)、クラスター内の観測順序や wave の値は「時点」 (`GeeOptions.waves`、`GeeResult.waves`)。ここでの「時点」は暦日時とは限らず、クラスター内の測定順序を表す値です。列名と値を区別します。 |
 | log-linear model | 対数線形モデル | 1.47.0。対数線形分析 |
 | negative log-likelihood | 負の対数尤度 | 1.47.0。最尤推定 |
 | fixed parameters (in mle) | 固定パラメータ | 1.47.0。最尤推定 |
@@ -1119,7 +1119,7 @@
 | latent response | 潜在応答変数 | 1.47.0。Tobit モデル |
 | innovations | イノベーション | 1.47.0。時系列モデルの innovation |
 | burn-in | バーンイン期間 | 1.47.0。初期値の影響を除く期間 |
-| matched set | マッチした組 (要確認) | 1.47.0。条件付きロジスティック回帰。実際の `clogit#summary` では「マッチした組」。専門分野での定着語は引き続き確認する |
+| matched set | マッチした組 (要確認) | 1.47.0。条件付きロジスティック回帰。実際の API 説明 (`survival-analysis.json` の `clogit#@param strata`、`clogit#summary`) では「マッチした集合」「マッチした組」を使用します。1:1 だけでなく 1:M や組あたり複数の症例も含むため、「組」が対だけを意味するように読まれないか確認します。 |
 | event indicator | イベント指示変数 | 1.47.0。生存時間解析 |
 | forecast horizon | 予測期間 | 1.47.0。時系列予測 |
 | diffuse initialization | 拡散初期化 | 1.47.0。状態空間モデル |
@@ -1128,7 +1128,7 @@
 | centered (moving average) | 中心化 (移動平均) | 1.47.0。移動平均の中心化 |
 | innovation (variance) | イノベーション (分散) | 1.47.0。時系列モデル |
 | runs test | 連検定 | 1.47.0。Wald-Wolfowitz の検定 |
-| training prefix | 訓練用の前半部分 (要確認) | 1.47.0。時系列交差検証。実際の `tsCV#@param forecastFun` では「訓練用の前半部分」。用語としての定着は引き続き確認する |
+| training prefix | 訓練データの先頭部分 (要確認) | 1.47.0。時系列交差検証。`tsCV#@param forecastFun` の training prefix は、予測起点までの時系列の先頭からの部分です。実装 (`src/timeseries/forecastUtils.ts`) は各起点で `y.slice(0, t + 1)` を渡します。「訓練用の前半部分」より「訓練データの先頭部分」が範囲を正確に表す候補です。 |
 | seasonal unit root | 季節単位根 | 1.47.0。時系列 |
 | unit root | 単位根 | 1.47.0。時系列 |
 | stationarity test | 定常性検定 | 1.47.0。時系列 |
