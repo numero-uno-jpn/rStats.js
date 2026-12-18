@@ -1825,3 +1825,12 @@ Followed the Mauchly review into `src/models/aovEz.ts`. For a within-subject ter
 The HF estimate is ((d + 1) p GG − 2) / [p(d − p GG)], with d the between-subject residual degrees of freedom. The p-value calculation caps HF epsilon at 1. If d − p GG is not positive, HF is undefined; requesting HF then falls back to GG and warns. GG can be defined for a nonzero singular error matrix, whereas Mauchly's W requires a nonsingular matrix. A zero/rounding-level error matrix yields no sphericity corrections. These are degrees-of-freedom corrections, not alternative tests of sphericity.
 
 Added the formulae, bounds/conditions, fallback, and distinction from Mauchly's test to SEMANTIC-DEFINITION-AUDIT.md. No locale values, runtime source, API translations, or tests changed. No new glossary concept was added because the GG/HF table headings are not currently selected source concepts; any promotion requires a separate source-key/inventory review.
+
+
+## 2026-12-19 — Clarified Satterthwaite degrees of freedom in linear mixed models
+
+Reviewed `src/models/lmerTest.ts` and `src/models/lmerAnova.ts`. `lmerSummary()` uses a separate Satterthwaite t test for each fixed-effect coefficient; `lmerAnova()` tests each fixed-effect term jointly with an F test and Satterthwaite denominator df. The denominator df are contrast-specific approximations, not generally the integer residual df.
+
+For a coefficient contrast with estimated variance v and gradient g with respect to the variance parameters, the implementation uses df = 2v²/(g′Ag), where A is the asymptotic covariance of the variance-parameter estimates (twice the generalized inverse of the deviance Hessian at the optimum). For joint tests it rotates the hypothesis through the eigenvectors of L V L′, tests the independent rotated contrasts, and combines their df; the numerator df is the rank of the hypothesis. The optional lme4 summary path omits df and p-values rather than supplying an alternative approximate df.
+
+Updated the df glossary context/note with this important interpretation warning and added the full implementation evidence to SEMANTIC-DEFINITION-AUDIT.md. No locale values, runtime source, API translations, or tests changed. Review status remains transcription-only.
