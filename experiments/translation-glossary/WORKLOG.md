@@ -1688,3 +1688,10 @@ Reviewed `src/htest/rocTest.ts` and `src/htest/rocVenkatraman.ts`.
 - Unpaired Venkatraman uses the area between misclassification-rate curves and permutes by jittering ranks and separately shuffling controls and cases across samples. Both are two-sided only and compare whole-curve shape, not AUC alone.
 
 Updated the five ROC method definitions/contexts/notes and recorded the implementation details in the semantic audit. No locale translations or runtime source changed.
+
+
+## 2026-12-19 — Specified the exact conditional Mantel–Haenszel procedure
+
+Reviewed `src/htest/mantelhaenTest.ts` and `src/htest/core/mantelhaen.ts`. For 2 × 2 × K tables, the exact test conditions on all margins; the sum of the (1, 1) cells has a distribution formed by convolving stratum-specific noncentral hypergeometrics with the common odds ratio as noncentrality. Under H0 the noncentrality is 1. One-sided p-values use conditional tails; the two-sided p-value uses probability ordering over the sum statistic. The estimate is the conditional MLE, and interval limits solve one-sided tail equations. Exact mode requires integer counts and is only applied to 2 × 2 × K tables.
+
+Refined the exact conditional and general Cochran–Mantel–Haenszel glossary entries and recorded the source distinction from the asymptotic/generalized procedures in the semantic audit. No locale values or runtime code changed.
