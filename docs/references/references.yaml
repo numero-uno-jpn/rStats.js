@@ -2910,3 +2910,109 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/9249923/"
     note_ja: |
       <p>二項正規 ROC モデルに基づく AUC・部分 AUC・固定 FPR での感度の標本サイズ設計を扱い、ROC パラメータの分散・共分散近似を導出した論文。rStats.js の Obuchowski 法の分散・共分散の研究記録が参照する一次資料。標本サイズ設計の式と観測データに対する区間推定を混同しないこと。</p>
+
+  ahrens_dieter1982_gamma:
+    type: article
+    authors: [Ahrens JH, Dieter U]
+    year: 1982
+    title: "Generating gamma variates by a modified rejection technique"
+    journal: "Communications of the ACM"
+    volume: 25
+    issue: 1
+    pages: "47-54"
+    links:
+      Search: "https://tugraz.elsevierpure.com/en/publications/generating-gamma-variates-by-a-modified-rejection-technique/"
+    note_ja: |
+      <p>ガンマ乱数生成の棄却法 GD の原著論文。rStats.js の shape ≥ 1 のガンマ乱数生成で出典として明記されている。</p>
+
+  dieter_ahrens1974:
+    type: article
+    authors: [Dieter U, Ahrens J]
+    year: 1974
+    title: "Computer methods for sampling from gamma, beta, Poisson and binomial distributions"
+    journal: "Computing"
+    volume: 12
+    issue: 3
+    pages: "223-246"
+    doi: "10.1007/BF02293108"
+    links:
+      DOI: "https://doi.org/10.1007/BF02293108"
+    note_ja: |
+      <p>ガンマ・ベータ・ポアソン・二項分布の乱数生成法を扱う論文。rStats.js の小さい shape に対するガンマ乱数生成 GS、および関連する分布乱数法の根拠。</p>
+
+  ahrens_dieter1982_poisson:
+    type: article
+    authors: [Ahrens JH, Dieter U]
+    year: 1982
+    title: "Computer generation of Poisson deviates from modified normal distributions"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 8
+    issue: 2
+    pages: "163-179"
+    note_ja: |
+      <p>修正正規分布を用いたポアソン乱数生成法 PD の原著論文。rStats.js のポアソン乱数生成で、平均の大きさに応じた棄却法・反転法の根拠として明記されている。</p>
+
+  kachitvichyanukul_schmeiser1988:
+    type: article
+    authors: [Kachitvichyanukul V, Schmeiser BW]
+    year: 1988
+    title: "Binomial random variate generation"
+    journal: "Communications of the ACM"
+    volume: 31
+    issue: 2
+    pages: "216-222"
+    note_ja: |
+      <p>二項乱数生成の BTPE 法を提案した論文。rStats.js の二項乱数生成で BTPE と小さい側の反転法の出典として明記されている。</p>
+
+  cheng1978:
+    type: article
+    authors: [Cheng RCH]
+    year: 1978
+    title: "Generating beta variates with nonintegral shape parameters"
+    journal: "Communications of the ACM"
+    volume: 21
+    issue: 4
+    pages: "317-322"
+    note_ja: |
+      <p>非整数の形状母数を持つベータ分布の乱数生成法 BB・BC の原著論文。rStats.js のベータ乱数生成の根拠として明記されている。</p>
+
+  kachitvichyanukul_schmeiser1985:
+    type: article
+    authors: [Kachitvichyanukul V, Schmeiser BW]
+    year: 1985
+    title: "Computer generation of hypergeometric random variates"
+    journal: "Journal of Statistical Computation and Simulation"
+    volume: 22
+    issue: 1
+    pages: "127-145"
+    note_ja: |
+      <p>超幾何乱数生成の HIN・H2PE 法を扱う論文。rStats.js の超幾何乱数生成の根拠として明記されている。</p>
+
+  matsumoto_nishimura1998:
+    type: article
+    authors: [Matsumoto M, Nishimura T]
+    year: 1998
+    title: "Mersenne Twister: A 623-dimensionally equidistributed uniform pseudorandom number generator"
+    journal: "ACM Transactions on Modeling and Computer Simulation"
+    volume: 8
+    issue: 1
+    pages: "3-30"
+    doi: "10.1145/272991.272995"
+    links:
+      DOI: "https://doi.org/10.1145/272991.272995"
+    note_ja: |
+      <p>MT19937 (Mersenne Twister) の原著論文。rStats.js の乱数生成器のアルゴリズム根拠として明記されている。</p>
+
+  golub_reinsch1970:
+    type: article
+    authors: [Golub GH, Reinsch C]
+    year: 1970
+    title: "Singular value decomposition and least squares solutions"
+    journal: "Numerische Mathematik"
+    volume: 14
+    pages: "403-420"
+    doi: "10.1007/BF02163327"
+    links:
+      DOI: "https://doi.org/10.1007/BF02163327"
+    note_ja: |
+      <p>特異値分解を Householder 変換による二重対角化と暗黙的 QR 法で計算する古典的論文。rStats.js の SVD 実装で Golub–Reinsch 法の根拠として明記されている。</p>
