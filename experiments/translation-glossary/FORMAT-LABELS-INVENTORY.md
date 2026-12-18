@@ -5,7 +5,7 @@
 - Union of keys: **724**.
 - All seven non-English dictionaries have the same **715** keys.
 - The English dictionary has 9 keys not present in the non-English dictionaries; the non-English dictionaries have 26 additional keys not present in the English dictionary.
-- The current glossary contains 71 selected label concepts: 52 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
+- The current glossary contains 72 selected label concepts: 53 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
 
 ## English-only keys (present in `locale.ts`, absent from all seven translated maps)
 
