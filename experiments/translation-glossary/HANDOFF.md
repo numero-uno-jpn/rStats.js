@@ -42,7 +42,7 @@ This file is the compact restart point for continuing the glossary work. Read th
 - 51 source variants.
 - 272 primary/variant source records checked against the eight language values (221 concepts + 51 variants); one term-map key shares its display spelling with a label-map key.
 - 0 source mismatches and 0 placeholder mismatches in the manual checks.
-- No duplicate selected source keys or missing definitions/contexts.
+- No duplicate concept IDs or duplicate keys within the same source map; no missing definitions/contexts.
 - The seven `FormatLocale.terms` maps have identical 241-key sets.
 - The seven non-English `FormatLocale.labels` maps have identical 715-key sets.
 - Japanese API inventory: 27 JSON files, 12,201 records; no missing/empty English or Japanese values; one documented protected-token formatting exception.
