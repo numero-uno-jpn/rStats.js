@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (125)
+- [R の誤り](#r-bug) (126)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (399)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
 - [意図的な違い](#design-choice) (634)
@@ -273,6 +273,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1440 | 1.35.1 | na.action "na.omit" の runmed | (`runmed`、1.43.0): R の説明では欠測を除いて移動中央値を計算し NA を戻しますが、既定の`endrule = "median"` では端の近くの値が、残った値の `runmed` と違います (9.386 と 9.386 に対し 9.545 と 9.6245。端の規則が NAのある系列を見ているようです。`endrule = "keep"` では一致、experiments/na143-probe4.R)。rStats.js は残った値の `runmed` に NaNを戻したものを返します。experiments/fuzz1351-na-ts.R (1.43.0)。 | R: R 本体; R の誤り: 疑い |
 | D1476 | 1.45.0 | smoothSpline の小数の `nknots` | : R の `smooth.spline(x, y, nknots = 4.5)` は "bvalue() mflag != 0: should never happen!" と警告し、df が nknots によらない当てはめを返します (x = 1:20 で 4.000004・4.5・4.9 のどれも 3.208。nknots 4 は5.99、5 は 6.88。`fit$nk` は小数に 2 を足した値)。3.9 では止まります ("NA lev[]")。rStats.js は止まります ("'nknots' must be an integer")。1.45.0 より前はエンジンの "Invalid array length" で失敗していました (experiments/cs145-lib/p1-crash-arraylen.txt、p2-distributions.txt)。 | R: R 本体; R の誤り: 疑い |
 | D1429 | 1.47.0 | 欠測値のある ksmooth | (`ksmooth`、1.43.0。1.47.0 で見直し): R の `ksmooth` は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js も同じです (以前はその組を除いていました)。欠測の x は R では最後に並べられ、その組の y が上側の評価点で数えられます。箱型の核ではそこの平均にその y が入り (x = c(1, 2.5, 3, NA, 5, ...)、bandwidth 1 で、12.5 の値がほかの組では 7.7 のところ 5.5。7.7 と x が欠測の 3.3 の平均)、正規の核ではそこが NA です。`n.points` では R は止まります ("'from' must be a finite number"。range(x) から)。rStats.js は x が欠測の組を除きます (評価点の格子は欠測でない x にわたる)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/05-ksmooth.R (1.47.0)。 | R: R 本体; R の誤り: 疑い |
+| D1511 | 1.47.0 | 5 点より少ない周期の super smoother | (`supsmu` の `periodic: true`; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R の周期の平滑は局所的な平滑になっていません。固定の span でその行列 (単位ベクトルの平滑) は、2 点では 2 行目がすべて 0 (1e8 の定数の y で 1e8 と 0)、3 点では 2 点目の重みがすべて 3 点目に、4 点では 4 行のうち 3 行で 2 点目の y に重みがありません。交差検証の span では 2 点で NaN です。rStats.js はそこで n 点を窓とします (5 点以上ではその行列は R と 1e-16 まで一致)。experiments/w147/w3/06-supsmu-periodic.R。 | R: R 本体; R の誤り: 疑い |
 
 <a id="r-bug-linear-algebra"></a>
 

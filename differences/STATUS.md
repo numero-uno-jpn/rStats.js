@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1510 entries (1068 list items, 442 table rows) and 79 reports.
+1511 entries (1069 list items, 442 table rows) and 79 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 227 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 399 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 125 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 126 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 634 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 60 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
@@ -21,14 +21,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Verdict | Entries | Meaning |
 |---|---|---|
 | `n/a` | 1373 | not a question of a bug in R |
-| `suspected` | 76 | an error in R is suspected (from the output; not yet confirmed) |
+| `suspected` | 77 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
 
 ## Review
 
-1510 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1511 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -66,7 +66,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Meta-analysis, continued (1.27.0) | 46 | 8 | 9 | 2 | 21 | 3 | 2 | 1 |
 | Tests, the rest (1.28.0) | 20 | 3 | 3 | 4 | 9 |  | 1 |  |
 | R's own statistics, small and much used (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
-| Smoothing (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
+| Smoothing (1.30.0) | 23 |  | 2 | 7 | 12 |  | 1 | 1 |
 | Optimisation and likelihood (1.31.0) | 33 | 4 | 5 | 9 | 11 | 2 | 1 | 1 |
 | Spectra, kernels and state-space models (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
 | Splines, ANOVA helpers, free1way, medpolish and line (1.33.0) | 27 | 2 | 6 | 4 | 13 |  | 1 | 1 |
@@ -99,7 +99,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
 | Time series (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
-| Smoothing (`smoothing`) | 39 |  | 5 | 11 | 20 |  | 1 | 2 |
+| Smoothing (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
 | Plot data (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 456 | 58 | 112 | 39 | 220 | 13 | 6 | 8 |
+| `base-r` | 457 | 58 | 112 | 40 | 220 | 13 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
@@ -204,14 +204,14 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 319 | overflow and underflow beyond the double range | 49 | 193 | 6 | 65 | 2 |  | 4 |
 | `scale` | 166 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 98 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 232 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 60 | 18 | 115 | 9 | 1 | 12 |
+| `degenerate` | 233 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 60 | 19 | 115 | 9 | 1 | 12 |
 | `missing` | 154 | missing values (NA, NaN in data) | 1 | 57 | 14 | 68 | 10 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
 | `convergence` | 232 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 17 | 95 | 10 | 3 | 12 |
 | `random` | 117 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
-| `large` | 68 | large sizes: performance, memory, limits on sizes | 8 | 11 | 9 | 39 | 1 |  |  |
+| `large` | 69 | large sizes: performance, memory, limits on sizes | 8 | 11 | 10 | 39 | 1 |  |  |
 | `interface` | 99 | the interface: names, arguments, options, the shape of results | 1 | 18 | 5 | 68 | 4 | 3 |  |
 | `output` | 208 | messages, warnings, printing and labels | 7 | 40 | 17 | 126 | 9 | 1 | 8 |
 | `intervals` | 143 | confidence and prediction intervals | 16 | 35 | 18 | 59 | 8 | 5 | 2 |
@@ -219,7 +219,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 68 | depends on the version of R or of the package | 25 | 11 | 15 | 12 | 4 |  | 1 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 148 | weights (case, frequency, sampling) | 10 | 38 | 9 | 75 | 8 | 5 | 3 |
+| `weights` | 149 | weights (case, frequency, sampling) | 10 | 38 | 10 | 75 | 8 | 5 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 23 | 2 | 5 | 5 | 4 | 7 |  |  |
+| 1.47.0 | 24 | 2 | 5 | 6 | 4 | 7 |  |  |
 
 ## Reports to R and package authors
 
@@ -466,6 +466,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0904 | suspected | base-r | R047 | loess with span > 1: the neighbourhood radius is the largest distance times span^(1/p), as R's help page … |
 | D0907 | suspected | base-r | R048 | smooth (tukeySmooth): R's flag of a changed S step is wrong in some cases and then skips the stages after it … |
 | D0908 | suspected |  | R049 | runmed with na.action = "na.omit": R 4.6.2 returns shifted values and uninitialised memory; rStats.js gives … |
+| D1511 | suspected | base-r |  | The periodic super smoother on fewer than 5 points (supsmu with periodic: true; 1.47.0): the running lines' … |
 | D1219 | suspected | base-r | R077 | smooth's kind "3" on three values (tukeySmooth, 1.35.1): R's Tukey end rule reads beyond the vector … |
 | D1220 | suspected | base-r |  | loess.smooth with evaluation in (0, 1) (loessSmooth, 1.35.1): R returns one x and no y; rStats.js the fit at … |
 | D1476 | suspected | base-r |  | smoothSpline with a fractional nknots (1.45.0): R's smooth.spline(x, y, nknots = 4.5) warns "bvalue() mflag … |
@@ -608,6 +609,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
+- D1511 r-bug (suspected) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi
 - D1220 r-bug (suspected) without a report: - **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns 
 - D1476 r-bug (suspected) without a report: - **smoothSpline with a fractional `nknots`** (1.45.0): R's `smooth.spline(x, y,
 - D1163 r-bug (suspected) without a report: - **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT

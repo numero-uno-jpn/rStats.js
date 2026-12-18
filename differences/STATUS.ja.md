@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1510 件 (箇条書き 1068、表の行 442)、報告 79 件。
+項目 1511 件 (箇条書き 1069、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | `r-inaccurate` | 227 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 399 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 125 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 126 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 634 | rStats.js の設計上の選択 |
 | `matched` | 60 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1373 | 該当しない |
-| `suspected` | 76 | 疑い |
+| `suspected` | 77 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1510 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1511 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -66,7 +66,7 @@
 | メタ分析の続き (1.27.0) | 46 | 8 | 9 | 2 | 21 | 3 | 2 | 1 |
 | 検定の残り (1.28.0) | 20 | 3 | 3 | 4 | 9 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
-| 平滑化 (1.30.0) | 22 |  | 2 | 6 | 12 |  | 1 | 1 |
+| 平滑化 (1.30.0) | 23 |  | 2 | 7 | 12 |  | 1 | 1 |
 | 最適化と尤度 (1.31.0) | 33 | 4 | 5 | 9 | 11 | 2 | 1 | 1 |
 | スペクトル・核・状態空間モデル (1.32.0) | 17 | 1 | 1 | 6 | 8 |  | 1 |  |
 | スプライン・ANOVA の補助・free1way・medpolish・line (1.33.0) | 27 | 2 | 6 | 4 | 13 |  | 1 | 1 |
@@ -99,7 +99,7 @@
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
 | 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
-| 平滑化 (`smoothing`) | 39 |  | 5 | 11 | 20 |  | 1 | 2 |
+| 平滑化 (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 15 |  |  |  | 13 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 57 | 2 | 21 | 1 | 21 | 8 | 2 | 2 |
 | 数値計算 (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 456 | 58 | 112 | 39 | 220 | 13 | 6 | 8 |
+| `base-r` | 457 | 58 | 112 | 40 | 220 | 13 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
@@ -204,14 +204,14 @@
 | `overflow` | 319 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 49 | 193 | 6 | 65 | 2 |  | 4 |
 | `scale` | 166 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 98 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 232 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 18 | 115 | 9 | 1 | 12 |
+| `degenerate` | 233 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 60 | 19 | 115 | 9 | 1 | 12 |
 | `missing` | 154 | 欠測値 (データの NA・NaN) | 1 | 57 | 14 | 68 | 10 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
 | `convergence` | 232 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 17 | 95 | 10 | 3 | 12 |
 | `random` | 117 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
-| `large` | 68 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 9 | 39 | 1 |  |  |
+| `large` | 69 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 10 | 39 | 1 |  |  |
 | `interface` | 99 | 入出力: 名前、引数、オプション、結果の形 | 1 | 18 | 5 | 68 | 4 | 3 |  |
 | `output` | 208 | メッセージ、警告、表示、ラベル | 7 | 40 | 17 | 126 | 9 | 1 | 8 |
 | `intervals` | 143 | 信頼区間と予測区間 | 16 | 35 | 18 | 59 | 8 | 5 | 2 |
@@ -219,7 +219,7 @@
 | `r-version` | 68 | R やパッケージの版による | 25 | 11 | 15 | 12 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 148 | 重み (ケース・度数・抽出) | 10 | 38 | 9 | 75 | 8 | 5 | 3 |
+| `weights` | 149 | 重み (ケース・度数・抽出) | 10 | 38 | 10 | 75 | 8 | 5 | 3 |
 | `dates-calendar` | 4 | 日付と暦 |  | 1 | 1 | 2 |  |  |  |
 
 ## 版ごと
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 23 | 2 | 5 | 5 | 4 | 7 |  |  |
+| 1.47.0 | 24 | 2 | 5 | 6 | 4 | 7 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -466,6 +466,7 @@
 | D0904 | 疑い | base-r | R047 | span > 1 の loess: 近傍の半径は、R のヘルプのとおり最大の距離の span^(1/p) 倍です。R は予測変数の数 p によらず sqrt(span) を 使います (p = 2 のときだけ同じ。p … |
 | D0907 | 疑い | base-r | R048 | smooth (tukeySmooth): R は S の段の「変わったか」の印を誤ることがあり、そのときは後の段を飛ばします (3R の段を返す)。また endrule "copy" の複合の種類では、S を … |
 | D0908 | 疑い |  | R049 | na.action = "na.omit" の runmed: R 4.6.2 はずれた値と初期化されていないメモリを返します。rStats.js はヘルプにある結果 (欠測でない値の平滑を、その位置に) を返します。 |
+| D1511 | 疑い | base-r |  | 5 点より少ない周期の super smoother (supsmu の periodic: true; 1.47.0): 移動直線の窓は少なくとも 5 点です。それより少ない点では R … |
 | D1219 | 疑い | base-r | R077 | 3 つの値での smooth の種類 "3" (tukeySmooth, 1.35.1): R の Tukey の端の規則はベクトルの外を読みます (smooth(c(559.78, 18, 12), "3") … |
 | D1220 | 疑い | base-r |  | 評価が (0, 1) の loess.smooth (loessSmooth, 1.35.1): R は x を 1 つ返し y は返しません。rStats.js はその x での当てはめを返します (seq … |
 | D1476 | 疑い | base-r |  | smoothSpline の小数の nknots (1.45.0): R の smooth.spline(x, y, nknots = 4.5) は "bvalue() mflag != 0: should never … |
@@ -608,6 +609,7 @@
 - D1068 r-bug (suspected) without a report: - **ci.coords at the best threshold** (`ciCoords`, 1.35.0): with best.policy = "
 - D1353 r-bug (suspected) without a report: - **The power of two ROC curves with the bootstrap** (`powerRocTest`, 1.35.1): p
 - D1003 r-bug (suspected) without a report: - **psmirnov(exact = FALSE, lower.tail = FALSE)**: R gives 0 from z = √(m n / (m
+- D1511 r-bug (suspected) without a report: - **The periodic super smoother on fewer than 5 points** (`supsmu` with `periodi
 - D1220 r-bug (suspected) without a report: - **loess.smooth with evaluation in (0, 1)** (`loessSmooth`, 1.35.1): R returns 
 - D1476 r-bug (suspected) without a report: - **smoothSpline with a fractional `nknots`** (1.45.0): R's `smooth.spline(x, y,
 - D1163 r-bug (suspected) without a report: - **nlminb of an objective of size 1e-20 or below** (`nlminb`, 1.35.1): R's PORT

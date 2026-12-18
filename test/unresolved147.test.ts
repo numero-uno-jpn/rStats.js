@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 import { density } from "../src/index.js";
+import { lowess } from "../src/entries/descriptive.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -102,5 +103,16 @@ describe("density with from and to inside the data (UNRESOLVED-desc-1)", () => {
     expect(density([-2, 0, 0, 2, 4, 6, 100], { bw: 0.5, from: 0.25, to: 0.25, n: 2 }).y).toEqual([0.20142046314435652, 0.20142046314435652].map((v) => expect.closeTo(v, 15)));
     // the default from and to (cut 3) hold every point: unchanged
     expect(density([0, 2.5], { bw: 0.5, n: 3 }).y.length).toBe(3);
+  });
+});
+
+describe("lowess's delta on the x given (UNRESOLVED-smooth-2)", () => {
+  it("fits at the points R fits at: 0.1 + 0.1 holds 0.2 (the centred -4.9 + 0.1 did not hold -4.8)", () => {
+    // x 0, 0.01, ..., 10 (range 10, delta 0.1): fits at 0, 0.1, 0.2, ...; the points between are interpolated
+    const x = Array.from({ length: 1001 }, (_, i) => i / 100);
+    const y = x.map((v) => Math.sin(v) + 0.1 * Math.cos(7 * v));
+    const r = lowess(x, y, { iter: 0 }).y;
+    // 0.15 halfway between the fits at 0.1 and 0.2 (before: between 0.1 and 0.19)
+    expect(r[15]).toBeCloseTo((r[10]! + r[20]!) / 2, 14);
   });
 });

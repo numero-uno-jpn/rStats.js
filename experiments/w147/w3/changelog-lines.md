@@ -2,3 +2,4 @@
 - `constrOptim` stops, as R, where f moves against the barrier's direction between outer iterations (convergence 11, "Objective function increased (decreased) at outer iteration i"), and its `value` is f evaluated at the solution (it lost f where f was far below the barrier, e.g. 0 for f of 1e-300); D1510.
 - `nlm` takes `ndigit` as R: truncated to an integer, 0 an error ("minimization function has no good digits in nlm"), a negative value 15 digits (D1508).
 - `density` with `from` and `to` inside the data leaves out the points beyond `to + 4 bw`, as R (they added their kernel's tail before: 1.4e-5 relative off R).
+- `lowess` decides which points are fitted (the `delta` cut) on the x given, as R: the x centred first made `x + delta` round otherwise, so that on a grid such as 0, 0.01, ... the fits were at other points than R's (3.8e-3 relative off R).

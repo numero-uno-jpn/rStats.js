@@ -86,3 +86,24 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   (points at up +- 0.3 and 1.3 cells, at lo likewise): all 71 lines equal R's to 1e-14 (c5-density.mts). The default
   from/to (cut 3) always hold the data: unchanged there. The KNOWN removed (a: fixed).
 - Tests: unresolved147 (two of R's values); 8 density and 22 ROC/plot test files pass.
+
+## smooth-1: the periodic super smoother on few points (2026-12-18)
+
+- The cases left (FUZZ_DUMP): 554 (2 points, y 1e8 both, span cv, bass 0.5: R 1e8 and 0) and 632 (4 points, span 0.5);
+  none of the "y near 1e+-300" kind is left.
+- 06-supsmu-periodic.R: with a fixed span the smoother is linear in y; its matrix from unit vectors, n = 2 .. 7, spans
+  0.5 and 0.3 (c6-supsmu.mts): from n = 5 on R's matrices equal ours to 1e-16; on 2 to 4 points (the window of 5 would
+  hold a point twice) R's are not local smoothers (n 2: the second row 0, constant 1e8 -> 1e8, 0; n 3: the second
+  point's fit all from the third; n 4: no weight on the second point's y in rows 1-3), and with the cv span on 2
+  points NaN. D1511 (r-bug, suspected); ours (the window of the n points) kept.
+
+## smooth-2: lowess on 10000 points of two decimals (2026-12-18)
+
+- 07-lowess-ties.R (the fixture's x and y written out; iter 0..3, delta default / 0 / 1e-9): with delta 0 or 1e-9 R
+  and ours agree to 1e-13 at every iteration; with the default delta (0.1) 3.8e-3 at some points. c7-lowess.mts: the
+  first difference at x = 0.11; a trace of the fitting points (scratch/lowess-var.ts): ours fits at 0, 0.1, 0.19,
+  ... because the x are centred (x - 5) before the loop and -4.9 + 0.1 = -4.800000000000001 does not hold -4.8,
+  while R's 0.1 + 0.1 holds 0.2. Fix: the cut and the interpolation weights on the x given (the local fits stay
+  centred). Every line then equal to R's to 1e-13; the KNOWN removed (a: fixed).
+- Tests: unresolved147 (the fit at 0.15 halfway between those at 0.1 and 0.2; the old code gave 2.4e-5 off that);
+  26 lowess/smoothing/descriptive test files pass.
