@@ -75,7 +75,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "A statistic reported by a test or model",
+      "definition": "The observed numerical value of a test statistic: a function of the sample or fitted data used by a statistical procedure to assess a null hypothesis against its specified reference distribution.",
       "translations": {
         "en": "statistic",
         "ja": "統計量",
@@ -87,7 +87,7 @@
         "ptBR": "estatística"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in a test result next to its test name and p-value; the exact statistic depends on the procedure.",
+      "context": "A hypothesis-test result field, distinct from the name of the statistic (`statisticName`), its null-distribution parameters, parameter estimates, and p-value. Its interpretation and reference distribution are procedure-specific.",
       "sourceVariants": [
         {
           "source": {
@@ -167,7 +167,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "An estimated quantity or parameter",
+      "definition": "A numerical value calculated from data to estimate a parameter or other target quantity; it is the reported estimate, not the estimator (the rule or procedure that produces estimates).",
       "translations": {
         "en": "estimate",
         "ja": "推定値",
@@ -179,7 +179,7 @@
         "ptBR": "estimativa"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed as a point estimate of a model parameter, effect, contrast, or other target quantity."
+      "context": "In hypothesis-test results, the `estimate` field reports the parameter quantity being tested and may contain one or two ordered estimates. The associated `estimateNames` identify the quantities; the estimate is distinct from the test statistic and the null value."
     },
     {
       "id": "confInt",
@@ -585,7 +585,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Measure of distributional asymmetry",
+      "definition": "A dimensionless measure of distributional asymmetry based on the standardized third central moment. For a sample, the unadjusted moment coefficient is g₁ = m₃ / m₂^(3/2); the reported sample estimator depends on the selected correction type.",
       "translations": {
         "en": "skewness",
         "ja": "歪度",
@@ -597,7 +597,7 @@
         "ptBR": "assimetria"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in distribution summaries as a measure of asymmetry around the distribution's center."
+      "context": "The `skewness()` function returns sample skewness and defaults to e1071 type 3, g₁((n−1)/n)^(3/2). Type 1 returns g₁; type 2 uses the adjusted estimator g₁√(n(n−1))/(n−2). The option changes the estimator, so values from different types need not agree."
     },
     {
       "id": "kurtosis",
@@ -617,7 +617,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Excess kurtosis (kurtosis minus 3 for the usual moment definition)",
+      "definition": "A dimensionless measure of tail weight and distributional shape based on the fourth standardized central moment. Excess kurtosis is g₂ = m₄ / m₂² − 3, so a normal distribution has zero excess kurtosis under the population moment definition.",
       "translations": {
         "en": "excess kurtosis",
         "ja": "尖度 (超過)",
@@ -630,7 +630,7 @@
       },
       "note": "The English source explicitly says 'excess kurtosis'; do not shorten this to plain kurtosis.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in distribution summaries as excess kurtosis, not raw kurtosis."
+      "context": "The `kurtosis()` function reports sample excess kurtosis and defaults to e1071 type 3, (g₂+3)((n−1)/n)²−3. Type 1 returns g₂; type 2 uses the adjusted estimator ((n+1)g₂+6)(n−1)/((n−2)(n−3)). The option changes the estimator; the label is excess kurtosis, not raw kurtosis."
     },
     {
       "id": "median",
