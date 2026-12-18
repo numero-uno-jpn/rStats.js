@@ -1774,3 +1774,10 @@ Updated the Stuart–Maxwell definition/context/note and added the contrast to t
 Reviewed `src/htest/rankTests.ts`. `cochranQTest()` validates binary 0/1 responses and delegates to `friedmanTest()`: rows are blocks/subjects, columns are treatments/conditions, the null is equal marginal success probabilities, incomplete rows are dropped, and the tie-corrected Friedman statistic is evaluated against chi-squared with k−1 degrees of freedom. The implementation has no exact binomial variant.
 
 Updated the `cochranQTest` definition/context/note and recorded the source in the semantic audit. No locale values or runtime source changed.
+
+
+## 2026-12-19 — Refined Quade test definition
+
+Reviewed `src/htest/rankTests.ts`. Quade ranks observations within each complete block and separately ranks blocks by their within-block ranges; the block range rank weights the centered treatment ranks. The implementation reports F = (b−1)B/(A−B), df1 = k−1, df2 = (b−1)(k−1), with b counting complete blocks after missing rows are dropped. This differs from Friedman's tie-corrected chi-squared statistic.
+
+Updated the `quadeTest` definition/context/note and recorded the distinction in the semantic audit. No locale values or runtime code changed.
