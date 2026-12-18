@@ -207,3 +207,11 @@ At the previous verified checkpoint, HEAD was `060c4916d03e49de82bac212d875269e3
 3. Inspect call sites for the 32 unselected term keys; add only terms with a stable statistical concept and clear reusable context.
 4. Continue API terminology review, particularly unresolved network-meta-analysis treatment / TE and other domain-specific polysemy.
 5. Keep the branch documentation/reference-only.
+
+
+## Refreshed branch status
+
+- Live HEAD verified after the prior work-log checkpoint: `fc933f96aa8caa601863be9dbddeeb25e28e447f`.
+- Compared with `chatgpt/w147-c1`: 242 commits ahead / 3 behind; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Compare output lists only the existing glossary/API documentation and audit/tooling files on this branch; no runtime implementation, locale dictionary, generated file, or test changes.
+- Do not merge/rebase; preserve the current branch-only scope.
