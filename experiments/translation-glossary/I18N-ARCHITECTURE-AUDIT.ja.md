@@ -131,3 +131,22 @@
 - 警告については別の監査・検査テスト群（`formatWarnings`、`warningInventory`、`warningAudit` など）がある。warning catalogue 自体にも辞書キー集合の初期化時検査がある。
 
 現状、custom locale の部分指定や format fallback は意図的にテストされている。これを全 locale が完全な共通辞書を持つことを前提とする型・validator に変えるのは後退となる。report 辞書の静的 parity 検査は追加候補だが、実装前に既存 test 群で同等の検査がないかをさらに確認する。
+
+
+## 9. Glossary validator の静的レビュー
+
+`experiments/translation-glossary/validate.mjs` を全体確認した。実行はしていない。
+
+確認できた長所:
+- TypeScript AST で辞書オブジェクトを読み、単純な正規表現抽出に依存しない。
+- duplicate dictionary key、glossary ID、空 definition/context、locale 欠落、実辞書との値不一致を検査する。
+- source variants、placeholder 集合、7 locale の terms / labels のキー集合、API JSON の en/ja、保護対象 token を検査する。
+- 既知の API token 例外を限定した allowlist として扱い、例外が解消した場合は warning を出す。
+
+改善候補（現時点では変更していない）:
+1. primary entry の `source.path` が期待する英語ソースファイルと一致するかを検査していない。source key が正しくても、誤った provenance path が通る可能性がある。
+2. primary entry で `translationPaths` が欠落していても検査を通る。schema v2 で必須か任意かを明確にし、必須なら検査を強化する。
+3. `source.kind`、entry/variant の `reviewStatus`、JSON metadata の languages / sources と実際の validator 設定との整合性を検査していない。
+4. locale key-set 比較は現在の仕様（非英語7辞書の同一集合）に沿うが、意図的に辞書キー集合を変える場合の明示的な例外記録方法は定義されていない。
+
+これらは provenance と schema の堅牢性を高める改善候補だが、schema の実データ全件を確認せずに必須化すると正当な source kind を誤検出する可能性がある。まず JSON の source metadata の全パターンを集計し、意図的な例外を分類してから、validator の小さな変更案を作る。実行環境がない状態で validator の変更を重ねない。
