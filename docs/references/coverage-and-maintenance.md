@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The imported ReactiveStat bibliography has 152 records in 35 topical sections. Three hundred two rStats.js-specific records are now included (three method papers from preserved research notes, eight original random-number/SVD algorithm papers, and 131 further method/algorithm sources identified during the public-API audit), for 454 records total. The current sections cover:
+The current YAML bibliography contains 454 records: 152 imported records and 302 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
