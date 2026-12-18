@@ -1786,6 +1786,39 @@
       "context": "The `ranef` property of linear and generalized linear mixed-model results; corresponds to the conditional modes returned by `ranef()`."
     },
     {
+      "id": "studyLabels",
+      "concept": "study labels",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "studlab",
+        "displayText": "studies",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "The human-readable labels or identifiers attached to study records in a meta-analysis.",
+      "translations": {
+        "en": "studies",
+        "ja": "研究",
+        "fr": "études",
+        "de": "Studien",
+        "es": "estudios",
+        "zhHans": "研究",
+        "ko": "연구",
+        "ptBR": "estudos"
+      },
+      "note": "This is a list of study labels, not the number of studies. The source label `k.all` also displays as “studies” but no current built-in result producer was found for that legacy key.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `studlab` property returned by meta-analysis procedures. In network meta-analysis, labels may repeat across multiple treatment contrasts belonging to the same multi-arm study."
+    },
+    {
       "id": "randomEffectsVarianceComponents",
       "concept": "random-effects variance components",
       "source": {
