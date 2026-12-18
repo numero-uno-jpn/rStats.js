@@ -56,14 +56,14 @@ At the audited 1.46.0 snapshot:
 
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
-| `linked` | 769 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 36 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `linked` | 779 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
+| `needs-method-review` | 26 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
 | `not-statistical-method` | 118 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 769 linked functions carry 1,599 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 36 pending functions are not claimed to lack literature.
+The 779 linked functions carry 1,619 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 26 pending functions are not claimed to lack literature.
 
-The YAML source contains **588 unique record IDs** (151 imported plus 437 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 588 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,599 API-map links resolve. The index has 495 records with API backlinks, 459 DOI identifiers, 105 PMID identifiers and 71 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **593 unique record IDs** (151 imported plus 442 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 593 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,619 API-map links resolve. The index has 500 records with API backlinks, 463 DOI identifiers, 105 PMID identifiers and 73 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -75,7 +75,7 @@ Important provenance decisions in this pass:
 
 ## Verified bibliography additions made in this audit
 
-437 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+442 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -102,10 +102,11 @@ The following grouped list shows representative sources added for public source 
 - **Time series and forecasting:** `allen1974`, `hurvich_tsai1989`, `schwarz1978`, `brockwell_davis1991_book`, `harvey1989_book`; existing `bloomfield1976_book`, `bandara_hyndman_bergmeir2021`, `hyndman_khandakar2008`, `cleveland1990_stl`, `friedman1984_report`, `gardner_harvey_phillips1980`, `jones1980_arma` and `durbin_koopman2001_book` are linked at function-specific scopes.
 - **Mixed models and frailty:** `ripatti_palmgren2000`, `therneau_gramsch_pankratz2003`, `therneau2000_book`, `bates2015`, and `breslow_clayton1993` are linked to Cox frailty, GLMM ANOVA and Bradley–Terry PQL APIs.
 - **Log-linear, negative-binomial and quasi-variance methods:** `haberman1972`, `deming_stephan1940`, `bishop_fienberg_holland1975`, `cameron_trivedi1986`, `lawless1987`, `bradley_terry1952`, `turner_firth2012`, `firth2003`, and `firth_menezes2004`.
+- **MLE and multinomial-logit inference:** `pawitan2001_book`, `venzon_moolgavkar1988`, `agresti2012`, `mcfadden1974`, `cox_snell1989_book`, `nagelkerke1991`, and `hoerl_kennard1970`.
 - **Distribution summaries and naive Bayes:** `johnson_kotz_balakrishnan1994_v1`, `johnson_kotz_balakrishnan1995_v2`, `johnson_kotz_kemp1992_discrete`, `domingos_pazzani1997`, `zhang2004_naive_bayes`, and the `r_covwt_manual` implementation reference.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **588 records: 151 imported records and 437 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **593 records: 151 imported records and 442 rStats.js-specific additions**.
 
 
 The descriptive-statistics pass has now verified two additional function-level relationships: `ecdf` links to Donsker (1952) for empirical-process asymptotics, and `cv` links to Sokal & Braumann (1980) for the finite-sample expectation expansion underlying its small-sample adjustment. The latter is deliberately described as theoretical background; the map does not label the implementation's `unbiased` option as an exact unbiased estimator. The core summary functions `mean`, `variance`, `sd`, `median`, `geometricMean`, `modes`, `meanAD`, `weightedMean`, and `scale` are linked to the specific descriptive-statistics sections of Sokal & Rohlf (1995); `rank` is linked to Conover (1999), with implementation-specific tie-ordering options explicitly excluded from the citation scope.
