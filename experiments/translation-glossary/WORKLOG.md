@@ -1753,3 +1753,10 @@ Revised the semantic-audit queue to account for the work completed in this sessi
 Reviewed `src/htest/chisqTest.ts`. Recorded the separate goodness-of-fit and independence expected-count formulas and degrees of freedom; the 2 × 2-only Yates correction (capped at 0.5 and the smallest absolute O − E); simulated p-values using multinomial samples or fixed-margin random tables with the +1 correction; and Campbell's N−1 statistic, which scales uncorrected Pearson X² by (N−1)/N for contingency tables and cannot be combined with Yates.
 
 Updated the `pearsonChiSquaredTest` definition, context, and note and documented the source evidence in the semantic audit. No locale values or runtime source changed.
+
+
+## 2026-12-19 — Refined McNemar test definition
+
+Reviewed `src/htest/mcnemarTest.ts`. For an r × r table, the test is of full symmetry of all off-diagonal pairs, with statistic Σ(i<j) (nᵢⱼ − nⱼᵢ)²/(nᵢⱼ + nⱼᵢ) and df = r(r−1)/2. Only in the 2 × 2 case is this the usual paired-binary marginal-homogeneity test; the continuity correction replaces |b−c| by max(0, |b−c|−1), is applied only to 2 × 2, and defaults to true except for an exactly symmetric table. The p-value is asymptotic chi-squared; there is no exact binomial option.
+
+Updated the `mcnemarChiSquaredTest` definition/context/note and recorded the source details in the semantic audit. No locale values or runtime code changed.
