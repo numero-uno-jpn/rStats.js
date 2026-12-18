@@ -108,7 +108,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 1,
                 "description": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -116,7 +115,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -291,14 +289,110 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "minimum",
+        "type": "number",
+        "tsType": "number",
+        "description": "The value of f at the estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimate",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The point found.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "gradient",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The gradient there (analytic, or the last finite differences).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "hessian",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The hessian there (with `hessian: true`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "code",
+        "type": "number",
+        "tsType": "number",
+        "description": "R's codes: 1 and 2 a solution, 3 the last step failed, 4 the iteration limit, 5 the step limit exceeded five times.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "iterations",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of iterations.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -480,15 +574,30 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "optim.nlm.gradient-ignored",
+        "when": "(pending)",
+        "message": "gradient supplied is of the wrong length or mode, so ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

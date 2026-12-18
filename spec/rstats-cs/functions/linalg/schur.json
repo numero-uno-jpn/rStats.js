@@ -61,14 +61,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "T",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The upper quasi-triangular factor (array of rows).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The orthogonal factor (array of rows).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "valuesRe",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Real parts of the eigenvalues, in the order of T's diagonal blocks.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "valuesIm",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Imaginary parts of the eigenvalues (0 for real ones; a complex pair has the positive one first).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -210,10 +264,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

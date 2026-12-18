@@ -204,14 +204,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "layers",
+        "type": "typescript-type",
+        "tsType": "{ studies: { label: string; y: number; estimate: number; lower: number; upper: number; se: number; weight: number; }[]; pooled: { label: string; y: number; estimate: number; lower: number; upper: number; type: string; }[]; diamonds: { x: number; y: number; group: string; }[]; }",
+        "description": "The layers to draw.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "meta",
+        "type": "typescript-type",
+        "tsType": "{ I2: number; Q: number; pvalQ: number; xLabel: string; tau2?: never; } | { Q: number; pvalQ: number; xLabel: string; tau2?: never; I2?: never; } | { tau2: number; I2: number; Q: number; pvalQ: number; xLabel: string; }",
+        "description": "Summary values for annotations.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -356,10 +382,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

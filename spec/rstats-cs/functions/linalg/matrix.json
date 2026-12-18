@@ -233,15 +233,85 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "linalg.matrix.length-columns",
+        "when": "(pending)",
+        "message": "data length [{value}] is not a sub-multiple or multiple of the number of columns [{count}]",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "linalg.matrix.length-dimensions",
+        "when": "(pending)",
+        "message": "data length differs from size of matrix: [{value} != {count} x {total}]",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "linalg.matrix.length-rows",
+        "when": "(pending)",
+        "message": "data length [{value}] is not a sub-multiple or multiple of the number of rows [{count}]",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "linalg.matrix.nonempty-zero-extent",
+        "when": "(pending)",
+        "message": "non-empty data for zero-extent matrix",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

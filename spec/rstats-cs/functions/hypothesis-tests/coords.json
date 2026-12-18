@@ -175,14 +175,240 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "threshold",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The threshold of each point.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sensitivity",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Sensitivity tp/(tp + fn).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "specificity",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Specificity tn/(tn + fp).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "accuracy",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Accuracy (tp + tn)/(number of observations).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tn",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "True negatives.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tp",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "True positives.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fn",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "False negatives.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fp",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "False positives.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "npv",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Negative predictive value tn/(tn + fn) (`NaN` when no observation is negative).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ppv",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Positive predictive value tp/(tp + fp) (`NaN` when no observation is positive).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fpr",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "False positive rate fp/(fp + tn).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lrPos",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Positive likelihood ratio se/(1 − sp).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lrNeg",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Negative likelihood ratio (1 − se)/sp.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "youden",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "pROC's Youden criterion se + r·sp (not se + sp − 1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "closestTopleft",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The squared distance to the top left corner (1 − se)² + r(1 − sp)².",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -190,10 +416,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

@@ -144,14 +144,236 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "omegaH",
+        "type": "number",
+        "tsType": "number",
+        "description": "Omega hierarchical: the share of the total variance due to the general factor",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "omegaLim",
+        "type": "number",
+        "tsType": "number",
+        "description": "Omega asymptotic: the general factor's share of the common variance",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "alpha",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cronbach's alpha (standardised: of the correlations)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "omegaTot",
+        "type": "number",
+        "tsType": "number",
+        "description": "Omega total",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "G6",
+        "type": "number",
+        "tsType": "number",
+        "description": "Guttman's lambda 6",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ECV",
+        "type": "number",
+        "tsType": "number",
+        "description": "Explained common variance of the general factor",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sl",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The Schmid-Leiman matrix, p rows; columns as `slNames`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "slNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "`[\"g\", \"F1*\", ..., \"h2\", \"u2\", \"p2\", \"com\"]`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "orthog",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The varimax loadings of the first-order minres solution",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "oblique",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The oblimin pattern (the varimax loadings for one factor)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "phi",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The factor correlations (absent for one factor)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "gloading",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The loadings of the first-order factors on the general factor",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "key",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The item signs (-1 for a flipped item)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "omegaGroup",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Rows g, F1*, ...; columns total, general, group (NaN for a group with no items)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The warnings R would give (e.g. an ultra-Heywood case, or one factor), each once.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The messages R would print (e.g. for two factors), each once.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -438,15 +660,185 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "descriptive.omega.one-factor-not-meaningful",
+        "when": "(pending)",
+        "message": "Omega_h and Omega_asymptotic are not meaningful with one factor",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "descriptive.omega.ultra-heywood",
+        "when": "(pending)",
+        "message": "An ultra-Heywood case was detected.  Examine the results carefully",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "(pending)",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "(pending)",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "(pending)",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "(pending)",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.optim.bounds-method",
+        "when": "(pending)",
+        "message": "bounds can only be used with method L-BFGS-B (or Brent)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.optim.integer-range-na",
+        "when": "(pending)",
+        "message": "NAs introduced by coercion to integer range",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.optim.lbfgsb-control-ignored",
+        "when": "(pending)",
+        "message": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "optim.optim.nelder-mead-1d",
+        "when": "(pending)",
+        "message": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

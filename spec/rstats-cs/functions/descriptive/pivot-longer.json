@@ -292,10 +292,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -465,15 +462,49 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "descriptive.pivot.extra-pieces-discarded",
+        "when": "(pending)",
+        "message": "Expected {count} pieces. Additional pieces discarded in {rows}.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "descriptive.pivot.missing-pieces-filled",
+        "when": "(pending)",
+        "message": "Expected {count} pieces. Missing pieces filled with `NA` in {rows}.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

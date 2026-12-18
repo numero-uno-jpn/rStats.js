@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[]): QuadeTestResult",
+        "description": "Quade test for an unreplicated complete block design. Equivalent to R's `quade.test()`. Takes a matrix.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -92,7 +91,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "TestNaActionOptions | undefined",
-            "defaultExpression": "omit",
             "description": "`naAction`: `\"omit\"` (default) or `\"fail\"` (R's `na.action`).",
             "options": [
               {
@@ -123,7 +121,6 @@
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -161,14 +158,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Quade test from a formula and a data frame. As R's `quade.test(formula, data)`: `\"y ~ w | b\"` with the\ngroups `w` and the blocks `b`. The rows where `y`, `w` or `b` is missing are dropped first; then every combination\nof group and block must occur exactly once (else the error `not an unreplicated complete block design`).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -190,14 +186,198 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "parameter",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "`[num df, denom df]`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "parameterName",
+        "type": "typescript-type",
+        "tsType": "[string, string]",
+        "description": "Names of `parameter`: `[\"num df\", \"denom df\"]`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "Description of the test, as R's `method` (e.g. `\"Welch Two Sample t-test\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "statistic",
+        "type": "number",
+        "tsType": "number",
+        "description": "Value of the test statistic (R's `statistic`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "statisticName",
+        "type": "string",
+        "tsType": "string",
+        "description": "Name of the test statistic (e.g. `\"t\"`, `\"X-squared\"`, `\"V\"`, `\"W\"`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "p-value of the test (R's `p.value`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confInt",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "Confidence interval `[lower, upper]` (R's `conf.int`).",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "Confidence level of `confInt` (R's `attr(conf.int, \"conf.level\")`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimate",
+        "type": "numeric-scalar-or-vector",
+        "tsType": "number | number[]",
+        "description": "Estimate(s) of the parameter being tested (R's `estimate`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimateNames",
+        "type": "string-scalar-or-vector",
+        "tsType": "string | string[]",
+        "description": "Name(s) of `estimate` (R's `names(estimate)`), e.g. `\"mean of x\"`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nullValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "Value of the parameter under the null hypothesis (R's `null.value`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nullValueName",
+        "type": "string",
+        "tsType": "string",
+        "description": "Name of `nullValue` (R's `names(null.value)`), e.g. `\"difference in means\"`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -205,10 +385,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -330,15 +507,115 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "(pending)",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "(pending)",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "(pending)",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "(pending)",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "(pending)",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "(pending)",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

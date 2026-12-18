@@ -344,14 +344,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: PprOptions): PprResult",
+        "description": "Projection pursuit regression of one response: y = yb + ys sum_m beta_m f_m(alpha_m' x). Equivalent to R's `ppr()`.\nBuilt from Friedman's SMART with rStats.js's smoothers: R's fits come from SMART's Fortran search, which depends on\nthe data's order, ties and the compiler, so rStats.js's directions and gof agree with R's only roughly (within a few\nper cent on smooth data without ties). A matrix of predictors (rows) with the response, or a formula with a data\nframe.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -694,14 +693,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Projection pursuit regression with a formula and a data frame (numeric predictors; R's formula method).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -724,14 +722,215 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "alpha",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The directions: one column of unit length per term (variables x terms).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "beta",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The coefficients of the terms (on the scale of the standardised response).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "gof",
+        "type": "number",
+        "tsType": "number",
+        "description": "The weighted residual sum of squares of the model.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "gofn",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The weighted residual sum of squares for 1, 2, ..., maxTerms terms (0 below nterms).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "yb",
+        "type": "number",
+        "tsType": "number",
+        "description": "The weighted mean of the response.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ys",
+        "type": "number",
+        "tsType": "number",
+        "description": "The root mean square of the response about yb.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "edf",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The equivalent degrees of freedom of each ridge function (the spline methods; 0 for supsmu).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitted",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The fitted values.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The residuals y - fitted.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "xNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of the variables.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mu",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of terms (`nterms`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ml",
+        "type": "number",
+        "tsType": "number",
+        "description": "The maximum number of terms (`maxTerms`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ridge",
+        "type": "typescript-type",
+        "tsType": "{ z: number[]; f: number[]; }[]",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -739,10 +938,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -1214,15 +1410,217 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "(pending)",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "(pending)",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "(pending)",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "(pending)",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "(pending)",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "(pending)",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "(pending)",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "(pending)",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "smoothing.spline.cv-nonunique-x",
+        "when": "(pending)",
+        "message": "cross-validation with non-unique 'x' values seems doubtful",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "smoothing.spline.invalid-df",
+        "when": "(pending)",
+        "message": "not using invalid df; must have 1 < df <= n := #{unique x} = {n}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "smoothing.supsmu.nonfinite-observation-deleted",
+        "when": "(pending)",
+        "message": "1 observation with NA, NaN or Inf deleted",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "smoothing.supsmu.nonfinite-observations-deleted",
+        "when": "(pending)",
+        "message": "{count} observations with NAs, NaNs and/or Infs deleted",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

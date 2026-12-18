@@ -718,14 +718,136 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "var",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The values (missing values dropped)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "brks",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The breaks, increasing",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "style",
+        "type": "string",
+        "tsType": "ClassIntervalStyle",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "nobs",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of distinct values",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "intervalClosure",
+        "type": "string",
+        "tsType": "\"left\" | \"right\"",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "dataPrecision",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "parameters",
+        "type": "typescript-type",
+        "tsType": "{ readonly mean: number; readonly sd: number; }",
+        "description": "style \"sd\": the mean and standard deviation",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -955,15 +1077,244 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "multivariate.class-intervals.coarse-grid",
+        "when": "(pending)",
+        "message": "Binning grid too coarse for current (small) bandwidth: consider increasing 'gridsize'",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.class-intervals.jittering",
+        "when": "(pending)",
+        "message": "jittering in bclust",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.class-intervals.large-n-sampling",
+        "when": "(pending)",
+        "message": "N is large, and some styles will run very slowly; sampling imposed",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.class-intervals.missing-values",
+        "when": "(pending)",
+        "message": "var has missing values, omitted in finding classes",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.class-intervals.n-equals-distinct",
+        "when": "(pending)",
+        "message": "n same as number of different finite values\\neach different finite value is a separate class",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.class-intervals.n-exceeds-distinct",
+        "when": "(pending)",
+        "message": "n greater than number of different finite values\\nn reset to number of different finite values",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.class-intervals.range-exceeds-breaks",
+        "when": "(pending)",
+        "message": "variable range greater than fixedBreaks",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.dist.na-coercion",
+        "when": "(pending)",
+        "message": "NAs introduced by coercion",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.kmeans.empty-cluster",
+        "when": "(pending)",
+        "message": "empty cluster: try a better set of initial centers",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.kmeans.nonconvergence-many",
+        "when": "(pending)",
+        "message": "did not converge in {iterations} iterations",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.kmeans.nonconvergence-one",
+        "when": "(pending)",
+        "message": "did not converge in 1 iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.kmeans.quick-transfer-limit",
+        "when": "(pending)",
+        "message": "Quick-TRANSfer stage steps exceeded maximum (= {steps})",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.non-finite-as-na",
+        "when": "(pending)",
+        "message": "treating non-finite values as NA",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -55,14 +55,13 @@
           }
         ],
         "tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+        "description": "Least-squares coefficients for a vector response. Equivalent to R's `qr.coef()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -108,15 +107,14 @@
         ],
         "resultType": "matrix",
         "tsSignature": "(q: QR, y: MatrixInput): number[][]",
+        "description": "Least-squares coefficients for each column of a matrix response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -162,15 +160,14 @@
         ],
         "resultType": "numeric-vector-or-rows",
         "tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+        "description": "Least-squares coefficients.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -206,8 +203,7 @@
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
-      "warnings"
+      "conditions"
     ]
   },
   "interface": {

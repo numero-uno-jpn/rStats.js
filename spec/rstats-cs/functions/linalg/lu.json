@@ -60,14 +60,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "P",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Permutation matrix (m x m).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "L",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Unit lower triangular (m x min(m, n)).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "U",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Upper triangular (min(m, n) x n).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -144,15 +184,31 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "linalg.lu.exact-singular-matrix",
+        "when": "(pending)",
+        "message": "LAPACK routine '{method}': matrix is exactly singular, U[i,i]={value}, i={iteration}",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

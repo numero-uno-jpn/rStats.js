@@ -86,14 +86,13 @@
           }
         ],
         "tsSignature": "(x: Sample, y: Sample, fun?: OuterFun): number[][]",
+        "description": "Outer product of two vectors: the matrix of `fun(x[i], y[j])`. Equivalent to R's `outer()`. `fun` is `\"*\"`\n(default), `\"+\"`, `\"-\"`, `\"/\"`, `\"^\"` or a function of two numbers, given as the third argument or as the option\n`fun` (giving both is a RangeError).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -190,14 +189,13 @@
           }
         ],
         "tsSignature": "(x: Sample, y: Sample, options: OuterOptions): number[][]",
+        "description": "Outer product of two vectors, with the operation in the options: `outer(x, y, { fun: \"+\" })`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -263,10 +261,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

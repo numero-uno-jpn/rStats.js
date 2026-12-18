@@ -51,18 +51,17 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Lower limit. Default `0`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               },
               {
                 "id": "max",
@@ -73,18 +72,17 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Upper limit. Default `1`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "description": "Lower and upper limits of the interval.",
@@ -138,10 +136,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

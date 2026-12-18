@@ -627,14 +627,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: CvGlmnetOptions): CvGlmnetResult",
+        "description": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1249,14 +1248,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
+        "description": "Cross-validate a penalized generalized linear model with a categorical response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -1278,14 +1276,198 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "fit",
+        "type": "typescript-type",
+        "tsType": "GlmnetResult",
+        "description": "Full-data penalized fit associated with cross-validation.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lambda",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The full fit's penalty values, the whole path (as R): each fold's fit is taken at them, past the end of the fold's\nown path at its last lambda.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cvm",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Mean cross-validated loss at each penalty value, weighted by the observation weights (grouped: the folds' weighted\nmeans weighted by the folds' sums of weights), as R; the AUC is the plain mean of the folds' AUCs.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cvsd",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Estimated standard error of the cross-validated loss: the square root of the weighted mean of the squared\ndeviations from `cvm` over n - 1 (grouped: over the number of folds - 1), as R.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cvup",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Upper one-standard-error bound for the cross-validated loss.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cvlo",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Lower one-standard-error bound for the cross-validated loss.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nzero",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Number of nonzero coefficients at each penalty value. Multinomial, as R: ungrouped, the median over the classes of\ntheir counts; grouped, the number of rows of the coefficient matrix nonzero in some class, the intercepts' among them.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lambdaMin",
+        "type": "number",
+        "tsType": "number",
+        "description": "Penalty value minimizing the mean cross-validated loss.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lambda1se",
+        "type": "number",
+        "tsType": "number",
+        "description": "Largest penalty within one standard error of the minimum loss.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "foldid",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Fixed fold assignment for deterministic cross-validation.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "name",
+        "type": "string",
+        "tsType": "string",
+        "description": "Name of the cross-validation measure used.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit, the replacement of\na measure the family has not (`typeMeasure`), those of the folds' fits (a class of fewer than 8 observations),\nthen cv.glmnet's: the change of `typeMeasure` from \"auc\" to\n\"deviance\" when the folds have fewer than 10 observations on average, and `grouped` set to false when they have\nfewer than 3. With a mean of 10 or more, a fold under 10 observations or with one class also changes \"auc\" to\n\"deviance\" (`name` says so), without a warning; R computes the AUC there.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitPreval",
+        "type": "typescript-type",
+        "tsType": "number[][] | number[][][]",
+        "description": "Held-out predictions retained when keep is enabled.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -1293,10 +1475,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -1620,15 +1799,139 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.glmnet.auc-fold-size",
+        "when": "(pending)",
+        "message": "Too few (< 10) observations per fold for type.measure='auc' in cv.lognet; changed to type.measure='deviance'. Alternatively, use smaller value for nfolds",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.few-in-class",
+        "when": "(pending)",
+        "message": "one multinomial or binomial class has fewer than 8  observations; dangerous ground",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.gaussian-measure",
+        "when": "(pending)",
+        "message": "Only mse, deviance, mae available as type.measure for Gaussian models; mse used instead",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.grouped-enforced",
+        "when": "(pending)",
+        "message": "Option grouped=FALSE enforced in cv.glmnet, since < 3 observations per fold",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.multinomial-measure",
+        "when": "(pending)",
+        "message": "Only deviance, class, mse, mae available as type.measure for Multinomial models; deviance used instead",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.pmax-exceeded",
+        "when": "(pending)",
+        "message": "from glmnet C++ code (error code -{errorCode}); Number of nonzero coefficients along the path exceeds pmax={pmax} at {lambda}th lambda value; solutions for larger lambdas returned",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.glmnet.poisson-measure",
+        "when": "(pending)",
+        "message": "Only deviance, mse, mae available as type.measure for Poisson models; deviance used instead",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

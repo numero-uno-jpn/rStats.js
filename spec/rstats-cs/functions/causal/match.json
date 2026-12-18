@@ -233,14 +233,198 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "indexTreated",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Rows (1-based) of the treated unit of each pair.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "indexControl",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Rows (1-based) of the control unit of each pair.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Weight of each pair: `1 / M`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "indexDropped",
+        "type": "typescript-type",
+        "tsType": "null | number[]",
+        "description": "Rows (1-based) of the dropped units that appear in no pair (R's `index.dropped`), only when a caliper is given;\n`null` otherwise or when none. Under ATE a dropped unit can still be another unit's match and is then not listed.\nWithout a caliper R lists none even when units are dropped (`ndrops` counts them).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "caliper",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "The caliper as given (in standard deviations), `null` without one.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ecaliper",
+        "type": "number-or-null",
+        "tsType": "null | number",
+        "description": "The caliper on the scale of `x` (R's `ecaliper`), `null` without one.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nobs",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of units (R's `nobs`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "wnobs",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of matched units (R's `wnobs`: units that found their matches).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ndrops",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of matched-for units left without matches, for either reason (R's `ndrops`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimand",
+        "type": "string",
+        "tsType": "MatchEstimand",
+        "description": "The estimand.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "M",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of matches per matched unit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tieSizes",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Size of each candidate set from which matches were drawn at random (more candidates than needed at equal\ndistance), in the order of the draws. Empty when there were no ties; the pairs are then R's. With sets of 2 only\nthe pairs and the random numbers used are also R's; larger sets are broken by rStats.js's own rule (see\n{@link match}).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): Match's warning that the group to be\nmatched is the larger one (ATT with more treated than controls, ATE with groups of different sizes, ATC with more\ncontrols than treated), and that no unit could be matched.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -248,10 +432,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -530,15 +711,85 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "causal.match.no-valid-matches",
+        "when": "(pending)",
+        "message": "'Match' object contains no valid matches (probably because of the caliper or the exact option).",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "causal.match.unequal-control-dropped",
+        "when": "(pending)",
+        "message": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some obs will be dropped.  You may want to estimate ATC instead",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "causal.match.unequal-control-treated",
+        "when": "(pending)",
+        "message": "replace==FALSE, but there are more (weighted) control obs than treated obs.  Some control obs will not be matched.  You may want to estimate ATT instead.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "causal.match.unequal-treated-control",
+        "when": "(pending)",
+        "message": "replace==FALSE, but there are more (weighted) treated obs than control obs.  Some treated obs will not be matched.  You may want to estimate ATC instead.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

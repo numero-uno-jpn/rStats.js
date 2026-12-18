@@ -51,17 +51,16 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Treatment label whose component is treated as inactive and omitted from the component estimates.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -71,17 +70,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "default": "+",
+                "description": "Separator used to split combination-treatment labels into component names; default `\"+\"`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -121,14 +121,212 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "comps",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The component names (without the `inactive` one), sorted.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Comp.common",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The common-effect estimate of each component (NaN for a component the comparisons do not identify, as netmeta's NA).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seComp.common",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard error of each common-effect component estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Comp.random",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The random-effects estimate of each component.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seComp.random",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard error of each random-effects component estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "trts",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The treatment (combination) names, sorted.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Comb.common",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The common-effect estimate of each treatment, the sum of its components (NaN when one of them is not identified).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seComb.common",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard error of each common-effect treatment estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Comb.random",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The random-effects estimate of each treatment, the sum of its components.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "seComb.random",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard error of each random-effects treatment estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "Q.additive",
+        "type": "number",
+        "tsType": "number",
+        "description": "Q of the additive model (weighted residual sum of squares).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df.Q.additive",
+        "type": "number",
+        "tsType": "number",
+        "description": "Degrees of freedom of the additive Q (comparisons minus the rank of the design matrix).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The between-study variance.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -136,10 +334,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -199,15 +394,47 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.discomb.components-not-identifiable",
+        "when": "(pending)",
+        "message": "The following components are not uniquely identifiable: {names}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "meta.netmeta.missing-te",
+        "when": "(pending)",
+        "message": "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

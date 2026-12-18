@@ -541,14 +541,212 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "methodReg",
+        "type": "string",
+        "tsType": "McregMethod",
+        "description": "The regression method, in full.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "methodCi",
+        "type": "string",
+        "tsType": "McregCiMethod",
+        "description": "The interval method, in full.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "methodBootstrapCi",
+        "type": "string",
+        "tsType": "McregBootstrapCiMethod",
+        "description": "The bootstrap interval, in full (bootstrap methods only).",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "The level of the intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "errorRatio",
+        "type": "number",
+        "tsType": "number",
+        "description": "The ratio of the error variances used (1 for Passing-Bablok).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of pairs used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "intercept",
+        "type": "typescript-type",
+        "tsType": "McregCoefficient",
+        "description": "The intercept (mcr's row `Intercept` of `@para`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "slope",
+        "type": "typescript-type",
+        "tsType": "McregCoefficient",
+        "description": "The slope (mcr's row `Slope` of `@para`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "xmean",
+        "type": "number",
+        "tsType": "number",
+        "description": "The mean of x (least squares, Deming), the weighted mean (weighted least squares; the last iteration's for weighted\nDeming), for equivariant Passing-Bablok and Theil-Sen the x where the analytical variance of the line is least\n(mcr's \"center of gravity\" x_w, whatever `methodCi`; `NaN` where not defined), `NaN` for Passing-Bablok.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Weighted Deming: the weights of the last iteration (mcr's `@weight`); Infinity where beyond the double range.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "jackknife",
+        "type": "typescript-type",
+        "tsType": "{ intercept: number[]; slope: number[]; }",
+        "description": "Jackknife: the leave-one-out coefficients (mcr's `@B0jack`, `@B1jack`; also for the BCa interval).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bootstrap",
+        "type": "typescript-type",
+        "tsType": "{ intercept: number[]; slope: number[]; sigmaIntercept: number[]; sigmaSlope: number[]; globalSigma: [number, number]; nsamples: number; }",
+        "description": "Bootstrap: the coefficients of the resamples kept, in the order drawn (mcr's `@B0`, `@B1`), their standard errors\n(`@sigmaB0`, `@sigmaB1`: the standard deviation of the nested estimates, the analytical standard error for Deming,\nthe analytical ones of equivariant Passing-Bablok and Theil-Sen, the jackknife one for weighted Deming with BCa,\nelse `NaN`), the global standard errors (`@glob.sigma`) and the number of resamples kept.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cusum",
+        "type": "typescript-type",
+        "tsType": "{ nPos: number; nNeg: number; maxCusum: number; }",
+        "description": "Passing-Bablok: the linearity statistic (mcr's `calcCUSUM`): the numbers of points above and below the line and\nthe largest absolute cumulative sum of their scores ordered along the line.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings (the weighted Deming iteration not converging, degenerate resamples, an undefined interval).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -556,10 +754,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -867,15 +1062,121 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "htest.mcreg.analytical-intercept-undefined",
+        "when": "(pending)",
+        "message": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.mcreg.analytical-slope-undefined",
+        "when": "(pending)",
+        "message": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.mcreg.nonconvergence-iterations",
+        "when": "(pending)",
+        "message": "no konvergence after {iterations} iterations",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.mcreg.passing-bablok-too-few-points",
+        "when": "(pending)",
+        "message": "the Passing-Bablok interval is not defined for so few points: its limits are -Inf and Inf",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.mcreg.resampling-x-identical",
+        "when": "(pending)",
+        "message": "Resampling {method} regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.mcreg.resampling-x-or-y-identical",
+        "when": "(pending)",
+        "message": "Resampling {method} regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

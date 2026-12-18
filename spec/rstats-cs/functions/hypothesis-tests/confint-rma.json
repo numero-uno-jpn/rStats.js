@@ -130,14 +130,114 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "random",
+        "type": "typescript-type",
+        "tsType": "{ dim: number[]; rowNames: string[]; colNames: string[]; rows: { estimate: number; \"ci.lb\": number; \"ci.ub\": number; }[]; }",
+        "description": "The estimates and intervals of tau^2, tau, I^2 (%) and H^2, as a 4 x 3 matrix with names.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "digits",
+        "type": "typescript-type",
+        "tsType": "Record<string, string>",
+        "description": "Fixed display settings: the number of digits for each kind of output.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.null",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "True when the Q-profile confidence set is empty (both bounds below 0, reported as [0, 0]), as metafor; otherwise\nfalse (before 1.34.1 always false).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lb.sign",
+        "type": "string",
+        "tsType": "string",
+        "description": "The display sign of the lower bound: \"<\" for an empty Q-profile set (as metafor), otherwise the empty string.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ub.sign",
+        "type": "string",
+        "tsType": "string",
+        "description": "The display sign of the upper bound: \"<\" for an empty Q-profile set (as metafor), otherwise the empty string.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2.min",
+        "type": "string",
+        "tsType": "string",
+        "description": "A fixed setting for the smallest tau^2, always \"0\".",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. confint gives none of its own (experiments/check134-C2-rma.json).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -145,10 +245,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

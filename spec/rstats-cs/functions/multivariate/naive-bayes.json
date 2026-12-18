@@ -193,14 +193,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric\npredictor (its mean and standard deviation) and the proportions of the levels within each class for each\ncategorical one (strings, logicals; smoothed by `laplace`). Missing values are left out per predictor. Use\n{@link naiveBayesPredict} for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`\nin R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -362,17 +361,16 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Predictor names corresponding to the columns of a matrix input.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "description": "Smoothing and prior-probability settings, with optional names for matrix columns.",
@@ -388,14 +386,13 @@
           }
         ],
         "tsSignature": "(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[]; }): NaiveBayesFit",
+        "description": "A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by\n`names`) and the classes, as e1071's `naiveBayes(x, y)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -418,14 +415,106 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "levels",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "The classes (the levels of the response)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "apriori",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The number of training rows of each class (e1071's `apriori`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "predictors",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "The predictors in order, each with its table",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tables",
+        "type": "typescript-type",
+        "tsType": "Readonly<Record<string, NaiveBayesTable>>",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "warnings",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "(pending)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        },
+        "pending": [
+          "description"
+        ]
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -433,10 +522,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

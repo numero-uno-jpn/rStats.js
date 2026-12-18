@@ -93,14 +93,82 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "family",
+        "type": "glm-family-name",
+        "tsType": "GlmFamilyName",
+        "description": "The family's name, such as `\"binomial\"`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "link",
+        "type": "typescript-type",
+        "tsType": "GlmLink",
+        "description": "The link: any named link (for `quasi`, one of its own list). Default: the family's default link.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variance",
+        "type": "quasi-variance",
+        "tsType": "QuasiVariance",
+        "description": "Variance function of `quasi`. Default `\"constant\"`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "theta",
+        "type": "number",
+        "tsType": "number",
+        "description": "The shape of `\"negative.binomial\"` (MASS's `negative.binomial(theta)`): the variance is mu + mu^2 / theta.\nPositive; `Infinity` is the Poisson limit.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "thetaEstimated",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Set on the fits of `glmNb`: theta was estimated by maximum likelihood, and the dispersion is 1 (R's class\n`negbin`). Without it the dispersion of a negative binomial `glm` is estimated, as R's `summary.glm` does.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -172,10 +240,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

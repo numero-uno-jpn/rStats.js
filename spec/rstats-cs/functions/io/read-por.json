@@ -184,14 +184,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "data",
+        "type": "data-frame",
+        "tsType": "DataFrame",
+        "description": "The data: one array per column, in the file's order (or the order of `colSelect`'s selection kept in the file's\norder, as haven does). Numbers, strings, and `null` for a missing value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variables",
+        "type": "typescript-type",
+        "tsType": "readonly FileVariable[]",
+        "description": "One entry per column of `data`, in the same order",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "label",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The file's label (the data set label of SAS, the file label of SPSS); null when empty",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nrow",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of rows of `data`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "encoding",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The character encoding the strings were read in (TextDecoder's name: \"utf-8\", \"shift_jis\", \"windows-1252\", ...):\nthe one given, the one the file declares, or the one found for a file that declares none; null for a portable\nfile (its characters are the portable set)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "Warnings about the reading (an ambiguous end of a transport file, an encoding found); empty when none",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [

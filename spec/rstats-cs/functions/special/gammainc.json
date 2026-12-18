@@ -81,14 +81,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "lower",
+        "type": "number",
+        "tsType": "number",
+        "description": "Lower incomplete gamma function gamma(a, x) = integral from 0 to x of t^(a-1) e^-t dt.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "number",
+        "tsType": "number",
+        "description": "Upper incomplete gamma function Gamma(a, x) = integral from x to Inf of t^(a-1) e^-t dt.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logLower",
+        "type": "number",
+        "tsType": "number",
+        "description": "log of `lower` (finite where `lower` overflows).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logUpper",
+        "type": "number",
+        "tsType": "number",
+        "description": "log of `upper`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],
@@ -97,10 +151,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

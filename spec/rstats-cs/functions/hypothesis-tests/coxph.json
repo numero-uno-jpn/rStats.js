@@ -604,14 +604,13 @@
           }
         ],
         "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
+        "description": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, an `id` has more than one event among the rows used, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1195,14 +1194,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Fit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or\n`Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,\n`ns(x, df = 3)`, factors, interactions, `.`), `strata(g)` (one or more variables, crossed; no coefficient) and\n`cluster(id)` (the robust variance, as the option `cluster`). Factors are coded as with an intercept, which the Cox\nmodel then leaves out. Rows with a missing value are dropped (`rows` lists those used).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -1225,25 +1223,692 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "coxZphData",
+        "type": "typescript-type",
+        "tsType": "CoxphZphData",
+        "description": "The processed data that {@link coxZph } uses (plain data: a copy of the fit works). R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Coefficients (NaN for R's NA: an aliased column or one whose information fell below the tolerance)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "var",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Variance matrix of the coefficients (array of rows): the robust variance when `usedRobust` (R's `var`), else the\nmodel-based one",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "loglik",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "Log partial likelihood at the starting values and at the end",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "score",
+        "type": "number",
+        "tsType": "number",
+        "description": "The score test statistic at the starting values",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "wald",
+        "type": "number",
+        "tsType": "number",
+        "description": "The Wald statistic of the non-NA coefficients (against `init` when given)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "iter",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of iterations (`iterMax + 1` for right-censored fits, `iterMax` for counting-process fits when they ran out).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "means",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The means used to centre the covariates (0 for the columns not centred)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of observations used",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nevent",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of events",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nId",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of distinct subjects, only when id was supplied.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "linearPredictors",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Linear predictors (centred by the means), one per observation used, in input order",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Model-based (naive) standard errors of the coefficients, also when `usedRobust` (R's column `se(coef)`; the robust\nones are `robustSe`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "z",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Wald z statistics (coefficient / `robustSe` when `usedRobust`, else / `se`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "p",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Two-sided p-values `Pr(>|z|)`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stdError",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Alias of `se`: the same array.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "zValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Alias of `z`: the same array.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Alias of `p`: the same array.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lower",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Lower confidence limits of exp(coef) (from `robustSe` when `usedRobust`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Upper confidence limits of exp(coef) (from `robustSe` when `usedRobust`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "confLevel",
+        "type": "number",
+        "tsType": "number",
+        "description": "Confidence level of `lower` and `upper`, copied from the fit option (default 0.95).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "logtest",
+        "type": "typescript-type",
+        "tsType": "CoxphTest",
+        "description": "Likelihood ratio test",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sctest",
+        "type": "typescript-type",
+        "tsType": "CoxphTest",
+        "description": "Score (log-rank) test",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "waldtest",
+        "type": "typescript-type",
+        "tsType": "CoxphTest",
+        "description": "Wald test (with the robust variance when `usedRobust`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rsq",
+        "type": "typescript-type",
+        "tsType": "{ rsq: number; maxrsq: number; }",
+        "description": "R^2 (1 - exp(-logtest / n)) and its maximum (1 - exp(2 loglik[0] / n))",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "usedRobust",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the robust variance was used (R's `used.robust`). False also when it was asked for but there is nothing to\ncompute it from (no events, or every coefficient NaN), as R.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naiveVar",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The model-based variance (R's `naive.var`); only when `usedRobust`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "robustSe",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Robust standard errors, the square roots of the diagonal of `var` (R's `robust se`); only when `usedRobust`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rscore",
+        "type": "number",
+        "tsType": "number",
+        "description": "The robust score test statistic at `init` (R's `rscore`); only when `usedRobust`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "robscore",
+        "type": "typescript-type",
+        "tsType": "CoxphTest",
+        "description": "The robust score test (R's `robscore`: `rscore`, the number of non-NaN coefficients); only when `usedRobust`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in order of first appearance.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "varUnits",
+        "type": "typescript-type",
+        "tsType": "CoxphVarUnits",
+        "description": "The variance `var` in units of powers of 2, var_ab = unit_ab 2^(exp_a + exp_b) (representable where `var` is\nnot, covariates near 1e±300): `emmeans` uses it. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residualInputs",
+        "type": "typescript-type",
+        "tsType": "CoxphResidualInputs",
+        "description": "What {@link coxphResiduals } refits from (plain data: a copy of the fit works). R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "formula",
+        "type": "string",
+        "tsType": "string",
+        "description": "The formula.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The coefficients' names, such as `\"age\"`, `\"factor(ph.ecog)1\"`, `\"poly(age, 2)1\"`.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "termLabels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The terms' labels (strata() terms included, as R; cluster() left out).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "assign",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The term of each coefficient (1-based).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rows",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "0-based rows of the data used.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of the strata (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`), with strata() terms.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "frailty",
+        "type": "typescript-type",
+        "tsType": "CoxphFrailty",
+        "description": "The frailty term, with a frailty() term in the formula (1.26.0). The fit's other values are then those of the\nfixed coefficients of the penalized fit: `var` the fixed block of the inverse penalized information (R's `var`),\n`var2` the sandwich H⁻¹ I H⁻¹ (R's `var2`, whose roots are the printout's `se2`), `coefDf` the coefficients'\ndegrees of freedom; `loglik` the null and the final (unpenalized) partial likelihood; `logtest` the likelihood\nratio on the total degrees of freedom; the score test, the robust variance and the R² are not computed (NaN).",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "var2",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "With a frailty term: H⁻¹ I H⁻¹ of the fixed coefficients (R's `var2`).",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefDf",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "With a frailty term: the degrees of freedom of each fixed coefficient (R's `df`, var2 / var).",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "formulaInfo",
+        "type": "typescript-type",
+        "tsType": "FormulaModelInfo",
+        "description": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): the predictions on new data and `emmeans` use it. Plain data, so a copy of\nthe fit (a spread or JSON) works as the fit. R has no such element (R keeps the like in `terms` and `xlevels`).",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "survInfo",
+        "type": "typescript-type",
+        "tsType": "SurvFormulaInfo",
+        "description": "The formula's coefficient names, terms and strata, for the predictions on new data and `coxZph`. R has no such element.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coxFrame",
+        "type": "typescript-type",
+        "tsType": "CoxphFrame",
+        "description": "The model frame that `survfit` and `coxphForestData` use (absent with frailty or tt() terms). R has no such element.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -1652,15 +2317,376 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "(pending)",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "(pending)",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.coxph.cluster-ignored-robust-false",
+        "when": "(pending)",
+        "message": "cluster specified with robust=FALSE, cluster ignored",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.coxph.infinite-coefficient-kind",
+        "when": "(pending)",
+        "message": "Loglik converged before variable  {variables} ; beta may be infinite. ",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.coxph.infinite-coefficient-list",
+        "when": "(pending)",
+        "message": "Loglik converged before variable  {variables} ; coefficient may be infinite. ",
+        "evidence": [
+          "runtime"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.coxph.infinite-coefficients",
+        "when": "(pending)",
+        "message": "one or more coefficients may be infinite",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "(pending)",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "(pending)",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "(pending)",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "(pending)",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "(pending)",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.newton-raphson.non-convergence",
+        "when": "(pending)",
+        "message": "the Newton-Raphson iterations did not converge: a coefficient may be infinite",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "(pending)",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.survival.iteration-nonconvergence",
+        "when": "(pending)",
+        "message": "Ran out of iterations and did not converge",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.survreg.invalid-status-na",
+        "when": "(pending)",
+        "message": "Invalid status value, converted to NA",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "(pending)",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "(pending)",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "(pending)",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "(pending)",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.not-converged-iterations",
+        "when": "(pending)",
+        "message": "_NOT_ converged in {count} iterations",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "numerics.integrate.not-converged-one-iteration",
+        "when": "(pending)",
+        "message": "_NOT_ converged in {count} iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

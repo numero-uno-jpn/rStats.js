@@ -224,14 +224,138 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "cluster",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The cluster (1 to k) of each value, in the order given",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "centers",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The (weighted) mean of each cluster, increasing",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "withinss",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The (weighted) sum of squares within each cluster",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "size",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The size of each cluster: the number of its values, or the sum of their weights",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "totss",
+        "type": "number",
+        "tsType": "number",
+        "description": "The (weighted) total sum of squares about the mean",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "totWithinss",
+        "type": "number",
+        "tsType": "number",
+        "description": "The sum of `withinss`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "betweenss",
+        "type": "number",
+        "tsType": "number",
+        "description": "`totss - totWithinss`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bic",
+        "type": "typescript-type",
+        "tsType": "readonly { readonly k: number; readonly bic: number; }[]",
+        "description": "The BIC of each k tried (one value for a fixed k), with its k",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "Warnings (k reduced to the number of distinct values, a choice at an end of the range of k)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -503,15 +627,85 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "multivariate.ckmeans.max-at-bound",
+        "when": "(pending)",
+        "message": "Max number of clusters used. Consider increasing k!\n",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.ckmeans.max-exceeds-unique",
+        "when": "(pending)",
+        "message": "Max number of clusters is greater than the unique number of\nelements in the input vector, and k.max is set to the number of\nunique number of input values.\n",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.ckmeans.min-at-bound",
+        "when": "(pending)",
+        "message": "Min number of clusters used. Consider decreasing k!\n",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "multivariate.ckmeans.min-exceeds-unique",
+        "when": "(pending)",
+        "message": "Min number of clusters is greater than the unique number of elements in\nthe input vector, both k.min and k.max are set to the number of\nunique number of input values.\n",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

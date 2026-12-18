@@ -55,14 +55,13 @@
           }
         ],
         "tsSignature": "(q: QR, y: Float64Array | readonly number[]): number[]",
+        "description": "Computes `t(Q) %*% y` for a vector `y`. Equivalent to R's `qr.qty()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -108,15 +107,14 @@
         ],
         "resultType": "matrix",
         "tsSignature": "(q: QR, y: MatrixInput): number[][]",
+        "description": "Computes `t(Q) %*% y` for a matrix `y`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -162,15 +160,14 @@
         ],
         "resultType": "numeric-vector-or-rows",
         "tsSignature": "(q: QR, y: VectorOrMatrix): number[] | number[][]",
+        "description": "Computes `t(Q) %*% y`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -202,10 +199,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

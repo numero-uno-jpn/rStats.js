@@ -218,6 +218,75 @@ function collectPublicTypeReferences(type, destination, visited = new Set(), dep
 function documentationFor(symbol) {
   return ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim();
 }
+/**
+ * The text of the /** comment *\/ just before a property of an inline type literal, as in
+ * `options: { /** Rate. *\/ rate?: number }`: the compiler attaches no JSDoc to such members, so getDocumentationComment
+ * is empty for them. The text before the first block tag, trimmed; "" when there is no such comment.
+ */
+function leadingDocComment(declaration) {
+  const file = declaration.getSourceFile();
+  // the trivia before the member (getLeadingCommentRanges skips a comment on the line of the previous token, as in
+  // `{ /** doc *\/ sm?: ... }`)
+  const trivia = file.text.slice(declaration.pos, declaration.getStart(file));
+  const comments = [...trivia.matchAll(/\/\*\*(?!\*)([\s\S]*?)\*\//g)];
+  const last = comments.at(-1);
+  if (!last || trivia.slice(last.index + last[0].length).trim() !== "") return "";
+  const lines = last[1].split(/\r?\n/).map((line) => line.replace(/^\s*\* ?/, ""));
+  const tag = lines.findIndex((line) => /^\s*@[A-Za-z]/.test(line));
+  return (tag < 0 ? lines : lines.slice(0, tag)).join("\n").trim();
+}
+/** The TSDoc of a property: its JSDoc, else the comment before it in an inline type literal. */
+function propertyDocumentation(property, declaration) {
+  return documentationFor(property) || leadingDocComment(declaration);
+}
+/**
+ * The `@param name.member text` tags of a signature's declaration (TSDoc of the members of an inline type literal
+ * parameter, as `@param options.rate Rate. Default \`1\`.`): parameter name -> member name -> text.
+ */
+function dottedParamDocs(declaration) {
+  const out = new Map();
+  if (!declaration) return out;
+  for (const tag of ts.getJSDocTags(declaration)) {
+    if (!ts.isJSDocParameterTag(tag) || !ts.isQualifiedName(tag.name) || !ts.isIdentifier(tag.name.left)) continue;
+    const text = (ts.getTextOfJSDocComment(tag.comment) ?? "").replace(/^\s*-\s+/, "").trim();
+    if (!text) continue;
+    const members = out.get(tag.name.left.text) ?? new Map();
+    if (!members.has(tag.name.right.text)) members.set(tag.name.right.text, { text, defaults: true });
+    out.set(tag.name.left.text, members);
+  }
+  return out;
+}
+/**
+ * The members an options parameter's @param text documents in the form "`member`: text" (at its start or after a
+ * sentence or clause), as `@param options \`tol\`: relative tolerance ... Default: \`1e-7\`.`: member -> its segment.
+ * Their defaults are not read (the prose may name other values, "whether the default \`ncol\` is ...").
+ */
+function proseMemberDocs(text) {
+  const out = new Map();
+  const starts = [...String(text ?? "").matchAll(/(?:^|(?<=[.;]\s+))`([A-Za-z_$][\w$]*)`:\s+/g)];
+  starts.forEach((match, index) => {
+    const end = index + 1 < starts.length ? starts[index + 1].index : text.length;
+    const segment = text.slice(match.index + match[0].length, end).trim().replace(/;$/, "").trim();
+    if (segment && !out.has(match[1])) out.set(match[1], { text: segment, defaults: false });
+  });
+  return out;
+}
+/** Whether a parameter's type (undefined and null aside) is an object record (an options bag), not an array. */
+function isRecordType(type) {
+  const members = (type.flags & ts.TypeFlags.Union) !== 0 ? type.types : [type];
+  const active = members.filter((member) => (member.flags & (ts.TypeFlags.Undefined | ts.TypeFlags.Null)) === 0);
+  return active.length > 0 && active.every((member) =>
+    (member.flags & (ts.TypeFlags.Object | ts.TypeFlags.Intersection)) !== 0 &&
+    !checker.isArrayType(member) && !checker.isTupleType(member) && member.getCallSignatures().length === 0);
+}
+/**
+ * The TSDoc summary of one call signature: the first paragraph of the comment of its own declaration (an overload's
+ * TSDoc), "" when the declaration has none.
+ */
+function signatureSummary(signature) {
+  const text = ts.displayPartsToString(signature.getDocumentationComment(checker)).trim();
+  return text.split(/\r?\n[ \t]*\r?\n/)[0].trim();
+}
 function staticLiteral(node) {
   if (!node) return { known: false };
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return { known: true, value: node.text };
@@ -256,13 +325,18 @@ function documentedDefault(rawDescription, type) {
   const description = rawDescription.replace(/\bR(?:'s|’s)?\s+(?:own\s+)?defaults?\b[^.;)\n]*/gi, "");
   // several defaults that differ ("readTable's default false, readCsv's and readDelim's true", a type shared by
   // functions with different defaults): none is this function's
-  const stated = [...description.matchAll(/\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(`[^`]+`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/gi)]
+  // "the default `from`" names another value's default (densityPlotData's cut: "How many bandwidths beyond the data
+  // the default `from` and `to` reach. Default `3`."): a default after an article or a possessive is not a statement
+  const ARTICLE = String.raw`(?<!\b(?:the|a|an|its|their|whose)\s+)`;
+  const stated = [...description.matchAll(new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+(` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)`, "gi"))]
     .map((match) => match[1].replace(/^`|`$/g, ""));
   if (new Set(stated).size > 1) return { known: false };
+  // alternatives ("Default 8 or 4.685", rlm's c by psi function): the default depends on other options
+  if (new RegExp(ARTICLE + String.raw`\bdefaults?(?:\s+(?:to|is|value))?\s*:?[ \t]+(?:` + "`[^`]+`" + String.raw`|"[^"]*"|'[^']*'|[^\s,;.)]+)\s*,?\s+or\s`, "i").test(description)) return { known: false };
   // another function's default ("readTable's default false"): the default depends on the function
   if (/\b[A-Za-z][\w.]*(?:'s|’s)\s+defaults?\b/.test(description)) return { known: false };
-  const explicit = /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+`([^`]+)`/i.exec(description) ??
-    /\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)/i.exec(description);
+  const explicit = new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+` + "`([^`]+)`", "i").exec(description) ??
+    new RegExp(ARTICLE + String.raw`\bdefault(?:s)?(?:\s+(?:to|is|value))?\s*:?[ \t]+("[^"]*"|'[^']*'|true|false|null|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)`, "i").exec(description);
   const quotedBeforeDefault = /["']([^"']+)["']\s*,?\s*\(?\s*default\b/i.exec(description.replace(/`/g, ""));
   const rawValue = explicit?.[1] ?? quotedBeforeDefault?.[1];
   if (!rawValue) return { known: false };
@@ -286,7 +360,12 @@ function documentedDefault(rawDescription, type) {
   return { known: false, expression: raw };
 }
 
-function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
+/**
+ * `memberDocs` (member name -> { text, defaults }, from the parameter's dotted @param tags and "\`member\`: text"
+ * prose) documents the members of this type's own object without TSDoc of their own (through unions and
+ * intersections), never those of nested objects; `defaults` false: no default is read from the text.
+ */
+function uiTypeShape(type, location, depth = 0, ancestors = new Set(), memberDocs = undefined) {
   const flags = type.flags;
   const symbolName = type.aliasSymbol?.getName() ?? type.getSymbol?.()?.getName();
   let text = symbolName ?? "complex";
@@ -328,13 +407,13 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
     const activeTypes = type.types.filter((member) => (member.flags & ts.TypeFlags.Undefined) === 0);
     if (activeTypes.length === 1) {
       return {
-        ...uiTypeShape(activeTypes[0], location, depth + 1, ancestors),
+        ...uiTypeShape(activeTypes[0], location, depth + 1, ancestors, memberDocs),
         text,
         ...(alias ? { alias } : {}),
         ...(allowsUndefined ? { allowsUndefined: true } : {}),
       };
     }
-    const variants = activeTypes.map((member) => uiTypeShape(member, location, depth + 1, ancestors));
+    const variants = activeTypes.map((member) => uiTypeShape(member, location, depth + 1, ancestors, memberDocs));
     const literalValues = activeTypes.map((member) => {
       if (member.flags & ts.TypeFlags.StringLiteral) return member.value;
       if (member.flags & ts.TypeFlags.NumberLiteral) return member.value;
@@ -350,7 +429,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
     };
   }
   if (flags & ts.TypeFlags.Intersection) {
-    return { ...base, kind: "intersection", members: type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors)) };
+    return { ...base, kind: "intersection", members: type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors, memberDocs)) };
   }
   if (checker.isTupleType(type)) {
     return { ...base, kind: "tuple", elements: checker.getTypeArguments(type).map((item) => uiTypeShape(item, location, depth + 1, ancestors)) };
@@ -405,8 +484,10 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
           (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
       const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
-      const description = documentationFor(property);
-      const docDefault = documentedDefault(description, propertyType);
+      const own = propertyDocumentation(property, declaration);
+      const fromParameter = own ? undefined : memberDocs?.get(property.getName());
+      const description = own || fromParameter?.text || "";
+      const docDefault = fromParameter && !fromParameter.defaults ? { known: false } : documentedDefault(description, propertyType);
       return [{
         name: property.getName(),
         optional: (property.flags & ts.SymbolFlags.Optional) !== 0,
@@ -446,8 +527,12 @@ for (const entry of entryPoints) {
     let constructSignatures = [];
     if (valueExport && declaration) {
       const type = checker.getTypeOfSymbolAtLocation(resolved, declaration);
-      callSignatures = type.getCallSignatures().map((signature, index) => ({
+      callSignatures = type.getCallSignatures().map((signature, index) => {
+        const memberDocs = dottedParamDocs(signature.getDeclaration());
+        const summary = signatureSummary(signature);
+        return {
         id: `sig-${String(index + 1).padStart(2, "0")}`,
+        ...(summary ? { description: summary } : {}),
         parameters: signature.getParameters().map((parameter, position) => {
           const parameterDeclaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
           return {
@@ -465,7 +550,12 @@ for (const entry of entryPoints) {
               ? (() => {
                   const literal = staticLiteral(parameterDeclaration.initializer);
                   const parameterType = checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration);
-                  const docDefault = documentedDefault(documentationFor(parameter), parameterType);
+                  // an options bag's @param text states its members' defaults ("\`naAction\`: \`"omit"\` (default)"),
+                  // never one for the bag itself (other than an object literal)
+                  const stated = documentedDefault(documentationFor(parameter), parameterType);
+                  const docDefault = isRecordType(parameterType) &&
+                    !(stated.known && stated.value !== null && typeof stated.value === "object" && !Array.isArray(stated.value))
+                    ? { known: false } : stated;
                   return {
                     ...(literal.known ? { defaultValue: literal.value } : {}),
                     ...(!literal.known && docDefault.known ? { documentedDefaultValue: docDefault.value } : {}),
@@ -474,7 +564,8 @@ for (const entry of entryPoints) {
                 })()
               : {}),
             uiType: parameterDeclaration
-              ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration)
+              ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration,
+                0, new Set(), new Map([...proseMemberDocs(documentationFor(parameter)), ...(memberDocs.get(parameter.getName()) ?? [])]))
               : { kind: "unknown", text: "unknown" },
           };
         }),
@@ -486,7 +577,8 @@ for (const entry of entryPoints) {
         })),
         returnType: checker.typeToString(signature.getReturnType(), declaration, ts.TypeFormatFlags.NoTruncation),
         text: checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),
-      }));
+        };
+      });
       constructSignatures = type.getConstructSignatures().map((signature, index) => ({
         id: `ctor-${String(index + 1).padStart(2, "0")}`,
         text: checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),

@@ -142,14 +142,13 @@
           }
         ],
         "tsSignature": "(p: number, sizes: readonly number[], options?: QsmirnovOptions): number",
+        "description": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -282,15 +281,14 @@
         ],
         "resultType": "numeric-vector",
         "tsSignature": "(p: readonly number[], sizes: readonly number[], options?: QsmirnovOptions): number[]",
+        "description": "Vector form: return the quantile for each cumulative probability.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -492,10 +490,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

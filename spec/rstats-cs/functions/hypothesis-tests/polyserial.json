@@ -87,7 +87,6 @@
                 "type": "boolean",
                 "required": true,
                 "tsType": "true",
-                "default": false,
                 "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -95,7 +94,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -116,14 +114,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true; }): PolyserialStdErrResult",
+        "description": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -229,14 +226,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult",
+        "description": "Polyserial correlation without requesting standard errors.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -259,14 +255,124 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "var",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Variances and covariances of the estimates, in the order rho, the thresholds; 1 × 1 (rho alone) without `ML`.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "chisq",
+        "type": "number",
+        "tsType": "number",
+        "description": "Chi-square statistic of the test of bivariate normality (polycor's, on a binned table).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "number",
+        "tsType": "number",
+        "description": "Its degrees of freedom, 3 s − 1 for s categories.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of observations used.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cuts",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The thresholds of the ordinal variable (the estimates with `ML`, the two-step ones otherwise).",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rho",
+        "type": "number",
+        "tsType": "number",
+        "description": "The correlation (`NaN` where polycor returns NA).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "polycor's warnings, in order.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -274,10 +380,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -396,15 +499,84 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "htest.polycor.inadmissible-negative-correlation",
+        "when": "(pending)",
+        "message": "inadmissible correlation set to -0.9999",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.polycor.inadmissible-positive-correlation",
+        "when": "(pending)",
+        "message": "inadmissible correlation set to 0.9999",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.polycor.initial-correlation-bounded",
+        "when": "(pending)",
+        "message": "initial correlation inadmissible, {initial}, set to {bounded}",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "htest.polyserial.y-fewer-than-two-levels",
+        "when": "(pending)",
+        "message": "y has fewer than {count} levels",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -59,7 +59,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "undefined | { k?: number; }",
-            "defaultExpression": "q.rank",
             "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
             "options": [
               {
@@ -70,21 +69,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Number of pivoted columns used for the projection; defaults to the decomposition's rank.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -96,14 +93,13 @@
           }
         ],
         "tsSignature": "(q: QR, y: Float64Array | readonly number[], options?: { k?: number; }): number[]",
+        "description": "Least-squares fitted values for a vector response: the projection of `y` onto the space spanned by the\nfirst `k` pivoted columns. Equivalent to R's `qr.fitted()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -152,7 +148,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "undefined | { k?: number; }",
-            "defaultExpression": "q.rank",
             "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
             "options": [
               {
@@ -163,21 +158,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Number of pivoted columns used for the projection; defaults to the decomposition's rank.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -190,15 +183,14 @@
         ],
         "resultType": "matrix",
         "tsSignature": "(q: QR, y: MatrixInput, options?: { k?: number; }): number[][]",
+        "description": "Least-squares fitted values for each column of a matrix response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -247,7 +239,6 @@
             "type": "typescript-type",
             "required": false,
             "tsType": "undefined | { k?: number; }",
-            "defaultExpression": "q.rank",
             "description": "`k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.",
             "options": [
               {
@@ -258,21 +249,19 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Number of pivoted columns used for the projection; defaults to the decomposition's rank.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
-              "defaultExpression": "tsdoc",
               "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
@@ -285,15 +274,14 @@
         ],
         "resultType": "numeric-vector-or-rows",
         "tsSignature": "(q: QR, y: VectorOrMatrix, options?: { k?: number; }): number[] | number[][]",
+        "description": "Least-squares fitted values.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -376,10 +364,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

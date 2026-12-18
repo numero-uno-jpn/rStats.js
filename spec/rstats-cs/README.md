@@ -12,6 +12,7 @@ This directory contains the language-neutral public contracts for rStats functio
 ## Layout
 
 - `catalog.json`: index of function specifications.
+- `warning-evidence.json`: which public function emits which catalogued warning (generated; see [Warnings](#warnings-errorswarnings)).
 - `common-types.json`: registry of language-neutral type IDs referenced by contracts. Numeric/string/boolean vectors and matrices declare a scalar `elementType`; vectors of records or semantic values declare an `itemType`; string-keyed maps declare a `valueType`. Fixed-length vectors may declare `length`. Records may contain typed, required/optional fields (field IDs preserve public property casing, including uppercase names such as `B`) and may be recursive for syntax trees; semantic variant cycles are rejected. Semantic types may declare `acceptedValues` for finite string domains and a `variants` list of referenced common type IDs when their alternatives are structurally expressible; prose remains authoritative for alternatives involving literals, omission, or function-specific conditions. A type may declare `parameters` that every use states (see [Level lists](#level-lists-levels-options)).
 - `schema/`: JSON Schema definitions for catalogues, function contracts, and shared types.
 - `functions/`: one JSON file per function contract.
@@ -36,7 +37,7 @@ Validation combines five checks:
 4. **TypeScript API consistency** — the Compiler API checks runtime-value exports from both the declared implementation source and every mapped public package entry point (unmappable or missing entry sources fail closed), verifies that both resolve to the same symbol, and checks overload counts,
    argument counts/names/order/optionality, option-property names and requiredness, primitive option
    categories, finite string-literal accepted-value sets (including string/object unions and nested records), nested object
-   option properties, direct literal defaults visible in the implementation body, and argument, option, and object-result field shapes where the common-type registry provides machine-checkable metadata. An overload may override the function-level result type with `resultType` when its return shape differs from sibling overloads. This includes scalar/vector/matrix alternatives, fixed-length tuples, arrays of declared record items, typed string-keyed maps, string formula inputs, column-oriented data-frame index signatures, and explicitly declared record fields, including recursive syntax-tree records and specialized hypothesis-test result records; ambiguous or under-specified record alternatives are not inferred. It respects only the explicitly supported `overload == name` result-field condition; other conditions are not guessed. Result fields can declare `required` when their TypeScript optionality is part of the contract. It checks semantic variants only when their alternatives are statically expressible, including explicitly described record fields. A recursive type (a record met again inside its own check, such as `data-usage`'s `parts` or a syntax-tree node) matches when it is met with the same TypeScript type, the outer check deciding; with another TypeScript type it is unverified. Semantic alternatives without variants and record types without field metadata remain unverified. If any constituent can only be classified as unverified, the whole shape check is reported as unverified rather than accepted as a verified match. Fixed-length vector contracts (such as a two-count pair) require a TypeScript tuple of the declared length. It does not infer statistical constraints, defaults supplied through helpers or computed expressions, undeclared nested discriminated unions, or record structure from shared-type IDs.
+   option properties, direct literal defaults visible in the implementation body, and argument, option, and object-result field shapes where the common-type registry provides machine-checkable metadata. An overload may override the function-level result type with `resultType` when its return shape differs from sibling overloads. This includes scalar/vector/matrix alternatives, fixed-length tuples, arrays of declared record items, typed string-keyed maps, string formula inputs, column-oriented data-frame index signatures, and explicitly declared record fields, including recursive syntax-tree records and specialized hypothesis-test result records; ambiguous or under-specified record alternatives are not inferred. It respects only the explicitly supported result-field overload selectors (`overload == name`, or `overload == "id"` alternatives joined by `or`) and compares a result field's `tsType`; other conditions are not guessed. Result fields can declare `required` when their TypeScript optionality is part of the contract. It checks semantic variants only when their alternatives are statically expressible, including explicitly described record fields. A recursive type (a record met again inside its own check, such as `data-usage`'s `parts` or a syntax-tree node) matches when it is met with the same TypeScript type or the same named TypeScript type (the alias `Expr` met again inside its own nodes), the outer check deciding; with another TypeScript type it is unverified. A conditional TypeScript type (such as `VectorResult<T>`) matches when every branch does. A semantic string domain (`acceptedValues` without `variants`) holds an open string (`"a" | (string & {})`) and no non-string type. Semantic alternatives without variants or accepted values (such as a callable CDF) and record types without field metadata remain unverified; `node scripts/rstats-cs/check-exports.mjs --unverified` lists the undecided checks with the reason (`--unverified-json <file>` writes them as JSON). If any constituent can only be classified as unverified, the whole shape check is reported as unverified rather than accepted as a verified match. Fixed-length vector contracts (such as a two-count pair) require a TypeScript tuple of the declared length. It does not infer statistical constraints, defaults supplied through helpers or computed expressions, undeclared nested discriminated unions, or record structure from shared-type IDs.
 5. **Expression syntax** — a restricted parser validates every declarative constraint and interface `visibleWhen` / `enabledWhen` condition without evaluating it. Constraint identifiers are allowlisted (`value`, `family`, `link`); interface conditions are limited to the `overload` selector and known overload IDs. It rejects JavaScript syntax, unknown identifiers/function calls, property access, assignments, and malformed expressions.
 
 Ajv CLI is invoked at a pinned version through `npx`; it is a development/CI validator only and is not
@@ -72,8 +73,10 @@ re-runs deterministically (`--check` exits 1 when a file would change). Objects 
   `subpaths` and the verification references `comparisons`, `comparisonExempt` and `fuzz`.
 - A field stays pending while it is absent or holds a machine placeholder; writing it with source `human`, `llm`
   or `verified` settles it. Scaffolded objects mark `semantics.details`, `errors.conditions/warnings`,
-  `interface.controls`, object-result `fields`, argument `constraints`, option `conditional`/`constraints`, missing
-  descriptions, and defaults that do not fit their type.
+  `interface.controls`, argument `constraints`, option `conditional`/`constraints`, missing descriptions (also of
+  result fields), and defaults that do not fit their type. Object-result `fields` are written from the TypeScript
+  return types (1.47.0): each data property of the record variants with its type, `tsType`, `required` (when the same
+  in every overload that has it), TSDoc, and `overload == "sig-NN" or ...` when only some overloads return it.
 - An argument, option or overload that disappeared from TypeScript is dropped when it holds machine values only;
   otherwise the file is left unchanged and the drift is reported (`--accept-drift` drops it). A hand-written value
   that differs from TypeScript is reported, never overwritten.
@@ -128,6 +131,18 @@ of `dropped`. The scaffold writes the field into a contract's `result.fields` fr
 object result declares it (the rest of the list stays pending); the hand-written contracts and the shared record types
 of their results list it too. A function with an overload whose result is an array (the numeric form of
 `trimWeights`, `polrPredict`'s classes, `rqAnova`'s list) does not list it.
+
+## Warnings (errors.warnings)
+
+`errors.warnings` lists the warnings a function can emit, from `warning-evidence.json`, which
+`node scripts/rstats-cs/build-warning-evidence.mjs [--capture <file.jsonl>]` builds (1.47.0): the catalogue of
+`src/format/warningCatalog.ts` (IDs, English templates, patterns), the warning sites of `src/` (texts matching a
+template or pattern, and the audited inventory of `experiments/w147/a/`) reached through the call graph of the
+implementation (`evidence: ["static"]`, it may emit it), and the capture of `npm run warning:audit` with the function
+as the source (`"runtime"`). An item has the catalogue `id`, the English template as `message` (an uncatalogued
+message the audit saw: its shape, no `id`) and `when` pending. A function whose implementation reaches no warning
+machinery at all has an empty list; one whose evidence names none but cannot rule them out stays pending. Rebuild the
+evidence (with a new capture when the warnings changed) before `npm run spec:scaffold`, which runs the static part.
 
 ## Declarative constraint expressions
 

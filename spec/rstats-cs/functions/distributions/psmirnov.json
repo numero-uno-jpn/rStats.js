@@ -206,14 +206,13 @@
           }
         ],
         "tsSignature": "(q: number, sizes: readonly number[], options?: PsmirnovOptions): number",
+        "description": "The distribution function of the two-sample Smirnov statistic for samples of sizes m and n: P(D < q) (or P(D >= q)\nwith `lowerTail: false`). Equivalent to R's `psmirnov()`. Exact by default (lattice paths), given the pooled data `z`\nwhen there are ties; each tail is summed from its own terms, so small probabilities keep their accuracy.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -410,15 +409,14 @@
         ],
         "resultType": "numeric-vector",
         "tsSignature": "(q: readonly number[], sizes: readonly number[], options?: PsmirnovOptions): number[]",
+        "description": "Vector form: evaluate the distribution function at each observed two-sample Smirnov statistic.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -651,10 +649,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -88,15 +88,31 @@
   },
   "errors": {
     "conditions": [],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.emmeans.recycle-length",
+        "when": "(pending)",
+        "message": "longer object length is not a multiple of shorter object length",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

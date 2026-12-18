@@ -524,14 +524,110 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "data",
+        "type": "data-frame",
+        "tsType": "DataFrame",
+        "description": "The data: one array per column (numbers, strings, booleans; null for a missing value)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "columns",
+        "type": "typescript-type",
+        "tsType": "readonly TableColumn[]",
+        "description": "The columns, in the order of `data`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "levels",
+        "type": "typescript-type",
+        "tsType": "Record<string, string[]>",
+        "description": "The levels of the factor columns (stringsAsFactors or colClasses \"factor\"), in the form the models take",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowNames",
+        "type": "typescript-type",
+        "tsType": "null | readonly string[]",
+        "description": "The row names when the file or rowNames gives them, else null",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nrow",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of rows",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "encoding",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "The encoding of bytes given (\"utf-8\", \"shift_jis\", ...); null for a string",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "typescript-type",
+        "tsType": "readonly string[]",
+        "description": "R's warnings (and one when bytes were read as Shift_JIS automatically)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -562,15 +658,525 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "io.delim.ambiguous-utf8-shift-jis",
+        "when": "(pending)",
+        "message": "the text was read as UTF-8, but it has no Japanese as UTF-8 and is also valid Shift_JIS: give encoding: \"CP932\" if it looks garbled",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.bad-column-value-one",
+        "when": "(pending)",
+        "message": "column {column}: 1 value is not {type} ({lines}): read as NA",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.bad-column-values-many",
+        "when": "(pending)",
+        "message": "column {column}: {count} values are not {type} ({lines}): read as NA",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.eof-in-quoted-string",
+        "when": "(pending)",
+        "message": "EOF within quoted string",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.euc-jp-read-auto",
+        "when": "(pending)",
+        "message": "the text was read as EUC-JP (it is not valid UTF-8, and EUC-JP fits it better than Shift_JIS); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.fullwidth-column-digits",
+        "when": "(pending)",
+        "message": "column '{column}': full-width digits read as numbers",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.header-colnames-length",
+        "when": "(pending)",
+        "message": "header and 'col.names' are of different lengths",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.header-field-count",
+        "when": "(pending)",
+        "message": "the first lines have {fields} fields but there are {namesCount} names: the other columns were named {missing}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.incomplete-final-line",
+        "when": "(pending)",
+        "message": "incomplete final line found",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.incomplete-header-line",
+        "when": "(pending)",
+        "message": "incomplete final line found by readTableHeader",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.invalid-sequence-auto-many",
+        "when": "(pending)",
+        "message": "the text was read as {encoding}, the encoding it fits best; {count} sequences are not valid {encoding} ({lines}): read as \"�\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.invalid-sequence-auto-one",
+        "when": "(pending)",
+        "message": "the text was read as {encoding}, the encoding it fits best; 1 sequence is not valid {encoding} ({lines}): read as \"�\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.invalid-sequence-manual-many",
+        "when": "(pending)",
+        "message": "{count} sequences are not valid {encoding} ({lines}): read as \"�\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.invalid-sequence-manual-one",
+        "when": "(pending)",
+        "message": "1 sequence is not valid {encoding} ({lines}): read as \"�\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.iso2022jp",
+        "when": "(pending)",
+        "message": "the text was read as ISO-2022-JP (its escape sequences)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.lossy-numeric-conversion",
+        "when": "(pending)",
+        "message": "accuracy loss in conversion from \"{value}\" to numeric",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.missing-row-names",
+        "when": "(pending)",
+        "message": "the row names of {lines} are missing: read as \"NA\"",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.repeated-row-names-more",
+        "when": "(pending)",
+        "message": "row names are repeated: made unique ({changes}, and {more} more)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.repeated-row-names-no-more",
+        "when": "(pending)",
+        "message": "row names are repeated: made unique ({changes})",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.shift-jis-read-auto",
+        "when": "(pending)",
+        "message": "the text was read as Shift_JIS (it is not valid UTF-8); if the text is not Japanese (Chinese or Korean, say), give its encoding (\"GB18030\", \"Big5\", \"EUC-KR\")",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.short-record-many",
+        "when": "(pending)",
+        "message": "{lines} have fewer than {columns} fields: the others were read as missing (as fill does)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.short-record-one",
+        "when": "(pending)",
+        "message": "{lines} has fewer than {columns} fields: the others were read as missing (as fill does)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.unclosed-quote-lines",
+        "when": "(pending)",
+        "message": "a quote is never closed ({lines}): it was read as a character",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.unicode-twin-column-names",
+        "when": "(pending)",
+        "message": "column names that look the same differ in their Unicode form (NFC and NFD): {names}; they are kept apart",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.unicode-twin-column-values",
+        "when": "(pending)",
+        "message": "column '{column}': values that look the same differ in their Unicode form (NFC and NFD): {values}; they are kept apart",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.utf16-bom-encoding",
+        "when": "(pending)",
+        "message": "the text was read as {encoding} (its byte-order mark)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.wide-record-many",
+        "when": "(pending)",
+        "message": "{lines} have more fields than the {columns} columns: the columns {added} were added",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.wide-record-one",
+        "when": "(pending)",
+        "message": "{lines} has more fields than the {columns} columns: the columns {added} were added",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "io.delim.windows1252-fallback",
+        "when": "(pending)",
+        "message": "the text is not UTF-8, Shift_JIS or EUC-JP (too many bytes invalid in each); it was read as windows-1252",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "(pending)",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "scaffold"
+        },
+        "pending": [
+          "when"
+        ]
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

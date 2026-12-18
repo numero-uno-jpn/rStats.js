@@ -157,8 +157,7 @@
       "warnings": "scaffold"
     },
     "pending": [
-      "conditions",
-      "warnings"
+      "conditions"
     ]
   },
   "interface": {

@@ -78,14 +78,13 @@
           }
         ],
         "tsSignature": "(bin: Sample, nbins?: number): number[]",
+        "description": "Counts of the integers 1..nbins in `bin` (values truncated towards 0; others, NaN, infinite values and values\nbeyond the integer range of R are not counted).\nEquivalent to R's `tabulate()`. `nbins` defaults to max(1, bin) and is truncated towards 0, as R does; it is the\nsecond argument or the option `nbins` (giving both is a RangeError).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -162,14 +161,13 @@
           }
         ],
         "tsSignature": "(bin: Sample, options: TabulateOptions): number[]",
+        "description": "Counts of the integers 1..nbins in `bin`, with the number of bins in the options: `tabulate(bin, { nbins: 3 })`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -323,10 +321,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

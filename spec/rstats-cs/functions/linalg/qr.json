@@ -135,14 +135,96 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "qr",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Compact form: the upper triangle holds `R`; the part below the diagonal holds the Householder vectors that represent `Q`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rank",
+        "type": "number",
+        "tsType": "number",
+        "description": "The computed rank of the matrix. Always `min(nrow, ncol)` for `lapack: true`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "qraux",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Auxiliary information about `Q`: the leading elements of the Householder vectors for the LINPACK method (`ncol`\nelements), `tau` for the LAPACK method (one per reflection, `min(nrow, ncol)` elements).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pivot",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The column permutation, 0-based (R's `pivot` minus 1).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "useLapack",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the decomposition was computed with `lapack: true` (R's `attr(, \"useLAPACK\")`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weightExponent",
+        "type": "number",
+        "tsType": "number",
+        "description": "Only in the `qr` of an {@link lm } fit with weights so large that the decomposition with them overflowed: the\ndecomposition is that of the model matrix with the weights divided by 2^weightExponent (`predict`, `vcovHC` and\n`emmeans` use it). R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -279,10 +361,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

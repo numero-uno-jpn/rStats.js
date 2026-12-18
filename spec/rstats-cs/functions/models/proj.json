@@ -97,14 +97,13 @@
           }
         ],
         "tsSignature": "(fit: LmFormulaResult, options?: ProjOptions): ProjResult",
+        "description": "The projections of the response onto the terms of a linear model or aov fit (sequentially, as the ANOVA table):\nthe columns add up to the response and their sums of squares are the sequential sums of squares. Equivalent to R's\n`proj()`. Observations of weight 0 get rows of zeros (R fails there).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -191,14 +190,13 @@
           }
         ],
         "tsSignature": "(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult",
+        "description": "Project the response onto the terms of an ANOVA fit with multiple error strata (one table per stratum).\nThe columns across all strata add up to the response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -221,25 +219,88 @@
     "type": "typescript-type",
     "fields": [
       {
+        "id": "colNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The column names: \"(Intercept)\", the terms (or coefficients), \"Residuals\".",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "values",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The projections: one row per observation used, one column per name.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The degrees of freedom of each column.",
+        "required": true,
+        "conditional": "overload == \"sig-01\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
         "id": "dataUsage",
         "type": "data-usage",
         "description": "The observations used and left out (1.46.0).",
         "required": false,
+        "tsType": "DataUsage",
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "strata",
+        "type": "typescript-type",
+        "tsType": "(ProjResult & { stratum: string; })[]",
+        "description": "One table per stratum, in order.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -304,10 +365,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
