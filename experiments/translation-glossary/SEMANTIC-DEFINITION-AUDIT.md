@@ -470,3 +470,10 @@ For more than two categories, marginal homogeneity is weaker than full symmetry.
 A source review of `src/htest/rankTests.ts` confirmed that `cochranQTest()` validates a binary 0/1 matrix and delegates to `friedmanTest()`. Rows are blocks/subjects and columns are treatments/conditions; the null is equal marginal success probabilities across conditions. Incomplete rows are dropped. The statistic is the tie-corrected Friedman rank statistic with k − 1 degrees of freedom and an asymptotic chi-squared p-value. There is no exact binomial option.
 
 The glossary now makes the binary response, paired complete-block design, null hypothesis, missing-row behavior, and asymptotic reference explicit.
+
+
+## Quade test: block-range weighting distinguishes it from Friedman
+
+A source review of `src/htest/rankTests.ts` refined the Quade entry. The implementation ranks observations within each complete block, ranks the blocks by their within-block ranges, and weights each block's centered treatment ranks by that range rank. With b complete blocks and k treatments, the reported statistic is F = (b − 1)B/(A − B), with numerator df k − 1 and denominator df (b − 1)(k − 1). Incomplete blocks are dropped before b is counted.
+
+This distinguishes Quade from Friedman, which uses within-block ranks and reports a tie-corrected chi-squared statistic with k − 1 degrees of freedom. The glossary now makes the block-range weighting and F reference explicit.
