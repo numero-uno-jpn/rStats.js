@@ -1731,3 +1731,8 @@ After correcting the concept's statistical referent to the 2 × 2 odds ratio, re
 Fetched all eight current format dictionary files from `chatgpt/statistical-glossary` and performed a fresh direct comparison of every primary concept and source variant against its exact locale source key. The 248 concepts plus 49 variants produced 2,376 language-value comparisons. All 2,376 matched; there were zero missing keys/values and zero mismatches. The check handled English's identity fallback for term phrases and fallback labels, and confirmed the expected dictionary sizes (698 explicit English labels; 715 labels and 241 terms in each non-English dictionary).
 
 This is static source-parity verification only. The repository validator, TypeScript compiler, and tests have not been executed because a real checkout is not available in the working environment.
+
+
+## 2026-12-19 — Cross-checked Japanese translation candidates against API documentation
+
+Used the existing Japanese API descriptions to corroborate five high-risk candidate referents: spectral phase uses 「位相」; binomCI `right` means 「上側の限界」; the median-unbiased mid-p method is an odds-ratio method; beta-regression pseudo R-squared is a squared weighted correlation; and `LmFormulaResult.effects` is Q'y. Added these evidence references to the Japanese term audit and translation-review candidate record. This is Japanese-only source corroboration, not independent translation review and not evidence for the other locales. No translation values or runtime files changed.
