@@ -147,3 +147,4 @@
 - ユーザーの決定: Croc-2 はエラーのまま (D1522)。W3 の 3 回目 (残り 12 件と Cmeta-1・mv-3・Ctd-2) をエージェントに。
 - W3 の 3 回目を merge: 7 件を解決 (metareg・mjca の colcor・isoMDS を MASS と同じ BFGS に・glmConfint・timeROC の警告など、D1528〜D1535)、2 件を絞り込み (reg-4・plot-3)。W3 の残り: mv-2・plot-2・reg-1・reg-2・reg-3・reg-6 と、reg-4・plot-3 (offset の #264)。
 - c1: check-4 (b6a85332) で日本語の API の抽出が止まった (c1 のコメントの行頭の崩れ '  * @' と '*' で TypeDoc が 2 つ目のカテゴリを作った) → 私が直して push (37d6b9de)。説明の残り 101 = distributions 30 (宣言の中の型の説明) と後ろの overload の引数 71 は、どちらも道具の側 (W5 のエージェントに追加で頼んだ)。c1 の残りは日本語の API の訳 (未訳 135・stale 7)。
+- c1 (chatgpt/w147-c1) の check-5 (c78ef261) 通過・訳は未訳 0・stale 0 → dev/w-1.47 に merge。c1 の会話は終わり。
