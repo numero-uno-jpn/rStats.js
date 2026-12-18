@@ -1,0 +1,18 @@
+rows 1 (status 1 ) at 0 : coef -0.5582215022 1.513294294 loglik -8.290850197 
+rows 1 (status 1 ) at 1e-300 : coef -0.5582215022 1.513294294 loglik -8.290850197 
+rows 1 (status 1 ) at 0.5 : coef -0.5582215022 1.513294294 loglik -8.290850197 
+rows 2 (status 2 ) at 0 : coef -0.565406642 1.518616972 loglik -8.278018822 
+rows 2 (status 2 ) at 1e-300 : coef -0.565406642 1.518616972 loglik -8.278018822 
+rows 2 (status 2 ) at 0.5 : coef -0.565406642 1.518616972 loglik -8.278018822 
+rows 3 (status 0 ) at 0 : coef -0.5721495518 1.346244195 loglik -8.448395737 
+rows 3 (status 0 ) at 1e-300 : coef -0.5721495518 1.346244195 loglik -8.448395737 
+rows 3 (status 0 ) at 0.5 : coef -0.5721495518 1.346244195 loglik -8.448395737 
+rows 1 3 (status 1 0 ) at 0 : coef -0.5606681726 1.388101399 loglik -8.507031309 
+rows 1 3 (status 1 0 ) at 1e-300 : coef -0.5606681726 1.388101399 loglik -8.507031309 
+rows 1 3 (status 1 0 ) at 0.5 : coef -0.5606681726 1.388101399 loglik -8.507031309 
+rows 1 2 3 (status 1 2 0 ) at 0 : coef -0.5606681726 1.388101399 loglik -8.507031309 
+rows 1 2 3 (status 1 2 0 ) at 1e-300 : coef -0.5498922148 1.397931253 loglik -8.458866633 
+rows 1 2 3 (status 1 2 0 ) at 0.5 : coef -0.5498922148 1.397931253 loglik -8.458866633 
+rows 1 4 (status 1 1 ) at 0 : coef -0.5736014846 1.493634506 loglik -8.403571543 
+rows 1 4 (status 1 1 ) at 1e-300 : coef -0.5736014846 1.493634506 loglik -8.403571543 
+rows 1 4 (status 1 1 ) at 0.5 : coef -0.5736014846 1.493634506 loglik -8.403571543 

@@ -334,3 +334,22 @@ editing the test.
   rounding. rStats.js now counts every tie up to 64 ulp as at least as extreme (paired and unpaired): 185 agrees; 222
   and the fixture case 16 of rocTest.test.ts (pROC 0.60, rStats.js 0.61, matched by chance before) are known: D1523
   (r-inaccurate). (D1067, the pooled proportion, is not involved: rocTest's curves are the complete cases, N1 = N2.)
+
+## surv-1, surv-2, surv-6, Csurv-1 (crr, survivalROC)
+
+- surv-2 (survivalROC#394, 419, 424, 450: predict.time 0.5 before every observed time): 27-survroc-early.R (times 1..6,
+  markers 1..6): with the first time an event, survivalROC's KM Survival at 0.5 (and at 1, 1.5) is 0.833 = the survival
+  after the first event; with the first time censored 1. No one has failed by 0.5: rStats.js's survival 1, TP 0/0 and
+  FP the share of the markers are right. D1525 (r-bug, suspected; b).
+- surv-1 (crr#311, 333, 358): every one has times of exactly 0. 28-crr-ties.R (case 311): with the zeros at 1e-7 crr
+  gives rStats.js's fit to all digits (-0.36507, 0.77945); survival's finegray + coxph is a third fit (its own ties).
+  28b-crr-zero.R (designed): crr is continuous at 0 when one failure or censoring is moved there, and jumps when a
+  failure of interest, a competing failure and a censoring are all at 0 (the fit is that of the competing failure at
+  its former time). Known already as D1359 (NEW-Csurv-7, times of 0, for predict.crr); its text extended; the KNOWN
+  now "a time of 0" (b).
+- surv-6 (crr#302, 305, 309: cengroup, maxiter 2) and Csurv-1 (predict.crr#274): 28c-crr-offset.R (309, times 1e8 apart
+  by 1e-6): crr's fit with one censoring group is the same as with two (cengroup is not the cause), and on the times
+  less 1e8 its iterates at maxiter 2 are rStats.js's (-0.34070, 4.34190); 28d-crr-shift.R: 274 less 1e8 gives
+  rStats.js's 0.14536, 1.97223; 302 (times near 1e-305) times 2^1013 gives rStats.js's 0.65692, -1.09515. 28e (from
+  c31-gen-crr.mts): 305 (an offset too) and 333 also change with the units in crr. crr is not unit-free; rStats.js
+  depends on the order and ties only: D1526 (r-inaccurate, b); the KNOWN by the axes offset, scaleTiny, scaleHuge.

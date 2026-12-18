@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1524 件 (箇条書き 1082、表の行 442)、報告 79 件。
+項目 1526 件 (箇条書き 1084、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 230 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 231 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 403 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 129 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 130 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 636 | rStats.js の設計上の選択 |
 | `matched` | 60 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1382 | 該当しない |
-| `suspected` | 81 | 疑い |
+| `n/a` | 1383 | 該当しない |
+| `suspected` | 82 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1524 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1526 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -39,7 +39,7 @@
 | 意図的な違い | 303 | 11 | 27 | 16 | 235 | 5 |  | 9 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 | 1 |  | 1 | 15 |  | 11 |  |
-| 競合リスク | 14 |  | 3 | 1 | 10 |  |  |  |
+| 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
 | パラメトリック生存時間回帰 | 11 |  |  |  | 10 |  |  | 1 |
 | 試験デザインの標本サイズと検出力 | 28 | 5 | 5 | 5 | 13 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
@@ -55,7 +55,7 @@
 | 媒介分析と調整分析 (1.16.0) | 11 |  | 2 |  | 9 |  |  |  |
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
 | 管理図と一対比較 (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
-| 時間依存 ROC (1.19.0) | 15 |  | 3 |  | 10 | 1 |  | 1 |
+| 時間依存 ROC (1.19.0) | 16 |  | 3 | 1 | 10 | 1 |  | 1 |
 | 時系列とメタ分析 (1.20.0) | 57 | 3 | 8 | 12 | 26 | 1 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
@@ -93,7 +93,7 @@
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | 回帰 (`regression`) | 137 | 14 | 29 | 4 | 77 | 6 | 1 | 6 |
 | 混合モデル (`mixed-models`) | 77 | 7 | 19 | 5 | 43 |  | 2 | 1 |
-| 生存時間解析 (`survival-analysis`) | 113 | 4 | 27 | 8 | 66 | 1 | 5 | 2 |
+| 生存時間解析 (`survival-analysis`) | 115 | 5 | 27 | 9 | 66 | 1 | 5 | 2 |
 | メタ分析 (`meta-analysis`) | 77 | 13 | 14 | 5 | 34 | 5 | 3 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
@@ -117,7 +117,7 @@
 | `metafor` | 40 | 10 | 9 | 2 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
 | `emmeans` | 28 | 7 | 8 |  | 11 |  | 2 |  |
-| `survival` | 25 | 1 | 8 | 3 | 9 |  | 3 | 1 |
+| `survival` | 26 | 1 | 8 | 4 | 9 |  | 3 | 1 |
 | `meta` | 24 | 1 | 6 | 2 | 14 | 1 |  |  |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
@@ -155,10 +155,10 @@
 | `numDeriv` | 7 |  | 3 |  | 3 |  | 1 |  |
 | `betareg` | 6 |  | 2 |  | 3 |  | 1 |  |
 | `expm` | 6 | 1 | 3 | 1 | 1 |  |  |  |
+| `survivalROC` | 6 |  | 1 | 1 | 4 |  |  |  |
 | `TrialSize` | 6 |  | 4 |  | 2 |  |  |  |
 | `cmprsk` | 5 |  | 1 | 1 | 3 |  |  |  |
 | `nnet` | 5 |  | 1 |  | 4 |  |  |  |
-| `survivalROC` | 5 |  | 1 |  | 4 |  |  |  |
 | `Ckmeans.1d.dp` | 4 | 1 | 2 | 1 |  |  |  |  |
 | `deSolve` | 4 |  | 2 |  |  | 1 | 1 |  |
 | `dunn.test` | 4 |  | 1 | 1 | 2 |  |  |  |
@@ -201,14 +201,14 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 104 | 遠い裾と非常に小さい確率 | 53 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 84 | 引き算や近い値による桁落ち | 37 | 16 | 3 | 20 | 3 |  | 5 |
-| `overflow` | 323 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 50 | 196 | 6 | 65 | 2 |  | 4 |
-| `scale` | 169 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 20 | 100 | 1 | 46 |  |  | 2 |
-| `ties` | 67 | 同順位 | 4 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 235 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 61 | 20 | 115 | 9 | 1 | 12 |
+| `overflow` | 324 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 51 | 196 | 6 | 65 | 2 |  | 4 |
+| `scale` | 170 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 21 | 100 | 1 | 46 |  |  | 2 |
+| `ties` | 68 | 同順位 | 5 | 12 | 9 | 32 | 5 | 3 | 2 |
+| `degenerate` | 236 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 62 | 20 | 115 | 9 | 1 | 12 |
 | `missing` | 158 | 欠測値 (データの NA・NaN) | 1 | 58 | 15 | 70 | 10 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 213 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 1 | 1 |
-| `convergence` | 233 | 反復と最適化: 止まる所、最大点、初期値 | 45 | 51 | 17 | 95 | 10 | 3 | 12 |
+| `convergence` | 234 | 反復と最適化: 止まる所、最大点、初期値 | 46 | 51 | 17 | 95 | 10 | 3 | 12 |
 | `random` | 119 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 49 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 70 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 12 | 10 | 39 | 1 |  |  |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 37 | 5 | 9 | 9 | 6 | 7 |  | 1 |
+| 1.47.0 | 39 | 6 | 9 | 10 | 6 | 7 |  | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -437,6 +437,7 @@
 | D1409 | 疑い | MASS | R075 | 0 と 1 の間の応答の負の二項の逸脱度 (negativeBinomial・glmNb、1.42.0): MASS の逸脱度は飽和モデルの項に y log(max(1, y)/mu) を使い、0 < y < 1 では … |
 | D1513 | 疑い | qcc |  | 関数の中で設定した qcc.options (qcc の runLength; 1.47.0): 関数の中で qcc.options(run.length = 16) を呼んでも、そのあと qcc … |
 | D1190 | 疑い | qcc |  | 整数でない下限を持つ計数値管理図の OC 曲線 (ocCurves, 1.35.1): qcc の beta は、小数の限界での P(X ≤ UCL) − P(X ≤ LCL − 1) なので、floor(LCL) … |
+| D1525 | 疑い | survival, survivalROC |  | 観測されたどの時点よりも前の予測時点での survivalROC (survivalROC の method: "KM"; 1.47.0): survivalROC … |
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
 | D0801 | 確定 |  | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 |
@@ -602,6 +603,7 @@
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
+- D1525 r-bug (suspected) without a report: - **survivalROC with a prediction time before every observed time** (`survivalRO
 - D1518 r-bug (suspected) without a report: - **rma without intercept: Q_E and τ² as if yi were centred** (`rma` with `inter
 - D1249 r-bug (suspected) without a report: - **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row

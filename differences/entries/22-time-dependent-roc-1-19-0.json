@@ -716,6 +716,56 @@
       ]
     },
     {
+      "id": "D1525",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time-dependent ROC (1.19.0)",
+          "`survivalROC`"
+        ],
+        "ja": [
+          "時間依存 ROC (1.19.0)",
+          "`survivalROC`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **survivalROC with a prediction time before every observed time** (`survivalROC` with `method: \"KM\"`; 1.47.0): survivalROC reports as the survival at such a time the Kaplan-Meier survival after the first observed time when that is an event (times 1 to 6, all events, predict.time 0.5: Survival 0.833 = 5/6, and TP 1, 0, ..., FP below 1), and 1 when the first time is censored. No one has failed by then: rStats.js's survival is 1, TP is 0/0 (NaN) and FP the share of all markers above the cut. experiments/w147/w3/27-survroc-early.R.",
+        "ja": "- **観測されたどの時点よりも前の予測時点での survivalROC** (`survivalROC` の `method: \"KM\"`; 1.47.0): survivalROC はその時点の生存率として、最初の観測時点が事象ならそのあとの Kaplan-Meier の生存率を返します (時点 1〜6 がすべて事象で predict.time 0.5 のとき Survival 0.833 = 5/6、TP は 1, 0, …、FP は 1 未満)。最初の時点が打ち切りなら 1 です。その時点までに事象は起きていないので、rStats.js の生存率は 1、TP は 0/0 (NaN)、FP は切断値を超える全マーカーの割合です。experiments/w147/w3/27-survroc-early.R。"
+      },
+      "functions": [
+        "survivalROC"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output: the survival at a time before every observed time is that after the first event (experiments/w147/w3/27-survroc-early.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/27-survroc-early.txt",
+        "test/fuzz1351-tests-surv.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "pkg:survival",
+        "pkg:survivalROC"
+      ]
+    },
+    {
       "id": "D1483",
       "kind": "item",
       "section": {

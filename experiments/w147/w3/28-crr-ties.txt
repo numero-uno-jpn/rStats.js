@@ -1,0 +1,9 @@
+as recorded : crr -0.3579226333 0.7615352449 loglik -15.22969778 | finegray + coxph -0.4258261536 0.80592701 
+zeros at 1e-7 : crr -0.3650705477 0.7794525491 loglik -15.15928211 | finegray + coxph -0.4258261536 0.80592701 
+times times 2^20 : crr -0.3579226333 0.7615352449 loglik -15.22969778 | finegray + coxph -0.4258261536 0.80592701 
+== which zero matters (crr only)
+zero rows 4 9 12 status 1 2 0 
+censored zero at 1e-7 : crr -0.3662823324 0.7824873944 loglik -15.14740794 
+failure zeros at 1e-7 : crr -0.3530679886 0.7736368269 loglik -15.1429261 
+zero rows left out : crr -0.2303085404 0.8007627676 loglik -12.01301684 
+censored zero left out : crr -0.3530679886 0.7736368269 loglik -15.1429261 

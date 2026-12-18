@@ -20,9 +20,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (129)
+- [R の誤り](#r-bug) (130)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (403)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (230)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (231)
 - [意図的な違い](#design-choice) (636)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
@@ -193,6 +193,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1357 | 1.35.1 | 時刻が欠測の行の survSplit の event | (`survSplit`, 1.35.1): R のそこでの event は 0 であるか、同じ呼び出しでも呼び出しごとにその行の status になります。rStats.js は status を保ちます。 | R: R 本体; R の誤り: 疑い |
 | D1360 | 1.35.1 | tmerge の cumevent とオプション | (`tmerge`, 1.35.1): R の cumevent は、対象者の開始時点以前の事象を数えますが、そのヘルプページでは破棄されるとあります (event() は無視します)。また、最初の呼び出しで tstart または tstop の名前を変えたデータへの、options = list() を指定した後の呼び出しは停止します ("id2 and y2 have different lengths")。rStats.js はそれらの事象を除外し、呼び出しを受け付けます。 | R: R 本体; R の誤り: 疑い |
 | D1482 | 1.45.1 | 1/2 で符号化した status での rmst2 の既定の tau | (`rmst2`、1.45.1): survRM2 は曲線では各群の status を `Surv()` と同じく読みます (群の最大の値が 2 なら 2 がイベント) が、既定の tau の規則では生の 1 をイベントとして数えるので、1/2 で符号化した群では打ち切りをイベントとみなします。両群とも最大の時間が打ち切りのデータで、既定の tau は 1/2 の符号化では 2 つのうち大きい方 (60)、同じデータの 0/1 や論理値の符号化では小さい方 (50) になります (experiments/levels/03-functions.txt。別の 1/2 のデータでは "object 'NOTE' not found" で止まります)。rStats.js はどちらでも群の符号化で読むので、3 つの符号化で同じ tau と推定値になります。 | R: survRM2; R の誤り: 疑い |
+| D1525 | 1.47.0 | 観測されたどの時点よりも前の予測時点での survivalROC | (`survivalROC` の `method: "KM"`; 1.47.0): survivalROC はその時点の生存率として、最初の観測時点が事象ならそのあとの Kaplan-Meier の生存率を返します (時点 1〜6 がすべて事象で predict.time 0.5 のとき Survival 0.833 = 5/6、TP は 1, 0, …、FP は 1 未満)。最初の時点が打ち切りなら 1 です。その時点までに事象は起きていないので、rStats.js の生存率は 1、TP は 0/0 (NaN)、FP は切断値を超える全マーカーの割合です。experiments/w147/w3/27-survroc-early.R。 | R: survival, survivalROC; R の誤り: 疑い |
 
 <a id="r-bug-meta-analysis"></a>
 
@@ -705,7 +706,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1350 | 1.35.1 | 同順位の時刻での共変量つきの rmst2 | (`rmst2`, 1.35.1): すべての時刻が等しい場合 ("incorrect number of dimensions")、または同じ群で打ち切り時刻が事象時刻に等しい場合 ("invalid 'times' argument"。同順位を 0.01/n でずらすと R は値を返します) に、R は停止します。rStats.js は当てはめを返します。 | R: R 本体 |
 | D1355 | 1.35.1 | 丸めを除いて定数の共変量、または 1e±200 の尺度での clogit | (`clogit`, 1.35.1): R は停止します (厳密な尤度では "NA/NaN/Inf in foreign function call"、近似の尤度の Wald 検定はオーバーフロー: "infinite argument in coxph.wtest")。rStats.js は当てはめを返し、定数の共変量は R の近似尤度と同じく別名 (NaN) になります。 | R: R 本体 |
 | D1358 | 1.35.1 | 累積発生率が 1 に達するときの rho が 0 未満の Gray の検定 | (`cuminc`, 1.35.1): 重み (1 − F)^rho は無限大になり、R は停止します ("NA/NaN/Inf in foreign function call")。rStats.js は検定を返します。 | R: R 本体 |
-| D1359 | 1.35.1 | 時刻が 0、または丸め誤差の範囲で互いに近い場合の crr | (`crr`, 1.35.1): 時刻が 0 のとき、R の crr は独自の当てはめを返し (0 が失敗の時刻で、ほかが同順位のときは "collapsing to unique 'x' values" と警告)、0 を 0.001 または 1e-9 にした当てはめは rStats.js と一致します (0 は最初の正の時刻より前の任意の時刻です)。すべての時刻が互いに丸め誤差の範囲内にあるとき、R は停止しますが ("missing value where TRUE/FALSE needed")、rStats.js は時刻をそのまま当てはめます。 | R: R 本体 |
+| D1359 | 1.35.1 | 時刻が 0、または丸め誤差の範囲で互いに近い場合の crr | (`crr`, 1.35.1): 時刻が 0 のとき、R の crr は独自の当てはめを返し (0 が失敗の時刻で、ほかが同順位のときは "collapsing to unique 'x' values" と警告)、0 を 0.001 または 1e-9 にした当てはめは rStats.js と一致します (0 は最初の正の時刻より前の任意の時刻です)。すべての時刻が互いに丸め誤差の範囲内にあるとき、R は停止しますが ("missing value where TRUE/FALSE needed")、rStats.js は時刻をそのまま当てはめます。 1.47.0 の確認 (experiments/w147/w3/28b-crr-zero.R): 1 つの事象や打ち切りを 0 に移しても crr の当てはめは 0 で連続ですが、関心のある事象・競合する事象・打ち切りがすべて 0 で同順位のときは跳びます (競合する事象は元の時点にあるかのように数えられる)。 | R: R 本体 |
 | D1361 | 1.35.1 | 生存の要約での 1e300 付近の差 | : R の標準偏差はオーバーフローします (限界が −Inf、Inf、NaN)。rStats.js のものは有限です。 | R: survival |
 | D1367 | 1.35.1 | 最初の時刻より小さい数値の rmean を指定した survfit の制限平均 | (`survfit`, 1.35.1): survival は停止します ("Truncation point for the mean time in state is < smallest survival")。rStats.js はそこまでの制限平均 (1 での曲線の面積) を返します。 | R: survival |
 | D1369 | 1.35.1 | 小標本で cengroup を使う cmprsk の crr | (`crr`, 1.35.1): cmprsk は停止します ("missing value where TRUE/FALSE needed": cencode 2、failcode 2、maxiter 2)。rStats.js は当てはめます。 | R: cmprsk |
@@ -1167,6 +1168,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0105 |  | Cholesky 分解で落とされる、ほぼ共線な列 (x2 = x1 + 1e-6 e) のある `coxph` | **R:** survival の cholesky2 がその列の残差の積を残し、chsolve2 と chinv2 がそれを使う。係数と分散が、その列を除いた当てはめと 4e-12 ずれる<br>**rStats.js:** 落とした列を 0 にする。その列を除いた当てはめとビット一致 | R: survival |
 | D0865 | 1.26.0 | 境界の分散は 0 です | IPL を u = Λ⁻¹b で計算するので分散 0 (その項のないモデル) でも定義され、R の探索が小さな正の値 (最大が 0 のデータで 4e−4) で止まるところを 0 にします。相関のあるブロックは相関 ±1 に達しえます。1.34.0 の照合 (群間分散が境界にある例) では、rStats.js の最大は分散 0 で coxph の fit の対数尤度 (−15.46991)、R は小さな正の分散で −15.47098 で止まり、予測と尤度比の統計量 (`coxmePredict`・`coxmeAnova`) もその分違います。 | R: R 本体 |
 | D1080 | 1.35.0 | 共変量を 1e−150 倍 (10 観測の例では約 3e−6 倍以下)、または 1e16 倍以上した crr (1.35.0) | **R:** 係数 0 で収束と報告 (スコアが共変量の尺度なので β = 0 で判定が通る)。1e16 倍あたりから反復を使い切る<br>**rStats.js:** 元の共変量の係数を倍率で割った値。列を 2 のべきで割って当てはめ、2^−16〜2^40 の外では収束の判定をその列で行う |  |
+| D1526 | 1.47.0 | crr と時点の単位 | (`crr`・`predictCrr`; 1.47.0): Fine-Gray の当てはめは時点の順序と同順位だけで決まりますが、crr の当てはめは時点をずらしたり尺度を変えたりすると変わります。1e8 付近で 1e−6〜2e−4 ずつ離れた時点では係数は 0.2018, 1.5772、同じ時点から 1e8 を引くと 0.1454, 1.9722 です (rStats.js はどちらでも後者)。1e−305 付近の時点で 2 回の反復で止めた当てはめは、時点を 2^1013 倍したときのもの (rStats.js のもの) と違います。experiments/w147/w3/28c-crr-offset.R、28d-crr-shift.R、28e-crr-cases.R。 |  |
 
 <a id="r-inaccurate-meta-analysis"></a>
 
