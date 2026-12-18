@@ -46,7 +46,8 @@ const KAPPA = 0.333;
  * ```
  *
  * @category Smoothing
- */
+  * @param n Number of unique predictor values.
+*/
 export function nknotsSmspl(n: number): number {
   n = naNumber(n); // generated: na-normalize.mjs
   if (n < 50) return Math.trunc(n);
@@ -192,7 +193,10 @@ function cholesky(A: number[][]): number[][] | null {
  *
  * @throws RangeError for missing or infinite values, fewer than four unique x, invalid weights, or both spar and lambda.
  * @category Smoothing
- */
+  * @param x Predictor values for the smoothing spline.
+ * @param y Response values corresponding to `x`.
+ * @param options Weights, smoothing parameter or target degrees of freedom, and cross-validation settings.
+*/
 export function smoothSpline(x: readonly number[], y: readonly number[], options: SmoothSplineOptions = {}): SmoothSplineResult {
   checkOptions(options, SMOOTH_SPLINE_KEYS, "smoothSpline"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "controlSpar"), SMOOTH_SPLINE_CONTROL_SPAR_KEYS, "smoothSpline", "controlSpar"); // generated: option-keys.mjs
@@ -398,7 +402,10 @@ export interface PredictSmoothSplineOptions {
  *
  * @throws RangeError for a negative or non-integer `deriv`.
  * @category Smoothing
- */
+  * @param fit Smoothing-spline fit to evaluate.
+ * @param x Predictor values at which to evaluate the spline.
+ * @param options Derivative order to evaluate; defaults to the spline itself.
+*/
 export function predictSmoothSpline(fit: SmoothSplineResult, x: readonly number[], options: PredictSmoothSplineOptions = {}): number[] {
   checkOptions(options, PREDICT_SMOOTH_SPLINE_KEYS, "predictSmoothSpline"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
