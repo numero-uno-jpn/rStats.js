@@ -244,6 +244,9 @@ function approxRule(rule: unknown): [1 | 2, 1 | 2] {
  * As R, it warns (through {@link setWarningHandler}) "collapsing to unique 'x' values" where `ties` is not given and
  * two pairs share an x.
  *
+ * @param x The x coordinates of the data points.
+ * @param y The y values corresponding to `x`.
+ * @param options Interpolation settings, including the output points and method.
  * @example
  * ```ts
  * approx([1, 2, 3], [10, 20, 40], { xout: [1.5, 2.5] }).y; // [15, 30]
@@ -659,6 +662,9 @@ function splineMethod(m: unknown, choices: readonly string[]): string {
  * two pairs share an x, and with `method: "periodic"` "spline: first and last y values differ - using y[1] for both"
  * where they differ.
  *
+ * @param x The x coordinates of the data points.
+ * @param y The y values corresponding to `x`.
+ * @param options Spline method and output-point settings.
  * @example
  * ```ts
  * spline([1, 2, 3, 4], [1, 4, 9, 16], { xout: [2.5] }).y; // [6.25]
@@ -750,6 +756,9 @@ export interface SplineFunction {
  * where `ties` is not given and two pairs share an x, and with `method: "periodic"` "spline: first and last y values
  * differ - using y[1L] for both" where they differ.
  *
+ * @param x The x coordinates of the data points.
+ * @param y The y values corresponding to `x`.
+ * @param options Spline method and tie-handling settings.
  * @example
  * ```ts
  * const s = splinefun([1, 2, 3, 4], [1, 4, 9, 16]);
@@ -938,6 +947,9 @@ function evalHermite(
  * h = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, where R divides by h only once (the two agree when h = 1). The
  * order of derivative is the second argument of the function or its option `deriv` ({@link SplineFunction}).
  *
+ * @param x The interpolation nodes.
+ * @param y The function values at the corresponding nodes in `x`.
+ * @param m The slopes at the corresponding nodes in `x`.
  * @example
  * ```ts
  * splinefunH([0, 2], [0, 0], [1, 1])([1], 3);           // [3] (R: 6)
@@ -969,6 +981,9 @@ export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
  * Lagrange interpolation in barycentric form through the points (xi, yi). Equivalent to `pracma::barylag()` in R.
  * The points must lie within the range of the nodes.
  *
+ * @param xi The interpolation nodes.
+ * @param yi The values at the corresponding nodes in `xi`.
+ * @param x The points at which to evaluate the interpolating polynomial.
  * @example
  * ```ts
  * barylag([0, 1, 2], [1, 3, 7], [0.5, 1.5]); // [1.75, 4.75]
@@ -1116,6 +1131,10 @@ export function barylag(xi: Sample, yi: Sample, x: Sample): number[] {
  * have it (for piecewise cubic Hermite interpolation, see {@link splinefunH}). Computed by divided differences on
  * the doubled nodes.
  *
+ * @param xi The interpolation nodes.
+ * @param yi The function values at the corresponding nodes in `xi`.
+ * @param di The first derivatives at the corresponding nodes in `xi`.
+ * @param x The points at which to evaluate the Hermite interpolating polynomial.
  * @example
  * ```ts
  * hermiteInterp([0, 1], [0, 1], [0, 0], [0.25, 0.5]); // [0.15625, 0.5]
