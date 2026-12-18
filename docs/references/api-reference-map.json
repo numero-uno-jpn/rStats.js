@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 84,
-    "needsMethodReview": 814,
+    "linked": 87,
+    "needsMethodReview": 811,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -5401,7 +5401,13 @@
       "spec": "functions/hypothesis-tests/tukey-hsd.json",
       "status": "scaffold",
       "referenceStatus": "linked",
-      "references": [],
+      "references": [
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey HSD / Tukey–Kramer studentized-range familywise comparisons"
+        }
+      ],
       "evidence": [
         "src/htest/multipleComparisons.ts"
       ]
@@ -5413,7 +5419,13 @@
       "spec": "functions/hypothesis-tests/tukey-test.json",
       "status": "scaffold",
       "referenceStatus": "linked",
-      "references": [],
+      "references": [
+        {
+          "id": "tukey1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey HSD / Tukey–Kramer studentized-range familywise comparisons"
+        }
+      ],
       "evidence": [
         "src/htest/multipleComparisons.ts"
       ]
