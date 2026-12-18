@@ -855,7 +855,7 @@ Reviewed three further unselected keys by checking their exact values in all sev
 
 All seven locale dictionaries render `rho` and `tau` unchanged, as expected for these mathematical symbols. The concepts distinguish them by their statistical definitions and output context; they are not generic Greek-letter parameters. No runtime locale files were modified.
 
-The inventory now has 222 concepts: 67 labels and 155 primary term concepts, plus 46 source variants. Thus 201 of 241 term keys are represented (155 + 46); **40 remain unselected**. The three decisions above are evidence-backed and do not imply that the other generic method/status/option labels should be added.
+The inventory now has 221 concepts: 67 labels and 154 primary term concepts, plus 46 source variants. Thus 200 of 241 term keys are represented (154 + 46); **41 remain unselected**. The three decisions above are evidence-backed and do not imply that the other generic method/status/option labels should be added.
 
-Manual audit: 267 unique source phrases (222 primary entries + 45? Correction: 222 primary entries + 46 variants = 268 source phrases; the total is 268). No duplicate IDs or source keys were introduced. Validator execution remains pending a repository checkout.
+Manual audit: 267 unique source phrases (221 primary entries + 46 source variants). No duplicate IDs or source keys were introduced. Validator execution remains pending a repository checkout.
 
