@@ -1676,3 +1676,15 @@ Updated both glossary entries and recorded the distinctions in the semantic audi
 ## 2026-12-19 — Refreshed the semantic-audit queue
 
 Updated the follow-up queue to distinguish completed source-grounded topics from the remaining work. The exact binomial and Fisher two-sided tail conventions, QM single-coefficient case, major effect-measure ordering, standard-error/standard-deviation distinction, and principal meta-analysis fields are now covered. Remaining priorities are procedure-specific bootstrap/permutation/Monte Carlo and mid-p conventions, model-comparison tests, design-specific assumptions, independent locale review of the recorded candidates, and a real-checkout execution of the validator and tests.
+
+
+## 2026-12-19 — Specified ROC bootstrap and Venkatraman resampling schemes
+
+Reviewed `src/htest/rocTest.ts` and `src/htest/rocVenkatraman.ts`.
+
+- Bootstrap AUC tests preserve subject pairing when curves are correlated; unpaired curves are resampled independently. The default stratified option resamples cases and controls separately; the unstratified option resamples all observations. The statistic is the observed AUC/partial-AUC difference divided by the bootstrap SD, with a normal-reference p-value.
+- The fixed-specificity method compares sensitivity at a common specificity; the fixed-sensitivity method compares specificity at a common sensitivity. Both use bootstrap-standardized differences and normal-reference p-values.
+- Paired Venkatraman uses a rank-cutpoint sum of absolute differences in misclassification counts and permutes by jittering and exchanging predictor ranks within subjects.
+- Unpaired Venkatraman uses the area between misclassification-rate curves and permutes by jittering ranks and separately shuffling controls and cases across samples. Both are two-sided only and compare whole-curve shape, not AUC alone.
+
+Updated the five ROC method definitions/contexts/notes and recorded the implementation details in the semantic audit. No locale translations or runtime source changed.
