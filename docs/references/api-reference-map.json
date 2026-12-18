@@ -11758,8 +11758,7 @@
         }
       ],
       "evidence": [
-        "src/special/besselJY.ts",
-        "src/special/besselIK.ts"
+        "src/special/besselJY.ts"
       ]
     },
     {
@@ -11835,8 +11834,7 @@
         }
       ],
       "evidence": [
-        "src/special/besselJY.ts",
-        "src/special/besselIK.ts"
+        "src/special/besselJY.ts"
       ]
     },
     {
@@ -12263,7 +12261,7 @@
         }
       ],
       "evidence": [
-        "src/special/log1p.ts"
+        "src/special/log1mexp.ts"
       ]
     },
     {
@@ -12286,7 +12284,7 @@
         }
       ],
       "evidence": [
-        "src/special/log1p.ts"
+        "src/special/log1pexp.ts"
       ]
     },
     {
@@ -12309,7 +12307,7 @@
         }
       ],
       "evidence": [
-        "src/special/log1p.ts"
+        "src/special/log1pmx.ts"
       ]
     },
     {
