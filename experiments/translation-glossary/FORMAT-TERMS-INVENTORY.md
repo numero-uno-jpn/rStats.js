@@ -285,20 +285,18 @@ This preserves the distinction between dictionary provenance and concept identit
 
 ### Current coverage after the latest audit
 
-The complete English-key inventory above remains exactly **241 keys**. The glossary currently covers **209** term keys: 160 primary term concepts plus 49 source variants. **32 keys remain unselected**. The decision bullets below this inventory are explanatory annotations, not additional inventory keys.
+The complete English-key inventory contains **241 keys**. The glossary covers **215**: 166 primary term concepts plus 49 exact source variants. **26 keys remain deliberately unselected**. The selected/unselected partition is exact; no key is omitted from the accounting.
 
+## Triage of the 26 currently unselected keys
 
-## Triage of the 32 currently unselected keys
+The remaining keys are retained as unselected because their current uses are generic metadata, explanatory notes, fit messages, or context-dependent option values rather than stable, reusable statistical concepts:
 
-The remaining keys have been inspected as a set, but they are not promoted solely because their translations exist. Their present classification is:
+- **Generic descriptors and object/data metadata (8):** `binary`, `classic`, `default`, `flexible`, `interpolate`, `variable`, `varying`, and `parameter`. These require a result-specific definition; the bare key is not enough to infer a statistical concept.
+- **Sample-size and design explanations (5):** `n is number in *each* group`, `n is number in each group`, `N is the number of observations`, `different sample sizes`, and `same sample sizes`. These are explanatory notes/design descriptors, not procedure names.
+- **Convergence, fit, and threshold messages (4):** `successful convergence`, `Hessian is numerically singular: parameters are not uniquely determined`, `the Hessian is numerically singular`, and `Not all thresholds are increasing: fit is invalid`. These belong in feature-specific status/warning messages.
+- **Method, data-type, and direction values (9):** `exact`, `categorical`, `numeric`, `two.sided`, `one.sided`, `greater`, `less`, `increasing`, and `decreasing`. Their meanings depend on a particular option, test alternative, or data field; do not define them without that context.
 
-- **Generic descriptors or object labels (11):** `binary`, `classic`, `complete`, `default`, `flexible`, `interpolate`, `package`, `right`, `variable`, `varying`, and `parameter`. These words can describe different models, data types, algorithms, or options; a stable statistical concept cannot be inferred from the key alone.
-- **Sample-size and design explanations (5):** `n is number in *each* group`, `n is number in each group`, `N is the number of observations`, `different sample sizes`, and `same sample sizes`. These are explanatory annotations or design descriptors, not procedure names; the two `n` strings differ only by emphasis markup.
-- **Convergence, fit, and threshold messages (4):** `successful convergence`, `Hessian is numerically singular: parameters are not uniquely determined`, `the Hessian is numerically singular`, and `Not all thresholds are increasing: fit is invalid`. These belong in a warning/message inventory rather than being treated as reusable statistical terms.
-- **Decision/status labels (2):** `rejected` and `not rejected`. They describe a test decision, but their output context and whether they are paired result statuses need a call-site check before assigning a shared concept.
-- **Method, data-type, or direction descriptors (10):** `exact`, `analytical`, `categorical`, `numeric`, `two.sided`, `one.sided`, `greater`, `less`, `increasing`, and `decreasing`. These are method attributes, data-type labels, or alternative/direction values; their meaning depends on the API option or result field.
-
-The call-site audit has already resolved three meaningful groups that were previously unselected: `p` / `prop {n}` / `prop 1` / `prop 2` are observed sample-proportion estimate names, and `anova` is the result-family name used by ANOVA model tables. Those keys are now selected and are not part of the 32 above. Do not reduce the unselected count by inventing a generic meaning for the remaining keys; inspect their emitting result or API field first.
+Six former unselected keys have since been resolved as context-specific concepts: `rejected`, `not rejected`, `right`, `package`, `analytical`, and `complete`. In particular, `complete` is a complete-linkage clustering method term, while `AliasResult.complete` is a separate object-property label issue. The keys `p`, `prop {n}`, `prop 1`, `prop 2`, and `anova` were also resolved in earlier source audits and are already included in the selected concepts. Keep the remaining 26 unselected unless a concrete result producer and formatter path establish a reusable meaning.
 
 
 
