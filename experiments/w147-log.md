@@ -192,3 +192,8 @@
 - Issue #551 を D1547 (r-inaccurate) として足した (2e03cc05a)。Issue を閉じるのはユーザーの了承の後。
 - ChatGPT ui-030: SHA を取り違えて main の 63e613f を報告した (ブランチには T1〜T4 の 75 コミット、範囲は守った)。check-3 (bc8f2ec): 型 10・試験 2/196・
   ブラウザ通過。直しを依頼。
+- **ユーザーの決定 (W4 の判断待ち):** 1〜6 は推奨どおり (D1537 at.stdErr・D1539 pairwise の reverse・D1542 joint の df・D1540 regrid "identity"・
+  D1546 netmeta の基準は今のまま、R に合わせた振る舞いの変更 (metabias の既定・contrast の reverse・coxZph の行名・emmTest(joint)・EB) もそのまま)。
+  7 (simple "each"/"all" と emtrends の順序の確率のモード) は **Claude が実装** → W4 のエージェントに続けて依頼 (w147num を 136d94723 に早送り)。
+  Issue #551 は D1547 を書いてユーザーの了承で閉じた。
+- ChatGPT ui-030 の直し (25f8ffa) を check-4 で検査中。
