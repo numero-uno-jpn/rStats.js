@@ -401,7 +401,7 @@ export interface PowerRocTestOptions {
  * The binormal parameters of two curves for {@link powerRocTest} (pROC's `parslist`): A and B of each curve, the
  * correlations of the two tests within the controls (`rn`) and the cases (`ra`), the difference `delta` of the areas,
  * and for partial areas the false positive rate limits `FPR11` (upper) and `FPR12` (lower) of curve 1, `FPR21` and
- * `FPR22` of curve 2.
+ * `FPR22` of curve 2 (all four or none).
  *
  * @category Hypothesis tests
  */
@@ -638,6 +638,12 @@ function fromParameters(p: BinormalPairParameters, o: PowerRocTestOptions, w: Wa
   if (target === "auc") throw new RangeError("one of power, the sizes or sigLevel (null) must be left out to be computed");
   const sig = o.sigLevel ?? 0.05;
   const R = target === "n" ? kappa : ncontrols / ncases;
+  // 1.47.0 (W3, UNRESOLVED-Croc-2): some but not all of the four limits are an error (pROC's help: all four must be set
+  // for a partial AUC). pROC then uses a curve's partial area where both its limits are given and the full area of the
+  // other, so that delta compares a partial area with a full one (experiments/w147/w3/24b-power-fpr-cases.R); rStats.js
+  // took a missing upper limit as 1 and a missing lower one as 0 before
+  const nFpr = (["FPR11", "FPR12", "FPR21", "FPR22"] as const).filter((k) => p[k] !== undefined && p[k] !== null).length;
+  if (nFpr > 0 && nFpr < 4) throw new RangeError("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)");
   const lim = (u: number | undefined, l: number | undefined): [number, number] => [l ?? 0, u ?? 1];
   const [a1, b1] = lim(p.FPR11, p.FPR12);
   const [a2, b2] = lim(p.FPR21, p.FPR22);

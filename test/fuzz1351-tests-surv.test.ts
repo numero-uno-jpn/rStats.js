@@ -132,17 +132,17 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => c.opts.maxiter !== undefined && Number(c.opts.maxiter) < 0,
     reason: "D0401 (new item, 1.35.1 P1 part 3: the level \"<0\" of maxiter): a negative maxiter is an error in rStats.js; cmprsk returns the starting values",
   },
+  // (1.47.0: UNRESOLVED-surv-6, cengroup with maxiter 2, was D1526's units (302, 305, 309) and not cengroup: crr's fits
+  // with one censoring group are the same there, experiments/w147/w3/28c-crr-offset.R)
   {
     fn: "crr",
-    when: (c) => c.r.error === undefined && (c.r.value as Record<string, unknown>).converged === false && c.opts.cengroup !== undefined,
-    reason: "UNRESOLVED-surv-6 (P1 part 3, not examined): cengroup with a fit that has not converged (maxiter 2): the iterates differ by 1e-1 (with cengroup the information differs, D0644, so the Newton steps differ too: the likely cause, not checked)",
+    when: (c) => c.r.error === undefined && nums(c.input.ftime).some((t) => t === 0),
+    reason: "D1359 (was UNRESOLVED-surv-1, cases 311, 333, 358): times of 0: crr's fit is its own where a failure of the other cause, one of interest and a censoring are tied at 0 (with the zeros at 1e-7 or a tenth of the smallest time crr gives rStats.js's fit: experiments/w147/w3/28-crr-ties.R, 28b-crr-zero.R)",
   },
   {
     fn: "crr",
-    when: (c) =>
-      c.r.error === undefined &&
-      ((at(c, "@outlier", "yes") && (at(c, "@ties", "yes") || at(c, "@na", "yes") || at(c, "@scaleTiny", "yes"))) || (at(c, "@ties", "yes") && at(c, "@scaleHuge", "yes"))),
-    reason: "UNRESOLVED-surv-1 (narrowed in P1 part 3 by scripts/fuzz-shrink.mjs: cases 302, 311, 358 need an outlying time with ties, a missing time or the scale 1e-300, or ties at the scale 1e300; maxiter 2 is not needed; ties alone, without censoring or with censorings tied to failures, agree to all digits: experiments/check1351-surv-crrties1.R, -crrties2.R): crr differs by 1e-4 to 1e-1 in the coefficients, log-likelihoods and variance",
+    when: (c) => c.r.error === undefined && ["@offset", "@scaleTiny", "@scaleHuge"].some((a) => at(c, a, "yes")),
+    reason: "D1526 (r-inaccurate; was UNRESOLVED-surv-1 and -6): crr is not invariant to shifting or scaling the times (times 1e8 apart by 1e-6, near 1e-305): its fit on the times less 1e8 or times 2^k is rStats.js's (cases 302, 309; experiments/w147/w3/28c-crr-offset.R, 28d-crr-shift.R), which depends on the order and ties of the times only",
   },
   ...(["span", "lambda"] as const).map((k) => ({
     fn: "survivalROC",
@@ -157,7 +157,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "survivalROC",
     when: (c) => c.r.error === undefined && c.opts["cut.values"] !== undefined && c.opts.method === "KM" && (c.opts.lambda !== undefined || c.opts.span !== undefined) && Number(c.opts.predictTime) < 1,
-    reason: "UNRESOLVED-surv-2 (narrowed in P1 part 3: the cut values are now recorded to all digits, which removed the rest): cut.values given with method KM, a span or lambda and the prediction time 0.5 (before most events): R's survival at 0.5 is 0.8 where no time is below 0.5 and its TP at -Inf 1, rStats.js 1 and NaN",
+    reason: "D1525 (r-bug, suspected; was UNRESOLVED-surv-2): a prediction time (0.5) before every observed time: survivalROC's KM survival there is that after the first event (0.8 for 1; experiments/w147/w3/27-survroc-early.R), and its TP and FP follow from it; rStats.js's survival is 1, TP 0/0 (NaN) and FP the share of all markers",
   },
 ];
 

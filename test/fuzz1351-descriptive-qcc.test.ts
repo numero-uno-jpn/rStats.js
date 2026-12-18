@@ -217,7 +217,7 @@ const fractionalLcl = (c: FuzzCase): boolean => {
 };
 
 // (NEW-qcc-1, -2 and -4 are read as qcc reads them in the calls above; their reasons here for the cases left)
-const RUN_LENGTH = "D0401 (NEW-qcc-1, D0401's kind): a run length (qcc.options' run.length) that is not a positive integer is an error; qcc reports the run's points shifted by the fraction (run.length 2.5 gives the point 4.5), none for 0, and points before the run for a negative one; shewhart.rules stops on NA limits with such a run length";
+const RUN_LENGTH = "D0401 (NEW-qcc-1, D0401's kind): a run length (qcc.options' run.length) that is not a positive integer is an error; qcc reports the run's points shifted by the fraction (run.length 2.5 gives the point 4.5), none for 0, and points before the run for a negative one, or stops (\"NA/NaN argument\") for some below 1; shewhart.rules stops on NA limits with such a run length";
 const CONF = "D1180 (NEW-qcc-2, D0401's kind): a confidence level outside (0, 1) is an error (qcc's help: between 0 and 1); qcc stops below 0 and takes one above 1 as a number of sigmas (its limits functions' conf; not so for the np chart), also when limits are given and the level is not used";
 // (NEW-qcc-3, sizes given with a matrix, was a difference until 1.35.1 P3n: rStats.js now uses them as qcc does, the
 // owner's decision of 2026-12-05, experiments/check1351-p3n-qcc-sizes1.txt; test/check1351Fixes-p3n.test.ts)
@@ -281,32 +281,16 @@ const rUnderflow = (c: FuzzCase): boolean => {
   const all = [...dataValues(c), ...nums((c.opts.newdata as Any)?.m ?? c.opts.newdata ?? [])].filter((v) => !Number.isNaN(v) && v !== 0);
   return all.length > 0 && all.every((x) => Math.abs(x) <= 1e-290) && [(c.r.value as Any)?.["std.dev"]].flat()[0] === "0";
 };
-/** A run length longer than all the points, where R still records runs */
-const runsBeyondData = (c: FuzzCase): boolean => {
-  const n = dataValues(c).length + nums((c.opts.newdata as Any)?.m ?? c.opts.newdata ?? []).length;
-  return has(c, "run.length") && num1(c.opts["run.length"]) > n && [(c.r.value as Any)?.runs].flat().filter((x) => x !== undefined).length > 0;
-};
 
 const KNOWN: KnownFuzz[] = [
   // (the arrays made again for qcc's four groups of the machine, 1.35.1 P3n: the kinds below are new there; NEW-qcc-9's
   // empty groups of the R and xbar charts no longer occur in the arrays and their entries are gone)
   { fn: "qcc", when: (c) => chartType(c) === "np" && hasNa(c.input.data) && ["center", "std.dev"].some((k) => [(c.r.value as Any)?.[k]].flat().includes("NA")), reason: "D1187 (NEW-qcc-28, r-fails): an np chart with a missing count and unequal sizes: qcc's pooled proportion is NA, so its center (or, with a center given, its std.dev) is one NA; rStats.js leaves the missing count out (a center and a std.dev per group)" },
   { fn: "qcc", when: rUnderflow, reason: "D0305's kind: data near 1e-300 whose squares underflow: qcc's statistics and std.dev are 0 (an S chart's limits 0 to 0); rStats.js's are scaled" },
-  {
-    fn: "qcc",
-    when: (c) => {
-      if (!runsBeyondData(c)) return false;
-      // rStats.js with qcc's default run length 7 gives R's runs
-      const { runLength: _, ...rest } = camelOptions(c.opts, true) as Any;
-      try {
-        const js = CALLS.qcc!.call(c.input, rest) as Any;
-        return JSON.stringify(nums(js.runs)) === JSON.stringify(nums((c.r.value as Any)?.runs));
-      } catch {
-        return false;
-      }
-    },
-    reason: "D1513 (r-bug, suspected; was UNRESOLVED-qcc-1): qcc.options(run.length = ...) called inside a function does not change the run length qcc uses (the option seen there is still 7; experiments/w147/w3/11c-qcc-options-scope.R), and the experiment set it inside its wrapper: case 665 (run.length 16, 12 points) has the runs of run length 7, which rStats.js gives with runLength 7; at top level R gives none, as rStats.js with 16",
-  },
+  // (D1513, was UNRESOLVED-qcc-1: the experiment set qcc.options(run.length) inside a function, where it does not take
+  // effect, so every case was computed with 7; from 1.47.0 it sets it in the global environment and the arrays' run
+  // lengths reach qcc: experiments/w147/w3/17-qcc-options-global.R)
+  { fn: "qcc", when: (c) => badRunLength(c) && c.r.error === "NA/NaN argument", reason: RUN_LENGTH },
   { fn: "qcc", when: (c) => chartType(c) === "R" && rWarned(c, /convergence failed in 'qtukey'/), reason: QTUKEY },
   { fn: "qcc", when: rOverflow, reason: OVERFLOW },
   { fn: "cusum", when: rOverflow, reason: OVERFLOW },

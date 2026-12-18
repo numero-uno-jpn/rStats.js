@@ -1,0 +1,21 @@
+# W3 batch 2, UNRESOLVED-meta-4: case 18's QE (equal-effects residual Q) in rma differs from the weighted least squares
+# of yi on x without intercept; the design rma uses (model.matrix) and lm's weighted fit. Public calls only.
+suppressPackageStartupMessages(library(metafor))
+g <- function(x) formatC(x, digits = 12, format = "g")
+yi <- c(0.547, 0.298, 0.16, 132.33429, 0.558, 0.174, -0.229, 0.155, 0.639, -0.372)
+vi <- c(0.0773, 0.18, 0.1441, 0.0508, 0.0355, 0.1892, 0.0878, 0.0193, 0.0906, 0.0723)
+x <- c(-0.11, 0.25, -0.5, -0.43, -0.14, 1, 0.4, -0.67, 0.5, -1.7)
+r <- rma(yi, vi, mods = ~ 0 + x, method = "EE")
+cat("rma EE: QE", g(r$QE), "beta", g(coef(r)), "\n")
+print(model.matrix(r))
+f <- lm(yi ~ 0 + x, weights = 1 / vi)
+cat("lm: beta", g(coef(f)), "weighted RSS", g(sum(residuals(f)^2 / vi)), "\n")
+r2 <- rma(yi, vi, mods = x, intercept = FALSE, method = "EE")
+cat("rma EE mods vector: QE", g(r2$QE), "\n")
+z <- x * 10
+r3 <- rma(yi, vi, mods = ~ 0 + z, method = "EE")
+cat("rma EE with x * 10: QE", g(r3$QE), "\n")
+r4 <- rma(yi, vi, mods = ~ 0 + x, method = "EE", control = list(scaleX = FALSE))
+cat("rma EE scaleX FALSE: QE", g(r4$QE), "\n")
+r5 <- rma(yi, vi, mods = ~ 0 + x, control = list(scaleX = FALSE))
+cat("rma REML scaleX FALSE: tau2", g(r5$tau2), "QE", g(r5$QE), "\n")

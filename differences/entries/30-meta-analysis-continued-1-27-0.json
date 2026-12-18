@@ -135,6 +135,54 @@
       ]
     },
     {
+      "id": "D1517",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **rma.glmm's Wald test of heterogeneity with a study of zero events** (`rmaGlmm` with IRLN; 1.47.0): the saturated model's estimate of a study without events is −∞. R's glm runs toward it until its convergence test stops, and metafor's QE.Wld depends on how far: 6.864587 with glm's default epsilon, 6.848826 with 1e−12, 7.410518 with 1e−14, or NA with \"Cannot invert the Hessian for the saturated model.\" when the dummies' covariance is no longer invertible in double precision (also with add = 0, to = \"all\"). rStats.js gives the limit, to which such a study contributes 0 (6.864583; as D0876 for CM.EL). experiments/w147/w3/18-glmm-irln.R, 19-glmm-control-rema.R.",
+        "ja": "- **事象 0 の研究を含む rma.glmm の異質性の Wald 検定** (`rmaGlmm` の IRLN; 1.47.0): 事象のない研究の飽和モデルでの推定値は −∞ です。R の glm は収束の判定で止まるまでそこへ向かって進み、metafor の QE.Wld はどこまで進んだかで変わります (glm の既定の epsilon で 6.864587、1e−12 で 6.848826、1e−14 で 7.410518、ダミーの共分散が倍精度で逆行列を持たなくなると NA と \"Cannot invert the Hessian for the saturated model.\"。add = 0, to = \"all\" でも同じ)。rStats.js は極限の値を返し、そこではその研究の寄与は 0 です (6.864583。CM.EL の D0876 と同じ)。experiments/w147/w3/18-glmm-irln.R、19-glmm-control-rema.R。"
+      },
+      "functions": [
+        "rmaGlmm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/19-glmm-control-rema.txt",
+        "test/fuzz1351-tests-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:convergence"
+      ]
+    },
+    {
       "id": "D0877",
       "kind": "item",
       "section": {
@@ -2032,6 +2080,105 @@
         "topic:convergence",
         "topic:degenerate",
         "topic:scale"
+      ]
+    },
+    {
+      "id": "D1519",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **rma.mv with fixed components far above the sampling variances** (`rmaMv`; 1.47.0): with sampling variances 2^−40 times smaller than fixed components (σ² of 0.05 to 2 on estimates of 1e−7 and variances of 1e−14, `~ 1 | study` or a known correlation matrix), M = V + Z G Z′ is near the rank of Z G Z′ (condition number about 1e15), and the standard errors and log-likelihoods are rounding noise in both: in exact rational arithmetic the standard error is 0.7071068 (R 0.7068480, rStats.js 0.7074091) and the ML log-likelihood 105.27277 (R 105.27046, rStats.js 105.26752); with a correlation matrix 0.1839555 (R 0.1839603, rStats.js 0.1839661). Neither is right to more than 3 or 4 digits there. experiments/w147/w3/c19-metamv-exact.py.",
+        "ja": "- **標本分散よりはるかに大きな固定成分の rma.mv** (`rmaMv`; 1.47.0): 標本分散が固定成分の 2^−40 倍のとき (推定値 1e−7・分散 1e−14 に σ² 0.05〜2、`~ 1 | study` または既知の相関行列)、M = V + Z G Z′ は Z G Z′ の階数に近く (条件数は約 1e15)、標準誤差と対数尤度は両方とも丸めの雑音です。厳密な有理数の計算では標準誤差は 0.7071068 (R 0.7068480、rStats.js 0.7074091)、ML の対数尤度は 105.27277 (R 105.27046、rStats.js 105.26752)、相関行列の例では 0.1839555 (R 0.1839603、rStats.js 0.1839661) です。そこではどちらも 3〜4 桁より先は正しくありません。experiments/w147/w3/c19-metamv-exact.py。"
+      },
+      "functions": [
+        "rmaMv"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/c19-metamv-exact.py",
+        "test/fuzz1351-tests-metamv.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "topic:exact",
+        "topic:r-version"
+      ]
+    },
+    {
+      "id": "D1520",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Meta-analysis, continued (1.27.0)"
+        ],
+        "ja": [
+          "メタ分析の続き (1.27.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **vcalc with rvars at the ends of the double range** (`vcalc`; 1.47.0): metafor's check that each cluster's matrix is positive definite is not scale-free: it warns \"The var-cov matrix appears to be not positive definite in cluster k.\" for diag(1.81e−301, 1.81e−301), and stops (\"infinite or missing values in 'x'\") on a matrix with an infinite covariance (rvars whose products overflowed near 1e299). rStats.js checks the matrix in the correlation scale (no warning for the first) and returns the second with the warning. experiments/w147/w3/c21-vcalc.mts.",
+        "ja": "- **倍精度の範囲の端での rvars つきの vcalc** (`vcalc`; 1.47.0): metafor のクラスタごとの行列の正定値性の確認は尺度に依存します。diag(1.81e−301, 1.81e−301) に \"The var-cov matrix appears to be not positive definite in cluster k.\" と警告し、共分散が無限大の行列 (1e299 付近で積が溢れた rvars) では止まります (\"infinite or missing values in 'x'\")。rStats.js は相関の尺度で確かめ (前者に警告なし)、後者は警告とともに返します。experiments/w147/w3/c21-vcalc.mts。"
+      },
+      "functions": [
+        "vcalc"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/c21-vcalc.mts",
+        "test/fuzz1351-tests-metamv.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:large",
+        "topic:missing",
+        "topic:output",
+        "topic:overflow"
       ]
     },
     {

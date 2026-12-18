@@ -320,9 +320,9 @@
     "ja": "試行回数 (`parameterName` は `\"number of trials\"`)。"
   },
   "BinormalPairParameters#summary": {
-    "hash": "a4dab4205d8f",
-    "en": "The binormal parameters of two curves for {@link powerRocTest} (pROC's `parslist`): A and B of each curve, the\ncorrelations of the two tests within the controls (`rn`) and the cases (`ra`), the difference `delta` of the areas,\nand for partial areas the false positive rate limits `FPR11` (upper) and `FPR12` (lower) of curve 1, `FPR21` and\n`FPR22` of curve 2.",
-    "ja": "{@link powerRocTest} のための 2 本の曲線の二正規パラメータです (pROC の `parslist`)。各曲線の A と B、対照 (`rn`) と症例 (`ra`) の中での 2 つの検査の相関、面積の差 `delta` を含みます。部分面積の場合は、曲線 1 の偽陽性率の限界 `FPR11` (上側) と `FPR12` (下側)、曲線 2 の `FPR21` と `FPR22` も含みます。"
+    "hash": "f05c7943a44e",
+    "en": "The binormal parameters of two curves for {@link powerRocTest} (pROC's `parslist`): A and B of each curve, the\ncorrelations of the two tests within the controls (`rn`) and the cases (`ra`), the difference `delta` of the areas,\nand for partial areas the false positive rate limits `FPR11` (upper) and `FPR12` (lower) of curve 1, `FPR21` and\n`FPR22` of curve 2 (all four or none).",
+    "ja": "{@link powerRocTest} のための 2 本の曲線の二正規パラメータです (pROC の `parslist`)。各曲線の A と B、対照 (`rn`) と症例 (`ra`) の中での 2 つの検査の相関、面積の差 `delta` を含みます。部分面積の場合は、曲線 1 の偽陽性率の限界 `FPR11` (上側) と `FPR12` (下側)、曲線 2 の `FPR21` と `FPR22` も含みます (4 つすべてか、どれも与えないか)。"
   },
   "BinormalPairParameters.A1#summary": {
     "hash": "2c5d9e44f047",

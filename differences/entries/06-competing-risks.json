@@ -607,8 +607,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **crr on times of 0 or within rounding error of each other** (`crr`, 1.35.1): with times of 0 R's crr gives a fit of its own (and warns \"collapsing to unique 'x' values\" when 0 is a failure time and others are tied), unlike its fits with the zeros at 0.001 or 1e-9, which agree with rStats.js's (0 is any time before the first positive one); where every time is within rounding error of the others R stops (\"missing value where TRUE/FALSE needed\"), rStats.js fits the times as they are.",
-        "ja": "- **時刻が 0、または丸め誤差の範囲で互いに近い場合の crr** (`crr`, 1.35.1): 時刻が 0 のとき、R の crr は独自の当てはめを返し (0 が失敗の時刻で、ほかが同順位のときは \"collapsing to unique 'x' values\" と警告)、0 を 0.001 または 1e-9 にした当てはめは rStats.js と一致します (0 は最初の正の時刻より前の任意の時刻です)。すべての時刻が互いに丸め誤差の範囲内にあるとき、R は停止しますが (\"missing value where TRUE/FALSE needed\")、rStats.js は時刻をそのまま当てはめます。"
+        "en": "- **crr on times of 0 or within rounding error of each other** (`crr`, 1.35.1): with times of 0 R's crr gives a fit of its own (and warns \"collapsing to unique 'x' values\" when 0 is a failure time and others are tied), unlike its fits with the zeros at 0.001 or 1e-9, which agree with rStats.js's (0 is any time before the first positive one); where every time is within rounding error of the others R stops (\"missing value where TRUE/FALSE needed\"), rStats.js fits the times as they are. In 1.47.0's check (experiments/w147/w3/28b-crr-zero.R): crr's fit is continuous at 0 for a single failure or censoring moved to 0, and jumps where a failure of interest, a competing failure and a censoring are all tied at 0 (the competing failure then counts as if it were at its former time).",
+        "ja": "- **時刻が 0、または丸め誤差の範囲で互いに近い場合の crr** (`crr`, 1.35.1): 時刻が 0 のとき、R の crr は独自の当てはめを返し (0 が失敗の時刻で、ほかが同順位のときは \"collapsing to unique 'x' values\" と警告)、0 を 0.001 または 1e-9 にした当てはめは rStats.js と一致します (0 は最初の正の時刻より前の任意の時刻です)。すべての時刻が互いに丸め誤差の範囲内にあるとき、R は停止しますが (\"missing value where TRUE/FALSE needed\")、rStats.js は時刻をそのまま当てはめます。 1.47.0 の確認 (experiments/w147/w3/28b-crr-zero.R): 1 つの事象や打ち切りを 0 に移しても crr の当てはめは 0 で連続ですが、関心のある事象・競合する事象・打ち切りがすべて 0 で同順位のときは跳びます (競合する事象は元の時点にあるかのように数えられる)。"
       },
       "functions": [
         "crr"
@@ -626,7 +626,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-p3w-crr2.txt"
+        "experiments/check1351-p3w-crr2.txt",
+        "experiments/w147/w3/28b-crr-zero.txt",
+        "experiments/w147/w3/28-crr-ties.txt"
       ],
       "followUp": [],
       "review": {
@@ -638,7 +640,63 @@
       "tags": [
         "area:survival-analysis",
         "pkg:base-r",
+        "topic:degenerate",
         "topic:missing",
+        "topic:ties"
+      ]
+    },
+    {
+      "id": "D1526",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Competing risks",
+          "`cuminc`, Gray's test and `crr`"
+        ],
+        "ja": [
+          "競合リスク",
+          "`cuminc`、Gray 検定、`crr`"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **crr and the units of the times** (`crr`, `predictCrr`; 1.47.0): the Fine-Gray fit depends on the order and the ties of the times only, but crr's does not stay the same when the times are shifted or scaled: on times near 1e8 apart by 1e−6 to 2e−4 its coefficients are 0.2018, 1.5772 and on the same times less 1e8 0.1454, 1.9722 (rStats.js's at both); on times near 1e−305 its fit stopped at two iterations is not the one on the times times 2^1013 (which is rStats.js's). experiments/w147/w3/28c-crr-offset.R, 28d-crr-shift.R, 28e-crr-cases.R.",
+        "ja": "- **crr と時点の単位** (`crr`・`predictCrr`; 1.47.0): Fine-Gray の当てはめは時点の順序と同順位だけで決まりますが、crr の当てはめは時点をずらしたり尺度を変えたりすると変わります。1e8 付近で 1e−6〜2e−4 ずつ離れた時点では係数は 0.2018, 1.5772、同じ時点から 1e8 を引くと 0.1454, 1.9722 です (rStats.js はどちらでも後者)。1e−305 付近の時点で 2 回の反復で止めた当てはめは、時点を 2^1013 倍したときのもの (rStats.js のもの) と違います。experiments/w147/w3/28c-crr-offset.R、28d-crr-shift.R、28e-crr-cases.R。"
+      },
+      "functions": [
+        "crr",
+        "predictCrr"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/28d-crr-shift.txt",
+        "experiments/w147/w3/28c-crr-offset.txt",
+        "test/fuzz1351-tests-surv.test.ts",
+        "test/fuzz1351-tests-Csurv.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:survival-analysis",
+        "topic:convergence",
+        "topic:overflow",
+        "topic:scale",
         "topic:ties"
       ]
     },

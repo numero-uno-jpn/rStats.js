@@ -172,13 +172,14 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "roc.test",
-    when: (c) => c.opts.method === "venkatraman" && c.input.response !== undefined && (c.factors?.["@scaleHuge"] === "yes" || c.factors?.["@scaleTiny"] === "yes"),
-    reason: "UNRESOLVED-roc-5 (P1 part 3, not examined): Venkatraman's tests (paired, and unpaired on the paired design) of data at 1e300 or 1e-300 (with ties or a missing value): the permutation count differs by one in 50 (p 0.52 against R's 0.5, 0.46 against 0.48)",
+    // (case 185, the other one, agrees from 1.47.0: rStats.js counts its exact tie as pROC did)
+    when: (c) => c.opts.method === "venkatraman" && rocTestThrowsOr(c, (t) => Math.abs((t.p as number) - nums((c.r.value as Opts).p)[0]! - 1 / Number(c.opts["boot.n"])) < 1e-12),
+    reason: "D1523 (r-inaccurate; was UNRESOLVED-roc-5): Venkatraman's permutations whose E ties the observed one exactly (heavily tied data: values 0, 2e300, 4e300): rStats.js counts every such tie as at least as extreme, pROC's sums put them a bit either side (case 222: two exact ties, pROC counted one: p 0.50 for 0.52; experiments/w147/w3/c28-venk-mp.mts)",
   },
   {
     fn: "smooth",
     when: (c) => c.opts.method === "density" && (c.factors?.["@scaleTiny"] === "yes" || c.factors?.["@scaleHuge"] === "yes") && c.factors?.["@ties"] === "yes",
-    reason: "UNRESOLVED-roc-2 (P1, not examined): density smoothing of tied data at 1e±300 (rStats.js NaN or other specificities)",
+    reason: "D1524 (r-inaccurate; was UNRESOLVED-roc-2): density smoothing at the ends of the double range: at 1e-306 R's densities are off (its sensitivities on the data times 2^k are rStats.js's to all digits, cases 34 and 65); with values 1e8 beside 1e294 to 1e296 and n 20 the grid is coarser than the kernel and the densities there are the transform's round-off in both (case 63; experiments/w147/w3/25-smooth-density-scaled.R, 25b-density-case63.R)",
   },
   // (UNRESOLVED-roc-3, class scores with a missing value, was resolved in 1.44.3 (W3): a missing score drops its row only
   // from the curves of its column, as pROC)

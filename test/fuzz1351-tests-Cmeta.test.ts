@@ -103,7 +103,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "metareg",
     when: (c) => ax(c, "scaleHuge") && (nums(c.input.TE).length === 1 || ax(c, "pow2")) && (rError(c, /singular matrix/) || throwsWith(c, /sampling variances/)),
-    reason: "UNRESOLVED-Cmeta-1 (1.35.1 P3w): effects near 1e294 (scaleHuge with pow2) or a single study near 1e300: rStats.js stops (\"non-positive sampling variances\", the squared standard errors overflow in metagen's fit) where R gives NA or a value, or R stops (\"singular matrix 'a' in solve\") where rStats.js gives a value; not examined further",
+    reason: "UNRESOLVED-Cmeta-1 (1.35.1 P3w; the cause found in 1.47.0, not fixed): effects near 1e294 with standard errors near 1e-7 (case 95): metareg divides TE and seTE by one power of 2 from the largest of both (extremeEffectScale, 2^975), so seTE / c is near 1e-300 and its square underflows to 0, and rma stops (\"random-effects estimators require positive sampling variances\"); R gives a fit (its slope 1.8e277 is rounding noise of the constant 3.09e293). A scale chosen for the effects and the variances apart (c = 1 would do here) is the fix, to be checked on extremeEffectScale's other callers (meta and netmeta)",
   },
   {
     fn: "metareg",

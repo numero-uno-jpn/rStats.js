@@ -248,7 +248,12 @@ function prepare(o: RmaGlmmOptions): Prepared & { warnings: string[]; info: Retu
     return true;
   });
   const idx = keep.map((kk, i) => (kk ? i : -1)).filter((i) => i >= 0);
-  if (idx.length < k) warnings.push("Studies with NAs omitted from model fitting.");
+  // 1.47.0 (W3, UNRESOLVED-meta-2): metafor's notes, counted, and then "Some yi/vi values are NA." whenever a study's
+  // estimate is missing, whether drop00 left the table out or escalc's estimate was infinite (recoded to NA) while its
+  // counts stay in the model (experiments/w147/w3/18-glmm-irln.R, part E, and 19-glmm-control-rema.R, part 2)
+  const omitted = k - idx.length;
+  if (omitted > 0) warnings.push(`${omitted} ${omitted === 1 ? "study" : "studies"} with NAs omitted from model fitting.`);
+  if (esc.yi.some((v, i) => !Number.isFinite(v) || !Number.isFinite(esc.vi[i]!))) warnings.push("Some yi/vi values are NA.");
   const pick = (v: number[]): number[] => (v.length ? idx.map((i) => v[i]!) : []);
   return {
     kInput: k, idx,
@@ -548,7 +553,10 @@ export function rmaGlmm(options: RmaGlmmOptions): RmaGlmmResult {
   const I2 = method === "EE" ? 0 : (100 * tau2) / (tau2 + s2), H2 = method === "EE" ? 1 : (tau2 + s2) / s2;
   // the observations of the GLMM: two per study in the unconditional models
   const n = two && !conditional && !(measure === "OR" && type === "CM.EL") ? 2 * kAll : kAll;
-  const fitStats: RmaGlmmFitStats = { ll, dev: devGiven ?? -2 * (ll - llSat), AIC: -2 * ll + 2 * nPar, BIC: -2 * ll + nPar * Math.log(n), AICc: -2 * ll + (2 * nPar * n) / Math.max(n - nPar - 1, 1) };
+  // AICc = AIC + 2 q (q + 1) / max(n - q - 1, 1), as metafor (1.47.0, W3: -2 ll + 2 q n / max(n - q - 1, 1) before, the
+  // same where n - q - 1 >= 1 but not with as many parameters as observations; experiments/w147/w3/18-glmm-irln.R, D)
+  const AIC = -2 * ll + 2 * nPar;
+  const fitStats: RmaGlmmFitStats = { ll, dev: devGiven ?? -2 * (ll - llSat), AIC, BIC: -2 * ll + nPar * Math.log(n), AICc: AIC + (2 * nPar * (nPar + 1)) / Math.max(n - nPar - 1, 1) };
   const res: RmaGlmmResult = {
     model: "rma.glmm", type, measure, method, names, beta, se, zval, pval, "ci.lb": beta.map((b, i) => b - crit * se[i]!), "ci.ub": beta.map((b, i) => b + crit * se[i]!), vb,
     tau2, sigma2, "QE.Wld": QEW, "QEp.Wld": QEdf > 0 ? (pchisq(QEW, QEdf, { lowerTail: false }) as number) : NaN, "QE.LRT": QELRT, "QEp.LRT": QEdf > 0 ? (pchisq(QELRT, QEdf, { lowerTail: false }) as number) : NaN, QEdf,

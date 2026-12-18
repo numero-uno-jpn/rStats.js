@@ -1152,6 +1152,20 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
     } catch (e) { firstError ??= e; }
   }
   if (opt === null) throw firstError;
+  // 1.47.0 (W3, UNRESOLVED-metamv-7): a correlation that ends on a bound may have stopped on the lower of two maxima, one
+  // at each end (GEN on equal estimates: rho -1 from the start 0 where metafor reaches the higher +1;
+  // experiments/w147/w3/c20-metamv91.mts): one more fit from the other side, the better kept
+  for (const [i, s] of free.entries()) {
+    if ((s.group !== "rho" && s.group !== "phi") || !Number.isFinite(s.upper)) continue;
+    const v = opt.theta[i]!, lo = s.lower, hi = s.upper;
+    if (!(v <= lo || v >= hi)) continue;
+    const st = opt.theta.slice();
+    st[i] = v <= lo ? lo + 0.75 * (hi - lo) : lo + 0.25 * (hi - lo);
+    try {
+      const o = maximise(model, st, lowerB, upperB, maxiter, validG);
+      if (o.cur.ll > opt.cur.ll) opt = o;
+    } catch { /* (the first fit stands) */ }
+  }
   const ev = model.evaluate(opt.theta, false)!;
   const ps = ev.ps;
   // coefficients on the original scale: beta_j = beta'_j c / s_j, the intercept less sum r_j beta_j
@@ -1224,7 +1238,9 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const llML = ev.llML - shift, llREML = ev.llREML - (k - p) * Math.log(c) + (p > 0 ? 0.5 * logDetSym(XtX, p) : 0);
   const logDetV = logDetSym(Vk, k) + 2 * k * Math.log(c);
   const llSat = -0.5 * (k * Math.log(2 * Math.PI) + logDetV);
-  const stats = (ll: number, n: number, dev: number): RmaMvFitStats => ({ ll, dev, AIC: -2 * ll + 2 * nPar, BIC: -2 * ll + nPar * Math.log(n), AICc: -2 * ll + (2 * nPar * n) / Math.max(n - nPar - 1, 1) });
+  // AICc = AIC + 2 q (q + 1) / max(n - q - 1, 1), as metafor (1.47.0, W3: the form -2 ll + 2 q n / max(n - q - 1, 1)
+  // before differed with as many parameters as observations, e.g. REML's n = k - p; experiments/w147/w3/18-glmm-irln.R, D)
+  const stats = (ll: number, n: number, dev: number): RmaMvFitStats => ({ ll, dev, AIC: -2 * ll + 2 * nPar, BIC: -2 * ll + nPar * Math.log(n), AICc: -2 * ll + 2 * nPar + (2 * nPar * (nPar + 1)) / Math.max(n - nPar - 1, 1) });
   const fitStats = { ML: stats(llML, k, -2 * (llML - llSat)), REML: stats(llREML, k - p, -2 * llREML) };
   const comp = (g: ParamSpec["group"], term?: number): number[] => ps.filter((s) => s.group === g && (term === undefined || s.term === term)).map((s) => s.value * s.unit);
   const fixedOf = (g: ParamSpec["group"]): boolean[] => ps.filter((s) => s.group === g).map((s) => s.fixed);

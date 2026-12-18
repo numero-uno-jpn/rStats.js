@@ -238,3 +238,166 @@ models-1, mv-1 .. mv-4, plot-2, plot-3, reg-1 .. reg-6, roc-2, roc-5, surv-1, su
 - New error texts: rWishart "'scal' matrix is not positive-definite" (R's); nlm "minimization function has no good
   digits in nlm" (R's); constrOptim's messages "Objective function increased at outer iteration i" / "... decreased
   ..." (R's, convergence 11). No warning text added or changed; no line of the warning catalog supplement moved.
+
+# Batch 2 (2026-12-18, the 31 identifiers left and the two findings)
+
+From 722bd2a3c. test/helpers/fuzz.ts takes FUZZ_SKIP_KNOWN=<regex> (the known entries whose reason matches are left
+out, so that their cases show with FUZZ_DUMP; the stale check skips them too): the triage of one identifier without
+editing the test.
+
+## qcc's run length (finding i, started)
+
+- 17-qcc-options-global.R: qcc.options called through do.call(..., envir = globalenv()) from inside a function takes
+  effect (16: no runs on 12 points; 10: 10..12; 2.5 the fractional points) and is put back. The experiment's
+  with_run_length now does so (experiments/fuzz1351-descriptive-qcc.R and oracle/_fuzz1351-descriptive-qcc.R, the same
+  text). The fixture: below.
+
+## meta-2, meta-3, meta-4 (rma.glmm, rma)
+
+- FUZZ_SKIP_KNOWN on the three: rma#18 (meta-4), rma.glmm#395 (QE.Wld 6.86 vs 7.41), #440 (AICc 26.5 vs 30.5), #580
+  (QE.Wld vs NA, the note "Some yi/vi values are NA.", "Cannot invert the Hessian for the saturated model.").
+- 18-glmm-irln.R: (A) case 395's QE.Wld does not depend on add/to (6.864587 with R's default control); (B) the
+  saturated glm by hand: its Wald changes with glm's epsilon (6.864583 at 1e-8, 6.798 at 1e-12): the zero-count
+  studies' estimates run to -Inf; (D) AICc = AIC + 2q(q + 1) / max(n - q - 1, 1) in rma.glmm (k 2..4, EE and ML) and
+  rma.mv (ML, and REML with n = k - p); rStats.js had -2 ll + 2qn / max(n - q - 1, 1) (the same only for n - q - 1 >= 1);
+  (E) "Some yi/vi values are NA." follows every missing estimate (recoded Inf, a table drop00 leaves out), and the
+  omission note is counted ("1 study with NAs omitted ..."; rStats.js said "Studies with NAs omitted ...").
+- 19-glmm-control-rema.R: case 395's QE.Wld at glm epsilon 1e-8, 1e-10, 1e-12, 1e-14: 6.864587, 6.864439, 6.848826,
+  7.410518 (the experiment used 1e-14); case 580 with the default control 28.92209 (rStats.js 28.92351, the limit),
+  with the experiment's NA and "Cannot invert the Hessian". Two double-zero tables: "2 studies with NAs omitted ...".
+- Fixed (a): rmaGlmm's notes (counted omission, "Some yi/vi values are NA."), the AICc of rmaGlmm and rmaMv
+  (c13-glmm-e.mts: every designed case then R's). The Wald: D1517 (r-inaccurate; the KNOWN: IRLN with a zero count).
+- meta-4 (case 18, REML without intercept): 19 part 3: metafor's own REML logLik is higher at rStats.js's 1879.7 than
+  at its 1716.3, from every tau2.init. 20-rema-outlier.R: so for every size of the outlier and for ML (R 1544.7, the
+  maximum 1691.7). 20b: metafor's QE without intercept (302587.18) is not the weighted RSS of lm(yi ~ 0 + x)
+  (329078.79), model.matrix the plain x. 20c: never (simple data too: 1.833 for 0.5). c17-rema-qe.mts: R's QE, its REML
+  and ML tau2 are, to all digits, those of yi - mean(yi) (unweighted mean) on x. 21-rema-shift.R: QE and tau2 of
+  EE, DL, REML, ML, PM, SJ without intercept do not change with a shift of yi (also with weights = 1/vi): D1518 (r-bug,
+  suspected); the KNOWN checks that rStats.js on yi - mean(yi) gives R's QE and tau2 (b).
+- Tests: unresolved147 (AICc of rma.glmm and rma.mv, the notes); the 31 test files of rma.glmm / rma.mv / AICc pass.
+
+## metamv-6, -7, -8 (rma.mv, vcalc)
+
+- metamv-6 (11 cases, fixed components 2^40 times the sampling variances): c19-metamv-exact.py computes case 315
+  (~ 1 | study, sigma2 2, ML) in exact rationals from the recorded doubles: se 0.7071068 (R 0.7068480, ours
+  0.7074091), ll 105.27277 (R 105.27046, ours 105.26752); case 304 (a known correlation matrix) se 0.1839555 (R
+  0.1839603, ours 0.1839661). M = sigma2 Z Z' + D has condition number about 1e15: both are rounding noise. D1519
+  (note); no change (a structured solve that avoids the cancellation would be needed for each random structure).
+- metamv-7 (case 91, GEN with tau2 2 fixed, equal estimates): c20-metamv91.mts: rStats.js's rho -1 (ll -4.34236);
+  with rho fixed near +1 its ll rises to R's -4.333945 (rho 1 - 4e-15): two maxima, one at each bound, and the search
+  from rho 0 went to the lower. Fixed (a): a correlation (rho, phi of a bounded structure) that ends on a bound is
+  fitted once more from the other side (lo + 3/4 or 1/4 of the range) and the better kept. The metamv fuzz test and
+  the 15 rma.mv test files pass (only the KNOWN became stale).
+- metamv-8 (vcalc, rvars with a subgroup): 22-vcalc-rvars-sub.R: with a subgroup R splits the clusters by it and
+  stops when no split cluster holds as many rows as rvars has variables (A: 1 1 2 2 3 3 / 1 2 1 2 1 2 stops; F, I, J
+  stop; G, H, K work), as rStats.js. The fuzz case's R value had no subgroup: the experiment's R call with rvars passes
+  only the clusters (experiments/fuzz1351-tests-metamv.R, the rvars branch), while the record keeps the subgroup. The
+  test now passes the clusters only for rvars (a: the test's call). Three cases then showed (they had been under the
+  metamv-8 KNOWN): 560 (diag(1.81e-301): R warns "not positive definite"), 472 and 515 (the experiment's covariances
+  overflowed to Inf near 1e299: R stops "infinite or missing values in 'x'"; rStats.js returns V with its warning):
+  D1520 (r-fails), KNOWN.
+
+## Croc-3 (finding ii) and Croc-2 (pROC's Obuchowski variance, power.roc.test's FPR limits)
+
+- 23-obu-partial.R (designed: two predictors of 30 and 30, ranges (0.8, 1) and (0.6, 0.9)): var and cov with
+  partial.auc arguments on curves made without a partial AUC give the full AUC's values whatever the range or the
+  correction (pROC's reuse.auc): 16-covroc-obu.R's 0.00717 were full-AUC variances, not partial ones. 23b (the partial
+  AUC given to the curves, as the fuzz experiment does): pROC's var, cov(r1, r2) and cov(r, r) with the correction are
+  the uncorrected ones; c22-obu.mts: rStats.js's uncorrected values equal pROC's to all printed digits (and the
+  corrected are those times the correction's scale squared, D0890); case 394 at 2^-997: pROC's uncorrected cov
+  -1.717e-6 = rStats.js's -1.33e-5 / 7.716. So no error in rStats.js; at 1e300 pROC's cov is NaN (the predictors'
+  correlations overflow): D1521 (r-fails, b). D0890's text now says variance and covariance; D1354 (reuse.auc) notes var
+  and cov too.
+- Croc-2 (13 cases, now 15): 24-power-fpr.R (designed sets) saturated at power 1: no information. 24b (the fuzz cases
+  themselves, each missing limit tried as 0, 1, the other curve's value, the same curve's other value; the full AUCs;
+  the incomplete pair left out): in all 15 R's result is the one with the incomplete pair left out (the curve whose
+  two limits are given keeps its partial area). With one complete pair alone R's value is not rStats.js's partial
+  against full (451: 0.9781 for 0.9587; not pursued). pROC's help requires all four; rStats.js filled the missing
+  ones with 0 and 1. Now an error ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of
+  them)"): D1522 (design-choice, D0401's kind; a Choice for the owner: the other option is pROC's per-curve rule).
+
+## roc-2, roc-5 (pROC's density smoothing, Venkatraman's test)
+
+- roc-2 (cases 34, 63, 65): rStats.js's density gave NaN at bandwidths near 1e-306 (the kernel's 1/bw near 1e306
+  overflowed the transform's sums). density now computes, for a bandwidth outside [2^-100, 2^100], the density of the
+  data times 2^e (bw, from, to likewise; e = -round(log2 bw)) and brings x and y back exactly (a). 25-smooth-density-
+  scaled.R (generated by c24-gen-smooth.mts): R is not unit-free at 1e-306 (34 and 65 differ between the data as
+  recorded and times 2^k); c25-smooth.mts: rStats.js's values are R's on the rescaled data to all printed digits. Case
+  63 (1e8 beside 1e294 .. 1e296, n 20): R is unit-free but 25b-density-case63.R shows R's (and rStats.js's) densities
+  at the 20 grid points are round-off of the transform (1e-312 against the kernel's 1e-296; the grid is coarser than
+  the kernel): both noise. D1524 (r-inaccurate, b); 18 density/plot/ROC test files pass.
+- roc-5 (cases 185, 222; heavily tied predictors 0, 2e300, 4e300, the paired design tested as unpaired): 26-
+  venkatraman-scaled.R: R's statistic and p do not depend on the units, and rStats.js's statistic is R's. c28-venk-
+  mp.mts (a scratch copy of the permutation loop logging the near ties): 185 has one permutation whose E is the
+  observed E less 1 ulp (rStats.js did not count it, pROC did: 0.46 for 0.48); 222 has two exact ties (rStats.js counted
+  both, pROC one: 0.52 for 0.50). E is a sum of the curves' steps, so exact ties are real; their side is the sums'
+  rounding. rStats.js now counts every tie up to 64 ulp as at least as extreme (paired and unpaired): 185 agrees; 222
+  and the fixture case 16 of rocTest.test.ts (pROC 0.60, rStats.js 0.61, matched by chance before) are known: D1523
+  (r-inaccurate). (D1067, the pooled proportion, is not involved: rocTest's curves are the complete cases, N1 = N2.)
+
+## surv-1, surv-2, surv-6, Csurv-1 (crr, survivalROC)
+
+- surv-2 (survivalROC#394, 419, 424, 450: predict.time 0.5 before every observed time): 27-survroc-early.R (times 1..6,
+  markers 1..6): with the first time an event, survivalROC's KM Survival at 0.5 (and at 1, 1.5) is 0.833 = the survival
+  after the first event; with the first time censored 1. No one has failed by 0.5: rStats.js's survival 1, TP 0/0 and
+  FP the share of the markers are right. D1525 (r-bug, suspected; b).
+- surv-1 (crr#311, 333, 358): every one has times of exactly 0. 28-crr-ties.R (case 311): with the zeros at 1e-7 crr
+  gives rStats.js's fit to all digits (-0.36507, 0.77945); survival's finegray + coxph is a third fit (its own ties).
+  28b-crr-zero.R (designed): crr is continuous at 0 when one failure or censoring is moved there, and jumps when a
+  failure of interest, a competing failure and a censoring are all at 0 (the fit is that of the competing failure at
+  its former time). Known already as D1359 (NEW-Csurv-7, times of 0, for predict.crr); its text extended; the KNOWN
+  now "a time of 0" (b).
+- surv-6 (crr#302, 305, 309: cengroup, maxiter 2) and Csurv-1 (predict.crr#274): 28c-crr-offset.R (309, times 1e8 apart
+  by 1e-6): crr's fit with one censoring group is the same as with two (cengroup is not the cause), and on the times
+  less 1e8 its iterates at maxiter 2 are rStats.js's (-0.34070, 4.34190); 28d-crr-shift.R: 274 less 1e8 gives
+  rStats.js's 0.14536, 1.97223; 302 (times near 1e-305) times 2^1013 gives rStats.js's 0.65692, -1.09515. 28e (from
+  c31-gen-crr.mts): 305 (an offset too) and 333 also change with the units in crr. crr is not unit-free; rStats.js
+  depends on the order and ties only: D1526 (r-inaccurate, b); the KNOWN by the axes offset, scaleTiny, scaleHuge.
+
+## Ctd-1, Ctd-2 (timeROC)
+
+- Ctd-1 (25 timeROC, 22 SeSpPPVNPV cases with the Cox or Aalen weights and an extreme marker): 29-timeroc-units.R
+  (generated by c33-gen-td.mts, rStats.js's values printed beside): case 45 (markers near 1e-300, Cox): R warns "Loglik
+  converged before variable 1"; on the markers times 2^996 no warning and rStats.js's AUC and survival to all printed
+  digits; case 41 (near 1e294, Aalen): R stops ("missing value where TRUE/FALSE needed"), times 2^-976 rStats.js's
+  values; cases 5 and 36 (markers 1e8 + tiny: constant or with an outlier, Aalen): R's values do not change with the
+  1e8 taken off, and its survival is the raw proportion alive (5: 29/59 = 0.4915; rStats.js's Aalen 0.6056, its
+  Kaplan-Meier 0.6236, scratch/c5.mts): R's Aalen weights are 1 there. D1527 (r-fails, b).
+- Ctd-2 (4 or 5 subjects): timeROC's TP and FP at the cut below every marker were 1 whatever the group; with no case of
+  the cause (or no control) by the time they are 0/0: now NaN, R's NA (cases 17, 34, 66 agree; a).
+  Left (d), the reason rewritten: SeSpPPVNPV's PPV (R NA from its NA TP where PPV is 0 / (0 + positive controls) = 0,
+  case 97), R's iid warnings not at every time without a case (86), R's taking case 120 as without competing risks,
+  and confint / plotAUCcurve giving intervals for fewer times (198, 286).
+
+## qcc's run length: the fixture made again (finding i, done)
+
+- The experiment run alone (cat lib + experiment | Rscript, 20 min): 2200 of the 9477 cases changed, all qcc; with
+  FUZZ_FROM_EXPERIMENTS the test then showed 64 new differences, all run lengths below 1 where qcc now stops ("NA/NaN
+  argument": R reads the option) and rStats.js (the run length left out, D0401's rule) gives the chart: RUN_LENGTH's
+  KNOWN extended to them; the D1513 KNOWN (case 665) became stale and is gone (665 now agrees with run length 16).
+  Of the array's qcc cases with a run.length only 5 are positive integers (the levels are mostly invalid ones).
+- FUZZ1351_ONLY='^fuzz1351-descriptive-' (the whole area: the oracle refuses part of one; about 55 min):
+  scripts/fuzz-fixture-check.mjs: the 4 descriptive experiments "same"; the DIFF lines are the other areas' known
+  ones (untouched). The 4 descriptive fuzz test files pass on the fixture. D1513's text says the experiment is fixed.
+
+## Left with their reasons rewritten (1.47.0, no change)
+
+- Cmeta-1: the cause found (metareg's extremeEffectScale: one power of 2 from both the effects near 1e294 and the
+  standard errors near 1e-7, so (seTE / c)^2 underflows and rma refuses the zero variances); the fix (a scale for each)
+  touches extremeEffectScale's other callers (meta, netmeta), left for the next batch.
+- agree-1: the four cases listed by kind (WDeming + tBoot, WLinReg nested Student, PaBaLarge BCa, PBequi Student).
+- mv-3: rStats.js's colcor above 1 under the adjusted lambda (a squared correlation cannot): the active categories'
+  adjusted distance is not R's (case 519: R's denominator 0.17188, rStats.js's 0.10937, coldist^2 0.19792).
+- mv-4: the conditioning made explicit (the singular values 1e-9 to 1e-6 of the entries; 7 to 9 digits of signal).
+- Not taken up: Cnet-1, models-1, mv-1, mv-2, plot-2, plot-3, reg-1 to reg-6 (reasons unchanged).
+
+## The whole suite (Node 24, batch 2, at 8f517930f + the API translation)
+
+- 1153 files (1 skipped), 13563 tests (36 skipped), 650 s: all pass. tsc --noEmit clean; differences check ok (1527
+  entries); api-ja-extract: 1 stale entry (BinormalPairParameters: "all four or none"), translated, then 0;
+  docs/r-functions.md (en, ja) unchanged.
+- New error text: powerRocTest "FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)".
+  Changed warnings: rmaGlmm's "Studies with NAs omitted from model fitting." is now metafor's counted "1 study / k
+  studies with NAs omitted from model fitting." (the catalog's meta.rma-mh templates), and rmaGlmm adds "Some yi/vi
+  values are NA." (the catalog's meta.rma-mh.some-yi-vi-na); the catalog key meta.rma-glmm.na-studies-omitted is no
+  longer emitted. No line of experiments/w147/a/warning-catalog-supplement.json moved (its files untouched).

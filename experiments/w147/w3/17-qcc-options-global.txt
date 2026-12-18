@@ -1,0 +1,7 @@
+16 via globalenv:  
+after (back to 7): 7 
+10 via globalenv: 10 11 12 
+5 via globalenv: 5 6 7 8 9 10 11 12 
+NULL (default 7): 7 8 9 10 11 12 
+2.5 via globalenv: 2.5 3.5 4.5 5.5 6.5 7.5 8.5 9.5 10.5 11.5 
+after: 7 

@@ -247,7 +247,7 @@ const KNOWN: KnownFuzz[] = [
       const scale = Math.max(0, ...b.map(Math.abs));
       return a.length === b.length && a.length > 0 && a.every((x, i) => Math.abs(x - b[i]!) <= 1e-6 * scale);
     },
-    reason: "UNRESOLVED-mv-4: supplementary rows and columns of a table on an offset of 1e8: the singular values agree to 1e-6, but the supplementary points' coordinates, distances and inertias differ by up to 14 % (and R's NaN or -Inf where rStats.js has 0 for a supplementary point of zero spread), beyond the 1e-8 the conditioning explains (not checked in higher precision)",
+    reason: "UNRESOLVED-mv-4: tables of entries 1e8 (or 1e-292) apart by 1e-7 to 1e-5 of themselves: the deviations from independence are 1e-9 to 1e-6 of the entries (the singular values), so the supplementary points' coordinates, distances and inertias rest on 7 to 9 digits; they differ by 1e-9 relative mostly and up to 2e-4 (case 26: four singular values 5.9e-7, 7.6e-9, 4.4e-9, 2.7e-9) or 14 %, and where the table is independent (sv 0, case 5) R gives NaN or -Inf where rStats.js has 0; which side is nearer the exact values is not checked (a reference in higher precision would be needed)",
   },
   {
     fn: "ca",
@@ -307,7 +307,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mjca",
     when: (c) => ((c.opts.lambda ?? "adjusted") === "adjusted" || given(c, "supcol")) && js(c) !== undefined && c.r.error === undefined && !given(c, "subsetcat"),
-    reason: "UNRESOLVED-mv-3: mjca's adjusted lambda on small data and the supplementary categories (any lambda): rStats.js's colcor (above 1: 1.427 where R has 0.908) and the supplementary categories' coordinates (Burt: 2.10 where R has 0.35) differ from the ca package's",
+    reason: "UNRESOLVED-mv-3: mjca's adjusted lambda on small data and the supplementary categories (any lambda): rStats.js's colcor exceeds 1 (1.427 where R has 0.908; 2 for 1 with a supplementary variable), which a squared correlation cannot: its distance of an active category under the adjusted lambda is not R's (case 519, v1:a1: R's colcor is the principal coordinate squared over 0.17188, rStats.js's over 0.10937, coldist squared being 0.19792); the supplementary categories' coordinates (Burt: 2.10 where R has 0.35) differ too; the ca package's rule for the adjusted distances is not determined",
   },
 ];
 
