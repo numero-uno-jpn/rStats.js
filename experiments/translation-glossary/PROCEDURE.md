@@ -1,0 +1,119 @@
+# Translation glossary: continuation procedure
+
+This document is the operational handoff for continuing the glossary work in a fresh ChatGPT conversation. Read it before making any changes.
+
+## 1. Repository and branch
+
+- Repository: `numero-uno-jpn/rStats.js`
+- Working branch: `chatgpt/statistical-glossary`
+- Comparison/base branch: `chatgpt/w147-c1`
+- Never work directly on the base branch, the default branch, or unrelated work branches.
+- Do not open a pull request unless the repository owner explicitly asks.
+- Commit completed, reviewable increments to the working branch. Update the work log in the same increment.
+- Before writing, inspect the current branch tip and compare it with the base; never assume a SHA from an earlier conversation is still current.
+
+## 2. Non-negotiable language policy
+
+- English is the primary development language and source language.
+- The library's seven non-English locales are equal-status peers: Japanese (`ja`), French (`fr`), German (`de`), Spanish (`es`), Simplified Chinese (`zhHans`), Korean (`ko`), and Brazilian Portuguese (`ptBR`).
+- No non-English locale is a master, pivot, or intermediate language for another.
+- Japanese API documentation exists for Japanese maintainers/users. This does not confer runtime-locale priority on Japanese.
+- Collect each locale's existing translation from its own repository source. Compare each translation directly with the shared concept definition and English source; never translate one locale through another.
+- Existing translations are evidence of current project usage, not proof of semantic correctness. Keep transcription status distinct from independently reviewed terminology.
+- Never fabricate a translation or silently replace established runtime wording during glossary work.
+
+## 3. Scope boundaries
+
+This branch is a terminology-reference and audit project. Unless the owner gives a new explicit instruction, modify only:
+- `docs/translation-glossary.json`
+- `docs/translation-glossary.md`
+- `docs/ja/api-glossary.md` (Japanese API documentation terminology only)
+- `experiments/translation-glossary/**` (work logs, inventories, audit reports, validation aids)
+
+Do not modify runtime implementation, locale dictionaries, API translation JSON, generated files, or tests as a side effect. If an actual product translation defect is discovered, document it separately with source evidence and request/await authorization before changing runtime translations.
+
+## 4. Required continuation workflow
+
+### Step A — Re-establish state
+1. Read this procedure and `experiments/translation-glossary/WORKLOG.md`.
+2. Fetch the current branch tip and compare `chatgpt/statistical-glossary` against `chatgpt/w147-c1`.
+3. Inspect the current contents of all glossary files and any audit/inventory artifacts.
+4. Check for changes already made by the repository owner or another contributor. Do not overwrite them.
+5. Record the exact current SHA in the work log before continuing.
+
+### Step B — Inventory all Japanese API translation files
+1. List the complete contents of `docs/ja/api/` on the working branch.
+2. Exclude non-JSON guidance files from translation-entry counts, but record them in the inventory.
+3. For every JSON file, parse the complete JSON and identify the schema and every translatable description/label field.
+4. Count entries and report missing, empty, or suspiciously untranslated Japanese values separately. Do not assume a field name or schema without inspecting the file.
+5. Compare English and Japanese records by stable keys/IDs, not array position unless the schema guarantees position identity.
+6. Record file-level totals and the overall total. Clearly distinguish complete inventory from a previously checked subset.
+7. Keep large file retrieval bounded and systematic; if a tool truncates content, fetch the file through a method that returns the complete content before drawing conclusions.
+
+### Step C — Audit the Japanese API glossary
+1. Read `docs/ja/api-glossary.md` in full, including every section and every item marked `要確認`.
+2. For each candidate term, locate real usage in `docs/ja/api/*.json` and its English counterpart.
+3. Check context at the API symbol/parameter/result level. A string match alone is insufficient where a term is polysemous.
+4. Distinguish concepts that share an English spelling but differ by statistical domain (e.g. rank, scale, treatment, wave, transition).
+5. Record evidence paths and keys, conflicting usages, recommended Japanese wording, and confidence. Retain `要確認` where evidence does not settle the terminology.
+6. Do not claim independent specialist review when only repository usage has been inspected.
+
+### Step D — Expand the multilingual concept glossary
+1. Prioritize reusable concepts that occur across multiple API areas or are important statistical terms, not every incidental word.
+2. For every proposed entry, record a stable concept-based ID, English source term, concise definition, statistical domain, context, and exact source path/key.
+3. Retrieve each of the seven non-English translations independently from its own source file. Preserve exact strings and identify missing locale coverage honestly.
+4. Compare all seven translations against the same concept definition and English source. Do not use Japanese as the pivot.
+5. Separate observed translations, reviewed preferred terms, alternatives, and unresolved conflicts in the data model.
+6. Avoid duplicate concept entries. If the same English term represents different concepts, create distinct IDs and explain the distinction.
+7. Add only evidence-supported entries. Do not inflate the glossary with low-value generic vocabulary.
+
+### Step E — Quality and consistency checks
+Before each commit:
+- Parse JSON strictly; ensure valid UTF-8 and stable formatting.
+- Check unique IDs, required fields, valid locale codes, non-empty definitions, and source references.
+- Verify every copied locale string against the exact source file/key.
+- Check that all seven locales are represented or explicitly marked unavailable; never silently omit a language.
+- Check for duplicate concepts, inconsistent domain labels, contradictory definitions, and unsupported claims.
+- Check Markdown links, headings, and consistency with the JSON data.
+- Review the diff to ensure only permitted files changed.
+- Re-read the changed content as a human reviewer; mechanical validity alone is not completion.
+- Do not run unrelated or expensive CI for documentation-only changes. Run a focused validator if one exists or can be added within the permitted scope.
+
+### Step F — Commit and preserve handoff
+1. Commit coherent increments rather than one enormous unreviewable change.
+2. Update `WORKLOG.md` with completed work, exact counts, evidence, decisions, unresolved questions, validation results, and the new HEAD SHA.
+3. Update the “Next actions / exact restart point” section so a new conversation can continue without reconstructing history.
+4. Compare the branch to `chatgpt/w147-c1` after commits and confirm no unexpected files or behind commits.
+5. Report meaningful progress occasionally, not after every tool call. Report the exact branch HEAD SHA when a commit boundary is reached.
+
+## 5. Quality bar
+
+Do not declare the glossary complete merely because:
+- the JSON parses;
+- translations match current locale dictionaries;
+- an arbitrary initial number of terms has been collected; or
+- all current `要確認` labels have been removed.
+
+Completion requires comprehensive inventory, concept-level definitions, source traceability, domain-aware distinctions, consistent seven-locale coverage, explicit uncertainty, reproducible validation, and a usable handoff. If a term cannot be resolved from repository evidence, preserve that uncertainty instead of guessing.
+
+## 6. Current known baseline (must be re-verified)
+
+The previous work log records 48 initial shared result-display concepts transcribed from:
+- English: `src/format/locale.ts`
+- Japanese: `src/format/ja.ts`
+- French: `src/format/fr.ts`
+- German: `src/format/de.ts`
+- Spanish: `src/format/es.ts`
+- Simplified Chinese: `src/format/zh.ts`
+- Korean: `src/format/ko.ts`
+- Brazilian Portuguese: `src/format/pt.ts`
+
+The previous work log also records a verified subset of 16 API JSON files (9,346 entries, no missing Japanese translations). This is not a complete inventory. Re-check all counts against the current branch before relying on them.
+
+## 7. Immediate next actions
+
+1. Complete and record the exhaustive `docs/ja/api/` JSON inventory.
+2. Identify the remaining files not included in the previous 16-file check and validate them.
+3. Audit the Japanese API glossary's unresolved/context-sensitive terms against English/Japanese source descriptions.
+4. Expand the multilingual glossary with high-value, evidence-backed statistical concepts from the API documentation and runtime locale dictionaries.
+5. Keep the work log and this procedure synchronized whenever the workflow changes.
