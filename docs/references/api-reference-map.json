@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 691,
-    "needsMethodReview": 142,
-    "notStatisticalMethod": 90
+    "linked": 693,
+    "needsMethodReview": 137,
+    "notStatisticalMethod": 93
   },
   "entries": [
     {
@@ -4986,9 +4986,32 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/clogit.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "gail_lubin_rubinstein1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exact conditional likelihood for matched case-control sets and the conditional odds-ratio likelihood (method='exact')"
+        },
+        {
+          "id": "cox1972",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cox partial likelihood underlying the approximate conditional-logistic method"
+        },
+        {
+          "id": "breslow1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Breslow handling of tied event times in the approximate conditional likelihood"
+        },
+        {
+          "id": "therneau_grambsch2000_book",
+          "role": "theoretical-background",
+          "appliesTo": "Newton–Raphson fitting and the relationship between conditional logistic and Cox models (chapter 3)"
+        }
+      ],
+      "evidence": [
+        "src/models/clogit.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cochran-q-test",
@@ -9882,9 +9905,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/svyglm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lumley2004",
+          "role": "theoretical-background",
+          "appliesTo": "Design-based regression and the survey package's svyglm implementation"
+        },
+        {
+          "id": "lumley2010_book",
+          "role": "theoretical-background",
+          "appliesTo": "Weighted GLM and design-based sandwich variance for survey designs; this implementation is restricted to ids=~1 with observation weights (chapter 5)"
+        }
+      ],
+      "evidence": [
+        "src/models/svyglm.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.t-tost",
@@ -10033,9 +10069,11 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/timepoints.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/models/competingRisks.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.tmerge-counts",
@@ -10043,9 +10081,11 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/tmerge-counts.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/models/survSplit.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.tmerge",
@@ -10053,9 +10093,11 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/tmerge.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/models/survSplit.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.tost",

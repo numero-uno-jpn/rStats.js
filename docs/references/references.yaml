@@ -8678,3 +8678,46 @@ references:
       Google Books: "https://books.google.com/books?id=gKZbD3lL88AC"
     note_ja: |
       <p>実験計画と線形モデル比較の専門書。第 11–15 章で一要因・多要因の反復測定、混合デザイン、within-subjects 要因を扱う。src/htest/aov.ts と src/models/aovEz.ts・anovaSequential.ts の反復測定 ANOVA と Error() strata の理論的背景。</p>
+
+  gail_lubin_rubinstein1981:
+    type: article
+    authors: [Gail MH, Lubin JH, Rubinstein LV]
+    year: 1981
+    title: "Likelihood calculations for matched case-control studies and survival studies with tied death times"
+    journal: "Biometrika"
+    volume: 68
+    issue: 3
+    pages: "703-707"
+    doi: "10.1093/biomet/68.3.703"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/68.3.703"
+    note_ja: |
+      <p>マッチド症例対照研究と同順位死亡時刻を含む生存研究の条件付き尤度を計算する再帰法を提示した原著。src/models/clogit.ts の exact conditional likelihood と条件付きオッズ比推定に直接対応する。</p>
+
+  lumley2010_book:
+    type: book
+    authors: [Lumley T]
+    year: 2010
+    title: "Complex Surveys: A Guide to Analysis Using R"
+    publisher: "John Wiley & Sons"
+    isbn: "978-0-470-28430-8"
+    doi: "10.1002/9780470580066"
+    links:
+      DOI: "https://doi.org/10.1002/9780470580066"
+      Wiley: "https://www.wiley.com/en-us/Complex%2BSurveys%3A%2BA%2BGuide%2Bto%2BAnalysis%2BUsing%2BR-p-9780470284308"
+    note_ja: |
+      <p>複雑標本の設計ベース推論と survey パッケージの利用を解説する専門書。第 5 章の回帰分析が、svydesign(ids = ~1, weights = w) による重み付き GLM と sandwich 分散を用いる src/models/svyglm.ts の理論・実装背景。</p>
+
+  therneau_grambsch2000_book:
+    type: book
+    authors: [Therneau TM, Grambsch PM]
+    year: 2000
+    title: "Modeling Survival Data: Extending the Cox Model"
+    publisher: "Springer"
+    isbn: "0-387-98784-3"
+    doi: "10.1007/978-1-4757-3294-8"
+    links:
+      DOI: "https://doi.org/10.1007/978-1-4757-3294-8"
+      Springer: "https://link.springer.com/book/10.1007/978-1-4757-3294-8"
+    note_ja: |
+      <p>Cox 回帰の拡張、条件付き尤度、Newton–Raphson 推定、時間依存共変量、残差、頑健分散を体系的に扱う専門書。src/models/clogit.ts の exact/Breslow likelihood と反復推定の実装背景。</p>

@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 539,
-    "withDOI": 415,
+    "records": 542,
+    "withDOI": 418,
     "withPMID": 90,
-    "withISBN": 65,
-    "withJapaneseNotes": 539,
-    "linkedToApi": 439
+    "withISBN": 67,
+    "withJapaneseNotes": 542,
+    "linkedToApi": 443
   },
   "records": [
     {
@@ -2368,13 +2368,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>打ち切り生存データの共分散解析を扱う論文。src/models/coxph.ts の Breslow tie handling の理論的背景。</p>",
       "apiFunctions": [
-        "coxph"
+        "coxph",
+        "clogit"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/coxph.ts"
+        "src/models/coxph.ts",
+        "src/models/clogit.ts"
       ]
     },
     {
@@ -4278,13 +4280,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Cox 比例ハザード回帰モデルの原著論文。</p>\n<p>生存時間に対する共変量の影響をハザード比として推定する\n半パラメトリックモデルを提案した。</p>\n<p>ベースラインハザードを推定せずに回帰係数を推定できる\n「部分尤度 (partial likelihood)」という革新的な考え方を導入している。</p>\n<p>ランダム化されていない観察研究において交絡を調整しながら\n生存時間を解析する標準手法として確立しており、\n医学研究で極めて広く使用されている。</p>\n<p>Cox は生存分析以外にも多大な貢献をした統計学者として知られ、\nこの論文は統計学の歴史上最も影響力の大きい論文のひとつとされる。</p>",
       "apiFunctions": [
-        "coxph"
+        "coxph",
+        "clogit"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/models/coxph.ts"
+        "src/models/coxph.ts",
+        "src/models/clogit.ts"
       ]
     },
     {
@@ -6945,6 +6949,45 @@
       "sourceFiles": [
         "src/timeseries/forecastArima.ts",
         "src/timeseries/tseries.ts"
+      ]
+    },
+    {
+      "id": "gail_lubin_rubinstein1981",
+      "citationKey": "gail_lubin_rubinstein1981",
+      "type": "article",
+      "title": "Likelihood calculations for matched case-control studies and survival studies with tied death times",
+      "authors": [
+        "Gail MH",
+        "Lubin JH",
+        "Rubinstein LV"
+      ],
+      "year": 1981,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 68,
+        "issue": 3,
+        "pages": "703-707"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/68.3.703"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/68.3.703",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/68.3.703"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>マッチド症例対照研究と同順位死亡時刻を含む生存研究の条件付き尤度を計算する再帰法を提示した原著。src/models/clogit.ts の exact conditional likelihood と条件付きオッズ比推定に直接対応する。</p>",
+      "apiFunctions": [
+        "clogit"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/clogit.ts"
       ]
     },
     {
@@ -13125,9 +13168,54 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>複雑標本 (重み付け) の解析を扱う survey パッケージの解説論文。重み付きロジスティック回帰に使用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "svyglm"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/svyglm.ts"
+      ]
+    },
+    {
+      "id": "lumley2010_book",
+      "citationKey": "lumley2010_book",
+      "type": "book",
+      "title": "Complex Surveys: A Guide to Analysis Using R",
+      "authors": [
+        "Lumley T"
+      ],
+      "year": 2010,
+      "publication": {
+        "publisher": "John Wiley & Sons"
+      },
+      "identifiers": {
+        "ISBN": "978-0-470-28430-8",
+        "DOI": "10.1002/9780470580066"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/9780470580066",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/9780470580066"
+        },
+        {
+          "label": "Wiley",
+          "url": "https://www.wiley.com/en-us/Complex%2BSurveys%3A%2BA%2BGuide%2Bto%2BAnalysis%2BUsing%2BR-p-9780470284308"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>複雑標本の設計ベース推論と survey パッケージの利用を解説する専門書。第 5 章の回帰分析が、svydesign(ids = ~1, weights = w) による重み付き GLM と sandwich 分散を用いる src/models/svyglm.ts の理論・実装背景。</p>",
+      "apiFunctions": [
+        "svyglm"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/svyglm.ts"
+      ]
     },
     {
       "id": "lydersen2009",
@@ -19047,6 +19135,46 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "therneau_grambsch2000_book",
+      "citationKey": "therneau_grambsch2000_book",
+      "type": "book",
+      "title": "Modeling Survival Data: Extending the Cox Model",
+      "authors": [
+        "Therneau TM",
+        "Grambsch PM"
+      ],
+      "year": 2000,
+      "publication": {
+        "publisher": "Springer"
+      },
+      "identifiers": {
+        "ISBN": "0-387-98784-3",
+        "DOI": "10.1007/978-1-4757-3294-8"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-1-4757-3294-8",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-1-4757-3294-8"
+        },
+        {
+          "label": "Springer",
+          "url": "https://link.springer.com/book/10.1007/978-1-4757-3294-8"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Cox 回帰の拡張、条件付き尤度、Newton–Raphson 推定、時間依存共変量、残差、頑健分散を体系的に扱う専門書。src/models/clogit.ts の exact/Breslow likelihood と反復推定の実装背景。</p>",
+      "apiFunctions": [
+        "clogit"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/clogit.ts"
+      ]
     },
     {
       "id": "therneau_gramsch_pankratz2003",

@@ -56,14 +56,14 @@ At the audited 1.46.0 snapshot:
 
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
-| `linked` | 691 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 142 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
-| `not-statistical-method` | 90 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
+| `linked` | 693 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
+| `needs-method-review` | 137 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `not-statistical-method` | 93 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 691 linked functions carry 1,360 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 142 pending functions are not claimed to lack literature.
+The 693 linked functions carry 1,366 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 137 pending functions are not claimed to lack literature.
 
-The YAML source contains **539 unique record IDs** (152 imported plus 387 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 539 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,360 API-map links resolve. The index has 439 records with API backlinks, 415 DOI identifiers, 90 PMID identifiers and 65 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **542 unique record IDs** (152 imported plus 390 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 542 unique YAML records; the duplicate `cochran1954` collision is resolved and all 1,366 API-map links resolve. The index has 443 records with API backlinks, 418 DOI identifiers, 90 PMID identifiers and 67 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -99,7 +99,7 @@ The following grouped list shows representative sources added for public source 
 - **Causal inference and weighting:** `imai_keele_tingley2010`, `imai_ratkovic2014`, `graham_pinto_egel2012`, `hainmueller2012`, `li_morgan_zaslavsky2018`.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **539 records: 152 imported records and 387 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **542 records: 152 imported records and 390 rStats.js-specific additions**.
 
 
 The descriptive-statistics pass has now verified two additional function-level relationships: `ecdf` links to Donsker (1952) for empirical-process asymptotics, and `cv` links to Sokal & Braumann (1980) for the finite-sample expectation expansion underlying its small-sample adjustment. The latter is deliberately described as theoretical background; the map does not label the implementation's `unbiased` option as an exact unbiased estimator. The core summary functions `mean`, `variance`, `sd`, `median`, `geometricMean`, `modes`, `meanAD`, `weightedMean`, and `scale` are linked to the specific descriptive-statistics sections of Sokal & Rohlf (1995); `rank` is linked to Conover (1999), with implementation-specific tie-ordering options explicitly excluded from the citation scope.
@@ -119,6 +119,8 @@ The 2 x 2 odds-ratio API now has option-scoped sources: Agresti (2012) for the W
 The next verified hypothesis-test methods are Shapiro–Francia normality (`sfTest` → Shapiro & Francia 1972 for W' and Royston 1993 for its p-value approximation), and ANOVA epsilon-squared (`epsilonSquared` → Kelley 1935 for the plain one-way estimator only). McDonald's omega (`omega`) is mapped to McDonald (1999), Schmid & Leiman (1957), and Revelle & Zinbarg (2009), separating the hierarchical transformation from coefficient definitions and interpretation.
 
 The ANOVA pass now maps `Anova` and `anova` to Fox & Weisberg (2019) for Type II/III and sequential model-comparison tables; `aov` and `aovSummary` to the relevant linear-model and repeated-measures treatments in Fox (2019) and Maxwell & Delaney (2004); and `aovEz` to Maxwell & Delaney plus Mauchly (1940), Greenhouse & Geisser (1959), Huynh & Feldt (1976), and Bakeman (2005) for sphericity, corrections and generalized eta-squared.
+
+The survival-model pass links `clogit` to Gail, Lubin & Rubinstein (1981) for exact conditional likelihood, Cox (1972) and Breslow (1974) for the approximate partial-likelihood/ties method, and Therneau & Grambsch (2000) for fitting. `svyglm` is linked to Lumley (2004, 2010). `timepoints`, `tmerge`, and `tmergeCounts` are explicitly classified as curve-extraction/data-transformation utilities rather than statistical methods.
 
 ## Explicit coverage gaps and next references to verify
 
