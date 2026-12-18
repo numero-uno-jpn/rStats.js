@@ -974,6 +974,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
 * ```
 *
 * @category Regression
+ * @param options Reserved for future options; currently this must be an empty object.
 */
 export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}): RlmSummaryResult {
   checkOptions(options, RLM_SUMMARY_KEYS, "rlmSummary"); // generated: option-keys.mjs
@@ -997,6 +998,7 @@ export function rlmSummary(fit: RlmResult, options: Record<string, never> = {}):
 * ```
 *
 * @category Regression
+ * @param options Reserved for future options; currently this must be an empty object.
 */
 export function rlmVcov(fit: RlmResult, options: Record<string, never> = {}): RlmVcovResult {
   checkOptions(options, RLM_VCOV_KEYS, "rlmVcov"); // generated: option-keys.mjs
