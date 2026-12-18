@@ -26,9 +26,9 @@ The imported ReactiveStat bibliography has 152 records in 35 topical sections. E
 
 The imported records include both primary sources and broader textbooks/reviews. A topical section does not imply that every variant or option in that area is covered.
 
-## Known additions to make
+## Preserved clean-room method papers already included
 
-The clean-room research files already identify at least the following primary papers that are not represented as distinct entries in the imported YAML:
+The preserved clean-room research files identify the following primary papers, which were not in the imported ReactiveStat bibliography and have been added as distinct rStats.js records:
 
 1. Dufey (2020), DOI 10.1515/ijb-2019-0157 — analytical intervals for Passing–Bablok-derived regression.
 2. Zou (2013), DOI 10.1177/0962280211402548 — repeated-measures Bland–Altman limits of agreement.
