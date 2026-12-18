@@ -362,7 +362,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Number of observations",
+      "definition": "The number of observations actually used or represented in an analysis result. It is a realized data count, not necessarily the number of independent experimental units or the planned sample size.",
       "translations": {
         "en": "observations",
         "ja": "観測数",
@@ -374,7 +374,8 @@
         "ptBR": "observações"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in model and test summaries as the number of observations used or represented."
+      "context": "Model and test summaries. For example, `LmFormulaResult.nObs` counts rows with nonzero weight; procedures may also exclude missing or otherwise unusable observations.",
+      "note": "Do not assume nobs equals the original data-frame row count, the number of subjects in a repeated-measures study, or a planned sample size."
     },
     {
       "id": "se",
@@ -2003,7 +2004,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Number of observations or experimental units in a sample",
+      "definition": "The number of sampling or experimental units specified or required by a study design. In a multi-group design it may be a total or a per-group count; a sample-size calculation may report rounded and unrounded values.",
       "translations": {
         "en": "sample size",
         "ja": "標本サイズ",
@@ -2015,7 +2016,8 @@
         "ptBR": "tamanho da amostra"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in study-design, test, and power-analysis results as the number of sampling units or observations in the sample."
+      "context": "Power and study-design results. Depending on the procedure, the reported size may be per group, a total across groups, or the number of pairs; some procedures round group sizes up to whole units.",
+      "note": "Distinguish a planned or calculated design size from nobs, the number of observations actually used in an analysis."
     },
     {
       "id": "meanDifference",
