@@ -8926,3 +8926,55 @@ references:
       CiNii: "https://ci.nii.ac.jp/ncid/BA07220290"
     note_ja: |
       <p>不等確率抽出・重み付けによる標本効率の低下を扱う標準的な標本調査法の専門書。Kish の有効標本サイズ (sum(w)^2 / sum(w^2)) の出典として src/causal/weightit.ts の weightSummary に対応する。これは重みのばらつきに基づく指標であり、層化・クラスター化や重みとアウトカムの相関を考慮した完全な分散推定量ではない。</p>
+
+  # ─── 推定周辺平均・コントラスト ───────────────────────────────
+
+  lenth2016_lsmeans:
+    type: article
+    authors: [Lenth RV]
+    year: 2016
+    title: "Least-Squares Means: The R Package lsmeans"
+    journal: "Journal of Statistical Software"
+    volume: 69
+    issue: 1
+    pages: "1-33"
+    doi: "10.18637/jss.v069.i01"
+    links:
+      DOI: "https://doi.org/10.18637/jss.v069.i01"
+      Journal: "https://www.jstatsoft.org/article/view/v069i01"
+      PDF: "https://www.jstatsoft.org/index.php/jss/article/view/v069i01/v69i01.pdf"
+    note_ja: |
+      <p>線形・混合モデルから最小二乗平均（推定周辺平均）を求め、予測値の線形コントラストを検定する R パッケージ lsmeans の方法と実装を解説する。emmeans はその後継パッケージであり、src/models/emmGrid.ts と src/models/emmeans.ts の参照グリッド、推定周辺平均、コントラスト、トレンド、要約・検定 API のソフトウェア系譜として引用する。現在の emmeans の全オプションや全モデルクラスの一次理論をこの論文が網羅すると主張しない。</p>
+
+  searle_population_1980:
+    type: article
+    authors: [Searle SR, Speed FM, Milliken GA]
+    year: 1980
+    title: "Population Marginal Means in the Linear Model: An Alternative to Least Squares Means"
+    journal: "The American Statistician"
+    volume: 34
+    issue: 4
+    pages: "216-221"
+    doi: "10.1080/00031305.1980.10483031"
+    links:
+      DOI: "https://doi.org/10.1080/00031305.1980.10483031"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/00031305.1980.10483031"
+      JSTOR: "https://www.jstor.org/stable/2684063"
+    note_ja: |
+      <p>線形モデルにおける least-squares means を population marginal means として定義し、その推定を論じた原著。src/models/emmGrid.ts と src/models/emmeans.ts の refGrid・emmeans およびその線形コントラストの、線形モデルに対する方法論的根拠。一般化線形モデル、順序モデル、Cox モデル等への拡張全体をこの論文が直接裏付けるとはしない。</p>
+
+  oehlert1992_delta:
+    type: article
+    authors: [Oehlert GW]
+    year: 1992
+    title: "A Note on the Delta Method"
+    journal: "The American Statistician"
+    volume: 46
+    issue: 1
+    pages: "27-29"
+    doi: "10.1080/00031305.1992.10475842"
+    links:
+      DOI: "https://doi.org/10.1080/00031305.1992.10475842"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/00031305.1992.10475842"
+    note_ja: |
+      <p>滑らかな関数で変換した確率変数のモーメントを Taylor 展開で近似する delta method と、その近似が妥当となる条件を解説する。src/models/emmeans.ts の regrid が応答尺度への変換時にヤコビアンで共分散を変換する計算の方法論的根拠。</p>
