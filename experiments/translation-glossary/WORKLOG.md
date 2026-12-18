@@ -182,3 +182,40 @@ A first contextual pass also surfaced a terminology concern: in the network meta
 4. Determine whether the current distinction between wave column and wave values is sufficiently clear or needs a more natural Japanese term.
 5. Review “training prefix” in the time-series cross-validation algorithm; distinguish the training sample/window from a literal prefix if appropriate.
 6. Continue expanding the multilingual concept glossary only after checking each locale's own source and the common definition.
+
+
+## Multilingual result-term expansion
+
+Inspected the eight `format()` locale files and found a separate `FormatLocale.terms` dictionary in each of the seven non-English locales. The English locale leaves `terms` empty and uses each English source phrase as its identity fallback key. The seven non-English dictionaries each contain exactly 241 keys, and their key sets are identical.
+
+Added:
+- `experiments/translation-glossary/FORMAT-TERMS-INVENTORY.md`: complete inventory of all 241 English keys, source policy, and verified seven-locale key-set parity.
+- 27 definition-backed concepts to `docs/translation-glossary.json`, bringing the glossary from 48 to **75 entries**.
+- Exact translation-source paths and English-key provenance for all 27 new entries. No non-English locale is used as a pivot.
+- Context notes and definitions for mean differences, group means, location differences/shifts, (pseudo)median, odds ratios, variance/scale ratios, probability of success, event/rate measures, proportion differences, ROC AUC difference, rank-biserial correlation, counts, and distribution-family labels.
+- Updated `docs/translation-glossary.md` and `PROCEDURE.md` to explain this second source class and the continuation workflow.
+
+Validation of the current 75-entry JSON:
+- 75 entries and 75 unique IDs.
+- All eight language values are non-empty for every entry.
+- Re-extracted all 48 original `labels` values and all 27 new `terms` values from their respective locale dictionaries and compared them with the glossary: **0 mismatches**.
+- All seven `terms` dictionaries have the same 241 keys.
+- New entries remain `transcribed-not-independently-reviewed`. The remaining 214 keys are not automatically glossary candidates; many are full test names, model labels, messages, or near-synonyms requiring contextual review.
+
+## Japanese terminology audit corrections
+
+Added `experiments/translation-glossary/JAPANESE-TERM-AUDIT.md` with source-backed findings for all six 1.47.0 `(要確認)` rows. Updated the Japanese glossary wording and evidence notes without changing API JSON or runtime code:
+- `inactive component`: clarified as a component treated as inactive and omitted from component-effect estimates; candidate 「不活性として扱う成分」.
+- `inactive treatments`: candidate 「非活性の治療」; flagged that the current 「使用されていない処理」 is potentially misleading. The meta-analysis API file itself has inconsistent treatment wording: among 46 records containing English `treatment`, 35 use 「治療」 and 11 use 「処理」. Regression's `treatment contrasts` are a separate concept and should not be conflated.
+- `transition`: both `SSfpl#@param scal` and `SSlogis#@param scal` describe the same transition-width parameter. The glossary now recommends 「遷移」 as the common rendering while documenting the existing API inconsistency.
+- `wave`: retained the distinction between 「ウェーブ列」 (input column) and 「時点」 (within-cluster wave value/order); clarified that this need not be a calendar timestamp.
+- `matched set`: verified the exact source is `docs/ja/api/survival-analysis.json` (`clogit#@param strata`, `clogit#summary`), not `regression.json`. It includes 1:1, 1:M, and multiple-case sets, so the Japanese 「組」 wording remains under review.
+- `training prefix`: confirmed `src/timeseries/forecastUtils.ts` passes `y.slice(0, t + 1)` at each CV origin. Updated the candidate to 「訓練データの先頭部分」 and documented the precise prefix semantics.
+
+## Current restart point
+
+1. Continue the conceptual audit of the remaining `FormatLocale.terms` keys in `FORMAT-TERMS-INVENTORY.md`, beginning with reusable statistical concepts and test-name clusters; inspect call sites before merging similar keys.
+2. Audit the 715 locale `labels` keys as a separate task: the initial 48 entries are a selected subset, and label dictionaries contain aliases/identifier labels. Establish exact key-set parity and decide which labels are concepts worth defining.
+3. Reconcile `treatment` in network meta-analysis with the 35/11 「治療」/「処理」 split and distinguish it from regression treatment contrasts. Keep API JSON untouched until separately authorized.
+4. Consider a uniform validator script in the experiment directory to reproduce the 75-entry source checks and 27-file API structural/token checks.
+5. Continue Japanese API glossary audit and record any remaining terminology decisions with source path/key and context.
