@@ -249,3 +249,13 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 - `src/format/generic.ts` confirms scalar result strings are resolved through the term dictionary.
 - Exact current translations copied for all seven non-English locales; no runtime locale value changed. Both entries retain the unreviewed translation status.
 - Glossary now has 229 entries / 49 variants; 30 unselected term keys remain. Seven term keys still need exact producer/render-path tracing: `complete`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, `package`.
+
+
+## Further unselected-term resolutions (2026-12-18)
+
+- Added `binomCIUpperSided`: `right` means the upper one-sided proportion interval `[0, upper]`.
+- Added `blandAltmanPackageInterval`: `package` selects the BlandAltmanLeh approximate limits-of-agreement interval, not a generic software package.
+- Added `mcregAnalyticalInterval`: `analytical` is the analytical standard-error/t-quantile interval method in method-comparison regression; weighted Deming does not support it.
+- Identified a likely label-path issue for `AliasResult.complete`: it is an object property, so generic formatting uses label lookup, not term lookup. The term entry `complete` does not solve this; record as a possible narrow runtime issue and do not change code in this glossary branch.
+- The 32 initially unselected keys have now yielded 5 concepts; 27 remain. Current glossary: 232 entries / 49 variants.
+- Four keys still require producer/render-path tracing: `complete`, `categorical`, `numeric`, and `interpolate`.
