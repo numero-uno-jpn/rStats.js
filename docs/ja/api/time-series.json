@@ -3092,7 +3092,7 @@
   "forecastFromArima#summary": {
     "hash": "fccd4e1e5745",
     "en": "Point forecasts and prediction intervals from a {@link forecastArima} or stats {@link arima} fit. A horizon\n`h` below 1 is an error (as R's) and a fractional one is truncated.\nEquivalent to `forecast::forecast()` in R.",
-    "ja": "{@link forecastArima} の当てはめから点予測と予測区間を求めます (forecast の `forecast.Arima()`)。1 未満の予測期間 `h` は (R と同じく) エラーで、小数は切り捨てられます。\nR の `forecast::forecast()` と同等です。"
+    "ja": "{@link forecastArima} または stats の {@link arima} の当てはめから点予測と予測区間を求めます。予測期間 `h` が 1 未満の場合は (R と同じく) エラーになり、小数の場合は切り捨てられます。\nR の `forecast::forecast()` と同等です。"
   },
   "forecastStlm#@param fit": {
     "hash": "6450ffa18f85",
