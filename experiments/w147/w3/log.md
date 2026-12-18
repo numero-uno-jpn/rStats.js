@@ -212,3 +212,12 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   and stops on a replicate without controls ("missing value where TRUE/FALSE needed", sort_roc). rStats.js's
   replicates stay ROC curves of both classes: D1516 (design-choice); the KNOWN replays the draws and checks R's
   limits (specificity/sensitivity only; the other coordinates' one-class formulas are not checked).
+
+## Croc-3: Obuchowski covariance of partial AUCs (2026-12-18; not resolved)
+
+- 16-covroc-obu.R (case 394 as recorded and with the predictors times 2^-997): pROC's cov NaN at 1e300, -0.000382 at
+  the rescaled data (an overflow); its var with the correction 0.00717 and 0.00780 at both scales. rStats.js (scale
+  invariant): cov -1.33e-5, var 0.000424 and 0.000414 (correct = TRUE; without it 5.50e-5, 5.36e-5, pROC's var of the
+  1.35.1 probe), and its cov(r1, r1) 0.000518 is not its var(r1). So the NaN is pROC's overflow, but the values behind
+  it differ too: the partial-AUC Obuchowski formulas with and without the correction need their own comparison with
+  pROC (D0890 records pROC's var(r) != cov(r, r)). Left as UNRESOLVED (d), the reason rewritten.
