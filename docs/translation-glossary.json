@@ -7325,6 +7325,142 @@
           "context": "One-sided mid-p version of Fisher's exact test."
         }
       ]
+    },
+    {
+      "id": "shirleyWilliamsTest",
+      "concept": "Shirley-Williams test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Shirley-Williams test",
+        "translationKey": "Shirley-Williams test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Shirley's nonparametric version of Williams's ordered dose-trend test, reranking observations within each dose as recommended by Williams (1986).",
+      "context": "Nonparametric dose-response trend comparison against a control.",
+      "note": "The API supports Williams critical-value lookup and a permutation method; the default two-sided alternative implies permutation.",
+      "translations": {
+        "en": "Shirley-Williams test",
+        "ja": "Shirley-Williams 検定",
+        "fr": "test de Shirley-Williams",
+        "de": "Shirley-Williams-Test",
+        "es": "Prueba de Shirley-Williams",
+        "zhHans": "Shirley-Williams 检验",
+        "ko": "Shirley-Williams 검정",
+        "ptBR": "Teste de Shirley-Williams"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "friedmanConoverAllPairs",
+      "concept": "Conover's all-pairs test for a two-way balanced complete block design",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Conover's all-pairs test for a two-way balanced complete block design",
+        "translationKey": "Conover's all-pairs test for a two-way balanced complete block design",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Conover's all-pairs comparison of rank sums after a Friedman test in an unreplicated complete-block design.",
+      "context": "Post hoc pairwise comparisons among treatments/conditions in a balanced complete-block design.",
+      "note": "The API's default single-step adjustment uses the studentized range; other p-value adjustment methods are available.",
+      "translations": {
+        "en": "Conover's all-pairs test for a two-way balanced complete block design",
+        "ja": "二元配置の釣り合い型完備ブロック計画での Conover の全対比較検定",
+        "fr": "test de comparaisons multiples de Conover pour un plan en blocs complets équilibré à deux facteurs",
+        "de": "Conover-Test aller Paarvergleiche für einen zweifach balancierten vollständigen Blockversuch",
+        "es": "Prueba de comparaciones por pares de Conover para un diseño de bloques completos balanceado de dos vías",
+        "zhHans": "双因素平衡完全区组设计的 Conover 全配对检验",
+        "ko": "이원배치 균형 완비블록계획에 대한 Conover의 전체 쌍별 비교 검정",
+        "ptBR": "Teste de Conover de comparações de todos os pares para delineamento de blocos completos balanceado de dois fatores"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "friedmanNemenyiAllPairs",
+      "concept": "Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design",
+        "translationKey": "Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Nemenyi's all-pairs comparison of mean ranks after a Friedman test in a balanced complete-block design.",
+      "context": "Post hoc all-pairs comparisons after Friedman.",
+      "note": "The API describes the studentized-range statistic and notes that the Tukey-style method is not corrected for ties.",
+      "translations": {
+        "en": "Nemenyi-Wilcoxon-Wilcox all-pairs test for a two-way balanced complete block design",
+        "ja": "二元配置の釣り合い型完備ブロック計画での Nemenyi-Wilcoxon-Wilcox の全対比較検定",
+        "fr": "test de comparaisons multiples de Nemenyi-Wilcoxon-Wilcox pour un plan en blocs complets équilibré à deux facteurs",
+        "de": "Nemenyi-Wilcoxon-Wilcox-Test aller Paarvergleiche für einen zweifach balancierten vollständigen Blockversuch",
+        "es": "Prueba de comparaciones por pares de Nemenyi-Wilcoxon-Wilcox para un diseño de bloques completos balanceado de dos vías",
+        "zhHans": "双因素平衡完全区组设计的 Nemenyi-Wilcoxon-Wilcox 全配对检验",
+        "ko": "이원배치 균형 완비블록계획에 대한 Nemenyi-Wilcoxon-Wilcox 전체 쌍별 비교 검정",
+        "ptBR": "Teste de Nemenyi-Wilcoxon-Wilcox de comparações de todos os pares para delineamento de blocos completos balanceado de dois fatores"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "friedmanNemenyiManyOne",
+      "concept": "Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design",
+        "translationKey": "Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Nemenyi's simultaneous many-to-one comparison of mean ranks after a Friedman test, comparing each treatment with the control group.",
+      "context": "Post hoc comparisons of each treatment against the first/control group in a balanced complete-block design.",
+      "note": "The API uses simultaneous normal probabilities with correlation 1/2; the first group is the control.",
+      "translations": {
+        "en": "Nemenyi-Wilcoxon-Wilcox-Miller many-to-one test for a two-way balanced complete block design",
+        "ja": "二元配置の釣り合い型完備ブロック計画での Nemenyi-Wilcoxon-Wilcox-Miller の対照との比較検定",
+        "fr": "test de comparaisons à un témoin de Nemenyi-Wilcoxon-Wilcox-Miller pour un plan en blocs complets équilibré à deux facteurs",
+        "de": "Nemenyi-Wilcoxon-Wilcox-Miller-Test für Vergleiche mit einer Kontrolle für einen zweifach balancierten vollständigen Blockversuch",
+        "es": "Prueba de comparaciones múltiples con control de Nemenyi-Wilcoxon-Wilcox-Miller para un diseño de bloques completos balanceado de dos vías",
+        "zhHans": "双因素平衡完全区组设计的 Nemenyi-Wilcoxon-Wilcox-Miller 多对一检验",
+        "ko": "이원배치 균형 완비블록계획에 대한 Nemenyi-Wilcoxon-Wilcox-Miller 다대일 검정",
+        "ptBR": "Teste de Nemenyi-Wilcoxon-Wilcox-Miller de comparações com um controle para delineamento de blocos completos balanceado de dois fatores"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
