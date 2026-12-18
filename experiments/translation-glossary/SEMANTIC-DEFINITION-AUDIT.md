@@ -137,3 +137,13 @@ The previous definition described a difference between sample medians/pseudomedi
 The glossary now defines this Hodges-Lehmann location estimate and explicitly warns that the independent-sample estimator is **not** generally the difference between the two sample medians. The one-sample pseudomedian is consistent with the separate `pseudomedian` entry.
 
 No locale strings or runtime code changed.
+
+
+## Basic descriptive terms tightened
+
+The definitions for `median`, `variance`, and `number of successes` were also strengthened:
+- Median is now defined as a 0.5 quantile, avoiding the potentially over-narrow phrase “middle order statistic” for distributions and samples.
+- Variance is now defined as the expected squared deviation from the mean, with the sample-estimator divisor left procedure-specific.
+- Number of successes is defined as a count of trials producing the designated outcome, with an explicit warning not to confuse trials and observations when one observation can contain multiple trials.
+
+These are definition-only edits; the source translations and review statuses are unchanged.
