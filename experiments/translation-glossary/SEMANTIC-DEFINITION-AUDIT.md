@@ -370,3 +370,13 @@ The glossary now identifies these producer-specific meanings and removes the uns
 A closer read of `src/models/metaAnalysis.ts` found an important qualification to the `QM` definition. When the fitted model has multiple coefficients, the implementation removes the intercept (when present) and tests the moderator coefficients jointly. When there is exactly one coefficient (`p === 1`), it instead tests that sole coefficient; in an intercept-only model this is the overall intercept/effect test. The reference is chi-squared for `test: "z"` and F for `test: "t"` or `"knha"`.
 
 Updated the glossary definition/context/note so it no longer claims that QM always excludes the intercept. This is a producer-level exception that materially changes the tested null hypothesis.
+
+
+## Exact binomial and Fisher tests: two-sided probability ordering
+
+A focused check of `src/htest/binomTest.ts` and `src/htest/fisherTest.ts` made the two-sided exact-p-value conventions explicit.
+
+- **Exact binomial test:** one-sided p-values are binomial tails under the specified null probability. The two-sided p-value sums the null probabilities of all outcomes no more likely than the observed outcome, with a small relative tolerance so equal-probability outcomes are not split by rounding. Its interval is the equal-tailed Clopper–Pearson interval from beta quantiles. This is not the central rule “twice the smaller tail.”
+- **Fisher's exact test:** conditions on the observed row and column margins. For a 2 × 2 table the conditional cell distribution is noncentral hypergeometric, indexed by the odds ratio; the ordinary two-sided p-value sums probabilities of tables no more likely than the observed table. The optional mid-p version is separate: it replaces each one-sided tail with a half-observed-mass mid-p tail and uses the central two-sided rule, twice the smaller tail (capped at 1).
+
+The glossary definitions/contexts/notes now state these distinct conventions. No locale values or runtime code changed.
