@@ -1707,8 +1707,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The median or pseudomedian, depending on the test and its estimator.",
-      "context": "Nonparametric one- and two-sample procedures.",
+      "definition": "For a one-sample or paired signed-rank procedure, the pseudomedian is the median of the Walsh averages (xᵢ + xⱼ)/2 for i ≤ j. Under a symmetric location model it coincides with the population median; otherwise it is a distinct location parameter.",
+      "context": "Estimate reported by signed-rank procedures for one-sample data or ordered paired differences. The implementation forms Walsh averages and reports their median.",
       "translations": {
         "en": "(pseudo)median",
         "ja": "(疑似) 中央値",
@@ -1719,7 +1719,7 @@
         "ko": "(의사)중앙값",
         "ptBR": "(pseudo)mediana"
       },
-      "note": "Parentheses in the English label intentionally cover both related statistics.",
+      "note": "The English label uses parentheses to cover the median/pseudomedian terminology. Do not treat the pseudomedian as universally identical to the ordinary sample median; equality is associated with symmetry.",
       "reviewStatus": "transcribed-not-independently-reviewed"
     },
     {
