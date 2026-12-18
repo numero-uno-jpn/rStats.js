@@ -380,3 +380,16 @@ A focused check of `src/htest/binomTest.ts` and `src/htest/fisherTest.ts` made t
 - **Fisher's exact test:** conditions on the observed row and column margins. For a 2 × 2 table the conditional cell distribution is noncentral hypergeometric, indexed by the odds ratio; the ordinary two-sided p-value sums probabilities of tables no more likely than the observed table. The optional mid-p version is separate: it replaces each one-sided tail with a half-observed-mass mid-p tail and uses the central two-sided rule, twice the smaller tail (capped at 1).
 
 The glossary definitions/contexts/notes now state these distinct conventions. No locale values or runtime code changed.
+
+
+## ROC bootstrap and Venkatraman permutation procedures
+
+A source-grounded review of `src/htest/rocTest.ts` and `src/htest/rocVenkatraman.ts` found that the glossary's prior descriptions omitted important resampling units and test statistics.
+
+- **Bootstrap AUC comparison:** paired curves resample the same subjects for both predictors; unpaired curves resample each curve independently. The default stratified bootstrap resamples cases and controls separately; the unstratified option resamples all observations together. The test statistic is the observed AUC (or partial-AUC) difference divided by the standard deviation of bootstrap differences, and the p-value uses a normal reference distribution.
+- **Fixed-specificity test:** compares sensitivities at the same specified specificity. The statistic is the observed difference divided by its bootstrap standard deviation, with a normal-reference p-value.
+- **Fixed-sensitivity test:** compares specificities at the same specified sensitivity, using the corresponding bootstrap-standardized difference.
+- **Paired Venkatraman test:** compares the full ROC curves. Its statistic E sums absolute differences in combined false-negative/false-positive counts over all rank cutpoints. Permutations jitter ranks and randomly exchange predictor ranks within subjects; the p-value is the share of permuted E values at least as large as observed.
+- **Unpaired Venkatraman test:** compares the full curves using the area between their misclassification-rate curves. Permutations jitter ranks and separately pool/shuffle controls and cases across the two independent samples while preserving group sizes; the p-value is again the exceedance share.
+
+Both Venkatraman variants are two-sided only and do not support partial AUC. The glossary now distinguishes tests of the whole ROC curve from tests of AUC differences and records the paired/unpaired permutation schemes. No locale values or runtime source changed.
