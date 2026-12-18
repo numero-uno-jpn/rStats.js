@@ -1654,15 +1654,15 @@ references:
     volume: 3
     issue: 1
     pages: "32-35"
+    doi: "10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3"
     pmid: 15405679
     links:
+      DOI: "https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3"
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/15405679/"
+      Publisher: "https://acsjournals.onlinelibrary.wiley.com/doi/10.1002/1097-0142(1950)3:1%3C32::AID-CNCR2820030106%3E3.0.CO;2-3"
     note_ja: |
-      <p>Youden 指数の原著論文。</p>
-      <p>感度と特異度のバランスから診断検査の性能を単一の指標で評価する
-      「Youden J 統計量 (= 感度 + 特異度 - 1)」を提案した。</p>
-      <p>ROC 曲線上で Youden 指数を最大化する点が
-      最適カットオフ値の候補のひとつとして広く使われている。</p>
+      <p>Youden 指数の原著論文。感度と特異度のバランスから診断検査の性能を単一の指標で評価する Youden J 統計量 (= 感度 + 特異度 - 1) を提案した。</p>
+      <p>src/htest/roc.ts の coords(bestMethod = "youden") が ROC 閾値を選ぶ基準の原著。重み付き Youden 基準の臨床的解釈は Zweig & Campbell (1993) も参照。</p>
 
   # ─── メタ解析 ───────────────────────────────────────────────────
 
@@ -8978,3 +8978,248 @@ references:
       Publisher: "https://www.tandfonline.com/doi/abs/10.1080/00031305.1992.10475842"
     note_ja: |
       <p>滑らかな関数で変換した確率変数のモーメントを Taylor 展開で近似する delta method と、その近似が妥当となる条件を解説する。src/models/emmeans.ts の regrid が応答尺度への変換時にヤコビアンで共分散を変換する計算の方法論的根拠。</p>
+
+  # ─── 診断検査・ROC・因子分析 ─────────────────────────────────
+
+  baujat2002:
+    type: article
+    authors: [Baujat B, Mahé C, Pignon JP, Hill C]
+    year: 2002
+    title: "A graphical method for exploring heterogeneity in meta-analyses: application to a meta-analysis of 65 trials"
+    journal: "Statistics in Medicine"
+    volume: 21
+    issue: 18
+    pages: "2641-2652"
+    doi: "10.1002/sim.1221"
+    pmid: 12228882
+    links:
+      DOI: "https://doi.org/10.1002/sim.1221"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/12228882/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/sim.1221"
+    note_ja: |
+      <p>メタ解析の研究ごとの寄与を Cochran Q 統計量への寄与と、当該研究を除いたときの統合効果への影響で表す Baujat プロットを提案する。src/meta/metaextra.ts の baujat の x・y 座標の定義の直接的な出典。</p>
+
+  venzon_moolgavkar1988:
+    type: article
+    authors: [Venzon DJ, Moolgavkar SH]
+    year: 1988
+    title: "A Method for Computing Profile-Likelihood-Based Confidence Intervals"
+    journal: "Journal of the Royal Statistical Society. Series C (Applied Statistics)"
+    volume: 37
+    issue: 1
+    pages: "87-94"
+    doi: "10.2307/2347496"
+    links:
+      DOI: "https://doi.org/10.2307/2347496"
+      Publisher: "https://academic.oup.com/jrsssc/article/37/1/87/6985461"
+      JSTOR: "https://www.jstor.org/stable/2347496"
+    note_ja: |
+      <p>他のパラメータを再最適化しながら尤度比に基づく区間端点を求めるプロファイル尤度法と、その端点を効率よく計算する modified Newton–Raphson アルゴリズムを示す。src/models/glmConfint.ts のプロファイル尤度区間の数値的な端点探索の方法論的根拠。GLM の符号付き尤度比統計量の定義自体は McCullagh & Nelder (1989) に対応する。</p>
+
+  brown_cai_dasgupta2001:
+    type: article
+    authors: [Brown LD, Cai TT, DasGupta A]
+    year: 2001
+    title: "Interval Estimation for a Binomial Proportion"
+    journal: "Statistical Science"
+    volume: 16
+    issue: 2
+    pages: "101-133"
+    doi: "10.1214/ss/1009213286"
+    links:
+      DOI: "https://doi.org/10.1214/ss/1009213286"
+      Project Euclid: "https://projecteuclid.org/journals/statistical-science/volume-16/issue-2/Interval-Estimation-for-a-Binomial-Proportion/10.1214/ss/1009213286.full"
+    note_ja: |
+      <p>二項比率の信頼区間の被覆率と長さを比較し、Wilson 区間と Jeffreys 等尾区間などの性質を論じる。src/htest/diagnosticTests.ts の method = "wilson" / "jeffreys" を含む二項比率区間の比較根拠。Wilson (1927) の原著式と Clopper–Pearson (1934) の exact 区間は各原著を別途参照。</p>
+
+  simel_samsa_matchar1991:
+    type: article
+    authors: [Simel DL, Samsa GP, Matchar DB]
+    year: 1991
+    title: "Likelihood ratios with confidence: sample size estimation for diagnostic test studies"
+    journal: "Journal of Clinical Epidemiology"
+    volume: 44
+    issue: 8
+    pages: "763-770"
+    doi: "10.1016/0895-4356(91)90128-v"
+    pmid: 1941027
+    links:
+      DOI: "https://doi.org/10.1016/0895-4356(91)90128-v"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/1941027/"
+      Publisher: "https://www.sciencedirect.com/science/article/pii/089543569190128V"
+    note_ja: |
+      <p>診断検査の陽性・陰性尤度比とその信頼区間を構成する対数法を示す。src/htest/diagnosticTests.ts の lrPos / lrNeg の対数信頼区間の出典。</p>
+
+  woolf1955:
+    type: article
+    authors: [Woolf B]
+    year: 1955
+    title: "On estimating the relation between blood group and disease"
+    journal: "Annals of Human Genetics"
+    volume: 19
+    issue: 4
+    pages: "251-253"
+    doi: "10.1111/j.1469-1809.1955.tb01348.x"
+    pmid: 14388528
+    links:
+      DOI: "https://doi.org/10.1111/j.1469-1809.1955.tb01348.x"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/14388528/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-1809.1955.tb01348.x"
+    note_ja: |
+      <p>2×2 表のオッズ比を対数尺度で扱う古典的手法。src/htest/diagnosticTests.ts の診断オッズ比の log(OR) ± z sqrt(1/a + 1/b + 1/c + 1/d) 区間の出典。</p>
+
+  perkins_schisterman2006:
+    type: article
+    authors: [Perkins NJ, Schisterman EF]
+    year: 2006
+    title: "The Inconsistency of “Optimal” Cutpoints Obtained using Two Criteria based on the Receiver Operating Characteristic Curve"
+    journal: "American Journal of Epidemiology"
+    volume: 163
+    issue: 7
+    pages: "670-675"
+    doi: "10.1093/aje/kwj063"
+    pmid: 16410346
+    links:
+      DOI: "https://doi.org/10.1093/aje/kwj063"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16410346/"
+      PMC: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1444894/"
+      Publisher: "https://academic.oup.com/aje/article-abstract/163/7/670/77813"
+    note_ja: |
+      <p>ROC 曲線上の最適カットポイントについて Youden index と左上隅への距離最小化の基準が異なる結果を与えることを示す。src/htest/roc.ts の coords が提供する bestMethod の選択肢を区別する根拠。</p>
+
+  lawley1940:
+    type: article
+    authors: [Lawley DN]
+    year: 1940
+    title: "VI.—The Estimation of Factor Loadings by the Method of Maximum Likelihood"
+    journal: "Proceedings of the Royal Society of Edinburgh. Section A: Mathematical and Physical Sciences"
+    volume: 60
+    issue: 1
+    pages: "64-82"
+    doi: "10.1017/S037016460002006X"
+    links:
+      DOI: "https://doi.org/10.1017/S037016460002006X"
+      Publisher: "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh/article/abs/vithe-estimation-of-factor-loadings-by-the-method-of-maximum-likelihood/AE3C2C387CCBB03AD47DFFA88B1EF7E2"
+      Repository: "https://era.ed.ac.uk/server/api/core/bitstreams/329ff026-355d-4018-92db-efd5cfacd978/content"
+    note_ja: |
+      <p>共通因子モデルにおける因子負荷量を最尤法で推定する原著。src/descriptive/factanal.ts の uniquenesses を最尤基準で最適化する因子分析の基礎となる。R の factanal との挙動比較や回転法の出典とは区別する。</p>
+
+  bartlett_mental_factors1937:
+    type: article
+    authors: [Bartlett MS]
+    year: 1937
+    title: "The Statistical Conception of Mental Factors"
+    journal: "British Journal of Psychology. General Section"
+    volume: 28
+    issue: 1
+    pages: "97-104"
+    doi: "10.1111/j.2044-8295.1937.tb00863.x"
+    links:
+      DOI: "https://doi.org/10.1111/j.2044-8295.1937.tb00863.x"
+      Publisher: "https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8295.1937.tb00863.x"
+    note_ja: |
+      <p>共通因子の推定に関する Bartlett の方法を示す。src/descriptive/factanal.ts の scores = "Bartlett" における uniquenesses の逆数を重みとする因子得点の方法論的出典。</p>
+
+  thomson1938:
+    type: article
+    authors: [Thomson GH]
+    year: 1938
+    title: "Methods of Estimating Mental Factors"
+    journal: "Nature"
+    volume: 141
+    pages: "246"
+    doi: "10.1038/141246a0"
+    links:
+      DOI: "https://doi.org/10.1038/141246a0"
+      Publisher: "https://www.nature.com/articles/141246a0"
+    note_ja: |
+      <p>因子得点の回帰推定法と Bartlett の推定法が異なる目的を持つことを説明する。src/descriptive/factanal.ts の scores = "regression"（Thomson の回帰法）の出典。</p>
+
+  lakens2017:
+    type: article
+    authors: [Lakens D]
+    year: 2017
+    title: "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses"
+    journal: "Social Psychological and Personality Science"
+    volume: 8
+    issue: 4
+    pages: "355-362"
+    doi: "10.1177/1948550617697177"
+    pmid: 28736600
+    links:
+      DOI: "https://doi.org/10.1177/1948550617697177"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/28736600/"
+      PMC: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/"
+      Publisher: "https://journals.sagepub.com/doi/10.1177/1948550617697177"
+    note_ja: |
+      <p>二つの片側検定 (TOST) による等価性検定と、最小効果量を超える効果を検出する minimal-effect test を実務的に整理する。src/htest/tTOST.ts の raw / SMD の等価性境界と TOST・MET の解釈の出典。原著手順は Schuirmann (1987) を併記する。</p>
+
+  steiger_fouladi1997:
+    type: book_chapter
+    authors: [Steiger JH, Fouladi RT]
+    year: 1997
+    title: "Noncentrality Interval Estimation and the Evaluation of Statistical Models"
+    publication:
+      containerTitle: "What If There Were No Significance Tests?"
+      editors: [Harlow LL, Mulaik SA, Steiger JH]
+      publisher: "Lawrence Erlbaum Associates"
+      pages: "221-257"
+    isbn: "9780805826340"
+    links:
+      Google Books: "https://books.google.com/books?id=Zg9HAAAAMAAJ"
+      Publisher: "https://www.routledge.com/What-If-There-Were-No-Significance-Tests/Harlow-Mulaik-Steiger/p/book/9780805826340"
+    note_ja: |
+      <p>非心 t 分布の非心度パラメータを反転して区間推定する方法を扱う章。src/htest/tTOST.ts の smdCi = "nct" による標準化平均差の区間端点を求める方法の出典。</p>
+
+  bonett2008:
+    type: article
+    authors: [Bonett DG]
+    year: 2008
+    title: "Confidence Intervals for Standardized Linear Contrasts of Means"
+    journal: "Psychological Methods"
+    volume: 13
+    issue: 2
+    pages: "99-109"
+    doi: "10.1037/1082-989X.13.2.99"
+    pmid: 18557680
+    links:
+      DOI: "https://doi.org/10.1037/1082-989X.13.2.99"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/18557680/"
+      Publisher: "https://psycnet.apa.org/doi/10.1037/1082-989X.13.2.99"
+    note_ja: |
+      <p>標準化された平均の線形コントラストに対する信頼区間を導出し、平均分散で標準化する d_av を含む区間推定を扱う。src/htest/tTOST.ts の smdCi = "t" / "z" に関連する d_av の標準誤差の根拠。</p>
+
+  goulet_pelletier_cousineau2018:
+    type: article
+    authors: [Goulet-Pelletier JC, Cousineau D]
+    year: 2018
+    title: "A Review of Effect Sizes and Their Confidence Intervals, Part I: The Cohen's d Family"
+    journal: "The Quantitative Methods for Psychology"
+    volume: 14
+    issue: 4
+    pages: "242-265"
+    doi: "10.20982/tqmp.14.4.p242"
+    links:
+      DOI: "https://doi.org/10.20982/tqmp.14.4.p242"
+      Journal: "https://www.tqmp.org/RegularArticles/vol14-4/p242/"
+      PDF: "https://www.tqmp.org/RegularArticles/vol14-4/p242/p242.pdf"
+    note_ja: |
+      <p>Cohen's d の各種定義、標準誤差と信頼区間を実験計画ごとに整理し、非心 t 分布の観測非心度を用いる区間（Goulet 法）を説明する。src/htest/tTOST.ts の smdCi = "goulet" の区間端点と標準誤差の出典。</p>
+
+  zweig_campbell1993:
+    type: article
+    authors: [Zweig MH, Campbell G]
+    year: 1993
+    title: "Receiver-operating characteristic (ROC) plots: a fundamental evaluation tool in clinical medicine"
+    journal: "Clinical Chemistry"
+    volume: 39
+    issue: 4
+    pages: "561-577"
+    doi: "10.1093/clinchem/39.4.561"
+    pmid: 8472349
+    links:
+      DOI: "https://doi.org/10.1093/clinchem/39.4.561"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/8472349/"
+      Publisher: "https://academic.oup.com/clinchem/article-abstract/39/4/561/5646806"
+    note_ja: |
+      <p>ROC 曲線を診断精度の評価、尤度比、閾値選択に用いる方法を概説する。src/htest/roc.ts の coords の cost と prevalence に基づく重み付き Youden 基準の背景。Youden index 自体は Youden (1950)、二つの最適カットポイント基準の相違は Perkins & Schisterman (2006) を参照。</p>
