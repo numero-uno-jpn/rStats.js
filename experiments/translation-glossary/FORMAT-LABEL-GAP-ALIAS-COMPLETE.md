@@ -36,3 +36,13 @@ Before changing runtime code:
 ## Scope
 
 This is a source-based static finding. The glossary now includes `completeLinkage` for the hclust method value, with the same exact locale values. That does not change either alias property rendering path. No runtime file, locale dictionary, generated file, or test was changed or executed in this glossary branch. Treat the alias label issue as a candidate until reproduced in the test environment.
+
+
+## Reproduction and regression-test fixture guidance
+
+The implementation makes it possible to exercise both properties independently:
+
+- **Complete:** fit a formula model with an exact linear dependency among predictor columns (so `qr.rank < p`). With the default `complete: true`, `alias()` should populate `complete` with the aliased coefficient rows and estimable coefficient columns.
+- **Partial:** fit a full-rank model with correlated estimable predictors and call `alias(fit, { partial: true })`. The implementation populates `partial` only when at least one off-diagonal estimate correlation is nonzero beyond its tolerance.
+
+The focused regression test should format each populated result under every locale and assert that the displayed property headings use the intended localized labels, not raw `complete` or `partial`. Also verify that omitted properties remain omitted when no aliasing exists or when `partial` is not requested/has no nonzero correlations. These are test-design recommendations only; no fixture was executed in this documentation branch.
