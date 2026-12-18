@@ -1781,3 +1781,10 @@ Updated the `cochranQTest` definition/context/note and recorded the source in th
 Reviewed `src/htest/rankTests.ts`. Quade ranks observations within each complete block and separately ranks blocks by their within-block ranges; the block range rank weights the centered treatment ranks. The implementation reports F = (b−1)B/(A−B), df1 = k−1, df2 = (b−1)(k−1), with b counting complete blocks after missing rows are dropped. This differs from Friedman's tie-corrected chi-squared statistic.
 
 Updated the `quadeTest` definition/context/note and recorded the distinction in the semantic audit. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Specified Page's ordered rank-sum test
+
+Reviewed `src/htest/rankTests.ts`. Within each block the responses are ranked across treatments; rank sums are weighted by the prespecified treatment order, L = Σ jRⱼ. The implementation uses E₀(L) = nk(k+1)²/4, Var₀(L) = nk²(k−1)(k+1)²/144, and z = (L−E₀(L)−0.5)/√Var₀(L), with normal-reference p-values for increasing, decreasing, or two-sided alternatives. Treatment order comes from levels or sorted labels; missing responses are ranked last within blocks.
+
+Updated the Page test definition/context/note and recorded the source details in the semantic audit. No locale values or runtime code changed.
