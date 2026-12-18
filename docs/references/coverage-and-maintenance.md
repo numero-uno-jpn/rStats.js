@@ -30,7 +30,7 @@ The clean-room research files already identify at least the following primary pa
 2. Zou (2013), DOI 10.1177/0962280211402548 — repeated-measures Bland–Altman limits of agreement.
 3. Obuchowski & McClish (1997), *Statistics in Medicine*, 16, 1529–1542 — ROC variance and covariance.
 
-These should be added with stable IDs and complete bibliographic metadata after verification. Existing records such as `passing1983`, `bland1986`, `bland1999`, and `delong1988` should be cross-checked rather than duplicated.
+These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowski1997`, with DOI/PMID links and method-specific notes. Existing records such as `passing1983`, `bland1986`, `bland1999`, and `delong1988` should be cross-checked rather than duplicated.
 
 ## Important boundary: this is not yet a method-to-API map
 
