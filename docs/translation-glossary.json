@@ -8297,6 +8297,40 @@
       "context": "Standalone coefficient-symbol label associated with Kendall rank correlation output. The symbol denotes the rank-correlation coefficient, not a generic parameter named tau."
     },
     {
+      "id": "binomCIUpperSided",
+      "concept": "right",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "right",
+        "translationKey": "right",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The upper one-sided confidence-interval option for a proportion; the interval has a fixed lower endpoint of 0 and a computed upper limit.",
+      "context": "The `sides` field of `ProportionCIResult` from `binomCI` when `sides: \"right\"` is selected.",
+      "note": "The source label `right` names the upper one-sided limit in this API. It is a side selector, not a direction of treatment effect or an indication that the interval extends above the estimate.",
+      "translations": {
+        "en": "right",
+        "ja": "右",
+        "fr": "droite",
+        "de": "rechts",
+        "es": "derecha",
+        "zhHans": "右",
+        "ko": "오른쪽",
+        "ptBR": "direita"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
       "id": "equivalenceDecisionRejected",
       "concept": "rejected",
       "source": {
