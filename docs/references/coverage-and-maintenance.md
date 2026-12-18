@@ -61,7 +61,7 @@ For each new or corrected record:
 
 ## Provenance
 
-The initial `references.yaml` was copied from `numero-uno-jpn/ReactiveStat` at source revision represented by blob `01989c12bbfb55159600a72f167026915a6cd396`. The import preserves the original record IDs and annotations. `references-index.json` is the normalized machine lookup layer; `api-reference-map.json` stores only verified API relationships and explicit pending states. Both JSON datasets have accompanying Draft 2020-12 schemas.
+The initial `references.yaml` was copied from `numero-uno-jpn/ReactiveStat` at source revision represented by blob `01989c12bbfb55159600a72f167026915a6cd396`. The import preserves the original record IDs; two existing entries were subsequently augmented with verified alternate DOI/source details to avoid duplicate records. `references-index.json` is the normalized machine lookup layer; `api-reference-map.json` stores only verified API relationships and explicit pending states. Both JSON datasets have accompanying Draft 2020-12 schemas.
 
 ## Data maintenance rules
 
