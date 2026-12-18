@@ -44,7 +44,38 @@
       },
       "note": "The locale uses the spacing and punctuation conventions of each language.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in hypothesis-test results as the probability, under the null model, of a result at least as extreme as the observed one."
+      "context": "Displayed in hypothesis-test results as the probability, under the null model, of a result at least as extreme as the observed one.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "p",
+            "translationKey": "p",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "p",
+            "ja": "p 値",
+            "fr": "valeur p",
+            "de": "p-Wert",
+            "es": "valor p",
+            "zhHans": "p 值",
+            "ko": "p 값",
+            "ptBR": "valor-p"
+          },
+          "context": "Compact display label for the p-value of a statistical test. The locale values explicitly render it as p-value, so this is a display variant of the existing p-value concept, not a generic probability p."
+        }
+      ]
     },
     {
       "id": "statistic",
@@ -8190,6 +8221,72 @@
         "ptBR": "base de tempo"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "spearmanRho",
+      "concept": "Spearman's rho",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "rho",
+        "translationKey": "rho",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+      },
+      "definition": "Spearman's rank correlation coefficient, conventionally denoted by ρ (rho), measuring monotonic association between two variables using their ranks.",
+      "translations": {
+        "en": "rho",
+        "ja": "rho",
+        "fr": "rho",
+        "de": "rho",
+        "es": "rho",
+        "zhHans": "rho",
+        "ko": "rho",
+        "ptBR": "rho"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Standalone coefficient-symbol label associated with Spearman rank correlation output. The symbol denotes the rank-correlation coefficient, not a generic parameter named rho."
+    },
+    {
+      "id": "kendallTau",
+      "concept": "Kendall's tau",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "tau",
+        "translationKey": "tau",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+      },
+      "definition": "Kendall's rank correlation coefficient, conventionally denoted by τ (tau), based on concordant and discordant pairs.",
+      "translations": {
+        "en": "tau",
+        "ja": "tau",
+        "fr": "tau",
+        "de": "tau",
+        "es": "tau",
+        "zhHans": "tau",
+        "ko": "tau",
+        "ptBR": "tau"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "Standalone coefficient-symbol label associated with Kendall rank correlation output. The symbol denotes the rank-correlation coefficient, not a generic parameter named tau."
     }
   ],
   "languagePolicy": {
