@@ -9441,8 +9441,8 @@
         },
         "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
       },
-      "definition": "A statistical method for partitioning variation into components associated with model terms and residual variation, and using an appropriate reference distribution to test effects.",
-      "context": "Result-family name for sequential and model-comparison ANOVA tables returned by the `anova()` model API; do not apply this key to `aov()` or `aovSummary()` results, which carry distinct family identifiers.",
+      "definition": "A family of model-based procedures for testing terms or comparing fitted models. Depending on the model and interface, an ANOVA table may report sums-of-squares F tests, likelihood-ratio chi-squared comparisons of nested models, or other model-specific tests; it does not necessarily partition the total observed variation.",
+      "context": "Result-family name for tables returned by the `anova()` model API. A single fitted model may test terms within that fit, whereas an array of fits may compare nested models. The test and reference distribution depend on the model family and comparison; do not assume every ANOVA-labelled table is a classical sums-of-squares decomposition. `aov()` and `aovSummary()` results carry distinct family identifiers.",
       "translations": {
         "en": "anova",
         "ja": "分散分析",
