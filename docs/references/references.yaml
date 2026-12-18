@@ -4112,3 +4112,35 @@ references:
       Publisher: "https://pubsonline.informs.org/doi/10.1287/opre.47.1.159"
     note_ja: |
       <p>結合多重再帰乱数生成器のパラメータと実装を扱う論文。src/random/lecuyer.ts の MRG32k3a と R の L'Ecuyer-CMRG 乱数種の根拠。</p>
+
+  patefield1981:
+    type: article
+    authors: [Patefield WM]
+    year: 1981
+    title: "Algorithm AS 159: An Efficient Method of Generating Random R × C Tables with Given Row and Column Totals"
+    journal: "Journal of the Royal Statistical Society: Series C (Applied Statistics)"
+    volume: 30
+    issue: 1
+    pages: "91-97"
+    doi: "10.2307/2346669"
+    links:
+      DOI: "https://doi.org/10.2307/2346669"
+      Publisher: "https://academic.oup.com/jrsssc/article/30/1/91/6953990"
+    note_ja: |
+      <p>行・列周辺度数を固定した分割表を一様に生成する Algorithm AS 159 の原著。src/random/r2dtable.ts の r2dtable と Fisher / カイ二乗検定のシミュレーション表生成の根拠。</p>
+
+  walker1977:
+    type: article
+    authors: [Walker AJ]
+    year: 1977
+    title: "An Efficient Method for Generating Discrete Random Variables with General Distributions"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 3
+    issue: 3
+    pages: "253-256"
+    doi: "10.1145/355744.355749"
+    links:
+      DOI: "https://doi.org/10.1145/355744.355749"
+      ACM: "https://dl.acm.org/doi/10.1145/355744.355749"
+    note_ja: |
+      <p>任意の離散分布から定数時間で標本を生成する alias 法の原著。src/random/sample.ts の重み付き復元抽出で、大きな重み候補集合に用いる Walker alias method の根拠。</p>
