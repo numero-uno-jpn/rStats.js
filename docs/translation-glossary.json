@@ -4711,8 +4711,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test comparing the areas under two ROC curves using DeLong's variance method.",
-      "context": "ROC curve comparison.",
+      "definition": "A test of the null hypothesis that two ROC curves have equal areas under the curve (AUCs), using DeLong's variance method.",
+      "context": "Comparing AUCs of two ROC curves; use the correlated-curve form when the curves are paired or measured on the same subjects.",
       "translations": {
         "en": "DeLong's test for two ROC curves",
         "ja": "2 つの ROC 曲線の DeLong 検定",
@@ -4976,8 +4976,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A normality test based on sample skewness and kurtosis.",
-      "context": "Normality assessment.",
+      "definition": "A test of the null hypothesis of normality based on sample skewness and kurtosis; under the null, its large-sample statistic is compared with a chi-squared reference distribution.",
+      "context": "Normality assessment, particularly as an omnibus test sensitive to departures in skewness and kurtosis.",
       "translations": {
         "en": "Jarque Bera Test",
         "ja": "Jarque-Bera 検定",
@@ -5042,8 +5042,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "An unconditional exact test for association in a 2-by-2 table, commonly used as an alternative to Fisher's exact test.",
-      "context": "Two independent proportions / 2-by-2 tables.",
+      "definition": "An unconditional exact test of the null hypothesis of independence (equivalently, equality of two proportions) in a 2-by-2 table, using Fisher's exact p-value to construct the test.",
+      "context": "Two independent proportions / 2-by-2 tables; an unconditional alternative to Fisher's conditional exact test.",
       "translations": {
         "en": "Boschloo's Exact Test",
         "ja": "Boschloo の正確検定",
@@ -5075,8 +5075,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A stratified test of association between two categorical variables across multiple 2-by-2 strata.",
-      "context": "Stratified categorical data.",
+      "definition": "A stratified test of the null hypothesis of conditional independence between two categorical variables across multiple 2-by-2 strata, controlling for the stratification variable.",
+      "context": "Stratified categorical data; the common association is assessed across strata rather than by pooling the tables without adjustment.",
       "translations": {
         "en": "Cochran-Mantel-Haenszel test",
         "ja": "Cochran-Mantel-Haenszel 検定",
@@ -5174,8 +5174,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A test comparing areas under two correlated ROC curves using DeLong's covariance estimate.",
-      "context": "Paired/correlated ROC curves.",
+      "definition": "A test of the null hypothesis that two correlated ROC curves have equal AUCs, using DeLong's covariance estimate to account for their dependence.",
+      "context": "Paired/correlated ROC curves, such as two diagnostic tests measured on the same subjects.",
       "translations": {
         "en": "DeLong's test for two correlated ROC curves",
         "ja": "相関のある 2 つの ROC 曲線の DeLong 検定",
@@ -6743,8 +6743,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A likelihood-ratio (G) test of independence between categorical variables in a contingency table; Williams' and Yates' corrections are available.",
-      "context": "Contingency-table independence analysis.",
+      "definition": "A likelihood-ratio (G) test of the null hypothesis that two categorical variables are independent in a contingency table; Williams' and Yates' corrections are available.",
+      "context": "Contingency-table independence analysis; the selected correction is part of the method variant.",
       "translations": {
         "en": "Log likelihood ratio (G-test) test of independence without correction",
         "ja": "対数尤度比 (G 検定) の独立性の検定 (補正なし)",
@@ -6836,8 +6836,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "Pearson's chi-squared test of a 2-by-2 contingency table with Yates' continuity correction.",
-      "context": "2-by-2 categorical tables.",
+      "definition": "Pearson's chi-squared test of the null hypothesis of independence in a 2-by-2 contingency table, with Yates' continuity correction.",
+      "context": "2-by-2 categorical tables; the continuity correction modifies the Pearson chi-squared statistic for the discrete table counts.",
       "translations": {
         "en": "Pearson's Chi-squared test with Yates' continuity correction",
         "ja": "Pearson のカイ二乗検定 (Yates の連続性補正)",
