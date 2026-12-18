@@ -126,3 +126,8 @@ Candidate Japanese labels are 「変量効果の分散・相関」 for `varCorr`
 ## Meta-analysis study labels (2026-12-19)
 
 The `studlab` result property is a list of study labels/identifiers, not a count of studies. Its current Japanese label is 「研究」. Consider 「研究ラベル」 or 「研究識別子」 where a more explicit field heading is useful. The glossary now records this separately as `studyLabels`; the current locale value remains unchanged pending review.
+
+
+## Hodges-Lehmann estimate wording (2026-12-19)
+
+The existing Japanese API glossary already uses 「Hodges-Lehmann 推定値」 (with the eponym retained in English). This is the preferred candidate for the `differenceInPseudoMedian` label, because the current 「(疑似)中央値の差」 can imply subtracting two sample medians. The candidate table also records 「差の中央値」 as an explanatory alternative where the independent-sample context is explicit.
