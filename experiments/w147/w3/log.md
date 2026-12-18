@@ -192,3 +192,12 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
   emmeans(fit, ~ B | A, nesting = "B %in% A") gives the cell estimates; emmip with any nesting argument stops, also on
   truly nested data where emmip without the argument detects the nesting itself. D1515 (r-fails, the verdict
   suspected); the KNOWN checks that rStats.js's grid with the nesting has the estimates of the cells (as without it).
+
+## htestA-9: tamhaneT2Test's "not balanced" warning (2026-12-18)
+
+- 14-t2-warning.R (groups of exact sizes and SDs, the size ratio and the standard-error ratio varied apart): no
+  warning with equal sizes (whatever the SDs; 1.35.1's probe) nor with equal standard errors (sizes 6, 6, 24 or 6, 6,
+  9 ... 12); otherwise it depends on the SE ratio, but the threshold moves with the sizes (6, 6, 24: 1.05 no, 1.1 yes;
+  6, 6, 8: 1.155 no; 10, 10, 13: 1.140 no; 10, 10, 14: 1.183 yes; 6, 6, 7 at 1.5 yes). Tried as one rule: the SE
+  ratio alone, the coefficient of variation of the SEs, its product with that of the sizes: none fits all. Left as
+  UNRESOLVED (d), the reason rewritten with these facts; rStats.js gives no such warning.
