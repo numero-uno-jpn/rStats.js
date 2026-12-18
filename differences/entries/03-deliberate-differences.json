@@ -10176,11 +10176,12 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **confint of a glm whose profile reaches the cutoff far from the estimate** (`glmConfint`; 1.47.0): R's profile takes at most `maxsteps` (10) steps of `del` = zmax/5 standard errors from the estimate (?profile.glm), so a limit beyond about 2 zmax standard errors is NA: a cauchit fit of five binomial counts at level 0.99 (its upper limits 18.3, 17.7 and 16.7 standard errors out; R's profile ends at z 1.69 to 1.74) and a logit fit of x1 near 1e−8 and its square (6.6 standard errors; R's profile ends at z 1.55). R's profile with maxsteps = 200 gives rStats.js's limits (z 18.347, 17.720, 16.675 and 6.598). rStats.js's search doubles the distance up to 2^30 standard errors. experiments/w147/w3/33-confint-glm.R (fuzz135-models cases 1868, 1893).",
-        "ja": "- **推定値から遠くで閾値に届くプロファイルでの glm の confint** (`glmConfint`; 1.47.0): R のプロファイルは推定値から最大 `maxsteps` (10) 歩、1 歩 `del` = zmax/5 標準誤差しか進まない (?profile.glm) ため、約 2 zmax 標準誤差より遠い限界は NA になります。水準 0.99 での 5 つの二項の度数の cauchit の当てはめ (上限は 18.3・17.7・16.7 標準誤差先。R のプロファイルは z 1.69〜1.74 で終わる) と、1e−8 付近の x1 とその 2 乗のロジットの当てはめ (6.6 標準誤差。R のプロファイルは z 1.55 で終わる) がその例です。maxsteps = 200 の R のプロファイルは rStats.js の限界を返します (z 18.347・17.720・16.675 と 6.598)。rStats.js の探索は距離を 2^30 標準誤差まで倍にしていきます。experiments/w147/w3/33-confint-glm.R (fuzz135-models の case 1868・1893)。"
+        "en": "- **confint of a glm or polr whose profile reaches the cutoff far from the estimate** (`glmConfint`, `polrConfint`; 1.47.0): R's profile takes at most `maxsteps` (10) steps of `del` = zmax/5 standard errors from the estimate (?profile.glm), so a limit beyond about 2 zmax standard errors is NA: a cauchit fit of five binomial counts at level 0.99 (its upper limits 18.3, 17.7 and 16.7 standard errors out; R's profile ends at z 1.69 to 1.74) and a logit fit of x1 near 1e−8 and its square (6.6 standard errors; R's profile ends at z 1.55). R's profile with maxsteps = 200 gives rStats.js's limits (z 18.347, 17.720, 16.675 and 6.598). rStats.js's search doubles the distance up to 2^30 standard errors. experiments/w147/w3/33-confint-glm.R (fuzz135-models cases 1868, 1893). The same holds for `polrConfint` (MASS's profile of polr, the same defaults): an outlier of x1 near 248 makes x1's profile so flat that 10 steps reach only z −0.95 and −1.13 where the cutoffs are −1.645 and −1.96, and R's lower limit is NA; with maxsteps = 200 R's profile crosses the cutoff at rStats.js's limits (−0.4366, −0.3989: 11 and 12 standard errors out; experiments/w147/w3/35-polr-profile.R, fuzz1351-regression-ordinal cases 1501, 1607).",
+        "ja": "- **推定値から遠くで閾値に届くプロファイルでの glm と polr の confint** (`glmConfint`・`polrConfint`; 1.47.0): R のプロファイルは推定値から最大 `maxsteps` (10) 歩、1 歩 `del` = zmax/5 標準誤差しか進まない (?profile.glm) ため、約 2 zmax 標準誤差より遠い限界は NA になります。水準 0.99 での 5 つの二項の度数の cauchit の当てはめ (上限は 18.3・17.7・16.7 標準誤差先。R のプロファイルは z 1.69〜1.74 で終わる) と、1e−8 付近の x1 とその 2 乗のロジットの当てはめ (6.6 標準誤差。R のプロファイルは z 1.55 で終わる) がその例です。maxsteps = 200 の R のプロファイルは rStats.js の限界を返します (z 18.347・17.720・16.675 と 6.598)。rStats.js の探索は距離を 2^30 標準誤差まで倍にしていきます。experiments/w147/w3/33-confint-glm.R (fuzz135-models の case 1868・1893)。 `polrConfint` (polr の MASS のプロファイル、同じ既定値) も同じです。x1 の 248 付近の外れ値で x1 のプロファイルが平らになり、10 歩では閾値 −1.645 と −1.96 に対して z −0.95 と −1.13 までしか届かず、R の下限は NA になります。maxsteps = 200 では R のプロファイルは rStats.js の限界で閾値を横切ります (−0.4366、−0.3989: 11 と 12 標準誤差先。experiments/w147/w3/35-polr-profile.R、fuzz1351-regression-ordinal の case 1501・1607)。"
       },
       "functions": [
-        "glmConfint"
+        "glmConfint",
+        "polrConfint"
       ],
       "rFunctions": [],
       "links": {
@@ -10196,7 +10197,9 @@
       "reports": [],
       "evidence": [
         "experiments/w147/w3/33-confint-glm.txt",
-        "test/fuzz135-models.test.ts"
+        "test/fuzz135-models.test.ts",
+        "experiments/w147/w3/35-polr-profile.txt",
+        "test/fuzz1351-regression-ordinal.shared.ts"
       ],
       "followUp": [],
       "review": {
@@ -10207,7 +10210,9 @@
       "notes": "",
       "tags": [
         "area:generalized-linear-models",
-        "pkg:base-r",
+        "area:regression",
+        "pkg:MASS",
+        "pkg:ordinal",
         "topic:intervals",
         "topic:large"
       ]

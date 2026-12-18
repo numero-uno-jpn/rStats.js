@@ -521,3 +521,13 @@ From da53e8f5b.
   that sensitivity.
 - Tests: unresolved147 (146's stress and trace; 109's stop); isoMDS.test (the three fixtures in full); the 8 isoMDS
   and the optim test files pass.
+
+## reg-5: confint of polr where R's lower limit is NA
+
+- With the KNOWN off: 1501 (level 0.9) and 1607 (0.95), x1 with an outlier near 248 (c49-polr.mts): rStats.js's
+  lower limits of x1 -0.4366 and -0.3989, 11 and 12 standard errors out; R's NA, its other limits 1e-4 to 2e-3 of the
+  width off (its spline).
+- 35-polr-profile.R: MASS's default profile of x1 reaches z -0.95 and -1.13 below the estimate in its 10 steps (the
+  profile very flat there); with maxsteps 200 it crosses -1.645 between -0.4290 and -0.4457 and -1.96 between -0.3952
+  and -0.4100: rStats.js's limits. As models-1: D1534 extended to polrConfint (r-fails); the KNOWN checks each NA
+  limit against 2 zmax standard errors.

@@ -91,7 +91,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
 | Generalized linear models (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 5 | 2 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
-| Regression (`regression`) | 137 | 14 | 29 | 4 | 77 | 6 | 1 | 6 |
+| Regression (`regression`) | 138 | 14 | 30 | 4 | 77 | 6 | 1 | 6 |
 | Mixed models (`mixed-models`) | 77 | 7 | 19 | 5 | 43 |  | 2 | 1 |
 | Survival analysis (`survival-analysis`) | 119 | 5 | 28 | 9 | 69 | 1 | 5 | 2 |
 | Meta-analysis (`meta-analysis`) | 79 | 14 | 14 | 5 | 35 | 5 | 3 | 3 |
@@ -112,10 +112,10 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 459 | 59 | 113 | 40 | 220 | 13 | 6 | 8 |
+| `base-r` | 458 | 59 | 112 | 40 | 220 | 13 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
-| `MASS` | 31 | 4 | 9 | 5 | 10 | 1 | 1 | 1 |
+| `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
 | `emmeans` | 28 | 7 | 8 |  | 11 |  | 2 |  |
 | `survival` | 27 | 1 | 9 | 4 | 9 |  | 3 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
@@ -142,11 +142,11 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
+| `ordinal` | 9 | 1 | 3 | 1 | 4 |  |  |  |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
 | `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
 | `netmeta` | 8 |  | 1 |  | 7 |  |  |  |
-| `ordinal` | 8 | 1 | 2 | 1 | 4 |  |  |  |
 | `splines` | 8 |  | 1 | 2 | 5 |  |  |  |
 | `classInt` | 7 | 2 | 2 | 2 |  | 1 |  |  |
 | `clinfun` | 7 | 4 | 1 | 1 | 1 |  |  |  |
