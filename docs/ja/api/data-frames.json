@@ -292,17 +292,17 @@
   "aggregate(0)#@param data": {
     "hash": "650f931cef42",
     "en": "Data frame containing the variables named in `formula`.",
-    "ja": ""
+    "ja": "`formula` で指定した変数を含むデータフレームです。"
   },
   "aggregate(0)#@param formula": {
     "hash": "14bf33250de5",
     "en": "Formula specifying the response columns and grouping variables.",
-    "ja": ""
+    "ja": "応答列とグループ化変数を指定する式です。"
   },
   "aggregate(0)#@param fun": {
     "hash": "5c9319a79437",
     "en": "Function applied to each grouped set of numeric values.",
-    "ja": ""
+    "ja": "グループごとの数値に適用する関数です。"
   },
   "aggregate(0)#@param options": {
     "hash": "abd982d18422",
@@ -322,12 +322,12 @@
   "aggregate(1)#@param by": {
     "hash": "6a321e519378",
     "en": "Named grouping-label arrays, one per grouping variable.",
-    "ja": ""
+    "ja": "グループ化変数ごとの、名前付きグループラベル配列です。"
   },
   "aggregate(1)#@param fun": {
     "hash": "5c9319a79437",
     "en": "Function applied to each grouped set of numeric values.",
-    "ja": ""
+    "ja": "グループごとの数値に適用する関数です。"
   },
   "aggregate(1)#@param options": {
     "hash": "abd982d18422",
@@ -337,7 +337,7 @@
   "aggregate(1)#@param x": {
     "hash": "7512cfbfb4a0",
     "en": "Data frame whose columns are summarized by groups.",
-    "ja": ""
+    "ja": "列をグループごとに要約するデータフレームです。"
   },
   "aggregate(1)#summary": {
     "hash": "b827026f3cec",
@@ -442,7 +442,7 @@
   "naOmit(2)#@param x": {
     "hash": "2f1405c4f465",
     "en": "Data frame whose incomplete rows are omitted.",
-    "ja": ""
+    "ja": "不完全な行を除外するデータフレームです。"
   },
   "naOmit(2)#summary": {
     "hash": "8b1a2ccf8670",
@@ -497,17 +497,17 @@
   "split(0)#@param f": {
     "hash": "11c3bf54833d",
     "en": "Group labels for each value or row, or one label array per grouping factor.",
-    "ja": ""
+    "ja": "各値または行のグループラベル、またはグループ化因子ごとのラベル配列です。"
   },
   "split(0)#@param options": {
     "hash": "62c027f6d8d3",
     "en": "Whether to drop empty groups and the separator used to join factor labels.",
-    "ja": ""
+    "ja": "空のグループを除外するかどうかと、因子ラベルを連結する区切り文字を指定します。"
   },
   "split(0)#@param x": {
     "hash": "90a54c2750d7",
     "en": "Values or data-frame rows to divide into groups.",
-    "ja": ""
+    "ja": "グループに分ける値またはデータフレームの行です。"
   },
   "split(0)#summary": {
     "hash": "5fa20bfa060b",
@@ -522,17 +522,17 @@
   "split(1)#@param f": {
     "hash": "11c3bf54833d",
     "en": "Group labels for each value or row, or one label array per grouping factor.",
-    "ja": ""
+    "ja": "各値または行のグループラベル、またはグループ化因子ごとのラベル配列です。"
   },
   "split(1)#@param options": {
     "hash": "62c027f6d8d3",
     "en": "Whether to drop empty groups and the separator used to join factor labels.",
-    "ja": ""
+    "ja": "空のグループを除外するかどうかと、因子ラベルを連結する区切り文字を指定します。"
   },
   "split(1)#@param x": {
     "hash": "90a54c2750d7",
     "en": "Values or data-frame rows to divide into groups.",
-    "ja": ""
+    "ja": "グループに分ける値またはデータフレームの行です。"
   },
   "split(1)#summary": {
     "hash": "5fa20bfa060b",
@@ -547,17 +547,17 @@
   "split(2)#@param f": {
     "hash": "11c3bf54833d",
     "en": "Group labels for each value or row, or one label array per grouping factor.",
-    "ja": ""
+    "ja": "各値または行のグループラベル、またはグループ化因子ごとのラベル配列です。"
   },
   "split(2)#@param options": {
     "hash": "62c027f6d8d3",
     "en": "Whether to drop empty groups and the separator used to join factor labels.",
-    "ja": ""
+    "ja": "空のグループを除外するかどうかと、因子ラベルを連結する区切り文字を指定します。"
   },
   "split(2)#@param x": {
     "hash": "90a54c2750d7",
     "en": "Values or data-frame rows to divide into groups.",
-    "ja": ""
+    "ja": "グループに分ける値またはデータフレームの行です。"
   },
   "split(2)#summary": {
     "hash": "5fa20bfa060b",
@@ -597,12 +597,12 @@
   "tapply#@param fun": {
     "hash": "8ab1cd4578bb",
     "en": "Function applied to the values in each non-empty group.",
-    "ja": ""
+    "ja": "空でない各グループの値に適用する関数です。"
   },
   "tapply#@param index": {
     "hash": "8d61a2ab7423",
     "en": "Group labels for each value of `x`, or one label array per grouping factor.",
-    "ja": ""
+    "ja": "`x` の各値のグループラベル、またはグループ化因子ごとのラベル配列です。"
   },
   "tapply#@param options": {
     "hash": "1fe1a8b3dd93",
@@ -612,7 +612,7 @@
   "tapply#@param x": {
     "hash": "74eecbac6a4f",
     "en": "Values to divide into groups and summarize.",
-    "ja": ""
+    "ja": "グループに分けて要約する値です。"
   },
   "tapply#summary": {
     "hash": "44bacecbeba9",
