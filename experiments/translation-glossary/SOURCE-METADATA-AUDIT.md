@@ -14,7 +14,7 @@ The current 234 primary entries fall into three source patterns:
 | English identity-fallback label | 19 | `FormatLocale.labels (English identity fallback)` | `translationKey` is the property key and `displayText` is that same key |
 | FormatLocale term | 166 | `FormatLocale.terms` | `translationKey` is the exact English term key and `displayText` is the key itself |
 
-All 233 primary entries now include:
+All 234 primary entries now include:
 - `source.path = "src/format/locale.ts"`;
 - a non-empty source key and English display text;
 - a locale-specific `translationPaths` entry for each of ja, fr, de, es, zhHans, ko, and ptBR;
