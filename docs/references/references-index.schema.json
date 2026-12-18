@@ -11,12 +11,13 @@
   ],
   "properties": {
     "schemaVersion": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "source": {
       "type": "object",
       "required": [
         "path",
+        "apiMap",
         "description"
       ],
       "properties": {
@@ -24,6 +25,9 @@
           "type": "string"
         },
         "description": {
+          "type": "string"
+        },
+        "apiMap": {
           "type": "string"
         }
       },
@@ -63,10 +67,14 @@
         "type": "object",
         "required": [
           "id",
+          "citationKey",
           "type",
           "title",
           "authors",
-          "year"
+          "year",
+          "apiFunctions",
+          "apiAreas",
+          "sourceFiles"
         ],
         "properties": {
           "id": {
@@ -184,6 +192,33 @@
           },
           "version": {
             "type": "string"
+          },
+          "citationKey": {
+            "type": "string"
+          },
+          "noteJa": {
+            "type": "string"
+          },
+          "apiFunctions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "apiAreas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "sourceFiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
           }
         },
         "additionalProperties": false
