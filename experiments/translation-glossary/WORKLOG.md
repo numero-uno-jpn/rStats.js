@@ -1633,3 +1633,10 @@ Inspected `src/meta/metagen.ts` and `src/models/metaAnalysis.ts` and added six p
 - `vi`: within-study sampling variances paired with yi and used for inverse-variance weighting.
 
 Added exact source keys, all seven locale values and source paths, detailed definitions/contexts, and an explicit locale-review candidate for the broad “effect sizes” wording of yi. Updated all current dataset counts and the label/coverage inventories. No runtime code, locale dictionaries, API translation JSON, generated files, or tests changed.
+
+
+## 2026-12-19 — Added the related H and H² heterogeneity measures
+
+Inspected the `H` result in `src/meta/metagen.ts` and the `H2` result in `src/models/metaAnalysis.ts`. `metagen()` reports H = max(1, sqrt(Q / (k − 1))) and returns NaN with one study. `rma()` reports H² as QE/df for equal-effects/fixed-effects fits or (tau² + ṽ)/ṽ for random-effects fits, with its own zero-df convention. Added separate glossary concepts, exact symbols, locale source paths, definitions, and contexts. No locale dictionaries or runtime source changed.
+
+A direct locale-source check of the six previously added meta-analysis labels (I2, tau2, QE, QM, yi, vi) found all 42 non-English values matched their exact source entries. The H and H2 symbols were also confirmed in all seven locale dictionaries.
