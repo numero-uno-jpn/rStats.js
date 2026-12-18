@@ -1,0 +1,10 @@
+[
+ {
+  "test": "test/formatB2146-stage4.test.ts > format 1.46.0 b2, stage 4 translates meta, subgroup, influence, and trim-fill output in every non-English locale",
+  "message": "AssertionError: expected '研究数:k = 5\\n异质性\\n         估计值      置信区…' to contain '各研究的估计值：'"
+ },
+ {
+  "test": "test/formatLocales.test.ts > locale zh-Hans a test and a model in its words",
+  "message": "Error: Snapshot `locale zh-Hans > a test and a model in its words 1` mismatched"
+ }
+]
