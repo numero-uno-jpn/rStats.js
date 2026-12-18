@@ -8,9 +8,9 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 699,
-    "needsMethodReview": 116,
-    "notStatisticalMethod": 108
+    "linked": 709,
+    "needsMethodReview": 105,
+    "notStatisticalMethod": 109
   },
   "entries": [
     {
@@ -1676,9 +1676,22 @@
       "area": "causal",
       "spec": "functions/causal/bal-tab.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "austin2009",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "continuous-covariate standardised mean differences, variance-ratio balance diagnostics and effective-sample-size comparisons"
+        },
+        {
+          "id": "yang_dalton2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "categorical covariates with binary: \"std\"; multi-level standardised difference uses the multinomial covariance matrix"
+        }
+      ],
+      "evidence": [
+        "src/causal/balance.ts"
+      ]
     },
     {
       "id": "rstats.causal.johnson-neyman",
@@ -1686,9 +1699,17 @@
       "area": "causal",
       "spec": "functions/causal/johnson-neyman.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bauer_curran2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Johnson–Neyman bounds for the predictor's conditional slope in fixed-effect interaction models"
+        }
+      ],
+      "evidence": [
+        "src/causal/moderation.ts"
+      ]
     },
     {
       "id": "rstats.causal.match-weights",
@@ -1696,9 +1717,12 @@
       "area": "causal",
       "spec": "functions/causal/match-weights.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
+      "referenceStatus": "not-statistical-method",
       "references": [],
-      "evidence": []
+      "evidence": [
+        "src/causal/balance.ts"
+      ],
+      "reviewNote": "Extracts the unit-level weights already encoded by matched pairs; it is a result-conversion helper, not an independent matching estimator or inferential procedure."
     },
     {
       "id": "rstats.causal.match",
@@ -1706,9 +1730,17 @@
       "area": "causal",
       "spec": "functions/causal/match.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sekhon2011",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Matching::Match nearest-neighbour matching interface and package procedure; rStats.js uses the documented no-replacement, ties=FALSE configuration"
+        }
+      ],
+      "evidence": [
+        "src/causal/match.ts"
+      ]
     },
     {
       "id": "rstats.causal.mediate",
@@ -1734,9 +1766,17 @@
       "area": "causal",
       "spec": "functions/causal/mediation-monte-carlo.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mackinnon_lockwood_williams2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Monte Carlo coefficient draws for the indirect product a*b; the implementation's type-7 quantile endpoint convention is separate"
+        }
+      ],
+      "evidence": [
+        "src/causal/mediationProcedures.ts"
+      ]
     },
     {
       "id": "rstats.causal.moderated-mediation",
@@ -1744,9 +1784,17 @@
       "area": "causal",
       "spec": "functions/causal/moderated-mediation.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hayes2015",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "index of moderated mediation as the change in the indirect effect across moderator values; method=mediate delegates to mediate separately"
+        }
+      ],
+      "evidence": [
+        "src/causal/mediationProcedures.ts"
+      ]
     },
     {
       "id": "rstats.causal.sim-slopes",
@@ -1754,9 +1802,17 @@
       "area": "causal",
       "spec": "functions/causal/sim-slopes.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bauer_curran2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "simple-slope estimates and Johnson–Neyman probing of a predictor-by-moderator interaction"
+        }
+      ],
+      "evidence": [
+        "src/causal/moderation.ts"
+      ]
     },
     {
       "id": "rstats.causal.sobel-test",
@@ -1764,9 +1820,17 @@
       "area": "causal",
       "spec": "functions/causal/sobel-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "sobel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "delta-method standard error and normal approximation for the indirect effect a*b under the independent-model coefficient setup"
+        }
+      ],
+      "evidence": [
+        "src/causal/mediationProcedures.ts"
+      ]
     },
     {
       "id": "rstats.causal.table-one-smd",
@@ -1774,9 +1838,22 @@
       "area": "causal",
       "spec": "functions/causal/table-one-smd.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "austin2009",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "continuous-variable standardised differences for baseline balance diagnostics"
+        },
+        {
+          "id": "yang_dalton2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "categorical-variable standardised differences, including the multi-level covariance-matrix form"
+        }
+      ],
+      "evidence": [
+        "src/causal/balance.ts"
+      ]
     },
     {
       "id": "rstats.causal.trim-weights",
@@ -1784,9 +1861,17 @@
       "area": "causal",
       "spec": "functions/causal/trim-weights.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cole_hernan2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "truncation of extreme inverse-probability weights as an informal bias–precision trade-off; does not specify the implementation's type-3 quantile rule"
+        }
+      ],
+      "evidence": [
+        "src/causal/weightit.ts"
+      ]
     },
     {
       "id": "rstats.causal.weight-summary",
@@ -1794,9 +1879,17 @@
       "area": "causal",
       "spec": "functions/causal/weight-summary.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kish1965_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kish effective sample size (sum of weights squared divided by sum of squared weights) only; other descriptive summaries are not attributed to this book"
+        }
+      ],
+      "evidence": [
+        "src/causal/weightit.ts"
+      ]
     },
     {
       "id": "rstats.causal.weightit",
