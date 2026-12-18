@@ -463,3 +463,10 @@ A paired-categorical test review compared `mcnemarTest()` in `src/htest/mcnemarT
 - **Stuart–Maxwell:** tests marginal homogeneity, equality of row and column marginal distributions, using d′ S⁻¹ d with d the vector of row-minus-column marginal differences and S their covariance matrix. Categories with no off-diagonal counts in either their row or column are removed; df = K − 1 for the K categories remaining. For 2 × 2 it reduces to the uncorrected McNemar statistic.
 
 For more than two categories, marginal homogeneity is weaker than full symmetry. The glossary now explicitly distinguishes the null hypotheses and degrees of freedom and notes that Stuart–Maxwell is asymptotic in this implementation.
+
+
+## Cochran's Q: binary Friedman test in a complete-block design
+
+A source review of `src/htest/rankTests.ts` confirmed that `cochranQTest()` validates a binary 0/1 matrix and delegates to `friedmanTest()`. Rows are blocks/subjects and columns are treatments/conditions; the null is equal marginal success probabilities across conditions. Incomplete rows are dropped. The statistic is the tie-corrected Friedman rank statistic with k − 1 degrees of freedom and an asymptotic chi-squared p-value. There is no exact binomial option.
+
+The glossary now makes the binary response, paired complete-block design, null hypothesis, missing-row behavior, and asymptotic reference explicit.
