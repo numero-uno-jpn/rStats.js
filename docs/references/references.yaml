@@ -3654,3 +3654,87 @@ references:
     isbn: "0-412-30040-0"
     note_ja: |
       <p>粗さペナルティによる非パラメトリック回帰と平滑化スプラインを扱う教科書。src/smoothing/smoothSpline.ts の三次スプライン基底・曲率ペナルティの理論的根拠。</p>
+
+  jackson2013:
+    type: article
+    authors: [Jackson D]
+    year: 2013
+    title: "Confidence Intervals for the Between-Study Variance in Random Effects Meta-Analysis Using Generalised Cochran Heterogeneity Statistics"
+    journal: "Research Synthesis Methods"
+    volume: 4
+    issue: 3
+    pages: "220-229"
+    doi: "10.1002/jrsm.1081"
+    pmid: 26053842
+    links:
+      DOI: "https://doi.org/10.1002/jrsm.1081"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26053842/"
+    note_ja: |
+      <p>一般化 Cochran Q 統計量を反転してランダム効果メタ解析の τ² の信頼区間を求める方法。src/meta/metagen.ts の generalized Q interval の根拠。</p>
+
+  ruecker2012:
+    type: article
+    authors: [Rücker G]
+    year: 2012
+    title: "Network Meta-Analysis, Electrical Networks and Graph Theory"
+    journal: "Research Synthesis Methods"
+    volume: 3
+    issue: 4
+    pages: "312-324"
+    doi: "10.1002/jrsm.1058"
+    pmid: 26053424
+    links:
+      DOI: "https://doi.org/10.1002/jrsm.1058"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26053424/"
+    note_ja: |
+      <p>ネットワークメタ解析をグラフ・電気回路として定式化し、ラプラシアン行列の Moore–Penrose 逆行列で整合的な治療効果を推定する方法。src/meta/netmeta.ts の graph-theoretic frequentist NMA の根拠。</p>
+
+  white_barrett_jackson_higgins2012:
+    type: article
+    authors: [White IR, Barrett JK, Jackson D, Higgins JPT]
+    year: 2012
+    title: "Consistency and Inconsistency in Network Meta-Analysis: Model Estimation Using Multivariate Meta-Regression"
+    journal: "Research Synthesis Methods"
+    volume: 3
+    issue: 2
+    pages: "111-125"
+    doi: "10.1002/jrsm.1045"
+    pmid: 26062085
+    links:
+      DOI: "https://doi.org/10.1002/jrsm.1045"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26062085/"
+    note_ja: |
+      <p>多腕試験を含むネットワークメタ解析で整合性・非整合性モデルを多変量ランダム効果メタ回帰として推定する方法。src/meta/netmeta.ts の multivariate meta-regression による整合性評価の候補出典。ソースコメントの著者表記 (Jackson, White and Riley) とは一致しないため、実装側の参照先との対応は要確認。</p>
+
+  ruecker_schwarzer2015:
+    type: article
+    authors: [Rücker G, Schwarzer G]
+    year: 2015
+    title: "Ranking Treatments in Frequentist Network Meta-Analysis Works without Resampling Methods"
+    journal: "BMC Medical Research Methodology"
+    volume: 15
+    pages: "58"
+    doi: "10.1186/s12874-015-0060-8"
+    pmid: 26227148
+    links:
+      DOI: "https://doi.org/10.1186/s12874-015-0060-8"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/26227148/"
+    note_ja: |
+      <p>頻度論的ネットワークメタ解析の治療順位指標 P-score を導入する論文。src/meta/netmeta.ts の P-score 計算の根拠。</p>
+
+  ruecker_petropoulou_schwarzer2020:
+    type: article
+    authors: [Rücker G, Petropoulou M, Schwarzer G]
+    year: 2020
+    title: "Network Meta-Analysis of Multicomponent Interventions"
+    journal: "Biometrical Journal"
+    volume: 62
+    issue: 3
+    pages: "808-821"
+    doi: "10.1002/bimj.201800167"
+    pmid: 31021449
+    links:
+      DOI: "https://doi.org/10.1002/bimj.201800167"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/31021449/"
+    note_ja: |
+      <p>治療を構成要素の組合せとして扱う component network meta-analysis を説明。src/meta/netmeta.ts の additive component model の根拠。</p>
