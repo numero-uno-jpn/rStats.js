@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 445,
-    "needsMethodReview": 447,
+    "linked": 501,
+    "needsMethodReview": 391,
     "notStatisticalMethod": 31
   },
   "entries": [
@@ -19,9 +19,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/t-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "satterthwaite1946",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/tTest.ts"
+      ]
     },
     {
       "id": "rstats.distribution.dnorm",
@@ -100,9 +118,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/shapiro-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shapiro1965",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Shapiro–Wilk W statistic and Royston p-value approximation"
+        },
+        {
+          "id": "royston1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Shapiro–Wilk W statistic and Royston p-value approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/normalityTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.binom-test",
@@ -110,9 +141,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/binom-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "clopper_pearson1934",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "exact Clopper–Pearson binomial test and confidence interval"
+        }
+      ],
+      "evidence": [
+        "src/htest/binomTest.ts"
+      ]
     },
     {
       "id": "rstats.descriptive.sum",
@@ -1373,9 +1412,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cor-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1895",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pearson product-moment, Spearman rank and Kendall tau correlation tests"
+        },
+        {
+          "id": "spearman1904",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pearson product-moment, Spearman rank and Kendall tau correlation tests"
+        },
+        {
+          "id": "kendall1938",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pearson product-moment, Spearman rank and Kendall tau correlation tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/correlationTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.fisher-test",
@@ -1383,9 +1440,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/fisher-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fisher1922",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher exact conditional inference and interpretation of contingency-table probabilities"
+        },
+        {
+          "id": "fisher1935",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher exact conditional inference and interpretation of contingency-table probabilities"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.chisq-test",
@@ -1393,9 +1463,32 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/chisq-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1900",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pearson chi-square test for contingency tables and goodness of fit"
+        },
+        {
+          "id": "fisher1922",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher exact conditional inference and interpretation of contingency-table probabilities"
+        },
+        {
+          "id": "fisher1935",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fisher exact conditional inference and interpretation of contingency-table probabilities"
+        },
+        {
+          "id": "yates1934",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Yates continuity correction for sparse 2×2 tables"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ks-test",
@@ -1403,9 +1496,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ks-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schroer_trenkler1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "exact two-sample Smirnov and one-sample Kolmogorov distribution calculations"
+        },
+        {
+          "id": "marsaglia_tsang_wang2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "exact two-sample Smirnov and one-sample Kolmogorov distribution calculations"
+        }
+      ],
+      "evidence": [
+        "src/htest/normalityTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.wilcox-test",
@@ -1413,9 +1519,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/wilcox-test.json",
       "status": "draft",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wilcoxon1945",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilcoxon signed-rank / Mann–Whitney rank-sum tests and zero/tie handling"
+        },
+        {
+          "id": "mann1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilcoxon signed-rank / Mann–Whitney rank-sum tests and zero/tie handling"
+        },
+        {
+          "id": "pratt1959",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilcoxon signed-rank / Mann–Whitney rank-sum tests and zero/tie handling"
+        }
+      ],
+      "evidence": [
+        "src/htest/wilcoxTest.ts"
+      ]
     },
     {
       "id": "rstats.causal.bal-tab",
@@ -4024,9 +4148,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ad-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "anderson_darling1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Anderson–Darling goodness-of-fit statistic"
+        }
+      ],
+      "evidence": [
+        "src/htest/normalityTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.add1",
@@ -4064,9 +4196,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ansari-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "ansari_bradley1960",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Ansari–Bradley rank-sum test for scale"
+        }
+      ],
+      "evidence": [
+        "src/htest/rankTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.aov-ez",
@@ -4114,9 +4254,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/bartlett-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bartlett1937",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Bartlett homogeneity-of-variance likelihood-ratio test"
+        }
+      ],
+      "evidence": [
+        "src/htest/varTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.baujat",
@@ -4134,9 +4282,23 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/binom-ci.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "clopper_pearson1934",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "exact Clopper–Pearson binomial test and confidence interval"
+        },
+        {
+          "id": "wilson1927",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilson score interval and score test for a single binomial proportion"
+        }
+      ],
+      "evidence": [
+        "src/htest/binomTest.ts",
+        "src/htest/propTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.binom-diff-ci",
@@ -4144,9 +4306,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/binom-diff-ci.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "newcombe1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "independent-proportion difference interval and related score-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/propTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.binom-diff-equivalence-test",
@@ -4154,9 +4324,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/binom-diff-equivalence-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "newcombe1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "equivalence testing for differences in independent proportions"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "equivalence testing for differences in independent proportions"
+        }
+      ],
+      "evidence": [
+        "src/htest/equivalence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.binom-ratio-ci",
@@ -4164,9 +4347,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/binom-ratio-ci.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "newcombe1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "independent-proportion difference interval and related score-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/propTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.bland-altman-regression",
@@ -4214,9 +4405,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/boschloo-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "boschloo1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Boschloo unconditional exact 2×2 test"
+        }
+      ],
+      "evidence": [
+        "src/htest/twoByTwo.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.brunner-munzel-test",
@@ -4264,9 +4463,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cochran-q-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cochran1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran Q test for matched binary outcomes across multiple treatments"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.coefci",
@@ -4553,9 +4760,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cvm-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "cramer_von_mises1928",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cramér–von Mises empirical distribution distance"
+        }
+      ],
+      "evidence": [
+        "src/htest/normalityTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.decomp-design",
@@ -4836,9 +5051,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/fligner-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "fligner_killeen1976",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Fligner–Killeen distribution-free scale test"
+        }
+      ],
+      "evidence": [
+        "src/htest/varTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.frd-all-pairs-conover-test",
@@ -4846,9 +5069,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/frd-all-pairs-conover-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "conover1999_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Conover rank-based pairwise post-hoc comparisons"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.frd-all-pairs-nemenyi-test",
@@ -4856,9 +5087,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/frd-all-pairs-nemenyi-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nemenyi1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nemenyi distribution-free multiple comparisons after rank tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.frd-many-one-nemenyi-test",
@@ -4866,9 +5105,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/frd-many-one-nemenyi-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nemenyi1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nemenyi distribution-free multiple comparisons after rank tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.free1way-confint",
@@ -4906,9 +5153,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/friedman-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "friedman1937",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Friedman randomized-block rank test"
+        }
+      ],
+      "evidence": [
+        "src/htest/rankTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.g-test",
@@ -4916,9 +5171,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/g-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wilks1938",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "likelihood-ratio G statistic and asymptotic chi-square distribution"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.games-howell-test",
@@ -5136,9 +5399,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/goodman-kruskal-gamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "goodman1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Goodman–Kruskal gamma association measure"
+        }
+      ],
+      "evidence": [
+        "src/htest/correlationTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.grubbs-test",
@@ -5146,9 +5417,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/grubbs-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "grubbs1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "single and generalized ESD multiple-outlier tests"
+        },
+        {
+          "id": "rosner1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "single and generalized ESD multiple-outlier tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/outlierTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.gsdesign-binomial",
@@ -5239,9 +5523,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/jonckheere-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "jonckheere1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Jonckheere–Terpstra ordered k-sample rank test"
+        }
+      ],
+      "evidence": [
+        "src/htest/trendTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kappa2",
@@ -5269,9 +5561,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kendall-w.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kendall1939",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kendall coefficient of concordance W for multiple rankings"
+        }
+      ],
+      "evidence": [
+        "src/htest/correlationTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kruskal-test",
@@ -5279,9 +5579,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kruskal-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "kruskal1952",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Kruskal–Wallis one-way rank analysis of variance"
+        }
+      ],
+      "evidence": [
+        "src/htest/rankTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kw-all-pairs-conover-test",
@@ -5289,9 +5597,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kw-all-pairs-conover-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "conover1999_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Conover rank-based pairwise post-hoc comparisons"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kw-all-pairs-dunn-test",
@@ -5317,9 +5633,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kw-all-pairs-nemenyi-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "nemenyi1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Nemenyi distribution-free multiple comparisons after rank tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kw-many-one-conover-test",
@@ -5327,9 +5651,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/kw-many-one-conover-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "conover1999_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Conover rank-based pairwise post-hoc comparisons"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.kw-many-one-dunn-test",
@@ -5365,9 +5697,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/levene-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "levene1960",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Levene and Brown–Forsythe robust homogeneity-of-variance tests"
+        },
+        {
+          "id": "brown_forsythe1974",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Levene and Brown–Forsythe robust homogeneity-of-variance tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/varTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lillie-test",
@@ -5375,9 +5720,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lillie-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lilliefors1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Lilliefors corrected Kolmogorov–Smirnov normality test"
+        }
+      ],
+      "evidence": [
+        "src/htest/normalityTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.lm-cooks-distance",
@@ -5578,9 +5931,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/mcnemar-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mcnemar1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "McNemar matched-pair test for correlated proportions"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.mcreg",
@@ -6036,9 +6397,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/mood-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mood1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Mood median/scale rank test"
+        }
+      ],
+      "evidence": [
+        "src/htest/rankTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.multiclass-roc",
@@ -6243,9 +6612,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/page-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "page1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Page ordered-alternative linear-rank test"
+        }
+      ],
+      "evidence": [
+        "src/htest/trendTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pairwise-prop-test",
@@ -6263,9 +6640,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pairwise-t-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "satterthwaite1946",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/tTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pairwise-wilcox-test",
@@ -6303,9 +6698,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pearson-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "pearson1900",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Pearson chi-square test for contingency tables and goodness of fit"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pgrubbs",
@@ -6313,9 +6716,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/pgrubbs.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "grubbs1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "single and generalized ESD multiple-outlier tests"
+        },
+        {
+          "id": "rosner1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "single and generalized ESD multiple-outlier tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/outlierTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ph2simon",
@@ -6559,9 +6975,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/prop-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wilson1927",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Wilson score interval and score test for a single binomial proportion"
+        },
+        {
+          "id": "newcombe1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "independent-proportion difference interval and related score-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/propTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.prop-trend-test",
@@ -6569,9 +6998,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/prop-trend-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "armitage1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cochran–Armitage linear trend in proportions"
+        }
+      ],
+      "evidence": [
+        "src/htest/trendTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.pwr-anova-test",
@@ -6679,9 +7116,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/qgrubbs.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "grubbs1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "single and generalized ESD multiple-outlier tests"
+        },
+        {
+          "id": "rosner1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "single and generalized ESD multiple-outlier tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/outlierTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.quade-test",
@@ -6689,9 +7139,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/quade-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "quade1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Quade weighted-rank complete-block test"
+        }
+      ],
+      "evidence": [
+        "src/htest/rankTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ranktest",
@@ -7044,9 +7502,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/scheffe-post-hoc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Scheffé simultaneous inference for all ANOVA contrasts"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.scheffe-test",
@@ -7054,9 +7520,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/scheffe-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "scheffe1953",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Scheffé simultaneous inference for all ANOVA contrasts"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.se-sp-ppvnpv",
@@ -7094,9 +7568,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/shirley-williams-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "shirley1977",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "nonparametric Williams-type dose-response comparisons"
+        },
+        {
+          "id": "williams1971",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "nonparametric Williams-type dose-response comparisons"
+        }
+      ],
+      "evidence": [
+        "src/htest/trendTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.smooth-roc",
@@ -7375,9 +7862,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/t-tost.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/equivalence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.tamhane-t2-test",
@@ -7385,9 +7890,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/tamhane-t2-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "tamhane1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tamhane T2 pairwise comparison under unequal variances"
+        }
+      ],
+      "evidence": [
+        "src/htest/multipleComparisons.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.time-roc-auc-curve",
@@ -7475,9 +7988,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/tost.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/equivalence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.trimfill",
@@ -7519,6 +8050,11 @@
           "id": "tukey1949",
           "role": "algorithm-or-method-source",
           "appliesTo": "Tukey HSD / Tukey–Kramer studentized-range familywise comparisons"
+        },
+        {
+          "id": "copenhaver_holland1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey studentized-range all-pairs family-wise inference"
         }
       ],
       "evidence": [
@@ -7537,6 +8073,11 @@
           "id": "tukey1949",
           "role": "algorithm-or-method-source",
           "appliesTo": "Tukey HSD / Tukey–Kramer studentized-range familywise comparisons"
+        },
+        {
+          "id": "copenhaver_holland1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Tukey studentized-range all-pairs family-wise inference"
         }
       ],
       "evidence": [
@@ -7549,9 +8090,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-mean-equality.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "satterthwaite1946",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        }
+      ],
+      "evidence": [
+        "src/htest/tTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-mean-equivalence",
@@ -7559,9 +8118,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-mean-equivalence.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/equivalence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-mean-nis",
@@ -7569,9 +8146,27 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-mean-nis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "student1908",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "welch1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/equivalence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-proportion-equality",
@@ -7579,9 +8174,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-proportion-equality.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "newcombe1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "independent-proportion difference interval and related score-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/propTest.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-proportion-equivalence",
@@ -7589,9 +8192,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-proportion-equivalence.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "newcombe1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "equivalence testing for differences in independent proportions"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "equivalence testing for differences in independent proportions"
+        }
+      ],
+      "evidence": [
+        "src/htest/equivalence.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-proportion-nis",
@@ -7699,9 +8315,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/williams-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "williams1971",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Williams many-to-one dose-response comparisons"
+        }
+      ],
+      "evidence": [
+        "src/htest/trendTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.wp-correlation",
