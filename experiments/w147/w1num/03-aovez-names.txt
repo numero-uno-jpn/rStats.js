@@ -1,0 +1,87 @@
+== syntactic 
+Converting to factor: g
+Contrasts set to contr.sum for the following variables: g
+  Effect        F p.value
+1      g     0.00    .978
+2      t 11.37 **    .003
+3    g:t     2.25    .156
+== between named __proto__ 
+Converting to factor: __proto__
+Contrasts set to contr.sum for the following variables: __proto__
+[1] "`__proto__`"   "t"             "`__proto__`:t"
+                    F   Pr(>F)   
+`__proto__`    0.0009 0.977537   
+t             11.3701 0.002903 **
+`__proto__`:t  2.2544 0.156261   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== between only named __proto__ 
+Converting to factor: __proto__
+Contrasts set to contr.sum for the following variables: __proto__
+[1] "`__proto__`"
+                F Pr(>F)
+`__proto__` 9e-04 0.9775
+== between named my grp 
+Converting to factor: my grp
+Contrasts set to contr.sum for the following variables: my grp
+[1] "`my grp`"   "t"          "`my grp`:t"
+                 F   Pr(>F)   
+`my grp`    0.0009 0.977537   
+t          11.3701 0.002903 **
+`my grp`:t  2.2544 0.156261   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== between only named my grp 
+Converting to factor: my grp
+Contrasts set to contr.sum for the following variables: my grp
+[1] "`my grp`"
+             F Pr(>F)
+`my grp` 9e-04 0.9775
+== between named _g 
+Converting to factor: _g
+Contrasts set to contr.sum for the following variables: _g
+[1] "`_g`"   "t"      "`_g`:t"
+             F   Pr(>F)   
+`_g`    0.0009 0.977537   
+t      11.3701 0.002903 **
+`_g`:t  2.2544 0.156261   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== between only named _g 
+Converting to factor: _g
+Contrasts set to contr.sum for the following variables: _g
+[1] "`_g`"
+         F Pr(>F)
+`_g` 9e-04 0.9775
+== between named 1g 
+Converting to factor: 1g
+Contrasts set to contr.sum for the following variables: 1g
+[1] "`1g`"   "t"      "`1g`:t"
+             F   Pr(>F)   
+`1g`    0.0009 0.977537   
+t      11.3701 0.002903 **
+`1g`:t  2.2544 0.156261   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== between only named 1g 
+Converting to factor: 1g
+Contrasts set to contr.sum for the following variables: 1g
+[1] "`1g`"
+         F Pr(>F)
+`1g` 9e-04 0.9775
+== between named g-h 
+Converting to factor: g-h
+Contrasts set to contr.sum for the following variables: g-h
+[1] "`g-h`"   "t"       "`g-h`:t"
+              F   Pr(>F)   
+`g-h`    0.0009 0.977537   
+t       11.3701 0.002903 **
+`g-h`:t  2.2544 0.156261   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== between only named g-h 
+Converting to factor: g-h
+Contrasts set to contr.sum for the following variables: g-h
+[1] "`g-h`"
+          F Pr(>F)
+`g-h` 9e-04 0.9775

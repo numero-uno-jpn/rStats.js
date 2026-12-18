@@ -950,9 +950,9 @@
     "ja": "{@link GlmConfintOptions} を参照してください。係数、信頼水準、尤度比に基づく推論かスコアに基づく推論かを選びます。"
   },
   "glmConfint#summary": {
-    "hash": "d138236a37a4",
-    "en": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, and for a limit that the profile does not reach), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
-    "ja": "一般化線形モデルの係数のプロファイル尤度信頼区間です (縮退した列と、プロファイルが到達しない限界では NaN です)。`glm` の当てはめに対するものです。R の `confint()` と同等です。\nプロファイルの方程式の厳密解を用います (R は、プロファイルの点の格子を通るスプラインで補間しますが、その値は厳密解から最大で約 5e-4 標準誤差ずれます)。"
+    "hash": "2f50ff9f8984",
+    "en": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double\nprecision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
+    "ja": "一般化線形モデルの係数のプロファイル尤度信頼区間です (縮退した列、プロファイルが到達しない限界、および、分散が固定で事前の重みが 1 よりはるかに小さいときのように、当てはめを倍精度で計算できる範囲の外にある限界では NaN です)。`glm` の当てはめに対するものです。R の `confint()` と同等です。\nプロファイルの方程式の厳密解を用います (R は、プロファイルの点の格子を通るスプラインで補間しますが、その値は厳密解から最大で約 5e-4 標準誤差ずれます)。"
   },
   "glmConfint.dataUsage#summary": {
     "hash": "3c90ef77142d",

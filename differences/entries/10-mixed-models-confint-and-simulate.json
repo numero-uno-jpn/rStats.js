@@ -653,8 +653,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **glmer on a few binary or binomial rows in groups of one or two** (`glmer` and its bootstrap refits; 1.35.1; a limitation): rStats.js's minimiser of the deviance does not finish (\"did not converge\"; a bootstrap replicate fails) where lme4 returns a fit, often on separated data.",
-        "ja": "- **1 つまたは 2 つのグループの少数の 2 値または二項の行での glmer** (`glmer` とそのブートストラップの再当てはめ; 1.35.1; 制限事項): rStats.js の逸脱度の最小化は終わりません (\"did not converge\"; ブートストラップの反復が失敗)。lme4 は当てはめを返し、しばしば分離したデータです。"
+        "en": "- **glmer on a few binary or binomial rows in groups of one or two** (`glmer` and its bootstrap refits; 1.35.1): rStats.js's minimiser of the deviance does not finish (\"did not converge\"; a bootstrap replicate fails) where lme4 returns a fit. The failing fits checked (10 of the comparisons' cases, 1.47.0) all have a separated fixed part (a level or a side of x with all successes or all failures; glm warns that the data may be separated), so there is no finite maximum: lme4 returns where its optimiser stopped (coefficients near ±20 with standard errors near 1e3, at times with \"Hessian is numerically singular\"). experiments/w147/w1num/c5-sep.mts.",
+        "ja": "- **1 つか 2 つの行の群からなる少数の 2 値または二項の行の glmer** (`glmer` とそのブートストラップの再当てはめ、1.35.1): lme4 が当てはめを返す所で、rStats.js の逸脱度の最小化は終わりません (\"did not converge\"。ブートストラップの反復は失敗します)。確かめた失敗の当てはめ (照合の 10 件、1.47.0) はすべて固定効果の部分が分離しており (成功だけ、または失敗だけの水準や x の片側。glm はデータが分離している可能性を警告します)、有限の最大点はありません。lme4 は最適化が止まった所を返します (係数は ±20 付近、標準誤差は 1e3 付近。\"Hessian is numerically singular\" が出ることもあります)。experiments/w147/w1num/c5-sep.mts。"
       },
       "functions": [
         "glmer"
@@ -672,7 +672,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-mixed-new.json"
+        "experiments/fuzz1351-mixed-new.json",
+        "experiments/w147/w1num/c5-sep.mts"
       ],
       "followUp": [],
       "review": {
@@ -685,7 +686,9 @@
         "area:mixed-models",
         "pkg:lme4",
         "topic:convergence",
-        "topic:random"
+        "topic:degenerate",
+        "topic:random",
+        "topic:validation"
       ]
     },
     {

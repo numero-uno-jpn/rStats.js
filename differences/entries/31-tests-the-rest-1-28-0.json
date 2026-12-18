@@ -868,8 +868,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Deming regression with a negative error ratio** (`mcreg`, 1.35.1): the ratio has no meaning; mcr and rStats.js both return Deming fits, which differ (rStats.js may make it an error, as D0401).",
-        "ja": "- **誤差比が負の Deming 回帰** (`mcreg`, 1.35.1): 比には意味がありません。mcr と rStats.js はどちらも Deming の当てはめを返しますが、それらは異なります (rStats.js はエラーにすることがあります。D0401 と同じ)。"
+        "en": "- **Deming regression with an error ratio that is not positive** (`mcreg`, 1.35.1; an error since 1.47.0): the ratio of the error variances has no meaning there. mcr stops (\"error.ratio > 0 is not TRUE\") for Deming, WDeming and LinReg and ignores the ratio for the Passing-Bablok methods; rStats.js makes a ratio of 0 or below, or an infinite one, an error with every method (D0401's rule). experiments/w147/w1num/04-error-ratio.R.",
+        "ja": "- **誤差比が正でない Deming 回帰** (`mcreg`、1.35.1。1.47.0 からエラー): 誤差分散の比として意味がありません。mcr は Deming、WDeming、LinReg では止まり (\"error.ratio > 0 is not TRUE\")、Passing-Bablok の方法では比を無視します。rStats.js は 0 以下や無限大の比を、どの方法でもエラーにします (D0401 の規則)。experiments/w147/w1num/04-error-ratio.R。"
       },
       "functions": [
         "mcreg"
@@ -879,7 +879,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "note",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -887,7 +887,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-tests-agree.json"
+        "experiments/fuzz1351-tests-agree.json",
+        "experiments/w147/w1num/04-error-ratio.txt",
+        "test/mcreg.test.ts"
       ],
       "followUp": [],
       "review": {

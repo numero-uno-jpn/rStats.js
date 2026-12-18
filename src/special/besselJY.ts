@@ -407,6 +407,21 @@ const REFLECT_MARGIN = 30;
  * take about v steps)
  */
 function largeOrder(v: number, x: number, needY: boolean): { j: number; y: Pow2 } | undefined {
+  // Below the turning point (x = v sech a, a > 0): Kapteyn's inequality 0 < J_v(x) <= exp(-v (a - tanh a)) (DLMF
+  // 10.14.7 in this form) puts J below half the least subnormal (e^-745.13) once v (a - tanh a) > 746; Debye's
+  // expansion -Y_v(x) ~ exp(v (a - tanh a)) / sqrt(pi v tanh a / 2) (1 + O(1 / (v a^3))) (DLMF 10.19.4) puts Y beyond
+  // the largest double (e^709.78) where the log of its leading term exceeds 711 and v a^3 > 1000 (the correction then
+  // below 1e-3 in the log). The bounds of the series below did not decide there, and the recurrence took v steps:
+  // besselY(0.9e8, 1e8) 2.1 s, besselJ 0.5 s (1.47.0; experiments/w147/w1num/c6-bessel2)
+  if (x < v) {
+    const t = Math.sqrt((1 - x / v) * (1 + x / v)); // tanh a
+    const a = Math.log((1 + t) / (x / v)); // acosh(v / x) = log((1 + tanh a) / sech a)
+    const g = v * (a - t);
+    if (g > 746) {
+      if (!needY) return { j: 0, y: { m: NaN, e2: 0 } };
+      if (g - 0.5 * Math.log((Math.PI * v * t) / 2) > 711 && v * a * a * a > 1000) return { j: 0, y: { m: -1, e2: Infinity } };
+    }
+  }
   const jB = logISeriesBounds(v, x);
   if (certainRange({ lo: -Infinity, hi: jB.lo, size: jB.size }) !== -1) return undefined;
   if (!needY) return { j: 0, y: { m: NaN, e2: 0 } };
@@ -586,8 +601,8 @@ export function besselJ(x: number, nu: number): number {
  * @returns Y_nu(x).
  *
  * For orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by
- * bounds on their log); otherwise the time grows with the order (a recurrence of about `nu` steps): about 2.4 s for
- * `besselY(0.9e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for
+ * bounds on their log: `besselY(0.9e8, 1e8)` is `-Infinity` at once); otherwise the time grows with the order (a
+ * recurrence of about `nu` steps): about 2 s for `besselY(0.9997e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for
  * {@link besselJ}), a RangeError is thrown before the computation, and likewise for a phase correction `nu^2 / (2x)`
  * beyond 2^26 in the asymptotic expansion for large `x`.
  *

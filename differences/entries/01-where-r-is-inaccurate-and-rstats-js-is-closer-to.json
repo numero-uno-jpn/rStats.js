@@ -2072,8 +2072,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14).",
-        "ja": "- **df が大きいときの上側の裾の奥での 2 次元 t 分布** (`pmvt`, 1.35.1): df が 89651、下限が 5.658 と 6.889、rho が 0.5 のとき、mvtnorm は 3.54e-14 (誤差 1e-15) を返しますが、正規分布の確率は 1.9151e-14 で、この df での t 分布の確率はそれより数パーミル大きいだけのはずです (rStats.js は 1.9318e-14)。"
+        "en": "- **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318277558821670e-14, mpmath 1.9318277558821732e-14: experiments/w147/w1num/c5-bvt.txt).",
+        "ja": "- **df が大きいときの上側の裾の奥での 2 次元 t 分布** (`pmvt`, 1.35.1): df が 89651、下限が 5.658 と 6.889、rho が 0.5 のとき、mvtnorm は 3.54e-14 (誤差 1e-15) を返しますが、正規分布の確率は 1.9151e-14 で、この df での t 分布の確率はそれより数パーミル大きいだけのはずです (rStats.js は 1.9318277558821670e-14、mpmath は 1.9318277558821732e-14: experiments/w147/w1num/c5-bvt.txt)。"
       },
       "functions": [
         "pmvt"
@@ -2091,7 +2091,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-distributions-misc.json"
+        "experiments/fuzz1351-distributions-misc.json",
+        "experiments/w147/w1num/c5-bvt.txt"
       ],
       "followUp": [],
       "review": {

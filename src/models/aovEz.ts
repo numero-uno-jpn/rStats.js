@@ -24,6 +24,7 @@ import { lm } from "./lm.js";
 import { mauchlyPValue, sphericityW } from "./mauchly.js";
 import { compareCodePoints, type DataFrame } from "./modelFrame.js";
 import { modelMatrix, type ContrastName } from "./modelMatrix.js";
+import { NAME } from "./formulaExpr.js";
 import type { ScaledTable } from "./scaledTables.js";
 import { reported, unreported } from "../internal/warnings.js";
 import { attachUsage, Usage } from "../internal/dataUsage.js";
@@ -129,6 +130,37 @@ function sortedLevels(values: readonly unknown[]): string[] {
 // not a run of word characters, such as ".grp", is found too)
 const inTerm = (variable: string, term: string): boolean => term.split(":").includes(variable);
 
+/** R's reserved words: not names in a formula (backquoted by R's deparse) */
+const RESERVED = new Set(["if", "else", "repeat", "while", "function", "for", "next", "break", "in", "TRUE", "FALSE", "NULL", "Inf", "NaN", "NA", "NA_integer_", "NA_real_", "NA_character_", "NA_complex_"]);
+
+/** Whether a column name can stand in a formula as it is (a syntactic name that is not a reserved word) */
+const syntactic = (name: string): boolean => NAME.exec(name)?.[0] === name && !RESERVED.has(name);
+
+/**
+ * The names of the factors in the formulas and tables: a syntactic name as it is, any other name (`__proto__`, `my grp`,
+ * `1g`, `g-h`) as an alias `.f1`, `.f2`, ... that is none of the factors' names, and back in the row names in R's
+ * backquotes, as afex's (experiments/w147/w1num/03-aovez-names.txt). Before 1.47.0 such a name was an error of the
+ * formula ("invalid formula: unexpected '_'"), and a between factor named `__proto__` was lost from the between data
+ * (assigned as the prototype of a plain object)
+ */
+function factorAliases(names: readonly string[]): { alias: (name: string) => string; display: (term: string) => string } {
+  const toAlias = new Map<string, string>();
+  const toDisplay = new Map<string, string>();
+  let k = 0;
+  for (const name of names) {
+    if (syntactic(name)) continue;
+    let a: string;
+    do a = `.f${++k}`;
+    while (names.includes(a));
+    toAlias.set(name, a);
+    toDisplay.set(a, "`" + name.replace(/\\/g, "\\\\").replace(/`/g, "\\`") + "`");
+  }
+  return {
+    alias: (name) => toAlias.get(name) ?? name,
+    display: (term) => (toDisplay.size === 0 ? term : term.split(":").map((v) => toDisplay.get(v) ?? v).join(":")),
+  };
+}
+
 /** Row of the anova table before the effect sizes */
 interface Row {
   name: string;
@@ -208,7 +240,9 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
   if (!["GG", "HF", "none"].includes(correction)) throw new RangeError(`invalid 'correction': ${String(correction)}`);
   const es = list(options.es ?? "ges") as AovEzEffectSize[];
   for (const e of es) if (e !== "ges" && e !== "pes") throw new RangeError(`invalid 'es': ${String(e)}`);
-  const observed = list(options.observed);
+  const names = factorAliases([...between, ...within]);
+  // (observed variables named by the factors' names, compared with the row names as they are displayed)
+  const observed = list(options.observed).map((o) => ([...between, ...within].includes(o) ? names.display(names.alias(o)) : o));
   const warnings: string[] = [];
 
   // 1. the columns as factors
@@ -325,10 +359,12 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
     return e.s.map((s, k) => ddDivNum(s, e.n[k]!));
   });
   // the between data, one row per subject
-  const bdata: DataFrame = {};
-  between.forEach((b, k) => (bdata[b] = subjects.map((id) => blabels[k]![firstRow.get(id)!]!)));
-  const sum: Record<string, ContrastName> = Object.fromEntries(between.map((b) => [b, "contr.sum"]));
-  const blevelOpt = Object.fromEntries(between.map((b, k) => [b, blevels[k]!]));
+  // (by the factors' aliases, defined as own properties: Object.fromEntries, not assignment, which a key `__proto__`
+  // would turn into the object's prototype)
+  const balias = between.map(names.alias);
+  const bdata: DataFrame = Object.fromEntries(balias.map((b, k) => [b, subjects.map((id) => blabels[k]![firstRow.get(id)!]!)]));
+  const sum: Record<string, ContrastName> = Object.fromEntries(balias.map((b) => [b, "contr.sum"]));
+  const blevelOpt = Object.fromEntries(balias.map((b, k) => [b, blevels[k]!]));
   const rankDeficient = "Rank deficient model matrix; insufficient data to estimate full model.";
 
   if (nc === 1) return reported("aovEz", attachUsage(betweenOnly(), usage));
@@ -338,9 +374,9 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
   function betweenOnly(): AovEzResult {
     // a response name that is none of the between factors (with factors y and y_, "y_" replaced the factor y_, #295)
     let dvName = "y";
-    while (between.includes(dvName)) dvName += "_";
-    const frame: DataFrame = { ...bdata, [dvName]: Y.map((r) => r[0]![0]) };
-    const fit = unreported(() => lm(`${dvName} ~ ${between.length > 0 ? between.join(" * ") : "1"}`, frame, { contrasts: sum, levels: blevelOpt }));
+    while (balias.includes(dvName)) dvName += "_";
+    const frame: DataFrame = Object.fromEntries([...Object.entries(bdata), [dvName, Y.map((r) => r[0]![0])]]);
+    const fit = unreported(() => lm(`${dvName} ~ ${balias.length > 0 ? balias.join(" * ") : "1"}`, frame, { contrasts: sum, levels: blevelOpt }));
     if (fit.rank < fit.coefNames.length) throw new Error(rankDeficient);
     if (fit.dfResidual <= 0) throw new RangeError(`no residual degrees of freedom: ${Y.length} subject(s) for ${fit.rank} parameter(s)`);
     const tab: AnovaTable = unreported(() => Anova(fit, { type }));
@@ -349,17 +385,18 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
     const rows: Row[] = tab.rowNames.flatMap((name, i) => {
       if (name === "(Intercept)" || name === "Residuals") return [];
       const [ss, df, f, p] = tab.table[i]!;
-      return [{ name, ss: ss!, numDf: df!, errSS: fit.rss, denDf: rdf, f: f!, p: p! }];
+      return [{ name: names.display(name), ss: ss!, numDf: df!, errSS: fit.rss, denDf: rdf, f: f!, p: p! }];
     });
+    const rowNames = tab.rowNames.map(names.display);
     const ssCol = tab.colNames.indexOf("Sum Sq");
     const result: AovEzResult = {
       anova: anovaTable(rows, new Map([[0, fit.rss]]), es, observed, unscale),
-      univariate: { colNames: tab.colNames, rowNames: tab.rowNames, table: tab.table.map((r) => r.map((v, j) => (j === ssCol ? unscale(v) : v))) },
+      univariate: { colNames: tab.colNames, rowNames, table: tab.table.map((r) => r.map((v, j) => (j === ssCol ? unscale(v) : v))) },
       within,
       warnings,
     };
     // (tab has the sums of squares as fitted: scaledTables.ts)
-    result.scaledTable = { colNames: tab.colNames, rowNames: tab.rowNames, table: tab.table };
+    result.scaledTable = { colNames: tab.colNames, rowNames: [...rowNames], table: tab.table };
     return result;
   }
 
@@ -370,14 +407,14 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
     // without between factors (an empty data frame) the model matrix is the column of ones
     const X =
       between.length > 0
-        ? unreported(() => modelMatrix(`~ ${between.join(" * ")}`, bdata, { contrasts: sum, levels: blevelOpt }))
+        ? unreported(() => modelMatrix(`~ ${balias.join(" * ")}`, bdata, { contrasts: sum, levels: blevelOpt }))
         : { colNames: ["(Intercept)"], assign: [0], x: subjects.map(() => [1]), termLabels: [] as string[], factors: [] as number[][] };
     const px = X.colNames.length;
     if (n === 0 || qr(X.x).rank < px) throw new Error(rankDeficient);
     const d = n - px;
     if (d <= 0) throw new RangeError(`no residual degrees of freedom: ${n} subject(s) for ${px} between-subject parameter(s)`);
     const bterms = [0, ...X.termLabels.map((_, j) => j + 1)];
-    const blabs = ["(Intercept)", ...X.termLabels];
+    const blabs = ["(Intercept)", ...X.termLabels.map(names.display)];
     const colsOf = (terms: number[]): number[] => X.assign.flatMap((a, j) => (terms.includes(a) ? [j] : []));
     const varsOf = (t: number): number[] => X.factors.flatMap((codes, v) => (codes[t - 1]! > 0 ? [v] : []));
     const xcol = (j: number): DD[] => X.x.map((r): DD => [r[j]!, 0]);
@@ -392,15 +429,16 @@ export function aovEz(data: DataFrame, options: AovEzOptions): AovEzResult {
       return qtv.map((v) => v.slice(px));
     };
     // the within design over the cells
-    const cdata: DataFrame = Object.fromEntries(within.map((w, k) => [w, cells.map((c) => c[k]!)]));
+    const walias = within.map(names.alias);
+    const cdata: DataFrame = Object.fromEntries(walias.map((w, k) => [w, cells.map((c) => c[k]!)]));
     const W = unreported(() =>
-      modelMatrix(`~ ${within.join(" * ")}`, cdata, {
-        contrasts: Object.fromEntries(within.map((w) => [w, "contr.sum" as ContrastName])),
-        levels: Object.fromEntries(within.map((w, k) => [w, wlevels[k]!])),
+      modelMatrix(`~ ${walias.join(" * ")}`, cdata, {
+        contrasts: Object.fromEntries(walias.map((w) => [w, "contr.sum" as ContrastName])),
+        levels: Object.fromEntries(walias.map((w, k) => [w, wlevels[k]!])),
       }),
     );
     const wterms = [0, ...W.termLabels.map((_, j) => j + 1)];
-    const wlabs = ["(Intercept)", ...W.termLabels];
+    const wlabs = ["(Intercept)", ...W.termLabels.map(names.display)];
     const cross = (C: DD[][]): DDMatrix => {
       // C: one array per column of YP (its coordinates); returns C'C
       return C.map((a) =>

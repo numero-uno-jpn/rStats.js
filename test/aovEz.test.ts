@@ -70,3 +70,33 @@ describe("aovEz", () => {
     expect(cmp.unused(), "known differences that are not needed").toEqual([]);
   });
 });
+
+// 1.47.0 (W1 numerics, experiments/w147/w1num/03-aovez-names): factor columns whose names are not syntactic. afex
+// accepts any name and backquotes it in the row names; a between factor named __proto__ was lost (a plain object's
+// prototype) and the others were errors of the formula ("invalid formula: unexpected '_'").
+describe("aovEz with factor names that are not syntactic", () => {
+  const id: string[] = [], g: string[] = [], t: string[] = [], y: number[] = [];
+  const ys = [5.1, 6.2, 4.8, 7.0, 6.1, 7.4, 5.5, 6.0, 6.9, 7.7, 8.1, 9.0, 4.2, 5.0, 5.9, 6.6, 7.1, 8.3, 5.8, 6.4, 7.2, 6.3, 7.9, 8.8];
+  for (let s = 0; s < 8; s++) for (const tt of ["t1", "t2", "t3"]) { id.push("s" + s); g.push(s < 4 ? "a" : "b"); t.push(tt); y.push(ys[id.length - 1]!); }
+  const ref = aovEz({ id, g, t, y }, { id: "id", dv: "y", between: "g", within: "t" });
+  const refB = aovEz({ id, g, y }, { id: "id", dv: "y", between: "g" });
+  it("gives afex's table with the names in backquotes (__proto__, a space, _, a digit, -)", () => {
+    // R: F 0.0009 (p 0.977537), 11.3701 (0.002903), 2.2544 (0.156261)
+    expect(ref.anova.table.map((r) => r[3])).toEqual([expect.closeTo(0.0008614363653766, 12), expect.closeTo(11.370059288537552, 10), expect.closeTo(2.254446640316206, 10)]);
+    for (const nm of ["__proto__", "my grp", "_g", "1g", "g-h"]) {
+      const d = Object.fromEntries([["id", id], [nm, g], ["t", t], ["y", y]]);
+      const a = aovEz(d, { id: "id", dv: "y", between: nm, within: "t", observed: nm });
+      expect(a.anova.rowNames).toEqual([`\`${nm}\``, "t", `\`${nm}\`:t`]);
+      expect(a.anova.table.map((r) => r.slice(0, 4))).toEqual(ref.anova.table.map((r) => r.slice(0, 4)));
+      const b = aovEz(Object.fromEntries([["id", id], [nm, g], ["y", y]]), { id: "id", dv: "y", between: nm });
+      expect(b.anova.rowNames).toEqual([`\`${nm}\``]);
+      expect(b.anova.table).toEqual(refB.anova.table);
+    }
+  });
+  it("takes a within factor with such a name", () => {
+    const a = aovEz(Object.fromEntries([["id", id], ["g", g], ["time point", t], ["y", y]]), { id: "id", dv: "y", between: "g", within: "time point" });
+    expect(a.anova.rowNames).toEqual(["g", "`time point`", "g:`time point`"]);
+    expect(a.anova.table).toEqual(ref.anova.table);
+    expect(a.within).toEqual(["time point"]);
+  });
+});

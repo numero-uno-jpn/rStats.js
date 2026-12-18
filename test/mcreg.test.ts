@@ -377,6 +377,12 @@ describe("mcreg", () => {
     expect(() => mcreg(x, y, { methodCi: "bootstrap", methodBootstrapCi: "tBoot" })).toThrow(RangeError);
     expect(() => mcreg([1, 2, 3, 4, 5], [3, 1, 2, 1, 3], { methodReg: "Deming" })).toThrow(RangeError);
     for (const errorRatio of [0, -1, Infinity, NaN]) expect(() => mcreg(x, y, { methodReg: "Deming", errorRatio })).toThrow(RangeError);
+    // with every method, also those that do not use it (1.47.0, D1364: mcr stops for Deming, WDeming and LinReg and
+    // ignores it for the Passing-Bablok methods, experiments/w147/w1num/04-error-ratio.txt)
+    for (const methodReg of ["PaBa", "PaBaLarge", "PBequi", "TS", "LinReg", "WLinReg", "WDeming"] as const) {
+      for (const errorRatio of [0, -1, Infinity]) expect(() => mcreg(x, y, { methodReg, errorRatio }), `${methodReg} ${errorRatio}`).toThrow("'errorRatio' must be a positive finite number");
+      expect(() => mcreg(x, y, { methodReg, errorRatio: 2 })).not.toThrow();
+    }
     for (const confLevel of [0, 1, NaN]) expect(() => mcreg(x, y, { confLevel })).toThrow(RangeError);
     expect(() => mcreg(x, y, { methodReg: "PaBaAlt" })).toThrow(RangeError);
     for (const nBins of [0, 1.5, 1e8 + 1, NaN]) expect(() => mcreg(x, y, { methodReg: "PaBaLarge", nBins })).toThrow(RangeError);

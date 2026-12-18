@@ -477,8 +477,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0). Under `naAction: \"exclude\"`, `naResid` pads them with NaN at the\n  rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the\n  rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them\n  as R.",
-        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠測の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠測の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠測の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+        "en": "- **nls with weights of 0** (`nls`, 1.43.0; as R's since 1.47.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows). Since 1.47.0 rStats.js's `residuals`, `fitted`, `y` and `weights` keep them too, one value per row of `rows` (before, they left those rows out and `naResid` padded them with NaN under `naAction: \"exclude\"`). `nobs` and the residual degrees of freedom count the rows of positive weight, as R's; `naAction.omitted` lists only the rows with a missing value. experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R.",
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0。1.47.0 から R と同じ): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。1.47.0 から rStats.js の `residuals`、`fitted`、`y`、`weights` もそれらの行を含み、`rows` の行ごとに 1 つの値を持ちます (以前はそれらの行を除き、`naAction: \"exclude\"` では `naResid` が NaN で埋めていました)。`nobs` と残差の自由度は R と同じく正の重みの行を数えます。`naAction.omitted` は欠測の行だけです。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。"
       },
       "functions": [
         "nls"
@@ -491,7 +491,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -500,7 +500,9 @@
       "reports": [],
       "evidence": [
         "experiments/na143-review-probe1.R",
-        "experiments/na143-review-probe1.txt"
+        "experiments/na143-review-probe1.txt",
+        "experiments/w147/w1num/02-zero-weights.txt",
+        "test/naaction143review.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -532,8 +534,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0\n  (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R.\n  A candidate for a later version: their fitted values as geepack.",
-        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。\n  rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。"
+        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0; as geepack's since 1.47.0): geepack's fitted values of a geeglm fit include the rows of weight 0, with their response residuals and Pearson residuals of 0 (sqrt(0) times the residual). Since 1.47.0 rStats.js's `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` give the same (NaN before). experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R.",
+        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0。1.47.0 から geepack と同じ): geepack の geeglm の当てはめ値は重み 0 の行を含み、その応答の残差と、0 の Pearson 残差 (残差の sqrt(0) 倍) を持ちます。1.47.0 から rStats.js の `fittedValues`、`linearPredictors`、`residuals`、`pearsonResiduals` も同じ値を返します (以前は NaN)。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。"
       },
       "functions": [
         "geeglm"
@@ -543,7 +545,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -552,7 +554,9 @@
       "reports": [],
       "evidence": [
         "experiments/na143-review-probe1.R",
-        "experiments/na143-review-probe1.txt"
+        "experiments/na143-review-probe1.txt",
+        "experiments/w147/w1num/02-zero-weights.txt",
+        "test/naaction143review.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -2587,8 +2591,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly.",
-        "ja": "- **maxpts が 1000 未満のときの、上側の裾の奥での 2 次元の pmvt** (`pmvt`, 1.35.1; 制限事項): 確率が 1e-11 から 1e-8 のとき、rStats.js の準モンテカルロは 64 から 100 点のシフトで、裾を担うカイ因子の小さな値を取りこぼし、値も誤差推定も小さすぎます (R の 3.94e-11 に対して 3.2e-13 で、誤差推定は 7.7e-13。maxpts が 1e6 では 3.52e-11)。mvtnorm は 2 次元の t 分布を厳密に計算します。"
+        "en": "- **The two-dimensional t** (`pmvt`, 1.35.1; a one-dimensional quadrature since 1.47.0): rStats.js's lattice rule with 64 to 100 points a shift missed the small values of the chi factor that carry a far upper tail (3.2e-13 with an error estimate of 7.7e-13 for 3.94e-11). Since 1.47.0 the two-dimensional t (a correlation inside (-1, 1)) is E[Φ₂(aS, bS; ρ)] over log S by adaptive Gauss-Kronrod quadrature, accurate to about 1e-13 relative whatever abseps and maxpts, and agrees with mpmath. mvtnorm's two-dimensional t, reported with an error of 1e-15, is itself off there: 3.9397688e-11 for 3.9397709e-11 (df 21), 2.29e-16 for 2.19e-16 (a correlation of -0.8), and 1e-13 to 6e-12 relative with df of 1e5 to 1e6 (0.19764658692178888 for 0.19764658692184025). experiments/w147/w1num/c5-bvt.py, 06-pmvt.R.",
+        "ja": "- **2 次元の t 分布** (`pmvt`、1.35.1。1.47.0 から 1 次元の数値積分): rStats.js の格子則は、シフトあたり 64 から 100 点では上側の裾の奥を担うカイ因子の小さな値を取りこぼしていました (3.94e-11 に対して 3.2e-13、誤差推定は 7.7e-13)。1.47.0 から 2 次元の t 分布 (相関が (-1, 1) の中) は log S 上の E[Φ₂(aS, bS; ρ)] を適応的な Gauss-Kronrod 求積で計算し、abseps と maxpts によらず相対で約 1e-13 の精度で、mpmath と一致します。誤差 1e-15 と報告される mvtnorm の 2 次元の t 分布もそこではずれています: 3.9397709e-11 に対して 3.9397688e-11 (df 21)、2.19e-16 に対して 2.29e-16 (相関 -0.8)、df が 1e5 から 1e6 では相対で 1e-13 から 6e-12 (0.19764658692184025 に対して 0.19764658692178888)。experiments/w147/w1num/c5-bvt.py、06-pmvt.R。"
       },
       "functions": [
         "pmvt"
@@ -2598,7 +2602,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -2606,7 +2610,10 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-distributions-misc.json"
+        "experiments/fuzz1351-distributions-misc.json",
+        "experiments/w147/w1num/c5-bvt.txt",
+        "experiments/w147/w1num/06-pmvt.txt",
+        "test/mvt.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -2618,7 +2625,7 @@
       "tags": [
         "area:distributions",
         "pkg:mvtnorm",
-        "topic:random",
+        "topic:r-version",
         "topic:tail"
       ]
     },
@@ -9882,6 +9889,62 @@
       ]
     },
     {
+      "id": "D1495",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmConfint` with prior weights far from 1** (1.47.0): a common factor s of the weights leaves the profile's shape unchanged; with a fixed dispersion (poisson, binomial) the deviance change the limits need is divided by s. For a poisson fit with every weight 1e100 R stops with \"profiling has found a better solution, so original fit had not converged\", with every weight 1e-10 with \"no valid set of coefficients has been found: please supply starting values\". rStats.js profiles with the weights divided by a power of 2 and gives the limits: for weights of 1e100 they are the estimate to double precision (a deviance change of 3.8e-100), for weights of 1e-10 those the fits can reach (an intercept-only poisson fit's upper limit 22.29), and NaN where the limit lies beyond where the fits can be computed in double precision (its lower limit near -1.9e9, where the fitted mean exp(b) is 0). An estimated dispersion (Gamma, the quasi families) gives the same limits for every s.",
+        "ja": "- **事前の重みが 1 から遠いときの `glmConfint`** (1.47.0): 重みに共通の係数 s を掛けても、プロファイルの形は変わりません。分散が固定のとき (poisson、binomial) は、限界に要る逸脱度の変化が s で割られます。すべての重みが 1e100 の poisson の当てはめで R は \"profiling has found a better solution, so original fit had not converged\"、すべての重みが 1e-10 では \"no valid set of coefficients has been found: please supply starting values\" で止まります。rStats.js は重みを 2 のべきで割ってプロファイルを求め、限界を返します。重み 1e100 では限界は倍精度で推定値に等しく (逸脱度の変化 3.8e-100)、重み 1e-10 では当てはめが届く限界を返し (切片だけの poisson の当てはめの上限 22.29)、倍精度で当てはめを計算できる範囲の外にある限界は NaN です (その下限は約 -1.9e9 で、当てはめた平均 exp(b) が 0 になります)。分散を推定するとき (Gamma、quasi の族) は、どの s でも限界は同じです。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [
+        "confint.glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1/01-batch.txt",
+        "experiments/w147/w1num/c1-closed.txt",
+        "test/glmConfint.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D0515",
       "kind": "item",
       "section": {
@@ -14281,8 +14344,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there).",
-        "ja": "- **推定値がオーバーフローする 2^±500 を超える変量効果の列** (`lmer`, 1.35.1; 制限事項): θ は再スケーリングした列で最小化されますが、θ の要素が 2^±1000 付近でデータの単位ではオーバーフローする場合 (x が 4e-306 付近の定数の y ~ x + (x | S))、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で停止します。lme4 は収束の警告つきで開始値 θ (0, 0, 1) を返します (傾きの分散はそこでは識別されません)。"
+        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on Z with its columns rescaled by powers of 2, and since 1.47.0 the solution at θ̂ (the criteria, the random effects, the variance components) is computed there too (in the units of the data Z'Z of a column of 1e-301 was 0 next to θ² of 1e600: for x a constant of 2^-1000 the REML criterion was 19.56 for 19.909, the ML deviance 71.13 for 19.80, the slope's SD Infinity). Where an element of θ in the data's units still overflows when squared (y ~ x + (x | S) with x a constant near 4e-306: the random slope on a constant column repeats the random intercept, θ is not identified, and the point of the ridge found is near 2^1015) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\", as the functions that take the fit work in the data's units; lme4 returns another point of the ridge with \"Hessian is numerically singular: parameters are not uniquely determined\" (experiments/w147/w1num/05-const-slope.R). A column near 1e300 is also such an error.",
+        "ja": "- **推定値が溢れる 2^±500 を超える変量効果の列** (`lmer`、1.35.1。限界): θ は Z の列を 2 のべきで縮尺し直して最小化し、1.47.0 からは θ̂ での解 (基準、変量効果、分散成分) もそこで計算します (データの単位では 1e-301 の列の Z'Z が θ² の 1e600 に対して 0 になり、x が定数 2^-1000 のとき REML 基準は 19.909 の所で 19.56、ML 逸脱度は 19.80 の所で 71.13、傾きの SD は Infinity でした)。データの単位での θ の要素の 2 乗がそれでも溢れるとき (x が 4e-306 付近の定数の y ~ x + (x | S): 定数の列の変量の傾きは変量切片の繰り返しで θ は識別されず、見つかる尾根の点は 2^1015 付近) は、当てはめを受け取る関数がデータの単位で計算するため、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で止まります。lme4 は \"Hessian is numerically singular: parameters are not uniquely determined\" とともに尾根の別の点を返します (experiments/w147/w1num/05-const-slope.R)。1e300 付近の列も同じエラーです。"
       },
       "functions": [
         "lmer"
@@ -14300,7 +14363,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-mpost-log.md"
+        "experiments/check1351-mpost-log.md",
+        "experiments/w147/w1num/05-const-slope.txt",
+        "test/lmerEdgeScale.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -14312,9 +14377,7 @@
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
-        "topic:convergence",
         "topic:degenerate",
-        "topic:output",
         "topic:overflow",
         "topic:random",
         "topic:scale"

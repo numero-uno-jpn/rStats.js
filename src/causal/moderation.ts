@@ -15,7 +15,7 @@ import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { reported, unreported } from "../internal/warnings.js";
-import { mean as meanDD, variance } from "../internal/summary.js";
+import { mean as meanDD, standardDeviation } from "../internal/summary.js";
 import { qt, pt } from "../distributions/t.js";
 import { qnorm, pnorm } from "../distributions/normal.js";
 import { maxOf, minOf } from "../internal/extremes.js";
@@ -272,7 +272,9 @@ export function simSlopes(fit: ModerationModel, data: DataFrame, options: SimSlo
   const mv = options.modxValues ?? "mean-plus-minus";
   let values: number[];
   if (mv === "mean-plus-minus") {
-    const m = meanDD(q.w), s = Math.sqrt(variance(q.w));
+    // (the standard deviation from the scaled deviations, the same bits as sqrt(variance) where that is a normal
+    // number: a moderator near 1e200 made the variance Infinity and the values -Inf and Inf; 1.47.0)
+    const m = meanDD(q.w), s = standardDeviation(q.w);
     values = [m - s, m, m + s];
   } else if (Array.isArray(mv) && mv.every((v) => Number.isFinite(v))) values = [...mv];
   else throw new RangeError("modxValues must be \"mean-plus-minus\" or finite numbers");

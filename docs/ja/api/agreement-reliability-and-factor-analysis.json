@@ -915,9 +915,9 @@
     "ja": "区間の水準で、(0, 1) の範囲です (mcr の `1 - alpha`)。既定は `0.95` です。"
   },
   "McregOptions.errorRatio#summary": {
-    "hash": "a42a451fbd04",
-    "en": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite. Default `1`.",
-    "ja": "誤差分散の比 σ²(x)/σ²(y) で、x は基準法です (mcr の `error.ratio`、Deming と重みつき Deming)。\n正で有限の値です。既定は `1` です。"
+    "hash": "fc9d68a69f40",
+    "en": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite (an error otherwise, with every method). Default `1`.",
+    "ja": "誤差分散の比 σ²(x)/σ²(y) で、x は基準法です (mcr の `error.ratio`、Deming と重みつき Deming)。\n正で有限の値です (そうでなければ、どの方法でもエラーです)。既定は `1` です。"
   },
   "McregOptions.iterMax#summary": {
     "hash": "8e39fce4a72e",

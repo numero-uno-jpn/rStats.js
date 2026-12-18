@@ -177,7 +177,7 @@ const KNOWN: Record<string, string> = {
   "lmer.shift": UNBOUNDED,
   "lmer.within_const3": UNBOUNDED,
   "lmer.near":
-    "within-group differences of 0.001: a finite maximum at a large theta (R 1826, sigma 9e-4, with convergence warnings); rStats.js's minimiser fails (\"did not converge\") (reported, X3b)",
+    "D1000: within-group differences of 0.001, a finite maximum at a large theta: R's optimiser stops at 1825.66787 with \"unable to evaluate scaled gradient\" and a degenerate-Hessian warning; rStats.js converges to 1825.66349 without warnings, its REML criterion 2e-11 below R's (experiments/w147/w1num/c5-near.mts; since 1.35.1, before it failed with \"did not converge\")",
 };
 
 describe("the owner's decisions on X3's findings against R (experiments/degenerate134b-models.R)", () => {

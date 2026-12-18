@@ -58,3 +58,23 @@ describe("ddLog", () => {
     expect(ddLog([Number.MAX_VALUE, 0])[0]).toBe(Math.log(Number.MAX_VALUE));
   });
 });
+
+// 1.47.0 (W1 numerics 6b): gamma beyond |x| = 33 with Stirling's form wholly in double-double. Expected: mpmath (50
+// digits, experiments/w147/w1num/c6-gamma.{py,txt}: on 600 random points the error is 0 ulp but for 1 at 1 ulp for
+// x > 33, at most 2 ulp for x < -33 (sinpi's rounding); it was up to 2 and 4 ulp)
+describe("gamma beyond |x| = 33 to the last bits", () => {
+  const ulps = (a: number, b: number): number => {
+    const d = new DataView(new ArrayBuffer(16)); d.setFloat64(0, a); d.setFloat64(8, b);
+    return Math.abs(Number(d.getBigInt64(0) - d.getBigInt64(8)));
+  };
+  it.each([
+    // (1 ulp allowed where the result is 0 ulp off on the Mac: the platforms' libm may differ in a last bit)
+    [34, 8.683317618811886495518194e36, 1], [50, 6.082818640342675608722522e62, 1], [100, 9.332621544394415268169924e155, 1],
+    [170, 4.269068009004705274939252e304, 1], [171.6, 1.585896909667256508985936e308, 1], [33.5, 1.505856975626701892512142e36, 1],
+    [70.11679972458163, 2.808622368748662763984045e98, 1], [150.71807453868698, 1.390288576520674650499681e262, 1],
+    [-33.5, 6.227609042535817789873465e-38, 2], [-100.25, -1.503087709322750908902201e-158, 2], [-150.5, -4.478447658150640809891837e-264, 2],
+    [-75.30599471377882, 4.110010703176934494851602e-110, 2], [-144.4476955492737, -6.186701071336194428642618e-251, 2],
+  ])("gamma(%d)", (x, expected, maxUlps) => {
+    expect(ulps(gamma(x), expected)).toBeLessThanOrEqual(maxUlps);
+  });
+});

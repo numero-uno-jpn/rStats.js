@@ -91,9 +91,10 @@ export function naFail(action: NaAction, kept: number, nInput: number | undefine
 }
 
 /**
- * The input rows (0-based) that a fit's per-row outputs leave out for a weight of 0 although no value is missing
- * (nls). Kept under a symbol, out of the fit's fields: naResid pads them with NaN too, so that an output of "exclude"
- * keeps one value per input row (1.43.0 review; R's nls keeps those rows in its residuals, D1447).
+ * The input rows (0-based) of weight 0 that a fit leaves out of its estimation although no value is missing (nls),
+ * recorded in its dataUsage as "zeroWeight". Kept under a symbol, out of the fit's fields. An output that leaves them
+ * out (one value per row of positive weight) is padded with NaN there by naResid under "exclude", so that it keeps
+ * one value per input row; nls's own residuals and fitted values keep those rows since 1.47.0, as R's (D1447).
  */
 export const ZERO_WEIGHT_ROWS: unique symbol = Symbol("rstats.zeroWeightRows");
 
