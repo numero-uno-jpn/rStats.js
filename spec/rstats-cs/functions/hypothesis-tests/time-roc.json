@@ -690,7 +690,8 @@
       "test/resultWarnings134b.test.ts",
       "test/tdroc119Edge.test.ts",
       "test/tests1443d.test.ts",
-      "test/timeROC.test.ts"
+      "test/timeROC.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/tests.json",

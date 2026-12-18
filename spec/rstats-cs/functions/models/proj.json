@@ -97,14 +97,13 @@
           }
         ],
         "tsSignature": "(fit: LmFormulaResult, options?: ProjOptions): ProjResult",
+        "description": "The projections of the response onto the terms of a linear model or aov fit (sequentially, as the ANOVA table):\nthe columns add up to the response and their sums of squares are the sequential sums of squares. Equivalent to R's\n`proj()`. Observations of weight 0 get rows of zeros (R fails there).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -191,14 +190,13 @@
           }
         ],
         "tsSignature": "(fit: AovStrataFit, options?: ProjOptions): ProjStrataResult",
+        "description": "Project the response onto the terms of an ANOVA fit with multiple error strata (one table per stratum).\nThe columns across all strata add up to the response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

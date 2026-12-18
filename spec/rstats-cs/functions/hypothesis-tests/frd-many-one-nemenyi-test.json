@@ -104,14 +104,13 @@
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[], options?: FrdManyOneNemenyiTestOptions): PMCMRResult",
+        "description": "Nemenyi's many-to-one comparison of mean ranks against the control (the first group) after a Friedman test\n(Nemenyi, Wilcoxon, Wilcox and Miller). Equivalent to `PMCMRplus::frdManyOneNemenyiTest()` in R. The statistic is\nz = (R̄_i − R̄_0) / √(k (k + 1)/(6 b)), with the exact simultaneous normal probabilities for the correlation ½\n(R integrates them at random, to about 1e−4); two-sided as P(max |Z_i| ≥ |z|). With two groups (R: an error) the\nsingle comparison is the normal test.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -265,14 +264,13 @@
           }
         ],
         "tsSignature": "(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: FrdManyOneNemenyiTestOptions): PMCMRResult",
+        "description": "Nemenyi's many-to-one test from long data: responses, group labels and block labels (each combination once).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

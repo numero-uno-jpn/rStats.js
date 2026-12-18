@@ -98,14 +98,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], k: Kernel, options?: KernapplyOptions): number[]",
+        "description": "Smooths a series (or each column) with a kernel: r[i] = sum_j k[j] x[i + j], or convolves two kernels. Equivalent to\nR's `kernapply()`. Without `circular` the result has n - 2m values (the window of the first is x[0..2m]); with it, n\nvalues centred on each x[i]. The sums are direct: a missing value makes NaN only the values whose window holds it (R:\nevery value, through fft).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",

@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaResult",
+        "description": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -166,14 +165,13 @@
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
+        "description": "Estimate theta by matching the Pearson statistic to the residual degrees of freedom.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

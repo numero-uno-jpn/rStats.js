@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaMlResult",
+        "description": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -171,14 +170,13 @@
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult",
+        "description": "Estimate theta by maximum likelihood from counts and their fitted means.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

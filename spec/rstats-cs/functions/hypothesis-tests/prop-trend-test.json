@@ -98,14 +98,13 @@
           }
         ],
         "tsSignature": "(x: Sample, n: Sample, score?: Sample): PropTrendTestResult",
+        "description": "Chi-squared test for trend in proportions. Equivalent to R's `prop.trend.test(x, n, score)`. The scores are the\nthird argument or the option `score` (giving both is a RangeError).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -212,14 +211,13 @@
           }
         ],
         "tsSignature": "(x: Sample, n: Sample, options: PropTrendTestOptions): PropTrendTestResult",
+        "description": "Chi-squared test for trend in proportions, with the scores in the options:\n`propTrendTest(x, n, { score: [0, 1, 2, 4] })`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

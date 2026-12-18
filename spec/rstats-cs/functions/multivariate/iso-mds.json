@@ -770,7 +770,8 @@
       "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-mds.test.ts",
       "test/isoMDS.test.ts",
-      "test/resultWarnings134.test.ts"
+      "test/resultWarnings134.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/multivariate.json",

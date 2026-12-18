@@ -110,14 +110,13 @@
           }
         ],
         "tsSignature": "(table: readonly (readonly number[])[], options: PolycorOptions & { stdErr: true; }): PolychorStdErrResult",
+        "description": "Polychoric correlation of two ordinal variables. By default the two-step estimate: thresholds from the margins,\nthen the maximum-likelihood correlation given them. Equivalent to `polycor::polychor()` in R. It takes `x` and `y`\nor a table, as `polychor(x, y)` or `polychor(table)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -217,14 +216,13 @@
           }
         ],
         "tsSignature": "(table: readonly (readonly number[])[], options?: PolycorOptions): PolycorResult",
+        "description": "Polychoric correlation from a contingency table without requesting standard errors.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -342,14 +340,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true; }): PolychorStdErrResult",
+        "description": "Polychoric correlation of two ordinal variables given as vectors of category codes (see the table form).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-04",
@@ -467,14 +464,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult",
+        "description": "Polychoric correlation from two vectors of ordinal category codes without requesting standard errors.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

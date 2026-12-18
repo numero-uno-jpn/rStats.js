@@ -51,17 +51,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "default": true,
+                "description": "Use the random-effects model; default `true` (set `false` for common effects).",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {

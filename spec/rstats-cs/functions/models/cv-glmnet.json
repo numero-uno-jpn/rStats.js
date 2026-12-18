@@ -627,14 +627,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options: CvGlmnetOptions): CvGlmnetResult",
+        "description": "Cross-validate a penalized generalized linear model. Equivalent to R's `cv.glmnet()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1249,14 +1248,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: CvGlmnetOptions & { family: \"binomial\" | \"multinomial\"; }): CvGlmnetResult",
+        "description": "Cross-validate a penalized generalized linear model with a categorical response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

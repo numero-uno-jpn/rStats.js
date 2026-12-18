@@ -55,14 +55,13 @@
           }
         ],
         "tsSignature": "(fit: GlmerResult, options?: GlmerAnovaOptions): GlmerAnovaTable",
+        "description": "The ANOVA table of the fixed-effects terms of a generalized linear mixed model fitted by {@link glmer }, or, given an\narray of fits, the likelihood-ratio comparison of the models. Equivalent to `lme4::anova()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -159,14 +158,13 @@
           }
         ],
         "tsSignature": "(fits: readonly (GlmResult | GlmerResult | LmerResult)[], options?: LmerCompareOptions): LmerCompareTable",
+        "description": "Compare a set of generalized or linear mixed-model fits by likelihood-ratio tests.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

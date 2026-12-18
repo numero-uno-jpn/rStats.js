@@ -693,14 +693,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly number[], options?: GlmnetOptions & { family?: \"binomial\" | \"gaussian\" | \"poisson\"; }): GlmnetScalarResult",
+        "description": "Fit a penalized generalized linear model path. Equivalent to R's `glmnet::glmnet()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1381,14 +1380,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"binomial\"; }): GlmnetScalarResult",
+        "description": "Fit a penalized generalized linear model with a binomial response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -2071,14 +2069,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[], y: readonly (boolean | null | number | string)[], options: GlmnetOptions & { family: \"multinomial\"; }): GlmnetMultinomialResult",
+        "description": "Fit a penalized generalized linear model with a multinomial response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

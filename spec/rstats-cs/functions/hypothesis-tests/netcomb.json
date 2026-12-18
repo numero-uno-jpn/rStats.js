@@ -51,17 +51,16 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Treatment label whose component is treated as inactive and omitted from the component estimates.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               },
               {
                 "id": "sep",
@@ -71,17 +70,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "default": "+",
+                "description": "Separator used to split combination-treatment labels into component names; default `\"+\"`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {

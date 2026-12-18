@@ -194,14 +194,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric\npredictor (its mean and standard deviation) and the proportions of the levels within each class for each\ncategorical one (strings, logicals; smoothed by `laplace`). Missing values are left out per predictor. Use\n{@link naiveBayesPredict} for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`\nin R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -392,14 +391,13 @@
           }
         ],
         "tsSignature": "(x: DataFrame | readonly (readonly number[])[], y: readonly Cell[], options?: NaiveBayesOptions & { names?: readonly string[]; }): NaiveBayesFit",
+        "description": "A naive Bayes classifier from the predictors (columns of a data frame, or a matrix whose columns are named by\n`names`) and the classes, as e1071's `naiveBayes(x, y)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

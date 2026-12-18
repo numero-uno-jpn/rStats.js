@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(fit: RqResult): RqWaldResult",
+        "description": "Test equality of slopes across quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -100,14 +99,13 @@
           }
         ],
         "tsSignature": "(fit: RqResult, joint: true): RqWaldResult",
+        "description": "Return the joint Wald test of equality of slopes across quantiles.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -164,14 +162,13 @@
           }
         ],
         "tsSignature": "(fit: RqResult, joint: false): RqWaldResult[]",
+        "description": "Return a separate Wald test for each quantile slope.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-04",
@@ -228,14 +225,13 @@
           }
         ],
         "tsSignature": "(fit: RqResult, joint: boolean): RqWaldResult | RqWaldResult[]",
+        "description": "Select joint or separate Wald tests at runtime.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-05",
@@ -280,14 +276,13 @@
           }
         ],
         "tsSignature": "(fit: RqResult, reduced: RqResult): RqWaldResult",
+        "description": "Compare nested single-quantile models with a Wald test.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -109,14 +109,13 @@
           }
         ],
         "tsSignature": "(x: MatrixInput, options?: CholOptions & { pivot?: false; }): number[][]",
+        "description": "Cholesky decomposition. Equivalent to R's `chol()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -216,15 +215,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(x: MatrixInput, options: CholOptions & { pivot: true; }): CholPivotResult",
+        "description": "Pivoted Cholesky decomposition, as R's `chol(x, pivot = TRUE)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -324,15 +322,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(x: MatrixInput, options?: CholOptions): CholPivotResult | number[][]",
+        "description": "Cholesky decomposition, with or without pivoting.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

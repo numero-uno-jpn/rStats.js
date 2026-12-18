@@ -48,14 +48,13 @@
           }
         ],
         "tsSignature": "(groups: readonly Sample[]): BartlettTestResult",
+        "description": "Bartlett's test that the variances of several normal samples are equal. Equivalent to R's `bartlett.test()`.\nTakes a list of samples. `NaN` and infinite values are dropped, as in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -173,14 +172,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Bartlett's test from a formula and a data frame. As R's `bartlett.test(formula, data)`: `\"y ~ g\"`, one\ngroup per level of `g`, in the order of the levels. Only the variables of the formula count: the rows where one of\nthem is missing are dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -193,14 +193,13 @@
           }
         ],
         "tsSignature": "(power: number, theta: number, p: number, rho2: number, options?: SurvivalOptions): number",
+        "description": "Schoenfeld/Latouche required event count. Equivalent to `powerSurvEpi::numDEpi.default()` and `powerSurvEpi::numDEpi()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -380,15 +379,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(pilot: EpiPilot, power: number, theta: number, options?: SurvivalPilotOptions): NumDEpiPilotResult",
+        "description": "Schoenfeld/Latouche required event count with p and rho² estimated from a pilot data set (as {@link powerEpi}\nwith a pilot data set; `failureFlag` is not used, as R, whose numDEpi has no such argument).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

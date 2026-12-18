@@ -1930,7 +1930,8 @@
       "test/meta127edge.test.ts",
       "test/meta1443.test.ts",
       "test/metafor135.test.ts",
-      "test/resultWarnings134c.test.ts"
+      "test/resultWarnings134c.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/tests.json",

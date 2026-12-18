@@ -96,14 +96,13 @@
           }
         ],
         "tsSignature": "(q: QR, y: Float64Array | readonly number[], options?: { k?: number; }): number[]",
+        "description": "Least-squares fitted values for a vector response: the projection of `y` onto the space spanned by the\nfirst `k` pivoted columns. Equivalent to R's `qr.fitted()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -190,15 +189,14 @@
         ],
         "resultType": "matrix",
         "tsSignature": "(q: QR, y: MatrixInput, options?: { k?: number; }): number[][]",
+        "description": "Least-squares fitted values for each column of a matrix response.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -285,15 +283,14 @@
         ],
         "resultType": "numeric-vector-or-rows",
         "tsSignature": "(q: QR, y: VectorOrMatrix, options?: { k?: number; }): number[] | number[][]",
+        "description": "Least-squares fitted values.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -116,14 +116,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true; }): PolyserialStdErrResult",
+        "description": "Polyserial correlation of a numeric variable and an ordinal one. By default the two-step (ad hoc) estimate.\nEquivalent to `polycor::polyserial(x, y)` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -229,14 +228,13 @@
           }
         ],
         "tsSignature": "(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult",
+        "description": "Polyserial correlation without requesting standard errors.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -224,14 +224,13 @@
           }
         ],
         "tsSignature": "(nE: number, nC: number, pE: number, pC: number, RR: number, options?: SurvivalOptions): number",
+        "description": "Freedman clinical-trial power. Equivalent to `powerSurvEpi::powerCT.default()` and `powerSurvEpi::powerCT()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -443,15 +442,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(pilot: CTPilot, nE: number, nC: number, RR: number, options?: SurvivalPilotOptions): PowerCTPilotResult",
+        "description": "Freedman clinical-trial power with pE and pC estimated from a pilot data set (Rosner 2006, section 14.12): the\ncontrol group's life table at its distinct times, lambda_i = d_i / n_i, delta_i = c_i / (n_i − d_i), pC = Σ lambda_i\nA_i C_i and pE = Σ RR lambda_i B_i C_i (the products of (1 − lambda), (1 − RR lambda) and (1 − delta) over the\nearlier times).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

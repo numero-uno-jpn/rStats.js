@@ -617,14 +617,13 @@
           }
         ],
         "tsSignature": "(fit: object, specs: `~${string}` | readonly string[], options: EmtrendsOptions): EmmGrid",
+        "description": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable,\nby difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1231,14 +1230,13 @@
           }
         ],
         "tsSignature": "(fit: object, specs: `${string}~${string}`, options: EmtrendsOptions): EmtrendsList",
+        "description": "Trends and their contrasts, with a two-sided formula `\"method ~ specs\"` (R's `emtrends(fit, pairwise ~ A, var)`):\n{@link emtrends} of the right-hand side and {@link contrast} of the trends by the method on the left; `adjust` is\nthe contrasts' default adjustment.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -1845,14 +1843,13 @@
           }
         ],
         "tsSignature": "(fit: object, specs: readonly string[] | string, options: EmtrendsOptions): EmmGrid",
+        "description": "Trends over the variables named in `specs` (see the first form).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

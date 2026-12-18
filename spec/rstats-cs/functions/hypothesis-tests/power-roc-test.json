@@ -339,14 +339,13 @@
           }
         ],
         "tsSignature": "(options: PowerRocTestOptions): PowerRocTestResult",
+        "description": "Power and sample size of tests of the area under ROC curves. Equivalent to `pROC::power.roc.test()` in R. It has\npROC's three forms:\n- one curve (options with `auc`, or a curve from {@link roc }: its full AUC and sizes): the test of the AUC against\n  0.5 with Obuchowski et al. (2004)'s variance;\n- two paired curves from {@link roc }: the test of their difference, the first curve the reference, with the\n  variances and covariance of {@link varRoc}/{@link covRoc} (DeLong's by default, the bootstrap for partial AUCs:\n  pROC stops there, contrary to its help) and the sizes of the curves paired as {@link rocTest } pairs them (where a\n  predictor is missing, on the observations where neither is; pROC takes the curves as they are);\n- two curves given by their binormal parameters ({@link BinormalPairParameters}): Obuchowski and McClish (1997).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -673,28 +672,26 @@
                 }
               }
             ],
+            "description": "Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult",
+        "description": "One curve from {@link roc }: its AUC and sizes.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -1041,28 +1038,26 @@
                 }
               }
             ],
+            "description": "Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult",
+        "description": "Two paired curves from {@link roc }.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-04",
@@ -1389,28 +1384,26 @@
                 }
               }
             ],
+            "description": "Power, sample sizes, significance level, target AUC, and variance/alternative settings for the requested calculation.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(parameters: BinormalPairParameters, options: PowerRocTestOptions): PowerRocTestResult",
+        "description": "Two curves from their binormal parameters.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -1866,7 +1859,8 @@
       "test/guide06.test.ts",
       "test/tests128.test.ts",
       "test/tests128edge.test.ts",
-      "test/tests1443d.test.ts"
+      "test/tests1443d.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/tests.json",

@@ -83,14 +83,13 @@
           }
         ],
         "tsSignature": "(test?: (string & {}) | CohenTest, size?: \"large\" | \"medium\" | \"small\" | (string & {})): CohenESResult",
+        "description": "Cohen's conventional effect sizes. Equivalent to `pwr::cohen.ES(test, size)` in R. The size is the second argument\nor the option `size` (giving both is a RangeError).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -182,14 +181,13 @@
           }
         ],
         "tsSignature": "(test: (string & {}) | CohenTest | undefined, options: CohenESOptions): CohenESResult",
+        "description": "Cohen's conventional effect sizes, with the size in the options: `cohenES(\"anov\", { size: \"medium\" })`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

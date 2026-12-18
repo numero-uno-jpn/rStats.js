@@ -296,14 +296,13 @@
           }
         ],
         "tsSignature": "(x: VectorOrMatrix, grouping: readonly GroupLabel[], options?: LdaOptions & { CV?: false; }): LdaFit",
+        "description": "Linear discriminant analysis (moment method). Equivalent to R's `MASS::lda()`. The moment method only. Supports matrix/group and formula/data-frame inputs.\nDirections are metric-normalised and their signs are deterministic.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -589,14 +588,13 @@
           }
         ],
         "tsSignature": "(x: VectorOrMatrix, grouping: readonly GroupLabel[], options: LdaOptions & { CV: true; }): LdaCVResult",
+        "description": "Leave-one-out cross-validation result overload.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -907,14 +905,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Linear discriminant analysis from a formula, e.g. `\"class ~ x1 + x2\"` or `\"class ~ .\"`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-04",
@@ -1225,14 +1222,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Formula-input leave-one-out cross-validation result overload.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

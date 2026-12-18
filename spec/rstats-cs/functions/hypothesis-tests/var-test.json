@@ -232,14 +232,13 @@
           }
         ],
         "tsSignature": "(x: Sample, y: Sample, options?: VarTestOptions): VarTestResult",
+        "description": "F test that the variances of two normal samples have a given ratio. Equivalent to R's `var.test()`. `NaN` values\nare dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -482,14 +481,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "F test of two variances from a formula and a data frame. As R's `var.test(formula, data)`: `\"y ~ g\"`\ncompares the two levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where\none of them is missing are dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

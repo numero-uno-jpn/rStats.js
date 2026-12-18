@@ -503,14 +503,13 @@
           }
         ],
         "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], options?: SurvfitOptions): SurvfitResult",
+        "description": "Kaplan-Meier or exponential cumulative-hazard estimate with pointwise confidence intervals, medians and restricted means.\nEquivalent to R's `survival::survfit()`. Supports right-censored and counting-process data, Nelson-Aalen and Fleming-Harrington cumulative hazards,\ninteger case weights, infinitesimal-jackknife standard errors and all six confidence transformations.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -997,14 +996,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Kaplan-Meier curves from a formula. The call followed is `survfit(Surv(time, status) ~ g, data)`: one curve per\ncombination of the right-hand side's variables present (columns or calls such as `factor(g)`, `strata(g)`), named\nas R (`\"sex=1\"`, `\"sex=1, ph.ecog=0\"`, `\"factor(sex)=1\"`, `\"strata(sex)=sex=1\"`), in the order of the first\nvariable, then the next; `~ 1` gives one curve. The response is `Surv(time, status)` or `Surv(start, stop, status)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -1160,14 +1158,13 @@
           }
         ],
         "tsSignature": "(fit: CoxphFormulaResult, options?: SurvfitCoxphFitOptions): SurvfitCoxphResult",
+        "description": "Predicted survival curves of a Cox model fitted from a formula: the same as {@link survfitCoxph} on the fit (R's\n`survfit(coxph(...), newdata)`).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

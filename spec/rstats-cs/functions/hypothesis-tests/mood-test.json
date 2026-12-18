@@ -167,14 +167,13 @@
           }
         ],
         "tsSignature": "(x: Sample, y: Sample, options?: MoodTestOptions): HTest",
+        "description": "Mood's two-sample test of scale. Equivalent to R's `mood.test()`. `NaN` values are dropped; ties get the average\nof the scores of their positions.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -352,14 +351,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Mood's test from a formula and a data frame. As R's `mood.test(formula, data)`: `\"y ~ g\"` compares the\ntwo levels of `g` (the first level is `x`). Only the variables of the formula count: the rows where one of them is\nmissing are dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

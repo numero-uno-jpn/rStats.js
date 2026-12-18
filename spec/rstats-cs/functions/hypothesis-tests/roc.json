@@ -141,14 +141,13 @@
           }
         ],
         "tsSignature": "(response: Float64Array | readonly RocResponseValue[], predictor: Sample, options?: RocOptions): RocResult",
+        "description": "The ROC curve of a numeric predictor of a binary response. Equivalent to `pROC::roc()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -304,14 +303,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "The ROC curve from a formula `response ~ predictor` and a data frame; the rows where either is missing are dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -423,14 +421,13 @@
           }
         ],
         "tsSignature": "(samples: RocSamples, options?: RocOptions): RocResult",
+        "description": "The ROC curve from the predictor values of the controls and of the cases (pROC's `roc(controls =, cases =)`).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

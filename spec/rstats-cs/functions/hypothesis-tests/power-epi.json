@@ -224,14 +224,13 @@
           }
         ],
         "tsSignature": "(n: number, theta: number, p: number, psi: number, rho2: number, options?: SurvivalOptions): number",
+        "description": "Schoenfeld/Latouche Cox-model power. Equivalent to `powerSurvEpi::powerEpi.default()` and `powerSurvEpi::powerEpi()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -411,15 +410,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(pilot: EpiPilot, n: number, theta: number, options?: SurvivalPilotOptions): PowerEpiPilotResult",
+        "description": "Schoenfeld/Latouche Cox-model power with p, rho² and psi estimated from a pilot data set: the proportion with\nx1 = 1, the squared Pearson correlation of x1 and x2, and the proportion of failures.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

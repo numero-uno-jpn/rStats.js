@@ -167,14 +167,13 @@
           }
         ],
         "tsSignature": "(w: WeightitResult, options: TrimWeightsOptions): WeightitResult",
+        "description": "Trims (winsorises) extreme weights: those above a quantile, and with `lower` those below the opposite one, are set to\nit. Equivalent to `WeightIt::trim()` in R. The call followed is `trim(w, at, lower = TRUE)` for a weightit result or a\nvector of weights.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",

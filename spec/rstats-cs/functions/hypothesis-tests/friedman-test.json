@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[]): ChisqStatTestResult",
+        "description": "Friedman rank sum test for an unreplicated complete block design. Equivalent to R's `friedman.test()`. Takes a\nmatrix.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -161,14 +160,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Friedman test from a formula and a data frame. As R's `friedman.test(formula, data)`: `\"y ~ w | b\"`\nwith the groups `w` and the blocks `b`. The rows where `y`, `w` or `b` is missing are dropped first; then every\ncombination of group and block must occur exactly once (else the error `not an unreplicated complete block\ndesign`, so that one missing value fails, unlike the matrix form, which drops its block).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

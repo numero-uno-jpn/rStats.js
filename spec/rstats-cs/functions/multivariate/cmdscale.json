@@ -509,6 +509,7 @@
       "test/degenerate134-mvsmooth.test.ts",
       "test/formatB2146-stage1.test.ts",
       "test/fuzz1351-multivariate-cmdscale.test.ts",
+      "test/fuzz1351-multivariate-mds.test.ts",
       "test/isoMDS.test.ts",
       "test/resultWarnings134b.test.ts",
       "test/sammon.test.ts"

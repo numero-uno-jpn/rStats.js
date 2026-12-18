@@ -224,14 +224,13 @@
           }
         ],
         "tsSignature": "(power: number, k: number, pE: number, pC: number, RR: number, options?: SurvivalOptions): SSizeCTResult",
+        "description": "Freedman clinical-trial sample size. Equivalent to `powerSurvEpi::ssizeCT.default()` and `powerSurvEpi::ssizeCT()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -442,14 +441,13 @@
           }
         ],
         "tsSignature": "(pilot: CTPilot, power: number, k: number, RR: number, options?: SurvivalPilotOptions): SSizeCTPilotResult",
+        "description": "Freedman clinical-trial sample size with pE and pC estimated from a pilot data set (as {@link powerCT} with a pilot\ndata set, including its difference from R at the first time).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

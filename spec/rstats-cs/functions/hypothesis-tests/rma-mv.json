@@ -1578,7 +1578,8 @@
       "test/metafor135.test.ts",
       "test/options134.test.ts",
       "test/resultWarnings134b.test.ts",
-      "test/rmamv135.test.ts"
+      "test/rmamv135.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/tests.json",

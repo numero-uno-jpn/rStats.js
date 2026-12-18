@@ -66,14 +66,13 @@
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): ChisqStatTestResult",
+        "description": "Kruskal-Wallis rank sum test. Equivalent to R's `kruskal.test()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -191,14 +190,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Kruskal-Wallis test from a formula and a data frame. As R's `kruskal.test(formula, data)`: `\"y ~ g\"`,\none group per level of `g`. Only the variables of the formula count: the rows where one of them is missing are\ndropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

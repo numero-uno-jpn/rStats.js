@@ -496,14 +496,13 @@
           }
         ],
         "tsSignature": "(x: readonly (readonly number[])[] | readonly number[], y: readonly number[], options?: LoessOptions): LoessResult",
+        "description": "Local polynomial regression (LOESS). Equivalent to R's `loess()`. With one predictor the default surface interpolates\nthe local fits at the vertices of a k-d tree as R does; with two to four predictors the surface is computed directly\nat every point (R's two-dimensional interpolation is not reproduced). The statistics (trace of the hat matrix,\none.delta, two.delta and the residual standard error) are exact, where R's default approximates them. With a formula,\nrows with a missing value are left out with their weights (R's na.omit); one observation is an error, as R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -971,14 +970,13 @@
           }
         ],
         "tsSignature": "(formula: string, data: Record<string, readonly (null | number)[]>, options?: LoessOptions): LoessResult",
+        "description": "LOESS with a formula `\"y ~ x\"` or `\"y ~ x1 + x2\"` and a data frame (rows with a missing value left out).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

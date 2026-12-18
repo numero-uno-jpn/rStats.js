@@ -93,14 +93,13 @@
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[], options?: ConoverTestOptions): PMCMRResult",
+        "description": "Conover's all-pairs comparison of rank sums after a Friedman test (an unreplicated complete block design).\nEquivalent to `PMCMRplus::frdAllPairsConoverTest()` in R. t = (R_j − R_i) / √(2 (b A₁ − Σ R_j²) / ((b − 1)(k − 1)))\nfor row i and column j (ranks within blocks, A₁ their sum of squares; computed exactly from the integer doubled\nranks). With `pAdjustMethod` `\"single-step\"` (the default) the statistic is t√2 with p-values from the studentized\nrange with k means and infinite df (as R); otherwise t with two-sided p-values on (b − 1)(k − 1) df, adjusted.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -243,14 +242,13 @@
           }
         ],
         "tsSignature": "(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: ConoverTestOptions): PMCMRResult",
+        "description": "Conover's all-pairs test from long data: responses, group labels and block labels (each combination once).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

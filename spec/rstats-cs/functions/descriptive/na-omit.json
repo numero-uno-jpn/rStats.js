@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(x: Float64Array | readonly number[]): number[]",
+        "description": "The values that are not missing. Equivalent to R's `na.omit()`. For a vector.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -56,17 +55,16 @@
             "tsType": "readonly (T | null)[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Numeric or categorical vector from which missing values are omitted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",
@@ -92,30 +90,28 @@
             "tsType": "D",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Numeric or categorical vector from which missing values are omitted.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",
         "tsSignature": "<D extends DataFrame>(x: D): D",
+        "description": "The complete rows of a data frame, as R's `na.omit()` for a data frame: the same columns, in order, restricted to the rows where none is missing (`null`, or `NaN` in a numeric column); see {@link completeCases}.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -129,14 +129,13 @@
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[], options?: PageTestOptions): HTest",
+        "description": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`. A missing value (NaN) is ranked after\nthe observed values of its block, several in their order, as PMCMRplus (R's `rank(na.last = TRUE)`; 1.47.0, before an\nerror); an infinite value is an error. One block gives the test of its ranks, as R's.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -326,14 +325,13 @@
           }
         ],
         "tsSignature": "(x: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: PageTestOptions): HTest",
+        "description": "Page's test from long-form observations. Treatment and block labels follow R's factor() level order.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -499,14 +497,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Page's test from a formula and data frame: `\"y ~ treatment | block\"` (PMCMRplus's `pageTest` has no formula form).\nThe rows where the treatment or the block is missing are dropped first; then every combination of treatment and\nblock must occur exactly once, and a missing `y` is ranked last in its block, as the long form (1.47.0; before, its\nrow was dropped). `naAction: \"fail\"` makes any missing value an error.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

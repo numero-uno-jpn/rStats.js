@@ -155,14 +155,13 @@
           }
         ],
         "tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: \"raw\"; }): number[][]",
+        "description": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -175,17 +174,16 @@
             "tsType": "NaiveBayesFit",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "- a result of {@link naiveBayes}",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newdata",
@@ -195,17 +193,16 @@
             "tsType": "DataFrame | readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "- the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",

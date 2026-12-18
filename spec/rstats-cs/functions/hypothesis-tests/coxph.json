@@ -604,14 +604,13 @@
           }
         ],
         "tsSignature": "(time: readonly number[], status: readonly (boolean | null | number | string)[], x: readonly (readonly number[])[], options?: CoxphOptions): CoxphResult",
+        "description": "Cox proportional hazards regression. Equivalent to R's `survival::coxph()`. As\n`coxph(Surv(time, status) ~ x ...)` for right-censored data and `coxph(Surv(start, stop, status) ~ x ...)` for\ncounting-process data (with the option `start`), with the values of `summary(fit)`.\nWith `robust` (by default when `cluster` is given, an `id` has more than one event among the rows used, or a case\nweight is not an integer) the variance is the robust (Lin-Wei sandwich) one, summed over the clusters (each\nobservation its own cluster without `cluster` or `id`), as R:\n`var` is the robust variance and `naiveVar` the model-based one; `se` (and `stdError`) stay the model-based standard\nerrors (R's `se(coef)`), while `z`, `p`, the intervals `lower`/`upper`, `wald` and `waldtest` use the robust ones\n(`robustSe`); `robscore` is the robust score test at `init`. The likelihood ratio and score tests and the R^2 ignore\nthe clustering.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1195,14 +1194,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Fit a Cox proportional hazards model from a formula. The call followed is `coxph(Surv(time, status) ~ ..., data)`:\nthe response `Surv(time, status)` (status 0/1, 1/2 or logical, or an expression such as `status == 2`) or\n`Surv(start, stop, status)`; on the right, any terms of a model formula (calls such as `log(x)`, `poly(x, 2)`,\n`ns(x, df = 3)`, factors, interactions, `.`), `strata(g)` (one or more variables, crossed; no coefficient) and\n`cluster(id)` (the robust variance, as the option `cluster`). Factors are coded as with an intercept, which the Cox\nmodel then leaves out. Rows with a missing value are dropped (`rows` lists those used).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

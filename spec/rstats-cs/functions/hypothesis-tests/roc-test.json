@@ -382,14 +382,13 @@
           }
         ],
         "tsSignature": "(roc1: RocResult, roc2: RocResult, options?: RocTestOptions): RocTestResult",
+        "description": "Tests the difference of the areas under two ROC curves, by DeLong's method or the bootstrap, or the difference of\nthe curves by Venkatraman's permutation test. Equivalent to\n`pROC::roc.test()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -780,14 +779,13 @@
           }
         ],
         "tsSignature": "(response: Float64Array | readonly RocResponseValue[], predictor1: Sample, predictor2: Sample, options?: RocTestOptions): RocTestResult",
+        "description": "Tests the difference of the areas under the ROC curves of two predictors of the same response (paired);\nobservations with a missing response or predictor are dropped from both.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

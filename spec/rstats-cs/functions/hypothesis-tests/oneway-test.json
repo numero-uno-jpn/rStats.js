@@ -190,14 +190,13 @@
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: OnewayTestOptions | readonly GroupLabel[], options?: OnewayTestOptions): OnewayTestResult",
+        "description": "Test that several normal samples have equal means, without (default) or with the assumption of equal variances.\nEquivalent to R's `oneway.test()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -334,14 +333,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "One-way analysis of means from a formula and a data frame. As R's `oneway.test(formula, data)`:\n`\"y ~ A\"` has one group per level of `A`; with several factors, `\"y ~ A + B\"`, the groups are the combinations of\ntheir levels present in the data (R's `interaction()`, the first factor varying fastest). Only the variables of\nthe formula count: the rows where one of them is missing are dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

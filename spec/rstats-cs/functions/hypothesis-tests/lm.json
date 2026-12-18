@@ -212,14 +212,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Fit a linear model from a formula. Equivalent to R's `lm(formula, data)`. With `weights` and `contrasts`, and the\nquantities of `summary()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -362,14 +361,13 @@
           }
         ],
         "tsSignature": "(x: MatrixInput | Sample, y: Sample, options?: LmOptions): LmResult",
+        "description": "Fit a linear model by least squares, the predictors given as a matrix: R's `lm(y ~ x)` (or `y ~ x - 1` without\nintercept, with `weights` for weighted least squares) together with `summary()`. Rows with a missing value in `x`,\n`y` or the weights are dropped.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

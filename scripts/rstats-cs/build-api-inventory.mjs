@@ -218,6 +218,52 @@ function collectPublicTypeReferences(type, destination, visited = new Set(), dep
 function documentationFor(symbol) {
   return ts.displayPartsToString(symbol.getDocumentationComment(checker)).trim();
 }
+/**
+ * The text of the /** comment *\/ just before a property of an inline type literal, as in
+ * `options: { /** Rate. *\/ rate?: number }`: the compiler attaches no JSDoc to such members, so getDocumentationComment
+ * is empty for them. The text before the first block tag, trimmed; "" when there is no such comment.
+ */
+function leadingDocComment(declaration) {
+  const file = declaration.getSourceFile();
+  // the trivia before the member (getLeadingCommentRanges skips a comment on the line of the previous token, as in
+  // `{ /** doc *\/ sm?: ... }`)
+  const trivia = file.text.slice(declaration.pos, declaration.getStart(file));
+  const comments = [...trivia.matchAll(/\/\*\*(?!\*)([\s\S]*?)\*\//g)];
+  const last = comments.at(-1);
+  if (!last || trivia.slice(last.index + last[0].length).trim() !== "") return "";
+  const lines = last[1].split(/\r?\n/).map((line) => line.replace(/^\s*\* ?/, ""));
+  const tag = lines.findIndex((line) => /^\s*@[A-Za-z]/.test(line));
+  return (tag < 0 ? lines : lines.slice(0, tag)).join("\n").trim();
+}
+/** The TSDoc of a property: its JSDoc, else the comment before it in an inline type literal. */
+function propertyDocumentation(property, declaration) {
+  return documentationFor(property) || leadingDocComment(declaration);
+}
+/**
+ * The `@param name.member text` tags of a signature's declaration (TSDoc of the members of an inline type literal
+ * parameter, as `@param options.rate Rate. Default \`1\`.`): parameter name -> member name -> text.
+ */
+function dottedParamDocs(declaration) {
+  const out = new Map();
+  if (!declaration) return out;
+  for (const tag of ts.getJSDocTags(declaration)) {
+    if (!ts.isJSDocParameterTag(tag) || !ts.isQualifiedName(tag.name) || !ts.isIdentifier(tag.name.left)) continue;
+    const text = (ts.getTextOfJSDocComment(tag.comment) ?? "").replace(/^\s*-\s+/, "").trim();
+    if (!text) continue;
+    const members = out.get(tag.name.left.text) ?? new Map();
+    if (!members.has(tag.name.right.text)) members.set(tag.name.right.text, text);
+    out.set(tag.name.left.text, members);
+  }
+  return out;
+}
+/**
+ * The TSDoc summary of one call signature: the first paragraph of the comment of its own declaration (an overload's
+ * TSDoc), "" when the declaration has none.
+ */
+function signatureSummary(signature) {
+  const text = ts.displayPartsToString(signature.getDocumentationComment(checker)).trim();
+  return text.split(/\r?\n[ \t]*\r?\n/)[0].trim();
+}
 function staticLiteral(node) {
   if (!node) return { known: false };
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return { known: true, value: node.text };
@@ -286,7 +332,11 @@ function documentedDefault(rawDescription, type) {
   return { known: false, expression: raw };
 }
 
-function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
+/**
+ * `memberDocs` (member name -> TSDoc, from dotted @param tags) documents the members of this type's own object
+ * (through unions and intersections), never those of nested objects.
+ */
+function uiTypeShape(type, location, depth = 0, ancestors = new Set(), memberDocs = undefined) {
   const flags = type.flags;
   const symbolName = type.aliasSymbol?.getName() ?? type.getSymbol?.()?.getName();
   let text = symbolName ?? "complex";
@@ -328,13 +378,13 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
     const activeTypes = type.types.filter((member) => (member.flags & ts.TypeFlags.Undefined) === 0);
     if (activeTypes.length === 1) {
       return {
-        ...uiTypeShape(activeTypes[0], location, depth + 1, ancestors),
+        ...uiTypeShape(activeTypes[0], location, depth + 1, ancestors, memberDocs),
         text,
         ...(alias ? { alias } : {}),
         ...(allowsUndefined ? { allowsUndefined: true } : {}),
       };
     }
-    const variants = activeTypes.map((member) => uiTypeShape(member, location, depth + 1, ancestors));
+    const variants = activeTypes.map((member) => uiTypeShape(member, location, depth + 1, ancestors, memberDocs));
     const literalValues = activeTypes.map((member) => {
       if (member.flags & ts.TypeFlags.StringLiteral) return member.value;
       if (member.flags & ts.TypeFlags.NumberLiteral) return member.value;
@@ -350,7 +400,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
     };
   }
   if (flags & ts.TypeFlags.Intersection) {
-    return { ...base, kind: "intersection", members: type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors)) };
+    return { ...base, kind: "intersection", members: type.types.map((member) => uiTypeShape(member, location, depth + 1, ancestors, memberDocs)) };
   }
   if (checker.isTupleType(type)) {
     return { ...base, kind: "tuple", elements: checker.getTypeArguments(type).map((item) => uiTypeShape(item, location, depth + 1, ancestors)) };
@@ -405,7 +455,7 @@ function uiTypeShape(type, location, depth = 0, ancestors = new Set()) {
           (!ts.isPropertyDeclaration(declaration) && !ts.isPropertySignature(declaration))) return [];
       const propertyType = checker.getTypeOfSymbolAtLocation(property, declaration);
       const initializer = ts.isPropertyDeclaration(declaration) ? staticLiteral(declaration.initializer) : { known: false };
-      const description = documentationFor(property);
+      const description = propertyDocumentation(property, declaration) || memberDocs?.get(property.getName()) || "";
       const docDefault = documentedDefault(description, propertyType);
       return [{
         name: property.getName(),
@@ -446,8 +496,12 @@ for (const entry of entryPoints) {
     let constructSignatures = [];
     if (valueExport && declaration) {
       const type = checker.getTypeOfSymbolAtLocation(resolved, declaration);
-      callSignatures = type.getCallSignatures().map((signature, index) => ({
+      callSignatures = type.getCallSignatures().map((signature, index) => {
+        const memberDocs = dottedParamDocs(signature.getDeclaration());
+        const summary = signatureSummary(signature);
+        return {
         id: `sig-${String(index + 1).padStart(2, "0")}`,
+        ...(summary ? { description: summary } : {}),
         parameters: signature.getParameters().map((parameter, position) => {
           const parameterDeclaration = parameter.valueDeclaration ?? parameter.declarations?.[0];
           return {
@@ -474,7 +528,8 @@ for (const entry of entryPoints) {
                 })()
               : {}),
             uiType: parameterDeclaration
-              ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration)
+              ? uiTypeShape(checker.getTypeOfSymbolAtLocation(parameter, parameterDeclaration), parameterDeclaration,
+                0, new Set(), memberDocs.get(parameter.getName()))
               : { kind: "unknown", text: "unknown" },
           };
         }),
@@ -486,7 +541,8 @@ for (const entry of entryPoints) {
         })),
         returnType: checker.typeToString(signature.getReturnType(), declaration, ts.TypeFormatFlags.NoTruncation),
         text: checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),
-      }));
+        };
+      });
       constructSignatures = type.getConstructSignatures().map((signature, index) => ({
         id: `ctor-${String(index + 1).padStart(2, "0")}`,
         text: checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation),

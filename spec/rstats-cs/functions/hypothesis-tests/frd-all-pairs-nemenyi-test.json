@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(y: readonly (readonly number[])[]): PMCMRResult",
+        "description": "Nemenyi's all-pairs comparison of mean ranks after a Friedman test (Nemenyi, Wilcoxon and Wilcox). Equivalent to\n`PMCMRplus::frdAllPairsNemenyiTest()` in R. The statistic is q = |R̄_i − R̄_j| / √(k (k + 1)/(12 b)) with p-values from the\nstudentized range (k means, infinite df).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -107,14 +106,13 @@
           }
         ],
         "tsSignature": "(y: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[]): PMCMRResult",
+        "description": "Nemenyi's all-pairs test from long data: responses, group labels and block labels (each combination once).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -62,14 +62,13 @@
           }
         ],
         "tsSignature": "(fit: GlmResult, type?: GlmResidualType): number[]",
+        "description": "Residuals of a generalized linear model, one per row, for a `glm` fit (default `\"deviance\"`). Equivalent to R's\n`residuals(fit, type)`. The kind is the second argument or the option `type` (giving both is a RangeError).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -142,14 +141,13 @@
           }
         ],
         "tsSignature": "(fit: GlmResult, options: GlmResidualsOptions): number[]",
+        "description": "Residuals of a generalized linear model, with the kind in the options: `glmResiduals(fit, { type: \"pearson\" })`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

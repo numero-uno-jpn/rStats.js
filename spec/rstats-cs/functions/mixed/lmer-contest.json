@@ -182,14 +182,13 @@
           }
         ],
         "tsSignature": "(fit: LmerResult, L: readonly (readonly number[])[] | readonly number[], options?: LmerContestOptions & { joint?: true; }): LmerContestF",
+        "description": "Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer }, with Satterthwaite's\ndegrees of freedom. Equivalent to `lmerTest::contest()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -361,14 +360,13 @@
           }
         ],
         "tsSignature": "(fit: LmerResult, L: readonly (readonly number[])[] | readonly number[], options: LmerContestOptions & { joint: false; }): LmerContestT",
+        "description": "Test the contrasts separately, one t-test per row, with optional confidence intervals.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -540,14 +538,13 @@
           }
         ],
         "tsSignature": "(fit: LmerResult, L: readonly (readonly number[])[] | readonly number[], options?: LmerContestOptions): LmerContestF | LmerContestT",
+        "description": "Test the contrasts jointly by an F-test, or separately by t-tests according to the options.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

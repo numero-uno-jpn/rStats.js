@@ -142,14 +142,13 @@
           }
         ],
         "tsSignature": "(p: number, sizes: readonly number[], options?: QsmirnovOptions): number",
+        "description": "The quantile function of the exact two-sample Smirnov statistic, the inverse of {@link psmirnov}'s lower tail as R\ndefines it: the smallest value q of the support with P(D < q) >= p. Equivalent to R's `qsmirnov()`. Exact. At p = 1\nthe largest value of the support, and at p = 0 the smallest (R: Inf at 1, and -1 for a one-sided statistic at 0).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -161,7 +160,9 @@
             "required": true,
             "tsType": "readonly number[]",
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Cumulative probability, as a scalar or vector of values.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
@@ -169,8 +170,7 @@
               "type": "typescript"
             },
             "pending": [
-              "constraints",
-              "description"
+              "constraints"
             ]
           },
           {
@@ -204,17 +204,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The two sample sizes, in the order m and n.",
             "provenance": {
               "constraints": "verified",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -268,17 +267,16 @@
                 }
               }
             ],
+            "description": "See {@link QsmirnovOptions}; `z` supplies pooled observations when ties are present.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "numeric-vector",

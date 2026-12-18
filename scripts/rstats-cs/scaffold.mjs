@@ -384,7 +384,11 @@ function buildOptions(shape, context, depth, implDefaults) {
   });
 }
 
-function buildArgument(parameter, context, implDefaults) {
+/**
+ * `otherDocs`: parameter name -> the TSDoc of the parameter of that name in the function's other overloads (the first
+ * overload that documents it), for an overload whose own comment lacks the @param (or that has no comment).
+ */
+function buildArgument(parameter, context, implDefaults, otherDocs) {
   const mapped = mapShape(parameter.shape, parameter.typeText);
   const node = { id: parameter.name, position: parameter.position, type: mapped.type, required: parameter.required };
   const provenance = { id: "typescript", position: "typescript", type: "typescript", required: "typescript", rest: "typescript", tsType: "typescript" };
@@ -411,8 +415,9 @@ function buildArgument(parameter, context, implDefaults) {
     node.defaultExpression = parameter.defaultExpression;
     provenance.defaultExpression = "tsdoc";
   }
-  if (parameter.description?.trim()) {
-    node.description = parameter.description.trim();
+  const description = parameter.description?.trim() || otherDocs?.get(parameter.name);
+  if (description) {
+    node.description = description;
     provenance.description = "tsdoc";
   } else pending.push("description");
   if (mapped.acceptedValues) {
@@ -492,19 +497,33 @@ function buildFresh(fn, identity, verification) {
   const implDefaults = collectDirectOptionDefaults(implementationBody(implementation ?? found?.symbol));
 
   const results = fn.overloads.map((overload) => mapResult(overload.returnType));
+  const parameterDocs = new Map();
+  for (const overload of fn.overloads) {
+    for (const parameter of overload.parameters) {
+      const text = parameter.description?.trim();
+      if (text && !parameterDocs.has(parameter.name)) parameterDocs.set(parameter.name, text);
+    }
+  }
   const resultNodes = fn.overloads.map((overload, index) => {
     const context = `${identity.id}/${overload.id}`;
     const result = results[index];
-    const node = {
-      id: overload.id,
-      arguments: overload.parameters.map((parameter) => buildArgument(parameter, `${context}.${parameter.name}`, implDefaults)),
-    };
+    const node = { id: overload.id };
+    const provenance = { id: "scaffold", arguments: "typescript", resultType: "typescript", tsSignature: "typescript" };
+    const pending = [];
+    // An overload of a function with several: its own TSDoc summary (the first paragraph of its comment).
+    if (fn.overloads.length > 1) {
+      if (overload.description?.trim()) {
+        node.description = overload.description.trim();
+        provenance.description = "tsdoc";
+      } else pending.push("description");
+    }
+    node.arguments = overload.parameters.map((parameter) =>
+      buildArgument(parameter, `${context}.${parameter.name}`, implDefaults, parameterDocs));
     if (result.type !== results[0].type) node.resultType = result.type;
     node.tsSignature = canonSignature(overload.signature);
     count(report.typeMapping.result, result.via);
     if (result.type === FALLBACK_TYPE) count(report.fallbackTypeTexts, `(return) ${stripUndefinedText(overload.returnType)}`);
-    return withMeta(node, { id: "scaffold", arguments: "typescript", resultType: "typescript", tsSignature: "typescript" },
-      fn.overloads.length > 1 ? ["description"] : []);
+    return withMeta(node, provenance, pending);
   });
   report.overloads += resultNodes.length;
 

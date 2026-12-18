@@ -224,14 +224,13 @@
           }
         ],
         "tsSignature": "(power: number, theta: number, p: number, psi: number, rho2: number, options?: SurvivalOptions): number",
+        "description": "Schoenfeld/Latouche total sample size. Equivalent to `powerSurvEpi::ssizeEpi.default()` and `powerSurvEpi::ssizeEpi()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -445,15 +444,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(pilot: EpiPilot, power: number, theta: number, options?: SurvivalPilotOptions): SSizeEpiPilotResult",
+        "description": "Schoenfeld/Latouche total sample size with p, rho² and psi estimated from a pilot data set (as {@link powerEpi}\nwith a pilot data set).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

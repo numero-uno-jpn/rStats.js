@@ -36,14 +36,13 @@
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaResult",
+        "description": "The estimate of theta that makes the deviance equal to the residual degrees of freedom. Equivalent to R's\n`MASS::theta.md(y, mu, dfr, weights = )`. A fitted `glm` in place of the data is `theta.md(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe deviance increases with theta up to the Poisson deviance: when that does not exceed `dfr` there is no root, and\nthe estimate is `Infinity` with a warning (R returns 0 with \"estimate truncated at zero\").",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -166,14 +165,13 @@
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
+        "description": "Estimate theta by matching the deviance to the residual degrees of freedom.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

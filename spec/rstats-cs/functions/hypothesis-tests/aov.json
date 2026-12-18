@@ -77,14 +77,13 @@
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): LmFormulaResult",
+        "description": "Analysis of variance. Equivalent to R's `aov()`. From samples, one way: the fit of the model `y ~ g` (as\n`aov(\"y ~ g\", data)`), with the values in a column `y` and the groups as a factor `g`; {@link aovSummary } gives the\ntable of R's `summary(aov(y ~ g))`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -283,14 +282,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm } with a formula; {@link aovSummary } gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary } returns, one per stratum.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

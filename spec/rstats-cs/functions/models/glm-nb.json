@@ -311,14 +311,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Fit a negative binomial regression, the shape theta estimated by maximum likelihood, from a formula and a data\nframe. Equivalent to R's `MASS::glm.nb(formula, data, weights, link = , init.theta = )`.\nThe coefficients (a `glm` of the family `negative.binomial(theta)`) and theta (as {@link thetaMl}) are fitted in\nturn until neither moves. The result is that `glm` fit with `theta`, `seTheta` and `twoLogLik`, and the functions on\na `glm` fit take it, the dispersion held at 1 as R's summary of a `negbin` fit does: `glmSummary` (z tests),\n`glmConfint` (profile likelihood, theta held), `glmPredict`, `glmResiduals`, `glmAnova` (sequential, theta held; with\nR's warning), `emmeans`, `drop1`, `add1`, `step`. Compare fits with {@link glmNbAnova}.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -590,14 +589,13 @@
           }
         ],
         "tsSignature": "(x: MatrixInput | Sample, y: Sample, options?: GlmNbOptions): GlmNbResult",
+        "description": "Fit a negative binomial regression with theta estimated by maximum likelihood, the predictors given as a matrix:\nMASS's `glm.nb(y ~ x)`. See the formula form for the method and the differences from R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

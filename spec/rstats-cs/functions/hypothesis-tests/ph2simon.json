@@ -111,16 +111,19 @@
                 "tsType": "number",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "default": 100,
+                "description": "Maximum total sample size considered; default `100`, maximum `1000`.",
                 "provenance": {
                   "conditional": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "constraints",
-                  "description"
+                  "constraints"
                 ]
               }
             ],

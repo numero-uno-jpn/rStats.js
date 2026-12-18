@@ -523,14 +523,13 @@
           }
         ],
         "tsSignature": "(object: object, specs: `~${string}` | readonly string[], options?: EmmeansOptions): EmmGrid",
+        "description": "Estimated marginal means: the predictions of the reference grid averaged over the variables not in `specs` (and\n`by`), as R's `emmeans(fit, specs, by = by, weights = weights)`. `specs` is a variable name, an array of names or\na formula `\"~ A\"`, `\"~ A * B\"`, `\"~ A | B\"` (B the `by` variable), `\"~ 1\"` (the overall mean). The summaries\n({@link emmSummary}) give the means with their standard errors, df and confidence intervals; {@link contrast} and\n{@link pairs} compare them. A two-sided formula `\"pairwise ~ A\"` (any method of {@link contrast} on the left) gives\nthe means and their contrasts together ({@link EmmList}, R's emm_list).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -1043,14 +1042,13 @@
           }
         ],
         "tsSignature": "(object: object, specs: `${string}~${string}`, options?: EmmeansOptions): EmmList",
+        "description": "Estimated marginal means and their contrasts, with a two-sided formula `\"method ~ specs\"` or `\"method ~ specs | by\"`\n(R's `emmeans(fit, pairwise ~ A)`): {@link emmeans} of the right-hand side and {@link contrast} of the means by the\nmethod on the left; `adjust` is the contrasts' default adjustment.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -1563,14 +1561,13 @@
           }
         ],
         "tsSignature": "(object: object, specs: readonly string[] | string, options?: EmmeansOptions): EmmGrid",
+        "description": "Estimated marginal means of the variables named in `specs` (see the first form).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },

@@ -946,7 +946,8 @@
       "test/plot.test.ts",
       "test/plotEdge121.test.ts",
       "test/plotting.test.ts",
-      "test/resultWarnings134.test.ts"
+      "test/resultWarnings134.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",
