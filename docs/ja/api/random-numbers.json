@@ -317,7 +317,7 @@
   "rbeta#@param options": {
     "hash": "6355212b44f1",
     "en": "Non-centrality settings; omit `ncp` for the central distribution.",
-    "ja": ""
+    "ja": "非心度の設定です。`ncp` を省略すると中心分布を使用します。"
   },
   "rbeta#@param shape1": {
     "hash": "5e47e68bb258",
@@ -387,7 +387,7 @@
   "rcauchy#@param options": {
     "hash": "fa10f8ad2b92",
     "en": "Location and scale settings.",
-    "ja": ""
+    "ja": "位置パラメータと尺度パラメータの設定です。"
   },
   "rcauchy#@returns": {
     "hash": "9a598c2b506c",
@@ -427,7 +427,7 @@
   "rchisq#@param options": {
     "hash": "6355212b44f1",
     "en": "Non-centrality settings; omit `ncp` for the central distribution.",
-    "ja": ""
+    "ja": "非心度の設定です。`ncp` を省略すると中心分布を使用します。"
   },
   "rchisq#@returns": {
     "hash": "9a598c2b506c",
@@ -457,7 +457,7 @@
   "rexp#@param options": {
     "hash": "d71958aeb827",
     "en": "Rate parameter settings.",
-    "ja": ""
+    "ja": "率パラメータの設定です。"
   },
   "rexp#@returns": {
     "hash": "9a598c2b506c",
@@ -497,7 +497,7 @@
   "rf#@param options": {
     "hash": "6355212b44f1",
     "en": "Non-centrality settings; omit `ncp` for the central distribution.",
-    "ja": ""
+    "ja": "非心度の設定です。`ncp` を省略すると中心分布を使用します。"
   },
   "rf#@returns": {
     "hash": "9a598c2b506c",
@@ -527,7 +527,7 @@
   "rgamma#@param options": {
     "hash": "95af67cbf21a",
     "en": "Rate and scale settings; give either `rate` or `scale`.",
-    "ja": ""
+    "ja": "率パラメータまたは尺度パラメータの設定です。`rate` と `scale` のいずれか一方を指定してください。"
   },
   "rgamma#@param shape": {
     "hash": "a5851ea116dc",
@@ -632,7 +632,7 @@
   "rinvgamma#@param options": {
     "hash": "8710aa3c87ec",
     "en": "The inverse-gamma scale parameter settings.",
-    "ja": ""
+    "ja": "逆ガンマ分布の尺度パラメータの設定です。"
   },
   "rinvgamma#summary": {
     "hash": "46e332471d51",
@@ -702,7 +702,7 @@
   "rlnorm#@param options": {
     "hash": "7ce9d268730c",
     "en": "Mean and standard deviation on the log scale.",
-    "ja": ""
+    "ja": "対数尺度上の平均と標準偏差の設定です。"
   },
   "rlnorm#@returns": {
     "hash": "9a598c2b506c",
@@ -737,7 +737,7 @@
   "rlogis#@param options": {
     "hash": "fa10f8ad2b92",
     "en": "Location and scale settings.",
-    "ja": ""
+    "ja": "位置パラメータと尺度パラメータの設定です。"
   },
   "rlogis#@returns": {
     "hash": "9a598c2b506c",
@@ -807,7 +807,7 @@
   "rnbinom#@param options": {
     "hash": "a29b7c78358a",
     "en": "Choose the `prob` or `mu` parameterization.",
-    "ja": ""
+    "ja": "パラメータ化を `prob` または `mu` から選択します。"
   },
   "rnbinom#@param size": {
     "hash": "be1d6209acd7",
@@ -852,7 +852,7 @@
   "rnorm#@param options": {
     "hash": "7d4181cf8843",
     "en": "Mean and standard deviation settings.",
-    "ja": ""
+    "ja": "平均と標準偏差の設定です。"
   },
   "rnorm#@returns": {
     "hash": "9a598c2b506c",
@@ -987,7 +987,7 @@
   "rt#@param options": {
     "hash": "6355212b44f1",
     "en": "Non-centrality settings; omit `ncp` for the central distribution.",
-    "ja": ""
+    "ja": "非心度の設定です。`ncp` を省略すると中心分布を使用します。"
   },
   "rt#@returns": {
     "hash": "9a598c2b506c",
@@ -1037,7 +1037,7 @@
   "runif#@param options": {
     "hash": "57c89fc73d20",
     "en": "Lower and upper limits of the interval.",
-    "ja": ""
+    "ja": "区間の下限と上限の設定です。"
   },
   "runif#@returns": {
     "hash": "9a598c2b506c",
@@ -1072,7 +1072,7 @@
   "rweibull#@param options": {
     "hash": "3fd68786eec7",
     "en": "Scale parameter settings.",
-    "ja": ""
+    "ja": "尺度パラメータの設定です。"
   },
   "rweibull#@param shape": {
     "hash": "5a87ce5e3d25",
