@@ -1437,3 +1437,14 @@ The audit cites `src/htest/wilcoxTest.ts` and `src/htest/tostExtra.ts`. No local
 - Clarified `differenceInProportions` as an ordered signed contrast, ordinarily first-group proportion minus second-group proportion, and distinguished it from risk/odds ratios and one-sample estimates.
 - Added the exact static-inspection gaps in the current `validate.mjs` to `SOURCE-METADATA-AUDIT.md`: optional primary translation paths, unchecked source path/kind/displayText relationships, non-exact translation key sets, missing duplicate-key/overlap checks, unvalidated review status, and no protected-token comparison for glossary translations.
 - The validator remains unchanged and unexecuted pending a real checkout. These are documented hardening candidates, not reported test failures.
+
+
+## 2026-12-19 — Reconciled operational handoff and legacy inventory notes
+
+Found and corrected stale operational documentation that still described the initial 227-concept/160-term/32-unselected checkpoint:
+- Rewrote `PROCEDURE.md` around the current 233-concept dataset, current source/validation limits, design constraints, audit references, and actual next actions.
+- Updated `FORMAT-LABELS-INVENTORY.md` to identify the current 67 selected label concepts (48 explicit English labels + 19 identity-fallback labels).
+- Updated `UNSELECTED-TERM-AUDIT.md` to distinguish the historical 32-key starting set from the current 26 unselected keys, replace the old `forecastSimple.ts` interpolation reference with the focused `forecastUtils.ts` trace, and mark the three generic/data-type rechecks as complete.
+- Updated `FORMAT-TERMS-INVENTORY.md` and `HANDOFF.md` so the resolved `complete`, `rejected`, and `not rejected` concepts are no longer incorrectly described as unresolved; the remaining 26 keys are retained unless new producer evidence appears.
+
+No glossary translations or runtime code changed.
