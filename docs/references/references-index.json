@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 557,
-    "withDOI": 431,
-    "withPMID": 98,
-    "withISBN": 68,
-    "withJapaneseNotes": 557,
-    "linkedToApi": 459
+    "records": 571,
+    "withDOI": 445,
+    "withPMID": 105,
+    "withISBN": 69,
+    "withJapaneseNotes": 571,
+    "linkedToApi": 476
   },
   "records": [
     {
@@ -1197,6 +1197,47 @@
       "sourceFiles": []
     },
     {
+      "id": "bartlett_mental_factors1937",
+      "citationKey": "bartlett_mental_factors1937",
+      "type": "article",
+      "title": "The Statistical Conception of Mental Factors",
+      "authors": [
+        "Bartlett MS"
+      ],
+      "year": 1937,
+      "publication": {
+        "journal": "British Journal of Psychology. General Section",
+        "volume": 28,
+        "issue": 1,
+        "pages": "97-104"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.2044-8295.1937.tb00863.x"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.2044-8295.1937.tb00863.x",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.2044-8295.1937.tb00863.x"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8295.1937.tb00863.x"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>共通因子の推定に関する Bartlett の方法を示す。src/descriptive/factanal.ts の scores = \"Bartlett\" における uniquenesses の逆数を重みとする因子得点の方法論的出典。</p>",
+      "apiFunctions": [
+        "factanal"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/descriptive/factanal.ts"
+      ]
+    },
+    {
       "id": "bartlett1937",
       "citationKey": "bartlett1937",
       "type": "article",
@@ -1382,6 +1423,56 @@
       ],
       "sourceFiles": [
         "src/causal/moderation.ts"
+      ]
+    },
+    {
+      "id": "baujat2002",
+      "citationKey": "baujat2002",
+      "type": "article",
+      "title": "A graphical method for exploring heterogeneity in meta-analyses: application to a meta-analysis of 65 trials",
+      "authors": [
+        "Baujat B",
+        "Mahé C",
+        "Pignon JP",
+        "Hill C"
+      ],
+      "year": 2002,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 21,
+        "issue": 18,
+        "pages": "2641-2652"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.1221",
+        "PMID": "12228882"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.1221",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/12228882/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.1221"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12228882/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1221"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>メタ解析の研究ごとの寄与を Cochran Q 統計量への寄与と、当該研究を除いたときの統合効果への影響で表す Baujat プロットを提案する。src/meta/metaextra.ts の baujat の x・y 座標の定義の直接的な出典。</p>",
+      "apiFunctions": [
+        "baujat"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaextra.ts"
       ]
     },
     {
@@ -2141,6 +2232,53 @@
       ]
     },
     {
+      "id": "bonett2008",
+      "citationKey": "bonett2008",
+      "type": "article",
+      "title": "Confidence Intervals for Standardized Linear Contrasts of Means",
+      "authors": [
+        "Bonett DG"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "Psychological Methods",
+        "volume": 13,
+        "issue": 2,
+        "pages": "99-109"
+      },
+      "identifiers": {
+        "DOI": "10.1037/1082-989X.13.2.99",
+        "PMID": "18557680"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/1082-989X.13.2.99",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/18557680/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/1082-989X.13.2.99"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18557680/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://psycnet.apa.org/doi/10.1037/1082-989X.13.2.99"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>標準化された平均の線形コントラストに対する信頼区間を導出し、平均分散で標準化する d_av を含む区間推定を扱う。src/htest/tTOST.ts の smdCi = \"t\" / \"z\" に関連する d_av の標準誤差の根拠。</p>",
+      "apiFunctions": [
+        "tsumTOST"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tTOST.ts"
+      ]
+    },
+    {
       "id": "boost_math_bessel_0a0fb4e",
       "citationKey": "boost_math_bessel_0a0fb4e",
       "type": "software",
@@ -2599,6 +2737,49 @@
       ],
       "sourceFiles": [
         "src/models/survival.ts"
+      ]
+    },
+    {
+      "id": "brown_cai_dasgupta2001",
+      "citationKey": "brown_cai_dasgupta2001",
+      "type": "article",
+      "title": "Interval Estimation for a Binomial Proportion",
+      "authors": [
+        "Brown LD",
+        "Cai TT",
+        "DasGupta A"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "Statistical Science",
+        "volume": 16,
+        "issue": 2,
+        "pages": "101-133"
+      },
+      "identifiers": {
+        "DOI": "10.1214/ss/1009213286"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/ss/1009213286",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/ss/1009213286"
+        },
+        {
+          "label": "Project Euclid",
+          "url": "https://projecteuclid.org/journals/statistical-science/volume-16/issue-2/Interval-Estimation-for-a-Binomial-Proportion/10.1214/ss/1009213286.full"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二項比率の信頼区間の被覆率と長さを比較し、Wilson 区間と Jeffreys 等尾区間などの性質を論じる。src/htest/diagnosticTests.ts の method = \"wilson\" / \"jeffreys\" を含む二項比率区間の比較根拠。Wilson (1927) の原著式と Clopper–Pearson (1934) の exact 区間は各原著を別途参照。</p>",
+      "apiFunctions": [
+        "diagnosticTests"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/diagnosticTests.ts"
       ]
     },
     {
@@ -3795,6 +3976,7 @@
       "apiFunctions": [
         "binomCI",
         "binomTest",
+        "diagnosticTests",
         "poissonTest"
       ],
       "apiAreas": [
@@ -3803,6 +3985,7 @@
       "sourceFiles": [
         "src/htest/binomCI.ts",
         "src/htest/binomTest.ts",
+        "src/htest/diagnosticTests.ts",
         "src/htest/poissonTest.ts"
       ]
     },
@@ -6856,7 +7039,10 @@
       "apiFunctions": [
         "Anova",
         "anova",
-        "aov"
+        "aov",
+        "confint",
+        "lm",
+        "predict"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -6864,7 +7050,8 @@
       "sourceFiles": [
         "src/htest/aov.ts",
         "src/models/anovaSequential.ts",
-        "src/models/carAnova.ts"
+        "src/models/carAnova.ts",
+        "src/models/lm.ts"
       ]
     },
     {
@@ -7794,6 +7981,52 @@
       ],
       "sourceFiles": [
         "src/htest/tableTests.ts"
+      ]
+    },
+    {
+      "id": "goulet_pelletier_cousineau2018",
+      "citationKey": "goulet_pelletier_cousineau2018",
+      "type": "article",
+      "title": "A Review of Effect Sizes and Their Confidence Intervals, Part I: The Cohen's d Family",
+      "authors": [
+        "Goulet-Pelletier JC",
+        "Cousineau D"
+      ],
+      "year": 2018,
+      "publication": {
+        "journal": "The Quantitative Methods for Psychology",
+        "volume": 14,
+        "issue": 4,
+        "pages": "242-265"
+      },
+      "identifiers": {
+        "DOI": "10.20982/tqmp.14.4.p242"
+      },
+      "canonicalDOI": "https://doi.org/10.20982/tqmp.14.4.p242",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.20982/tqmp.14.4.p242"
+        },
+        {
+          "label": "Journal",
+          "url": "https://www.tqmp.org/RegularArticles/vol14-4/p242/"
+        },
+        {
+          "label": "PDF",
+          "url": "https://www.tqmp.org/RegularArticles/vol14-4/p242/p242.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Cohen's d の各種定義、標準誤差と信頼区間を実験計画ごとに整理し、非心 t 分布の観測非心度を用いる区間（Goulet 法）を説明する。src/htest/tTOST.ts の smdCi = \"goulet\" の区間端点と標準誤差の出典。</p>",
+      "apiFunctions": [
+        "tsumTOST"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tTOST.ts"
       ]
     },
     {
@@ -9227,13 +9460,15 @@
       "noteJa": "<p>標準化平均差の小標本分布とバイアス補正を扱う論文。src/meta/metaother.ts の Hedges g と exact J 補正の理論的根拠。</p>",
       "apiFunctions": [
         "hedgesG",
-        "metacont"
+        "metacont",
+        "tsumTOST"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/htest/effectSize.ts",
+        "src/htest/tTOST.ts",
         "src/meta/metaother.ts"
       ]
     },
@@ -9266,9 +9501,11 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>直交回転後の負荷量をべき乗した目標行列に合わせて斜交回転する Promax 法の原著。src/multivariate/promax.ts の Promax 回転の根拠。</p>",
       "apiFunctions": [
+        "factanal",
         "promax"
       ],
       "apiAreas": [
+        "hypothesis-tests",
         "multivariate"
       ],
       "sourceFiles": [
@@ -11473,10 +11710,12 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>因子負荷量行列の直交 varimax 回転基準の原著。src/multivariate/varimax.ts および promax の初期直交回転の根拠。</p>",
       "apiFunctions": [
+        "factanal",
         "promax",
         "varimax"
       ],
       "apiAreas": [
+        "hypothesis-tests",
         "multivariate"
       ],
       "sourceFiles": [
@@ -12394,6 +12633,57 @@
       ]
     },
     {
+      "id": "lakens2017",
+      "citationKey": "lakens2017",
+      "type": "article",
+      "title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses",
+      "authors": [
+        "Lakens D"
+      ],
+      "year": 2017,
+      "publication": {
+        "journal": "Social Psychological and Personality Science",
+        "volume": 8,
+        "issue": 4,
+        "pages": "355-362"
+      },
+      "identifiers": {
+        "DOI": "10.1177/1948550617697177",
+        "PMID": "28736600"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/1948550617697177",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/28736600/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/1948550617697177"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28736600/"
+        },
+        {
+          "label": "PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://journals.sagepub.com/doi/10.1177/1948550617697177"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二つの片側検定 (TOST) による等価性検定と、最小効果量を超える効果を検出する minimal-effect test を実務的に整理する。src/htest/tTOST.ts の raw / SMD の等価性境界と TOST・MET の解釈の出典。原著手順は Schuirmann (1987) を併記する。</p>",
+      "apiFunctions": [
+        "tsumTOST"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tTOST.ts"
+      ]
+    },
+    {
       "id": "lancaster1961",
       "citationKey": "lancaster1961",
       "type": "article",
@@ -12894,6 +13184,51 @@
       ],
       "sourceFiles": [
         "src/htest/sampleSize.ts"
+      ]
+    },
+    {
+      "id": "lawley1940",
+      "citationKey": "lawley1940",
+      "type": "article",
+      "title": "VI.—The Estimation of Factor Loadings by the Method of Maximum Likelihood",
+      "authors": [
+        "Lawley DN"
+      ],
+      "year": 1940,
+      "publication": {
+        "journal": "Proceedings of the Royal Society of Edinburgh. Section A: Mathematical and Physical Sciences",
+        "volume": 60,
+        "issue": 1,
+        "pages": "64-82"
+      },
+      "identifiers": {
+        "DOI": "10.1017/S037016460002006X"
+      },
+      "canonicalDOI": "https://doi.org/10.1017/S037016460002006X",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1017/S037016460002006X"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh/article/abs/vithe-estimation-of-factor-loadings-by-the-method-of-maximum-likelihood/AE3C2C387CCBB03AD47DFFA88B1EF7E2"
+        },
+        {
+          "label": "Repository",
+          "url": "https://era.ed.ac.uk/server/api/core/bitstreams/329ff026-355d-4018-92db-efd5cfacd978/content"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>共通因子モデルにおける因子負荷量を最尤法で推定する原著。src/descriptive/factanal.ts の uniquenesses を最尤基準で最適化する因子分析の基礎となる。R の factanal との挙動比較や回転法の出典とは区別する。</p>",
+      "apiFunctions": [
+        "factanal"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/descriptive/factanal.ts"
       ]
     },
     {
@@ -14597,6 +14932,8 @@
       "noteJa": "<p>一般化線形モデル (GLM) の標準的教科書。二項回帰・リンク関数・逸脱度・過分散 (準尤度) を体系的に扱う。</p>",
       "apiFunctions": [
         "glm",
+        "glmAnova",
+        "glmConfint",
         "glmCooksDistance",
         "glmCovratio",
         "glmDfbeta",
@@ -14617,6 +14954,8 @@
       ],
       "sourceFiles": [
         "src/models/glm.ts",
+        "src/models/glmAnova.ts",
+        "src/models/glmConfint.ts",
         "src/models/influenceMeasures.ts"
       ]
     },
@@ -16185,6 +16524,58 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "perkins_schisterman2006",
+      "citationKey": "perkins_schisterman2006",
+      "type": "article",
+      "title": "The Inconsistency of “Optimal” Cutpoints Obtained using Two Criteria based on the Receiver Operating Characteristic Curve",
+      "authors": [
+        "Perkins NJ",
+        "Schisterman EF"
+      ],
+      "year": 2006,
+      "publication": {
+        "journal": "American Journal of Epidemiology",
+        "volume": 163,
+        "issue": 7,
+        "pages": "670-675"
+      },
+      "identifiers": {
+        "DOI": "10.1093/aje/kwj063",
+        "PMID": "16410346"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/aje/kwj063",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16410346/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/aje/kwj063"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16410346/"
+        },
+        {
+          "label": "PMC",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1444894/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/aje/article-abstract/163/7/670/77813"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ROC 曲線上の最適カットポイントについて Youden index と左上隅への距離最小化の基準が異なる結果を与えることを示す。src/htest/roc.ts の coords が提供する bestMethod の選択肢を区別する根拠。</p>",
+      "apiFunctions": [
+        "coords"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/roc.ts"
+      ]
     },
     {
       "id": "peters2006",
@@ -18225,6 +18616,7 @@
         "logTOST",
         "tTOST",
         "tost",
+        "tsumTOST",
         "twoSampleMeanEquivalence",
         "twoSampleMeanNis",
         "twoSampleProportionEquivalence",
@@ -18895,6 +19287,55 @@
       ]
     },
     {
+      "id": "simel_samsa_matchar1991",
+      "citationKey": "simel_samsa_matchar1991",
+      "type": "article",
+      "title": "Likelihood ratios with confidence: sample size estimation for diagnostic test studies",
+      "authors": [
+        "Simel DL",
+        "Samsa GP",
+        "Matchar DB"
+      ],
+      "year": 1991,
+      "publication": {
+        "journal": "Journal of Clinical Epidemiology",
+        "volume": 44,
+        "issue": 8,
+        "pages": "763-770"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0895-4356(91)90128-v",
+        "PMID": "1941027"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0895-4356(91)90128-v",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/1941027/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0895-4356(91)90128-v"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1941027/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/science/article/pii/089543569190128V"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>診断検査の陽性・陰性尤度比とその信頼区間を構成する対数法を示す。src/htest/diagnosticTests.ts の lrPos / lrNeg の対数信頼区間の出典。</p>",
+      "apiFunctions": [
+        "diagnosticTests"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/diagnosticTests.ts"
+      ]
+    },
+    {
       "id": "simon_friedman_hastie_tibshirani2011",
       "citationKey": "simon_friedman_hastie_tibshirani2011",
       "type": "article",
@@ -19142,14 +19583,17 @@
         "scale",
         "sd",
         "variance",
-        "weightedMean"
+        "weightedMean",
+        "zTest"
       ],
       "apiAreas": [
-        "descriptive"
+        "descriptive",
+        "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/descriptive/basic.ts",
-        "src/descriptive/moments.ts"
+        "src/descriptive/moments.ts",
+        "src/htest/aov.ts"
       ]
     },
     {
@@ -19264,6 +19708,51 @@
       ],
       "sourceFiles": [
         "src/htest/multipleComparisons.ts"
+      ]
+    },
+    {
+      "id": "steiger_fouladi1997",
+      "citationKey": "steiger_fouladi1997",
+      "type": "book_chapter",
+      "title": "Noncentrality Interval Estimation and the Evaluation of Statistical Models",
+      "authors": [
+        "Steiger JH",
+        "Fouladi RT"
+      ],
+      "year": 1997,
+      "publication": {
+        "containerTitle": "What If There Were No Significance Tests?",
+        "editors": [
+          "Harlow LL",
+          "Mulaik SA",
+          "Steiger JH"
+        ],
+        "publisher": "Lawrence Erlbaum Associates",
+        "pages": "221-257"
+      },
+      "identifiers": {
+        "ISBN": "9780805826340"
+      },
+      "links": [
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=Zg9HAAAAMAAJ"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.routledge.com/What-If-There-Were-No-Significance-Tests/Harlow-Mulaik-Steiger/p/book/9780805826340"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>非心 t 分布の非心度パラメータを反転して区間推定する方法を扱う章。src/htest/tTOST.ts の smdCi = \"nct\" による標準化平均差の区間端点を求める方法の出典。</p>",
+      "apiFunctions": [
+        "tsumTOST"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/tTOST.ts"
       ]
     },
     {
@@ -20025,6 +20514,46 @@
       ]
     },
     {
+      "id": "thomson1938",
+      "citationKey": "thomson1938",
+      "type": "article",
+      "title": "Methods of Estimating Mental Factors",
+      "authors": [
+        "Thomson GH"
+      ],
+      "year": 1938,
+      "publication": {
+        "journal": "Nature",
+        "volume": 141,
+        "pages": "246"
+      },
+      "identifiers": {
+        "DOI": "10.1038/141246a0"
+      },
+      "canonicalDOI": "https://doi.org/10.1038/141246a0",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1038/141246a0"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.nature.com/articles/141246a0"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>因子得点の回帰推定法と Bartlett の推定法が異なる目的を持つことを説明する。src/descriptive/factanal.ts の scores = \"regression\"（Thomson の回帰法）の出典。</p>",
+      "apiFunctions": [
+        "factanal"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/descriptive/factanal.ts"
+      ]
+    },
+    {
       "id": "tian_zhao_wei2014",
       "citationKey": "tian_zhao_wei2014",
       "type": "article",
@@ -20570,6 +21099,52 @@
       "sourceFiles": []
     },
     {
+      "id": "venzon_moolgavkar1988",
+      "citationKey": "venzon_moolgavkar1988",
+      "type": "article",
+      "title": "A Method for Computing Profile-Likelihood-Based Confidence Intervals",
+      "authors": [
+        "Venzon DJ",
+        "Moolgavkar SH"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society. Series C (Applied Statistics)",
+        "volume": 37,
+        "issue": 1,
+        "pages": "87-94"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2347496"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2347496",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2347496"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/jrsssc/article/37/1/87/6985461"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2347496"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>他のパラメータを再最適化しながら尤度比に基づく区間端点を求めるプロファイル尤度法と、その端点を効率よく計算する modified Newton–Raphson アルゴリズムを示す。src/models/glmConfint.ts のプロファイル尤度区間の数値的な端点探索の方法論的根拠。GLM の符号付き尤度比統計量の定義自体は McCullagh & Nelder (1989) に対応する。</p>",
+      "apiFunctions": [
+        "glmConfint"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/glmConfint.ts"
+      ]
+    },
+    {
       "id": "viechtbauer2010",
       "citationKey": "viechtbauer2010",
       "type": "article",
@@ -20596,21 +21171,27 @@
         {
           "label": "Full text",
           "url": "https://www.jstatsoft.org/article/view/v036i03"
+        },
+        {
+          "label": "vcalc manual",
+          "url": "https://search.r-project.org/CRAN/refmans/metafor/html/vcalc.html"
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>metafor の効果量変換、固定・ランダム効果モデル、メタ回帰、信頼区間・予測区間、出版バイアス検定と診断機能を解説した論文。src/models/metaAnalysis.ts の metafor 互換 API 群の根拠。</p>",
+      "noteJa": "<p>metafor の効果量変換、固定・ランダム効果モデル、メタ回帰、信頼区間・予測区間、出版バイアス検定と診断機能を解説した論文。src/models/metaAnalysis.ts の metafor 互換 API 群の根拠。</p> <p>src/meta/vcalc.ts は metafor::vcalc の公開ヘルプに記載された依存効果量のサンプリング誤差共分散構造を実装する。vcalc manual のリンクは、相関 rho、時間相関 phi、共有コントラスト等の引数仕様を確認するためのソフトウェアマニュアルであり、各相関仮定の唯一の理論的原著を意味しない。</p>",
       "apiFunctions": [
         "confintRma",
         "emmprep",
         "escalc",
-        "predictRma"
+        "predictRma",
+        "vcalc"
       ],
       "apiAreas": [
         "emmeans",
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/vcalc.ts",
         "src/models/emmRma.ts",
         "src/models/metaAnalysis.ts"
       ]
@@ -21546,6 +22127,7 @@
       "noteJa": "<p>二項比率の score 型 Wilson 信頼区間の原著。src/htest/propTest.ts と binomial confidence interval API の Wilson 経路の根拠。</p>",
       "apiFunctions": [
         "binomCI",
+        "diagnosticTests",
         "propTest"
       ],
       "apiAreas": [
@@ -21553,6 +22135,7 @@
       ],
       "sourceFiles": [
         "src/htest/binomCI.ts",
+        "src/htest/diagnosticTests.ts",
         "src/htest/propTest.ts"
       ]
     },
@@ -21633,6 +22216,53 @@
       ],
       "sourceFiles": [
         "src/random/wishart.ts"
+      ]
+    },
+    {
+      "id": "woolf1955",
+      "citationKey": "woolf1955",
+      "type": "article",
+      "title": "On estimating the relation between blood group and disease",
+      "authors": [
+        "Woolf B"
+      ],
+      "year": 1955,
+      "publication": {
+        "journal": "Annals of Human Genetics",
+        "volume": 19,
+        "issue": 4,
+        "pages": "251-253"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.1469-1809.1955.tb01348.x",
+        "PMID": "14388528"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.1469-1809.1955.tb01348.x",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/14388528/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.1469-1809.1955.tb01348.x"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14388528/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-1809.1955.tb01348.x"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>2×2 表のオッズ比を対数尺度で扱う古典的手法。src/htest/diagnosticTests.ts の診断オッズ比の log(OR) ± z sqrt(1/a + 1/b + 1/c + 1/d) 区間の出典。</p>",
+      "apiFunctions": [
+        "diagnosticTests"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/diagnosticTests.ts"
       ]
     },
     {
@@ -21758,20 +22388,36 @@
         "pages": "32-35"
       },
       "identifiers": {
-        "PMID": "15405679"
+        "PMID": "15405679",
+        "DOI": "10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3"
       },
       "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/15405679/",
       "links": [
         {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3"
+        },
+        {
           "label": "PubMed",
           "url": "https://pubmed.ncbi.nlm.nih.gov/15405679/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://acsjournals.onlinelibrary.wiley.com/doi/10.1002/1097-0142(1950)3:1%3C32::AID-CNCR2820030106%3E3.0.CO;2-3"
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>Youden 指数の原著論文。</p>\n<p>感度と特異度のバランスから診断検査の性能を単一の指標で評価する\n「Youden J 統計量 (= 感度 + 特異度 - 1)」を提案した。</p>\n<p>ROC 曲線上で Youden 指数を最大化する点が\n最適カットオフ値の候補のひとつとして広く使われている。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "noteJa": "<p>Youden 指数の原著論文。感度と特異度のバランスから診断検査の性能を単一の指標で評価する Youden J 統計量 (= 感度 + 特異度 - 1) を提案した。</p><p>src/htest/roc.ts の coords(bestMethod = \"youden\") が ROC 閾値を選ぶ基準の原著。重み付き Youden 基準の臨床的解釈は Zweig & Campbell (1993) も参照。</p>",
+      "apiFunctions": [
+        "coords"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/roc.ts"
+      ],
+      "canonicalDOI": "https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3"
     },
     {
       "id": "yusuf_peto_lewis_collins_sleight1985",
@@ -21849,9 +22495,16 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>回帰関係の診断検定 (係数検定等) を提供する lmtest パッケージの解説記事。頑健推定と併用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "coefci",
+        "coeftest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/sandwich.ts"
+      ]
     },
     {
       "id": "zeileis2004",
@@ -21885,6 +22538,8 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>HC/HAC sandwich 共分散行列推定量の実装設計と再利用可能な計算部品を説明する論文。src/models/sandwich.ts の実装構成の根拠。</p>",
       "apiFunctions": [
+        "coefci",
+        "coeftest",
         "vcovCL",
         "vcovHC"
       ],
@@ -21953,9 +22608,16 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>WebPower パッケージの公式解説書。反復測定 ANOVA・相関などのサンプルサイズ計算に使用。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "wpCorrelation",
+        "wpRmanova"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/webPower.ts"
+      ]
     },
     {
       "id": "zhu_byrd_lu_nocedal1997",
@@ -22110,6 +22772,54 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "zweig_campbell1993",
+      "citationKey": "zweig_campbell1993",
+      "type": "article",
+      "title": "Receiver-operating characteristic (ROC) plots: a fundamental evaluation tool in clinical medicine",
+      "authors": [
+        "Zweig MH",
+        "Campbell G"
+      ],
+      "year": 1993,
+      "publication": {
+        "journal": "Clinical Chemistry",
+        "volume": 39,
+        "issue": 4,
+        "pages": "561-577"
+      },
+      "identifiers": {
+        "DOI": "10.1093/clinchem/39.4.561",
+        "PMID": "8472349"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/clinchem/39.4.561",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/8472349/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/clinchem/39.4.561"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8472349/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/clinchem/article-abstract/39/4/561/5646806"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ROC 曲線を診断精度の評価、尤度比、閾値選択に用いる方法を概説する。src/htest/roc.ts の coords の cost と prevalence に基づく重み付き Youden 基準の背景。Youden index 自体は Youden (1950)、二つの最適カットポイント基準の相違は Perkins & Schisterman (2006) を参照。</p>",
+      "apiFunctions": [
+        "coords"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/roc.ts"
+      ]
     }
   ]
 }
