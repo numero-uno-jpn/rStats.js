@@ -1001,7 +1001,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Coefficient of determination",
+      "definition": "The coefficient of determination for a fitted linear model: the model sum of squares divided by the model sum of squares plus the residual sum of squares. With an intercept, the model sum of squares is the weighted or unweighted sum of squared deviations of fitted values from their mean; without an intercept, it is the weighted or unweighted sum of squared fitted values (the uncentered definition).",
       "translations": {
         "en": "R-squared",
         "ja": "決定係数",
@@ -1013,7 +1013,8 @@
         "ptBR": "R²"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in regression/model summaries as the coefficient of determination, subject to the model's definition of explained variation."
+      "context": "The `rSquared` field of `LmResult` returned by `lm()` and its formula interface. The calculation uses the rows with nonzero weight and respects the model's observation weights when present.",
+      "note": "Do not assume every model family defines R-squared with this linear-model sum-of-squares formula. Keep distinct from adjusted R-squared and model-specific pseudo-R-squared measures."
     },
     {
       "id": "fStatistic",
