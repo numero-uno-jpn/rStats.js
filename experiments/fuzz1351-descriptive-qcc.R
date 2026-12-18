@@ -4,7 +4,7 @@
 # fuzz1351-descriptive-qcc; briefs/check-1.35.1/arrays/). Run with the shared part:
 # cat experiments/fuzz1351-lib.R experiments/fuzz1351-descriptive-qcc.R | Rscript --vanilla -. The data are drawn per
 # row (experiments/fuzz1351-lib.R draw) with the row's axes; a matrix is recorded by rows with its number of rows (NA
-# as "NA"). qcc's run.length is set through qcc.options and put back. Public calls only, without plots.
+# as "NA"). qcc's run.length is set through qcc.options (in the global environment) and put back. Public calls only, without plots.
 suppressPackageStartupMessages(library(qcc))
 pdf(NULL)
 
@@ -1762,11 +1762,15 @@ data_rec <- function(d) if (is.matrix(d)) mat_rec(d) else num(d)
 sizes_of <- function(l, type, ng) switch(l, default = NULL, given = if (type == "u") sample(c(1, 1.5, 2, 2.5), ng, TRUE) else sample(40:60, ng, TRUE),
   ">=1" = if (type %in% c("p", "np", "u")) one(c(50, 3)) else level_num(l), level_num(l))
 METHODS <- c("MR", "MVLUE-R", "MVLUE-SD", "RMSDF", "SD", "UWAVE-R", "UWAVE-SD")
+# qcc.options called inside a function does not change the run length qcc uses (experiments/w147/w3/11c-qcc-options-scope.R,
+# D1513): the call is made in the global environment, as at top level (17-qcc-options-global.R). Until 1.47.0 it was
+# called here directly, so every case with a run.length was computed with 7.
+set_run_length <- function(rl) do.call(qcc.options, list(run.length = rl), envir = globalenv())
 with_run_length <- function(rl, expr) {
   if (is.null(rl)) return(expr)
-  old <- qcc.options("run.length")
-  qcc.options(run.length = rl)
-  on.exit(qcc.options(run.length = old))
+  old <- unlist(qcc.options("run.length"))
+  set_run_length(rl)
+  on.exit(set_run_length(old))
   expr
 }
 

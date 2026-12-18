@@ -4,3 +4,5 @@
 - `density` with `from` and `to` inside the data leaves out the points beyond `to + 4 bw`, as R (they added their kernel's tail before: 1.4e-5 relative off R).
 - `lowess` decides which points are fitted (the `delta` cut) on the x given, as R: the x centred first made `x + delta` round otherwise, so that on a grid such as 0, 0.01, ... the fits were at other points than R's (3.8e-3 relative off R).
 - `chol` scales each row by the reciprocal of its pivot, as LAPACK behind R, so that a matrix whose leading minor is 0 up to rounding is decided as R decides it; `rWishart` of such a Sigma stops with R's "'scal' matrix is not positive-definite" (it drew from it before).
+- `rmaGlmm` and `rmaMv` compute AICc as metafor, AIC + 2q(q + 1) / max(n − q − 1, 1): with as many parameters as observations (n − q − 1 ≤ 0) it was 2q (q + 1 − n) smaller.
+- `rmaGlmm` notes "Some yi/vi values are NA." after a study estimate escalc recoded from ±Inf or a table drop00 leaves out, and counts the tables left out ("1 study with NAs omitted from model fitting.", as metafor; it said "Studies with NAs omitted ...").

@@ -421,6 +421,58 @@
       ]
     },
     {
+      "id": "D1518",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **rma without intercept: Q_E and τ² as if yi were centred** (`rma` with `intercept: false`; 1.47.0): metafor's rma fits the coefficients of the model without intercept, but its test of residual heterogeneity QE and its τ² (DL, REML, ML, PM, SJ; also with weights = 1/vi) are those of yi − mean(yi): they do not change when a constant is added to yi, as they must for a model without intercept, and QE equals the weighted residual sum of squares of lm(yi − mean(yi) ~ 0 + x) (33.47 where the model's is 55.83). In the fuzz case (an outlying estimate) metafor's REML τ² is 1716.3 where its own restricted log-likelihood is higher at 1879.7, rStats.js's estimate. rStats.js fits the model given. experiments/w147/w3/20-rema-outlier.R, 20c-rema-qe.R, 21-rema-shift.R.",
+        "ja": "- **切片のない rma: yi を中心化したかのような Q_E と τ²** (`rma` の `intercept: false`; 1.47.0): metafor の rma は切片のないモデルの係数を推定しますが、残差の異質性の検定 QE と τ² (DL・REML・ML・PM・SJ。weights = 1/vi でも) は yi − mean(yi) のものです。yi に定数を足しても変わらず (切片のないモデルなら変わるはず)、QE は lm(yi − mean(yi) ~ 0 + x) の重みつき残差平方和に等しくなります (モデルのものは 55.83 のところ 33.47)。外れた推定値を含む fuzz の例では metafor の REML の τ² は 1716.3 で、metafor 自身の制限つき対数尤度は rStats.js の推定値 1879.7 のほうが高くなります。rStats.js は与えたモデルを当てはめます。experiments/w147/w3/20-rema-outlier.R、20c-rema-qe.R、21-rema-shift.R。"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output: QE and tau2 without intercept unchanged by a shift of yi and equal to those of yi - mean(yi) (experiments/w147/w3/21-rema-shift.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/21-rema-shift.txt",
+        "experiments/w147/w3/20-rema-outlier.txt",
+        "test/fuzz1351-tests-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D0807",
       "kind": "item",
       "section": {

@@ -20,9 +20,9 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (128)
+- [R の誤り](#r-bug) (129)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (401)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (227)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (228)
 - [意図的な違い](#design-choice) (635)
 - [R に合わせた挙動](#matched) (60)
 - [対応していないもの](#unsupported) (34)
@@ -204,6 +204,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1025 | 1.34.1 | `rma(yi, vi, mods = x, intercept = FALSE)` | **R:** QE がモデルの Pearson 残差の二乗和にならない: yi = (0.7372, 0.2152)、vi = (0.02769, 0.03306)、x = (1.38, −2.21) で 0.2368 (当てはめ値 b x、b = 0.10325 の残差では 18.719)。QEp・I2・H2 と QE に基づく推定量 (DL・HS・HSk) もずれる (残差が大きいのに tau2 0)<br>**rStats.js:** QE = sum((yi − x b)² / vi) = 18.719 (R 自身の Pearson 残差の二乗和) | R: R 本体; R の誤り: 確定 |
 | D1064 | 1.35.0 | GEN の 1 列の rma.mv の AIC | (`rmaMv`、1.35.0): rmaMv は推定したパラメータを数えます。metafor は 1 列の GEN の項 (<code>~ 0 + x &#124; outer</code>) で 1 つ多く数えます (p = 2・tau2 固定で 3)。 | R: metafor; R の誤り: 疑い |
 | D1496 | 1.47.0 | 度数が欠測のときの meta の Mantel-Haenszel 推定値 | (`metabin`・`metainc`、1.47.0): meta の Mantel-Haenszel の和は、和ごとに欠測の項を除くので、一方の群の度数だけが欠測の研究 (他方の群の度数と標本の大きさまたは時間はある) はもう一方の和に残ります。`metabin(e1 = c(12, NA, 20, 5, 15), n1 = c(100, 80, 150, 60, 120), e2 = c(18, 10, 25, 9, 14), n2 = c(100, 85, 150, 62, 118))` の共通効果の対数リスク比は k = 4 で -0.37595 ですが、残りの 4 研究だけの metabin は -0.23881 です。e1 がすべて欠測なら推定値は -Inf です。metainc も同じです (IRR と IRD)。このときその研究の共通効果の重みはもう一方の和の項 (時間が欠測なら NA) で、Q.Cochrane の Q、metainf (e1[3] が欠測のとき、1 番目の研究を除いた値が -0.715。使った研究だけなら -0.147)、metacum にも誤りが及びます。rStats.js はその研究を両方の和から除きます。推定値は欠測のない研究だけの meta の値 (-0.23881) で、その研究の重みは 0 です。experiments/w147/w1num2/01-meta-missing.R、experiments/w147/w1num2/01b-meta-mh-subsets.R。 | R: meta; R の誤り: 疑い |
+| D1518 | 1.47.0 | 切片のない rma: yi を中心化したかのような Q_E と τ² | (`rma` の `intercept: false`; 1.47.0): metafor の rma は切片のないモデルの係数を推定しますが、残差の異質性の検定 QE と τ² (DL・REML・ML・PM・SJ。weights = 1/vi でも) は yi − mean(yi) のものです。yi に定数を足しても変わらず (切片のないモデルなら変わるはず)、QE は lm(yi − mean(yi) ~ 0 + x) の重みつき残差平方和に等しくなります (モデルのものは 55.83 のところ 33.47)。外れた推定値を含む fuzz の例では metafor の REML の τ² は 1716.3 で、metafor 自身の制限つき対数尤度は rStats.js の推定値 1879.7 のほうが高くなります。rStats.js は与えたモデルを当てはめます。experiments/w147/w3/20-rema-outlier.R、20c-rema-qe.R、21-rema-shift.R。 | R: metafor; R の誤り: 疑い |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
@@ -1181,6 +1182,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1339 | 1.35.1 | 1e±150 付近の推定値、1e8 のオフセット、または 1e8 の重みでのメタ分析 | (`rma`、`rmaMv` とそのほか, 1.35.1): metafor の和は桁を失います (QM、H²、tau2、標準誤差がずれ、rStats.js が有限のところで NA。rma.mv の係数は 1e133 ずれ、1e-150 では NaN)。rStats.js は 2 のべきでスケーリングし、共通の値を引きます (D0809 と同じ)。 | R: metafor |
 | D1342 | 1.35.1 | rma.mv の許容誤差 | (`rmaMv`、`confintRmaMv`、`profileRmaMv`、`predictRmaMv`; 1.35.1): metafor は uniroot の既定の許容誤差 (約 1.2e-4) でプロファイルの限界を見つけ、nlminb の既定の許容誤差で推定値を求めます (大きな成分が 2e-5 ずれ、6.16853 に対して 6.16842 で、プロファイルの既定の範囲もそれに従います。予測区間は約 1e-6 異なります)。rStats.js は 1e-10 までです。 | R: metafor |
 | D1343 | 1.35.1 | rma.mv の confint での分散成分の上限 | (`confintRmaMv`, 1.35.1): metafor の探索は max(10, 100 est) で停止し、プロファイルがまだ切断より上にあるのに、警告なしでその端を報告します。rStats.js は交差するまで広げます。 | R: metafor |
+| D1517 | 1.47.0 | 事象 0 の研究を含む rma.glmm の異質性の Wald 検定 | (`rmaGlmm` の IRLN; 1.47.0): 事象のない研究の飽和モデルでの推定値は −∞ です。R の glm は収束の判定で止まるまでそこへ向かって進み、metafor の QE.Wld はどこまで進んだかで変わります (glm の既定の epsilon で 6.864587、1e−12 で 6.848826、1e−14 で 7.410518、ダミーの共分散が倍精度で逆行列を持たなくなると NA と "Cannot invert the Hessian for the saturated model."。add = 0, to = "all" でも同じ)。rStats.js は極限の値を返し、そこではその研究の寄与は 0 です (6.864583。CM.EL の D0876 と同じ)。experiments/w147/w3/18-glmm-irln.R、19-glmm-control-rema.R。 | R: metafor |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 

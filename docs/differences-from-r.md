@@ -19,9 +19,9 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (128)
+- [Where R is in error](#r-bug) (129)
 - [Where R fails and rStats.js returns a value](#r-fails) (401)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (227)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (228)
 - [Deliberate differences](#design-choice) (635)
 - [Behaviour matched to R](#matched) (60)
 - [Not supported](#unsupported) (34)
@@ -203,6 +203,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1025 | 1.34.1 | `rma(yi, vi, mods = x, intercept = FALSE)` | **R:** QE is not the sum of the model's squared Pearson residuals: 0.2368 for yi = (0.7372, 0.2152), vi = (0.02769, 0.03306), x = (1.38, −2.21), whose fitted values b x (b = 0.10325) leave 18.719; with it QEp, I2, H2 and the estimators built on QE (DL, HS, HSk: tau2 0 where the residuals call for more)<br>**rStats.js:** QE = sum((yi − x b)² / vi) = 18.719, the sum of R's own squared Pearson residuals | R: base R; error of R: confirmed |
 | D1064 | 1.35.0 | AIC of rma.mv with one GEN column | (`rmaMv`, 1.35.0): rmaMv counts the estimated parameters; metafor counts one more for a GEN term with one column (<code>~ 0 + x &#124; outer</code>: 3 with p = 2 and tau2 fixed). | R: metafor; error of R: suspected |
 | D1496 | 1.47.0 | meta's Mantel-Haenszel estimate with a missing event count | (`metabin`, `metainc`; 1.47.0): meta's Mantel-Haenszel sums leave out the missing terms of each sum apart, so that a study with a missing event count in one group (the other group's count and the sample sizes or times given) stays in the other sum. `metabin(e1 = c(12, NA, 20, 5, 15), n1 = c(100, 80, 150, 60, 120), e2 = c(18, 10, 25, 9, 14), n2 = c(100, 85, 150, 62, 118))` gives the common log risk ratio -0.37595 with k = 4, where metabin on the four other studies gives -0.23881; with every e1 missing the estimate is -Inf; metainc likewise (IRR and IRD). The study's common weight is then its term of the other sum (NA where a time is missing), and Q.Cochrane's Q, metainf (with e1[3] missing, leaving out the first study gives -0.715, where the studies used give -0.147) and metacum carry the error. rStats.js leaves the study out of both sums: its estimate is meta's on the studies without a missing value (-0.23881), the study's weights 0. experiments/w147/w1num2/01-meta-missing.R, experiments/w147/w1num2/01b-meta-mh-subsets.R. | R: meta; error of R: suspected |
+| D1518 | 1.47.0 | rma without intercept: Q_E and τ² as if yi were centred | (`rma` with `intercept: false`; 1.47.0): metafor's rma fits the coefficients of the model without intercept, but its test of residual heterogeneity QE and its τ² (DL, REML, ML, PM, SJ; also with weights = 1/vi) are those of yi − mean(yi): they do not change when a constant is added to yi, as they must for a model without intercept, and QE equals the weighted residual sum of squares of lm(yi − mean(yi) ~ 0 + x) (33.47 where the model's is 55.83). In the fuzz case (an outlying estimate) metafor's REML τ² is 1716.3 where its own restricted log-likelihood is higher at 1879.7, rStats.js's estimate. rStats.js fits the model given. experiments/w147/w3/20-rema-outlier.R, 20c-rema-qe.R, 21-rema-shift.R. | R: metafor; error of R: suspected |
 
 <a id="r-bug-estimated-marginal-means"></a>
 
@@ -1180,6 +1181,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1339 | 1.35.1 | Meta-analyses of estimates near 1e±150, with an offset of 1e8 or a weight of 1e8 | (`rma`, `rmaMv` and the rest, 1.35.1): metafor's sums lose their digits (QM, H², tau2 and the standard errors off, NA where rStats.js is finite; rma.mv's coefficients 1e133 apart, NaN at 1e-150); rStats.js scales by powers of 2 and subtracts the common value (as D0809). | R: metafor |
 | D1342 | 1.35.1 | rma.mv's tolerances | (`rmaMv`, `confintRmaMv`, `profileRmaMv`, `predictRmaMv`; 1.35.1): metafor finds the profile bounds with uniroot's default tolerance (about 1.2e-4) and its estimates at nlminb's default tolerance (a large component 2e-5 off, 6.16842 for 6.16853, with the profile's default range following it; prediction intervals about 1e-6 apart); rStats.js's are to 1e-10. | R: metafor |
 | D1343 | 1.35.1 | The upper bound of a variance component in confint of rma.mv | (`confintRmaMv`, 1.35.1): metafor's search stops at max(10, 100 est) and reports that end, without a warning, where the profile is still above the cut; rStats.js widens until it crosses. | R: metafor |
+| D1517 | 1.47.0 | rma.glmm's Wald test of heterogeneity with a study of zero events | (`rmaGlmm` with IRLN; 1.47.0): the saturated model's estimate of a study without events is −∞. R's glm runs toward it until its convergence test stops, and metafor's QE.Wld depends on how far: 6.864587 with glm's default epsilon, 6.848826 with 1e−12, 7.410518 with 1e−14, or NA with "Cannot invert the Hessian for the saturated model." when the dummies' covariance is no longer invertible in double precision (also with add = 0, to = "all"). rStats.js gives the limit, to which such a study contributes 0 (6.864583; as D0876 for CM.EL). experiments/w147/w3/18-glmm-irln.R, 19-glmm-control-rema.R. | R: metafor |
 
 <a id="r-inaccurate-estimated-marginal-means"></a>
 

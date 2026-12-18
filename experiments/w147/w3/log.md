@@ -238,3 +238,40 @@ models-1, mv-1 .. mv-4, plot-2, plot-3, reg-1 .. reg-6, roc-2, roc-5, surv-1, su
 - New error texts: rWishart "'scal' matrix is not positive-definite" (R's); nlm "minimization function has no good
   digits in nlm" (R's); constrOptim's messages "Objective function increased at outer iteration i" / "... decreased
   ..." (R's, convergence 11). No warning text added or changed; no line of the warning catalog supplement moved.
+
+# Batch 2 (2026-12-18, the 31 identifiers left and the two findings)
+
+From 722bd2a3c. test/helpers/fuzz.ts takes FUZZ_SKIP_KNOWN=<regex> (the known entries whose reason matches are left
+out, so that their cases show with FUZZ_DUMP; the stale check skips them too): the triage of one identifier without
+editing the test.
+
+## qcc's run length (finding i, started)
+
+- 17-qcc-options-global.R: qcc.options called through do.call(..., envir = globalenv()) from inside a function takes
+  effect (16: no runs on 12 points; 10: 10..12; 2.5 the fractional points) and is put back. The experiment's
+  with_run_length now does so (experiments/fuzz1351-descriptive-qcc.R and oracle/_fuzz1351-descriptive-qcc.R, the same
+  text). The fixture: below.
+
+## meta-2, meta-3, meta-4 (rma.glmm, rma)
+
+- FUZZ_SKIP_KNOWN on the three: rma#18 (meta-4), rma.glmm#395 (QE.Wld 6.86 vs 7.41), #440 (AICc 26.5 vs 30.5), #580
+  (QE.Wld vs NA, the note "Some yi/vi values are NA.", "Cannot invert the Hessian for the saturated model.").
+- 18-glmm-irln.R: (A) case 395's QE.Wld does not depend on add/to (6.864587 with R's default control); (B) the
+  saturated glm by hand: its Wald changes with glm's epsilon (6.864583 at 1e-8, 6.798 at 1e-12): the zero-count
+  studies' estimates run to -Inf; (D) AICc = AIC + 2q(q + 1) / max(n - q - 1, 1) in rma.glmm (k 2..4, EE and ML) and
+  rma.mv (ML, and REML with n = k - p); rStats.js had -2 ll + 2qn / max(n - q - 1, 1) (the same only for n - q - 1 >= 1);
+  (E) "Some yi/vi values are NA." follows every missing estimate (recoded Inf, a table drop00 leaves out), and the
+  omission note is counted ("1 study with NAs omitted ..."; rStats.js said "Studies with NAs omitted ...").
+- 19-glmm-control-rema.R: case 395's QE.Wld at glm epsilon 1e-8, 1e-10, 1e-12, 1e-14: 6.864587, 6.864439, 6.848826,
+  7.410518 (the experiment used 1e-14); case 580 with the default control 28.92209 (rStats.js 28.92351, the limit),
+  with the experiment's NA and "Cannot invert the Hessian". Two double-zero tables: "2 studies with NAs omitted ...".
+- Fixed (a): rmaGlmm's notes (counted omission, "Some yi/vi values are NA."), the AICc of rmaGlmm and rmaMv
+  (c13-glmm-e.mts: every designed case then R's). The Wald: D1517 (r-inaccurate; the KNOWN: IRLN with a zero count).
+- meta-4 (case 18, REML without intercept): 19 part 3: metafor's own REML logLik is higher at rStats.js's 1879.7 than
+  at its 1716.3, from every tau2.init. 20-rema-outlier.R: so for every size of the outlier and for ML (R 1544.7, the
+  maximum 1691.7). 20b: metafor's QE without intercept (302587.18) is not the weighted RSS of lm(yi ~ 0 + x)
+  (329078.79), model.matrix the plain x. 20c: never (simple data too: 1.833 for 0.5). c17-rema-qe.mts: R's QE, its REML
+  and ML tau2 are, to all digits, those of yi - mean(yi) (unweighted mean) on x. 21-rema-shift.R: QE and tau2 of
+  EE, DL, REML, ML, PM, SJ without intercept do not change with a shift of yi (also with weights = 1/vi): D1518 (r-bug,
+  suspected); the KNOWN checks that rStats.js on yi - mean(yi) gives R's QE and tau2 (b).
+- Tests: unresolved147 (AICc of rma.glmm and rma.mv, the notes); the 31 test files of rma.glmm / rma.mv / AICc pass.

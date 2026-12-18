@@ -1224,7 +1224,9 @@ export function rmaMv(yi: readonly number[], V: readonly number[] | readonly (re
   const llML = ev.llML - shift, llREML = ev.llREML - (k - p) * Math.log(c) + (p > 0 ? 0.5 * logDetSym(XtX, p) : 0);
   const logDetV = logDetSym(Vk, k) + 2 * k * Math.log(c);
   const llSat = -0.5 * (k * Math.log(2 * Math.PI) + logDetV);
-  const stats = (ll: number, n: number, dev: number): RmaMvFitStats => ({ ll, dev, AIC: -2 * ll + 2 * nPar, BIC: -2 * ll + nPar * Math.log(n), AICc: -2 * ll + (2 * nPar * n) / Math.max(n - nPar - 1, 1) });
+  // AICc = AIC + 2 q (q + 1) / max(n - q - 1, 1), as metafor (1.47.0, W3: the form -2 ll + 2 q n / max(n - q - 1, 1)
+  // before differed with as many parameters as observations, e.g. REML's n = k - p; experiments/w147/w3/18-glmm-irln.R, D)
+  const stats = (ll: number, n: number, dev: number): RmaMvFitStats => ({ ll, dev, AIC: -2 * ll + 2 * nPar, BIC: -2 * ll + nPar * Math.log(n), AICc: -2 * ll + 2 * nPar + (2 * nPar * (nPar + 1)) / Math.max(n - nPar - 1, 1) });
   const fitStats = { ML: stats(llML, k, -2 * (llML - llSat)), REML: stats(llREML, k - p, -2 * llREML) };
   const comp = (g: ParamSpec["group"], term?: number): number[] => ps.filter((s) => s.group === g && (term === undefined || s.term === term)).map((s) => s.value * s.unit);
   const fixedOf = (g: ParamSpec["group"]): boolean[] => ps.filter((s) => s.group === g).map((s) => s.fixed);

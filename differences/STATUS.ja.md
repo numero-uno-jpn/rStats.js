@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1516 件 (箇条書き 1074、表の行 442)、報告 79 件。
+項目 1518 件 (箇条書き 1076、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 227 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-inaccurate` | 228 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 401 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 128 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-bug` | 129 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 635 | rStats.js の設計上の選択 |
 | `matched` | 60 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 34 | rStats.js にない R の機能 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1375 | 該当しない |
-| `suspected` | 80 | 疑い |
+| `n/a` | 1376 | 該当しない |
+| `suspected` | 81 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1516 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1518 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -56,14 +56,14 @@
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
 | 管理図と一対比較 (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 15 |  | 3 |  | 10 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 56 | 3 | 8 | 11 | 26 | 1 | 1 | 6 |
+| 時系列とメタ分析 (1.20.0) | 57 | 3 | 8 | 12 | 26 | 1 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | 推定周辺平均 (1.23.0) | 25 | 4 | 5 |  | 13 |  | 3 |  |
 | 推定周辺平均の続き (1.24.0) | 11 |  | 3 | 1 | 6 |  | 1 |  |
 | 順序のあるモデル (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | 生存時間解析の続き (1.26.0) | 31 | 2 | 7 | 4 | 16 |  | 1 | 1 |
-| メタ分析の続き (1.27.0) | 46 | 8 | 9 | 2 | 21 | 3 | 2 | 1 |
+| メタ分析の続き (1.27.0) | 47 | 9 | 9 | 2 | 21 | 3 | 2 | 1 |
 | 検定の残り (1.28.0) | 21 | 3 | 3 | 4 | 10 |  | 1 |  |
 | R 本体の統計 (小さくてよく使うもの) (1.29.0) | 10 |  |  | 3 | 5 |  | 1 | 1 |
 | 平滑化 (1.30.0) | 23 |  | 2 | 7 | 12 |  | 1 | 1 |
@@ -94,7 +94,7 @@
 | 回帰 (`regression`) | 137 | 14 | 29 | 4 | 77 | 6 | 1 | 6 |
 | 混合モデル (`mixed-models`) | 77 | 7 | 19 | 5 | 43 |  | 2 | 1 |
 | 生存時間解析 (`survival-analysis`) | 113 | 4 | 27 | 8 | 66 | 1 | 5 | 2 |
-| メタ分析 (`meta-analysis`) | 73 | 12 | 13 | 4 | 34 | 5 | 3 | 2 |
+| メタ分析 (`meta-analysis`) | 75 | 13 | 13 | 5 | 34 | 5 | 3 | 2 |
 | 推定周辺平均 (`estimated-marginal-means`) | 37 | 6 | 9 | 1 | 17 |  | 4 |  |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 63 | 4 | 13 | 10 | 29 | 2 | 1 | 4 |
@@ -114,7 +114,7 @@
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 458 | 58 | 113 | 40 | 220 | 13 | 6 | 8 |
 | `lme4` | 53 | 8 | 10 | 3 | 31 |  | 1 |  |
-| `metafor` | 37 | 9 | 8 | 1 | 13 | 5 | 1 |  |
+| `metafor` | 39 | 10 | 8 | 2 | 13 | 5 | 1 |  |
 | `MASS` | 29 | 4 | 9 | 5 | 10 |  | 1 |  |
 | `emmeans` | 28 | 7 | 8 |  | 11 |  | 2 |  |
 | `survival` | 25 | 1 | 8 | 3 | 9 |  | 3 | 1 |
@@ -204,11 +204,11 @@
 | `overflow` | 320 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 49 | 194 | 6 | 65 | 2 |  | 4 |
 | `scale` | 167 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 19 | 99 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | 同順位 | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 234 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 61 | 19 | 115 | 9 | 1 | 12 |
+| `degenerate` | 235 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 17 | 61 | 20 | 115 | 9 | 1 | 12 |
 | `missing` | 156 | 欠測値 (データの NA・NaN) | 1 | 57 | 15 | 69 | 10 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 212 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
-| `convergence` | 232 | 反復と最適化: 止まる所、最大点、初期値 | 44 | 51 | 17 | 95 | 10 | 3 | 12 |
+| `convergence` | 233 | 反復と最適化: 止まる所、最大点、初期値 | 45 | 51 | 17 | 95 | 10 | 3 | 12 |
 | `random` | 118 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 10 | 19 | 12 | 69 | 3 | 5 |  |
 | `exact` | 46 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
 | `large` | 69 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 11 | 10 | 39 | 1 |  |  |
@@ -219,7 +219,7 @@
 | `r-version` | 68 | R やパッケージの版による | 25 | 11 | 15 | 12 | 4 |  | 1 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
-| `weights` | 149 | 重み (ケース・度数・抽出) | 10 | 38 | 10 | 75 | 8 | 5 | 3 |
+| `weights` | 150 | 重み (ケース・度数・抽出) | 10 | 38 | 11 | 75 | 8 | 5 | 3 |
 | `dates-calendar` | 4 | 日付と暦 |  | 1 | 1 | 2 |  |  |  |
 
 ## 版ごと
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 29 | 2 | 7 | 8 | 5 | 7 |  |  |
+| 1.47.0 | 31 | 3 | 7 | 9 | 5 | 7 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -443,6 +443,7 @@
 | D0803 | 確定 |  | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
 | D0805 | 確定 |  | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
+| D1518 | 疑い | metafor |  | 切片のない rma: yi を中心化したかのような Q_E と τ² (rma の intercept: false; 1.47.0): metafor の rma … |
 | D0807 | 確定 | base-r | R014 | 欠測のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
 | D1248 | 疑い | base-r |  | 1000 年より前の暦 (easter、bizdays; 1.35.1): R のその年の日付は解釈できないので ("character string is not in a standard unambiguous … |
 | D1249 | 疑い | base-r |  | 観測が 1 つ、または定数の応答での cvLm (cvLm, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR … |
@@ -601,6 +602,7 @@
 - D1211 r-bug (suspected) without a report: - **ca with nd in [0, 1) and caCoord of one dimension** (`ca`, `caCoord`; 1.35.1
 - D1513 r-bug (suspected) without a report: - **qcc.options set inside a function** (`qcc` with `runLength`; 1.47.0): qcc.op
 - D1190 r-bug (suspected) without a report: - **OC curves of attribute charts with a lower limit that is not an integer** (`
+- D1518 r-bug (suspected) without a report: - **rma without intercept: Q_E and τ² as if yi were centred** (`rma` with `inter
 - D1249 r-bug (suspected) without a report: - **cvLm on one observation or on a constant response** (`cvLm`, 1.35.1): of one
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 

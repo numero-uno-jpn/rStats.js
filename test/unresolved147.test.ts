@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { constrOptim, integrate, nlm, spline, splinefun } from "../src/entries/numerics.js";
 import { chol, density, rWishart } from "../src/index.js";
 import { lowess } from "../src/entries/descriptive.js";
+import { rmaGlmm, rmaMv } from "../src/entries/tests.js";
 
 describe("splines of knots about 1e+-300 apart (UNRESOLVED-num-2, D1504)", () => {
   it("builds a hyman spline of knots 1e300 apart in x / 2^k: its value at a knot is the knot's", () => {
@@ -124,5 +125,27 @@ describe("chol scales each row by the pivot's reciprocal, as LAPACK behind R (UN
     const c = 2 ** -1015 * 1.7;
     expect(chol([[c, c], [c, c]])[1]![1]).toBe(2.5147644555242061e-161);
     expect(() => rWishart(1, 3, [[6.8782825469970707e-306, 6.8782825469970707e-306], [6.8782825469970707e-306, 6.8782825469970707e-306]])).toThrow("'scal' matrix is not positive-definite");
+  });
+});
+
+describe("rma.glmm's AICc and its notes on missing estimates (UNRESOLVED-meta-2, -3)", () => {
+  it("AICc = AIC + 2q(q + 1) / max(n - q - 1, 1), as metafor, also with as many parameters as studies (experiments/w147/w3/18-glmm-irln.R, D)", () => {
+    // R: k 3, p 2 (n - q - 1 = 0): AIC 19.33255798, AICc 31.33255798 (rStats.js gave 27.33)
+    const s = rmaGlmm({ measure: "IRLN", xi: [10, 20, 30], ti: [100, 100, 100], mods: [1, 2, 4], method: "EE" })["fit.stats"];
+    expect(s.AIC).toBeCloseTo(19.33255798, 7);
+    expect(s.AICc).toBeCloseTo(31.33255798, 7);
+    // rma.mv: 3 studies, a moderator, ~ 1 | study (q 3): R's AICc 26.98832894 (ML), 30.19881974 (REML, n = k - p = 1)
+    const m = rmaMv([0.1, 0.5, 0.3], [0.01, 0.02, 0.015], { mods: [1, 2, 4], random: "~ 1 | study", data: { study: [1, 2, 3] }, method: "ML" } as never)["fit.stats"] as unknown as Record<string, { AICc: number }>;
+    expect(m.ML!.AICc).toBeCloseTo(26.98832894, 6);
+    const r = rmaMv([0.1, 0.5, 0.3], [0.01, 0.02, 0.015], { mods: [1, 2, 4], random: "~ 1 | study", data: { study: [1, 2, 3] } } as never)["fit.stats"] as unknown as Record<string, { AICc: number }>;
+    expect(r.REML!.AICc).toBeCloseTo(30.19881974, 6);
+  });
+  it("notes \"Some yi/vi values are NA.\" after a recoded infinite estimate or a table drop00 leaves out, with metafor's count", () => {
+    const irln = rmaGlmm({ measure: "IRLN", xi: [10, 20, 0, 5], ti: [100, 100, 100, 100], method: "EE", add: 0, to: "all" });
+    expect(irln.warnings).toEqual(["Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.", "Some yi/vi values are NA."]);
+    const or = rmaGlmm({ measure: "OR", ai: [10, 0, 5, 8, 0], bi: [90, 100, 95, 92, 50], ci: [12, 0, 7, 9, 0], di: [88, 100, 93, 91, 50], method: "EE" });
+    expect(or.warnings).toEqual(["2 studies with NAs omitted from model fitting.", "Some yi/vi values are NA."]);
+    // no missing estimate: no note
+    expect(rmaGlmm({ measure: "IRLN", xi: [10, 20, 0], ti: [100, 100, 100], method: "EE" }).warnings).toEqual([]);
   });
 });
