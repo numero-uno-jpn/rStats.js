@@ -63,7 +63,7 @@ At the audited 1.46.0 snapshot:
 
 The 499 linked functions carry 1,026 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 393 pending functions are not claimed to lack literature.
 
-The normalized [references-index.json](./references-index.json) The YAML source contains **454 unique record IDs** (152 imported plus 302 rStats.js-specific records). The checked-in JSON index currently contains 322 rows (321 unique IDs), omits 133 YAML records, and duplicates `cochran1954`; it must be regenerated before its identifier and API-backlink counts are relied on. It is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The index is intended for API lookup; the YAML remains the annotated source.
+The YAML source contains **454 unique record IDs** (152 imported plus 302 rStats.js-specific records). The checked-in [references-index.json](./references-index.json) currently contains 322 rows (321 unique IDs), omits 133 YAML records, and duplicates `cochran1954`; it must be regenerated before its identifier and API-backlink counts are relied on. The intended index is generated from the annotated bibliography and validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -87,7 +87,7 @@ Three hundred two rStats.js-specific records are currently present in `reference
 | `benjamini_yekutieli2001` | Benjamini & Yekutieli (2001), *The control of the false discovery rate in multiple testing under dependency* | `pAdjust(method: "BY")`. |
 | `wright1992` | Wright (1992), *Adjusted P-values for simultaneous inference* | Interpretation/background for adjusted p-values; not a replacement for each procedure's original paper. |
 
-The following grouped list shows additional representative sources added for public source comments and algorithm files; it is not a complete enumeration of all 62 records in this group. The existing `dunn1964` record was reused and its source note was expanded:
+The following grouped list shows representative sources added for public source comments and algorithm files; it is not a complete enumeration of the additions. The existing `dunn1964` record was reused and its source note was expanded:
 
 - **Clustering and class intervals:** `ckmeans2011` (Wang & Song 2011), `fisher1958`, `jenks1977`, `jiang2013`, `leisch1999`, `wand1997`.
 - **Mixed-model inference:** `kenward_roger1997`, `halekoh_hojsgaard2014`.
