@@ -3,7 +3,8 @@
  * rStats-CS: the evidence of which public function emits which warning (1.47.0 W5), for the contracts'
  * errors.warnings (scaffold.mjs reads it).
  *
- *   node scripts/rstats-cs/build-warning-evidence.mjs [--capture <runtime-capture.jsonl>] [--check]
+ *   node scripts/rstats-cs/build-warning-evidence.mjs [--capture <runtime-capture.jsonl> [--capture-src-tree <hash>]]
+ *        [--check] [--why <function>]
  *
  * Output: spec/rstats-cs/warning-evidence.json (committed). Two kinds of evidence, both mapped to the IDs of the
  * warning catalogue (src/format/warningCatalog.ts: its English templates and its patterns, read from the source, not
@@ -346,10 +347,12 @@ if (capturePath) {
     if (ids.length > 0) for (const id of ids) entry.ids.add(id);
     else entry.uncatalogued.add(shapeOf(message));
   }
-  let commit = null;
-  try { commit = execFileSync("git", ["-C", root, "rev-parse", "--short=9", "HEAD"], { encoding: "utf8" }).trim(); } catch {}
+  // the src/ the capture is taken to describe: the git tree of src/ at HEAD (--capture-src-tree <hash> when the capture
+  // was taken from another checkout)
+  let srcTree = argv.includes("--capture-src-tree") ? argv[argv.indexOf("--capture-src-tree") + 1] : null;
+  try { srcTree ??= execFileSync("git", ["-C", root, "rev-parse", "--short=12", "HEAD:src"], { encoding: "utf8" }).trim(); } catch {}
   runtime = {
-    capture: { pairs: lines.length, sources: Object.keys(bySource).length, commit },
+    capture: { pairs: lines.length, sources: Object.keys(bySource).length, srcTree },
     bySource: Object.fromEntries(Object.entries(bySource).sort(([a], [b]) => a.localeCompare(b)).map(([source, entry]) => [source, {
       ids: [...entry.ids].sort(),
       ...(entry.uncatalogued.size > 0 ? { uncatalogued: [...entry.uncatalogued].sort() } : {}),
