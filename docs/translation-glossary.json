@@ -5114,7 +5114,38 @@
         "ko": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
         "ptBR": "Cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+            "translationKey": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "difference of proportion power calculation for binomial distribution (arcsine transformation)",
+            "ja": "二項分布の比率の差の検出力の計算 (逆正弦変換)",
+            "fr": "calcul de la puissance pour la différence de proportions d'une loi binomiale (transformation arcsinus)",
+            "de": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+            "es": "cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+            "zhHans": "二项分布比例差的功效计算 (反正弦变换)",
+            "ko": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+            "ptBR": "cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)"
+          },
+          "context": "Lowercase source-key variant for the same two-proportion difference power calculation; preserve the arcsine-transform context."
+        }
+      ]
     },
     {
       "id": "repeatedMeasuresAnovaPower",
@@ -5180,7 +5211,38 @@
         "ko": "상관계수의 검정력",
         "ptBR": "poder para correlação"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "approximate correlation power calculation (arctangh transformation)",
+            "translationKey": "approximate correlation power calculation (arctangh transformation)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "approximate correlation power calculation (arctangh transformation)",
+            "ja": "相関係数の近似検出力の計算 (逆双曲線正接変換)",
+            "fr": "calcul approché de la puissance pour la corrélation (transformation arctanh)",
+            "de": "Näherungsweise Power-Berechnung für Korrelationen (Arctanh-Transformation)",
+            "es": "Cálculo de potencia aproximado para la correlación (transformación arcotangente hiperbólica)",
+            "zhHans": "相关系数的近似功效计算 (反双曲正切变换)",
+            "ko": "상관계수의 근사 검정력 계산 (역하이퍼볼릭탄젠트 변환)",
+            "ptBR": "Cálculo aproximado do poder para correlação (transformação arcotangente hiperbólica)"
+          },
+          "context": "Approximate correlation power calculation using Fisher's hyperbolic-arctangent (arctanh) transformation. The English source key misspells 'arctanh' as 'arctangh'; retain the exact key and flag the typo for source review."
+        }
+      ]
     },
     {
       "id": "betweenEffectPower",
@@ -7656,6 +7718,74 @@
           "context": "The curves are correlated/paired; compare specificity at the specified common sensitivity."
         }
       ]
+    },
+    {
+      "id": "oneProportionPower",
+      "concept": "proportion power calculation for binomial distribution (arcsine transformation)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "proportion power calculation for binomial distribution (arcsine transformation)",
+        "translationKey": "proportion power calculation for binomial distribution (arcsine transformation)",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A power and sample-size calculation for testing a single binomial proportion using the arcsine transformation.",
+      "context": "One-sample binomial proportion power analysis.",
+      "note": "",
+      "translations": {
+        "en": "proportion power calculation for binomial distribution (arcsine transformation)",
+        "ja": "二項分布の比率の検出力の計算 (逆正弦変換)",
+        "fr": "calcul de la puissance pour une proportion d'une loi binomiale (transformation arcsinus)",
+        "de": "Power-Berechnung für Anteile bei Binomialverteilung (Arcsin-Transformation)",
+        "es": "Cálculo de potencia para la proporción de una distribución binomial (transformación arcoseno)",
+        "zhHans": "二项分布比例的功效计算 (反正弦变换)",
+        "ko": "이항분포의 비율에 대한 검정력 계산 (역사인 변환)",
+        "ptBR": "Cálculo do poder para proporção na distribuição binomial (transformação arcosseno)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "medianUnbiasedMidPInterval",
+      "concept": "median-unbiased estimate & mid-p exact CI",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "median-unbiased estimate & mid-p exact CI",
+        "translationKey": "median-unbiased estimate & mid-p exact CI",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A median-unbiased point estimate of a binomial proportion together with a mid-p exact confidence interval.",
+      "context": "Exact binomial proportion inference.",
+      "note": "The mid-p interval is less conservative than a conventional exact interval; do not describe it as having the same guaranteed coverage.",
+      "translations": {
+        "en": "median-unbiased estimate & mid-p exact CI",
+        "ja": "中央値不偏推定と mid-p の正確な信頼区間",
+        "fr": "estimation médianement sans biais et IC exact mid-p",
+        "de": "median-unverzerrte Schätzung und exaktes mid-p-KI",
+        "es": "estimación mediana insesgada e IC exacto mid-p",
+        "zhHans": "中位数无偏估计与 mid-p 精确置信区间",
+        "ko": "중앙값 불편추정과 mid-p 정확 신뢰구간",
+        "ptBR": "estimativa medianamente não viesada e IC exato mid-p"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
