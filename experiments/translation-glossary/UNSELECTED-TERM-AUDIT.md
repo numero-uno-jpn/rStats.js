@@ -30,8 +30,8 @@ The audit uses source call sites and the formatter's rendering rules. A word app
 | `Hessian is numerically singular: parameters are not uniquely determined` | `src/models/clm.ts` emits it as a convergence/identifiability status and warning when the Hessian is singular. | Diagnostic status message. Preserve exact message and placeholder/text context in the warning/message system. |
 | `the Hessian is numerically singular` | `src/models/clmm.ts` emits it as a model-fit status when the Hessian fails the singularity criterion. | Diagnostic status message. Related to, but not text-identical with, the clm message above. |
 | `Not all thresholds are increasing: fit is invalid` | `src/models/clm.ts` emits it when fitted cumulative-link thresholds are not increasing. | Model-validity diagnostic message, not a reusable statistical term. |
-| `rejected` | Present as a term-map key; the corresponding producer/call site has not yet been identified in the source files inspected. | Unresolved. Do not infer that it is a generic synonym for the `reject` label in `FormatLocale.labels`; locate the actual result value and determine whether it is a decision state or a message. |
-| `not rejected` | Present as a term-map key; the corresponding producer/call site has not yet been identified in the source files inspected. | Unresolved. Likely a decision-state value, but this requires direct source evidence and a check of how it differs from “fail to reject”. |
+| `rejected` | `src/htest/equivalence.ts` uses it in `TostResult.result` and the binomial-difference equivalence result. TOST rejects when the equivalence interval lies inside the margin; the binomial version rejects when both one-sided p-values are below alpha. | **Resolved and added** as `equivalenceDecisionRejected`. It means rejection of the null of non-equivalence, so equivalence is demonstrated. It must not be read as an ordinary rejection of a no-difference null. |
+| `not rejected` | `src/htest/equivalence.ts` uses it as the alternative value of `TostResult.result` and the binomial-difference equivalence result when the equivalence criterion is not met. | **Resolved and added** as `equivalenceDecisionNotRejected`. It means equivalence was not demonstrated; it does not establish that the treatments differ or prove no effect. |
 | `exact` | `src/htest/ksTest.ts` documents an exact-p-value option and returns an `exact` flag; exact/asymptotic procedure names are also built into full method strings. | Method/calculation attribute. The exact-vs-asymptotic distinction is already captured in procedure-specific source variants; do not make a context-free concept from the adjective. |
 | `analytical` | Present as a term-map key; no direct user-facing producer was established in this pass. | Unresolved method descriptor. Find the result field or method string before excluding or defining. |
 | `categorical` | Present as a term-map key; current source scan found related factor/categorical-data concepts but no exact term-valued result producer. | Unresolved data-type descriptor. Do not assume it is interchangeable with “factor” without a call-site check. |
@@ -49,15 +49,11 @@ The audit uses source call sites and the formatter's rendering rules. A word app
 
 The `alias()` API explicitly distinguishes the Complete part (exact linear dependencies among coefficients) from the Partial part (correlations among estimates). This is a meaningful statistical/model-diagnostic concept. The next step is to trace how `AliasResult.complete` is rendered by `format()` and whether the English key is presented as a term or a property label. If it is a visible heading, promote it to a dedicated concept entry with a definition tied to aliasing; do not leave it as a context-free adjective.
 
-### 2. Locate decision-state producers
-
-Find the exact producer and renderer for `rejected` and `not rejected`. Check whether these are decisions from a clinical-trial design, hypothesis test, model selection, or another procedure. Preserve the distinction between rejecting a null hypothesis and “not rejected”; do not translate the latter as proof of no effect.
-
-### 3. Verify the remaining method/data descriptors
+### 2. Verify the remaining method/data descriptors
 
 Locate actual result producers for `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`. If they are not emitted as term values, document that the keys are legacy/unreached by current result rendering rather than inventing a glossary definition.
 
-### 4. Preserve the note/message boundary
+### 3. Preserve the note/message boundary
 
 The five sample-size/design strings and four convergence/fit strings have direct producer evidence. They are explanatory notes or complete status messages, not statistical terms. Keep them in their feature-specific message paths. Their inclusion in the terms dictionary is a legacy storage choice, not a reason to merge them into the concept glossary.
 
@@ -66,6 +62,6 @@ The five sample-size/design strings and four convergence/fit strings have direct
 - Producer or source-role references were identified for most key groups, but this does not mean that the exact `FormatLocale.terms` rendering path has been verified for every key.
 - Exact producer/render-path tracing remains open for `complete`, `rejected`, `not rejected`, `analytical`, `categorical`, `numeric`, `interpolate`, `right`, and `package`.
 - In particular, the `alias()` result's `complete` field is a property name; that alone does not prove the `terms.complete` value is rendered. The trim-and-fill `right` value is currently emitted through a label node, not a term node.
-- No unselected key has been added to the glossary in this pass.
+- Two formerly unselected keys (`rejected`, `not rejected`) were added as context-specific equivalence-decision concepts; 30 unselected keys remain.
 - No locale dictionary, runtime source, generated file, or test has been changed.
 - This audit is source-structure work, not an independent translation review.
