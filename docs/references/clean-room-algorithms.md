@@ -25,6 +25,10 @@ The following references were identified from rStats.js source comments, method 
 | Bagged clustering for class intervals | Leisch (1999), `leisch1999` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
 | Data-based histogram bin width (dpih) | Wand (1997), `wand1997` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
 | Kenward–Roger small-sample inference | Kenward & Roger (1997), `kenward_roger1997`; Halekoh & Højsgaard (2014), `halekoh_hojsgaard2014` | [src/models/kenwardRoger.ts](../../src/models/kenwardRoger.ts) |
+| Population marginal means in linear models | Searle, Speed & Milliken (1980), `searle_population_1980` | [src/models/emmGrid.ts](../../src/models/emmGrid.ts), [src/models/emmeans.ts](../../src/models/emmeans.ts) |
+| Estimated marginal means and contrast package lineage | Lenth (2016), `lenth2016_lsmeans` | [src/models/emmGrid.ts](../../src/models/emmGrid.ts), [src/models/emmeans.ts](../../src/models/emmeans.ts) |
+| Delta-method covariance after response-scale regridding | Oehlert (1992), `oehlert1992_delta` | [src/models/emmeans.ts](../../src/models/emmeans.ts) |
+| Meta-analysis fit integration for estimated marginal means | Viechtbauer (2010), `viechtbauer2010` | [src/models/emmRma.ts](../../src/models/emmRma.ts) |
 | QUADPACK adaptive quadrature | Piessens et al. (1983), `quadpack1983_book` | [src/integrate/quadpack.ts](../../src/integrate/quadpack.ts), [src/numerics/integrate.ts](../../src/numerics/integrate.ts) |
 | L-BFGS-B bound-constrained optimization | Byrd et al. (1995), `byrd_lu_nocedal_zhu1995`; Zhu et al. (1997), `zhu_byrd_lu_nocedal1997` | [src/optim/lbfgsb.ts](../../src/optim/lbfgsb.ts) |
 | Nelder–Mead, BFGS and conjugate-gradient methods | Nash (1990), `nash1990_book` | [src/optim/optim.ts](../../src/optim/optim.ts) |
