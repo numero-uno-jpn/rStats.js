@@ -777,3 +777,37 @@ Next:
 3. Continue cross-locale semantic review of the flagged concepts.
 4. Run `validate.mjs` if a repository checkout becomes available.
 5. Refresh `HANDOFF.md` with the exact branch HEAD before ending.
+
+
+## Kendall tie-corrected concordance coefficient label
+
+Reviewed the remaining `Kendall's coefficient of concordance Wt` key against the existing `kendallConcordanceW` concept and the seven locale dictionaries. This is not a separate agreement construct: it is the tie-corrected rendering of Kendall's coefficient of concordance, whereas the `W` label is the uncorrected form. The public DescTools reference manual documents that Kendall's W can be corrected for ties and that the tie-corrected output uses `Wt` (the `correct` option); this supports retaining the exact `Wt` phrase as a source variant while explicitly recording the correction in its context. The manual was used as documentation only; no package implementation/source was consulted or copied.
+
+Added `Kendall's coefficient of concordance Wt` as a source variant under `kendallConcordanceW`. Its exact English key and all seven existing locale values were independently read from their respective `src/format/*.ts` dictionaries. The main concept note now distinguishes `Wt` (tie-corrected) from `W` (uncorrected). No locale dictionary or runtime/API translation was changed.
+
+The branch's `src/htest/rankTests.ts` implementation was also checked for its Friedman rank-sum treatment of ties; this is supporting statistical context, not evidence that rStats.js implements a standalone Kendall-W procedure. The glossary entry is cataloguing the existing format-term key, not claiming a new API function or call site.
+
+Clean-room note: a web search result also surfaced an R source excerpt for an unrelated package. It was not read as evidence, used, or copied. The terminology decision above relies on the public help documentation and the repository's own locale dictionaries only.
+
+The glossary now contains **219 concepts** (67 labels + 152 terms) and **41 source variants** attached to 23 concepts. Of the 241 `FormatLocale.terms` keys, 193 are represented (152 primary + 41 variants); **48 remain unselected**. The previous manual source check covered 259 phrases; the additional Wt phrase was checked against all seven locale dictionaries, giving 260 checked phrases in total. No source mismatch, placeholder mismatch, duplicate selected key, or missing definition/context was found in this increment. `validate.mjs` remains unexecuted in a repository checkout; this is a manual source audit, not a claim that the script passes.
+
+## Current authoritative restart point
+
+- Repository: `numero-uno-jpn/rStats.js`.
+- Working branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`.
+- Starting branch tip for this increment: `4df73b4932258562984413c719ea3f82400344bb`.
+- At that comparison, the work branch was 148 commits ahead and 3 behind the base branch (merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`). No merge/rebase was performed.
+- Glossary: 219 concepts (67 labels + 152 terms), 41 source variants attached to 23 concepts.
+- `FormatLocale.terms`: 241 keys; 193 covered (152 primary + 41 variants); 48 remain unselected.
+- Source/placeholder audit: 260 phrases checked across eight languages; 0 mismatches; 219 unique IDs; no duplicate selected keys; no missing definitions or contexts.
+- Japanese API translation inventory: 27 files and 12,201 records; no missing English/Japanese values; one documented protected-token formatting exception.
+- `validate.mjs` has not been executed in a repository checkout. Do not report it as passing.
+- Outstanding semantic review flags: network-meta-analysis treatment/TE, spectral phase, ROC fixed-coordinate naming, source spelling `arctangh`, trend/remainder, and context-sensitive Japanese API terms.
+- The 48 unselected term keys remain deliberately unselected pending call-site review; do not add generic labels, parameter/value names, status strings, warnings, or near-duplicate labels mechanically.
+
+Next:
+1. Review the 41 source variants for semantic/context precision.
+2. Review the 48 remaining term keys in their actual result contexts; add only distinct statistical concepts or genuinely informative variants.
+3. Continue cross-locale semantic review of the flagged concepts.
+4. Run `node experiments/translation-glossary/validate.mjs` only when a repository checkout is available, and record the actual output.
+5. Refresh this handoff's verified content checkpoint and the work log after each substantial batch.
