@@ -153,3 +153,13 @@ the test run with FUZZ_DUMP=<dir> (the unexpected list).
     pivot and the columns (rows) before the rank.
   - At 1e-300 R's qraux holds Inf or NaN beyond the rank, and qr.Q, qr.X, kappa stop; on the rescaled matrices R gives
     values, and ours equal them (qr.Q 2e-16, qr.X 1e-15 of the largest; kappa Inf): D1512 (r-fails).
+
+## special-1: besselJ at order 82062, x 107812 (2026-12-18)
+
+- The one case (3025); mpmath's besselj gives nothing there. A first try by Bessel's integral (Gauss-Legendre on
+  pieces at 40 digits) was far too slow and its pieces too wide for 4e4 oscillations: stopped.
+- c10-besselj.py: J at the fractional orders f = 0.9724 and f + 1 from Hankel's asymptotic expansion (x = 1e5: its
+  terms fall fast; mpmath's besselj(f, x) agrees to 30 digits as a check), then the forward recurrence up to the order
+  (stable below x), at 80 and 120 digits: -0.00198684459028049343691834064453 both. rStats.js
+  -0.0019868445902804935 (5e-17 relative), R -0.0019868445902805408 (2.4e-14): R is off (D0055, r-inaccurate). The
+  test takes this reference beside the mpmath file (EXTRA) and the case falls under the besselJ "R off" rule.
