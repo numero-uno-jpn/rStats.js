@@ -49,7 +49,7 @@ Any architecture proposal must identify the concrete maintenance/correctness pro
 | Deliberately unselected `FormatLocale.terms` keys | 26 |
 | Total `FormatLocale.terms` keys | 241 |
 
-The 72 label concepts comprise 63 explicit English `FormatLocale.labels` values and 19 selected identity-fallback label keys. The seven non-English label dictionaries each contain 715 keys; the English label dictionary contains 698. There are 9 English-only keys and 26 keys present in all seven non-English dictionaries but absent from English. Do not infer omissions solely from these asymmetries.
+The 82 label concepts comprise 63 explicit English `FormatLocale.labels` values and 19 selected identity-fallback label keys. The seven non-English label dictionaries each contain 715 keys; the English label dictionary contains 698. There are 9 English-only keys and 26 keys present in all seven non-English dictionaries but absent from English. Do not infer omissions solely from these asymmetries.
 
 All 248 primary entries and all 49 variants have:
 - an exact source path in `src/format/locale.ts`;
@@ -106,7 +106,7 @@ Prioritize distinctions that can reverse interpretation:
 
 Read the reports before re-auditing these topics:
 
-- `SEMANTIC-DEFINITION-AUDIT.md`: source-grounded corrections/refinements for relative effect, ordered mean/AUC/proportion contrasts, confidence interval/level, standard error/deviation, odds/rate/variance/scale ratios, pseudomedian, rank-biserial correlation, Hodges-Lehmann location estimates, GLM families, and core model-summary quantities.
+- `SEMANTIC-DEFINITION-AUDIT.md`: source-grounded corrections/refinements for relative effect, ordered mean/AUC/proportion contrasts, confidence interval/level, standard error/deviation, odds/rate/variance/scale ratios, pseudomedian, rank-biserial correlation, Hodges-Lehmann location estimates, GLM families, core model-summary quantities, Mauchly and GG/HF repeated-measures corrections, Satterthwaite degrees of freedom, model ANOVA comparisons, regression residuals/influence measures, and GLM analysis of deviance.
 - `TRANSLATION-REVIEW-CANDIDATES.md`: spectral phase, upper one-sided binomial interval option, network-meta-analysis TE, BlandAltmanLeh package method, complete linkage, trend, and remainder translations.
 - `SOURCE-VARIANT-REVIEW.md`: all 49 exact variants and their method/design distinctions.
 - `UNSELECTED-TERM-AUDIT.md`: the 26 deliberately unselected term keys, including focused rechecks of `categorical`, `numeric`, and `interpolate`.
@@ -159,9 +159,9 @@ Do not run unrelated or expensive CI for documentation-only changes. The owner p
 
 ## 10. Immediate next actions
 
-1. Continue the semantic definition audit, prioritizing any remaining effect-size/estimand and design-specific test definitions that are still generic or ambiguous.
-2. Work through the high-priority candidates in `TRANSLATION-REVIEW-CANDIDATES.md`; keep candidate corrections separate from current locale values until independently reviewed.
+1. Continue the semantic definition audit across the remaining model families and design-specific tests; prioritize definitions whose interpretation depends on conditioning, sampling unit, null parameter, or contrast direction.
+2. Review every high-priority item in `TRANSLATION-REVIEW-CANDIDATES.md` against its source producer and each locale independently. Keep candidate corrections separate from current locale values until qualified language/statistical review is obtained.
 3. Preserve the 26 unselected term keys unless new concrete built-in producer/render-path evidence appears. The focused recheck of `categorical`, `numeric`, and `interpolate` found no such producer; do not re-audit them mechanically.
 4. Reproduce both `AliasResult.complete` and `AliasResult.partial` label gaps in a real checkout using the fixture guidance in `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md`. Do not change runtime code in this branch.
-5. Obtain a real checkout before executing/hardening `validate.mjs` or claiming TypeScript/test-suite results.
+5. Execute `validate.mjs` and any relevant focused tests in a real checkout. If a checkout cannot be obtained, report that limitation explicitly; never infer success from static checks.
 6. Keep all audit counts and this procedure synchronized with the current dataset.
