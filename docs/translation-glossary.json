@@ -872,7 +872,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Regression or model coefficients",
+      "definition": "Estimated parameter values associated with the columns or terms of a fitted model's design matrix. A coefficient may represent an intercept, a slope, or a contrast determined by the model's coding and parameterization; in a generalized linear model it is ordinarily on the linear-predictor scale. Its interpretation is model-specific and it is not automatically a marginal or causal effect.",
       "translations": {
         "en": "coefficients",
         "ja": "係数",
@@ -884,7 +884,8 @@
         "ptBR": "coeficientes"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in regression and other fitted-model results as estimated model coefficients."
+      "context": "Displayed in fitted-model results as the estimated model coefficients. In `LmResult`, `coefficients` contains the estimates in model-matrix column order (intercept first), with `NaN` for aliased columns; `coefTable` gives estimates and their inferential summaries for estimable columns.",
+      "note": "Do not conflate coefficient estimates with `effects` (the QR-transformed response vector in `LmFormulaResult`) or with standardized effect sizes and treatment-effect contrasts."
     },
     {
       "id": "residuals",
