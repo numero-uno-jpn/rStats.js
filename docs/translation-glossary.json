@@ -4618,8 +4618,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "An exact conditional test of association in categorical count data, conditioning on the table margins under the null hypothesis.",
-      "context": "Contingency-table analysis; for 2-by-2 tables the odds ratio and one-/two-sided alternatives are also reported.",
+      "definition": "An exact conditional test of independence in an r × c contingency table, conditioning on the observed row and column margins. Under the null, the table follows the corresponding multivariate hypergeometric distribution; for 2 × 2 tables the conditional distribution is a noncentral hypergeometric family indexed by the odds ratio.",
+      "context": "The `fisherTest()` result. The two-sided p-value sums the probabilities of all tables no more likely than the observed table (probability-ordering convention). For 2 × 2 tables it also reports the conditional maximum-likelihood odds ratio and an exact confidence interval; larger tables may use a Monte Carlo p-value when requested.",
       "translations": {
         "en": "Fisher's Exact Test for Count Data",
         "ja": "Fisher の正確検定 (度数データ)",
@@ -4630,7 +4630,8 @@
         "ko": "도수 자료에 대한 Fisher 정확 검정",
         "ptBR": "Teste exato de Fisher para dados de contagem"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "Do not conflate the ordinary Fisher two-sided probability-ordering p-value with the separate `midp: true` option, whose two-sided version is central (twice the smaller mid-p tail). The exact test conditions on the margins."
     },
     {
       "id": "exactBinomialTest",
@@ -4651,8 +4652,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "An exact test of a binomial success probability against a specified null probability.",
-      "context": "One-sample proportion inference.",
+      "definition": "An exact test of the simple binomial null hypothesis that the success probability equals a specified value p₀, for X successes in n Bernoulli trials. One-sided p-values are exact binomial tail probabilities; the two-sided p-value sums the null probabilities of all outcomes no more likely than the observed outcome (probability-ordering convention).",
+      "context": "The `binomTest()` result. The two-sided p-value uses probability ordering, not twice the smaller one-sided tail; the confidence interval is the equal-tailed Clopper–Pearson interval obtained from beta quantiles.",
       "translations": {
         "en": "Exact binomial test",
         "ja": "正確二項検定",
@@ -4663,7 +4664,8 @@
         "ko": "정확 이항 검정",
         "ptBR": "Teste binomial exato"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "Keep the two-sided probability-ordering p-value distinct from a central two-sided test defined as twice the smaller tail. The reported Clopper–Pearson interval is a separate interval procedure."
     },
     {
       "id": "mcnemarChiSquaredTest",
