@@ -127,6 +127,35 @@
             "ptBR": "estatística de teste"
           },
           "context": "More explicit display wording for the statistic reported by a hypothesis test. It is a source-phrase variant of the general statistic result, not a distinct inferential quantity."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "statistic",
+            "translationKey": "statistic",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "statistic",
+            "ja": "統計量",
+            "fr": "statistique",
+            "de": "Prüfgröße",
+            "es": "estadístico",
+            "zhHans": "统计量",
+            "ko": "통계량",
+            "ptBR": "estatística"
+          },
+          "context": "The `FormatLocale.terms` map uses the same English key and locale wording as the result-property label `statistic`; this is the term-map source occurrence of the general reported-statistic concept."
         }
       ]
     },
@@ -329,7 +358,38 @@
         "ptBR": "desvio padrão"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed as the standard deviation of observations or a model quantity; unlike standard error, it describes dispersion rather than estimate uncertainty."
+      "context": "Displayed as the standard deviation of observations or a model quantity; unlike standard error, it describes dispersion rather than estimate uncertainty.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "standard deviation",
+            "translationKey": "standard deviation",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "standard deviation",
+            "ja": "標準偏差",
+            "fr": "écart-type",
+            "de": "Standardabweichung",
+            "es": "desviación estándar",
+            "zhHans": "标准差",
+            "ko": "표준편차",
+            "ptBR": "desvio padrão"
+          },
+          "context": "The `FormatLocale.terms` map uses the same English key and locale wording as the result-property label `sd`; this is the term-map source occurrence of the same standard-deviation measure."
+        }
+      ]
     },
     {
       "id": "mean",
@@ -351,7 +411,38 @@
         "ptBR": "média"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed for sample/group summaries and mean-based comparisons; refers to the arithmetic mean unless the result defines otherwise."
+      "context": "Displayed for sample/group summaries and mean-based comparisons; refers to the arithmetic mean unless the result defines otherwise.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "mean",
+            "translationKey": "mean",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "mean",
+            "ja": "平均",
+            "fr": "moyenne",
+            "de": "Mittelwert",
+            "es": "media",
+            "zhHans": "均值",
+            "ko": "평균",
+            "ptBR": "média"
+          },
+          "context": "The `FormatLocale.terms` map uses the same English key and locale wording as the result-property label `mean`; this is the term-map source occurrence of the same arithmetic-mean concept."
+        }
+      ]
     },
     {
       "id": "mode",
@@ -493,7 +584,38 @@
         "ptBR": "variância"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed as a dispersion measure or model variance component; interpretation depends on the result family."
+      "context": "Displayed as a dispersion measure or model variance component; interpretation depends on the result family.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "variance",
+            "translationKey": "variance",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "variance",
+            "ja": "分散",
+            "fr": "variance",
+            "de": "Varianz",
+            "es": "varianza",
+            "zhHans": "方差",
+            "ko": "분산",
+            "ptBR": "variância"
+          },
+          "context": "The `FormatLocale.terms` map uses the same English key and locale wording as the result-property label `variance`; this is the term-map source occurrence of the same dispersion measure."
+        }
+      ]
     },
     {
       "id": "method",
@@ -869,7 +991,38 @@
         "ptBR": "correlação"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in association analyses as a standardized measure of direction and strength of relationship between variables; the specific coefficient may vary."
+      "context": "Displayed in association analyses as a standardized measure of direction and strength of relationship between variables; the specific coefficient may vary.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "correlation",
+            "translationKey": "correlation",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "correlation",
+            "ja": "相関",
+            "fr": "corrélation",
+            "de": "Korrelation",
+            "es": "correlación",
+            "zhHans": "相关",
+            "ko": "상관",
+            "ptBR": "correlação"
+          },
+          "context": "The `FormatLocale.terms` map uses the same English key and locale wording as the result-property label `correlation`; this is the term-map source occurrence of the same statistical association concept."
+        }
+      ]
     },
     {
       "id": "covariance",
