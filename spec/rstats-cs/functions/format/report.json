@@ -236,7 +236,7 @@
     ]
   },
   "semantics": {
-    "summary": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.",
+    "summary": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "details": [],
     "provenance": {
       "details": "scaffold",
@@ -307,11 +307,14 @@
   },
   "verification": {
     "tests": [
+      "test/guide12.test.ts",
       "test/report-w147.test.ts"
     ],
     "fixtures": [],
     "oracle": [],
+    "comparisonExempt": "APA-style sentences from a result's stored values (no R output to compare with: no R function writes them); the sentences of each supported result in the eight languages are checked in test/report-w147.test.ts.",
     "provenance": {
+      "comparisonExempt": "scaffold",
       "fixtures": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
