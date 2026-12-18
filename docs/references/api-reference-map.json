@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 527,
-    "needsMethodReview": 306,
+    "linked": 530,
+    "needsMethodReview": 303,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4498,9 +4498,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/auc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hanley_mcneil1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Full AUC and its interpretation as a pairwise ranking probability"
+        },
+        {
+          "id": "mcclish1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Partial AUC and the McClish standardization of a restricted ROC region"
+        }
+      ],
+      "evidence": [
+        "src/htest/roc.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.bartlett-test",
@@ -4638,9 +4651,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/bland-altman.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "bland1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Mean difference and 95% limits of agreement for two measurement methods"
+        },
+        {
+          "id": "carkeet2015",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exact parametric confidence intervals for the limits of agreement"
+        }
+      ],
+      "evidence": [
+        "src/htest/blandAltman.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.boot-ttost",
@@ -7731,9 +7757,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/roc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "hanley_mcneil1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "ROC AUC as the Mann–Whitney probability/statistic; the curve's AUC interpretation"
+        }
+      ],
+      "evidence": [
+        "src/htest/roc.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.scheffe-post-hoc",
