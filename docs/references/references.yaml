@@ -8312,3 +8312,20 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/4813380/"
     note_ja: |
       <p>潜在する連続正規変数を閾値で離散化した観測変数と、別の連続変数との相関を最尤推定する polyserial correlation の原著。src/htest/polycor.ts の polyserial 推定の根拠。</p>
+
+
+  brunner_puri2001:
+    type: article
+    authors: [Brunner E, Puri ML]
+    year: 2001
+    title: "Nonparametric Methods in Factorial Designs"
+    journal: "Statistical Papers"
+    volume: 42
+    issue: 1
+    pages: "1-52"
+    doi: "10.1007/s003620000039"
+    links:
+      DOI: "https://doi.org/10.1007/s003620000039"
+      RePEc: "https://ideas.repec.org/a/spr/stpapr/v42y2001i1p1-52.html"
+    note_ja: |
+      <p>分布の連続性や正規性を仮定せず、独立群・反復測定・不均衡デザインを含む factorial designs の相対効果と rank-based 推測を統一的に整理した論文。src/htest/free1way.ts の一元配置ノンパラメトリック推測と検出力計算の根拠。</p>
