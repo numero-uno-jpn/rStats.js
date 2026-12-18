@@ -527,7 +527,12 @@ function checkProb(v: number, name: string): void {
  * @category Hypothesis tests
  */
 export function powerRocTest(options: PowerRocTestOptions): PowerRocTestResult;
-/** One curve from {@link roc}: its AUC and sizes. */
+/**
+ * One curve from {@link roc}: its AUC and sizes.
+ *
+ * @param curve ROC curve whose AUC and case/control sample sizes are used.
+ * @param options Power, sample-size, significance-level, and variance settings for the calculation.
+ */
 export function powerRocTest(curve: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
 /** Two paired curves from {@link roc}. */
 export function powerRocTest(roc1: RocResult, roc2: RocResult, options?: PowerRocTestOptions): PowerRocTestResult;
