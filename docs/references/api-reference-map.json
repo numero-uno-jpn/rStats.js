@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 581,
-    "needsMethodReview": 252,
+    "linked": 594,
+    "needsMethodReview": 239,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -4931,9 +4931,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cox-equality.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cox proportional-hazards sample-size and event-count approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cox-equivalence",
@@ -4941,9 +4954,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cox-equivalence.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cox proportional-hazards sample-size and event-count approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cox-nis",
@@ -4951,9 +4977,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/cox-nis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Cox proportional-hazards sample-size and event-count approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.cox-zph",
@@ -6504,6 +6543,11 @@
           "id": "connor1987",
           "role": "algorithm-or-method-source",
           "appliesTo": "Conservative sample-size approximation for testing paired-proportion differences using McNemar's test"
+        },
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
         }
       ],
       "evidence": [
@@ -7157,9 +7201,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/num-d-epi.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Schoenfeld Cox-model power, sample-size and required-event formula"
+        },
+        {
+          "id": "latouche2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Competing-risk proportional-hazards sample-size approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.odds-ratio",
@@ -7391,9 +7448,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ph2simon.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "simon1989",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Optimal and minimax two-stage Phase II binomial designs"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ph2single",
@@ -7451,9 +7516,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-ct.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "freedman1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Freedman logrank-based survival-trial power and sample-size calculation"
+        },
+        {
+          "id": "rosner2006_book",
+          "role": "theoretical-background",
+          "appliesTo": "Pilot life-table estimation used in the section 14.12 variant"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-epi-int",
@@ -7471,9 +7549,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/power-epi.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Schoenfeld Cox-model power, sample-size and required-event formula"
+        },
+        {
+          "id": "latouche2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Competing-risk proportional-hazards sample-size approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.power-free1way-test",
@@ -8375,9 +8466,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ssize-ct.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "freedman1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Freedman logrank-based survival-trial power and sample-size calculation"
+        },
+        {
+          "id": "rosner2006_book",
+          "role": "theoretical-background",
+          "appliesTo": "Pilot life-table estimation used in the section 14.12 variant"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ssize-epi-int",
@@ -8395,9 +8499,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/ssize-epi.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "schoenfeld1983",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Schoenfeld Cox-model power, sample-size and required-event formula"
+        },
+        {
+          "id": "latouche2004",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Competing-risk proportional-hazards sample-size approximation"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.ssize-paired2x2",
@@ -8946,10 +9063,16 @@
           "id": "satterthwaite1946",
           "role": "algorithm-or-method-source",
           "appliesTo": "Student, Welch and Welch–Satterthwaite small-sample mean tests"
+        },
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
         }
       ],
       "evidence": [
-        "src/htest/tTest.ts"
+        "src/htest/tTest.ts",
+        "src/htest/trialSize.ts"
       ]
     },
     {
@@ -8974,11 +9097,17 @@
           "id": "schuirmann1987",
           "role": "algorithm-or-method-source",
           "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
         }
       ],
       "evidence": [
         "src/htest/tTOST.ts",
-        "src/htest/equivalence.ts"
+        "src/htest/equivalence.ts",
+        "src/htest/trialSize.ts"
       ]
     },
     {
@@ -9003,11 +9132,17 @@
           "id": "schuirmann1987",
           "role": "algorithm-or-method-source",
           "appliesTo": "two one-sided t tests and Welch-equivalence inference"
+        },
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
         }
       ],
       "evidence": [
         "src/htest/tTOST.ts",
-        "src/htest/equivalence.ts"
+        "src/htest/equivalence.ts",
+        "src/htest/trialSize.ts"
       ]
     },
     {
@@ -9022,10 +9157,16 @@
           "id": "newcombe1998",
           "role": "algorithm-or-method-source",
           "appliesTo": "independent-proportion difference interval and related score-based inference"
+        },
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
         }
       ],
       "evidence": [
-        "src/htest/propTest.ts"
+        "src/htest/propTest.ts",
+        "src/htest/trialSize.ts"
       ]
     },
     {
@@ -9045,10 +9186,16 @@
           "id": "schuirmann1987",
           "role": "algorithm-or-method-source",
           "appliesTo": "equivalence testing for differences in independent proportions"
+        },
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
         }
       ],
       "evidence": [
-        "src/htest/tostExtra.ts"
+        "src/htest/tostExtra.ts",
+        "src/htest/trialSize.ts"
       ]
     },
     {
@@ -9057,9 +9204,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-proportion-nis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "schuirmann1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Two one-sided tests framework for equivalence/non-inferiority margins"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-survival-equality",
@@ -9067,9 +9227,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-survival-equality.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "freedman1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Logrank-test sample-size calculation for clinical-trial survival endpoints"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-survival-equivalence",
@@ -9077,9 +9250,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-survival-equivalence.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "freedman1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Logrank-test sample-size calculation for clinical-trial survival endpoints"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.two-sample-survival-nis",
@@ -9087,9 +9273,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/two-sample-survival-nis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_shao_wang2003_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Sample-size formula and stated chapter/section in Chow, Shao and Wang (2003)"
+        },
+        {
+          "id": "freedman1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Logrank-test sample-size calculation for clinical-trial survival endpoints"
+        }
+      ],
+      "evidence": [
+        "src/htest/trialSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.var-roc",
