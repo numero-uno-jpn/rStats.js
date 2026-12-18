@@ -163,3 +163,23 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   missing y only, now equal to R) and was removed. 7 ksmooth test files pass.
 - D1429 rewritten: r-bug (suspected) for the missing x; the missing y matched. Tags corrected (D1429, D1443, D1444,
   D1499: the rules had added r-version, degenerate, large, output and convergence from words of the new texts).
+
+## 6. D0678 / D1325: pageTest with missing values and one block (2026-12-18)
+
+- 06-pagetest.R (PMCMRplus): a missing value is ranked after the observed values of its block, several in their order
+  (two NA in block 3 at columns 1, 2: L 141; at 4, 2: L 148; a whole block NA: L 150 = the ranks 1..4 in order, not
+  averaged), the block counts in n; NaN as NA; the long form the same; an NA group or block label: R's error "NA's are
+  not allowed in groups or blocks".
+- One block: R does NOT stop: pageTest of a 1-row matrix and the long form with one block give z 1.5588457268119895,
+  L 30 (the fixture fuzz1351-tests-htestAfrd's "single" cases have values too). The "dim(X) must have a positive
+  length" of D1325 belongs to PMCMRplus's Friedman-type comparisons (frdAllPairs*, frdManyOne*) with one block, which
+  the KNOWN of that test already applied to. rStats.js's pageTest already gave R's value for one block. So one block is
+  NOT made an error (the brief's premise came from D1325's text, which mixed the two); D1325 rewritten to say so.
+- Change: the matrix, long and formula forms rank a missing value (NaN) after the observed ones in its block (the long
+  form's cells tracked by a filled mask, NaN no longer the "empty" sentinel); infinite values stay an error. The formula
+  form (rStats.js's own) keeps the rows with a missing y in their cells (blockData's keepMissingResponse: the frame of
+  the treatment and block only, the response read at its rows), drops the rows without a treatment or block, and
+  "fail" stops on any missing value. c6-page.mts: all 16 values equal R's (matrix, long, formula).
+- Tests: pageTest.test.ts (R's values; the formula form's omit test rewritten: a whole block of missing y stays, as the
+  long form); fuzz1351-na-group's and fuzz1351-tests-htestAfrd's pageTest KNOWN removed (now equal to R). 7 files pass.
+- D0678 matched; D1325 rewritten (r-fails: the Friedman-type comparisons with one block; pageTest as R).

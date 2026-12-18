@@ -9,10 +9,10 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Class | Entries | Meaning |
 |---|---|---|
 | `r-inaccurate` | 225 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
-| `r-fails` | 397 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
+| `r-fails` | 398 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 123 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 633 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
-| `matched` | 56 | rStats.js deliberately matches R, including R's quirks |
+| `design-choice` | 631 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `matched` | 57 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 34 | a feature of R that rStats.js does not offer |
 | `note` | 31 | background or context, not a difference by itself |
 
@@ -44,7 +44,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Sample size and power for trial designs | 28 | 5 | 5 | 5 | 13 |  |  |  |
 | Meta-analysis | 5 | 1 |  |  | 3 | 1 |  |  |
 | Mixed models: confint and simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
-| Small tests: Tamhane's T2, Page's test and Grubbs' test | 12 |  | 1 | 1 | 10 |  |  |  |
+| Small tests: Tamhane's T2, Page's test and Grubbs' test | 12 |  | 2 | 1 | 8 | 1 |  |  |
 | Multivariate analysis: manova, lda and cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | Cluster analysis and classical scaling: dist, hclust, kmeans and cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
 | Autocorrelation, correspondence analysis and non-metric scaling (1.11.0) | 28 |  | 4 | 2 | 20 |  | 1 | 1 |
@@ -84,8 +84,8 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Descriptive statistics (`descriptive-statistics`) | 63 | 7 | 21 | 2 | 28 | 4 |  | 1 |
 | Data frames (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 180 | 37 | 45 | 20 | 66 | 9 | 1 | 2 |
-| Multiple comparisons (`multiple-comparisons`) | 29 | 4 | 6 | 1 | 16 | 1 | 1 |  |
+| Hypothesis tests (`hypothesis-tests`) | 180 | 37 | 46 | 20 | 64 | 10 | 1 | 2 |
+| Multiple comparisons (`multiple-comparisons`) | 30 | 4 | 7 | 1 | 16 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
 | Linear models and ANOVA (`linear-models-and-anova`) | 71 | 6 | 24 | 1 | 36 |  | 2 | 2 |
@@ -123,7 +123,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
-| `PMCMRplus` | 15 | 1 | 4 | 2 | 7 |  | 1 |  |
+| `PMCMRplus` | 16 | 1 | 5 | 2 | 6 | 1 | 1 |  |
 | `geepack` | 14 | 1 | 3 | 1 | 6 | 2 | 1 |  |
 | `pROC` | 14 | 2 | 1 | 3 | 7 |  | 1 |  |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
@@ -204,10 +204,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `overflow` | 312 | overflow and underflow beyond the double range | 47 | 192 | 5 | 63 | 1 |  | 4 |
 | `scale` | 165 | invariance under the units: data scaled by powers of ten or two, a large common value | 19 | 97 | 1 | 46 |  |  | 2 |
 | `ties` | 65 | ties and tied ranks | 2 | 12 | 9 | 32 | 5 | 3 | 2 |
-| `degenerate` | 228 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 59 | 17 | 113 | 9 | 1 | 12 |
-| `missing` | 153 | missing values (NA, NaN in data) | 1 | 56 | 14 | 70 | 8 | 2 | 2 |
+| `degenerate` | 229 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 17 | 60 | 17 | 113 | 9 | 1 | 12 |
+| `missing` | 153 | missing values (NA, NaN in data) | 1 | 57 | 14 | 68 | 9 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 214 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 157 | 10 | 1 | 1 |
+| `validation` | 212 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 155 | 10 | 1 | 1 |
 | `convergence` | 228 | iterations and optimisers: where they stop, maxima, starting values | 44 | 51 | 16 | 93 | 9 | 3 | 12 |
 | `random` | 117 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 10 | 19 | 12 | 68 | 3 | 5 |  |
 | `exact` | 46 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 20 | 8 | 3 | 12 | 3 |  |  |
@@ -252,7 +252,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.34.0 | 52 | 6 | 9 | 3 | 26 | 1 | 1 | 6 |
 | 1.34.1 | 41 | 16 | 14 | 4 | 4 | 1 | 2 |  |
 | 1.35.0 | 47 | 14 | 8 | 10 | 15 |  |  |  |
-| 1.35.1 | 301 | 43 | 90 | 35 | 108 |  | 5 | 20 |
+| 1.35.1 | 300 | 43 | 90 | 35 | 107 |  | 5 | 20 |
 | 1.36.0 | 13 |  |  |  | 13 |  |  |  |
 | 1.37.0 | 5 |  | 1 | 1 | 3 |  |  |  |
 | 1.38.0 | 14 | 4 | 4 | 4 | 1 | 1 |  |  |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 10 |  | 3 | 3 | 1 | 3 |  |  |
+| 1.47.0 | 12 |  | 4 | 3 | 1 | 4 |  |  |
 
 ## Reports to R and package authors
 

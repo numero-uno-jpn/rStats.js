@@ -21,10 +21,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 計算した場合は真の値、rStats.js の値を書きます。
 
 - [R の誤り](#r-bug) (123)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (397)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (398)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (225)
-- [意図的な違い](#design-choice) (633)
-- [R に合わせた挙動](#matched) (56)
+- [意図的な違い](#design-choice) (631)
+- [R に合わせた挙動](#matched) (57)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (31)
 - [付録 A: 補足と参照](#appendix-a)
@@ -505,6 +505,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1426 | 1.35.1 | TOSTER の log_TOST と pracma の barylag は欠測で止まる | (`logTOST`・`barylag`、1.43.0): `log_TOST` は x や y に NA が1 つでもあると止まります ("missing value where TRUE/FALSE needed")。TOSTER の `t_TOST` と `wilcox_TOST` は除きます。`barylag` は節点が欠測だと止まります。rStats.js の `logTOST` は `tTOST` と同じく欠測を除き、`barylag` は NaN を返します。experiments/fuzz1351-na-vec.R (1.43.0)。 | 数値計算; R: TOSTER, pracma |
 | D1470 | 1.44.3 | x か y が定数の対応のある `tTOST` | (`tTOST`、`logTOST`、1.44.3): 対の相関は定義されません。TOSTER は (cor からの)警告 "the standard deviation is zero" を出したうえで、既定の区間、SMD の境界、反復測定の補正のいずれでも停止し("object 'Best.Low' not found")、goulet と t の区間では標準化差の行全体が NA です。rStats.js は同じ警告を出し、検定と、相関を要しない標準化差 (Hedges's g(z) と nct の区間) を返します。goulet・t・z の区間では推定値はそのままで、標準誤差と区間は NaN になり、理由を述べる警告を付けます。反復測定の補正 (`rmCorrection`) は原因を述べるエラーです (1.44.3 より前は根の探索の "lower < upper is not fulfilled")。experiments/review1443-tests6-fix1.R (1.44.3)。 | R: TOSTER |
 | D1487 | 1.45.1 | 空の水準がある clinfun の jonckheere.test | (`variant: "clinfun"` の `jonckheereTest`、1.45.1 の点検): `levels` に挙げた観測のない水準は除きます。DescTools の JonckheereTerpstraTest や PMCMRplus の jonckheereTest と同じです (その水準のないデータと同じ統計量と p 値)。clinfun の `jonckheere.test` は、空の水準を持つ順序因子で止まります (dwilcox の "NaNs produced" の後に "NA/NaN/Inf in foreign function call") (experiments/levels/06-order.txt・07-order-more.txt)。 | R: DescTools, PMCMRplus, clinfun |
+| D1325 | 1.47.0 | PMCMRplus の Friedman 型の検定の 1 ブロック | (`frdAllPairsConoverTest`・`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`・`pageTest`、1.35.1。1.47.0 で見直し): 1 ブロックでは PMCMRplus の Friedman 型の多重比較は止まります ("dim(X) must have a positive length")。rStats.js は NaN を返します (自由度がないため)。PMCMRplus の pageTest はそのブロックの順位で検定し (順位 1〜4 で z 1.5588、L 30)、rStats.js も同じです。pageTest の欠測値は 1.47.0 から PMCMRplus と同じくそのブロックの最後に順位づけします (D0678。以前はエラー)。 | 多重比較; R: PMCMRplus |
 
 <a id="r-fails-multiple-comparisons"></a>
 
@@ -1422,7 +1423,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0502 |  | `diagnosticTests` | (epiR の `epi.tests`) は感度、特異度、予測値、尤度比、正診率、診断オッズ比、2 つの有病率を区間つきで返し、(1.35.0 から) Youden 指数と NND も epiR の限界 (se と sp の限界の和。se + (sp − 1) で計算し、epiR の (se + sp) − 1 は絶対 2^-52 に丸まる) とともに返します。epiR の `p.*` の行は返しません。方法は `"exact"` (epiR の "exact" と"clopper-pearson" を直接計算)、`"wilson"`、`"jeffreys"` です。Jeffreys の区間は binomCI のもので、x = 0 で 0、x = n で 1 です (epiR はそこでもベータ分布の分位点)。推定値を変える epiR の `"agresti"` はありません。行または列の合計が 0、整数でない計数、(0, 1) の外の水準はエラーです (epiR は NaN、計数をそのまま使う、NaN の区間)。0 のセルはepiR と同じく無限大の比と NaN の区間になります。オプション `prevalence` で、その有病率での予測値も返します。 | R: epiR |
 | D0676 |  | 非常に大きな尺度での Tamhane の T2 | rStats.js は Welch–Satterthwaite の自由度を求める前に群のモーメントを尺度化します。そのため観測値を 1e100 倍しても自由度と p 値は変わりません。R は計算がオーバーフローし、該当ケースの p 値が NaN になります。 | R: R 本体 |
 | D0677 |  | Tamhane の T2 の文字列ラベル | rStats.js は文字列の群ラベルを受け付け、因子の水準順 (文字列はコードポイント順) に並べます。この呼び出しで R は文字列ラベルを拒否します。 |  |
-| D0678 |  | Page の検定の欠測値 | ブロック内に欠測値がある場合、rStats.js はエラーにします。R はそのブロック内で欠測値を最後の順位として扱います。 |  |
 | D0679 |  | Grubbs 検定の type | 1.9.0 で対応するのは type 10 だけです。type 11 と 20 は明示的に未対応です。これらの R の近似値は、実装に使った公開出力から再現できません。type 10 以外を指定すると、検定と p/q 関数はエラーになります。 |  |
 | D0680 |  | type 10 の Grubbs 検定の小さな p 値 | rStats.js は 1 − F として計算せず、小さな裾の確率を直接計算するため、非常に小さい確率も丸め落としません。 |  |
 | D0681 |  | 定数の Grubbs 標本 | 統計量と p 値は定義されないため、rStats.js は p 値を NaN にします。R は 0 を返します。この 1.9.0 の検定で R の不具合と判断したのは、このケースだけです。 | R: R 本体 |
@@ -1442,7 +1442,6 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1319 | 1.35.1 | BSDA の片側区間の開いた端 | (1.35.1, 文書化済み): BSDA は NA を報告し、rStats.js は −Inf または Inf を返します。 | R: BSDA |
 | D1323 | 1.35.1 | 評価の欠測がある icc、kappamFleiss、partialR | (1.35.1, 文書化済み): rStats.js ではエラーです。irr は NA を返すか停止し ("subscript out of bounds")、psych の partial.r は対ごとの完全な相関を使います。 | R: irr, psych |
 | D1324 | 1.35.1 | 出さない R の警告 | (`cronbachAlpha`、`grubbsTest`、`propTrendTest`; 1.35.1): psych の alpha は 10000 行で "Number of categories should be increased in order to count frequencies" と警告します (反応度数の表について)。outliers の Grubbs の p 値は、G の最大値のところで 0 未満の丸めの残りの平方根をとります ("NaNs produced")。prop.trend.test の内部の anova は、割合がスコアの直線上にあるとき "ANOVA F-tests on an essentially perfect fit are unreliable" と警告します。値は一致します。rStats.js は警告しません。 | 一致度・信頼性・因子分析; R: outliers, psych |
-| D1325 | 1.35.1 | 欠測値または 1 ブロックでの pageTest | (`pageTest`, 1.35.1): PMCMRplus は NA をそのブロックの最大値として順位づけし、1 ブロックでは停止します ("dim(X) must have a positive length")。rStats.js は欠測値で停止し ("missing or non-finite values are not allowed in a block")、1 ブロックでは NaN を返します (自由度がないため)。 | R: PMCMRplus |
 | D1327 | 1.35.1 | 欠測値がある williamsTest と tukeyTest | : PMCMRplus は欠測値を除外しません (その群の統計量は NA で、williamsTest ではすべて NA)。rStats.js はほかの検定と同じく除外します。 | R: PMCMRplus |
 | D1330 | 1.35.1 | 台の外での pgrubbs と qgrubbs | : R の pgrubbs は q が NaN のとき 1 で、0 未満では台の外での式の値になり (n = 3 で 0.5)、qgrubbs は p が 0 と 1 のとき NaN です。rStats.js の分布関数は 0 未満で 0 (G は負でない) で、0 と 1 での分位点は G の台の端です。 | R: R 本体 |
 | D1354 | 1.35.1 | partialAuc を指定した 2 つの曲線の rocTest | (`rocTest`, 1.35.1): rStats.js は partialAuc を適用します (DeLong の検定では拒否します)。pROC の 2 つの roc オブジェクトの roc.test は各曲線自身の AUC を再利用するので (reuse.auc = TRUE: 曲線は部分 AUC なしで作られている)、全体の AUC を検定します (部分 AUC が 0.02 と 0.054 のところ、推定値は 0.5 と 0.645)。 | R: pROC |
@@ -2109,6 +2108,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0588 |  | `corTest` | Spearman の正確検定 (Best and Roberts 1975, AS 89) は、同順位のない n ≤ 1290 で使います (R のヘルプには n < 1290 とありますが、1290 も正確です)。n ≤ 9 では全列挙、それより上ではEdgeworth 級数です。p 値は round(S) を使います。Spearman の `continuity` は t 近似にだけ効き、符号や alternative にかかわらず常に rho を大きくする方向、(rho + d)/(1 + d) (d = 6/(n³ − n)) に動かします。R のバグに見えますが、合わせています。Kendall の正確検定は同順位のない n < 50 で既定となり、`exact: true` で n ≥ 50 でも強制できます。`continuity` は S を sign(S)(\|S\| − 1) に置き換えます。Pearson は 3 ペア以上、Kendall と Spearman は 2 ペア以上が必要で、区間には 4 ペア以上が必要です。定数のデータでは統計量、p 値、推定値が NaN になります。 | R: R 本体 |
 | D0589 |  | `ansariTest` の区間 (`confInt: true`) | R 4.6 と同じく位置を 0 として計算します。正確な方法:候補の比は x_i / y_j ≥ 0 で、x / s と y の統計量を隣り合う候補の間 (と最大の候補の 2.01 倍) で評価し、R の `qansari` の分位点を横切る候補を限界とします (`qansari` の累積和には余裕がないので、ちょうど 1/2 の確率が丸めで見逃されることがあり、R と同じです)。限界を作れないときは NaN (R の NA)です。正規近似: 標準化した統計量 (タイがあるときは R 4.6 と同じく、観測したスコアの平均と分散。R 4.5 はタイがないときの平均を使っていました) が正規分位点を横切る点を、正の値どうしの比と、0 以下の x と負の y の比の最小から最大の範囲で `uniroot` (許容誤差 1e-4) により求めます。s = 0 での 0 / 0 は、R の `rank` が NA を最後に置くのと同じく最後の順位にします。 | 記述統計, 数値計算; R: Exact |
 | D0590 |  | シミュレーションによる p 値 | (`chisqTest`、`fisherTest`): (1 + 観測値の (1 − 64ε) 倍以上のシミュレーション統計量の数) / (B + 1)。`fisherTest` では −Σ log(x_ij!) が観測値 / (1 + 64ε) 以下の表を数えます。手法名には R と同じ `" with simulated p-value\n\t (based on B replicates)"` が付き、パラメータは NaN (R の NA) です。`chisqTest` は補正しない統計量を使い、周辺和に 0 があるときはシミュレーションせず通常の検定をします。適合度検定では B n 個のカテゴリをまとめて引き、n 個ずつ数えます (総数 n が整数でないときの、R の floor(n) 行の行列とその再利用も再現します)。`fisherTest` は先に空の行と列を除き、2 × 2 の表では `simulatePValue` を無視します。どちらの関数でも `B` は 1 以上の整数です。R は `B = 0` でシミュレーションをせずに p = (1 + 0) / (0 + 1) = 1 を返しますが、データを使っていない値です (Issue #488・#489)。 | R: R 本体 |
+| D0678 | 1.47.0 | Page の検定の欠測値 | (`pageTest`、1.47.0 から PMCMRplus と同じ): 欠測値はそのブロックの観測値の後に順位づけされ、複数ならその順になります (R の `rank(na.last = TRUE)`)。行列・長い形・式の形のどれでも同じで、そのブロックも n に数えます。1.47.0 より前の rStats.js は、欠測値を含むブロックをエラーにしていました。experiments/w147/w1num2/06-pagetest.R。 | R: PMCMRplus |
 
 <a id="matched-multiple-comparisons"></a>
 
