@@ -4272,6 +4272,633 @@
         "ptBR": "Teste exato de Kolmogorov-Smirnov para duas amostras"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "twoSampleTTestPower",
+      "concept": "Two-sample t test power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Two-sample t test power calculation",
+        "translationKey": "Two-sample t test power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of statistical power for a t test comparing the means of two independent samples.",
+      "context": "Power analysis for two independent means.",
+      "translations": {
+        "en": "Two-sample t test power calculation",
+        "ja": "2 標本 t 検定の検出力の計算",
+        "fr": "calcul de la puissance du test t à deux échantillons",
+        "de": "Power-Berechnung für den Zweistichproben-t-Test",
+        "es": "Cálculo de potencia de la prueba t para dos muestras",
+        "zhHans": "两样本 t 检验的功效计算",
+        "ko": "2표본 t 검정의 검정력 계산",
+        "ptBR": "Cálculo do poder do teste t para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oneSampleTTestPower",
+      "concept": "One-sample t test power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "One-sample t test power calculation",
+        "translationKey": "One-sample t test power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of statistical power for a one-sample t test of a mean against a null value.",
+      "context": "Power analysis for one mean.",
+      "translations": {
+        "en": "One-sample t test power calculation",
+        "ja": "1 標本 t 検定の検出力の計算",
+        "fr": "calcul de la puissance du test t à un échantillon",
+        "de": "Power-Berechnung für den Einstichproben-t-Test",
+        "es": "Cálculo de potencia de la prueba t para una muestra",
+        "zhHans": "单样本 t 检验的功效计算",
+        "ko": "1표본 t 검정의 검정력 계산",
+        "ptBR": "Cálculo do poder do teste t para uma amostra"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pairedTTestPower",
+      "concept": "Paired t test power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Paired t test power calculation",
+        "translationKey": "Paired t test power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of statistical power for a paired t test based on the distribution of within-pair differences.",
+      "context": "Power analysis for paired observations.",
+      "translations": {
+        "en": "Paired t test power calculation",
+        "ja": "対応のある t 検定の検出力の計算",
+        "fr": "calcul de la puissance du test t apparié",
+        "de": "Power-Berechnung für den t-Test bei verbundenen Stichproben",
+        "es": "Cálculo de potencia de la prueba t pareada",
+        "zhHans": "配对 t 检验的功效计算",
+        "ko": "대응표본 t 검정의 검정력 계산",
+        "ptBR": "Cálculo do poder do teste t pareado"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "tTestPower",
+      "concept": "t test power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "t test power calculation",
+        "translationKey": "t test power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "General calculation of power for a t test under specified effect size, sample size, and significance level.",
+      "context": "Power analysis for t tests.",
+      "translations": {
+        "en": "t test power calculation",
+        "ja": "t 検定の検出力の計算",
+        "fr": "calcul de la puissance du test t",
+        "de": "Power-Berechnung für den t-Test",
+        "es": "Cálculo de potencia de la prueba t",
+        "zhHans": "t 检验的功效计算",
+        "ko": "t 검정의 검정력 계산",
+        "ptBR": "Cálculo do poder do teste t"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "twoProportionsPower",
+      "concept": "Two-sample comparison of proportions power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Two-sample comparison of proportions power calculation",
+        "translationKey": "Two-sample comparison of proportions power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for comparing two proportions from independent samples.",
+      "context": "Power analysis for two proportions.",
+      "translations": {
+        "en": "Two-sample comparison of proportions power calculation",
+        "ja": "2 標本の比率の比較の検出力の計算",
+        "fr": "calcul de la puissance de la comparaison de deux proportions",
+        "de": "Power-Berechnung für den Vergleich zweier Anteile",
+        "es": "Cálculo de potencia para la comparación de dos proporciones",
+        "zhHans": "两样本比例比较的功效计算",
+        "ko": "2표본 비율 비교의 검정력 계산",
+        "ptBR": "Cálculo do poder para comparação de proporções em duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "balancedOneWayAnovaPower",
+      "concept": "Balanced one-way analysis of variance power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Balanced one-way analysis of variance power calculation",
+        "translationKey": "Balanced one-way analysis of variance power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for a balanced one-way analysis of variance design with equal group sizes.",
+      "context": "Power analysis for one-way ANOVA.",
+      "translations": {
+        "en": "Balanced one-way analysis of variance power calculation",
+        "ja": "釣り合い型一元配置分散分析の検出力の計算",
+        "fr": "calcul de la puissance de l'analyse de variance à un facteur équilibrée",
+        "de": "Power-Berechnung für die balancierte einfaktorielle Varianzanalyse",
+        "es": "Cálculo de potencia para el análisis de varianza de una vía balanceado",
+        "zhHans": "平衡单因素方差分析的功效计算",
+        "ko": "균형 일원배치 분산분석의 검정력 계산",
+        "ptBR": "Cálculo do poder da análise de variância de um fator balanceada"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "chiSquaredPower",
+      "concept": "Chi squared power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Chi squared power calculation",
+        "translationKey": "Chi squared power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for a chi-squared test under a specified alternative and design.",
+      "context": "Power analysis for categorical/count data.",
+      "translations": {
+        "en": "Chi squared power calculation",
+        "ja": "カイ二乗検定の検出力の計算",
+        "fr": "calcul de la puissance du test du khi-deux",
+        "de": "Power-Berechnung für den Chi-Quadrat-Test",
+        "es": "Cálculo de potencia de chi-cuadrado",
+        "zhHans": "卡方检验的功效计算",
+        "ko": "카이제곱 검정의 검정력 계산",
+        "ptBR": "Cálculo do poder do teste qui-quadrado"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "multipleRegressionPower",
+      "concept": "Multiple regression power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Multiple regression power calculation",
+        "translationKey": "Multiple regression power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for a multiple regression test given the model effect and design parameters.",
+      "context": "Power analysis for multiple regression.",
+      "translations": {
+        "en": "Multiple regression power calculation",
+        "ja": "重回帰の検出力の計算",
+        "fr": "calcul de la puissance de la régression multiple",
+        "de": "Power-Berechnung für die multiple Regression",
+        "es": "Cálculo de potencia de la regresión múltiple",
+        "zhHans": "多元回归的功效计算",
+        "ko": "다중회귀의 검정력 계산",
+        "ptBR": "Cálculo do poder da regressão múltipla"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "normalMeanKnownVariancePower",
+      "concept": "Mean power calculation for normal distribution with known variance",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Mean power calculation for normal distribution with known variance",
+        "translationKey": "Mean power calculation for normal distribution with known variance",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for inference on a normal mean when the population variance is known.",
+      "context": "Power analysis for a normal mean.",
+      "translations": {
+        "en": "Mean power calculation for normal distribution with known variance",
+        "ja": "分散既知の正規分布の平均の検出力の計算",
+        "fr": "calcul de la puissance pour la moyenne d'une loi normale à variance connue",
+        "de": "Power-Berechnung für den Mittelwert einer Normalverteilung mit bekannter Varianz",
+        "es": "Cálculo de potencia para la media de una distribución normal con varianza conocida",
+        "zhHans": "已知方差的正态分布均值的功效计算",
+        "ko": "분산이 알려진 정규분포의 평균에 대한 검정력 계산",
+        "ptBR": "Cálculo do poder para a média de distribuição normal com variância conhecida"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "binomialProportionDifferencePower",
+      "concept": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+        "translationKey": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Power calculation for a difference between two binomial proportions using the arcsine transformation.",
+      "context": "Power analysis for binomial proportions.",
+      "translations": {
+        "en": "Difference of proportion power calculation for binomial distribution (arcsine transformation)",
+        "ja": "二項分布の比率の差の検出力の計算 (逆正弦変換)",
+        "fr": "calcul de la puissance pour la différence de proportions d'une loi binomiale (transformation arcsinus)",
+        "de": "Power-Berechnung für die Differenz zweier Anteile bei Binomialverteilung (Arcsin-Transformation)",
+        "es": "Cálculo de potencia para la diferencia de proporciones de una distribución binomial (transformación arcoseno)",
+        "zhHans": "二项分布比例差的功效计算 (反正弦变换)",
+        "ko": "이항분포의 비율 차이에 대한 검정력 계산 (역사인 변환)",
+        "ptBR": "Cálculo do poder para diferença de proporções na distribuição binomial (transformação arcosseno)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "repeatedMeasuresAnovaPower",
+      "concept": "Repeated-measures ANOVA analysis",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Repeated-measures ANOVA analysis",
+        "translationKey": "Repeated-measures ANOVA analysis",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Power analysis for a repeated-measures analysis of variance design.",
+      "context": "Power analysis for within-subject designs.",
+      "translations": {
+        "en": "Repeated-measures ANOVA analysis",
+        "ja": "反復測定分散分析の検出力の分析",
+        "fr": "analyse de puissance de l'ANOVA à mesures répétées",
+        "de": "Poweranalyse der Varianzanalyse mit Messwiederholung",
+        "es": "análisis de potencia del ANOVA de medidas repetidas",
+        "zhHans": "重复测量方差分析的功效分析",
+        "ko": "반복측정 분산분석의 검정력 분석",
+        "ptBR": "análise de poder da ANOVA de medidas repetidas"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "correlationPower",
+      "concept": "Power for correlation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Power for correlation",
+        "translationKey": "Power for correlation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Statistical power for testing a population correlation under a specified alternative.",
+      "context": "Power analysis for correlation.",
+      "translations": {
+        "en": "Power for correlation",
+        "ja": "相関係数の検出力",
+        "fr": "puissance pour une corrélation",
+        "de": "Power für Korrelation",
+        "es": "potencia para una correlación",
+        "zhHans": "相关系数的功效",
+        "ko": "상관계수의 검정력",
+        "ptBR": "poder para correlação"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "betweenEffectPower",
+      "concept": "Power analysis for between-effect test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Power analysis for between-effect test",
+        "translationKey": "Power analysis for between-effect test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Power analysis for a between-subjects effect in a factorial or repeated-measures design.",
+      "context": "Power analysis for between-subjects effects.",
+      "translations": {
+        "en": "Power analysis for between-effect test",
+        "ja": "群間の効果の検定の検出力の分析",
+        "fr": "analyse de puissance du test de l'effet inter-sujets",
+        "de": "Poweranalyse für den Test des Zwischensubjekteffekts",
+        "es": "análisis de potencia de la prueba del efecto entre sujetos",
+        "zhHans": "组间效应检验的功效分析",
+        "ko": "집단 간 효과 검정의 검정력 분석",
+        "ptBR": "análise de poder do teste do efeito entre sujeitos"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "withinEffectPower",
+      "concept": "Power analysis for within-effect test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Power analysis for within-effect test",
+        "translationKey": "Power analysis for within-effect test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Power analysis for a within-subjects effect in a repeated-measures design.",
+      "context": "Power analysis for within-subjects effects.",
+      "translations": {
+        "en": "Power analysis for within-effect test",
+        "ja": "群内の効果の検定の検出力の分析",
+        "fr": "analyse de puissance du test de l'effet intra-sujets",
+        "de": "Poweranalyse für den Test des Innersubjekteffekts",
+        "es": "análisis de potencia de la prueba del efecto intrasujetos",
+        "zhHans": "组内效应检验的功效分析",
+        "ko": "집단 내 효과 검정의 검정력 분석",
+        "ptBR": "análise de poder do teste do efeito intrassujeitos"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "interactionEffectPower",
+      "concept": "Power analysis for interaction-effect test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Power analysis for interaction-effect test",
+        "translationKey": "Power analysis for interaction-effect test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Power analysis for an interaction effect between factors or within/between-subject effects.",
+      "context": "Power analysis for interaction effects.",
+      "translations": {
+        "en": "Power analysis for interaction-effect test",
+        "ja": "交互作用の効果の検定の検出力の分析",
+        "fr": "analyse de puissance du test de l'effet d'interaction",
+        "de": "Poweranalyse für den Test des Interaktionseffekts",
+        "es": "análisis de potencia de la prueba del efecto de interacción",
+        "zhHans": "交互效应检验的功效分析",
+        "ko": "상호작용 효과 검정의 검정력 분석",
+        "ptBR": "análise de poder do teste do efeito de interação"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oneRocCurvePower",
+      "concept": "One ROC curve power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "One ROC curve power calculation",
+        "translationKey": "One ROC curve power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for testing the performance of a single ROC curve, typically against a null AUC.",
+      "context": "Power analysis for diagnostic accuracy.",
+      "translations": {
+        "en": "One ROC curve power calculation",
+        "ja": "1 つの ROC 曲線の検出力の計算",
+        "fr": "calcul de la puissance pour une courbe ROC",
+        "de": "Power-Berechnung für eine ROC-Kurve",
+        "es": "Cálculo de potencia para una curva ROC",
+        "zhHans": "单条 ROC 曲线的功效计算",
+        "ko": "하나의 ROC 곡선 검정력 계산",
+        "ptBR": "Cálculo do poder para uma curva ROC"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "twoRocCurvesPower",
+      "concept": "Two ROC curves power calculation",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Two ROC curves power calculation",
+        "translationKey": "Two ROC curves power calculation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for comparing the areas under two ROC curves.",
+      "context": "Power analysis for comparative diagnostic accuracy.",
+      "translations": {
+        "en": "Two ROC curves power calculation",
+        "ja": "2 つの ROC 曲線の検出力の計算",
+        "fr": "calcul de la puissance pour deux courbes ROC",
+        "de": "Power-Berechnung für zwei ROC-Kurven",
+        "es": "Cálculo de potencia para dos curvas ROC",
+        "zhHans": "两条 ROC 曲线的功效计算",
+        "ko": "두 ROC 곡선 검정력 계산",
+        "ptBR": "Cálculo do poder para duas curvas ROC"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "mcnemarExactPower",
+      "concept": "Power for McNemar's Exact Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Power for McNemar's Exact Test",
+        "translationKey": "Power for McNemar's Exact Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Calculation of power for McNemar's exact test with paired binary outcomes.",
+      "context": "Power analysis for paired proportions.",
+      "translations": {
+        "en": "Power for McNemar's Exact Test",
+        "ja": "McNemar の正確検定の検出力",
+        "fr": "puissance du test exact de McNemar",
+        "de": "Power für McNemars exakten Test",
+        "es": "Cálculo de potencia de la prueba exacta de McNemar",
+        "zhHans": "McNemar 精确检验的功效",
+        "ko": "McNemar 정확 검정의 검정력",
+        "ptBR": "Cálculo do poder do teste exato de McNemar"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "simonRandomizedPhaseTwoDesign",
+      "concept": "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)",
+        "translationKey": "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A randomized phase II selection design for choosing between treatment arms under prespecified operating characteristics.",
+      "context": "Clinical-trial design; selection between arms.",
+      "translations": {
+        "en": "Randomized phase II selection design (Simon, Wittes and Ellenberg 1985)",
+        "ja": "ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985)",
+        "fr": "plan de sélection randomisé de phase II (Simon, Wittes and Ellenberg 1985)",
+        "de": "Randomisiertes Phase-II-Selektionsdesign (Simon, Wittes and Ellenberg 1985)",
+        "es": "diseño de selección aleatorizado de fase II (Simon, Wittes and Ellenberg 1985)",
+        "zhHans": "随机化 II 期选择设计 (Simon, Wittes and Ellenberg 1985)",
+        "ko": "무작위 제2상 선택 설계 (Simon, Wittes and Ellenberg 1985)",
+        "ptBR": "delineamento de seleção randomizado de fase II (Simon, Wittes and Ellenberg 1985)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
