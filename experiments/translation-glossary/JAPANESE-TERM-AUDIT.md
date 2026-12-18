@@ -98,3 +98,8 @@ The `rocTest` implementation in `src/htest/rocTest.ts` and `coordinateAt` in `sr
 - `method: "sensitivity"` fixes a sensitivity value and compares specificity at that point.
 
 The current locale labels literally say “Specificity test” / 「特異度の検定」 and “Sensitivity test” / 「感度の検定」, which can be mistaken for the quantity being compared. Japanese documentation now clarifies these as 「特異度を固定した感度の比較検定」 and 「感度を固定した特異度の比較検定」. The source locale dictionaries remain unchanged.
+
+
+## Network meta-analysis terminology cross-reference
+
+The treatment / TE issue has now been traced through the implementation and all relevant Japanese API records. See [NETWORK-META-TERMINOLOGY-AUDIT.md](NETWORK-META-TERMINOLOGY-AUDIT.md) for the distinction between intervention treatment and the direct treatment-effect contrast, the mixed 「処理」/「治療」 API wording, and the risk of translating TE as generic 「効果量」. No runtime translation was changed.
