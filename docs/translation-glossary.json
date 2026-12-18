@@ -6629,8 +6629,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A multiple-comparison trend test designed to detect an ordered dose-response effect relative to a control.",
-      "context": "Dose-response and ordered treatment levels.",
+      "definition": "Williams's step-down multiple-comparison trend test for increasing or decreasing dose levels against a zero-dose control, under a normal model with a common variance. It fits order-restricted (isotonic) means by the pool-adjacent-violators algorithm and compares each dose-versus-control statistic with Williams's one-sided critical values.",
+      "context": "The `williamsTest()` result. Groups are ordered with the zero-dose control first, followed by increasing dose levels. The alternative is one-sided (`greater` or `less`); the first dose uses a Student t critical value, and later doses use Williams's tabulated critical values adjusted for the control-to-dose sample-size ratio.",
       "translations": {
         "en": "Williams trend test",
         "ja": "Williams の傾向検定",
@@ -6641,7 +6641,8 @@
         "ko": "Williams 추세 검정",
         "ptBR": "Teste de tendência de Williams"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The reported statistics are t-like contrasts of isotonic fitted means against the control, using the pooled standard deviation. The procedure returns critical values and reject decisions, not p-values. Critical values require at least 5 residual degrees of freedom and support up to 10 dose levels; the recommended control/dose sample-size ratio is 1 to 6."
     },
     {
       "id": "kendallConcordanceW",
@@ -8447,9 +8448,9 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "Shirley's nonparametric version of Williams's ordered dose-trend test, reranking observations within each dose as recommended by Williams (1986).",
-      "context": "Nonparametric dose-response trend comparison against a control.",
-      "note": "The API supports Williams critical-value lookup and a permutation method; the default two-sided alternative implies permutation.",
+      "definition": "Shirley's nonparametric multiple-comparison trend test for ordered dose levels against a control. For each dose comparison it re-ranks the control and all doses up to that dose, then uses a rank-based statistic that compares the control's mean rank with the most extreme weighted mean rank among the preceding dose groups.",
+      "context": "The `shirleyWilliamsTest()` result. The control must be the first group, followed by ordered doses. `method: \"look-up\"` compares statistics with Williams critical values at infinite degrees of freedom; `method: \"boot\"` obtains permutation p-values by shuffling all observations. The default two-sided alternative selects the bootstrap method.",
+      "note": "The look-up method returns critical values/reject decisions without p-values. The bootstrap method is two-sided only and forces the alternative to `two.sided`; the first-dose p-value uses a two-sided normal reference, while later dose p-values are permutation exceedance proportions. This is distinct from the parametric Williams test's normal/common-variance assumption.",
       "translations": {
         "en": "Shirley-Williams test",
         "ja": "Shirley-Williams 検定",
