@@ -9527,3 +9527,84 @@ references:
       Publisher: "https://onlinelibrary.wiley.com/doi/10.2307/3314912"
     note_ja: |
       <p>過分散を持つ計数データに対する負の二項回帰と混合 Poisson 回帰を扱い、推定と推論の効率・頑健性を比較する。src/models/glmNb.ts の θ 推定、負の二項回帰とモデル間尤度比検定の理論的出典。</p>
+
+  # ─── 最尤法・多項ロジスティック回帰 ─────────────────────────
+
+  pawitan2001_book:
+    type: book
+    authors: [Pawitan Y]
+    year: 2001
+    title: "In All Likelihood: Statistical Modelling and Inference Using Likelihood"
+    publisher: "Oxford University Press"
+    doi: "10.1093/oso/9780198507659.001.0001"
+    isbn: "9780198507659"
+    links:
+      DOI: "https://doi.org/10.1093/oso/9780198507659.001.0001"
+      Publisher: "https://academic.oup.com/book/9780198507659"
+    note_ja: |
+      <p>尤度関数に基づく統計モデリング、最尤推定、尤度比・Wald・スコア推論、プロファイル尤度と数値計算を体系的に解説する。src/models/mle.ts の汎用最尤推定、profile、summary と信頼区間の理論的背景。</p>
+
+  mcfadden1974:
+    type: book_chapter
+    authors: [McFadden D]
+    year: 1974
+    title: "Conditional Logit Analysis of Qualitative Choice Behavior"
+    publication:
+      containerTitle: "Frontiers in Econometrics"
+      editors: [Zarembka P]
+      publisher: "Academic Press"
+      pages: "105-142"
+    links:
+      Google Books: "https://books.google.com/books?id=8QkLAQAAIAAJ"
+      Bibliographic record: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798976/"
+    note_ja: |
+      <p>条件付きロジットによる質的選択モデルを定式化し、対数尤度に基づく適合度評価を示す。src/models/multinom.ts の McFadden pseudo-R²（1 − logLik(model) / logLik(null)）の出典。基準カテゴリ型多項ロジットのモデル自体は Agresti (2012) を併記する。</p>
+
+  cox_snell1989_book:
+    type: book
+    authors: [Cox DR, Snell EJ]
+    year: 1989
+    title: "Analysis of Binary Data"
+    edition: 2
+    publisher: "Chapman and Hall"
+    series: "Monographs on Statistics and Applied Probability"
+    doi: "10.1201/9781315137391"
+    isbn: "9780412306204"
+    links:
+      DOI: "https://doi.org/10.1201/9781315137391"
+      Publisher: "https://www.routledge.com/Analysis-of-Binary-Data-2nd-Edition/Cox-Snell/p/book/9780412306204"
+    note_ja: |
+      <p>尤度に基づく二値応答モデルの適合度とモデル比較を扱う第2版。src/models/multinom.ts の Cox–Snell 型擬似決定係数 1 − exp{(2/n)(logLik(null) − logLik(model))} の方法論的出典。</p>
+
+  nagelkerke1991:
+    type: article
+    authors: [Nagelkerke NJD]
+    year: 1991
+    title: "A Note on a General Definition of the Coefficient of Determination"
+    journal: "Biometrika"
+    volume: 78
+    issue: 3
+    pages: "691-692"
+    doi: "10.1093/biomet/78.3.691"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/78.3.691"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/78/3/691/256225"
+    note_ja: |
+      <p>Cox–Snell の一般化決定係数を最大値1となるよう補正する Nagelkerke R² を提案する。src/models/multinom.ts の Nagelkerke 擬似決定係数の原著。</p>
+
+  hoerl_kennard1970:
+    type: article
+    authors: [Hoerl AE, Kennard RW]
+    year: 1970
+    title: "Ridge Regression: Biased Estimation for Nonorthogonal Problems"
+    journal: "Technometrics"
+    volume: 12
+    issue: 1
+    pages: "55-67"
+    doi: "10.1080/00401706.1970.10488634"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1970.10488634"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/00401706.1970.10488634"
+      PDF: "https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf"
+    note_ja: |
+      <p>説明変数の非直交性に対する L2 ペナルティによる ridge 推定を提案する。src/models/multinom.ts の decay が係数二乗和を尤度から差し引く正則化を行う分岐の方法論的背景。多項ロジットへの適用は nnet の実装系譜と区別する。</p>
