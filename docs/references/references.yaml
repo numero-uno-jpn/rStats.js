@@ -3429,3 +3429,243 @@ references:
     pages: "Occasional Paper 2"
     note_ja: |
       <p>コロプレス地図のための最適データ分類を扱う研究報告。src/multivariate/classIntervals.ts の jenks スタイルの出典。出版社・シリーズ・ページ数は大学図書館書誌で確認できる範囲を記録。</p>
+
+  # ─── ロバスト推定・生存解析・因果推論・メタ解析 ──────────────────────
+
+  dunn1964:
+    type: article
+    authors: [Dunn OJ]
+    year: 1964
+    title: "Multiple Comparisons Using Rank Sums"
+    journal: "Technometrics"
+    volume: 6
+    issue: 3
+    pages: "241-252"
+    doi: "10.1080/00401706.1964.10490181"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1964.10490181"
+    note_ja: |
+      <p>統合順位に基づく複数群の順位和多重比較法の原著。src/htest/multipleComparisons.ts の Dunn 検定の根拠。</p>
+
+  steel1960:
+    type: article
+    authors: [Steel RGD]
+    year: 1960
+    title: "A Rank Sum Test for Comparing All Pairs of Treatments"
+    journal: "Technometrics"
+    volume: 2
+    issue: 2
+    pages: "197-207"
+    doi: "10.1080/00401706.1960.10489894"
+    links:
+      DOI: "https://doi.org/10.1080/00401706.1960.10489894"
+    note_ja: |
+      <p>一元配置における全ペアの順位和比較法の原著。src/htest/multipleComparisons.ts の Steel 法の根拠。</p>
+
+  huber1981_book:
+    type: book
+    authors: [Huber PJ]
+    year: 1981
+    title: "Robust Statistics"
+    publisher: "John Wiley & Sons"
+    isbn: "0-471-41805-6"
+    note_ja: |
+      <p>M 推定、影響関数、ロバスト共分散推定などの理論を体系化した教科書。src/models/rlm.ts の Huber 型 M 推定・共分散の背景資料。</p>
+
+  hampel1986_book:
+    type: book
+    authors: [Hampel FR, Ronchetti EM, Rousseeuw PJ, Stahel WA]
+    year: 1986
+    title: "Robust Statistics: The Approach Based on Influence Functions"
+    publisher: "John Wiley & Sons"
+    isbn: "0-471-82921-8"
+    note_ja: |
+      <p>影響関数・ロバスト推定・尺度・回帰の体系的教科書。src/models/rlm.ts のロバスト M 推定と影響関数の理論的根拠。</p>
+
+  koenker_bassett1978:
+    type: article
+    authors: [Koenker R, Bassett G]
+    year: 1978
+    title: "Regression Quantiles"
+    journal: "Econometrica"
+    volume: 46
+    issue: 1
+    pages: "33-50"
+    doi: "10.2307/1913643"
+    links:
+      DOI: "https://doi.org/10.2307/1913643"
+    note_ja: |
+      <p>条件付き分位点を線形計画問題として推定する分位点回帰の原著。src/models/rq.ts の最適化問題の定式化の根拠。</p>
+
+  portnoy_koenker1997:
+    type: article
+    authors: [Portnoy S, Koenker R]
+    year: 1997
+    title: "The Gaussian Hare and the Laplacian Tortoise: Computability of Squared-Error versus Absolute-Error Estimators"
+    journal: "Statistical Science"
+    volume: 12
+    issue: 4
+    pages: "279-296"
+    doi: "10.1214/ss/1030037960"
+    links:
+      DOI: "https://doi.org/10.1214/ss/1030037960"
+    note_ja: |
+      <p>二乗誤差推定と絶対誤差推定の計算可能性・アルゴリズムを比較する論文。src/models/rq.ts の primal-dual interior-point 法の実装背景。</p>
+
+  efron1977:
+    type: article
+    authors: [Efron B]
+    year: 1977
+    title: "The Efficiency of Cox's Likelihood Function for Censored Data"
+    journal: "Journal of the American Statistical Association"
+    volume: 72
+    issue: 359
+    pages: "557-565"
+    doi: "10.1080/01621459.1977.10480613"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1977.10480613"
+    note_ja: |
+      <p>打ち切りデータに対する Cox 部分尤度の効率と近似を扱う論文。src/models/coxph.ts の Efron tie handling の根拠。</p>
+
+  breslow1974:
+    type: article
+    authors: [Breslow NE]
+    year: 1974
+    title: "Covariance Analysis of Censored Survival Data"
+    journal: "Biometrics"
+    volume: 30
+    pages: "89-99"
+    note_ja: |
+      <p>打ち切り生存データの共分散解析を扱う論文。src/models/coxph.ts の Breslow tie handling の理論的背景。</p>
+
+  andersen_gill1982:
+    type: article
+    authors: [Andersen PK, Gill RD]
+    year: 1982
+    title: "Cox's Regression Model for Counting Processes: A Large Sample Study"
+    journal: "The Annals of Statistics"
+    volume: 10
+    issue: 4
+    pages: "1100-1120"
+    doi: "10.1214/aos/1176345976"
+    links:
+      DOI: "https://doi.org/10.1214/aos/1176345976"
+    note_ja: |
+      <p>カウント過程と時変共変量を含む Cox 回帰の大標本理論。src/models/coxph.ts の counting-process risk set の根拠。</p>
+
+  imai_keele_tingley2010:
+    type: article
+    authors: [Imai K, Keele L, Tingley D]
+    year: 2010
+    title: "A General Approach to Causal Mediation Analysis"
+    journal: "Psychological Methods"
+    volume: 15
+    issue: 4
+    pages: "309-334"
+    doi: "10.1037/a0020761"
+    pmid: 20954780
+    links:
+      DOI: "https://doi.org/10.1037/a0020761"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/20954780/"
+    note_ja: |
+      <p>線形・非線形モデルにまたがる因果媒介効果の定義、識別、推定、感度分析を統一的に扱う論文。src/causal/mediate.ts の mediation アルゴリズムの根拠。</p>
+
+  imai_ratkovic2014:
+    type: article
+    authors: [Imai K, Ratkovic M]
+    year: 2014
+    title: "Covariate Balancing Propensity Score"
+    journal: "Journal of the Royal Statistical Society: Series B (Statistical Methodology)"
+    volume: 76
+    issue: 1
+    pages: "243-263"
+    doi: "10.1111/rssb.12027"
+    links:
+      DOI: "https://doi.org/10.1111/rssb.12027"
+    note_ja: |
+      <p>共変量バランス条件と処置割当モデルを同時に用いる CBPS の原著。src/causal/weightit.ts の cbps 法の根拠。</p>
+
+  graham_pinto_egel2012:
+    type: article
+    authors: [Graham BS, Pinto CCX, Egel D]
+    year: 2012
+    title: "Inverse Probability Tilting for Moment Condition Models with Missing Data"
+    journal: "The Review of Economic Studies"
+    volume: 79
+    issue: 3
+    pages: "1053-1079"
+    doi: "10.1093/restud/rdr047"
+    links:
+      DOI: "https://doi.org/10.1093/restud/rdr047"
+    note_ja: |
+      <p>モーメント条件モデルに対する inverse probability tilting 推定量の原著。src/causal/weightit.ts の ipt 法の根拠。</p>
+
+  hainmueller2012:
+    type: article
+    authors: [Hainmueller J]
+    year: 2012
+    title: "Entropy Balancing for Causal Effects: A Multivariate Reweighting Method to Produce Balanced Samples in Observational Studies"
+    journal: "Political Analysis"
+    volume: 20
+    issue: 1
+    pages: "25-46"
+    doi: "10.1093/pan/mpr025"
+    links:
+      DOI: "https://doi.org/10.1093/pan/mpr025"
+    note_ja: |
+      <p>観察研究の共変量モーメントをバランスさせる entropy balancing の原著。src/causal/weightit.ts の ebal 法の根拠。</p>
+
+  li_morgan_zaslavsky2018:
+    type: article
+    authors: [Li F, Morgan KL, Zaslavsky AM]
+    year: 2018
+    title: "Balancing Covariates via Propensity Score Weighting"
+    journal: "Journal of the American Statistical Association"
+    volume: 113
+    issue: 521
+    pages: "390-400"
+    doi: "10.1080/01621459.2016.1260466"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.2016.1260466"
+    note_ja: |
+      <p>処置群間の共変量分布をバランスさせる一般的重みと overlap weights の原著。src/causal/weightit.ts の overlap weighting の根拠。</p>
+
+  imhof1961:
+    type: article
+    authors: [Imhof JP]
+    year: 1961
+    title: "Computing the Distribution of Quadratic Forms in Normal Variables"
+    journal: "Biometrika"
+    volume: 48
+    issue: 3-4
+    pages: "419-426"
+    doi: "10.1093/biomet/48.3-4.419"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/48.3-4.419"
+    note_ja: |
+      <p>正規変数の二次形式の分布を数値積分で計算する方法の原著。src/meta/metagen.ts の重み付きカイ二乗分布の積分に用いる理論的根拠。</p>
+
+  harville1977:
+    type: article
+    authors: [Harville DA]
+    year: 1977
+    title: "Maximum Likelihood Approaches to Variance Component Estimation and to Related Problems"
+    journal: "Journal of the American Statistical Association"
+    volume: 72
+    issue: 358
+    pages: "320-338"
+    doi: "10.1080/01621459.1977.10480998"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1977.10480998"
+    note_ja: |
+      <p>分散成分の ML / REML 推定と関連問題を体系的に扱う論文。src/meta/rmaMv.ts の分散成分推定の理論的背景。</p>
+
+  green_silverman1994_book:
+    type: book
+    authors: [Green PJ, Silverman BW]
+    year: 1994
+    title: "Nonparametric Regression and Generalized Linear Models: A Roughness Penalty Approach"
+    publisher: "Chapman and Hall"
+    isbn: "0-412-30040-0"
+    note_ja: |
+      <p>粗さペナルティによる非パラメトリック回帰と平滑化スプラインを扱う教科書。src/smoothing/smoothSpline.ts の三次スプライン基底・曲率ペナルティの理論的根拠。</p>
