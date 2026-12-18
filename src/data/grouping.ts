@@ -203,7 +203,10 @@ export interface TapplyResult<R> {
  * @param options See {@link TapplyOptions} (the order of the groups).
  *
  * @category Data frames
- */
+  * @param x Values to divide into groups and summarize.
+ * @param index Group labels for each value of `x`, or one label array per grouping factor.
+ * @param fun Function applied to the values in each non-empty group.
+*/
 export function tapply<T, R>(x: readonly T[] | Float64Array, index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options: TapplyOptions = {}): TapplyResult<R> {
   checkOptions(options, TAPPLY_KEYS, "tapply"); // generated: option-keys.mjs
   const xs = Array.from(x as ArrayLike<T>);
@@ -274,7 +277,10 @@ function rowCount(data: DataFrame): number {
  * ```
  *
  * @category Data frames
- */
+  * @param x Values or data-frame rows to divide into groups.
+ * @param f Group labels for each value or row, or one label array per grouping factor.
+ * @param options Whether to drop empty groups and the separator used to join factor labels.
+*/
 export function split(x: DataFrame, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, DataFrame>;
 export function split(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>;
 export function split<T>(x: readonly T[], f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, T[]>;
@@ -456,7 +462,13 @@ function aggregateRows(
  * @param options See {@link AggregateOptions} (the order of the groups).
  *
  * @category Data frames
- */
+  * @param formula Formula specifying the response columns and grouping variables.
+ * @param data Data frame containing the variables named in `formula`.
+ * @param fun Function applied to each grouped set of numeric values.
+ * @param x Data frame whose columns are summarized by groups.
+ * @param by Named grouping-label arrays, one per grouping variable.
+ * @param options Group ordering and other aggregation settings.
+*/
 export function aggregate(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame;
 export function aggregate(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame;
 export function aggregate(
