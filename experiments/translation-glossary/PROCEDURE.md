@@ -129,3 +129,15 @@ The repository also has `FormatLocale.terms`, separate from the `labels` map:
 - When adding one of these terms, copy the exact value independently from all seven locale files. Record the exact English key and all seven source paths in `source.translationKey` / `source.translationPaths`. Do not designate `ja.ts` as a master source.
 - The current glossary contains 27 selected `terms` entries (75 total entries, including the initial 48 labels). The remaining keys include test names, method labels, model families, messages, and near-synonyms. Review call sites and statistical context before adding them.
 - Keep exact transcription distinct from linguistic/statistical review. In particular, do not merge near-synonymous keys such as `mean difference` and `difference in means` solely because their translations are similar.
+
+
+## 9. Result property-label dictionary workflow
+
+The `FormatLocale.labels` dictionaries have a different key structure from `terms`. The current branch inventory is in `experiments/translation-glossary/FORMAT-LABELS-INVENTORY.md`:
+- English `labels`: 698 keys.
+- Each non-English `labels` dictionary: 715 keys; all seven non-English key sets are identical.
+- Union: 724 keys.
+- Nine keys exist only in English; 26 keys exist in all seven non-English dictionaries but not in English.
+- Do not interpret these asymmetries as translation omissions automatically. English-only keys may be symbols/abbreviations; translation-only keys use the property key as the English fallback.
+- For a translation-only key, inspect result layouts and call sites before inferring the English display phrase or adding a glossary concept.
+- For English-only keys, verify the fallback's displayed spelling/capitalization before assuming the untranslated form is intentional.
