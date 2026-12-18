@@ -4,7 +4,7 @@
 - Translation sources: `src/format/ja.ts`, `fr.ts`, `de.ts`, `es.ts`, `zh.ts`, `ko.ts`, and `pt.ts`.
 - Current branch snapshot: **241 keys in each of the seven non-English dictionaries**.
 - Key-set check: all seven dictionaries have exactly the same 241 keys; no locale-only or missing keys.
-- The 27 terms recently added to `docs/translation-glossary.json` are a selected, definition-backed subset. The remaining keys include test/method names, parameter/value labels, model-family labels, messages, and some near-synonyms. They should be reviewed by context before being added as separate concepts.
+- The glossary currently contains 95 selected, definition-backed entries from these 241 keys (core statistical terms, test/procedure names, and power/design labels). The remaining 146 keys include method-name variants, parameter/value labels, model-family labels, messages, and near-synonyms. They should be reviewed by context before being added as separate concepts.
 
 ## Complete English-key inventory
 
