@@ -314,3 +314,10 @@ High-risk concept definitions were refined in the glossary data:
 - Fixed-specificity/fixed-sensitivity ROC notes clarify that the named coordinate is held fixed and the other coordinate is compared.
 
 The exact source keys and all seven non-English dictionary values remain unchanged. The entries remain marked as not independently translation-reviewed.
+
+
+## Unselected-term source audit
+
+The 32 unselected keys have a separate source-call-site audit in [UNSELECTED-TERM-AUDIT.md](UNSELECTED-TERM-AUDIT.md). Do not add them mechanically: several are power-calculation notes, fit-status messages, option values, or generic descriptors rather than reusable statistical concepts. The exact term-render path is still unresolved for a small set, including `complete`, `rejected`, and `not rejected`.
+
+The network-meta-analysis `treatment` and `TE` concepts are already selected glossary entries. Their implementation meaning and API translation inconsistency are documented in [NETWORK-META-TERMINOLOGY-AUDIT.md](NETWORK-META-TERMINOLOGY-AUDIT.md).
