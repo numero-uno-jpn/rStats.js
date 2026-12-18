@@ -257,8 +257,8 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 - Added `blandAltmanPackageInterval`: `package` selects the BlandAltmanLeh approximate limits-of-agreement interval, not a generic software package.
 - Added `mcregAnalyticalInterval`: `analytical` is the analytical standard-error/t-quantile interval method in method-comparison regression; weighted Deming does not support it.
 - Identified a likely label-path issue for `AliasResult.complete`: it is an object property, so generic formatting uses label lookup, not term lookup. The term entry `complete` does not solve this; record as a possible narrow runtime issue and do not change code in this glossary branch.
-- The 32 initially unselected keys have now yielded 5 concepts; 27 remain. Current glossary: 232 entries / 49 variants.
-- Four keys still require producer/render-path tracing: `complete`, `categorical`, `numeric`, and `interpolate`.
+- The 32 initially unselected keys have now yielded 6 concepts; 26 remain. Current glossary: 233 entries / 49 variants.
+- Three keys still require producer/render-path tracing: `categorical`, `numeric`, and `interpolate`.
 
 
 ## Potential label-path issue recorded
@@ -269,9 +269,9 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 ## Full dataset coverage validation (2026-12-18)
 
 - Added `DATASET-COVERAGE-VALIDATION.md` with a read-only comparison of all selected glossary entries and source variants against the seven non-English locale dictionaries.
-- 232 unique entries: 165 primary term concepts + 67 labels. 49 unique source variants. Each locale has 241 terms and 715 labels.
-- Exact term accounting: 165 primary + 49 variants + 27 unselected = 241.
-- All 232 primary records and 49 source variants matched their locale dictionary values exactly: 0 missing values, 0 mismatches. All translation paths present. No duplicate IDs.
+- 233 unique entries: 166 primary term concepts + 67 labels. 49 unique source variants. Each locale has 241 terms and 715 labels.
+- Exact term accounting: 166 primary + 49 variants + 26 unselected = 241.
+- All 233 primary records and 49 source variants matched their locale dictionary values exactly: 0 missing values, 0 mismatches. All translation paths present. No duplicate IDs.
 - This was custom static comparison, not execution of the project validator, TypeScript, or tests. It proves source fidelity, not translation correctness or native-speaker review. Review statuses were not promoted.
 
 
@@ -282,3 +282,12 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 - Current glossary counts: 233 entries = 166 primary term concepts + 67 labels; 49 source variants; 26 unselected term keys. Term accounting: 166 + 49 + 26 = 241.
 - Reran the full static dictionary comparison after the addition. One initial Chinese value discrepancy was found and corrected (`completeLinkage.zhHans`: source 「完整」); final comparison: 0 missing values, 0 mismatches.
 - All records remain marked not independently translation-reviewed. This static comparison is not runtime validation or native-speaker review.
+
+
+## Current continuation instructions (2026-12-18)
+
+1. Continue tracing the last three unselected keys (`categorical`, `numeric`, `interpolate`) and keep them unselected unless a real result-term producer is found.
+2. Continue language-specific semantic review in small batches. Preserve current locale values in the glossary; record candidate corrections and their evidence separately. Do not promote `reviewStatus` without actual independent review.
+3. Reproduce the possible `AliasResult.complete` label issue in a real checkout; inspect `partial` at the same time. Do not modify runtime code in this branch.
+4. Review the glossary validator hardening candidates, but do not change validator rules until the complete metadata schema is understood and the script can be executed.
+5. Recheck the live branch HEAD before every write. No merge/rebase. Keep the branch documentation/data-only.
