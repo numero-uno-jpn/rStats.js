@@ -132,7 +132,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 12,
-                "description": "The number of significant digits of f. Default `12`.",
+                "description": "The number of significant digits of f, an integer (a fraction is truncated toward 0, as R): a negative value means\n15 (the digits of a double), 0 is an error (\"minimization function has no good digits in nlm\"). Default `12`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -755,7 +755,8 @@
       "test/guide09.test.ts",
       "test/optim131edge.test.ts",
       "test/optim131nlm.test.ts",
-      "test/options134.test.ts"
+      "test/options134.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

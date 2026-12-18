@@ -379,7 +379,8 @@
       "test/core129distributions.test.ts",
       "test/fuzz1351-distributions-random.test.ts",
       "test/fuzz1351-na-elem.test.ts",
-      "test/guide07.test.ts"
+      "test/guide07.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/core129.json",

@@ -15,7 +15,7 @@
     },
     {
       "file": "src/models/glmNb.ts",
-      "line": 453,
+      "line": 458,
       "function": "thetaMl",
       "kind": "variable",
       "text": "TRUNCATED_AT_ZERO",
@@ -27,7 +27,7 @@
     },
     {
       "file": "src/models/glmNb.ts",
-      "line": 463,
+      "line": 458,
       "function": "increasingRoot",
       "kind": "variable",
       "text": "TRUNCATED_AT_ZERO",

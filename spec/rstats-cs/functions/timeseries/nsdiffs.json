@@ -411,6 +411,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
+      "test/naInterp147.test.ts",
       "test/options134.test.ts",
       "test/stl.test.ts",
       "test/tsEdge120.test.ts"

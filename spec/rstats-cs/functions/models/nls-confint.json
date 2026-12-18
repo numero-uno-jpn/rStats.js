@@ -590,6 +590,7 @@
   "verification": {
     "tests": [
       "test/fuzz1351-regression-nls.test.ts",
+      "test/naaction143review.test.ts",
       "test/nls.test.ts"
     ],
     "fixtures": [

@@ -140,7 +140,7 @@
     ]
   },
   "semantics": {
-    "summary": "Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)\nof the first observation in the cycle; `figure` starts at that position, as R's.\nEquivalent to R's `decompose()`.",
+    "summary": "Classical seasonal decomposition by moving averages (stats' `decompose()`). `start` is the position (1..frequency)\nof the first observation in the cycle; `figure` starts at that position, as R's. Missing values at the start or the\nend of the series are accepted, as R's (they propagate through the moving average and are left out of the figure's\nmeans; 1.47.0); an internal one is R's error.\nEquivalent to R's `decompose()`.",
     "details": [
       "The start position (1..frequency) of the first observation in the cycle determines where figure begins, as in R's decompose().",
       "Missing values in x are normalised by naNumbers before the length check, so the length check uses the normalised series.",
@@ -407,6 +407,7 @@
     "tests": [
       "test/check1351Fixes-p2f.test.ts",
       "test/degenerate134-ts.test.ts",
+      "test/endMissing147.test.ts",
       "test/fuzz1351-timeseries-decomp.test.ts",
       "test/resultWarnings134.test.ts",
       "test/statsTs.test.ts",

@@ -1644,7 +1644,8 @@
       "test/guide09.test.ts",
       "test/optim131constr.test.ts",
       "test/optim131edge.test.ts",
-      "test/review1444.test.ts"
+      "test/review1444.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/numerics.json",

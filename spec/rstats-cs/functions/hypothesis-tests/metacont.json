@@ -415,7 +415,7 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of continuous outcomes (meta's `metacont()`): sm \"MD\" (default), \"SMD\" (Hedges' g with the exact J;\nvariance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or \"ROM\" (log ratio of means).\nA study with a standard deviation of 0 in either group gets no weight, as in meta: its seTE is NaN (R's NA; its TE\ntoo with \"SMD\"), it is left out of the pooled values and of k, and R's note \"Note, studies with non-positive values\nfor sd.e or sd.c get no weight in meta-analysis.\" is returned in `warnings` (before 1.34.0 its standard error was\nformed from the other group's sd and the study was pooled). With \"ROM\", a study whose means have opposite signs\nhas TE and seTE NaN (R's NA, with R's warning \"NaNs produced\"; before 1.34.0 its seTE was a number) and no weight.\nEquivalent to `meta::metacont()` in R.",
+    "summary": "Meta-analysis of continuous outcomes (meta's `metacont()`): sm \"MD\" (default), \"SMD\" (Hedges' g with the exact J;\nvariance 1/n1 + 1/n2 + (1 - (N - 4) / ((N - 2) J^2)) g^2, log 69) or \"ROM\" (log ratio of means).\nA study with a standard deviation of 0 in either group gets no weight, as in meta: its seTE is NaN (R's NA; its TE\ntoo with \"SMD\"), it is left out of the pooled values and of k, and R's note \"Note, studies with non-positive values\nfor sd.e or sd.c get no weight in meta-analysis.\" is returned in `warnings` (before 1.34.0 its standard error was\nformed from the other group's sd and the study was pooled). With \"ROM\", a study whose means have opposite signs\nhas TE and seTE NaN (R's NA, with R's warning \"NaNs produced\"; before 1.34.0 its seTE was a number) and no weight.\nA study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as\nmissing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).\nEquivalent to `meta::metacont()` in R.",
     "details": [
       "A study with a standard deviation of 0 in either group gets no weight: its seTE is NaN, with \"SMD\" its TE is NaN too, it is excluded from the pooled values and from k, and the note about non-positive sd values is returned in warnings.",
       "With \"ROM\", a study whose two means have opposite signs gets TE and seTE NaN and no weight, and R's warning \"NaNs produced\" applies.",
@@ -1121,6 +1121,7 @@
       "test/meta.test.ts",
       "test/meta134.test.ts",
       "test/metaEdge120.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

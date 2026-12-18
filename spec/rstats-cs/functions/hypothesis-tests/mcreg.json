@@ -161,7 +161,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 1,
-                "description": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite. Default `1`.",
+                "description": "The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted\nDeming), positive and finite (an error otherwise, with every method). Default `1`.",
                 "conditional": "methodReg == \"Deming\" or methodReg == \"WDeming\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [

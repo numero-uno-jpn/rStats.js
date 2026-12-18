@@ -405,7 +405,7 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm \"IRR\" (default) or\n\"IRD\"; method \"MH\" (default; Greenland and Robins 1985, no increments) or \"Inverse\". Studies with a zero get 0.5 added\nto the events for the study values (log 67). {@link metacum } and {@link metainf } pool the steps of an MH fit with MH,\nas meta.\nEquivalent to `meta::metainc()` in R.",
+    "summary": "Meta-analysis of incidence rates (meta's `metainc()`): events e1 / e2 in person-times t1 / t2; sm \"IRR\" (default) or\n\"IRD\"; method \"MH\" (default; Greenland and Robins 1985, no increments) or \"Inverse\". Studies with a zero get 0.5 added\nto the events for the study values (log 67). {@link metacum } and {@link metainf } pool the steps of an MH fit with MH,\nas meta.\nA study with a missing count or time (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as\nmissing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).\nThe Mantel-Haenszel estimate is then that of the other studies (meta's counts such a study in one of its two sums,\nD1425).\nEquivalent to `meta::metainc()` in R.",
     "details": [
       "The default pooling is Mantel-Haenszel without continuity increments (Greenland and Robins 1985); method \"Inverse\" pools study estimates by inverse variance.",
       "For study-level values, zero events in a study are increased by incr (default 0.5) before computing the study estimate and its variance.",
@@ -1109,6 +1109,7 @@
       "test/meta134.test.ts",
       "test/metaEdge120.test.ts",
       "test/metaLevel121.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

@@ -722,7 +722,8 @@
       "test/issue380.test.ts",
       "test/issue98.test.ts",
       "test/numerics.test.ts",
-      "test/review50.test.ts"
+      "test/review50.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

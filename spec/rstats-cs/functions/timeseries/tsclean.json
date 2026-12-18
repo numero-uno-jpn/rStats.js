@@ -329,6 +329,7 @@
       "test/degenerate134-ts.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-decomp.test.ts",
+      "test/naInterp147.test.ts",
       "test/options134.test.ts",
       "test/tsEdge120.test.ts"
     ],

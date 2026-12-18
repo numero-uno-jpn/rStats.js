@@ -479,7 +479,8 @@
       "test/issue398.test.ts",
       "test/numerics.test.ts",
       "test/positionalOrOptions.test.ts",
-      "test/unknownOptions.test.ts"
+      "test/unknownOptions.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

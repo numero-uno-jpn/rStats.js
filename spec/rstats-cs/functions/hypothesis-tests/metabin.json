@@ -521,7 +521,7 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen } on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR, and\nstudies with no events in both groups for RR (before 1.34.1 also those with all events: R keeps them, with TE 0 and\nthe standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).\n{@link metacum } and {@link metainf } pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.\nEquivalent to `meta::metabin()` in R.",
+    "summary": "Meta-analysis of binary outcomes (meta's `metabin()`): events e1 / e2 of totals n1 / n2. The common effect by\nMantel-Haenszel (OR with the Robins-Breslow-Greenland variance; RR and RD with Greenland and Robins'), Peto's\n(O - E) / V or the inverse variance; the random effect and heterogeneity as {@link metagen } on the study values.\nStudies with a zero cell get `incr` (0.5); studies with no or all events in both groups are left out for OR, and\nstudies with no events in both groups for RR (before 1.34.1 also those with all events: R keeps them, with TE 0 and\nthe standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).\n{@link metacum } and {@link metainf } pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.\nA study with a missing count (NaN) is left out of the pooled values and of k, as in meta (its TE and seTE NaN,\n`dataUsage` records it as missing; before 1.47.0 an error); the Mantel-Haenszel estimate is that of the other\nstudies (meta's counts such a study in one of its two sums, D1425).\nEquivalent to `meta::metabin()` in R.",
     "details": [
       "The default summary measure is the risk ratio (RR) with Mantel-Haenszel pooling; Peto's method is available only for the odds ratio.",
       "Studies with a zero cell receive the continuity correction incr, and methodIncr selects which studies get it.",
@@ -1505,6 +1505,7 @@
       "test/meta134.test.ts",
       "test/meta1443.test.ts",
       "test/metaEdge120.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

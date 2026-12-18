@@ -352,7 +352,7 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of single incidence rates (meta's `metarate()`): sm \"IRLN\" (log rate, default), \"IR\", \"IRS\" (square\nroot) or \"IRFT\" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.\nEquivalent to `meta::metarate()` in R.",
+    "summary": "Meta-analysis of single incidence rates (meta's `metarate()`): sm \"IRLN\" (log rate, default), \"IR\", \"IRS\" (square\nroot) or \"IRFT\" (Freeman-Tukey); 0.5 added to zero counts for IR and IRLN.\nA study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as\nmissing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).\nEquivalent to `meta::metarate()` in R.",
     "details": [
       "Only the event counts are checked for finiteness and non-negativity; the time values are not validated by the code shown.",
       "Default levelHetstat, levelMa and levelPredict stay at 0.95 whatever level is, as in meta.",
@@ -1026,6 +1026,7 @@
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",
       "test/metaEdge120.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

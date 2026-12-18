@@ -803,6 +803,7 @@
       "test/meta.test.ts",
       "test/meta134.test.ts",
       "test/meta1443.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

@@ -444,7 +444,7 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of single proportions by the inverse variance (meta's `metaprop(method = \"Inverse\")`): sm \"PLOGIT\"\n(default; (x + 0.5)/(n + 1) for 0 or n events), \"PFT\" (Freeman-Tukey), \"PAS\" (arcsine), \"PRAW\" or \"PLN\"\n(log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is {@link metapropGlmm}.\nEquivalent to `meta::metaprop()` in R.",
+    "summary": "Meta-analysis of single proportions by the inverse variance (meta's `metaprop(method = \"Inverse\")`): sm \"PLOGIT\"\n(default; (x + 0.5)/(n + 1) for 0 or n events), \"PFT\" (Freeman-Tukey), \"PAS\" (arcsine), \"PRAW\" or \"PLN\"\n(log((x + 0.5)/(n + 0.5)) for 0; for n events the variance 1/x - 1/(n + 0.5)). The default method of meta, the GLMM, is {@link metapropGlmm}.\nA study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as\nmissing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).\n(meta stops on a missing n: \"'n' must be a positive integer >= 'x'\", D1425.)\nEquivalent to `meta::metaprop()` in R.",
     "details": [
       "The default sm is \"PLOGIT\"; studies with 0 or n events use (x + 0.5)/(n + 1) in place of the raw proportion.",
       "The default nullEffect is NaN, so no test is performed and statistic.common, pval.common, statistic.random and pval.random are NaN; a supplied value is transformed like the studies, for example by the logit for \"PLOGIT\".",
@@ -1038,6 +1038,7 @@
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",
       "test/metaEdge120.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

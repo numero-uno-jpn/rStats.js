@@ -511,7 +511,7 @@
     ]
   },
   "semantics": {
-    "summary": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`.\nPage's test from long-form observations. Treatment and block labels follow R's factor() level order.\nPage's test from a formula and data frame: `\"y ~ treatment | block\"`. As the formula forms of `friedmanTest` and\n`quadeTest` (PMCMRplus's `pageTest` has no formula form): the rows where `y`, the treatment or the block is missing\nare dropped first (`naAction: \"fail\"` makes them an error); then every combination of treatment and block must occur\nexactly once.",
+    "summary": "Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`. A missing value (NaN) is ranked after\nthe observed values of its block, several in their order, as PMCMRplus (R's `rank(na.last = TRUE)`; 1.47.0, before an\nerror); an infinite value is an error. One block gives the test of its ranks, as R's.\nPage's test from long-form observations. Treatment and block labels follow R's factor() level order.\nPage's test from a formula and data frame: `\"y ~ treatment | block\"` (PMCMRplus's `pageTest` has no formula form).\nThe rows where the treatment or the block is missing are dropped first; then every combination of treatment and\nblock must occur exactly once, and a missing `y` is ranked last in its block, as the long form (1.47.0; before, its\nrow was dropped). `naAction: \"fail\"` makes any missing value an error.",
     "details": [
       "The matrix form y has one row per block and one column per treatment, with columns in the hypothesised treatment order.",
       "The long form (x, groups, blocks) and the formula form read treatment and block labels in factor() level order.",

@@ -109,7 +109,7 @@
     ]
   },
   "semantics": {
-    "summary": "Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series (or at most two periods\nobserved); for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K =\nmin(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated\nlinearly.\nEquivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).",
+    "summary": "Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series (or at most two periods\nobserved), the ends constant; for seasonal series the seasonal component of a robust mstl (stl with s.window 11) of a\nfirst filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, max(1, floor(n/10))); a\nterm the observed values do not determine counts 0, as R's prediction from a rank-deficient fit), the seasonally\nadjusted series interpolated linearly; when that leaves [min - r/2, max + r/2] of the observed values (r their\nrange) the linear interpolation instead. The same values as forecast's (1.47.0: the steps checked one by one on R's\noutput, experiments/w147/w1num2/02-nainterp-steps.R and 02d; the degree, the rank-deficient fit and the range check\nadded) but where R's stl takes a wrong order statistic for its robustness weights on series of even length (D0800,\nD1444: up to 1e-3 relative).\nEquivalent to `forecast::na.interp()` in R. A frequency of 0 or below is an error (R's ts()).",
     "details": [
       "Missing values in x are filled by interpolation; the non-missing values are kept as they are.",
       "With frequency 1 (the default), or when at most two full periods are observed, the series is interpolated linearly.",
@@ -295,6 +295,7 @@
       "test/degenerate134c-ts2.test.ts",
       "test/forecastSimple.test.ts",
       "test/fuzz1351-timeseries-decomp.test.ts",
+      "test/naInterp147.test.ts",
       "test/tsEdge120.test.ts"
     ],
     "fixtures": [

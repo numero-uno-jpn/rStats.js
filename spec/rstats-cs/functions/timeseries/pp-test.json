@@ -146,7 +146,7 @@
     ]
   },
   "semantics": {
-    "summary": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p.\nEquivalent to `tseries::pp.test()` in R.",
+    "summary": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p. One missing\nvalue at the end is accepted, as tseries': its regression row is left out and n is the length (1.47.0); other\nmissing values are an error, as R's.\nEquivalent to `tseries::pp.test()` in R.",
     "details": [
       "The regression is y_t on an intercept, a time trend and y_{t-1}; the Phillips-Perron correction uses the closed forms with det(X'X) and log 8.",
       "The default truncation lag is trunc(4 (n/100)^0.25) when lshort is true, and trunc(12 (n/100)^0.25) when it is false.",
@@ -402,6 +402,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-ts.test.ts",
+      "test/endMissing147.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/resultWarnings134.test.ts",
       "test/tsEdge120.test.ts",

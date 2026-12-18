@@ -674,7 +674,8 @@
       "test/fuzz135-descdist.test.ts",
       "test/fuzz1351-smoothing-fns.test.ts",
       "test/plot.test.ts",
-      "test/plotstats.test.ts"
+      "test/plotstats.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

@@ -300,7 +300,7 @@
     ]
   },
   "semantics": {
-    "summary": "Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the\ncommon effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,\nthe prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's\nintervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the\npooled values and of k, and R's warning \"Zero values in seTE replaced by NAs.\" is returned in `warnings` (before\n1.34.0 a seTE of 0 was an error).\nEquivalent to `meta::metagen()` in R.",
+    "summary": "Generic inverse-variance meta-analysis (meta's `metagen()`): study estimates TE with standard errors seTE; the\ncommon effect, the random effect with tau2 by `methodTau` (default REML) and a classic or Hartung-Knapp interval,\nthe prediction interval (t on k - 1), Q, tau2's interval (QP, or J for DL), H and I2 with Higgins and Thompson's\nintervals. A study with a seTE of 0 gets no weight, as in meta: its seTE is NaN (R's NA), it is left out of the\npooled values and of k, and R's warning \"Zero values in seTE replaced by NAs.\" is returned in `warnings` (before\n1.34.0 a seTE of 0 was an error). A study with a missing TE or seTE (NaN) is left out of the pooled values and of k\nlikewise, as in meta (`dataUsage` records it as missing; before 1.47.0 an error); with every study missing the pooled\nvalues are NaN and k is 0 (R's NA).\nEquivalent to `meta::metagen()` in R.",
     "details": [
       "A study with a seTE of 0 receives no weight: its seTE is returned as NaN, it is excluded from the pooled estimates and from k, and the warning \"Zero values in seTE replaced by NAs.\" is returned in warnings.",
       "level sets only the study-level intervals; levelMa, levelPredict and levelHetstat each default to 0.95 regardless of level.",
@@ -914,7 +914,7 @@
         "Meta-analysis"
       ],
       "throws": [
-        "RangeError for inputs of different lengths or none, a TE that is not finite, a seTE that is not finite or is\nnegative, or every seTE 0."
+        "RangeError for inputs of different lengths or none, an infinite TE, an infinite or negative seTE, or a seTE\nof 0 in every study that is not missing."
       ]
     },
     "provenance": {
@@ -939,6 +939,7 @@
       "test/meta1443.test.ts",
       "test/metaEdge120.test.ts",
       "test/metaLevel121.test.ts",
+      "test/metaMissing147.test.ts",
       "test/nan1445.test.ts",
       "test/optionNull1443.test.ts",
       "test/options134.test.ts",

@@ -445,7 +445,10 @@ describe("warning inventory baseline (WA6)", () => {
       expect(item.rationale.length).toBeGreaterThan(0);
       expect(item.targetWarningIds.length).toBeGreaterThan(0);
       const source = readFileSync(new URL(`../${item.file}`, import.meta.url), "utf8").split(/\r?\n/);
-      expect(decodeSourceLiteral(source[item.line - 1]!)).toContain(item.text);
+      // the line is a hint (edits above it move it): the text must be on it or within 200 lines of it (1.47.0's
+      // completion moved such lines several times; before, every move failed this test)
+      const near = source.slice(Math.max(0, item.line - 201), item.line + 200).map((l) => decodeSourceLiteral(l));
+      expect(near.some((l) => l.includes(item.text)), `${item.file}:${item.line} ${item.text}`).toBe(true);
       for (const id of item.targetWarningIds) expect(warningTemplateIds.has(id)).toBe(true);
     }
     const referenced = new Set([

@@ -330,7 +330,7 @@
     ]
   },
   "semantics": {
-    "summary": "Meta-analysis of correlations (meta's `metacor()`): sm \"ZCOR\" (Fisher's z, variance 1/(n - 3), default) or \"COR\"\n(variance (1 - r^2)^2 / (n - 1)). With \"ZCOR\" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite\n(R pools it to an infinite estimate).\nEquivalent to `meta::metacor()` in R.",
+    "summary": "Meta-analysis of correlations (meta's `metacor()`): sm \"ZCOR\" (Fisher's z, variance 1/(n - 3), default) or \"COR\"\n(variance (1 - r^2)^2 / (n - 1)). With \"ZCOR\" a correlation of 1 or -1 is a RangeError: its Fisher z is infinite\n(R pools it to an infinite estimate).\nA study with a missing value (NaN) is left out of the pooled values and of k, as in meta (`dataUsage` records it as\nmissing; before 1.47.0 an error); with every study missing the pooled values are NaN and k is 0 (R's NA).\nEquivalent to `meta::metacor()` in R.",
     "details": [
       "The sample-size bound depends on sm: n must exceed 3 for \"ZCOR\" and exceed 1 for \"COR\"; the constraint shown is the weaker bound 1, exclusive.",
       "With sm = \"ZCOR\" a correlation of exactly 1 or -1 is rejected because its Fisher z is infinite; use sm = \"COR\" for such studies.",
@@ -1019,6 +1019,7 @@
       "test/fuzz135-meta.test.ts",
       "test/meta.test.ts",
       "test/metaEdge120.test.ts",
+      "test/metaMissing147.test.ts",
       "test/resultWarnings134.test.ts"
     ],
     "fixtures": [

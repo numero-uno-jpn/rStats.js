@@ -204,7 +204,7 @@
     ]
   },
   "semantics": {
-    "summary": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight. Pairs with a missing x or y are left out (R's\nvalues are NA from some evaluation point on when a value is missing: D1429).",
+    "summary": "Nadaraya-Watson kernel regression at a grid of points. Equivalent to R's `ksmooth()`. The box kernel weighs the\nobservations within 0.5 bandwidth equally; the normal kernel has standard deviation 0.3706506 bandwidth and is cut\noff at 4 standard deviations. NaN where no observation has weight. A missing y makes the values NaN at the points\nwhose window holds its x, as R's; a pair with a missing x is left out (R counts its y at the upper evaluation\npoints: D1429; 1.47.0).",
     "details": [
       "The default evaluation points are max(100, n) values evenly spaced over the range of x, unless rangeX is given.",
       "A fractional nPoints is rounded up, as in R.",

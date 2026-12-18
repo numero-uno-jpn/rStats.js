@@ -175,7 +175,7 @@
         "```ts\nbesselY(1, 0);  // 0.08825696421567694\n```"
       ],
       "returns": [
-        "Y_nu(x).\n\nFor orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by\nbounds on their log); otherwise the time grows with the order (a recurrence of about `nu` steps): about 2.4 s for\n`besselY(0.9e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for\n{@link besselJ}), a RangeError is thrown before the computation, and likewise for a phase correction `nu^2 / (2x)`\nbeyond 2^26 in the asymptotic expansion for large `x`."
+        "Y_nu(x).\n\nFor orders above 1000, results far out of the range of doubles are returned at once (`Infinity` or 0, decided by\nbounds on their log: `besselY(0.9e8, 1e8)` is `-Infinity` at once); otherwise the time grows with the order (a\nrecurrence of about `nu` steps): about 2 s for `besselY(0.9997e8, 1e8)`. Beyond 2^28 steps, or 2^25 terms of the continued fraction for `x` above `nu` (as for\n{@link besselJ}), a RangeError is thrown before the computation, and likewise for a phase correction `nu^2 / (2x)`\nbeyond 2^26 in the asymptotic expansion for large `x`."
       ]
     },
     "provenance": {

@@ -652,7 +652,8 @@
       "test/numerics.test.ts",
       "test/options134.test.ts",
       "test/review26.test.ts",
-      "test/unknownOptions.test.ts"
+      "test/unknownOptions.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/numerics.json",

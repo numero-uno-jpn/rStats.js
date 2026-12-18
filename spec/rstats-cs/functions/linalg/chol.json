@@ -619,7 +619,8 @@
       "test/errors.test.ts",
       "test/fuzz1351-linalg-fns.test.ts",
       "test/jstat-replacement.test.ts",
-      "test/linalg-invariants.test.ts"
+      "test/linalg-invariants.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/chol.json",
