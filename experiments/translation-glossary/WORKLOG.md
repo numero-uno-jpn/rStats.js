@@ -503,3 +503,12 @@ Added two further `要確認` rows to the 1.47.0 Japanese API glossary:
 - `treatment effect (TE)`: candidate 「治療効果」 / 「介入効果」. The API defines TE as a direct contrast of `treat1` and `treat2`; current Japanese API prose says 「処理効果」, but the format `TE` label says 「効果量」, which risks conflating a treatment effect with a standardized effect size.
 
 Added source-backed detail to `JAPANESE-TERM-AUDIT.md`. The six earlier unresolved rows remain under review; these two additions make eight context-sensitive network/analysis terminology rows in the 1.47.0 section. No API translation JSON or runtime locale dictionary was modified.
+
+
+## Glossary schema version 2
+
+Bumped `docs/translation-glossary.json` to `schemaVersion: 2` to formalize two additive capabilities:
+- explicit provenance for English identity-fallback labels;
+- `sourceVariants`, preserving alternate exact English keys and all seven translations under one shared concept.
+
+Updated `validate.mjs` to require schema version 2, validate every source variant's exact locale strings and placeholders, and report the variant count. The script remains unexecuted in a repository checkout; manual source extraction verified 189 concepts plus 7 variants.
