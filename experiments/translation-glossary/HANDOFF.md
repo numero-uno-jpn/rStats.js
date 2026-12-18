@@ -4,8 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Latest verified HEAD: `b0559d4bed15670bc90aa20ad3cfdc2823ab03e6`.
-- Latest verified base comparison: 327 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Latest verified HEAD: `0a19132f1bd733ad4eebbd31e8d55884d970ce70`.
+- Latest verified base comparison: 339 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
@@ -44,7 +44,7 @@ The latest source-grounded audits corrected or clarified:
 - confidence interval/level, standard error/deviation, residual standard error, odds ratio, event rate, and rate ratio: definitions now distinguish coverage, sampling uncertainty, data dispersion, odds, exposure, and numerator/denominator order.
 - `pseudomedian`: defined through the median of Walsh averages used by the signed-rank implementation.
 
-The locale strings, source code, and tests were not changed. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entries.
+The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, and GLM family variance functions. See `SEMANTIC-DEFINITION-AUDIT.md` and the latest WORKLOG entries.
 
 ## Important open findings
 
