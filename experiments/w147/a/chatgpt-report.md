@@ -1050,3 +1050,14 @@
 - TypeScript / Vitest は依頼者側の検査に委ね、未実施。WA6 collector による実行監査も依頼者側で再実行してもらう。
 - 書込範囲は src/format/warningCatalog.ts、src/format/warnings/*.ts、警告試験2ファイル、experiments/w147/a/chatgpt-report.md のみ。scripts/、package.json、spec/ および他ブランチは変更していない。
 - クリーンルーム確認: 根拠は監査 JSON、collector 出力、指定ブランチの実装と warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
+
+
+### 区切り A-111: check-12 の辞書不整合と中国語句読点を修正
+
+- `models.warning.prefixed` のフランス語訳を `{term} : {message}` から `{variable}: {message}` に修正した。catalog の placeholder 名・コロン前後の形式に一致させ、17 件の失敗のうち辞書読み込み時の一括失敗を解消する。
+- `src/format/warnings/zh.ts` 全体の全角括弧 `（ ）` と全角コロン `：` を半角 `()` / `:` に統一した。中国語辞書にこれらの全角文字が残っていないことを確認した。
+- check-12 の残る1件は、警告辞書が305件から403件に増えた後も `warningJapaneseSpacing.test.ts` が305件固定を期待していたことによる。件数固定をやめ、英語辞書のキー数と一致する検査に変更した。日本語の空白・括弧検査自体は維持した。
+- 静的再照合: 8 locale すべて403 key、キー不足・余剰0、placeholder 名の不一致0、英語辞書と catalog の不一致0。fr の prefix placeholder は `{variable}`。zh の全角括弧・全角コロンは0件。
+- TypeScript / Vitest は未実施。依頼者側の check-12 再実行で実行時の確認をお願いします。
+- 書込範囲は `src/format/warnings/fr.ts`、`src/format/warnings/zh.ts`、`test/warningJapaneseSpacing.test.ts`、`experiments/w147/a/chatgpt-report.md` のみ。`scripts/`、`package.json`、`spec/` および他ブランチは変更していない。
+- クリーンルーム確認: 根拠は check-12-failures.json、指定ブランチの warning catalog / locale / test のみ。R・R パッケージ・GPL ソースの本体・ミラー・引用は参照・想起・転記していない。
