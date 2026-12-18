@@ -4053,8 +4053,11 @@ references:
       dgebak: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dgebak.f"
       dlanv2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
       dlaev2: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaev2.f"
+      dtrsm: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dtrsm.f"
+      dlange: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlange.f"
+      dlassq: "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/BLAS/SRC/dlassq.f"
     note_ja: |
-      <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>
+      <p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2、basic.ts の BLAS dtrsm、norm.ts の dlange/dlassq に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>
 
   linwei1989:
     type: article
