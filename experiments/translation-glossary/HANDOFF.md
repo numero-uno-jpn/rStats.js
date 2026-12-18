@@ -57,6 +57,7 @@ The latest source-grounded audits corrected or clarified:
 - ROC bootstrap and Venkatraman methods: paired/unpaired and stratified resampling units, AUC-versus-whole-curve targets, statistics, and permutation schemes are explicit.
 - Exact conditional Cochran–Mantel–Haenszel: the conditional distribution of the sum of stratum (1, 1) cells, probability-ordering two-sided p-value, common-OR conditional MLE, and 2 × 2 × K/integer-count limits are explicit.
 - G-tests: likelihood-ratio formulas, degrees of freedom, and the distinct Williams (statistic scaling) versus Yates (count adjustment) corrections are documented for independence and goodness of fit.
+- Pearson chi-squared: goodness-of-fit versus independence formulas, Yates correction, simulated fixed-margin/multinomial p-values, and Campbell's N−1 option are distinguished.
 - `sampleSize` versus `nobs`: planned/calculated design size is distinguished from the realized number of rows/observations used by an analysis.
 - `medianUnbiasedMidPInterval`: corrected from a binomial-proportion interpretation to the 2 × 2 odds-ratio median-unbiased estimator and mid-p exact interval produced by `oddsRatio()`.
 - Japanese API descriptions corroborate five candidate referents (spectral phase, binomCI upper side, odds-ratio mid-p method, beta-regression pseudo R², and linear-model Q'y effects). The established Japanese 「効果 Q'y」 wording is retained as a project convention; this evidence is Japanese-only, not a translation review of other locales.
