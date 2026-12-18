@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 476,
-    "withDOI": 369,
+    "records": 477,
+    "withDOI": 370,
     "withPMID": 62,
     "withISBN": 51,
-    "withJapaneseNotes": 476,
-    "linkedToApi": 360
+    "withJapaneseNotes": 477,
+    "linkedToApi": 361
   },
   "records": [
     {
@@ -17956,12 +17956,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Fisher の F 分布を含む統計量の分布を扱う原著。src/htest/varTest.ts の二標本分散比に対する F 検定と信頼区間の分布論的根拠。</p>",
       "apiFunctions": [
+        "onewayTest",
         "varTest"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/htest/onewayTest.ts",
         "src/htest/varTest.ts"
       ]
     },
@@ -18256,6 +18258,47 @@
       ],
       "sourceFiles": [
         "src/htest/iccPsych.ts"
+      ]
+    },
+    {
+      "id": "welch1951",
+      "citationKey": "welch1951",
+      "type": "article",
+      "title": "On the Comparison of Several Mean Values: An Alternative Approach",
+      "authors": [
+        "Welch BL"
+      ],
+      "year": 1951,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 38,
+        "issue": "3-4",
+        "pages": "330-336"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/38.3-4.330"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/38.3-4.330",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/38.3-4.330"
+        },
+        {
+          "label": "Oxford Academic",
+          "url": "https://academic.oup.com/biomet/article-abstract/38/3-4/330/257875"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>分散が等しいと仮定しない一元配置の平均値比較に対する Welch の近似 F 検定を導く原著。src/htest/onewayTest.ts の Welch 統計量と自由度の根拠。</p>",
+      "apiFunctions": [
+        "onewayTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/onewayTest.ts"
       ]
     }
   ]
