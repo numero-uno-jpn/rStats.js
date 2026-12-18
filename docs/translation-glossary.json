@@ -5026,7 +5026,8 @@
           },
           "context": "Regression-based funnel-asymmetry test using a method-of-moments formulation."
         }
-      ]
+      ],
+      "note": "The source variants identify distinct regression formulations (sample-size predictor, efficient-score formulation, and method of moments). The source phrase “methods of moment” is grammatically irregular; preserve it as the exact runtime key and treat it as a source-text issue, not a translation target to silently rewrite."
     },
     {
       "id": "funnelRankCorrelationTest",
@@ -5581,7 +5582,8 @@
           },
           "context": "Approximate correlation power calculation using Fisher's hyperbolic-arctangent (arctanh) transformation. The English source key misspells 'arctanh' as 'arctangh'; retain the exact key and flag the typo for source review."
         }
-      ]
+      ],
+      "note": "The source key contains the misspelling “arctangh”; the intended mathematical transformation is Fisher's hyperbolic arctangent (arctanh). The exact runtime key is preserved in this glossary."
     },
     {
       "id": "betweenEffectPower",
