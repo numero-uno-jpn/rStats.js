@@ -163,7 +163,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::anova.negbin()` | `glmNbAnova` | Likelihood ratio tests between nested negative binomial fits, each with its own estimate of theta. |
 | `anova.nls()` | `nlsAnova` | Analysis of variance for nested nonlinear least-squares fits. |
 | `anova.polr()` | `polrAnova` | Equivalent to R's `anova.polr()`. |
-| `anova.rq()` | `rqAnova` | Wald comparisons for nested models or slopes across multiple quantiles. |
+| `anova.rq()` | `rqAnova` | Test equality of slopes across quantiles in a multiple-tau fit. |
 | `anova()` | `geeAnova` | Compare GEE terms or nested models using Wald tests. |
 | `betareg::betareg()` | `betareg` | Beta regression for rates and proportions in (0, 1): the mean linked to a linear predictor, the precision phi constant (`y ~ x`) or linked to its own regressors (`y ~ x \| z`), fitted by maximum likelihood, or bias-corrected or bias-reduced. |
 | `BradleyTerry2::BTabilities()` | `btAbilities` | The abilities of the players of a Bradley-Terry model. |
