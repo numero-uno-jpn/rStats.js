@@ -2459,8 +2459,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The difference between two population or sample proportions.",
-      "context": "Proportion tests and confidence intervals.",
+      "definition": "A signed contrast between two proportions, ordinarily the first group's proportion minus the second group's proportion.",
+      "context": "Two-sample proportion comparisons and confidence intervals. The sign and numerator/denominator order follow the group order used by the procedure.",
       "translations": {
         "en": "difference in proportions",
         "ja": "比率の差",
@@ -2471,7 +2471,7 @@
         "ko": "비율 차이",
         "ptBR": "diferença de proporções"
       },
-      "note": "The sourceVariants field records the exact alternate key 'difference in proportion' with its own locale values.",
+      "note": "Do not confuse a difference in proportions with a risk ratio or odds ratio. Reversing the group order reverses the sign; a one-sample proportion estimate is a different quantity.",
       "reviewStatus": "transcribed-not-independently-reviewed",
       "sourceVariants": [
         {
