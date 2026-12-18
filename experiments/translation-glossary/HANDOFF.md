@@ -264,3 +264,12 @@ Next: verify actual term-resolution call paths for the nine unresolved keys; the
 ## Potential label-path issue recorded
 
 - Added `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md`: `AliasResult.complete` is an object property (label lookup), but `complete` is present only in locale terms dictionaries, not labels. The term translation cannot resolve the property name. This may be a small label-category gap; reproduce `format(alias(...))` in a checkout, inspect `partial`, and add a focused regression test before any runtime fix. No code was changed.
+
+
+## Full dataset coverage validation (2026-12-18)
+
+- Added `DATASET-COVERAGE-VALIDATION.md` with a read-only comparison of all selected glossary entries and source variants against the seven non-English locale dictionaries.
+- 232 unique entries: 165 primary term concepts + 67 labels. 49 unique source variants. Each locale has 241 terms and 715 labels.
+- Exact term accounting: 165 primary + 49 variants + 27 unselected = 241.
+- All 232 primary records and 49 source variants matched their locale dictionary values exactly: 0 missing values, 0 mismatches. All translation paths present. No duplicate IDs.
+- This was custom static comparison, not execution of the project validator, TypeScript, or tests. It proves source fidelity, not translation correctness or native-speaker review. Review statuses were not promoted.
