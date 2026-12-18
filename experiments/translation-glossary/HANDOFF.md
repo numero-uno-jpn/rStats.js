@@ -4,8 +4,8 @@
 
 - Repository: `numero-uno-jpn/rStats.js`
 - Working branch: `chatgpt/statistical-glossary`
-- Last verified work HEAD before this handoff refresh: `363141c5714c35e841b64b067fb9e7fa8cbc70c2`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
-- Last verified base comparison before this handoff refresh: 439 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
+- Last verified work HEAD before this handoff refresh: `834db6fae3d2e9e470595c97ab1196f35ae56d83`; this handoff refresh itself will be a subsequent commit. Recheck the live branch ref before writing.
+- Last verified base comparison before this handoff refresh: 461 commits ahead / 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`.
 - No merge, rebase, or pull request.
 - This branch is a terminology/reference branch. Do not change runtime source, locale dictionaries, API translation JSON, generated files, or tests here.
 - Recheck the live branch ref and compare it with the base before every write.
@@ -43,6 +43,7 @@ The latest source-grounded audits corrected or clarified:
 - `meanDifference` and `aucDifference`: the sign/order is explicit (x minus y; roc1 minus roc2).
 - confidence interval/level, standard error/deviation, residual standard error, odds ratio, event rate, and rate ratio: definitions now distinguish coverage, sampling uncertainty, data dispersion, odds, exposure, and numerator/denominator order.
 - `pseudomedian`: defined through the median of Walsh averages used by the signed-rank implementation.
+- `differenceInPseudoMedian`: glossary concept is now named `Hodges-Lehmann location estimate`; its definition distinguishes independent-sample pairwise differences, paired differences, and one-sample pseudomedian.
 
 The locale strings, source code, and tests were not changed. Recent audits also clarified rank-biserial/Hodges-Lehmann estimands, model-summary quantities, GLM family variance functions, the Wilcoxon rank-sum location estimate (median of pairwise x-y differences), and null hypotheses for time-series, normality, categorical, and ROC tests. A separate `spectralFrequency` concept now distinguishes the `freq` spectrum coordinate from the `frequency` count label; current locale mismatches are recorded as candidates, not changed. Separate `varCorr` and `ranef` concepts now distinguish random-effects variance/correlation parameters from group-level conditional estimates; their shared English label is flagged for locale review. A `studyLabels` concept clarifies that `studlab` contains study identifiers, not a numeric study count. A `fixedEffects` concept documents the fixed-effect coefficients in mixed models. See `SEMANTIC-DEFINITION-AUDIT.md`, `TRANSLATION-REVIEW-CANDIDATES.md`, and the latest WORKLOG entries.
 
