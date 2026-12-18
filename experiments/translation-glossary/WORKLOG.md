@@ -1741,3 +1741,8 @@ Used the existing Japanese API descriptions to corroborate five high-risk candid
 ## 2026-12-19 — Qualified the Japanese review concern for the QR-effects label
 
 The Japanese API description `LmFormulaResult.effects#summary` in `docs/ja/api/linear-models-and-anova.json` already uses 「効果 Q'y」 and explains the QR-transformed response field. Updated the translation candidate note: 「効果」 is an established project rendering of the R-style field and should not be replaced mechanically; the remaining concern is whether the isolated short label is clear enough without its result context. Other locales still require independent review.
+
+
+## 2026-12-19 — Refreshed the remaining audit priorities
+
+Revised the semantic-audit queue to account for the work completed in this session: exact binomial/Fisher/conditional CMH procedures, G-test correction methods, ROC bootstrap and paired/unpaired Venkatraman permutations, the QM single-coefficient case, and the sampleSize/nobs distinction. Remaining work is explicitly limited to other procedure-specific inference conventions, unreviewed model-comparison tests, design-specific assumptions, independent locale review, unselected-label evidence, and executable validation in a real checkout.
