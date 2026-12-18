@@ -166,7 +166,8 @@ export function scoreStatistic(x: number[][], r: number[], v: number[], intercep
  * columns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double
  * precision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Every limit is checked to be
  * a root of the profile (1.47.0): where the profile is flat up to where its fits leave the double range (separated or
- * saturated binomial data) the limit is infinite; where the computed profile jumps over the cutoff (restricted fits
+ * saturated binomial data), or levels off below the cutoff (an inverse Gaussian group whose mean grows), the limit is
+ * infinite; where the computed profile jumps over the cutoff (restricted fits
  * that reach other maxima) NaN; for an exact fit (an estimated dispersion of rounding residue) the Wald limit, which
  * the profile's tends to. Equivalent to R's `confint()`. With
  * the exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and
