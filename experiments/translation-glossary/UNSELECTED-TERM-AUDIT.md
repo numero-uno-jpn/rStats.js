@@ -1,8 +1,8 @@
-# Audit of the 32 initially unselected FormatLocale.terms keys
+# Audit of the 32 initially unselected FormatLocale.terms keys (26 remain)
 
 ## Scope and decision rule
 
-This document tracks the 32 exact English keys not yet represented by a concept-backed primary entry or source variant in `docs/translation-glossary.json`. The goal is not to force every dictionary key into a statistical glossary. A key belongs here only when its user-visible role has a stable, reusable statistical meaning and its actual rendering context is known.
+This document records the original set of 32 English keys that were unselected at the first complete term inventory. Six have since been promoted as context-specific concepts; 26 remain unselected. The goal is not to force every dictionary key into a statistical glossary. A key belongs in the concept glossary only when its user-visible role has a stable, reusable statistical meaning and its actual rendering context is known.
 
 The audit uses source call sites and the formatter's rendering rules. A word appearing in a type, comment, API option, or property name does not by itself prove that it is rendered as a term. Where the rendering path is not yet established, the key remains unresolved rather than being promoted or excluded conclusively.
 
@@ -15,7 +15,7 @@ The audit uses source call sites and the formatter's rendering rules. A word app
 | `complete` | `src/multivariate/hclust.ts` defines `complete` as a linkage method, with cluster distance updated as the maximum of the two distances; the returned `HclustFit.method` is a scalar string and generic formatting resolves scalar strings through terms. `src/multivariate/classIntervals.ts` also uses complete linkage as the default for its hclust style. Separately, `src/models/aovTables.ts` has an `AliasResult.complete` object property. | **Resolved and added** as `completeLinkage` for the hierarchical-clustering method. The alias property is a separate label-path issue: generic property names use labels, so `terms.complete` cannot translate `AliasResult.complete`. |
 | `default` | Used widely in option documentation and defaults; it is not a single statistical procedure or quantity. | Generic option-state descriptor; exclude from the statistical concept glossary. |
 | `flexible` | `src/models/clm.ts` and `src/models/clmm.ts` use `flexible` as one threshold-structure option in cumulative-link models. | Model-configuration value; the statistical concept is the threshold structure, not the adjective alone. |
-| `interpolate` | `src/timeseries/forecastSimple.ts` documents interpolation of missing values in seasonally adjusted series, but the scan did not find an exact scalar result value `"interpolate"` passed to term rendering. | Operation word in documentation, not yet a demonstrated result term. Keep unselected pending a producer/render-path match. |
+| `interpolate` | `src/timeseries/forecastUtils.ts` uses the word in `naInterp` / `tsclean` documentation, parameter descriptions, and error messages. The focused recheck found no built-in scalar result value `"interpolate"` passed to term rendering; `naInterp` returns a numeric series and `tsclean.replaceMissing` is Boolean. | Operation word in API documentation, not a built-in result term. Keep unselected. |
 | `package` | `src/htest/blandAltman.ts` defines `BlandAltmanCiMethod = "package" | "exact"`, returns `ciMethod`, and documents the package option as the BlandAltmanLeh approximation using t quantiles and `3s²/n`. Generic formatting renders this scalar through term lookup. | **Resolved and added** as `blandAltmanPackageInterval`. The exact source key is a legacy selector for a specific approximation, not a generic software package concept; current locale translations are literal and may be misleading. |
 | `right` | `src/htest/binomCI.ts` defines `CISides` and returns `sides` in `ProportionCIResult`; `sides: "right"` means the upper one-sided limit and the interval is `[0, upper]`. `src/format/generic.ts` resolves scalar strings through term lookup. | **Resolved and added** as `binomCIUpperSided`; the definition makes clear this is the upper one-sided confidence limit, not a direction of effect. The trim-and-fill family uses a label node and is a separate path. |
 | `variable` | Used throughout formula/model code for data variables; e.g. `src/models/emmGrid.ts` and `src/models/formula.ts` describe grid/model variables. | Generic data/model descriptor. Do not equate with a specific statistical variable concept without a result-specific definition. |
@@ -51,7 +51,7 @@ The `complete` term is now correctly represented for complete-linkage clustering
 
 ### 2. Verify the remaining data/method descriptors
 
-The producers for `analytical`, `right`, and `package` have now been found and documented as context-specific concepts: mcreg analytical intervals, upper-sided binomial confidence intervals, and the BlandAltmanLeh interval method. The remaining data/method descriptors to trace are `categorical`, `numeric`, and `interpolate`. If no result-term producer is found, document them as legacy/unreached rather than inventing a glossary definition.
+The producers for `analytical`, `right`, and `package` have been found and documented as context-specific concepts: mcreg analytical intervals, upper-sided binomial confidence intervals, and the BlandAltmanLeh interval method. The focused recheck of `categorical`, `numeric`, and `interpolate` found no built-in scalar result producer or term-render path. Keep them unselected unless new concrete producer evidence appears.
 
 ### 3. Preserve the note/message boundary
 
@@ -61,7 +61,7 @@ The five sample-size/design strings and four convergence/fit strings have direct
 
 - Producer or source-role references were identified for most key groups, but this does not mean that the exact `FormatLocale.terms` rendering path has been verified for every key.
 - A source scan covered 336 TypeScript modules across `src/htest/`, `src/models/`, `src/format/`, `src/timeseries/`, `src/meta/`, `src/causal/`, `src/descriptive/`, `src/data/`, `src/multivariate/`, `src/smoothing/`, `src/io/`, `src/entries/`, `src/internal/`, and `src/plot/` for exact producers of the remaining keys.
-- Exact producer/render-path tracing remains open for `categorical`, `numeric`, and `interpolate`.
+- The focused producer/render-path recheck for `categorical`, `numeric`, and `interpolate` is complete; no built-in scalar result producer was found. Keep these keys unselected unless new source evidence appears.
 - `complete` is a valid term concept for the `hclust` complete-linkage method. Its separate use as the `AliasResult.complete` property name is a possible label-path issue; the term entry does not translate that property.
 - Six formerly unselected keys (`rejected`, `not rejected`, `right`, `package`, `analytical`, `complete`) were added as context-specific concepts; 26 unselected keys remain.
 - No locale dictionary, runtime source, generated file, or test has been changed.
