@@ -214,6 +214,14 @@ The following references were identified from rStats.js source comments, method 
 | Histogram class-count and bin-width rules | Sturges (1926), `sturges1926`; Scott (1979), `scott1979`; Freedman & Diaconis (1981), `freedman_diaconis1981` | [src/descriptive/hist.ts](../../src/descriptive/hist.ts) |
 | Robust locally weighted regression (LOWESS) | Cleveland (1979), `cleveland1979`; Cleveland (1981), `cleveland1981` | [src/descriptive/lowess.ts](../../src/descriptive/lowess.ts) |
 | Kernel density estimation and normal-reference bandwidths | Silverman (1986), `silverman1986_book`; Wand & Jones (1995), `wand_jones1995_book` | [src/descriptive/density.ts](../../src/descriptive/density.ts) |
+| Propensity-score matching without replacement | Sekhon (2011), `sekhon2011` | [src/causal/match.ts](../../src/causal/match.ts) |
+| Covariate balance and standardised mean differences | Austin (2009), `austin2009`; Yang & Dalton (2012), `yang_dalton2012` | [src/causal/balance.ts](../../src/causal/balance.ts) |
+| Simple slopes and Johnson–Neyman intervals | Bauer & Curran (2005), `bauer_curran2005` | [src/causal/moderation.ts](../../src/causal/moderation.ts) |
+| Sobel delta-method test of indirect effect | Sobel (1982), `sobel1982` | [src/causal/mediationProcedures.ts](../../src/causal/mediationProcedures.ts) |
+| Monte Carlo confidence intervals for indirect effects | MacKinnon, Lockwood & Williams (2004), `mackinnon_lockwood_williams2004` | [src/causal/mediationProcedures.ts](../../src/causal/mediationProcedures.ts) |
+| Index of moderated mediation | Hayes (2015), `hayes2015` | [src/causal/mediationProcedures.ts](../../src/causal/mediationProcedures.ts) |
+| Truncation of inverse-probability weights | Cole & Hernán (2008), `cole_hernan2008` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
+| Kish effective sample size for weights | Kish (1965), `kish1965_book` | [src/causal/weightit.ts](../../src/causal/weightit.ts) |
 | Tukey five-number summary and boxplot hinges / fences | Tukey (1977), `tukey1977_book` | [src/descriptive/quantile.ts](../../src/descriptive/quantile.ts), [src/descriptive/boxplotStats.ts](../../src/descriptive/boxplotStats.ts) |
 | Shewhart control charts | Shewhart (1931), `shewhart1931_book` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
 | Tabular cumulative-sum control chart (CUSUM) | Page (1954), `page1954_cusum` | [src/descriptive/qcc.ts](../../src/descriptive/qcc.ts) |
