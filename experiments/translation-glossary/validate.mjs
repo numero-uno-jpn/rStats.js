@@ -87,6 +87,7 @@ function placeholders(value) {
 const glossary = JSON.parse(read("docs/translation-glossary.json"));
 const ids = new Set();
 let sourceChecks = 0;
+let sourceVariantsChecked = 0;
 let placeholderChecks = 0;
 for (const entry of glossary.entries ?? []) {
   if (!entry.id || ids.has(entry.id)) fail(`Glossary duplicate or empty id: ${entry.id}`);
@@ -132,6 +133,41 @@ for (const entry of glossary.entries ?? []) {
     }
   }
   sourceChecks++;
+
+  for (const variant of entry.sourceVariants ?? []) {
+    const variantSource = variant.source ?? {};
+    const variantKey = variantSource.translationKey;
+    if (variantSource.key !== "FormatLocale.terms" || typeof variantKey !== "string" ||
+        typeof variantSource.displayText !== "string") {
+      fail(`Glossary entry ${entry.id}: invalid source variant metadata`);
+      continue;
+    }
+    if (!variant.context?.trim()) fail(`Glossary entry ${entry.id}: source variant has empty context`);
+    if (!variant.translations || !LANGUAGES.every((language) =>
+      typeof variant.translations[language] === "string" && variant.translations[language].trim())) {
+      fail(`Glossary entry ${entry.id}: source variant has missing/empty language value`);
+      continue;
+    }
+    if (variant.translations.en !== variantSource.displayText) {
+      fail(`Glossary entry ${entry.id}: source variant English mismatch for ${variantKey}`);
+    }
+    for (const language of LANGUAGES.slice(1)) {
+      if (localeMaps[language].terms[variantKey] !== variant.translations[language]) {
+        fail(`Glossary entry ${entry.id}: source variant ${language} mismatch for ${variantKey}`);
+      }
+      if (variantSource.translationPaths?.[language] !== LOCALE_PATHS[language]) {
+        fail(`Glossary entry ${entry.id}: incorrect source variant ${language} path`);
+      }
+    }
+    const variantPlaceholders = placeholders(variantSource.displayText).join("|");
+    for (const language of LANGUAGES) {
+      placeholderChecks++;
+      if (placeholders(variant.translations[language]).join("|") !== variantPlaceholders) {
+        fail(`Glossary entry ${entry.id}: source variant placeholder mismatch in ${language}`);
+      }
+    }
+    sourceVariantsChecked++;
+  }
 }
 
 const nonEnglish = LANGUAGES.slice(1);
@@ -176,6 +212,7 @@ const summary = {
   glossaryEntries: glossary.entries?.length ?? 0,
   uniqueGlossaryIds: ids.size,
   sourceEntriesChecked: sourceChecks,
+  sourceVariantsChecked,
   placeholderValuesChecked: placeholderChecks,
   formatTermsKeysPerLocale: termKeys.length,
   formatLabelsKeysPerNonEnglishLocale: labelKeys.length,
