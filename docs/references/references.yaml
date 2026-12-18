@@ -3157,7 +3157,8 @@ references:
     year: 1999
     title: "Bagged clustering"
     publisher: "SFB Adaptive Information Systems and Modelling in Economics and Management Science, WU Vienna University of Economics and Business"
-    pages: "Working Paper 51"
+    series: "Working Papers SFB Adaptive Information Systems and Modelling in Economics and Management Science"
+    issue: 51
     doi: "10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
     links:
       DOI: "https://doi.org/10.57938/9b129f95-b53b-44ce-a129-5b7a1168d832"
@@ -3319,7 +3320,8 @@ references:
     year: 1984
     title: "A Variable Span Smoother"
     publisher: "Stanford Linear Accelerator Center"
-    pages: "LCS 5"
+    series: "Stanford Linear Accelerator Center Technical Report"
+    issue: "LCS 5"
     links:
       Full text: "https://www.slac.stanford.edu/pubs/slacpubs/3250/slac-pub-3477.pdf"
     note_ja: |
@@ -3426,9 +3428,10 @@ references:
     year: 1977
     title: "Optimal Data Classification for Choropleth Maps"
     publisher: "University of Kansas, Department of Geography-Meteorology"
-    pages: "Occasional Paper 2"
+    series: "University of Kansas Department of Geography-Meteorology Occasional Paper"
+    issue: 2
     note_ja: |
-      <p>コロプレス地図のための最適データ分類を扱う研究報告。src/multivariate/classIntervals.ts の jenks スタイルの出典。出版社・シリーズ・ページ数は大学図書館書誌で確認できる範囲を記録。</p>
+      <p>コロプレス地図のための最適データ分類を扱う研究報告。src/multivariate/classIntervals.ts の jenks スタイルの出典。シリーズ番号を記録し、資料間で異なるページ数表記は採用しない。</p>
 
   # ─── ロバスト推定・生存解析・因果推論・メタ解析 ──────────────────────
 
