@@ -23,8 +23,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R fails and rStats.js returns a value](#r-fails) (404)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (232)
 - [Deliberate differences](#design-choice) (640)
-- [Behaviour matched to R](#matched) (61)
-- [Not supported](#unsupported) (34)
+- [Behaviour matched to R](#matched) (62)
+- [Not supported](#unsupported) (33)
 - [Notes](#note) (33)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -2166,6 +2166,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0594 |  | AIC | the binomial AIC rounds m y half to even, as R's `round`. Rows of prior weight 0 are left out of the likelihood in every family, where R's gaussian AIC is infinite (see D0101). | R: base R |
 | D0595 |  | `glmAnova` | the refits of the sequential table use the same `start` as the fit, which has the wrong length for the smaller models (an error, as in R); the default test is `"Chisq"` when the dispersion is known and `"F"` otherwise (R 4.4.0 and later). A refit whose first step from the family's start is invalid is started again from the intercept-only fit (1.34.1; R fails there, D1013). |  |
 | D1447 | 1.43.0 | nls with weights of 0 | (`nls`, 1.43.0; as R's since 1.47.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows). Since 1.47.0 rStats.js's `residuals`, `fitted`, `y` and `weights` keep them too, one value per row of `rows` (before, they left those rows out and `naResid` padded them with NaN under `naAction: "exclude"`). `nobs` and the residual degrees of freedom count the rows of positive weight, as R's; `naAction.omitted` lists only the rows with a missing value. experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R. | Regression; R: base R |
+| D0616 | 1.47.0 | Formulas for `glm` | (supported since 1.15.0): `glm(formula, data, { family, weights, offset, contrasts, levels })` takes the formula language of `lm`. This entry still listed them as not supported until 1.47.0. |  |
 
 <a id="matched-model-selection"></a>
 
@@ -2324,7 +2325,6 @@ Features of R that rStats.js does not offer.
 
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
-| D0616 |  | `glm` | Formulas for `glm` (the predictors are a matrix; see [ROADMAP.md](../ROADMAP.md)). |  |
 | D1418 | 1.42.0 | svyglm with the negative binomial family | (`svyglm`, 1.42.0): survey's svyglm takes `negative.binomial(theta)` (the weighted glm's coefficients, with the design's standard errors); rStats.js's svyglm refuses the family ("the negative.binomial family is not available in svyglm"). geeglm refuses it as geepack does ("variance invalid."). | R: MASS, geepack, survey |
 
 <a id="unsupported-regression"></a>

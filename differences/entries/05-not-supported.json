@@ -205,23 +205,21 @@
           "未対応"
         ]
       },
-      "version": null,
+      "version": "1.47.0",
       "text": {
-        "en": "- Formulas for `glm` (the predictors are a matrix; see [ROADMAP.md](../ROADMAP.md)).",
-        "ja": "- `glm` の formula (説明変数は行列で渡します。[ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。"
+        "en": "- **Formulas for `glm`** (supported since 1.15.0): `glm(formula, data, { family, weights, offset, contrasts, levels })` takes the formula language of `lm`. This entry still listed them as not supported until 1.47.0.",
+        "ja": "- **`glm` の formula** (1.15.0 から対応): `glm(formula, data, { family, weights, offset, contrasts, levels })` は `lm` と同じ式の言語を受けます。この項目は 1.47.0 まで未対応と書いたままでした。"
       },
       "functions": [
         "glm"
       ],
       "rFunctions": [],
       "links": {
-        "paths": [
-          "ROADMAP.md"
-        ],
+        "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
-      "classSource": "section",
+      "classification": "matched",
+      "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
@@ -232,12 +230,13 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-18",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
       "tags": [
-        "area:generalized-linear-models"
+        "area:generalized-linear-models",
+        "topic:weights"
       ]
     },
     {

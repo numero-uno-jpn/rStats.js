@@ -173,3 +173,7 @@
   401 件すべて書けた、**$0.0296**。無作為の 14 件を確かめ (sandwich の HC0/HC1 の条件もコードどおり)、5〜18 語、R のソースへの言及なし。
   scaffold: 382 契約を更新 (差分は when と provenance・pending だけ)、警告の when の保留 3153 → 2 (カタログにない文の形)。spec:validate 通過。
   W4 のエージェントの rm が 1 回止められた (ユーザーの判断で放置、終わりの報告で確かめる)。
+- W2 (私の分): D0616 (glm の式は未対応) を matched に直した (1.15.0 から対応、文を書き直し)。Issue #551 (Grubbs type 10 の裾の p 値、R の桁落ち) は
+  r-inaccurate の項目の文面を experiments/w147/g551.{en,ja}.md に書いた。**W4 のエージェントも D1536 から番号を使うので、足すのは W4 の merge の後**
+  (`node scripts/differences.mjs add --after D1502 --en-file experiments/w147/g551.en.md --ja-file experiments/w147/g551.ja.md functions='["grubbsTest"]'
+  rFunctions='["outliers::grubbs.test"]' links.urls='["https://github.com/numero-uno-jpn/rStats.js/issues/551"]'`)、それから Issue を閉じる (ユーザーの了承)。

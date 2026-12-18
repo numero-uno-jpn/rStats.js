@@ -24,8 +24,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (404)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (232)
 - [意図的な違い](#design-choice) (640)
-- [R に合わせた挙動](#matched) (61)
-- [対応していないもの](#unsupported) (34)
+- [R に合わせた挙動](#matched) (62)
+- [対応していないもの](#unsupported) (33)
 - [補足](#note) (33)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2167,6 +2167,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0594 |  | AIC | 二項分布の AIC は R の `round` と同じく m y を偶数への丸めで整数にします。事前の重み 0 の行は、すべてのfamily で尤度に入れません (R の gaussian の AIC は無限大になる。D0101)。 | R: R 本体 |
 | D0595 |  | `glmAnova` | 逐次表の再当てはめは当てはめと同じ `start` を使うので、小さいモデルでは長さが合わずエラーになります (R と同じです)。既定の検定は、分散パラメータが既知なら `"Chisq"`、そうでなければ`"F"` です (R 4.4.0 以降)。 族の初期値からの最初の一歩が無効な再当てはめは、切片だけの当てはめから始め直します (1.34.1。R はそこで失敗します。D1013)。 |  |
 | D1447 | 1.43.0 | 重み 0 の行のある nls | (`nls`、1.43.0。1.47.0 から R と同じ): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。1.47.0 から rStats.js の `residuals`、`fitted`、`y`、`weights` もそれらの行を含み、`rows` の行ごとに 1 つの値を持ちます (以前はそれらの行を除き、`naAction: "exclude"` では `naResid` が NaN で埋めていました)。`nobs` と残差の自由度は R と同じく正の重みの行を数えます。`naAction.omitted` は欠測の行だけです。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。 | 回帰; R: R 本体 |
+| D0616 | 1.47.0 | `glm` の formula | (1.15.0 から対応): `glm(formula, data, { family, weights, offset, contrasts, levels })` は `lm` と同じ式の言語を受けます。この項目は 1.47.0 まで未対応と書いたままでした。 |  |
 
 <a id="matched-model-selection"></a>
 
@@ -2325,7 +2326,6 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0616 |  | `glm` | `glm` の formula (説明変数は行列で渡します。[ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。 |  |
 | D1418 | 1.42.0 | negative.binomial の family の svyglm | (`svyglm`、1.42.0): survey の svyglm は `negative.binomial(theta)` を受けます (重みつきのglm の係数とデザインの標準誤差)。rStats.js の svyglm はこの family を断ります ("the negative.binomial family is not available in svyglm")。geeglm は geepack と同じく断ります ("variance invalid.")。 | R: MASS, geepack, survey |
 
 <a id="unsupported-regression"></a>
