@@ -66,7 +66,38 @@
         "ptBR": "estatística"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in a test result next to its test name and p-value; the exact statistic depends on the procedure."
+      "context": "Displayed in a test result next to its test name and p-value; the exact statistic depends on the procedure.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "test statistic",
+            "translationKey": "test statistic",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "test statistic",
+            "ja": "検定統計量",
+            "fr": "statistique de test",
+            "de": "Prüfgröße",
+            "es": "estadístico de prueba",
+            "zhHans": "检验统计量",
+            "ko": "검정통계량",
+            "ptBR": "estatística de teste"
+          },
+          "context": "More explicit display wording for the statistic reported by a hypothesis test. It is a source-phrase variant of the general statistic result, not a distinct inferential quantity."
+        }
+      ]
     },
     {
       "id": "estimate",
@@ -378,7 +409,38 @@
         "ptBR": "mediana"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in descriptive summaries and rank-based procedures as the middle order statistic."
+      "context": "Displayed in descriptive summaries and rank-based procedures as the middle order statistic.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "median of x",
+            "translationKey": "median of x",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "median of x",
+            "ja": "x の中央値",
+            "fr": "médiane de x",
+            "de": "Median von x",
+            "es": "mediana de x",
+            "zhHans": "x 的中位数",
+            "ko": "x의 중앙값",
+            "ptBR": "mediana de x"
+          },
+          "context": "Explicitly names the x sample whose median is reported; the statistical quantity is the same median concept, not a new estimator."
+        }
+      ]
     },
     {
       "id": "variance",
@@ -977,7 +1039,38 @@
         "ptBR": "gl do numerador"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in F-test and ANOVA summaries as the numerator degrees of freedom."
+      "context": "Displayed in F-test and ANOVA summaries as the numerator degrees of freedom.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "num df",
+            "translationKey": "num df",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "num df",
+            "ja": "分子の自由度",
+            "fr": "ddl du numérateur",
+            "de": "Zähler-df",
+            "es": "gl del numerador",
+            "zhHans": "分子 df",
+            "ko": "분자 자유도",
+            "ptBR": "gl do numerador"
+          },
+          "context": "Abbreviated source label for numerator degrees of freedom in F-test and ANOVA output; same quantity as the full 'numerator df' label."
+        }
+      ]
     },
     {
       "id": "dendf",
@@ -999,7 +1092,38 @@
         "ptBR": "gl do denominador"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in F-test and ANOVA summaries as the denominator degrees of freedom."
+      "context": "Displayed in F-test and ANOVA summaries as the denominator degrees of freedom.",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "denom df",
+            "translationKey": "denom df",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "denom df",
+            "ja": "分母の自由度",
+            "fr": "ddl du dénominateur",
+            "de": "Nenner-df",
+            "es": "gl del denominador",
+            "zhHans": "分母 df",
+            "ko": "분모 자유도",
+            "ptBR": "gl do denominador"
+          },
+          "context": "Abbreviated source label for denominator degrees of freedom in F-test and ANOVA output; same quantity as the full 'denominator df' label."
+        }
+      ]
     },
     {
       "id": "frequency",
