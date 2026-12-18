@@ -25,12 +25,12 @@ This file is the compact restart point for continuing the glossary work. Read th
 
 `docs/translation-glossary.json` is schema version 2.
 
-- **222 concepts** total: 67 result-property labels and 155 statistical/model-output terms and procedure concepts.
+- **221 concepts** total: 67 result-property labels and 154 statistical/model-output terms and procedure concepts.
 - **46 source variants** are attached to 33 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
-- Of the 241 `FormatLocale.terms` keys, 201 are represented by 155 primary concepts plus 46 source variants; **40 remain unselected**. Do not add the remaining keys mechanically.
+- Of the 241 `FormatLocale.terms` keys, 200 are represented by 154 primary concepts plus 46 source variants; **41 remain unselected**. Do not add the remaining keys mechanically.
 
 ### Recent terminology decision
 
@@ -38,9 +38,9 @@ This file is the compact restart point for continuing the glossary work. Read th
 
 ## Manual validation status
 
-- 219 unique concept IDs.
+- 221 unique concept IDs.
 - 41 source variants.
-- 264 exact source phrases checked against the eight language values (the previous 259 plus the Wt variant).
+- 267 exact source phrases checked against the eight language values (the previous 259 plus the Wt variant).
 - 0 source mismatches and 0 placeholder mismatches in the manual checks.
 - No duplicate selected source keys or missing definitions/contexts.
 - The seven `FormatLocale.terms` maps have identical 241-key sets.
@@ -119,4 +119,4 @@ A final JSON recount confirmed that the 45 variants are attached to **32** conce
 - `rho` is the Spearman rank-correlation coefficient symbol, represented as `spearmanRho`.
 - `tau` is the Kendall rank-correlation coefficient symbol, represented as `kendallTau`.
 
-Current totals: 222 concepts (67 labels + 155 primary terms), 46 variants attached to 33 concepts; 201 of 241 term keys covered; 40 remain unselected. Exact source values were checked in all seven locale dictionaries. The symbols `rho` and `tau` are identical across locales; definitions and context distinguish their statistical meanings.
+Current totals: 221 concepts (67 labels + 154 primary terms), 46 variants attached to 33 concepts; 200 of 241 term keys covered; 41 remain unselected. Exact source values were checked in all seven locale dictionaries. The symbols `rho` and `tau` are identical across locales; definitions and context distinguish their statistical meanings.
