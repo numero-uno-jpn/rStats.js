@@ -8548,6 +8548,39 @@
           "context": "Exact estimate-name key for the observed proportion in group 2 of a multi-sample proportion test."
         }
       ]
+    },
+    {
+      "id": "analysisOfVariance",
+      "concept": "analysis of variance (ANOVA)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "anova",
+        "translationKey": "anova",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "Exact English FormatLocale.terms key; English locale uses identity fallback."
+      },
+      "definition": "A statistical method for partitioning variation into components associated with model terms and residual variation, and using an appropriate reference distribution to test effects.",
+      "context": "Result-family name for analysis-of-variance tables produced by the `anova()` and `aovSummary()` model APIs; not a generic label for every test involving group means.",
+      "translations": {
+        "en": "anova",
+        "ja": "分散分析",
+        "fr": "analyse de variance",
+        "de": "Varianzanalyse",
+        "es": "análisis de varianza",
+        "zhHans": "方差分析",
+        "ko": "분산분석",
+        "ptBR": "análise de variância"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
     }
   ],
   "languagePolicy": {
