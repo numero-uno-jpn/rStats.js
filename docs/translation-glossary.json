@@ -8317,7 +8317,7 @@
       },
       "definition": "The upper one-sided confidence-interval option for a proportion; the interval has a fixed lower endpoint of 0 and a computed upper limit.",
       "context": "The `sides` field of `ProportionCIResult` from `binomCI` when `sides: \"right\"` is selected.",
-      "note": "The source label `right` names the upper one-sided limit in this API. It is a side selector, not a direction of treatment effect or an indication that the interval extends above the estimate.",
+      "note": "The source label `right` names the upper one-sided limit in this API. It is a side selector, not a direction of treatment effect or an indication that the interval extends above the estimate. Current locale values are literal direction words (ja 「右」, fr « droite », de „rechts“, es « derecha », zh 「右」, ko 「오른쪽」, pt « direita »); these may not clearly communicate “upper one-sided limit” when shown alone. A future locale review should consider explicit upper-limit wording without changing the exact source key.",
       "translations": {
         "en": "right",
         "ja": "右",
