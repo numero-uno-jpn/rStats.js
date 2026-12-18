@@ -1047,10 +1047,20 @@
       "id": "meanDifference",
       "concept": "mean difference",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"mean difference\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "mean difference",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "mean difference",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "Difference between two group means, reported as a test estimate or effect measure.",
       "context": "Two-sample and related comparison results.",
@@ -1071,10 +1081,20 @@
       "id": "meanInGroup",
       "concept": "mean in group {a}",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"mean in group {a}\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "mean in group {a}",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "mean in group {a}",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The arithmetic mean of observations in the group identified by {a}.",
       "context": "Group comparison results; {a} is a data-derived group label.",
@@ -1095,10 +1115,20 @@
       "id": "meanOfDifferences",
       "concept": "mean of the differences",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"mean of the differences\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "mean of the differences",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "mean of the differences",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The arithmetic mean of paired or matched observation-level differences.",
       "context": "Paired-sample results.",
@@ -1119,10 +1149,20 @@
       "id": "differenceInLocation",
       "concept": "difference in location",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"difference in location\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "difference in location",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "difference in location",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "Difference between the location parameters or central positions of two distributions.",
       "context": "Two-sample location tests.",
@@ -1143,10 +1183,20 @@
       "id": "locationShift",
       "concept": "location shift",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"location shift\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "location shift",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "location shift",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "A shift in the location of one distribution relative to another.",
       "context": "Two-sample location tests.",
@@ -1167,10 +1217,20 @@
       "id": "pseudomedian",
       "concept": "(pseudo)median",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"(pseudo)median\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "(pseudo)median",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "(pseudo)median",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The median or pseudomedian, depending on the test and its estimator.",
       "context": "Nonparametric one- and two-sample procedures.",
@@ -1191,10 +1251,20 @@
       "id": "oddsRatio",
       "concept": "odds ratio",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"odds ratio\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "odds ratio",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "odds ratio",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The ratio of the odds of an event between two groups or conditions.",
       "context": "Binary-outcome and contingency-table analyses.",
@@ -1215,10 +1285,20 @@
       "id": "commonOddsRatio",
       "concept": "common odds ratio",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"common odds ratio\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "common odds ratio",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "common odds ratio",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "A common odds ratio estimated across strata or tables under a shared-effect assumption.",
       "context": "Stratified contingency-table analyses.",
@@ -1239,10 +1319,20 @@
       "id": "varianceRatio",
       "concept": "ratio of variances",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"ratio of variances\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "ratio of variances",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "ratio of variances",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The variance in one group divided by the variance in another group.",
       "context": "Tests comparing two variances.",
@@ -1263,10 +1353,20 @@
       "id": "scaleRatio",
       "concept": "ratio of scales",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"ratio of scales\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "ratio of scales",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "ratio of scales",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The ratio of scale parameters of two distributions.",
       "context": "Scale-comparison procedures.",
@@ -1287,10 +1387,20 @@
       "id": "probabilityOfSuccess",
       "concept": "probability of success",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"probability of success\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "probability of success",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "probability of success",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The probability of a success on a single Bernoulli trial.",
       "context": "Binomial and related models.",
@@ -1311,10 +1421,20 @@
       "id": "eventRate",
       "concept": "event rate",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"event rate\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "event rate",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "event rate",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The number of events relative to an exposure or observation-time denominator.",
       "context": "Rate and incidence analyses.",
@@ -1335,10 +1455,20 @@
       "id": "rateRatio",
       "concept": "rate ratio",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"rate ratio\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "rate ratio",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "rate ratio",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The ratio of two event rates.",
       "context": "Rate and incidence comparisons.",
@@ -1359,10 +1489,20 @@
       "id": "differenceInProportions",
       "concept": "difference in proportions",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"difference in proportions\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "difference in proportions",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "difference in proportions",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The difference between two population or sample proportions.",
       "context": "Proportion tests and confidence intervals.",
@@ -1383,10 +1523,20 @@
       "id": "aucDifference",
       "concept": "AUC difference",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"AUC difference\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "AUC difference",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "AUC difference",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The difference between areas under two ROC curves.",
       "context": "ROC-curve comparisons.",
@@ -1407,10 +1557,20 @@
       "id": "rankBiserialCorrelation",
       "concept": "Rank-Biserial Correlation",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"Rank-Biserial Correlation\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "Rank-Biserial Correlation",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "Rank-Biserial Correlation",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "A rank-based effect-size measure associated with two-group comparisons.",
       "context": "Nonparametric two-sample procedures.",
@@ -1431,10 +1591,20 @@
       "id": "numberOfSuccesses",
       "concept": "number of successes",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"number of successes\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "number of successes",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "number of successes",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The count of observations classified as successes.",
       "context": "Binomial and proportion procedures.",
@@ -1455,10 +1625,20 @@
       "id": "numberOfEvents",
       "concept": "number of events",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"number of events\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "number of events",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "number of events",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The count of observed events.",
       "context": "Event, survival, and count-data results.",
@@ -1479,10 +1659,20 @@
       "id": "numberOfTrials",
       "concept": "number of trials",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"number of trials\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "number of trials",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "number of trials",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The number of Bernoulli or binomial trials.",
       "context": "Binomial and proportion procedures.",
@@ -1503,10 +1693,20 @@
       "id": "gaussianFamily",
       "concept": "gaussian",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"gaussian\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "gaussian",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "gaussian",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The Gaussian (normal) distribution family.",
       "context": "Model-family labels.",
@@ -1527,10 +1727,20 @@
       "id": "binomialFamily",
       "concept": "binomial",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"binomial\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "binomial",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "binomial",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The binomial distribution family.",
       "context": "Model-family labels.",
@@ -1551,10 +1761,20 @@
       "id": "poissonFamily",
       "concept": "poisson",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"poisson\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "poisson",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "poisson",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The Poisson distribution family.",
       "context": "Model-family labels.",
@@ -1575,10 +1795,20 @@
       "id": "gammaFamily",
       "concept": "Gamma",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"Gamma\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "Gamma",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "Gamma",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The gamma distribution family.",
       "context": "Model-family labels.",
@@ -1599,10 +1829,20 @@
       "id": "inverseGaussianFamily",
       "concept": "inverse.gaussian",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"inverse.gaussian\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "inverse.gaussian",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "inverse.gaussian",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The inverse Gaussian distribution family.",
       "context": "Model-family labels.",
@@ -1623,10 +1863,20 @@
       "id": "quasiBinomialFamily",
       "concept": "quasibinomial",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"quasibinomial\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "quasibinomial",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "quasibinomial",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The quasi-binomial model family, allowing dispersion beyond the binomial variance specification.",
       "context": "Generalized linear model family labels.",
@@ -1647,10 +1897,20 @@
       "id": "quasiPoissonFamily",
       "concept": "quasipoisson",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"quasipoisson\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "quasipoisson",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "quasipoisson",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The quasi-Poisson model family, allowing an estimated dispersion parameter.",
       "context": "Generalized linear model family labels.",
@@ -1671,10 +1931,20 @@
       "id": "negativeBinomialFamily",
       "concept": "negative.binomial",
       "source": {
-        "path": "src/format/{ja,fr,de,es,zh,ko,pt}.ts",
-        "key": "terms[\"negative.binomial\"]",
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
         "displayText": "negative.binomial",
-        "kind": "English source phrase is the map key; each non-English locale supplies the value under that key."
+        "translationKey": "negative.binomial",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "The negative binomial distribution family.",
       "context": "Model-family labels.",
