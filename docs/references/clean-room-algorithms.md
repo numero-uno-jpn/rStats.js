@@ -119,7 +119,7 @@ The following references were identified directly in rStats.js source comments a
 | Sammon nonlinear mapping | Sammon (1969), `sammon1969` | [src/multivariate/sammon.ts](../../src/multivariate/sammon.ts) |
 | Silhouette cluster validation | Rousseeuw (1987), `rousseeuw1987` | [src/multivariate/silhouette.ts](../../src/multivariate/silhouette.ts) |
 | Principal component analysis | Pearson (1901), `pearson1901`; Hotelling (1933), `hotelling1933`; Jolliffe (2002), `jolliffe2002_book` | [src/multivariate/princomp.ts](../../src/multivariate/princomp.ts) |
-| Varimax and Promax factor rotations | Kaiser (1958), `kaiser1958`; Hendrickson & White (1964), `hendrickson_white1964` | [src/multivariate/varimax.ts](../../src/multivariate/varimax.ts), [src/multivariate/promax.ts](../../src/multivariate/promax.ts) |
+| Varimax and Promax factor rotations | Kaiser (1958), `kaiser1958`; Hendrickson & White (1964), `hendrickson_white1964` | [src/descriptive/factanal.ts](../../src/descriptive/factanal.ts) |
 
 ## Additional algorithm citations already visible in source comments
 
