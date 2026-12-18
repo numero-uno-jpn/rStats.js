@@ -658,3 +658,33 @@ Next:
 3. Review 32 source variants for semantic/context specificity.
 4. Run the validator in a repository checkout and record its actual output.
 5. Update `HANDOFF.md` with the exact current branch HEAD before ending the session.
+
+
+## Full Japanese API translation inventory recheck
+
+Fetched and checked all 27 `docs/ja/api/*.json` files from the branch:
+- 12,201 records total.
+- 0 missing/empty English descriptions.
+- 0 missing/empty Japanese descriptions.
+- 1 protected-token mismatch: `meta-analysis.json:MetaResult.studlab#summary`, where English mentions TE/seTE as plain text but Japanese wraps both in inline code. This is the existing documented exception and is not a placeholder/code-block token loss.
+
+The validation batches sum to 12,201 records (896 + 2,593 + 3,452 + 1,121 + 2,382 + 1,757). The full 27-file inventory is now covered, superseding the earlier 16-file subset.
+
+Attempted to run `validate.mjs` in a container checkout, but cloning the repository failed because the container cannot resolve `github.com`. Therefore the script remains unexecuted; the manual GitHub-source checks above are not being represented as an execution of the script.
+
+## Current authoritative restart point
+
+- Branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`.
+- Glossary: 215 concepts (67 labels + 148 terms), 32 source variants attached to 22 concepts.
+- `FormatLocale.terms`: 241 keys; 180 covered (148 primary + 32 variants); 61 remain unselected.
+- Source/placeholder validation: 247 phrases, 0 mismatches, 215 unique IDs, no duplicate source keys, no missing definitions or contexts.
+- API translation inventory: 27 files, 12,201 records, no missing English/Japanese values, one documented protected-token formatting exception.
+- Validator script exists but remains unexecuted due the unavailable container network.
+- Current review flags: treatment/TE, spectral phase, ROC fixed-coordinate naming, trend/remainder, and selected Japanese API glossary terms.
+
+Next:
+1. Review 61 remaining term keys selectively.
+2. Review the 32 source variants and definitions for context precision.
+3. Continue cross-locale terminology review.
+4. If a repository checkout becomes available, run `node experiments/translation-glossary/validate.mjs` and record its output.
+5. Refresh `HANDOFF.md` with the current exact branch HEAD.
