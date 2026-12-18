@@ -26,11 +26,11 @@ This file is the compact restart point for continuing the glossary work. Read th
 `docs/translation-glossary.json` is schema version 2.
 
 - **225 concepts** total: 67 result-property labels and 158 statistical/model-output terms and procedure concepts.
-- **47 source variants** are attached to 37 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **46 source variants** are attached to 35 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
-- Of the 241 `FormatLocale.terms` keys, 205 are represented by 158 primary concepts plus 47 source variants; **36 remain unselected**. Do not add the remaining keys mechanically.
+- Of the 241 `FormatLocale.terms` keys, 204 are represented by 158 primary concepts plus 46 source variants; **37 remain unselected**. Do not add the remaining keys mechanically.
 
 ### Recent terminology decision
 
@@ -39,11 +39,12 @@ This file is the compact restart point for continuing the glossary work. Read th
 ## Manual validation status
 
 - 225 unique concept IDs.
-- 47 source variants.
-- 272 primary/variant source records (225 concepts + 47 variants); one term-map key shares its display spelling with a label-map key.
+- 46 source variants.
+- 271 primary/variant source records (225 concepts + 46 variants); five term-map keys share their display spelling with corresponding label-map concepts (`mean`, `correlation`, `variance`, `standard deviation`, `statistic`).
 - The Brunner-Munzel test statistic is a separate concept from the Brunner-Munzel test procedure and from its relative-effect estimate; its seven locale values were directly checked (7/7).
 - The three TOST design/method phrases promoted in the latest review match their seven source dictionaries exactly (21/21 locale comparisons).
-- 0 source mismatches and 0 placeholder mismatches in the manual checks.
+- The full direct locale-source comparison covered 271 records × 7 locales = 1,897 values, with 0 mismatches.
+- Placeholder parity was checked for the promoted entries and context-bearing variants; no placeholder change was introduced.
 - No duplicate concept IDs or duplicate keys within the same source map; no missing definitions/contexts.
 - The seven `FormatLocale.terms` maps have identical 241-key sets.
 - The seven non-English `FormatLocale.labels` maps have identical 715-key sets.
@@ -117,11 +118,11 @@ A final JSON recount confirmed that the 45 variants are attached to **32** conce
 
 ## Latest coefficient-symbol increment
 
-- `p` is a compact p-value source variant under `pValue` (all seven locale values explicitly mean p-value).
+- A later source-map audit superseded the earlier classification of the `FormatLocale.terms` key `p` as a p-value variant. The term-map value is literal `p` in all seven locales; the separate `FormatLocale.labels.p` key is the one translated as p-value. The term-map key is now unselected pending call-site evidence.
 - `rho` is the Spearman rank-correlation coefficient symbol, represented as `spearmanRho`.
 - `tau` is the Kendall rank-correlation coefficient symbol, represented as `kendallTau`.
 
-Current totals: 221 concepts (67 labels + 154 primary terms), 46 variants attached to 33 concepts; 200 of 241 term keys covered; 41 remain unselected. Exact source values were checked in all seven locale dictionaries. The symbols `rho` and `tau` are identical across locales; definitions and context distinguish their statistical meanings.
+Historical checkpoint before the TOST and Brunner-Munzel concept-boundary reviews: 221 concepts (67 labels + 154 primary terms), 46 variants attached to 33 concepts; 200 of 241 term keys covered; 41 remained unselected. Exact source values were checked in all seven locale dictionaries. The symbols `rho` and `tau` are identical across locales; definitions and context distinguish their statistical meanings.
 
 
 ## Latest cross-map key reconciliation
@@ -134,10 +135,17 @@ Five `FormatLocale.terms` keys share their exact wording and all seven locale tr
 - The source phrases `One Sample TOST`, `Paired TOST`, and `Welch Two Sample TOST` were promoted from variants of `Two Sample TOST` to separate concepts. Their inferential targets/designs differ: a one-sample mean versus a reference, a paired mean difference, and two independent means under unequal variances. The remaining leading-space ` Two Sample TOST` key is explicitly the pooled-variance two-sample method label.
 - The three promoted entries retain their exact source metadata and locale strings. Direct comparison against the seven locale dictionaries passed for all 21 values.
 - Sixteen source-variant contexts were rewritten to state the relevant contrast direction, sample/design, exact-versus-approximate p-value method, or model/reference-distribution distinction. The generic boilerplate variant-context count is now zero.
-- Current totals: 225 concepts (67 labels + 158 primary terms), 47 source variants attached to 37 concepts; 205 of 241 term keys represented (158 + 47), 36 unselected. The 272 source records and 271 distinct English display strings are unchanged.
+- Current totals after the source-map correction: 225 concepts (67 labels + 158 primary terms), 46 source variants attached to 35 concepts; 204 of 241 term keys represented (158 + 46), 37 unselected. There are 271 source records and 266 distinct English display strings; five exact English strings occur once in the label map and once in the term map.
 - No runtime source, locale dictionary, API translation JSON, generated file, or test was changed. The validator remains unexecuted because this connector workflow does not provide a repository checkout.
 
 
 ### Brunner-Munzel test/statistic distinction
 
 The exact result label `Brunner-Munzel Test Statistic` is now a separate concept (`brunnerMunzelStatistic`), not a variant of the test procedure. The test procedure's inferential target is the relative effect P(X<Y)+.5*P(X=Y), whereas the reported statistic is the studentized W statistic evaluated against a t reference distribution with Satterthwaite degrees of freedom. The separate `relativeEffect` concept already represents the estimate itself. The seven locale values for the statistic label were directly compared with their own dictionaries (7/7 matched).
+
+
+### Correction: `FormatLocale.terms.p` is not the p-value label
+
+A full source-map audit found that the earlier p-value classification read the wrong map. `FormatLocale.labels.p` is translated as p-value (for example, Japanese 「p 値」), but the distinct `FormatLocale.terms` key `p` has the literal value `p` in all seven locale dictionaries. The glossary's prior `p` source variant under `pValue` was therefore incorrect and has been removed. The term-map key `p` remains among the **37 unselected** keys until its actual call-site meaning is established; do not reclassify it from the label map.
+
+A complete manual source check now compares every glossary primary record and source variant against the correct map in each locale: **271 records × 7 locales = 1,897 exact comparisons, zero mismatches**. The seven locale dictionaries also parse to identical key-set sizes (241 `terms` and 715 `labels` each). Current coverage is 204/241 term keys (158 primary concepts + 46 variants); 37 remain unselected. There are 225 unique concept IDs, 35 variant-host concepts, and 266 distinct English display strings among 271 source records (five repeated strings are the cross-map label/term pairs listed above).
