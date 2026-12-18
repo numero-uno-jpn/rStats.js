@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 289,
-    "needsMethodReview": 604,
+    "linked": 290,
+    "needsMethodReview": 603,
     "notStatisticalMethod": 30
   },
   "entries": [
@@ -11765,7 +11765,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/forecastUtils.ts"
+        "src/timeseries/forecastUtils.ts",
+        "src/timeseries/statsTs.ts"
       ]
     },
     {
@@ -11853,8 +11854,14 @@
       "area": "timeseries",
       "spec": "functions/timeseries/decompose.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "brockwell_davis1996_book",
+          "role": "theoretical-background",
+          "appliesTo": "classical trend/seasonal decomposition and time-series components"
+        }
+      ],
       "evidence": [
         "src/timeseries/statsTs.ts"
       ]
@@ -12442,6 +12449,11 @@
           "id": "kpss1992",
           "role": "algorithm-or-method-source",
           "appliesTo": "KPSS stationarity-null test statistic and critical values"
+        },
+        {
+          "id": "fuller1976_book",
+          "role": "theoretical-background",
+          "appliesTo": "unit-root critical-value tables and finite-sample reference distributions"
         }
       ],
       "evidence": [
@@ -12461,6 +12473,11 @@
           "id": "kpss1992",
           "role": "algorithm-or-method-source",
           "appliesTo": "KPSS stationarity-null test statistic and critical values"
+        },
+        {
+          "id": "fuller1976_book",
+          "role": "theoretical-background",
+          "appliesTo": "unit-root critical-value tables and finite-sample reference distributions"
         }
       ],
       "evidence": [
@@ -12711,7 +12728,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/stl.ts"
+        "src/timeseries/stl.ts",
+        "src/timeseries/ocsbCritical.ts"
       ]
     },
     {
@@ -12748,7 +12766,8 @@
         }
       ],
       "evidence": [
-        "src/timeseries/stl.ts"
+        "src/timeseries/stl.ts",
+        "src/timeseries/ocsbCritical.ts"
       ]
     },
     {
@@ -13048,6 +13067,11 @@
           "id": "venables_ripley2002_book",
           "role": "software-lineage",
           "appliesTo": "R-compatible spectral estimation and plotting conventions"
+        },
+        {
+          "id": "brockwell_davis1996_book",
+          "role": "theoretical-background",
+          "appliesTo": "autoregressive spectral density estimation"
         }
       ],
       "evidence": [
@@ -13346,6 +13370,11 @@
           "id": "box_pierce1970",
           "role": "algorithm-or-method-source",
           "appliesTo": "type=Box-Pierce; portmanteau residual autocorrelation test"
+        },
+        {
+          "id": "brockwell_davis1996_book",
+          "role": "theoretical-background",
+          "appliesTo": "ARIMA residual diagnostic plots and autocorrelation checks"
         }
       ],
       "evidence": [
