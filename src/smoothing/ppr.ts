@@ -336,7 +336,9 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
  * ```
  *
  * @category Smoothing
- */
+  * @param fit Projection-pursuit regression fit returned by {@link ppr}.
+ * @param newx New rows of predictor values at which to calculate predictions.
+*/
 export function pprPredict(fit: PprResult, newx: readonly (readonly number[])[]): number[] {
   newx = naNumbers(newx); // generated: na-normalize.mjs
   return newx.map((row) => {
