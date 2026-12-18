@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 676,
-    "needsMethodReview": 157,
+    "linked": 680,
+    "needsMethodReview": 153,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -5487,9 +5487,9 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "chow_wang_shao2003_book",
+          "id": "dunnett_gent1977",
           "role": "theoretical-background",
-          "appliesTo": "Large-sample two-group binary-outcome equality/equivalence design and sample-size framework; the epiR-compatible formula and power inversion are implementation-specific"
+          "appliesTo": "Equivalence testing for two independent binomial samples and comparison of normal/chi-square approximations; the implementation uses epiR's normal approximation, not the paper's recommended continuity-corrected chi-square"
         }
       ],
       "evidence": [
@@ -5520,9 +5520,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-ssninfb.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "makuch_simon1978",
+          "role": "theoretical-background",
+          "appliesTo": "Binary-outcome conservative-treatment sample-size formula based on a one-sided confidence limit for the risk difference and group-specific binomial variances"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-ssninfc",
@@ -5530,9 +5538,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-ssninfc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_wang_shao2003_book",
+          "role": "theoretical-background",
+          "appliesTo": "One-sided two-group mean comparison with a non-inferiority margin; use the two-sample mean and bioequivalence chapters as theoretical background, not as a claim that the book gives the exact epiR formula"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-sssimpleestb",
@@ -5576,9 +5592,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-sssupb.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_wang_shao2003_book",
+          "role": "theoretical-background",
+          "appliesTo": "Large-sample two-group proportion comparison for a superiority margin using a one-sided normal test (Chow et al., ch. 4); the epiR formula and allocation rounding remain implementation-specific"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epi-sssupc",
@@ -5586,9 +5610,17 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/epi-sssupc.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "chow_wang_shao2003_book",
+          "role": "theoretical-background",
+          "appliesTo": "Two-group mean comparison for a superiority margin using a one-sided normal test (Chow et al., ch. 3); the epiR formula and allocation rounding remain implementation-specific"
+        }
+      ],
+      "evidence": [
+        "src/htest/sampleSize.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.epsilon-squared",

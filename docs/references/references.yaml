@@ -8476,3 +8476,36 @@ references:
       Google Books: "https://books.google.com/books?id=7vcYAQAAIAAJ"
     note_ja: |
       <p>単純無作為抽出を含む標本調査設計、母平均・母比率の推定、有限母集団補正を扱う標準的専門書。src/htest/sampleSizeExtra.ts の epiSssimpleestc における母平均推定の標本サイズ式と有限母集団補正の根拠。</p>
+
+  dunnett_gent1977:
+    type: article
+    authors: [Dunnett CW, Gent M]
+    year: 1977
+    title: "Significance Testing to Establish Equivalence between Treatments, with Special Reference to Data in the Form of 2 x 2 Tables"
+    journal: "Biometrics"
+    volume: 33
+    issue: 4
+    pages: "593-602"
+    doi: "10.2307/2529457"
+    pmid: 588654
+    links:
+      DOI: "https://doi.org/10.2307/2529457"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/588654/"
+    note_ja: |
+      <p>二つの二項標本における治療間の等価性検定を扱い、指定差を帰無仮説に置く枠組みと Gart 法、カイ二乗・正規近似を比較した原著。src/htest/sampleSize.ts の epiSsequb が扱う二群比率の等価性問題に対応する理論的背景。ただし本論文が推奨する連続性補正付きカイ二乗法と、実装の epiR 互換正規近似は同一ではない。</p>
+
+  makuch_simon1978:
+    type: article
+    authors: [Makuch R, Simon R]
+    year: 1978
+    title: "Sample size requirements for evaluating a conservative therapy"
+    journal: "Cancer Treatment Reports"
+    volume: 62
+    issue: 7
+    pages: "1037-1040"
+    pmid: 688245
+    links:
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/688245/"
+      Full text: "https://popline.org/node/528.pdf"
+    note_ja: |
+      <p>二値アウトカムの保守的治療を標準治療と比較し、許容差を超えて劣らないことを示すための標本サイズ式を導いた論文。二群の成功率の分散、片側信頼限界、割付比を含む式を示す。src/htest/sampleSize.ts の epiSsninfb における二値アウトカムの非劣性設計の理論的背景。</p>

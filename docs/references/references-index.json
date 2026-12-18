@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 526,
-    "withDOI": 405,
-    "withPMID": 84,
+    "records": 528,
+    "withDOI": 406,
+    "withPMID": 86,
     "withISBN": 63,
-    "withJapaneseNotes": 526,
-    "linkedToApi": 422
+    "withJapaneseNotes": 528,
+    "linkedToApi": 424
   },
   "records": [
     {
@@ -3212,8 +3212,10 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>臨床研究の標本サイズ計算を体系化した専門書。第 3 章で平均値の比較、第 4 章で大標本比率検定、第 10 章で生物学的同等性を扱う。src/htest/sampleSize.ts の二群平均・二群比率の等価性／同等性設計に対する理論的背景として使用する。epiR 互換の具体的な近似式・丸め規則すべてをこの書籍に帰属させるものではない。</p>",
       "apiFunctions": [
-        "epiSsequb",
-        "epiSsequc"
+        "epiSsequc",
+        "epiSsninfc",
+        "epiSssupb",
+        "epiSssupc"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -5138,6 +5140,50 @@
       "sourceFiles": [
         "src/htest/multipleComparisons.ts",
         "src/htest/pairwise.ts"
+      ]
+    },
+    {
+      "id": "dunnett_gent1977",
+      "citationKey": "dunnett_gent1977",
+      "type": "article",
+      "title": "Significance Testing to Establish Equivalence between Treatments, with Special Reference to Data in the Form of 2 x 2 Tables",
+      "authors": [
+        "Dunnett CW",
+        "Gent M"
+      ],
+      "year": 1977,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 33,
+        "issue": 4,
+        "pages": "593-602"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2529457",
+        "PMID": "588654"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2529457",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/588654/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2529457"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/588654/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二つの二項標本における治療間の等価性検定を扱い、指定差を帰無仮説に置く枠組みと Gart 法、カイ二乗・正規近似を比較した原著。src/htest/sampleSize.ts の epiSsequb が扱う二群比率の等価性問題に対応する理論的背景。ただし本論文が推奨する連続性補正付きカイ二乗法と、実装の epiR 互換正規近似は同一ではない。</p>",
+      "apiFunctions": [
+        "epiSsequb"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts"
       ]
     },
     {
@@ -13098,6 +13144,48 @@
       ],
       "sourceFiles": [
         "src/multivariate/dist.ts"
+      ]
+    },
+    {
+      "id": "makuch_simon1978",
+      "citationKey": "makuch_simon1978",
+      "type": "article",
+      "title": "Sample size requirements for evaluating a conservative therapy",
+      "authors": [
+        "Makuch R",
+        "Simon R"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Cancer Treatment Reports",
+        "volume": 62,
+        "issue": 7,
+        "pages": "1037-1040"
+      },
+      "identifiers": {
+        "PMID": "688245"
+      },
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/688245/",
+      "links": [
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/688245/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://popline.org/node/528.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二値アウトカムの保守的治療を標準治療と比較し、許容差を超えて劣らないことを示すための標本サイズ式を導いた論文。二群の成功率の分散、片側信頼限界、割付比を含む式を示す。src/htest/sampleSize.ts の epiSsninfb における二値アウトカムの非劣性設計の理論的背景。</p>",
+      "apiFunctions": [
+        "epiSsninfb"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts"
       ]
     },
     {
