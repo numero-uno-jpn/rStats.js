@@ -3679,7 +3679,7 @@
     },
     {
       "id": "mcnemarChiSquaredTest",
-      "concept": "McNemar's Chi-squared test",
+      "concept": "McNemar's chi-squared test",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -3696,7 +3696,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A chi-squared test of symmetry of the off-diagonal counts in a square table, commonly used to test marginal homogeneity for paired categorical outcomes.",
+      "definition": "A test of symmetry of the off-diagonal counts in a square table, commonly used for marginal homogeneity of paired categorical outcomes; a continuity-corrected approximation is also available.",
       "context": "Paired classifications or matched observations in a square contingency table.",
       "translations": {
         "en": "McNemar's Chi-squared test",
@@ -3708,7 +3708,38 @@
         "ko": "McNemar 카이제곱 검정",
         "ptBR": "Teste qui-quadrado de McNemar"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "McNemar's Chi-squared test with continuity correction",
+            "translationKey": "McNemar's Chi-squared test with continuity correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "McNemar's Chi-squared test with continuity correction",
+            "ja": "McNemar のカイ二乗検定 (連続性補正)",
+            "fr": "test du khi-deux de McNemar avec correction de continuité",
+            "de": "McNemar-Chi-Quadrat-Test mit Stetigkeitskorrektur",
+            "es": "Prueba chi-cuadrado de McNemar con corrección de continuidad",
+            "zhHans": "McNemar 卡方检验 (连续性校正)",
+            "ko": "McNemar 카이제곱 검정 (연속성 보정)",
+            "ptBR": "Teste qui-quadrado de McNemar com correção de continuidade"
+          },
+          "context": "McNemar's paired-categorical test using the continuity-corrected chi-squared approximation."
+        }
+      ]
     },
     {
       "id": "cochranQTest",
@@ -4567,7 +4598,96 @@
         "ko": "깔때기 그림 비대칭성에 대한 선형회귀 검정",
         "ptBR": "Teste de regressão linear para assimetria do gráfico de funil"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Linear regression test of funnel plot asymmetry (based on sample size)",
+            "translationKey": "Linear regression test of funnel plot asymmetry (based on sample size)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Linear regression test of funnel plot asymmetry (based on sample size)",
+            "ja": "漏斗図の非対称性の線形回帰検定 (標本サイズによる)",
+            "fr": "test de régression linéaire de l'asymétrie du graphique en entonnoir (fondé sur la taille de l'échantillon)",
+            "de": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (auf Basis der Stichprobengröße)",
+            "es": "Prueba de regresión lineal de la asimetría del gráfico de embudo (basada en el tamaño muestral)",
+            "zhHans": "漏斗图不对称性的线性回归检验 (基于样本量)",
+            "ko": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (표본 크기 기준)",
+            "ptBR": "Teste de regressão linear para assimetria do gráfico de funil (baseado no tamanho amostral)"
+          },
+          "context": "Regression-based funnel-asymmetry test using sample size as the precision-related predictor."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Linear regression test of funnel plot asymmetry (efficient score)",
+            "translationKey": "Linear regression test of funnel plot asymmetry (efficient score)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Linear regression test of funnel plot asymmetry (efficient score)",
+            "ja": "漏斗図の非対称性の線形回帰検定 (有効スコア)",
+            "fr": "test de régression linéaire de l'asymétrie du graphique en entonnoir (score efficace)",
+            "de": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Efficient Score)",
+            "es": "Prueba de regresión lineal de la asimetría del gráfico de embudo (puntuación eficiente)",
+            "zhHans": "漏斗图不对称性的线性回归检验 (有效得分)",
+            "ko": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (효율적 스코어)",
+            "ptBR": "Teste de regressão linear para assimetria do gráfico de funil (escore eficiente)"
+          },
+          "context": "Regression-based funnel-asymmetry test using the efficient-score formulation."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Linear regression test of funnel plot asymmetry (methods of moment)",
+            "translationKey": "Linear regression test of funnel plot asymmetry (methods of moment)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Linear regression test of funnel plot asymmetry (methods of moment)",
+            "ja": "漏斗図の非対称性の線形回帰検定 (積率法)",
+            "fr": "test de régression linéaire de l'asymétrie du graphique en entonnoir (méthode des moments)",
+            "de": "Lineare-Regressions-Test auf Asymmetrie des Funnel-Plots (Momentenmethode)",
+            "es": "Prueba de regresión lineal de la asimetría del gráfico de embudo (método de los momentos)",
+            "zhHans": "漏斗图不对称性的线性回归检验 (矩方法)",
+            "ko": "깔때기 그림 비대칭성에 대한 선형회귀 검정 (적률법)",
+            "ptBR": "Teste de regressão linear para assimetria do gráfico de funil (método dos momentos)"
+          },
+          "context": "Regression-based funnel-asymmetry test using a method-of-moments formulation."
+        }
+      ]
     },
     {
       "id": "funnelRankCorrelationTest",
@@ -4604,7 +4724,7 @@
     },
     {
       "id": "exactTwoSampleKsTest",
-      "concept": "Exact two-sample Kolmogorov-Smirnov test",
+      "concept": "two-sample Kolmogorov-Smirnov test",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -4621,7 +4741,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The exact two-sample Kolmogorov-Smirnov test based on the null distribution of the two-sample maximum empirical-CDF difference.",
+      "definition": "A two-sample Kolmogorov-Smirnov test comparing the empirical distribution functions of two independent samples; exact and asymptotic p-value methods are available.",
       "context": "Two-sample distribution comparison.",
       "translations": {
         "en": "Exact two-sample Kolmogorov-Smirnov test",
@@ -4633,7 +4753,38 @@
         "ko": "정확 이표본 Kolmogorov-Smirnov 검정",
         "ptBR": "Teste exato de Kolmogorov-Smirnov para duas amostras"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Asymptotic two-sample Kolmogorov-Smirnov test",
+            "translationKey": "Asymptotic two-sample Kolmogorov-Smirnov test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Asymptotic two-sample Kolmogorov-Smirnov test",
+            "ja": "2 標本 Kolmogorov-Smirnov 検定 (漸近)",
+            "fr": "test asymptotique de Kolmogorov-Smirnov à deux échantillons",
+            "de": "Asymptotischer Zweistichproben-Kolmogorov-Smirnov-Test",
+            "es": "Prueba asintótica de Kolmogorov-Smirnov para dos muestras",
+            "zhHans": "双样本 Kolmogorov-Smirnov 渐近检验",
+            "ko": "점근 이표본 Kolmogorov-Smirnov 검정",
+            "ptBR": "Teste assintótico de Kolmogorov-Smirnov para duas amostras"
+          },
+          "context": "Same two-sample distribution comparison with an asymptotic p-value approximation rather than the exact null distribution."
+        }
+      ]
     },
     {
       "id": "twoSampleTTestPower",
@@ -5660,7 +5811,7 @@
     },
     {
       "id": "gTestIndependence",
-      "concept": "Log likelihood ratio (G-test) test of independence without correction",
+      "concept": "G-test of independence",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -5677,7 +5828,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A likelihood-ratio (G) test of independence between categorical variables in a contingency table, without a continuity correction.",
+      "definition": "A likelihood-ratio (G) test of independence between categorical variables in a contingency table; Williams' and Yates' corrections are available.",
       "context": "Contingency-table independence analysis.",
       "translations": {
         "en": "Log likelihood ratio (G-test) test of independence without correction",
@@ -5689,7 +5840,67 @@
         "ko": "로그우도비 (G 검정) 독립성 검정 (보정 없음)",
         "ptBR": "Teste G de independência sem correção (razão de log-verossimilhança)"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+            "translationKey": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Log likelihood ratio (G-test) test of independence with Williams' correction",
+            "ja": "対数尤度比 (G 検定) の独立性の検定 (Williams の補正)",
+            "fr": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Williams",
+            "de": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) mit Williams-Korrektur",
+            "es": "Prueba de independencia de razón de verosimilitud logarítmica (prueba G) con corrección de Williams",
+            "zhHans": "对数似然比 (G 检验) 独立性检验 (Williams 校正)",
+            "ko": "로그우도비 (G 검정) 독립성 검정 (Williams 보정)",
+            "ptBR": "Teste G de independência com correção de Williams (razão de log-verossimilhança)"
+          },
+          "context": "G-test of independence using Williams' correction."
+        },
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+            "translationKey": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Log likelihood ratio (G-test) test of independence with Yates' correction",
+            "ja": "対数尤度比 (G 検定) の独立性の検定 (Yates の補正)",
+            "fr": "test d'indépendance du rapport de log-vraisemblance (test G) avec correction de Yates",
+            "de": "Unabhängigkeitstest mit Log-Likelihood-Quotient (G-Test) mit Yates-Korrektur",
+            "es": "Prueba de independencia de razón de verosimilitud logarítmica (prueba G) con corrección de Yates",
+            "zhHans": "对数似然比 (G 检验) 独立性检验 (Yates 校正)",
+            "ko": "로그우도비 (G 검정) 독립성 검정 (Yates 보정)",
+            "ptBR": "Teste G de independência com correção de Yates (razão de log-verossimilhança)"
+          },
+          "context": "G-test of independence using Yates' continuity correction."
+        }
+      ]
     },
     {
       "id": "pearsonYatesTest",
@@ -5726,7 +5937,7 @@
     },
     {
       "id": "mantelHaenszelCorrectedTest",
-      "concept": "Mantel-Haenszel chi-squared test with continuity correction",
+      "concept": "Mantel-Haenszel chi-squared test",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -5743,7 +5954,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A Mantel-Haenszel test of conditional association across strata, using a continuity correction.",
+      "definition": "A stratified test of conditional association across 2-by-2 tables; a continuity-corrected or uncorrected chi-squared approximation is available.",
       "context": "Stratified 2-by-2 tables.",
       "translations": {
         "en": "Mantel-Haenszel chi-squared test with continuity correction",
@@ -5755,11 +5966,42 @@
         "ko": "Mantel-Haenszel 카이제곱 검정 (연속성 보정)",
         "ptBR": "Teste qui-quadrado de Mantel-Haenszel com correção de continuidade"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Mantel-Haenszel chi-squared test without continuity correction",
+            "translationKey": "Mantel-Haenszel chi-squared test without continuity correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Mantel-Haenszel chi-squared test without continuity correction",
+            "ja": "Mantel-Haenszel のカイ二乗検定 (連続性補正なし)",
+            "fr": "test du khi-deux de Mantel-Haenszel sans correction de continuité",
+            "de": "Mantel-Haenszel-Chi-Quadrat-Test ohne Stetigkeitskorrektur",
+            "es": "Prueba chi-cuadrado de Mantel-Haenszel sin corrección de continuidad",
+            "zhHans": "Mantel-Haenszel 卡方检验 (无连续性校正)",
+            "ko": "Mantel-Haenszel 카이제곱 검정 (연속성 보정 없음)",
+            "ptBR": "Teste qui-quadrado de Mantel-Haenszel sem correção de continuidade"
+          },
+          "context": "Mantel-Haenszel test of conditional association across strata without a continuity correction."
+        }
+      ]
     },
     {
       "id": "oneSampleProportionNoCorrection",
-      "concept": "1-sample proportions test without continuity correction",
+      "concept": "one-sample proportion test",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -5776,7 +6018,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A one-sample test of a population proportion against a null value, without a continuity correction.",
+      "definition": "A test of a population proportion against a specified null value; the result can use or omit a continuity correction.",
       "context": "One-sample binary/proportion inference.",
       "translations": {
         "en": "1-sample proportions test without continuity correction",
@@ -5788,11 +6030,42 @@
         "ko": "1표본 비율 검정 (연속성 보정 없음)",
         "ptBR": "Teste de proporções para 1 amostra sem correção de continuidade"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "1-sample proportions test with continuity correction",
+            "translationKey": "1-sample proportions test with continuity correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "1-sample proportions test with continuity correction",
+            "ja": "1 標本の比率の検定 (連続性補正)",
+            "fr": "test de proportion à un échantillon avec correction de continuité",
+            "de": "Einstichproben-Anteilstest mit Stetigkeitskorrektur",
+            "es": "Prueba de proporciones para 1 muestra con corrección de continuidad",
+            "zhHans": "单样本比例检验 (连续性校正)",
+            "ko": "1표본 비율 검정 (연속성 보정)",
+            "ptBR": "Teste de proporções para 1 amostra com correção de continuidade"
+          },
+          "context": "One-sample proportion test using a continuity correction."
+        }
+      ]
     },
     {
       "id": "twoSampleProportionsCorrected",
-      "concept": "2-sample test for equality of proportions with continuity correction",
+      "concept": "two-sample equality-of-proportions test",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -5809,7 +6082,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A two-sample test of equality of independent proportions with a continuity correction.",
+      "definition": "A test of equality of two independent population proportions; the result can use or omit a continuity correction.",
       "context": "Two independent binary/proportion samples.",
       "translations": {
         "en": "2-sample test for equality of proportions with continuity correction",
@@ -5821,7 +6094,38 @@
         "ko": "2표본 비율 동등성 검정 (연속성 보정)",
         "ptBR": "Teste de igualdade de proporções para 2 amostras com correção de continuidade"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "2-sample test for equality of proportions without continuity correction",
+            "translationKey": "2-sample test for equality of proportions without continuity correction",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "2-sample test for equality of proportions without continuity correction",
+            "ja": "2 標本の比率の等しさの検定 (連続性補正なし)",
+            "fr": "test d'égalité de deux proportions sans correction de continuité",
+            "de": "Zweistichproben-Test auf Gleichheit der Anteile ohne Stetigkeitskorrektur",
+            "es": "Prueba de igualdad de proporciones para 2 muestras sin corrección de continuidad",
+            "zhHans": "两样本比例相等检验 (无连续性校正)",
+            "ko": "2표본 비율 동등성 검정 (연속성 보정 없음)",
+            "ptBR": "Teste de igualdade de proporções para 2 amostras sem correção de continuidade"
+          },
+          "context": "Two-sample equality-of-proportions test without a continuity correction."
+        }
+      ]
     },
     {
       "id": "pearsonNMinusOneChiSquare",
@@ -5859,7 +6163,7 @@
     },
     {
       "id": "exactOneSampleKsTest",
-      "concept": "Exact one-sample Kolmogorov-Smirnov test",
+      "concept": "one-sample Kolmogorov-Smirnov test",
       "source": {
         "path": "src/format/locale.ts",
         "key": "FormatLocale.terms",
@@ -5876,7 +6180,7 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The exact one-sample Kolmogorov-Smirnov test of whether a sample follows a specified continuous distribution, using the exact null distribution of the one-sample statistic.",
+      "definition": "A one-sample Kolmogorov-Smirnov goodness-of-fit test comparing the empirical distribution function with a specified continuous null distribution; exact and asymptotic p-value methods are available.",
       "context": "One-sample goodness-of-fit against a specified continuous distribution.",
       "translations": {
         "en": "Exact one-sample Kolmogorov-Smirnov test",
@@ -5889,7 +6193,38 @@
         "ptBR": "Teste exato de Kolmogorov-Smirnov para uma amostra"
       },
       "note": "Exact p-value computation is distinct from the asymptotic approximation for the same test.",
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "Asymptotic one-sample Kolmogorov-Smirnov test",
+            "translationKey": "Asymptotic one-sample Kolmogorov-Smirnov test",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "Asymptotic one-sample Kolmogorov-Smirnov test",
+            "ja": "1 標本 Kolmogorov-Smirnov 検定 (漸近)",
+            "fr": "test asymptotique de Kolmogorov-Smirnov à un échantillon",
+            "de": "Asymptotischer Einstichproben-Kolmogorov-Smirnov-Test",
+            "es": "Prueba asintótica de Kolmogorov-Smirnov para una muestra",
+            "zhHans": "单样本 Kolmogorov-Smirnov 渐近检验",
+            "ko": "점근 일표본 Kolmogorov-Smirnov 검정",
+            "ptBR": "Teste assintótico de Kolmogorov-Smirnov para uma amostra"
+          },
+          "context": "Same one-sample goodness-of-fit test with an asymptotic p-value approximation rather than the exact null distribution."
+        }
+      ]
     },
     {
       "id": "treatmentNetworkMetaAnalysis",
@@ -6687,6 +7022,309 @@
         "ptBR": "Mediana das diferenças"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "oneSampleZTest",
+      "concept": "One-sample z-Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "One-sample z-Test",
+        "translationKey": "One-sample z-Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A z test of a single population mean when the population standard deviation is known.",
+      "context": "One-sample mean inference with known population standard deviation.",
+      "note": "",
+      "translations": {
+        "en": "One-sample z-Test",
+        "ja": "1 標本 z 検定",
+        "fr": "Test z pour un échantillon",
+        "de": "z-Test für eine Stichprobe",
+        "es": "Prueba z para una muestra",
+        "zhHans": "单样本 z 检验",
+        "ko": "1표본 z 검정",
+        "ptBR": "Teste z para uma amostra"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "twoSampleZTest",
+      "concept": "Two-sample z-Test",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Two-sample z-Test",
+        "translationKey": "Two-sample z-Test",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A z test of the difference between two population means when both population standard deviations are known.",
+      "context": "Two independent sample means with known population standard deviations.",
+      "note": "",
+      "translations": {
+        "en": "Two-sample z-Test",
+        "ja": "2 標本 z 検定",
+        "fr": "Test z pour deux échantillons",
+        "de": "z-Test für zwei Stichproben",
+        "es": "Prueba z para dos muestras",
+        "zhHans": "两样本 z 检验",
+        "ko": "2표본 z 검정",
+        "ptBR": "Teste z para duas amostras"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "weibullFamily",
+      "concept": "weibull",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "weibull",
+        "translationKey": "weibull",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The Weibull distribution family, commonly used for modeling positive lifetimes and time-to-event outcomes.",
+      "context": "Survival, reliability, and distribution-family labels.",
+      "note": "",
+      "translations": {
+        "en": "weibull",
+        "ja": "ワイブル",
+        "fr": "Weibull",
+        "de": "Weibull",
+        "es": "Weibull",
+        "zhHans": "威布尔",
+        "ko": "와이블",
+        "ptBR": "Weibull"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "logisticFamily",
+      "concept": "logistic",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "logistic",
+        "translationKey": "logistic",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The logistic distribution family, a symmetric continuous distribution with heavier tails than the normal distribution.",
+      "context": "Distribution-family labels; distinguish from logistic regression.",
+      "note": "",
+      "translations": {
+        "en": "logistic",
+        "ja": "ロジスティック",
+        "fr": "logistique",
+        "de": "logistisch",
+        "es": "logística",
+        "zhHans": "逻辑斯蒂",
+        "ko": "로지스틱",
+        "ptBR": "logística"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "logitLink",
+      "concept": "logit",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "logit",
+        "translationKey": "logit",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The logit link function, mapping a probability p to log(p / (1 - p)).",
+      "context": "Generalized linear models for binary/proportion responses.",
+      "note": "",
+      "translations": {
+        "en": "logit",
+        "ja": "ロジット",
+        "fr": "logit",
+        "de": "Logit",
+        "es": "logit",
+        "zhHans": "对数几率",
+        "ko": "로짓",
+        "ptBR": "logit"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "identityLink",
+      "concept": "identity",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "identity",
+        "translationKey": "identity",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "The identity link function, mapping the mean response to itself as the linear predictor.",
+      "context": "Generalized linear models and model-family labels.",
+      "note": "",
+      "translations": {
+        "en": "identity",
+        "ja": "恒等",
+        "fr": "identité",
+        "de": "Identität",
+        "es": "identidad",
+        "zhHans": "恒等",
+        "ko": "항등",
+        "ptBR": "identidade"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "euclideanDistance",
+      "concept": "euclidean",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "euclidean",
+        "translationKey": "euclidean",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "Euclidean distance, the square root of the sum of squared coordinate differences between two points.",
+      "context": "Distance-based multivariate analysis and multidimensional scaling.",
+      "note": "",
+      "translations": {
+        "en": "euclidean",
+        "ja": "ユークリッド",
+        "fr": "euclidien",
+        "de": "euklidisch",
+        "es": "euclídeo",
+        "zhHans": "欧几里得",
+        "ko": "유클리드",
+        "ptBR": "euclidiano"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "fisherMidPTest",
+      "concept": "Central Fisher's Exact Test (mid-p version)",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "FormatLocale.terms",
+        "displayText": "Central Fisher's Exact Test (mid-p version)",
+        "translationKey": "Central Fisher's Exact Test (mid-p version)",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English source phrase is the map key; English locale uses identity fallback."
+      },
+      "definition": "A central two-sided mid-p version of Fisher's exact test for a 2-by-2 table; it subtracts half the probability of the observed table from the relevant exact tail probability.",
+      "context": "2-by-2 contingency tables; central/two-sided alternative.",
+      "note": "Mid-p reduces conservatism but does not retain the strict conditional exact-test size guarantee in the same way as the ordinary Fisher exact test.",
+      "translations": {
+        "en": "Central Fisher's Exact Test (mid-p version)",
+        "ja": "Fisher の正確検定 (central 法、mid-p 版)",
+        "fr": "test exact de Fisher central (version mid-p)",
+        "de": "Zentraler Fisher-Exakttest (Mid-p-Version)",
+        "es": "Prueba exacta de Fisher central (versión mid-p)",
+        "zhHans": "Fisher 精确检验 (central 法, mid-p 版本)",
+        "ko": "Fisher 정확 검정 (central 방법, mid-p 버전)",
+        "ptBR": "Teste exato de Fisher central (versão mid-p)"
+      },
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "sourceVariants": [
+        {
+          "source": {
+            "path": "src/format/locale.ts",
+            "key": "FormatLocale.terms",
+            "displayText": "One-sided Fisher's Exact Test (mid-p version)",
+            "translationKey": "One-sided Fisher's Exact Test (mid-p version)",
+            "translationPaths": {
+              "ja": "src/format/ja.ts",
+              "fr": "src/format/fr.ts",
+              "de": "src/format/de.ts",
+              "es": "src/format/es.ts",
+              "zhHans": "src/format/zh.ts",
+              "ko": "src/format/ko.ts",
+              "ptBR": "src/format/pt.ts"
+            },
+            "kind": "English source phrase is the map key; English locale uses identity fallback."
+          },
+          "translations": {
+            "en": "One-sided Fisher's Exact Test (mid-p version)",
+            "ja": "片側の Fisher の正確検定 (mid-p 版)",
+            "fr": "test exact de Fisher unilatéral (version mid-p)",
+            "de": "Einseitiger Fisher-Exakttest (Mid-p-Version)",
+            "es": "Prueba exacta de Fisher unilateral (versión mid-p)",
+            "zhHans": "单侧 Fisher 精确检验 (mid-p 版本)",
+            "ko": "단측 Fisher 정확 검정 (mid-p 버전)",
+            "ptBR": "Teste exato de Fisher unilateral (versão mid-p)"
+          },
+          "context": "One-sided mid-p version of Fisher's exact test."
+        }
+      ]
     }
   ],
   "languagePolicy": {
