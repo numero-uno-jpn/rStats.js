@@ -751,3 +751,29 @@ Next:
 3. Continue cross-locale review of the flagged terms.
 4. Run `validate.mjs` if a repository checkout becomes available.
 5. Refresh `HANDOFF.md` with the exact current branch HEAD.
+
+
+## Poisson rate exposure and Brunner-Munzel statistic labels
+
+Added the `time base` concept from the Poisson test API. `PoissonTestOptions.T` is the positive finite exposure duration associated with each count; one-sample rate tests use one time base, and two-sample tests may use one per sample. This is more precise than describing it as a generic time unit.
+
+Added `Brunner-Munzel Test Statistic` as a source variant under the Brunner-Munzel test concept. The context explicitly distinguishes the test statistic from the relative-effect estimate (P(X<Y)+P(X=Y)/2).
+
+The glossary now contains **219 concepts** (67 labels + 152 terms) and **40 source variants** attached to 22 concepts. Of 241 term keys, 192 are covered (152 primary + 40 variants), leaving **49 unselected**. Manual validation checked 259 source phrases across eight locales with 0 source mismatches, 0 placeholder mismatches, 219 unique IDs, no duplicate source keys, and no missing definitions/contexts.
+
+## Current authoritative restart point
+
+- Branch: `chatgpt/statistical-glossary`; base: `chatgpt/w147-c1`.
+- Glossary: 219 concepts (67 labels + 152 terms), 40 source variants attached to 22 concepts.
+- `FormatLocale.terms`: 241 keys; 192 covered (152 primary + 40 variants); 49 remain unselected.
+- Source/placeholder validation: 259 phrases, 0 mismatches, 219 unique IDs, no duplicate source keys, no missing definitions or contexts.
+- API translation inventory: 27 files, 12,201 records, no missing English/Japanese values, one documented protected-token formatting exception.
+- `validate.mjs` includes schema v2 and source variant checks but remains unexecuted because a repository checkout could not be obtained in the container.
+- Review flags: treatment/TE, spectral phase, ROC fixed-coordinate labels, `arctangh` source typo, trend/remainder, and context-sensitive Japanese API terms.
+
+Next:
+1. Review the 40 source variants for semantic/context precision.
+2. Review the 49 unselected term keys and deliberately exclude generic labels, status messages, and whitespace-only artifacts where appropriate.
+3. Continue cross-locale semantic review of the flagged concepts.
+4. Run `validate.mjs` if a repository checkout becomes available.
+5. Refresh `HANDOFF.md` with the exact branch HEAD before ending.
