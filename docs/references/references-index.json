@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 571,
-    "withDOI": 445,
+    "records": 576,
+    "withDOI": 449,
     "withPMID": 105,
-    "withISBN": 69,
-    "withJapaneseNotes": 571,
-    "linkedToApi": 476
+    "withISBN": 71,
+    "withJapaneseNotes": 576,
+    "linkedToApi": 481
   },
   "records": [
     {
@@ -415,16 +415,64 @@
       "noteJa": "<p>予測損失の漸近不偏推定量として AIC を導入した原著。src/models/step.ts の extractAIC と AIC に基づく逐次モデル選択の理論的根拠。</p>",
       "apiFunctions": [
         "add1",
+        "cvLm",
         "drop1",
         "extractAIC",
         "step",
         "stepAIC"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "timeseries"
       ],
       "sourceFiles": [
-        "src/models/step.ts"
+        "src/models/step.ts",
+        "src/timeseries/forecastUtils.ts"
+      ]
+    },
+    {
+      "id": "allen1974",
+      "citationKey": "allen1974",
+      "type": "article",
+      "title": "The Relationship Between Variable Selection and Data Augmentation and a Method for Prediction",
+      "authors": [
+        "Allen DM"
+      ],
+      "year": 1974,
+      "publication": {
+        "journal": "Technometrics",
+        "volume": 16,
+        "issue": 1,
+        "pages": "125-127"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00401706.1974.10489157"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00401706.1974.10489157",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00401706.1974.10489157"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1974.10489157"
+        },
+        {
+          "label": "PDF",
+          "url": "https://stat.cmu.edu/technometrics/70-79/VOL-16-01/v1601125.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>線形回帰の予測誤差を用いた変数選択・予測の枠組みを示す。src/timeseries/forecastUtils.ts の cvLm が用いる PRESS / leave-one-out 予測誤差の方法論的背景。AIC・AICc・BIC の各ペナルティはそれぞれの原著を別途参照。</p>",
+      "apiFunctions": [
+        "cvLm"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -1124,10 +1172,13 @@
       "noteJa": "<p>複数の季節周期を持つ時系列を STL の反復適用で分解する MSTL の原著プレプリント。src/timeseries/stl.ts の mstl 経路の根拠。</p>",
       "apiFunctions": [
         "mstl",
+        "naInterp",
         "remainder",
         "seasadj",
         "seasonalComponent",
-        "trendcycle"
+        "trendcycle",
+        "tsclean",
+        "tsoutliers"
       ],
       "apiAreas": [
         "timeseries"
@@ -2217,7 +2268,11 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>周期図、スペクトル平滑化、AR スペクトル推定と時系列の Fourier 解析を体系化した教科書。src/timeseries/spectrum.ts のスペクトル推定 API の理論的背景。</p>",
       "apiFunctions": [
+        "bandwidthKernel",
         "cpgram",
+        "dfKernel",
+        "kernapply",
+        "kernel",
         "specAr",
         "specPgram",
         "specTaper",
@@ -2228,6 +2283,7 @@
       ],
       "sourceFiles": [
         "src/timeseries/forecastUtils.ts",
+        "src/timeseries/kernel.ts",
         "src/timeseries/spectrum.ts"
       ]
     },
@@ -2637,6 +2693,53 @@
       "sourceFiles": [
         "src/models/clogit.ts",
         "src/models/coxph.ts"
+      ]
+    },
+    {
+      "id": "brockwell_davis1991_book",
+      "citationKey": "brockwell_davis1991_book",
+      "type": "book",
+      "title": "Time Series: Theory and Methods",
+      "authors": [
+        "Brockwell PJ",
+        "Davis RA"
+      ],
+      "year": 1991,
+      "publication": {
+        "publisher": "Springer-Verlag",
+        "series": "Springer Series in Statistics",
+        "edition": 2
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-1-4419-0320-4",
+        "ISBN": "978-0-387-97429-3"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-1-4419-0320-4",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-1-4419-0320-4"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://link.springer.com/book/10.1007/978-1-4419-0320-4"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>定常時系列の自己回帰予測、線形フィルタ、スペクトル推定、状態空間表現と Kalman 再帰を体系的に扱う第2版。src/timeseries/kernel.ts のスペクトル平滑化カーネル、statsTs.ts の AR 予測、arima.ts の予測分散・状態空間計算の基礎文献。</p>",
+      "apiFunctions": [
+        "kernapply",
+        "kernel",
+        "predictAr",
+        "predictArima"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/arima.ts",
+        "src/timeseries/kernel.ts",
+        "src/timeseries/statsTs.ts"
       ]
     },
     {
@@ -3927,13 +4030,16 @@
       "apiFunctions": [
         "forecastStlm",
         "mstl",
+        "naInterp",
         "remainder",
         "seasadj",
         "seasonalComponent",
         "stl",
         "stlf",
         "stlm",
-        "trendcycle"
+        "trendcycle",
+        "tsclean",
+        "tsoutliers"
       ],
       "apiAreas": [
         "timeseries"
@@ -5717,14 +5823,18 @@
         "kalmanLike",
         "kalmanRun",
         "kalmanSmooth",
-        "makeArima"
+        "makeArima",
+        "predictArima",
+        "structTS",
+        "tsSmooth"
       ],
       "apiAreas": [
         "timeseries"
       ],
       "sourceFiles": [
         "src/timeseries/arima.ts",
-        "src/timeseries/kalman.ts"
+        "src/timeseries/kalman.ts",
+        "src/timeseries/structTS.ts"
       ]
     },
     {
@@ -7041,17 +7151,20 @@
         "anova",
         "aov",
         "confint",
+        "cvLm",
         "lm",
         "predict"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "timeseries"
       ],
       "sourceFiles": [
         "src/htest/aov.ts",
         "src/models/anovaSequential.ts",
         "src/models/carAnova.ts",
-        "src/models/lm.ts"
+        "src/models/lm.ts",
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -7241,7 +7354,9 @@
       "apiFunctions": [
         "ppr",
         "pprPredict",
-        "supsmu"
+        "supsmu",
+        "tsclean",
+        "tsoutliers"
       ],
       "apiAreas": [
         "smoothing",
@@ -7249,6 +7364,7 @@
       ],
       "sourceFiles": [
         "src/smoothing/ppr.ts",
+        "src/timeseries/forecastUtils.ts",
         "src/timeseries/stl.ts"
       ]
     },
@@ -7483,7 +7599,8 @@
         "kalmanLike",
         "kalmanRun",
         "kalmanSmooth",
-        "makeArima"
+        "makeArima",
+        "predictArima"
       ],
       "apiAreas": [
         "timeseries"
@@ -9213,6 +9330,44 @@
       ]
     },
     {
+      "id": "harvey1989_book",
+      "citationKey": "harvey1989_book",
+      "type": "book",
+      "title": "Forecasting, Structural Time Series Models and the Kalman Filter",
+      "authors": [
+        "Harvey AC"
+      ],
+      "year": 1989,
+      "publication": {
+        "publisher": "Cambridge University Press"
+      },
+      "identifiers": {
+        "ISBN": "9780521321969"
+      },
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.cambridge.org/core/books/forecasting-structural-time-series-models-and-the-kalman-filter/CE5E112570A56960601760E786A5E631"
+        },
+        {
+          "label": "Front matter",
+          "url": "https://assets.cambridge.org/97805214/05737/frontmatter/9780521405737_frontmatter.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>トレンド・季節・循環・不規則成分を持つ構造時系列モデルと Kalman フィルタ／スムーザを体系化する。src/timeseries/structTS.ts の構造モデルの状態空間表現と tsSmooth の平滑化手順の理論的背景。</p>",
+      "apiFunctions": [
+        "structTS",
+        "tsSmooth"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/structTS.ts"
+      ]
+    },
+    {
       "id": "harville1977",
       "citationKey": "harville1977",
       "type": "article",
@@ -10249,6 +10404,48 @@
       ]
     },
     {
+      "id": "hurvich_tsai1989",
+      "citationKey": "hurvich_tsai1989",
+      "type": "article",
+      "title": "Regression and Time Series Model Selection in Small Samples",
+      "authors": [
+        "Hurvich CM",
+        "Tsai CL"
+      ],
+      "year": 1989,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 76,
+        "issue": 2,
+        "pages": "297-307"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/76.2.297"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/76.2.297",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/76.2.297"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/76/2/297/265326"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>回帰モデルと自己回帰時系列モデルの小標本における AIC バイアス補正 AICc を導出する。src/timeseries/forecastUtils.ts の cvLm が返す AICc の方法論的出典。</p>",
+      "apiFunctions": [
+        "cvLm"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/forecastUtils.ts"
+      ]
+    },
+    {
       "id": "huynh1976",
       "citationKey": "huynh1976",
       "type": "article",
@@ -10442,13 +10639,17 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>auto.arima の stepwise order search、ARIMA と ETS の自動予測手順を説明する論文。src/timeseries/autoArima.ts の自動モデル選択の根拠。</p>",
       "apiFunctions": [
-        "autoArima"
+        "autoArima",
+        "naInterp",
+        "tsclean",
+        "tsoutliers"
       ],
       "apiAreas": [
         "timeseries"
       ],
       "sourceFiles": [
-        "src/timeseries/autoArima.ts"
+        "src/timeseries/autoArima.ts",
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
@@ -11561,7 +11762,8 @@
         "kalmanLike",
         "kalmanRun",
         "kalmanSmooth",
-        "makeArima"
+        "makeArima",
+        "predictArima"
       ],
       "apiAreas": [
         "timeseries"
@@ -18634,6 +18836,47 @@
       ]
     },
     {
+      "id": "schwarz1978",
+      "citationKey": "schwarz1978",
+      "type": "article",
+      "title": "Estimating the Dimension of a Model",
+      "authors": [
+        "Schwarz G"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "The Annals of Statistics",
+        "volume": 6,
+        "issue": 2,
+        "pages": "461-464"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aos/1176344136"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aos/1176344136",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aos/1176344136"
+        },
+        {
+          "label": "PDF",
+          "url": "https://sites.stat.washington.edu/courses/stat527/s13/readings/ann_stat1978.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ベイズ的モデル選択から大標本近似を導き、モデル次元に対する対数標本サイズの罰則を持つ BIC を与える。src/timeseries/forecastUtils.ts の cvLm が返す BIC の原著。</p>",
+      "apiFunctions": [
+        "cvLm"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "src/timeseries/forecastUtils.ts"
+      ]
+    },
+    {
       "id": "scipy_xsf_c6a3afe",
       "citationKey": "scipy_xsf_c6a3afe",
       "type": "software",
@@ -20903,19 +21146,23 @@
         "medpolish",
         "runmed",
         "smoothEnds",
+        "tsclean",
+        "tsoutliers",
         "tukeySmooth"
       ],
       "apiAreas": [
         "descriptive",
         "regression",
-        "smoothing"
+        "smoothing",
+        "timeseries"
       ],
       "sourceFiles": [
         "src/descriptive/boxplotStats.ts",
         "src/descriptive/quantile.ts",
         "src/models/tukeyEda.ts",
         "src/smoothing/runmed.ts",
-        "src/smoothing/tukeySmooth.ts"
+        "src/smoothing/tukeySmooth.ts",
+        "src/timeseries/forecastUtils.ts"
       ]
     },
     {
