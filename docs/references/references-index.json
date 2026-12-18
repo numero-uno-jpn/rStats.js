@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 236,
-    "withDOI": 171,
+    "records": 240,
+    "withDOI": 175,
     "withPMID": 37,
     "withISBN": 13,
-    "withJapaneseNotes": 236,
-    "linkedToApi": 76
+    "withJapaneseNotes": 240,
+    "linkedToApi": 80
   },
   "records": [
     {
@@ -4605,7 +4605,10 @@
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/gamma.ts"
+        "src/random/gamma.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/rng.ts"
       ]
     },
     {
@@ -4645,7 +4648,10 @@
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/gamma.ts"
+        "src/random/gamma.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/rng.ts"
       ]
     },
     {
@@ -4674,7 +4680,10 @@
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/poisson.ts"
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/poisson.ts",
+        "src/random/rng.ts"
       ]
     },
     {
@@ -4702,7 +4711,10 @@
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/binomial.ts"
+        "src/random/binomial.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/rng.ts"
       ]
     },
     {
@@ -4728,7 +4740,10 @@
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/beta.ts"
+        "src/random/beta.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/rng.ts"
       ]
     },
     {
@@ -4755,7 +4770,10 @@
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/hyper.ts"
+        "src/random/hyper.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/rng.ts"
       ]
     },
     {
@@ -4786,13 +4804,48 @@
       ],
       "noteJa": "<p>MT19937 (Mersenne Twister) の原著論文。rStats.js の乱数生成器のアルゴリズム根拠として明記されている。</p>",
       "apiFunctions": [
-        "getRandomSeed"
+        "RNGkind",
+        "getRandomSeed",
+        "r2dtable",
+        "rbeta",
+        "rbinom",
+        "rcauchy",
+        "rchisq",
+        "rexp",
+        "rf",
+        "rgamma",
+        "rgeom",
+        "rhyper",
+        "rlnorm",
+        "rlogis",
+        "rmultinom",
+        "rnbinom",
+        "rnorm",
+        "rpois",
+        "rt",
+        "runif",
+        "rweibull",
+        "sample",
+        "sampleInt",
+        "setRandomSeed",
+        "setSeed"
       ],
       "apiAreas": [
         "distributions"
       ],
       "sourceFiles": [
-        "src/random/mt.ts"
+        "src/random/as241.ts",
+        "src/random/beta.ts",
+        "src/random/binomial.ts",
+        "src/random/continuous.ts",
+        "src/random/gamma.ts",
+        "src/random/hyper.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/poisson.ts",
+        "src/random/r2dtable.ts",
+        "src/random/rng.ts",
+        "src/random/sample.ts"
       ]
     },
     {
@@ -6778,17 +6831,21 @@
       "noteJa": "<p>EISPACK の固有値・固有ベクトル計算ルーチンの公式ガイド。src/linalg/eigen.ts の対称三重対角化・QL 法および非対称 Hessenberg 化・QR 法、src/linalg/svd.ts の EISPACK 系 SVD 手順のアルゴリズム系譜を示す。</p>",
       "apiFunctions": [
         "eigen",
+        "mvrnorm",
         "schur",
         "svd"
       ],
       "apiAreas": [
+        "distributions",
         "linalg"
       ],
       "sourceFiles": [
         "src/linalg/balance.ts",
         "src/linalg/eigen.ts",
         "src/linalg/schur.ts",
-        "src/linalg/svd.ts"
+        "src/linalg/svd.ts",
+        "src/random/as241.ts",
+        "src/random/mvrnorm.ts"
       ]
     },
     {
@@ -7416,14 +7473,12 @@
       ],
       "noteJa": "<p>src/linalg/qr.ts が lapack:true の分岐で明記する LAPACK 3.12.1 の列ピボット QR 参照実装。dgeqp3/dlaqp2/dlarfg/dlarf1f/dorm2r の版を固定して参照する。Cholesky、balancing、Schur、solve の各実装は LAPACK 3.12.0 と明記されているため、別レコードに分けた。</p>",
       "apiFunctions": [
-        "lu",
         "qr"
       ],
       "apiAreas": [
         "linalg"
       ],
       "sourceFiles": [
-        "src/linalg/lu.ts",
         "src/linalg/qr.ts"
       ]
     },
@@ -7492,6 +7547,10 @@
         {
           "label": "dlanv2",
           "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlanv2.f"
+        },
+        {
+          "label": "dlaev2",
+          "url": "https://github.com/Reference-LAPACK/lapack/blob/v3.12.0/SRC/dlaev2.f"
         }
       ],
       "noteJa": "<p>rStats.js のソースコメントが直接指定する LAPACK 3.12.0 の参照実装ソース。chol.ts の dpotf2/dpstf2/dpotri、balance.ts の dgebal/dgebak、schur.ts の dlanv2、solve.ts の dgetf2/dgetrs/dgecon/dtrcon/dlacn2 に対応する。LAPACK 3.12.1 を指定する qr.ts の dgeqp3 とは版を区別して登録する。</p>",
@@ -7503,11 +7562,13 @@
         "eigen",
         "expm",
         "kappa",
+        "mvrnorm",
         "rcond",
         "schur",
         "solve"
       ],
       "apiAreas": [
+        "distributions",
         "linalg"
       ],
       "sourceFiles": [
@@ -7518,7 +7579,9 @@
         "src/linalg/kappa.ts",
         "src/linalg/schur.ts",
         "src/linalg/solve.ts",
-        "src/linalg/svd.ts"
+        "src/linalg/svd.ts",
+        "src/random/as241.ts",
+        "src/random/mvrnorm.ts"
       ]
     },
     {
@@ -7594,6 +7657,214 @@
       ],
       "sourceFiles": [
         "src/models/coxme.ts"
+      ]
+    },
+    {
+      "id": "wichura1988",
+      "citationKey": "wichura1988",
+      "type": "article",
+      "title": "The Percentage Points of the Normal Distribution",
+      "authors": [
+        "Wichura MJ"
+      ],
+      "year": 1988,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series C (Applied Statistics)",
+        "volume": 37,
+        "issue": 3,
+        "pages": "477-484"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2347330"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2347330",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2347330"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/jrsssc/article/37/3/477/6985522"
+        }
+      ],
+      "noteJa": "<p>標準正規分布の百分位点を高精度で計算する Algorithm AS 241 (PPND16) の原著。src/random/as241.ts の実装で、rnorm の一様乱数から正規乱数への逆変換に用いる。</p>",
+      "apiFunctions": [
+        "mvrnorm",
+        "rnorm"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/linalg/eigen.ts",
+        "src/random/as241.ts",
+        "src/random/continuous.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/mvrnorm.ts",
+        "src/random/rng.ts"
+      ]
+    },
+    {
+      "id": "lecuyer1999",
+      "citationKey": "lecuyer1999",
+      "type": "article",
+      "title": "Good Parameters and Implementations for Combined Multiple Recursive Random Number Generators",
+      "authors": [
+        "L'Ecuyer P"
+      ],
+      "year": 1999,
+      "publication": {
+        "journal": "Operations Research",
+        "volume": 47,
+        "issue": 1,
+        "pages": "159-164"
+      },
+      "identifiers": {
+        "DOI": "10.1287/opre.47.1.159"
+      },
+      "canonicalDOI": "https://doi.org/10.1287/opre.47.1.159",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1287/opre.47.1.159"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://pubsonline.informs.org/doi/10.1287/opre.47.1.159"
+        }
+      ],
+      "noteJa": "<p>結合多重再帰乱数生成器のパラメータと実装を扱う論文。src/random/lecuyer.ts の MRG32k3a と R の L'Ecuyer-CMRG 乱数種の根拠。</p>",
+      "apiFunctions": [
+        "RNGkind",
+        "getRandomSeed",
+        "r2dtable",
+        "rbeta",
+        "rbinom",
+        "rcauchy",
+        "rchisq",
+        "rexp",
+        "rf",
+        "rgamma",
+        "rgeom",
+        "rhyper",
+        "rlnorm",
+        "rlogis",
+        "rmultinom",
+        "rnbinom",
+        "rnorm",
+        "rpois",
+        "rt",
+        "runif",
+        "rweibull",
+        "sample",
+        "sampleInt",
+        "setRandomSeed",
+        "setSeed"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/as241.ts",
+        "src/random/beta.ts",
+        "src/random/binomial.ts",
+        "src/random/continuous.ts",
+        "src/random/gamma.ts",
+        "src/random/hyper.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/poisson.ts",
+        "src/random/r2dtable.ts",
+        "src/random/rng.ts",
+        "src/random/sample.ts"
+      ]
+    },
+    {
+      "id": "patefield1981",
+      "citationKey": "patefield1981",
+      "type": "article",
+      "title": "Algorithm AS 159: An Efficient Method of Generating Random R × C Tables with Given Row and Column Totals",
+      "authors": [
+        "Patefield WM"
+      ],
+      "year": 1981,
+      "publication": {
+        "journal": "Journal of the Royal Statistical Society: Series C (Applied Statistics)",
+        "volume": 30,
+        "issue": 1,
+        "pages": "91-97"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2346669"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2346669",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2346669"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/jrsssc/article/30/1/91/6953990"
+        }
+      ],
+      "noteJa": "<p>行・列周辺度数を固定した分割表を一様に生成する Algorithm AS 159 の原著。src/random/r2dtable.ts の r2dtable と Fisher / カイ二乗検定のシミュレーション表生成の根拠。</p>",
+      "apiFunctions": [
+        "r2dtable"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/r2dtable.ts",
+        "src/random/rng.ts"
+      ]
+    },
+    {
+      "id": "walker1977",
+      "citationKey": "walker1977",
+      "type": "article",
+      "title": "An Efficient Method for Generating Discrete Random Variables with General Distributions",
+      "authors": [
+        "Walker AJ"
+      ],
+      "year": 1977,
+      "publication": {
+        "journal": "ACM Transactions on Mathematical Software",
+        "volume": 3,
+        "issue": 3,
+        "pages": "253-256"
+      },
+      "identifiers": {
+        "DOI": "10.1145/355744.355749"
+      },
+      "canonicalDOI": "https://doi.org/10.1145/355744.355749",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/355744.355749"
+        },
+        {
+          "label": "ACM",
+          "url": "https://dl.acm.org/doi/10.1145/355744.355749"
+        }
+      ],
+      "noteJa": "<p>任意の離散分布から定数時間で標本を生成する alias 法の原著。src/random/sample.ts の重み付き復元抽出で、大きな重み候補集合に用いる Walker alias method の根拠。</p>",
+      "apiFunctions": [
+        "sample"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/rng.ts",
+        "src/random/sample.ts"
       ]
     }
   ]
