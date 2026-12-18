@@ -203,3 +203,4 @@
   else/otherwise …」は既定なしの規則を足した。消えた既定値 14 (すべて条件つきと確かめた: optim・mle・constrOptim の maxit、structTS の type と
   optimControl.maxit、kappa の norm、moderatedMediation の method、survivalROC の method、meta 4 つの methodTauCi、stl の inner・outer)。
   spec:ui-metadata と scaffold を流し直した (契約 73: 既定値の削除と W4 の gaps の照合の参照)、spec:validate 通過。
+- W4 の merge と D1547 の後の全体の試験 (Node 24、2e03cc05a の時点): 1158 ファイル・13572 件通過、失敗 0。ui-030 の check-4 (fe285ce): 型 2・試験 1 (16 呼び出し: 抽出の誤り 5・呼び出しの誤り 11) → 直しを依頼。
