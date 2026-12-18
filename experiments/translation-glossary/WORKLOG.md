@@ -1767,3 +1767,10 @@ Updated the `mcnemarChiSquaredTest` definition/context/note and recorded the sou
 Reviewed `src/htest/tableTests.ts` and compared it with `src/htest/mcnemarTest.ts`. Stuart–Maxwell tests equality of row and column marginal distributions using d′S⁻¹d, with d the first K−1 row-minus-column marginal differences and S their covariance matrix. Categories without off-diagonal counts in either their row or column are removed; df = K−1. For 2 × 2 it equals uncorrected McNemar. For more than two categories it is not equivalent to McNemar's full off-diagonal symmetry null, which has df r(r−1)/2.
 
 Updated the Stuart–Maxwell definition/context/note and added the contrast to the McNemar note and semantic audit. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Refined Cochran's Q test definition
+
+Reviewed `src/htest/rankTests.ts`. `cochranQTest()` validates binary 0/1 responses and delegates to `friedmanTest()`: rows are blocks/subjects, columns are treatments/conditions, the null is equal marginal success probabilities, incomplete rows are dropped, and the tie-corrected Friedman statistic is evaluated against chi-squared with k−1 degrees of freedom. The implementation has no exact binomial variant.
+
+Updated the `cochranQTest` definition/context/note and recorded the source in the semantic audit. No locale values or runtime source changed.
