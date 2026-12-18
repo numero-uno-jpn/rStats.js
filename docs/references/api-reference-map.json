@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 86,
-    "needsMethodReview": 812,
+    "linked": 90,
+    "needsMethodReview": 808,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -5793,9 +5793,9 @@
           "appliesTo": "LAPACK dpotf2/dpstf2/dpotri paths"
         },
         {
-          "id": "lapack3121_source",
+          "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "LAPACK 3.12.1 dpotf2/dpstf2/dpotri routine lineage"
+          "appliesTo": "LAPACK 3.12.0 dpotf2/dpstf2/dpotri routines"
         }
       ],
       "evidence": [
@@ -5816,9 +5816,9 @@
           "appliesTo": "LAPACK dpotf2/dpstf2/dpotri paths"
         },
         {
-          "id": "lapack3121_source",
+          "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "LAPACK 3.12.1 dpotf2/dpstf2/dpotri routine lineage"
+          "appliesTo": "LAPACK 3.12.0 dpotf2/dpstf2/dpotri routines"
         }
       ],
       "evidence": [
@@ -5841,9 +5841,17 @@
       "area": "linalg",
       "spec": "functions/linalg/det.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.0 dgetf2/dgetrs factorisation and solve path"
+        }
+      ],
+      "evidence": [
+        "src/linalg/solve.ts"
+      ]
     },
     {
       "id": "rstats.linalg.determinant",
@@ -5851,9 +5859,17 @@
       "area": "linalg",
       "spec": "functions/linalg/determinant.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.0 dgetf2/dgetrs factorisation and solve path"
+        }
+      ],
+      "evidence": [
+        "src/linalg/solve.ts"
+      ]
     },
     {
       "id": "rstats.linalg.diag",
@@ -5894,9 +5910,9 @@
           "appliesTo": "EISPACK-style QL/QR algorithm; LAPACK balancing reference"
         },
         {
-          "id": "lapack3121_source",
+          "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "nonsymmetric eigenvalue path: balancing / back-transformation via dgebal/dgebak only"
+          "appliesTo": "nonsymmetric eigenvalue balancing/back-transformation via dgebal/dgebak only; eigensolver itself is EISPACK-style"
         }
       ],
       "evidence": [
@@ -5918,9 +5934,9 @@
           "appliesTo": "methods Higham08 / Higham08.b; Padé scaling-and-squaring path"
         },
         {
-          "id": "lapack3121_source",
+          "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "balancing permutation/scaling steps via dgebal only; matrix exponential method itself is Higham (2005)"
+          "appliesTo": "Higham08.b balancing steps via dgebal only; exponential approximation remains Higham (2005)"
         }
       ],
       "evidence": [
@@ -5953,7 +5969,8 @@
         }
       ],
       "evidence": [
-        "src/linalg/kappa.ts"
+        "src/linalg/kappa.ts",
+        "src/linalg/svd.ts"
       ]
     },
     {
@@ -5968,10 +5985,22 @@
           "id": "golub_reinsch1970",
           "role": "algorithm-or-method-source",
           "appliesTo": "exact=true and norm=2 path only (singular-value ratio)"
+        },
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "exact=false, method=direct: 1-norm reciprocal-condition estimate"
+        },
+        {
+          "id": "linpack1979_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=qr (default) and direct triangular path: LINPACK dtrco estimate"
         }
       ],
       "evidence": [
-        "src/linalg/kappa.ts"
+        "src/linalg/kappa.ts",
+        "src/linalg/solve.ts",
+        "src/linalg/svd.ts"
       ]
     },
     {
@@ -6072,7 +6101,8 @@
         }
       ],
       "evidence": [
-        "src/linalg/lu.ts"
+        "src/linalg/lu.ts",
+        "src/linalg/svd.ts"
       ]
     },
     {
@@ -6326,9 +6356,17 @@
       "area": "linalg",
       "spec": "functions/linalg/rcond.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.0 dgecon/dtrcon/dlacn2 reciprocal-condition estimation"
+        }
+      ],
+      "evidence": [
+        "src/linalg/solve.ts"
+      ]
     },
     {
       "id": "rstats.linalg.schur",
@@ -6349,9 +6387,9 @@
           "appliesTo": "Hessenberg reduction / Francis QR; LAPACK dlanv2 block standardisation"
         },
         {
-          "id": "lapack3121_source",
+          "id": "lapack3120_source",
           "role": "software-lineage",
-          "appliesTo": "standardisation of real 2x2 Schur blocks via dlanv2 only"
+          "appliesTo": "real 2x2 Schur block standardisation via dlanv2 only"
         }
       ],
       "evidence": [
@@ -6375,9 +6413,17 @@
       "area": "linalg",
       "spec": "functions/linalg/solve.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "LAPACK 3.12.0 dgetf2/dgetrs factorisation and solve path"
+        }
+      ],
+      "evidence": [
+        "src/linalg/solve.ts"
+      ]
     },
     {
       "id": "rstats.linalg.subtract",
