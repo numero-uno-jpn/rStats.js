@@ -5097,7 +5097,7 @@
   "onewayTest(0)#@param options": {
     "hash": "4da0bcf23bdd",
     "en": "See {@link OnewayTestOptions}.\n\nThere is also a formula form, `onewayTest(\"y ~ A + B\", data, options)` (next overload).",
-    "ja": "{@link OnewayTestOptions} を参照してください。"
+    "ja": "{@link OnewayTestOptions} を参照してください。\n\n式を使う形式もあります: `onewayTest(\"y ~ A + B\", data, options)` (次のオーバーロード)。"
   },
   "onewayTest(0)#@param x": {
     "hash": "5a4ba65f024a",
