@@ -1232,3 +1232,16 @@ Added two entries to `docs/translation-glossary.json`:
 The existing eight locale values were copied exactly from the current dictionaries; no locale dictionary changed. The entries remain `transcribed-not-independently-reviewed`. This avoids the dangerous ambiguity of interpreting “rejected” as rejection of a no-difference null.
 
 Counts now: 229 entries / 49 source variants; 30 unselected term keys remain. JSON parse and structural counts will be rechecked after the documentation updates.
+
+
+## 2026-12-18 — Additional term producer tracing
+
+A source scan across the relevant TypeScript modules found and verified three further user-facing scalar term producers:
+
+- `right`: `src/htest/binomCI.ts` returns `ProportionCIResult.sides`; `right` is the upper one-sided interval, with interval `[0, upper]`. Added `binomCIUpperSided`.
+- `package`: `src/htest/blandAltman.ts` returns `BlandAltmanResult.ciMethod`; `package` selects the BlandAltmanLeh approximation (t quantiles, n−1 df, standard error based on 3s²/n), distinct from the exact noncentral-t interval. Added `blandAltmanPackageInterval`; noted that literal translations of “package” may mislead.
+- `analytical`: `src/htest/mcreg.ts` returns `methodCi`; analytical intervals use analytical standard errors and t critical values where defined, and weighted Deming does not support this method. Added `mcregAnalyticalInterval`.
+
+The scan also clarified `complete`: `AliasResult.complete` is an object property containing exact linear dependencies. Generic formatting renders property names as labels, whereas terms are applied to scalar string values. `complete` is not in the English labels map and is present only in locale terms; this may be an untranslated label-path defect, not a missing glossary concept. It is recorded for a separate narrow runtime proposal, not changed here.
+
+The 32 initially unselected keys have now yielded five new glossary concepts (`rejected`, `not rejected`, `right`, `package`, `analytical`); 27 remain unselected. Current glossary count: 232 entries / 49 variants. No runtime files, locale dictionaries, API JSON, generated files, or tests changed.
