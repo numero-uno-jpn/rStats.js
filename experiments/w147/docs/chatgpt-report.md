@@ -78,3 +78,17 @@
 - Test expectation impact: `test/formatLocales.test.ts` has a per-locale output snapshot in `test/__snapshots__/formatLocales.test.ts.snap`; the zh-Hans snapshot's rendered punctuation will change. The user asked that changed expectations be reported, not edited, so the snapshot was left untouched. No other test expectation was identified as directly asserting these strings.
 - Check: static scan confirms zero remaining `（`, `）`, or `：` in `src/format/zh.ts`; tests not run here.
 - Clean-room confirmation: only repository dictionaries, tests, and reports were inspected; no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
+
+## Full dictionary review: zh, ko, es, de, fr, pt
+
+Each complete locale file (`labels`, `messages`, `terms`, and `explain`) was read from beginning to end. The following counts are changed dictionary entries, not changed lines.
+
+- **zh (10):** corrected `logistic` from the incomplete “逻辑” to “逻辑斯蒂”; corrected `nuisanceParameter` from “局外参数” to “干扰参数”; clarified null deviance as “零模型偏差”; improved the true-parameter hypothesis messages and the `varCorr` label.
+- **ko (12):** corrected `nuisanceParameter` from “장애 모수” to “방해 모수”; used the statistical term “산포 모수” for dispersion rather than “분산 모수”; corrected sampling variance to “표집분산” and spline knots to “절점”; made the random-effects model wording consistent.
+- **es (8):** expanded `alternative` to “hipótesis alternativa”; clarified the asymptotic confidence-limit labels; corrected sampling variance to “varianzas de muestreo”; changed the statistical range from “amplitud” to “rango”.
+- **de (5):** corrected median-unbiased to “median-unverzerrte Schätzung”; changed “fixierte Komponenten” to the natural “feste Komponenten”; corrected the singular standard-deviation label and clarified survival as “Überlebensfunktion”.
+- **fr (6):** corrected “composantes fixées” to “composantes fixes”; clarified both asymptotic confidence limits; corrected median-unbiased to “médianement sans biais”; repaired the incomplete covariance-source label.
+- **pt (8):** corrected “componentes fixados” to “componentes fixos”; clarified both asymptotic confidence limits; corrected sampling variances to “variâncias de amostragem”; improved the convergence and log-scale standard-error labels; corrected median-unbiased wording.
+- Static validation: all six files retain the same 107 message keys as the English dictionary, with no missing or extra keys and no placeholder mismatches. The Chinese file has zero remaining full-width parentheses or colons.
+- Test impact: `test/__snapshots__/formatLocales.test.ts.snap` contains locale-specific formatted output and is expected to change for the revised translations (and for zh punctuation). The user authorized edits to locale files and reports only, so snapshots and tests were not modified or run here.
+- Clean-room confirmation: only the repository's format dictionaries, English dictionary, tests, and report were used; no R, R package, or GPL source was read, recalled, copied, displayed, or quoted.
