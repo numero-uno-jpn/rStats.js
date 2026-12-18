@@ -5,9 +5,9 @@ This file is the compact restart point for continuing the glossary work. Read th
 ## Repository state
 
 - Repository: `numero-uno-jpn/rStats.js`
-- Work branch: `chatgpt/statistical-glossary`; last verified WORKLOG tip: `69d55c36fec9b99b4f1420e4a79b73b60e69b3bd`
+- Work branch: `chatgpt/statistical-glossary`; last verified WORKLOG tip: `65b4b43f983cec9a2ca7c33b8682e6693d266e2c`
 - Base branch: `chatgpt/w147-c1`
-- The latest comparison at the WORKLOG tip was 212 commits ahead and 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Verify the live branch ref before the next write.
+- The latest comparison at the WORKLOG tip was 221 commits ahead and 3 behind `chatgpt/w147-c1`; merge base `c78ef2610949a9b676c9eda27c5de31a4016ac27`. Verify the live branch ref before the next write.
 - No merge or rebase was performed.
 - The branch is documentation/reference-only. No pull request has been opened.
 - Do not change runtime code, locale dictionaries, API translation JSON, generated files, or tests on this branch.
@@ -42,6 +42,8 @@ This file is the compact restart point for continuing the glossary work. Read th
 - 49 source variants.
 - 276 primary/variant source records (227 concepts + 49 variants); five term-map keys share their display spelling with corresponding label-map concepts (`mean`, `correlation`, `variance`, `standard deviation`, `statistic`).
 - The Brunner-Munzel test statistic is a separate concept from the Brunner-Munzel test procedure and from its relative-effect estimate; its seven locale values were directly checked (7/7).
+- The `analysisOfVariance` concept is grounded in the ANOVA result-family call site; its seven locale values were directly checked (7/7).
+- The `sampleProportion` concept distinguishes the observed proportion estimate (`p`, `prop 1`, `prop 2`, `prop {n}`) from the p-value label and the null-proportion option.
 - The three TOST design/method phrases promoted in the latest review match their seven source dictionaries exactly (21/21 locale comparisons).
 - The full direct locale-source comparison covered 276 records × 7 locales = 1,932 values, with 0 mismatches.
 - Placeholder parity was checked across all 276 source records × 7 locales; **0 mismatches**.
