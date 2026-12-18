@@ -119,3 +119,15 @@
 ### 監査上の結論
 
 警告の 402-key parity は既に runtime で保証され、report の 18-key / placeholder parity も現状は成立している。従って、直ちに共通 i18n registry を導入する根拠はさらに弱くなった。必要な次の改善は、report 辞書の parity を検査する軽量なテストの有無を確認すること、および既存テストが実際の locale fallback をどこまで保証しているかを点検することである。
+
+
+## 8. 既存テストとの照合
+
+- `test/format.test.ts` は、独自 locale が一部の labels / messages / terms だけを指定でき、未指定部分は英語に fallback することを確認している。
+- `test/format1442.test.ts` は、labels だけを持つ partial locale、locale のコピー、own-key lookup、未知の explain key の空文字 fallback を確認している。
+- `test/formatLocales.test.ts` は追加6 locale の辞書キー集合・空値・message placeholder・代表的な表示を検査する。explain のキー集合も日本語辞書と比較する。
+- `test/formatDictionaries.test.ts` は8 locale の API 例示データから生成した結果 blocks を走査し、未翻訳の label / term を検出する。例外として許可する文字列は fixture で管理される。
+- `test/report-w147.test.ts` は8 locale の report 表示を実際に検査し、各言語の interval 表記と数値形式を確認する。ただし、辞書全体のキー・placeholder parity はこのテストの主目的ではない。今回の静的比較で18 keys / 0 placeholder mismatchを補足確認した。
+- 警告については別の監査・検査テスト群（`formatWarnings`、`warningInventory`、`warningAudit` など）がある。warning catalogue 自体にも辞書キー集合の初期化時検査がある。
+
+現状、custom locale の部分指定や format fallback は意図的にテストされている。これを全 locale が完全な共通辞書を持つことを前提とする型・validator に変えるのは後退となる。report 辞書の静的 parity 検査は追加候補だが、実装前に既存 test 群で同等の検査がないかをさらに確認する。
