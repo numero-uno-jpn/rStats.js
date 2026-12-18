@@ -1245,3 +1245,10 @@ A source scan across the relevant TypeScript modules found and verified three fu
 The scan also clarified `complete`: `AliasResult.complete` is an object property containing exact linear dependencies. Generic formatting renders property names as labels, whereas terms are applied to scalar string values. `complete` is not in the English labels map and is present only in locale terms; this may be an untranslated label-path defect, not a missing glossary concept. It is recorded for a separate narrow runtime proposal, not changed here.
 
 The 32 initially unselected keys have now yielded five new glossary concepts (`rejected`, `not rejected`, `right`, `package`, `analytical`); 27 remain unselected. Current glossary count: 232 entries / 49 variants. No runtime files, locale dictionaries, API JSON, generated files, or tests changed.
+
+
+## 2026-12-18 — Alias complete label-gap finding
+
+Added `FORMAT-LABEL-GAP-ALIAS-COMPLETE.md` after tracing `AliasResult.complete` through the generic formatter and renderer. The `complete` key is absent from the labels section in all eight locales but present in the seven translated terms dictionaries. Generic object property names are labels, not terms; therefore the term translation cannot fix this property heading. This is a likely small label-category gap, not evidence for centralizing the dictionaries.
+
+The finding is explicitly provisional: actual rendered output has not been reproduced in a checkout, and no runtime code or test was changed. A separate narrow proposal should first confirm the output, inspect `partial`, then add a focused regression test and a label-only fix if needed.
