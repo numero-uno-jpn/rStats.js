@@ -20,7 +20,7 @@ All 237 primary entries now include:
 - a locale-specific `translationPaths` entry for each of ja, fr, de, es, zhHans, ko, and ptBR;
 - a `source.kind` that identifies the explicit-label, identity-fallback-label, or term-key source pattern.
 
-All 51 explicit label entries now include locale-specific translation paths and an explanatory `kind`. The original 48 entries received these metadata fields earlier; the later `freq`, `varCorr`, and `ranef` concepts were added with exact source paths and translations copied directly from their locale files. No existing locale dictionary value was changed.
+All 52 explicit label entries now include locale-specific translation paths and an explanatory `kind`. The original 48 entries received these metadata fields earlier; the later `freq`, `varCorr`, `ranef`, and `studlab` concepts were added with exact source paths and translations copied directly from their locale files. No existing locale dictionary value was changed.
 
 ## Source-variant patterns
 
