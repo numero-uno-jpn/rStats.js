@@ -1798,3 +1798,10 @@ Reviewed `src/htest/williams.ts`.
 - Shirley–Williams is nonparametric and re-ranks the control plus the first i doses for each comparison. The look-up method uses infinite-df Williams critical values and no p-values; the bootstrap method permutes all observations, is two-sided only, and is implied by the default two-sided alternative. The first-dose p-value is normal; later p-values are permutation exceedance proportions.
 
 Updated both glossary definitions/contexts/notes and recorded the distinctions in the semantic audit. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Specified Jonckheere–Terpstra statistic and p-value methods
+
+Reviewed `src/htest/trendTests.ts`. JT sums Mann–Whitney counts over ordered pairs of groups (1 for an earlier observation smaller than a later one, 0.5 for a tie, 0 otherwise). The null mean is Σ nᵢmᵢ/2; the no-tie variance is Σ nᵢmᵢ(nᵢ+mᵢ+1)/12, while the tied variance conditions on group sizes and pooled tie groups. The default DescTools variant uses an exact convolution when there are no ties and N ≤ 100; with ties it uses a normal approximation and warning. Exact computation has explicit length/work limits. Alternatives are increasing, decreasing, or two-sided.
+
+Updated the `jonckheereTerpstraTest` definition/context/note and recorded the source behavior in the semantic audit. No locale values or runtime code changed.
