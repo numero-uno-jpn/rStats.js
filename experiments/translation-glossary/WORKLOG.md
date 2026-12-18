@@ -833,13 +833,13 @@ Added these as source variants under `median`, `statistic`, `numdf`, and `dendf`
 
 The other 44 unselected keys were retained as exclusions for now. They are predominantly generic option/method names, explanatory sample-size text, group-indexed labels, hypothesis-direction values, status/error messages, and generic parameter/variable descriptors. These should not be promoted to concepts without evidence of stable statistical meaning and actual result context. The remaining-key inventory remains intact so later call-site review can make a reasoned decision.
 
-Current glossary totals after this increment: 219 concepts (67 labels + 152 selected terms), 45 source variants attached to 31 concepts; 196 of 241 `FormatLocale.terms` keys are represented (151 primary terms + 45 variants? Correction: the primary-term count remains 152; therefore 197 keys are represented). The exact count is 152 primary terms + 45 variants = 197 represented; **44 remain unselected**. This arithmetic was rechecked before finalizing the report.
+Current glossary totals after this increment: 219 concepts (67 labels + 152 selected terms), 45 source variants attached to 32 concepts; 197 of 241 `FormatLocale.terms` keys are represented (152 primary terms + 45 variants); **44 remain unselected**.
 
 Manual checks: 264 unique source phrases (219 primary entries include labels as well as terms; selected terms comprise 152 primary term keys plus 45 variants, while label coverage is tracked separately). No duplicate selected source keys were introduced. `validate.mjs` has still not been run in a repository checkout; this increment is not a test-pass claim.
 
 ## Current restart point
 
 - Branch: `chatgpt/statistical-glossary`.
-- HEAD after this increment: update after the final commit in this batch.
+- HEAD after this increment: `11a2c9ec91213de56114ba83f1d92f4f2ef4e23c` before this count-correction commit.
 - Latest inventory decision: four source variants added; 44 unselected term keys retained for contextual review.
 - Next: continue the 44-key call-site audit, then audit the 45 source variants for semantic/context precision. Continue the cross-locale semantic review flags and Japanese API glossary audit. Run the validator only in an actual checkout and record its real output.
