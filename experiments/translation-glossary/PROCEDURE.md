@@ -217,3 +217,8 @@ Power-analysis entries should identify the target test/design and the effect or 
 - a single ROC curve vs comparison of two ROC curves;
 - a statistical power calculation vs a trial-selection design (e.g. randomized phase II selection).
 Do not infer a universal sample-size formula from the display name; the calculation's assumptions and effect-size parameter belong in the definition/context only when established by the API.
+
+
+## 16. Additional rank, categorical, and rate procedures
+
+The latest glossary batch adds Mood, Tamhane T2, Quade, Page, Williams trend, Kendall concordance, runs, trend-in-proportions, Poisson-rate, exact stratified-independence, G-test, corrected Pearson/Mantel-Haenszel, and one-/two-sample proportion procedures. Keep corrections and design restrictions in the entry definition/context; do not conflate corrected and uncorrected test variants.
