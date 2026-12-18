@@ -26,11 +26,11 @@ This file is the compact restart point for continuing the glossary work. Read th
 `docs/translation-glossary.json` is schema version 2.
 
 - **219 concepts** total: 67 result-property labels and 152 statistical/model-output terms and procedure concepts.
-- **41 source variants** are attached to 28 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
+- **45 source variants** are attached to 31 existing concepts. They preserve distinct exact English keys and locale values without duplicating concepts.
 - Languages: English source + seven peer locales.
 - Every concept has a definition, context, exact source metadata, eight non-empty language values, and review status `transcribed-not-independently-reviewed`.
 - Every source variant has its own exact source key, context, and eight language values.
-- Of the 241 `FormatLocale.terms` keys, 193 are represented by 152 primary concepts plus 41 source variants; **48 remain unselected**. Do not add the remaining keys mechanically.
+- Of the 241 `FormatLocale.terms` keys, 197 are represented by 152 primary concepts plus 45 source variants; **44 remain unselected**. Do not add the remaining keys mechanically.
 
 ### Recent terminology decision
 
@@ -40,7 +40,7 @@ This file is the compact restart point for continuing the glossary work. Read th
 
 - 219 unique concept IDs.
 - 41 source variants.
-- 260 exact source phrases checked against the eight language values (the previous 259 plus the Wt variant).
+- 264 exact source phrases checked against the eight language values (the previous 259 plus the Wt variant).
 - 0 source mismatches and 0 placeholder mismatches in the manual checks.
 - No duplicate selected source keys or missing definitions/contexts.
 - The seven `FormatLocale.terms` maps have identical 241-key sets.
@@ -79,8 +79,8 @@ It checks schema v2, exact locale source values, source variants, placeholder pa
 
 ## Next actions
 
-1. Review all 41 source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
-2. Review the 48 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
+1. Review all 45 source variants for semantic and contextual correctness, especially corrected/uncorrected, exact/asymptotic, and design-specific labels.
+2. Review the 44 unselected `FormatLocale.terms` keys in actual result contexts; add only distinct statistical concepts or meaningful variants.
 3. Continue the Japanese API glossary audit and cross-locale semantic review, recording evidence and candidate terms without changing runtime/API translations.
 4. Run the validator only in a real repository checkout and record its actual output.
 5. Refresh this handoff and the work log after each substantial batch.
@@ -94,3 +94,17 @@ It checks schema v2, exact locale source values, source variants, placeholder pa
 - Do not merge source phrases solely because translations look similar; preserve distinct phrases as source variants when they express the same concept in different result layouts.
 - Use public documentation and papers for statistical definitions; do not read, copy, or rely on R/R-package/GPL implementation source.
 - Do not make runtime/API translation changes in this branch.
+
+
+## Latest selective-inventory increment
+
+Four exact source phrases were added as variants of existing concepts:
+- `median of x` → `median`
+- `test statistic` → `statistic`
+- `num df` → `numerator df`
+- `denom df` → `denominator df`
+
+Current counts: 219 concepts (67 labels + 152 primary terms), 45 source variants attached to 31 concepts; 197 of the 241 term keys are represented (152 + 45), and 44 remain unselected. The remaining 44 are intentionally not promoted without stronger call-site evidence.
+
+The four new variants were checked against the seven locale dictionaries individually. The two df variants currently have exactly the same seven translated strings as their full-label host concepts; they are still useful to preserve the exact source-key inventory and label-specific provenance. The 45 variants have not all undergone an independent specialist-language review.
+
