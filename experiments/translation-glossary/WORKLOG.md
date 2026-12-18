@@ -1760,3 +1760,10 @@ Updated the `pearsonChiSquaredTest` definition, context, and note and documented
 Reviewed `src/htest/mcnemarTest.ts`. For an r × r table, the test is of full symmetry of all off-diagonal pairs, with statistic Σ(i<j) (nᵢⱼ − nⱼᵢ)²/(nᵢⱼ + nⱼᵢ) and df = r(r−1)/2. Only in the 2 × 2 case is this the usual paired-binary marginal-homogeneity test; the continuity correction replaces |b−c| by max(0, |b−c|−1), is applied only to 2 × 2, and defaults to true except for an exactly symmetric table. The p-value is asymptotic chi-squared; there is no exact binomial option.
 
 Updated the `mcnemarChiSquaredTest` definition/context/note and recorded the source details in the semantic audit. No locale values or runtime code changed.
+
+
+## 2026-12-19 — Distinguished Stuart–Maxwell marginal homogeneity from McNemar symmetry
+
+Reviewed `src/htest/tableTests.ts` and compared it with `src/htest/mcnemarTest.ts`. Stuart–Maxwell tests equality of row and column marginal distributions using d′S⁻¹d, with d the first K−1 row-minus-column marginal differences and S their covariance matrix. Categories without off-diagonal counts in either their row or column are removed; df = K−1. For 2 × 2 it equals uncorrected McNemar. For more than two categories it is not equivalent to McNemar's full off-diagonal symmetry null, which has df r(r−1)/2.
+
+Updated the Stuart–Maxwell definition/context/note and added the contrast to the McNemar note and semantic audit. No locale values or runtime code changed.
