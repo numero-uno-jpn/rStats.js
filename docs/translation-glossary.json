@@ -5247,7 +5247,7 @@
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
       "definition": "A stratified test of the null hypothesis of conditional independence between two categorical variables across multiple 2-by-2 strata, controlling for the stratification variable.",
-      "context": "Stratified categorical data; the common association is assessed across strata rather than by pooling the tables without adjustment.",
+      "context": "The `mantelhaenTest()` result for stratified contingency tables. For 2 × 2 × K tables, the default is the asymptotic Mantel–Haenszel chi-squared test and `exact: true` selects the conditional distribution of the sum of the (1, 1) cells; I × J × K tables use the generalized statistic.",
       "translations": {
         "en": "Cochran-Mantel-Haenszel test",
         "ja": "Cochran-Mantel-Haenszel 検定",
@@ -5258,7 +5258,8 @@
         "ko": "Cochran-Mantel-Haenszel 검정",
         "ptBR": "Teste de Cochran-Mantel-Haenszel"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "For 2 × 2 × K tables, the asymptotic and exact procedures have different test-statistic and p-value constructions. The exact conditional version requires integer counts and reports a conditional MLE of the common odds ratio."
     },
     {
       "id": "stuartMaxwellTest",
@@ -6850,8 +6851,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "An exact conditional test of independence in a set of stratified 2-by-2 contingency tables.",
-      "context": "Stratified categorical data with k strata.",
+      "definition": "An exact conditional test of independence for stratified 2 × 2 × K contingency tables, conditioning on all row and column margins within every stratum. The sum S of the (1, 1) cell counts has a distribution formed by convolving the strata's noncentral hypergeometric distributions, with the common odds ratio as the noncentrality parameter; under the null, that parameter is 1.",
+      "context": "The `exact: true` option of `mantelhaenTest()` for 2 × 2 × K tables. One-sided p-values are tails of the conditional distribution of S; the two-sided p-value sums null probabilities of values of S no more likely than the observed one. The result also reports the conditional maximum-likelihood common odds ratio and its interval.",
       "translations": {
         "en": "Exact conditional test of independence in 2 x 2 x k tables",
         "ja": "2 x 2 x k 表の独立性の条件付き正確検定",
@@ -6862,7 +6863,8 @@
         "ko": "2 x 2 x k 표에서의 독립성에 대한 정확 조건부 검정",
         "ptBR": "Teste exato condicional de independência em tabelas 2 x 2 x k"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The exact option requires integer counts and applies only to 2 × 2 × K tables; it is ignored for other table dimensions. This is distinct from the default asymptotic Cochran–Mantel–Haenszel chi-squared procedure."
     },
     {
       "id": "gTestGoodnessOfFit",
