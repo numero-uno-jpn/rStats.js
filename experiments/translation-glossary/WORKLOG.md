@@ -1393,3 +1393,15 @@ A fresh read-only JSON check after the metadata update found:
 - zero structural errors in this custom check.
 
 This structural recount is not the project validator, source-dictionary value comparison, runtime test, or native-speaker review. The prior exact glossary-to-locale source-value comparison remains the recorded result for translation fidelity; the metadata-only change did not alter translation values.
+
+
+## 2026-12-19 — Rank-based effect sizes and Hodges-Lehmann estimands
+
+A targeted review of `src/htest/tostExtra.ts` exposed two further concept-definition issues.
+
+- `rankBiserialCorrelation` was described only as a generic two-group effect size. It is now defined for both independent samples (`2U/(n1*n2) - 1`, with U counting first-sample wins and half ties) and one-sample/paired signed ranks (`(T+ - T-)/sum(ranks)`). The context and note state the sign convention and distinguish it from Pearson correlation. The implementation's independent-sample convention also gives `r_rb = 1 - 2p` for the Brunner-Munzel relative effect `p = P(X < Y) + 0.5 P(X = Y)`.
+- `differenceInPseudoMedian` previously described a difference between sample medians, which is not generally the Hodges-Lehmann estimator for two independent samples. It now distinguishes the median of all pairwise x-y differences (independent samples), the median of within-pair differences (paired data), and the one-sample pseudomedian (median of Walsh averages).
+
+The same pass strengthened basic definitions for the median (0.5 quantile), variance (expected squared deviation from the mean), and number of successes (count of trials producing the designated outcome).
+
+Implementation evidence is recorded in `SEMANTIC-DEFINITION-AUDIT.md`. No locale translation or runtime code changed; all entries retain their existing transcription-only review status.
