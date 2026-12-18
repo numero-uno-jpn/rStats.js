@@ -87,7 +87,6 @@
                 "type": "boolean",
                 "required": true,
                 "tsType": "true",
-                "default": false,
                 "description": "Also return the variances of the estimates, the chi-square test of bivariate normality and the thresholds\n(polycor's `std.err = TRUE`). Without `ML`, the correlation is the maximum-likelihood one given the two-step\nthresholds. Default `false`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -95,7 +94,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "typescript",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

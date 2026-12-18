@@ -770,10 +770,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "default"
-                ]
+                }
               },
               {
                 "id": "levels",
@@ -1457,10 +1454,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "default"
-                ]
+                }
               },
               {
                 "id": "levels",

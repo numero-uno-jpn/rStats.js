@@ -450,7 +450,6 @@
                 "type": "boolean",
                 "required": true,
                 "tsType": "true",
-                "default": false,
                 "description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -470,7 +469,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -1040,7 +1038,6 @@
                 "type": "boolean",
                 "required": true,
                 "tsType": "true",
-                "default": false,
                 "description": "Return leave-one-out cross-validation predictions instead of a fitted model. Default false.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -1060,7 +1057,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

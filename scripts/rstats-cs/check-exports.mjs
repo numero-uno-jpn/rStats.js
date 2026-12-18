@@ -442,15 +442,22 @@ function checkTypeText(spec, actual, context, canon = canonType) {
   return 1;
 }
 
+let notGivenDefaults = 0;
 function checkOptionDefaults(defaults, argument, context) {
   let count = 0;
   for (const option of optionContractEntries(argument)) {
     if (!defaults.has(option.id)) continue; // Defaults supplied through helpers or computed expressions are not inferred.
+    // A required option has no default: the literal belongs to the overloads where the option is optional.
+    if (option.required === true) continue;
     if (option.pending?.includes("default")) {
-      pendingDefaults += 1; // acknowledged: the literal (often a null sentinel) does not fit the option's type yet
+      pendingDefaults += 1; // acknowledged: the literal does not fit the option's type yet
       continue;
     }
     const actual = defaults.get(option.id);
+    if (actual === null && !Object.hasOwn(option, "default")) {
+      notGivenDefaults += 1; // `options.x ?? null`: null is the implementation's "not given", no default value
+      continue;
+    }
     if (!Object.hasOwn(option, "default")) {
       count += 1;
       console.error(`FAIL ${context}: TypeScript supplies a literal default for option "${option.id}" but the contract omits it`);
@@ -667,6 +674,6 @@ if (failures > 0) {
   process.exitCode = 1;
 } else {
   console.log(
-    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${unverifiedShapeChecks} shape check(s) not statically expressible; ${Date.now() - started} ms).`,
+    `rStats-CS TypeScript API check passed (${catalog.catalog.length} functions, every public function; ${passedScaffold} scaffold contract(s) passed without a PASS line (--verbose prints them); ${entryPoints.size} public entry points; arguments, options, and object-result fields checked; ${typeTextChecks} TypeScript type/signature text(s) compared; ${pendingDefaults} option default(s) pending; ${notGivenDefaults} option(s) whose literal null means "not given" (no default); ${unverifiedShapeChecks} shape check(s) not statically expressible; ${Date.now() - started} ms).`,
   );
 }

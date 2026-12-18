@@ -265,7 +265,6 @@
                 "type": "boolean",
                 "required": true,
                 "tsType": "false",
-                "default": true,
                 "description": "Test the rows jointly with one F-test (default `true`), or each row with its own t-test (`false`). As in R's\nconditions, a number is `false` for 0 and `true` otherwise; `null` and other values are TypeErrors.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -285,7 +284,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",

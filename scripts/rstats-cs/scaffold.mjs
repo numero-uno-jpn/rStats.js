@@ -347,8 +347,10 @@ function buildOptions(shape, context, depth, implDefaults) {
     const node = { id: property.name, type: mapped.type, required: !property.optional, tsType: canonType(property.type.text) };
     const provenance = { id: "typescript", type: "typescript", required: "typescript", tsType: "typescript" };
     const pending = ["conditional", "constraints"];
-    const implemented = implDefaults?.get(property.name);
-    const documented = Object.hasOwn(property, "documentedDefaultValue") ? property.documentedDefaultValue : undefined;
+    // A required option has no default: an implementation literal belongs to the overloads where it is optional (as
+    // glmnet's family "gaussian" for its overload with `family: "binomial"`).
+    const implemented = property.optional ? implDefaults?.get(property.name) : undefined;
+    const documented = property.optional && Object.hasOwn(property, "documentedDefaultValue") ? property.documentedDefaultValue : undefined;
     if (implemented !== undefined && documented !== undefined && !Object.is(implemented, documented)) {
       report.warnings.push(`${context}.${property.name}: TSDoc default ${JSON.stringify(documented)} differs from the implementation literal ${JSON.stringify(implemented)} (the implementation's is used)`);
     }
@@ -357,6 +359,14 @@ function buildOptions(shape, context, depth, implDefaults) {
       if (representableDefault(mapped.type, mapped.acceptedValues, value)) {
         node.default = value;
         provenance.default = source;
+      } else if (source === "typescript" && value === null) {
+        // `options.x ?? null` where x cannot be null: null is the implementation's "not given" (ets's lambda: no
+        // transformation, netmeta's referenceGroup: none); the option has no default value
+        report.warnings.push(`${context}.${property.name}: the implementation literal null is its "not given"; no default`);
+      } else if (source === "tsdoc") {
+        // the TSDoc states what omission does, not a value of the option's type (tmerge's tstart, a column name:
+        // "default 0", each subject starts at 0)
+        report.warnings.push(`${context}.${property.name}: TSDoc default ${JSON.stringify(value)} is not a ${mapped.type} value; no default (the description says what omission does)`);
       } else {
         report.warnings.push(`${context}.${property.name}: default ${JSON.stringify(value)} (${source}) is not a valid ${mapped.type} default; left pending`);
         pending.push("default");
@@ -751,6 +761,9 @@ function buildVerification(name) {
 // Merge.
 
 const sourceOf = (node, key) => (Object.hasOwn(node, key) ? (node.provenance?.[key] ?? "human") : undefined);
+/** The pending names buildFresh sets: on a machine object, the fresh list is the whole truth about them. */
+const SCAFFOLD_PENDING = new Set(["default", "description", "constraints", "conditional", "summary", "details", "fields",
+  "conditions", "warnings", "controls"]);
 const STRUCTURAL = new Set(["position", "required", "rest"]);
 /** Fields the scaffold adds to hand-written objects too: traces of the declaration and of the verification material. */
 const TRACE_FIELDS = new Set(["tsType", "tsSignature", "rest", "subpaths", "comparisons", "comparisonExempt", "fuzz"]);
@@ -828,7 +841,10 @@ function mergeNode(old, fresh, context, drift, children = {}) {
   const freshPending = fresh.pending ?? [];
   pending = [
     ...(humanNode ? [] : freshPending.filter(unsettled)),
-    ...pending.filter((key) => !freshPending.includes(key) && !Object.hasOwn(out, key)),
+    // on a machine object the fresh list decides the names the scaffold sets (a default it no longer marks is no
+    // longer pending); other names, and every name on a hand-written object, are kept while the field is absent
+    ...pending.filter((key) => !freshPending.includes(key) && !Object.hasOwn(out, key) &&
+      (humanNode || !SCAFFOLD_PENDING.has(key))),
   ];
   return finish({ ...out, provenance, pending });
 }
