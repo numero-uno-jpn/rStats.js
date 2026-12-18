@@ -218,3 +218,15 @@ scratch run's (1e-6). Differences entries rewritten with `setentry.py <id> <chan
   reason now includes the jumps); degenerate134-models's reasons for sep, quasi, pois1, gamma_const, n_eq_p rewritten
   (they said "rStats.js NaN" where it returned the false roots).
 - Differences: D1500 (design-choice).
+
+## 8. Three findings of experiments/w147/w1/01-batch (2026-12-18)
+
+- c8-batch.mts: (a) metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm "MLN"):
+  rStats.js k 3 (the study with mean 0 left out, dataUsage nonFinite TE and seTE), TE.common 1.0776058027967745,
+  TE.random 1.018160145448533; R k 4 with TE -Inf, 1.0776058 and 1.0181601: equal. D1501 (design-choice).
+  (b) dnbinom(1e100, 1e300, mu 1e100, log): rStats.js -116.04819318290696 = dpois(1e100, 1e100, log) (the fix
+  e1bcb1d8b of this branch's first batch); R +5e-101 (not a log probability). D1502 (r-inaccurate, as asked).
+  (c) qccGroups with every sample label missing: rStats.js "qccGroups: every sample label is missing" (f40b97415); R's
+  qcc.groups "invalid 'type' (list) of argument" (an internal message), not in 01-batch but in
+  experiments/levels146/09-fixes/04-qcc-groups.txt. The database has matched entries for errors in both (D0584,
+  D0591), so D1503 (matched).

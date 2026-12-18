@@ -1,0 +1,1 @@
+- **標本のラベルがすべて欠測の qccGroups** (`qccGroups`、1.47.0): どちらもエラーです。R の `qcc.groups` は内部のメッセージ ("invalid 'type' (list) of argument") で止まり、rStats.js は "every sample label is missing" で止まります (1.47.0 より前は空の結果を返していた)。experiments/levels146/09-fixes/04-qcc-groups.R.

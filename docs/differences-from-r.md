@@ -21,9 +21,9 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (123)
 - [Where R fails and rStats.js returns a value](#r-fails) (398)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (225)
-- [Deliberate differences](#design-choice) (632)
-- [Behaviour matched to R](#matched) (57)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (226)
+- [Deliberate differences](#design-choice) (633)
+- [Behaviour matched to R](#matched) (58)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (31)
 - [Appendix A: notes and references](#appendix-a)
@@ -958,6 +958,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D1135 | 1.35.1 | extraDistr's inverse gamma distribution function for a large alpha | (`pinvgamma`, 1.35.1): for alpha above 1e15 extraDistr works at the rounded beta / x, whose rounding is up to eps √alpha standard deviations: 0.5 for `pinvgamma(1.28e-243, 1.23e244, 15.67, log.p = TRUE)` where the probability is 1, 0.7 % off at `pinvgamma(5.0577820892055301e-26, 1.98e25)` (R 1.7781e-244, mpmath and rStats.js 1.765456058876596e-244); beta ≤ 0 is an error in rStats.js (as D0142). | R: extraDistr |
 | D1137 | 1.35.1 | extraDistr's inverse gamma quantile with alpha below 1e-100 | (`qinvgamma`, 1.35.1): 1.3 % off or more (`qinvgamma(-363.0, 8.5e-116, 5.3e-284, log.p = TRUE)` R 5.733e-286, mpmath and rStats.js 5.6596523345297122e-286), and 2^1022 = 4.49e307 where the quantile is Inf. | R: extraDistr |
 | D1139 | 1.35.1 | extraDistr's Pareto density for a large a | (`dpareto`, 1.35.1): at x = b the density is a / b, but extraDistr gives 1.3997e15 for a = 1e15 (1.3774e15), 1.17e16 for 1e16 and 1 for 1e20 (`dpareto(0.726, a, 0.726)`); rStats.js a / b. | R: extraDistr |
+| D1502 | 1.47.0 | `dnbinom` with a size far beyond x and mu | (`dnbinom`; 1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` is +4.9999999999999995e-101 in R, which is not the logarithm of a probability (it is positive); the negative binomial with size 1e200 times x is the Poisson to O(x^2 / size) = 1e-100, and rStats.js gives dpois's -116.04819318290696 (before 1.47.0 -3.6e34). experiments/w147/w1/01-batch.R. | R: base R |
 
 <a id="r-inaccurate-special-functions"></a>
 
@@ -1811,6 +1812,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1460 | 1.44.3 | A missing or infinite moderator | (`rma`, `rmaGlmm`, 1.44.3; given as values or through the `data` of a formula): an error ("infinite or missing values in 'x'", "NA/NaN/Inf in 'x'"), as a missing estimate, variance or count (D1335). metafor's `rma` and `rma.glmm` leave the study out with "1 study with NAs omitted from model fitting." and stop for an infinite moderator, as rStats.js does. `rmaMv` and `metareg` leave the study out, as metafor's `rma.mv` and meta's `metareg` (an infinite moderator stops them, as in R). Before 1.44.3 the moderator's whole column was dropped as redundant and every study kept. experiments/review1443-meta-fix1.R (1.44.3). | R: meta, metafor |
 | D1473 | 1.44.5 | An option given as null or NaN is an error | (1.44.3 for null, 1.44.5 for NaN; the user's decisions): it is R's NA there, and most of R's functions stop for an NA argument; it silently became the default in about 580 pairs of a function and an option for null and 65 for NaN (found by the contract audit's properties option-null and option-nan). Where R propagates an NA option to the result, rStats.js gives NaN only for a distribution's or random numbers' parameter and the few options listed in src/internal/nullableOptions.ts (NaN defaults such as `approx`'s `yleft`, "estimated" in `rmaMv`, haven's `n_max`, `mad`'s and `meanAD`'s `center`); elsewhere the error ("option 'eps' of naiveBayesPredict is NaN (R's NA); leave it out for its default"). A function's own check of an option keeps its message. Leave the option out for its default. | Numerical methods; R: haven |
 | D1498 | 1.47.0 | meta's notes on a missing value | (`metacont`, `metamean`; 1.47.0): meta's notes count a missing sample size as a non-positive one ("Note, studies with non-positive values for n.e and / or n.c get no weight in meta-analysis.", "Studies with non-positive sample size get no weight in meta-analysis.") and a missing mean with sm "ROM" or "MLN" as a non-positive mean ("Note, studies with negative or zero means get no weight in meta-analysis.", "Studies with negative or zero mean get no weight in meta-analysis."). rStats.js gives no note for a missing value: `dataUsage` records the study as missing in its variable. experiments/w147/w1num2/01-meta-missing.R. | R: meta |
+| D1501 | 1.47.0 | metamean with sm "MLN" and a mean of 0 | (`metamean`; 1.47.0 check): meta counts the study in k (k = 4 of 4) with TE -Inf and weight 0; rStats.js leaves it out (k = 3, `dataUsage` reason nonFinite for TE and seTE). The pooled values are the same: metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm = "MLN") gives TE.common 1.0776058 and TE.random 1.0181601 in both (rStats.js 1.0776058027967745 and 1.018160145448533). experiments/w147/w1/01-batch.R. | R: meta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2092,6 +2094,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D1485 | 1.45.1 | The order of qccGroups' samples | (`qccGroups`, 1.45.1 check): as R's `qcc.groups`, the samples are sorted (numbers numerically, text in code-point order: "S1", "S10", "S2"), not taken in order of appearance, so a chart's run rules see that order. Give numbers or zero-padded labels ("S01", ..., "S10") to keep the time order (experiments/levels/06-order.txt). | R: qcc |
+| D1503 | 1.47.0 | qccGroups with every sample label missing | (`qccGroups`; 1.47.0): an error in both: R's `qcc.groups` stops with an internal message ("invalid 'type' (list) of argument"), rStats.js with "every sample label is missing" (before 1.47.0 it returned an empty result). experiments/levels146/09-fixes/04-qcc-groups.R. | R: qcc |
 
 <a id="matched-hypothesis-tests"></a>
 

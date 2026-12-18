@@ -6440,6 +6440,63 @@
       ]
     },
     {
+      "id": "D1502",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`dnbinom` with a size far beyond x and mu** (`dnbinom`; 1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` is +4.9999999999999995e-101 in R, which is not the logarithm of a probability (it is positive); the negative binomial with size 1e200 times x is the Poisson to O(x^2 / size) = 1e-100, and rStats.js gives dpois's -116.04819318290696 (before 1.47.0 -3.6e34). experiments/w147/w1/01-batch.R.",
+        "ja": "- **size が x と mu よりはるかに大きい `dnbinom`** (`dnbinom`、1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` は R では +4.9999999999999995e-101 で、確率の対数ではありません (正の値)。size が x の 1e200 倍の負の二項分布は O(x^2 / size) = 1e-100 まで Poisson 分布で、rStats.js は dpois の -116.04819318290696 を返します (1.47.0 より前は -3.6e34)。experiments/w147/w1/01-batch.R。"
+      },
+      "functions": [
+        "dnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1/01-batch.txt",
+        "experiments/w147/w1num2/c8-batch.mts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:tail"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:base-r",
+          "topic:tail"
+        ]
+      }
+    },
+    {
       "id": "D0476",
       "kind": "item",
       "section": {

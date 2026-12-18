@@ -1,0 +1,1 @@
+- **qccGroups with every sample label missing** (`qccGroups`; 1.47.0): an error in both: R's `qcc.groups` stops with an internal message ("invalid 'type' (list) of argument"), rStats.js with "every sample label is missing" (before 1.47.0 it returned an empty result). experiments/levels146/09-fixes/04-qcc-groups.R.
