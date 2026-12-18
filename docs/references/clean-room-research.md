@@ -1,6 +1,6 @@
 # Existing clean-room research and source trails
 
-This page indexes research material already present in rStats.js. It is intentionally separate from the imported bibliography: the latter provides reusable bibliographic records, while these files preserve the development-time provenance and mathematical findings.
+This page indexes research material already present in rStats.js. For implementation-cited numerical algorithms (random variate generation, MT19937, and SVD), see [clean-room-algorithms.md](./clean-room-algorithms.md), which maps the exact source files to their cited papers. It is intentionally separate from the imported bibliography: the latter provides reusable bibliographic records, while these files preserve the development-time provenance and mathematical findings.
 
 ## Paper-based derivations recorded in the repository
 
