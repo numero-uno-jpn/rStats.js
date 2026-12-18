@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 530,
-    "needsMethodReview": 303,
+    "linked": 533,
+    "needsMethodReview": 300,
     "notStatisticalMethod": 90
   },
   "entries": [
@@ -5678,9 +5678,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/goodman-kruskal-gamma.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": [],
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "goodman1954",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Goodman–Kruskal gamma as (concordant - discordant) / (concordant + discordant)"
+        },
+        {
+          "id": "agresti_ordinal2010_book",
+          "role": "theoretical-background",
+          "appliesTo": "Asymptotic standard error ASE1 for ordinal association measures"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ],
       "reviewNote": "公開実装ファイル上で関数定義を確認できず。API inventory の由来と export 実体を再照合するまで文献を割り当てない。"
     },
     {
@@ -5952,9 +5965,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/lbl-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "mantel1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Mantel's one-degree-of-freedom linear-by-linear association test with row and column scores"
+        },
+        {
+          "id": "agresti2012",
+          "role": "theoretical-background",
+          "appliesTo": "Ordinal categorical-data association and score-based inference"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.levene-test",
@@ -7944,9 +7970,22 @@
       "area": "hypothesis-tests",
       "spec": "functions/hypothesis-tests/stuart-maxwell-test.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "stuart1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Stuart marginal-homogeneity chi-square test for paired square tables"
+        },
+        {
+          "id": "maxwell1970",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Maxwell's treatment and degrees-of-freedom handling for the Stuart-Maxwell test"
+        }
+      ],
+      "evidence": [
+        "src/htest/tableTests.ts"
+      ]
     },
     {
       "id": "rstats.hypothesis.surv-split",
