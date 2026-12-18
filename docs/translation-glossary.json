@@ -6595,8 +6595,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "A rank-based test for an ordered treatment effect in a randomized block design.",
-      "context": "Blocked design with a prespecified order of treatments.",
+      "definition": "A rank-based test of an ordered treatment trend in an unreplicated complete-block design. Within each block, responses are ranked across treatments; the treatment rank sums are then weighted by the prespecified treatment order. The resulting Page statistic is standardized to a z statistic with a normal reference distribution.",
+      "context": "The `pageTest()` result. Rows are blocks/subjects and columns are treatments in the hypothesized order, supplied by `levels` or determined by sorted labels. The alternative may be increasing, decreasing, or two-sided (the default).",
       "translations": {
         "en": "Page's ordered aligned rank sum test",
         "ja": "Page の順序付き整列順位和検定",
@@ -6607,7 +6607,8 @@
         "ko": "Page의 순서 정렬 순위합 검정",
         "ptBR": "Teste de Page de soma de postos alinhados ordenados"
       },
-      "reviewStatus": "transcribed-not-independently-reviewed"
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "note": "The implementation uses L = Σ j Rⱼ, E₀(L) = n k(k + 1)²/4, Var₀(L) = n k²(k − 1)(k + 1)²/144, and z = (L − E₀(L) − 0.5)/√Var₀(L). This tests an ordered trend, not an arbitrary difference among treatments. Missing responses are ranked after observed values within their block; infinite values are rejected."
     },
     {
       "id": "williamsTrendTest",
