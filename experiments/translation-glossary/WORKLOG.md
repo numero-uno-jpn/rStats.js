@@ -645,7 +645,7 @@ Added three Japanese API glossary rows for bootstrap ROC comparison, specificity
 
 ## Current authoritative restart point (after ROC terminology audit)
 
-- Glossary: **215 concepts** (67 labels + 148 terms) and **32 source variants** attached to 25 concepts.
+- Glossary: **215 concepts** (67 labels + 148 terms) and **32 source variants** attached to 22 concepts.
 - The 241 `FormatLocale.terms` keys have 180 selected keys (148 primary + 32 variants); **61 remain unselected**.
 - Manual source check: 247 phrases across all eight locales; 0 translation/source mismatches, 0 placeholder mismatches, 215 unique IDs, no duplicate source keys, no missing definitions/contexts.
 - ROC fixed-coordinate definitions are now grounded in `src/htest/rocTest.ts` and `src/htest/roc.ts`; Japanese API glossary explains the counterintuitive fixed-coordinate naming.
