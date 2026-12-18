@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 90,
-    "needsMethodReview": 808,
+    "linked": 104,
+    "needsMethodReview": 794,
     "notStatisticalMethod": 25
   },
   "entries": [
@@ -1723,10 +1723,17 @@
           "id": "matsumoto_nishimura1998",
           "role": "algorithm-or-method-source",
           "appliesTo": "MT19937 generator state; this does not claim coverage of every RNGkind/stream option"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/mt.ts"
+        "src/random/mt.ts",
+        "src/random/rng.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -1735,9 +1742,29 @@
       "area": "distributions",
       "spec": "functions/distributions/mvrnorm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "standard-normal draws used to construct multivariate normal vectors"
+        },
+        {
+          "id": "eispack1976_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "eigendecomposition path for dimensions >= 3; 2x2 path is separately sourced to LAPACK"
+        },
+        {
+          "id": "lapack3120_source",
+          "role": "software-lineage",
+          "appliesTo": "2x2 symmetric eigensolver via LAPACK dlaev2"
+        }
+      ],
+      "evidence": [
+        "src/random/mvrnorm.ts",
+        "src/random/as241.ts",
+        "src/linalg/eigen.ts"
+      ]
     },
     {
       "id": "rstats.distribution.next-rng-stream",
@@ -1985,9 +2012,30 @@
       "area": "distributions",
       "spec": "functions/distributions/r2dtable.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        },
+        {
+          "id": "patefield1981",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "fixed row and column margins; Algorithm AS 159"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts",
+        "src/random/r2dtable.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rarcsine",
@@ -2011,10 +2059,23 @@
           "id": "cheng1978",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cheng algorithms BB / BC"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/beta.ts"
+        "src/random/beta.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2029,10 +2090,23 @@
           "id": "kachitvichyanukul_schmeiser1988",
           "role": "algorithm-or-method-source",
           "appliesTo": "BTPE / BINV binomial generation"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/binomial.ts"
+        "src/random/binomial.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2041,9 +2115,24 @@
       "area": "distributions",
       "spec": "functions/distributions/rcauchy.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rchisq",
@@ -2062,10 +2151,23 @@
           "id": "dieter_ahrens1974",
           "role": "algorithm-or-method-source",
           "appliesTo": "gamma algorithms GD (shape>=1) and GS (shape<1); chi-square/t/F variates are composed from gamma draws"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/gamma.ts"
+        "src/random/gamma.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2074,9 +2176,24 @@
       "area": "distributions",
       "spec": "functions/distributions/rexp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rf",
@@ -2095,10 +2212,23 @@
           "id": "dieter_ahrens1974",
           "role": "algorithm-or-method-source",
           "appliesTo": "gamma algorithms GD (shape>=1) and GS (shape<1); chi-square/t/F variates are composed from gamma draws"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/gamma.ts"
+        "src/random/gamma.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2118,10 +2248,23 @@
           "id": "dieter_ahrens1974",
           "role": "algorithm-or-method-source",
           "appliesTo": "gamma algorithms GD (shape>=1) and GS (shape<1); chi-square/t/F variates are composed from gamma draws"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/gamma.ts"
+        "src/random/gamma.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2136,10 +2279,23 @@
           "id": "ahrens_dieter1982_poisson",
           "role": "algorithm-or-method-source",
           "appliesTo": "Poisson algorithm PD; geometric and negative-binomial variates use gamma-Poisson mixtures"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/poisson.ts"
+        "src/random/poisson.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2154,10 +2310,23 @@
           "id": "kachitvichyanukul_schmeiser1985",
           "role": "algorithm-or-method-source",
           "appliesTo": "HIN / H2PE hypergeometric generation"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/hyper.ts"
+        "src/random/hyper.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2196,9 +2365,24 @@
       "area": "distributions",
       "spec": "functions/distributions/rlnorm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rlogis",
@@ -2206,9 +2390,24 @@
       "area": "distributions",
       "spec": "functions/distributions/rlogis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rmultinom",
@@ -2222,10 +2421,23 @@
           "id": "kachitvichyanukul_schmeiser1988",
           "role": "algorithm-or-method-source",
           "appliesTo": "BTPE / BINV binomial generation"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/binomial.ts"
+        "src/random/binomial.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2234,9 +2446,24 @@
       "area": "distributions",
       "spec": "functions/distributions/rn-gkind.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rnbinom",
@@ -2250,10 +2477,23 @@
           "id": "ahrens_dieter1982_poisson",
           "role": "algorithm-or-method-source",
           "appliesTo": "Poisson algorithm PD; geometric and negative-binomial variates use gamma-Poisson mixtures"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/poisson.ts"
+        "src/random/poisson.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2262,9 +2502,31 @@
       "area": "distributions",
       "spec": "functions/distributions/rnorm.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "inverse-transform normal variates via PPND16 / Algorithm AS 241"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts",
+        "src/random/continuous.ts",
+        "src/random/as241.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rpareto",
@@ -2288,10 +2550,23 @@
           "id": "ahrens_dieter1982_poisson",
           "role": "algorithm-or-method-source",
           "appliesTo": "Poisson algorithm PD; geometric and negative-binomial variates use gamma-Poisson mixtures"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/poisson.ts"
+        "src/random/poisson.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2331,10 +2606,23 @@
           "id": "dieter_ahrens1974",
           "role": "algorithm-or-method-source",
           "appliesTo": "gamma algorithms GD (shape>=1) and GS (shape<1); chi-square/t/F variates are composed from gamma draws"
+        },
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
         }
       ],
       "evidence": [
-        "src/random/gamma.ts"
+        "src/random/gamma.ts",
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
       ]
     },
     {
@@ -2353,9 +2641,24 @@
       "area": "distributions",
       "spec": "functions/distributions/runif.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rweibull",
@@ -2363,9 +2666,24 @@
       "area": "distributions",
       "spec": "functions/distributions/rweibull.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.rwilcox",
@@ -2383,9 +2701,24 @@
       "area": "distributions",
       "spec": "functions/distributions/sample-int.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.sample",
@@ -2393,9 +2726,30 @@
       "area": "distributions",
       "spec": "functions/distributions/sample.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        },
+        {
+          "id": "walker1977",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "weighted sampling with replacement when the large-weight candidate path selects Walker alias tables"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts",
+        "src/random/sample.ts"
+      ]
     },
     {
       "id": "rstats.distribution.set-random-seed",
@@ -2403,9 +2757,24 @@
       "area": "distributions",
       "spec": "functions/distributions/set-random-seed.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.set-seed",
@@ -2413,9 +2782,24 @@
       "area": "distributions",
       "spec": "functions/distributions/set-seed.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "matsumoto_nishimura1998",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"Mersenne-Twister\" (MT19937 uniform generator dependency)"
+        },
+        {
+          "id": "lecuyer1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "when RNG kind is \"L'Ecuyer-CMRG\" (MRG32k3a uniform generator dependency)"
+        }
+      ],
+      "evidence": [
+        "src/random/rng.ts",
+        "src/random/mt.ts",
+        "src/random/lecuyer.ts"
+      ]
     },
     {
       "id": "rstats.distribution.set-warning-handler",
