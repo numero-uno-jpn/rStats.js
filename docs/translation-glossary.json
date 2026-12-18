@@ -41,7 +41,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "p-value reported by a statistical test",
+      "definition": "The probability, calculated under the null model, of obtaining a test statistic at least as extreme as the observed statistic, where extremeness is defined by the test procedure and alternative hypothesis.",
       "translations": {
         "en": "p-value",
         "ja": "p 値",
@@ -54,7 +54,7 @@
       },
       "note": "The locale uses the spacing and punctuation conventions of each language.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in hypothesis-test results as the probability, under the null model, of a result at least as extreme as the observed one.",
+      "context": "Displayed in hypothesis-test results as evidence against the null model; it is not the probability that the null hypothesis is true.",
       "sourceVariants": []
     },
     {
@@ -329,7 +329,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Degrees of freedom",
+      "definition": "Degrees of freedom: a procedure-specific quantity that reflects the information remaining after constraints or parameter estimation and determines the relevant reference distribution.",
       "translations": {
         "en": "df",
         "ja": "自由度",
@@ -342,7 +342,7 @@
       },
       "note": "The English display label is abbreviated as 'df'.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in test and model summaries for the degrees of freedom associated with a statistic or reference distribution."
+      "context": "Displayed in test and model summaries. A result may report one degree of freedom or separate numerator, denominator, and residual degrees of freedom."
     },
     {
       "id": "nobs",
@@ -489,7 +489,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Arithmetic mean",
+      "definition": "The arithmetic average: the sum of the values divided by the number of values.",
       "translations": {
         "en": "mean",
         "ja": "平均",
@@ -501,7 +501,7 @@
         "ptBR": "média"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed for sample/group summaries and mean-based comparisons; refers to the arithmetic mean unless the result defines otherwise.",
+      "context": "Displayed for sample/group summaries and mean-based comparisons; unless otherwise stated, this is the arithmetic mean.",
       "sourceVariants": [
         {
           "source": {
@@ -1032,7 +1032,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "F test statistic",
+      "definition": "An observed test statistic compared with an F reference distribution under the null hypothesis. In standard ANOVA and regression tests it is a ratio of mean squares, with numerator and denominator degrees of freedom.",
       "translations": {
         "en": "F statistic",
         "ja": "F 統計量",
@@ -1044,7 +1044,7 @@
         "ptBR": "estatística F"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in ANOVA and regression tests as an F-distributed test statistic."
+      "context": "Displayed in ANOVA and regression tests; the exact numerator and denominator quantities depend on the test."
     },
     {
       "id": "deviance",
@@ -1064,7 +1064,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Likelihood-based measure of model lack of fit",
+      "definition": "A model-specific likelihood-based measure of lack of fit. In likelihood-based generalized linear models it is twice the log-likelihood difference between the saturated model and the fitted model; quasi-likelihood families use the corresponding quasi-deviance.",
       "translations": {
         "en": "deviance",
         "ja": "逸脱度",
@@ -1077,7 +1077,7 @@
       },
       "note": "Japanese uses '逸脱度'; the Chinese locale currently uses '偏差'.",
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in generalized linear and likelihood-based model summaries as a measure derived from the log likelihood and model fit."
+      "context": "Displayed in generalized linear and likelihood-based model summaries. Comparisons require compatible model/data definitions."
     },
     {
       "id": "family",
@@ -1289,7 +1289,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Correlation between variables",
+      "definition": "A dimensionless measure of association between two variables. Depending on the coefficient, it describes linear association (Pearson) or rank/monotonic association (for example, Spearman or Kendall).",
       "translations": {
         "en": "correlation",
         "ja": "相関",
@@ -1301,7 +1301,7 @@
         "ptBR": "correlação"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in association analyses as a standardized measure of direction and strength of relationship between variables; the specific coefficient may vary.",
+      "context": "Displayed in association analyses. The specific coefficient determines the type of association measured and its assumptions.",
       "sourceVariants": [
         {
           "source": {
@@ -1352,7 +1352,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Covariance between variables",
+      "definition": "The expected product of two variables' deviations from their means; sample covariance estimates this joint variation. Its units are the product of the variables' units.",
       "translations": {
         "en": "covariance",
         "ja": "共分散",
@@ -1364,7 +1364,7 @@
         "ptBR": "covariância"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in association/model results as a measure of joint variation between two variables or model quantities."
+      "context": "Displayed in association and model results as a measure of joint variation; its sign indicates whether the variables tend to vary in the same or opposite directions."
     },
     {
       "id": "observed",
@@ -1547,7 +1547,7 @@
         },
         "kind": "English display label is explicitly defined in FormatLocale.labels."
       },
-      "definition": "Sum of squared residuals",
+      "definition": "The residual sum of squares: the sum of squared differences between observed and fitted responses, with weighting applied when specified by the fitted model.",
       "translations": {
         "en": "residual sum of squares",
         "ja": "残差平方和",
@@ -1559,7 +1559,7 @@
         "ptBR": "soma dos quadrados dos resíduos"
       },
       "reviewStatus": "transcribed-not-independently-reviewed",
-      "context": "Displayed in regression/model-fit summaries as the sum of squared residuals."
+      "context": "Displayed in regression/model-fit summaries as a measure of unexplained squared variation."
     },
     {
       "id": "effects",
@@ -2657,8 +2657,8 @@
         },
         "kind": "English source phrase is the map key; English locale uses identity fallback."
       },
-      "definition": "The count of observed events.",
-      "context": "Event, survival, and count-data results.",
+      "definition": "The count of events observed during a defined observation period or exposure window.",
+      "context": "Event, survival, and count-data results. An event count is distinct from an event rate, which divides the count by an exposure amount.",
       "translations": {
         "en": "number of events",
         "ja": "イベント数",
