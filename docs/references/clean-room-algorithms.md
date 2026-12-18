@@ -12,11 +12,18 @@ The following references were identified directly in rStats.js source comments a
 | Hypergeometric random variates HIN / H2PE | Kachitvichyanukul & Schmeiser (1985), `kachitvichyanukul_schmeiser1985` | [src/random/hyper.ts](../../src/random/hyper.ts) |
 | MT19937 pseudorandom number generator | Matsumoto & Nishimura (1998), `matsumoto_nishimura1998` | [src/random/mt.ts](../../src/random/mt.ts) |
 | Singular value decomposition (Golub–Reinsch) | Golub & Reinsch (1970), `golub_reinsch1970` | [src/linalg/svd.ts](../../src/linalg/svd.ts) |
+| Accurate binomial probability mass (saddle-point expansion) | Loader (2000), `loader2000` | [src/special/loader.ts](../../src/special/loader.ts), [src/distributions/binomial.ts](../../src/distributions/binomial.ts) |
+| Holm step-down FWER adjustment | Holm (1979), `holm1979` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
+| Hochberg step-up FWER adjustment | Hochberg (1988), `hochberg1988` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
+| Hommel stagewise FWER adjustment | Hommel (1988), `hommel1988` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
+| Benjamini–Hochberg FDR adjustment | Benjamini & Hochberg (1995), `benjamini_hochberg1995` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
+| Benjamini–Yekutieli FDR adjustment under dependency | Benjamini & Yekutieli (2001), `benjamini_yekutieli2001` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
+| Adjusted p-value interpretation | Wright (1992), `wright1992` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
 
 ## Additional algorithm citations already visible in source comments
 
-The source also cites Loader (2000) for accurate binomial probability evaluation used by the distribution routines, and cites papers by Holm (1979), Hochberg (1988), Benjamini & Hochberg (1995), Benjamini & Yekutieli (2001), and Wright (1992) for adjusted p-values. These are identified in [src/distributions/gamma.ts](../../src/distributions/gamma.ts), [src/distributions/binomial.ts](../../src/distributions/binomial.ts), and [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts). Their full bibliographic records should be verified and added in a follow-up before this list is treated as exhaustive.
+These source-comment citations now have records in `references.yaml`. Hommel (1988) was also added because the public `pAdjust` API exposes the `hommel` method even though the brief source comment does not list it by name.
 
 ## Scope note
 
-This is a curated extraction of explicit citations in the inspected source files, not a complete survey of all numerical algorithms in the package. Other methods rely on textbook results, R documentation, standard statistical theory, or dedicated oracle behavior specifications. Those need a systematic inventory before claiming complete per-method coverage.
+This is a curated extraction of explicit citations found in the inspected source files, not a complete survey of all numerical algorithms in the package. Other methods rely on textbook results, R documentation, standard statistical theory, or dedicated oracle behavior specifications. Those need a systematic inventory before claiming complete per-method coverage.
