@@ -9435,6 +9435,39 @@
         "ptBR": "análise de variância"
       },
       "reviewStatus": "transcribed-not-independently-reviewed"
+    },
+    {
+      "id": "pseudoRSquared",
+      "concept": "beta-regression pseudo R-squared",
+      "source": {
+        "path": "src/format/locale.ts",
+        "key": "pseudoRSquared",
+        "displayText": "pseudo R-squared",
+        "translationPaths": {
+          "ja": "src/format/ja.ts",
+          "fr": "src/format/fr.ts",
+          "de": "src/format/de.ts",
+          "es": "src/format/es.ts",
+          "zhHans": "src/format/zh.ts",
+          "ko": "src/format/ko.ts",
+          "ptBR": "src/format/pt.ts"
+        },
+        "kind": "English display label is explicitly defined in FormatLocale.labels."
+      },
+      "definition": "For beta regression, the squared weighted correlation between the mean-model linear predictor η and the response transformed by the selected mean link g(y). This is a model-specific pseudo-R-squared measure; it is not a proportion of variance explained and is not interchangeable with likelihood-based measures such as McFadden's R-squared.",
+      "translations": {
+        "en": "pseudo R-squared",
+        "ja": "疑似決定係数",
+        "fr": "pseudo R²",
+        "de": "Pseudo-R²",
+        "es": "pseudo R²",
+        "zhHans": "伪 R²",
+        "ko": "의사 R²",
+        "ptBR": "pseudo R²"
+      },
+      "note": "The `betareg` implementation computes Corr_w²(η, g(y)), where g is the selected mean link and the correlation uses the observation weights. Do not assume that every statistic called pseudo R-squared uses this formula.",
+      "reviewStatus": "transcribed-not-independently-reviewed",
+      "context": "The `pseudoRSquared` field of `BetaregResult` and `BetaregSummaryResult`. In `src/models/betareg.ts`, g(y) is computed with the selected mean link and the reported value is the squared weighted correlation of that transformed response with the mean-model linear predictor."
     }
   ],
   "languagePolicy": {
