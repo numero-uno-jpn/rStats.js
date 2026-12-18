@@ -116,3 +116,8 @@
     wilcox の m = n ≥ 510 (R 4.6.2 も 343 秒の後 NaN)、**glmConfint の根として受け入れている 36 件が実は根でない** (fuzz135-models・degenerate134 の
     分離や平らな profile)。
   - エージェントの全体の試験 (Node 24): 2 件の失敗は D1495 の未レビュー (直した) と、警告の台帳の行番号のずれ (私の glmnet の直しで 1156 → 1160、直した)。
+- ChatGPT の 1 回目の検査: ① check-12 (650d603d) tsc 0・試験 17/183 失敗 (fr の "models.warning.prefixed" の placeholder の違いで format の試験が読み込みで全部落ちる)。
+  ② check-1 (4f322840) 試験 0/763 失敗・api-ja 未訳 26・stale 2。③ check-1 (b81a5708) 試験 4/928 失敗 = 訳の変更 (ロジット・古典的) と「真の rho は」に
+  伴う snapshot と手引きの出力 → 私が更新して push (24107e42、39 件通過)。rstats-ui の ③ check-1 (9f9004a) は型 0・試験 0/193 失敗。
+- ③ の W6-8 (prop.mjs の往復): `test` を省くのと既定値 "p" は同じ呼び出しなので、直さない (閉じる)。
+- zh の括弧とコロンは半角にそろえる (rStats.js の format の zh は半角 154・全角 10、rstats-ui は ③ が実行時に半角へ)。① に警告の zh、③ に format の zh を頼む。
