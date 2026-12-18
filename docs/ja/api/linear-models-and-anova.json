@@ -32,7 +32,7 @@
   "Anova#@param options": {
     "hash": "358db0998ad8",
     "en": "See {@link AnovaOptions}.",
-    "ja": ""
+    "ja": "{@link AnovaOptions} を参照してください。"
   },
   "Anova#summary": {
     "hash": "91fdabfc517c",
@@ -1332,7 +1332,7 @@
   "aov(1)#@param options": {
     "hash": "aa26b8e03269",
     "en": "See {@link LmFormulaOptions}.",
-    "ja": ""
+    "ja": "{@link LmFormulaOptions} を参照してください。"
   },
   "aov(1)#summary": {
     "hash": "ca95c3c14030",
@@ -1352,7 +1352,7 @@
   "aovEz#@param options": {
     "hash": "58e7c4b220b7",
     "en": "See {@link AovEzOptions}.",
-    "ja": ""
+    "ja": "{@link AovEzOptions} を参照してください。"
   },
   "aovEz#summary": {
     "hash": "936db8f0ce69",
@@ -1377,14 +1377,12 @@
   "aovSummary(1)#summary": {
     "hash": "e004b093e671",
     "en": "The ANOVA table for a formula-based fit without error strata.",
-    "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。",
-    "stale": true
+    "ja": "誤差層を含まない、数式形式の当てはめに対する分散分析表です。"
   },
   "aovSummary(2)#summary": {
     "hash": "3a59471bf32d",
     "en": "Summarize either a formula-based ANOVA fit or a fit with error strata.",
-    "ja": "{@link aov} で当てはめた分散分析の表です。R の `summary()` と同等です。\n`Error()` を含まない当てはめでは、R の `summary(aov(formula, data))` と同じく、{@link anova} の逐次の表の行です。\nただし、残差の自由度がないときは `Residuals` の行がなく、`F value` と\n`Pr(>F)` の列もありません。`Error()` の項を含む当てはめでは、層ごとの表です (`{ strata: [{ stratum: \"Error: id\",\ncolNames, rowNames, table }, ...] }`)。切片の層は除きます。R 4.6 では、当てはめ (または層) の残差の分散が、その当てはめ値の平均平方の 1e-30\n倍未満のとき、`warnings` に \"essentially perfect\nfit for ‘1’: summary may be unreliable\" が入ります。",
-    "stale": true
+    "ja": "数式形式の分散分析の当てはめ、または誤差層を含む当てはめを要約します。"
   },
   "coefci#@example": {
     "hash": "f2167be5edf2",
@@ -1399,7 +1397,7 @@
   "coefci#@param options": {
     "hash": "d4b4af9a00aa",
     "en": "See {@link CoefciOptions}.",
-    "ja": ""
+    "ja": "{@link CoefciOptions} を参照してください。"
   },
   "coefci#summary": {
     "hash": "300ecc805fbe",
@@ -1419,7 +1417,7 @@
   "coeftest#@param options": {
     "hash": "68e2493da236",
     "en": "See {@link CoeftestOptions}.",
-    "ja": ""
+    "ja": "{@link CoeftestOptions} を参照してください。"
   },
   "coeftest#summary": {
     "hash": "71307bc244be",
@@ -1704,7 +1702,7 @@
   "mauchlyTest#@param options": {
     "hash": "8caa366f1bc6",
     "en": "See {@link MauchlyTestOptions}.",
-    "ja": ""
+    "ja": "{@link MauchlyTestOptions} を参照してください。"
   },
   "mauchlyTest#@param y": {
     "hash": "50f3b6f77fdd",
@@ -1949,7 +1947,7 @@
   "vcovCL#@param options": {
     "hash": "36fcd9c16488",
     "en": "See {@link VcovCLOptions}.",
-    "ja": ""
+    "ja": "{@link VcovCLOptions} を参照してください。"
   },
   "vcovCL#summary": {
     "hash": "84faf3896384",
@@ -1969,7 +1967,7 @@
   "vcovHC#@param options": {
     "hash": "e6ea5b81f39a",
     "en": "See {@link VcovHCOptions}.",
-    "ja": ""
+    "ja": "{@link VcovHCOptions} を参照してください。"
   },
   "vcovHC#summary": {
     "hash": "c9177e348f8a",
