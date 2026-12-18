@@ -5,7 +5,7 @@
 - Union of keys: **724**.
 - All seven non-English dictionaries have the same **715** keys.
 - The English dictionary has 9 keys not present in the non-English dictionaries; the non-English dictionaries have 26 additional keys not present in the English dictionary.
-- The current glossary contains 80 selected label concepts: 61 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
+- The current glossary contains 82 selected label concepts: 63 explicit English label values and 19 translation-only identity-fallback keys. This is a selected concept subset, not a complete key inventory.
 
 ## English-only keys (present in `locale.ts`, absent from all seven translated maps)
 
@@ -133,3 +133,8 @@ Added source-grounded concepts for six high-value result labels:
 - `vi`: within-study sampling variances of the `yi` estimates.
 
 The exact producers and interpretation limits are recorded in `SEMANTIC-DEFINITION-AUDIT.md`. The locale values for all six labels were transcribed from their exact source keys in the seven non-English dictionaries.
+
+
+## Higgins–Thompson H and H²
+
+Added separate concepts for the `H` field of `metagen()` and the `H2` field of `rma()`. Although related, their producers and conventions differ: `metagen()` reports H = max(1, sqrt(Q / (k − 1))), while `rma()` reports H² using QE/df for equal-effects fits or (tau² + ṽ)/ṽ for random-effects fits. Do not merge these fields merely because one is the square of the other in a simplified common setting.
