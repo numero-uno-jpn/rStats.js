@@ -1852,3 +1852,7 @@ Recorded the hat-matrix leverage interpretation, weighted residual conventions, 
 
 No new concepts were added because the selected source-label inventory does not support separate primary glossary entries for these diagnostic measures. No locale dictionaries, runtime code, API translation files, generated files, or tests were changed.
 
+### Generalized linear-model analysis of deviance
+
+Reviewed `src/models/glmAnova.ts` in detail. Documented the sequential one-fit table (formula terms added in order, factor/interaction columns grouped) versus multi-fit model comparison; same-response, same-prior-weight, same-family/link/variance requirements; nested-pair-only likelihood tests; the separate negative-binomial comparison path when theta is estimated; and the distinct Chisq/LRT, F, Rao score, and Cp columns. Corrected the `fStatistic` glossary definition so an F reference distribution is not conflated with a classical mean-square ratio: GLM F tests use a dispersion-scaled deviance difference per numerator df. No locale strings or runtime files were changed.
+
