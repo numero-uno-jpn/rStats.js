@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 647,
-    "withDOI": 501,
-    "withPMID": 114,
+    "records": 648,
+    "withDOI": 502,
+    "withPMID": 115,
     "withISBN": 78,
-    "withJapaneseNotes": 647,
-    "linkedToApi": 554
+    "withJapaneseNotes": 648,
+    "linkedToApi": 555
   },
   "records": [
     {
@@ -8669,6 +8669,58 @@
       ],
       "sourceFiles": [
         "src/models/glmnet.ts"
+      ]
+    },
+    {
+      "id": "friedrich_adhikari_beyene2008",
+      "citationKey": "friedrich_adhikari_beyene2008",
+      "type": "article",
+      "title": "The ratio of means method as an alternative to mean differences for analyzing continuous outcome variables in meta-analysis: A simulation study",
+      "authors": [
+        "Friedrich JO",
+        "Adhikari NKJ",
+        "Beyene J"
+      ],
+      "year": 2008,
+      "publication": {
+        "journal": "BMC Medical Research Methodology",
+        "volume": 8,
+        "pages": "32"
+      },
+      "identifiers": {
+        "DOI": "10.1186/1471-2288-8-32",
+        "PMID": "18492289"
+      },
+      "canonicalDOI": "https://doi.org/10.1186/1471-2288-8-32",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/18492289/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1186/1471-2288-8-32"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18492289/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2430201/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://link.springer.com/article/10.1186/1471-2288-8-32"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>連続アウトカムのメタ解析で、平均差・標準化平均差に代わる ratio of means (RoM) を提案し、各研究の平均値比を対数変換して delta method で分散を求める方法をシミュレーション評価した論文。src/meta/metaother.ts の metacont(sm=\"ROM\") の log(m1/m2) と、各群の相対標準誤差を二乗和する分散式に直接対応する。RoM は平均値が正である尺度に適用する点も併記する。</p>",
+      "apiFunctions": [
+        "metacont"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
       ]
     },
     {
