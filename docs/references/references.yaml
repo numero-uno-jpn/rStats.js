@@ -4619,7 +4619,7 @@ references:
 
   survival_survreg_manual2026:
     type: webpage
-    authors: [Therneau TM, Lumley T]
+    authors: [Therneau TM, Lumley T, Atkinson E, Crowson C]
     year: 2026
     title: "survival 3.8-13 Reference Manual: survreg and survreg.distributions"
     publisher: "CRAN"
