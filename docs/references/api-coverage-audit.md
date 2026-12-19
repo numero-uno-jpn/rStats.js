@@ -240,3 +240,8 @@ The `rma` method list includes additional estimators not exposed by `MetaCommonO
 ### rma HE/HSk and manual scope refinement
 
 The `rma` method map now distinguishes HE (Hedges, 1983) from the general Hedges & Olkin background, and HS from HSk: the small-sample-size corrected HSk variant is linked to Brannick et al. (2019), not to the Hunter–Schmidt book alone. The Veroniki et al. (2016) article is marked as a broad review, not an estimator's original source. Harville (1977) is linked to the iterative ML/REML/EB variance-component computation. The metafor 5.2-1 manual record now documents `rma.uni`, `rma.mv`, and `rma.glmm` separately.
+
+
+### Multivariate rmaMv scope correction
+
+The `rmaMv` source exposes only ML and REML for variance-component estimation; it does not implement the univariate DL, PM, SJ, GENQ or GENQM tau² estimators. Those citations have been removed. Its remaining references are limited to ML/REML variance components, QE/I² heterogeneity summaries, and t/F small-sample inference. The map's evidence files now match `rmaMv.ts`, `rmaMvProfile.ts`, and the shared model-design utilities.
