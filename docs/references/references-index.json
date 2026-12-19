@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 660,
-    "withDOI": 513,
+    "records": 661,
+    "withDOI": 514,
     "withPMID": 117,
-    "withISBN": 81,
-    "withJapaneseNotes": 660,
-    "linkedToApi": 567
+    "withISBN": 82,
+    "withJapaneseNotes": 661,
+    "linkedToApi": 568
   },
   "records": [
     {
@@ -1647,7 +1647,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>R の lme4 パッケージの設計・実装を詳述した論文であり、\n線形混合効果モデル (LMM) および一般化線形混合効果モデル (GLMM)\nを R で実装する際の標準的な引用文献。</p>\n<p>lme4 は繰り返し測定・クラスター化データ・階層データに対する\n混合モデルの推定に広く使われており、現在最も引用される\n統計 R パッケージのひとつ。</p>\n<p>制限付き最大尤度法 (REML) による推定、\nランダム効果の共分散構造の柔軟な指定、\n大規模データへのスパース行列演算による効率化など\n実装上の重要な技術的決定を説明している。</p>",
+      "noteJa": "<p>lme4 の LMM/GLMM 実装を説明する論文。lmer/glmer の尤度・共分散パラメータ化、ML/REML、ランダム効果構造に加え、glmer の nAGQ=0 (penalized IRLS による固定効果の近似)、nAGQ=1 (Laplace)、nAGQ>1 (適応的 Gauss–Hermite 求積) の実装上の区別、profile/Wald/bootstrap の混合モデル区間推定 API の実装背景に対応する。</p>",
       "apiFunctions": [
         "ICC",
         "bootMerGlmer",
@@ -1672,7 +1672,17 @@
         "src/htest/iccPsych.ts",
         "src/models/glmer.ts",
         "src/models/glmerAnova.ts",
-        "src/models/lmer.ts"
+        "src/models/glmerDeviance.ts",
+        "src/models/glmerFamily.ts",
+        "src/models/glmerGradient.ts",
+        "src/models/glmerStructure.ts",
+        "src/models/lmer.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
@@ -3263,19 +3273,17 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>一般化線形混合モデルにおけるランダム効果の近似推論を定式化し、penalized quasi-likelihood (PQL) を導く。src/models/bradleyterry.ts の Bradley–Terry モデルでランダム効果を指定した場合の PQL 推定の方法論的出典。</p>",
+      "noteJa": "<p>一般化線形混合モデルにおける penalized quasi-likelihood (PQL) による近似推論を定式化した論文。src/models/bradleyterry.ts の Bradley–Terry モデルでランダム効果を指定した場合の PQL 推定の方法論的出典。rStats.js の glmer は PQL を実装せず、nAGQ=0 は penalized IRLS による固定効果の近似であるため、glmer の出典には用いない。</p>",
       "apiFunctions": [
         "btAbilities",
-        "btm",
-        "glmer"
+        "btm"
       ],
       "apiAreas": [
         "mixed",
         "regression"
       ],
       "sourceFiles": [
-        "src/models/bradleyterry.ts",
-        "src/models/glmer.ts"
+        "src/models/bradleyterry.ts"
       ]
     },
     {
@@ -6040,6 +6048,52 @@
       ],
       "sourceFiles": [
         "src/timeseries/forecastSimple.ts"
+      ]
+    },
+    {
+      "id": "davison_hinkley1997_bootstrap_book",
+      "citationKey": "davison_hinkley1997_bootstrap_book",
+      "type": "book",
+      "title": "Bootstrap Methods and Their Application",
+      "authors": [
+        "Davison AC",
+        "Hinkley DV"
+      ],
+      "year": 1997,
+      "publication": {
+        "publisher": "Cambridge University Press"
+      },
+      "identifiers": {
+        "DOI": "10.1017/CBO9780511802843",
+        "ISBN": "9780521574716"
+      },
+      "canonicalDOI": "https://doi.org/10.1017/CBO9780511802843",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1017/CBO9780511802843"
+        },
+        {
+          "label": "Cambridge University Press",
+          "url": "https://www.cambridge.org/core/books/bootstrap-methods-and-their-application/ED2FD043579F27952363566DC09CBD6A"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>パラメトリック・セミパラメトリック・ノンパラメトリックなブートストラップの理論と応用を扱う標準的教科書。混合モデルの confint(method=\"boot\") と bootMerLmer/bootMerGlmer が、当てはめたモデルから応答をシミュレートして再推定するパラメトリック・ブートストラップ、および percentile/basic/normal 区間を構成する際の一般的理論背景。lme4 の具体的な実装選択は Bates et al. (2015) と区別する。</p>",
+      "apiFunctions": [
+        "bootMerGlmer",
+        "bootMerLmer",
+        "confintGlmer",
+        "confintLmer"
+      ],
+      "apiAreas": [
+        "models"
+      ],
+      "sourceFiles": [
+        "src/models/glmer.ts",
+        "src/models/lmer.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts"
       ]
     },
     {
@@ -11045,7 +11099,11 @@
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
         "src/models/lmer.ts",
-        "src/models/metaAnalysis.ts"
+        "src/models/metaAnalysis.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
@@ -19501,7 +19559,11 @@
         "mixed"
       ],
       "sourceFiles": [
-        "src/models/lmer.ts"
+        "src/models/lmer.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
@@ -20047,7 +20109,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>非線形混合効果モデルの尤度近似、Laplace 近似および適応的 Gauss–Hermite 求積を扱う論文。src/models/clmm.ts の積分近似オプションの理論的根拠。</p>",
+      "noteJa": "<p>非線形混合効果モデルの尤度近似、Laplace 近似および適応的 Gauss–Hermite 求積を扱う論文。src/models/clmm.ts の積分近似オプションと glmer の nAGQ>1 に対する数値近似の背景資料。glmer の nAGQ=0/1/>1 の具体的な実装仕様は Bates et al. (2015) に対応する。</p>",
       "apiFunctions": [
         "bootMerGlmer",
         "clmm",
@@ -20066,7 +20128,17 @@
       ],
       "sourceFiles": [
         "src/models/clmm.ts",
-        "src/models/glmer.ts"
+        "src/models/glmer.ts",
+        "src/models/glmerDeviance.ts",
+        "src/models/glmerFamily.ts",
+        "src/models/glmerGradient.ts",
+        "src/models/glmerStructure.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
@@ -25273,6 +25345,8 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>他のパラメータを再最適化しながら尤度比に基づく区間端点を求めるプロファイル尤度法と、その端点を効率よく計算する modified Newton–Raphson アルゴリズムを示す。src/models/glmConfint.ts のプロファイル尤度区間の数値的な端点探索の方法論的根拠。GLM の符号付き尤度比統計量の定義自体は McCullagh & Nelder (1989) に対応する。</p>",
       "apiFunctions": [
+        "confintGlmer",
+        "confintLmer",
         "glmConfint",
         "mleConfint",
         "mleProfile"
@@ -25283,6 +25357,10 @@
       ],
       "sourceFiles": [
         "src/models/glmConfint.ts",
+        "src/models/glmer.ts",
+        "src/models/lmer.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts",
         "src/models/mle.ts"
       ]
     },
