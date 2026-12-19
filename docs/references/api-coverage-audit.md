@@ -235,3 +235,8 @@ DL, Paule–Mandel and Sidik–Jonkman references are now linked to all 13 publi
 ### rma-specific tau estimators
 
 The `rma` method list includes additional estimators not exposed by `MetaCommonOptions`: HSk and PMM, plus generalized-Q GENQ/GENQM. The crosswalk now maps HS/HSk to Hunter & Schmidt (2015), ML/REML to Viechtbauer (2005), HE to Hedges & Olkin (1985), EB to Morris (1983), and PMM/GENQM to Viechtbauer's 2021 conference presentation. The latter is marked as a conference presentation, not a peer-reviewed article. `rmaMv` is kept separate because its exposed variance-component estimator is ML/REML only.
+
+
+### rma HE/HSk and manual scope refinement
+
+The `rma` method map now distinguishes HE (Hedges, 1983) from the general Hedges & Olkin background, and HS from HSk: the small-sample-size corrected HSk variant is linked to Brannick et al. (2019), not to the Hunter–Schmidt book alone. The Veroniki et al. (2016) article is marked as a broad review, not an estimator's original source. Harville (1977) is linked to the iterative ML/REML/EB variance-component computation. The metafor 5.2-1 manual record now documents `rma.uni`, `rma.mv`, and `rma.glmm` separately.
