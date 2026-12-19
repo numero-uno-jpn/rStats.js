@@ -8979,6 +8979,11 @@
           "id": "ruecker2012",
           "role": "algorithm-or-method-source",
           "appliesTo": "graph-theoretic frequentist network meta-analysis"
+        },
+        {
+          "id": "jackson_white_riley2012",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Multi-arm method-of-moments heterogeneity variance tau2: generalized Q residual and trace denominator. Not the graph-based common-effect estimator or the consistency/inconsistency model."
         }
       ],
       "evidence": [
