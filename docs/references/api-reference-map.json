@@ -14115,7 +14115,7 @@
         {
           "id": "bates2015",
           "role": "software-lineage",
-          "appliesTo": "lme4-style GLMM fitting and the exact nAGQ=0/1/>1 behavior: nAGQ=0 uses fixed effects from penalized IRLS at the joint mode; nAGQ=1 uses the Laplace approximation; nAGQ>1 uses adaptive Gauss–Hermite quadrature subject to single-scalar-random-effect and family restrictions."
+          "appliesTo": "lme4 GLMM design and nAGQ=0/1/>1 semantics: nAGQ=0 uses fixed effects from penalized IRLS at the joint mode; nAGQ=1 uses Laplace; nAGQ>1 uses adaptive Gauss–Hermite quadrature under single-scalar-random-effect and binomial/Poisson restrictions. rStats.js uses its own trust-region Newton minimizer, not lme4's optimizer or convergence-warning machinery."
         },
         {
           "id": "pinheiro_bates1995",
@@ -14125,7 +14125,12 @@
         {
           "id": "lme4_manual_2_0_6_2026",
           "role": "manual",
-          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
+          "appliesTo": "lme4 2.0-6 upstream API documentation for formulas, family/link, weights/offset, nAGQ and random-effects structures. rStats.js rejects control/verbose/devFunOnly, uses its own trust-region Newton minimizer, and reports singularity at its documented 1e-4 threshold; this manual is not evidence of full option parity."
+        },
+        {
+          "id": "more_sorensen1983_trust_region",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Custom trust-region Newton minimisation of the profiled REML/ML criterion (lmer) or GLMM deviance (glmer); general trust-region subproblem background, not a port of the original Fortran implementation."
         }
       ],
       "evidence": [
@@ -14258,7 +14263,7 @@
         {
           "id": "bates2015",
           "role": "software-lineage",
-          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
+          "appliesTo": "lme4 model design and software lineage for profiled ML/REML fitting and random-effects covariance structures. rStats.js uses a new trust-region Newton minimizer, not lme4's optimizer or convergence-warning machinery."
         },
         {
           "id": "patterson_thompson1971",
@@ -14273,7 +14278,12 @@
         {
           "id": "lme4_manual_2_0_6_2026",
           "role": "manual",
-          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
+          "appliesTo": "lme4 2.0-6 upstream API documentation for formulas, REML, random-effects structures and singular-fit conventions. rStats.js accepts REML/contrasts/levels/naAction only; control, start, verbose and devFunOnly are rejected, and its trust-region Newton minimizer is not lme4's optimizer."
+        },
+        {
+          "id": "more_sorensen1983_trust_region",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Custom trust-region Newton minimisation of the profiled REML/ML criterion (lmer) or GLMM deviance (glmer); general trust-region subproblem background, not a port of the original Fortran implementation."
         }
       ],
       "evidence": [
