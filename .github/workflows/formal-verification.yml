@@ -25,7 +25,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: chatgpt/lean-foundations
+          # Pin this run to the event commit; do not race against later pushes.
+          ref: ${{ github.sha }}
       # The Lean action expects lake-manifest.json to exist before it starts.
       # Generate the manifest in the isolated formal package first.
       - name: Install Lean and resolve Lake dependencies
