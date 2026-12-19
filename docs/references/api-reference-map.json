@@ -13725,10 +13725,16 @@
           "id": "pinheiro_bates1995",
           "role": "algorithm-or-method-source",
           "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+        },
+        {
+          "id": "davison_hinkley1997_bootstrap_book",
+          "role": "theoretical-background",
+          "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
         }
       ],
       "evidence": [
-        "src/models/glmer.ts"
+        "src/models/glmer.ts",
+        "src/models/mixedBoot.ts"
       ]
     },
     {
@@ -13743,10 +13749,16 @@
           "id": "bates2015",
           "role": "software-lineage",
           "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
+        },
+        {
+          "id": "davison_hinkley1997_bootstrap_book",
+          "role": "theoretical-background",
+          "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
         }
       ],
       "evidence": [
-        "src/models/lmer.ts"
+        "src/models/lmer.ts",
+        "src/models/mixedBoot.ts"
       ]
     },
     {
@@ -13881,10 +13893,22 @@
           "id": "pinheiro_bates1995",
           "role": "algorithm-or-method-source",
           "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+        },
+        {
+          "id": "venzon_moolgavkar1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=\"profile\"; profile-likelihood confidence intervals obtained by fixing one parameter and re-optimizing nuisance parameters."
+        },
+        {
+          "id": "davison_hinkley1997_bootstrap_book",
+          "role": "theoretical-background",
+          "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
         }
       ],
       "evidence": [
-        "src/models/glmer.ts"
+        "src/models/glmer.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts"
       ]
     },
     {
@@ -13899,10 +13923,22 @@
           "id": "bates2015",
           "role": "software-lineage",
           "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
+        },
+        {
+          "id": "venzon_moolgavkar1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=\"profile\"; profile-likelihood confidence intervals obtained by fixing one parameter and re-optimizing nuisance parameters."
+        },
+        {
+          "id": "davison_hinkley1997_bootstrap_book",
+          "role": "theoretical-background",
+          "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
         }
       ],
       "evidence": [
-        "src/models/lmer.ts"
+        "src/models/lmer.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts"
       ]
     },
     {
@@ -14064,21 +14100,24 @@
         {
           "id": "bates2015",
           "role": "software-lineage",
-          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
+          "appliesTo": "lme4-style GLMM fitting and the exact nAGQ=0/1/>1 behavior: nAGQ=0 uses fixed effects from penalized IRLS at the joint mode; nAGQ=1 uses the Laplace approximation; nAGQ>1 uses adaptive Gauss–Hermite quadrature subject to single-scalar-random-effect and family restrictions."
         },
         {
           "id": "pinheiro_bates1995",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nAGQ>1 adaptive Gauss–Hermite quadrature integration for mixed-effects likelihoods; this is numerical-integration background from nonlinear mixed-effects models, not the GLMM model's original theory."
-        },
-        {
-          "id": "breslow_clayton1993",
-          "role": "theoretical-background",
-          "appliesTo": "Laplace approximation for integrating GLMM random effects. The paper's PQL estimator is not claimed to be identical to rStats's maximum-likelihood Laplace fit."
+          "appliesTo": "Numerical background for Laplace and adaptive Gauss–Hermite approximations to nonlinear mixed-model likelihoods; for this GLMM, nAGQ option semantics and the penalized-IRLS nAGQ=0 path are specified by Bates et al. (2015), not by PQL."
         }
       ],
       "evidence": [
-        "src/models/glmer.ts"
+        "src/models/glmer.ts",
+        "src/models/glmerDeviance.ts",
+        "src/models/glmerFamily.ts",
+        "src/models/glmerGradient.ts",
+        "src/models/glmerStructure.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
@@ -14213,7 +14252,11 @@
         }
       ],
       "evidence": [
-        "src/models/lmer.ts"
+        "src/models/lmer.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
