@@ -10535,7 +10535,7 @@ references:
       DOI: "https://doi.org/10.2307/2530610"
       JSTOR: "https://www.jstor.org/stable/2530610"
     note_ja: |
-      <p>二つの独立した二項標本のリスク比について、対数変換に基づく信頼区間 (Method C) を提案・比較した論文。src/meta/metabin.ts の sm="RR", method="Inverse" における log(RR) と標準誤差 sqrt(1/a - 1/n1 + 1/c - 1/n2) の根拠として参照する。研究間の逆分散統合そのものではなく、研究内リスク比の推定・分散式の出典である。</p>
+      <p>二つの独立した二項標本のリスク比について、対数変換に基づく信頼区間 (Method C) を提案・比較した論文。src/meta/metabin.ts の sm="RR", method="Inverse" における log(RR) と標準誤差 sqrt(1/a - 1/n1 + 1/c - 1/n2) の基礎式の根拠として参照する。continuity correction が使われる場合は実装上の調整済みセル・群サイズを用いる。研究間の逆分散統合そのものではなく、研究内リスク比の推定・分散式の出典である。</p>
 
 
   newcombe1998_independent_proportions:
@@ -10550,9 +10550,9 @@ references:
     doi: "10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
     pmid: 9595617
     links:
-      DOI: "https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
+      DOI: "https://doi.org/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I"
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/9595617/"
-      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I"
     note_ja: |
       <p>独立二項比率の差について11種類の信頼区間法を比較し、単純な非補正 Wald 法を含む漸近法の被覆率・挙動を評価した研究。metabin(sm="RD") の研究内分散式の一般的背景として参照する。ただし rStats.js は continuity correction 時に推定値を未補正のまま保ち、標準誤差のセルだけを調整するため、本論文の非補正 Wald 法をそのまま実装したという意味ではない。</p>
 
