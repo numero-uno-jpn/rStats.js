@@ -8748,6 +8748,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -8806,6 +8811,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -8859,6 +8869,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -8927,6 +8942,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -8969,12 +8989,12 @@
         {
           "id": "biggerstaff_jackson2008",
           "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau CI / exact Cochran-Q distribution path"
+          "appliesTo": "methodTauCi=\"BJ\"; Biggerstaff–Jackson confidence interval based on the exact distribution of Cochran's Q; not the Q-profile (QP) interval."
         },
         {
           "id": "jackson2013",
           "role": "algorithm-or-method-source",
-          "appliesTo": "methodTauCi=J; Q-profile interval for between-study variance"
+          "appliesTo": "methodTauCi=\"J\"; Jackson generalized-Q confidence interval for between-study variance."
         },
         {
           "id": "imhof1961",
@@ -9010,11 +9030,17 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
+        "src/meta/genq.ts",
         "src/meta/metagen.ts",
-        "src/meta/genq.ts"
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -9069,6 +9095,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -9137,6 +9168,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -9185,6 +9221,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -9268,6 +9309,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -9321,6 +9367,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -9374,6 +9425,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
