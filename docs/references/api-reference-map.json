@@ -8785,7 +8785,7 @@
         {
           "id": "anscombe1948",
           "role": "algorithm-or-method-source",
-          "appliesTo": "sm=PAS; arcsine-square-root transformation and binomial variance stabilization."
+          "appliesTo": "sm=PAS; arcsine-square-root transform family and binomial variance stabilization. rStats uses the half-scale asin(sqrt(p)) form with variance 1/(4n), not the 2*asin form."
         },
         {
           "id": "freeman_tukey1950",
@@ -8823,7 +8823,7 @@
         {
           "id": "anscombe1948",
           "role": "algorithm-or-method-source",
-          "appliesTo": "sm=IRS; square-root variance-stabilizing transformation for Poisson rate data."
+          "appliesTo": "sm=IRS; square-root variance-stabilizing transform family for Poisson rates. rStats uses sqrt(event/time) without Anscombe's +3/8 correction; the paper is background, not an exact formula match."
         },
         {
           "id": "freeman_tukey1950",
