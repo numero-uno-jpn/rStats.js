@@ -1,0 +1,35 @@
+name: Formal verification (Lean)
+
+on:
+  push:
+    branches:
+      - chatgpt/lean-foundations
+    paths:
+      - "formal/**"
+      - ".github/workflows/formal-verification.yml"
+  pull_request:
+    branches:
+      - chatgpt/lean-foundations
+    paths:
+      - "formal/**"
+      - ".github/workflows/formal-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean / Mathlib
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: formal
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chatgpt/lean-foundations
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: true
