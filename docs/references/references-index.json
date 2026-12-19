@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 615,
-    "withDOI": 479,
-    "withPMID": 106,
+    "records": 616,
+    "withDOI": 480,
+    "withPMID": 107,
     "withISBN": 75,
-    "withJapaneseNotes": 615,
-    "linkedToApi": 522
+    "withJapaneseNotes": 616,
+    "linkedToApi": 524
   },
   "records": [
     {
@@ -133,18 +133,26 @@
         "lfactorial",
         "lgamma",
         "lgamma1p",
-        "perm"
+        "perm",
+        "qbeta"
       ],
       "apiAreas": [
+        "distributions",
         "special"
       ],
       "sourceFiles": [
+        "src/distributions/beta.ts",
+        "src/internal/invert.ts",
         "src/special/besselIK.ts",
         "src/special/besselJY.ts",
         "src/special/beta.ts",
         "src/special/choose.ts",
         "src/special/erf.ts",
         "src/special/gamma.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/special/log1p.ts",
         "src/special/ndtri.ts"
       ]
@@ -3712,6 +3720,8 @@
       "noteJa": "<p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/gamma.ts、beta.ts、psigamma.ts、log1pmx.ts、igam.ts、incbet.ts、erf.ts および ndtri.ts に含まれる Cephes 由来の近似式・級数・有理関数のアルゴリズム系譜の資料。個々の実装は SciPy XSF の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>",
       "apiFunctions": [
         "beta",
+        "dbeta",
+        "dgamma",
         "digamma",
         "erf",
         "erfc",
@@ -3722,7 +3732,10 @@
         "lgamma1p",
         "log1pmx",
         "pbeta",
+        "pgamma",
         "psigamma",
+        "qbeta",
+        "qgamma",
         "qnorm",
         "trigamma"
       ],
@@ -3732,14 +3745,18 @@
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
         "src/distributions/normal.ts",
+        "src/internal/invert.ts",
         "src/special/beta.ts",
         "src/special/erf.ts",
         "src/special/gamma.ts",
         "src/special/igam.ts",
+        "src/special/igami.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/special/log1p.ts",
         "src/special/log1pmx.ts",
         "src/special/ndtri.ts",
@@ -5718,13 +5735,20 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>正規化不完全ガンマ比 P(a,x), Q(a,x) とその逆関数を高精度に計算するアルゴリズムの原著。src/special/igam.ts と igami.ts の級数・連分数・逆関数初期値の根拠。</p>",
       "apiFunctions": [
-        "gammainc"
+        "gammainc",
+        "pgamma",
+        "qgamma"
       ],
       "apiAreas": [
+        "distributions",
         "special"
       ],
       "sourceFiles": [
-        "src/special/igam.ts"
+        "src/distributions/gamma.ts",
+        "src/internal/invert.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts"
       ]
     },
     {
@@ -5756,16 +5780,19 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>正規化不完全ベータ比とその補数を有効桁数を保って計算する Algorithm 708 の原著。src/special/incbet.ts と incbetLargeA.ts の領域別計算法の根拠。</p>",
       "apiFunctions": [
-        "pbeta"
+        "pbeta",
+        "qbeta"
       ],
       "apiAreas": [
         "distributions"
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/internal/invert.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
-        "src/special/incbetTemme.ts"
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -12277,6 +12304,7 @@
         "src/distributions/summary.ts",
         "src/distributions/t.ts",
         "src/distributions/weibull.ts",
+        "src/internal/invert.ts",
         "src/random/as241.ts",
         "src/random/beta.ts",
         "src/random/continuous.ts",
@@ -12284,9 +12312,14 @@
         "src/random/lecuyer.ts",
         "src/random/mt.ts",
         "src/random/rng.ts",
+        "src/special/beta.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/special/ndtri.ts"
       ]
     },
@@ -15132,10 +15165,21 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。rStats.js の dbinom 系内部関数で使う Loader 法の数値計算上の根拠。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の dbinomExponent / dpoisRaw を通じ、src/distributions/beta.ts の Beta 密度（二項確率との関係）と src/distributions/gamma.ts の Gamma 密度（Poisson 確率との関係）に利用される。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>",
+      "apiFunctions": [
+        "dbeta",
+        "dgamma"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
+        "src/special/beta.ts",
+        "src/special/gamma.ts",
+        "src/special/loader.ts"
+      ]
     },
     {
       "id": "lumley2004",
@@ -16978,7 +17022,10 @@
         "lgamma1p",
         "pbeta",
         "perm",
+        "pgamma",
         "psigamma",
+        "qbeta",
+        "qgamma",
         "trigamma"
       ],
       "apiAreas": [
@@ -16987,6 +17034,8 @@
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
+        "src/internal/invert.ts",
         "src/special/besselIK.ts",
         "src/special/besselJY.ts",
         "src/special/beta.ts",
@@ -16994,9 +17043,11 @@
         "src/special/erf.ts",
         "src/special/gamma.ts",
         "src/special/igam.ts",
+        "src/special/igami.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/special/log1p.ts",
         "src/special/ndtri.ts",
         "src/special/psigamma.ts"
@@ -20009,6 +20060,8 @@
       "noteJa": "<p>src/special/gamma.ts、beta.ts、psigamma.ts、log1pmx.ts、ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>",
       "apiFunctions": [
         "beta",
+        "dbeta",
+        "dgamma",
         "digamma",
         "erf",
         "erfc",
@@ -20019,7 +20072,10 @@
         "lgamma1p",
         "log1pmx",
         "pbeta",
+        "pgamma",
         "psigamma",
+        "qbeta",
+        "qgamma",
         "qnorm",
         "trigamma"
       ],
@@ -20029,14 +20085,18 @@
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
         "src/distributions/normal.ts",
+        "src/internal/invert.ts",
         "src/special/beta.ts",
         "src/special/erf.ts",
         "src/special/gamma.ts",
         "src/special/igam.ts",
+        "src/special/igami.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/special/log1p.ts",
         "src/special/log1pmx.ts",
         "src/special/ndtri.ts",
@@ -21627,7 +21687,10 @@
       "noteJa": "<p>不完全ラプラス積分の一様漸近展開と不完全ベータ関数への応用を導く論文。src/special/incbetTemme.ts の大パラメータ Temme 展開の根拠。</p>",
       "apiFunctions": [
         "gammainc",
-        "pbeta"
+        "pbeta",
+        "pgamma",
+        "qbeta",
+        "qgamma"
       ],
       "apiAreas": [
         "distributions",
@@ -21635,10 +21698,15 @@
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
+        "src/internal/invert.ts",
+        "src/special/gamma.ts",
         "src/special/igam.ts",
+        "src/special/igami.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
-        "src/special/incbetTemme.ts"
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -23272,6 +23340,8 @@
         "erfcinv",
         "erfinv",
         "mvrnorm",
+        "qbeta",
+        "qgamma",
         "rnorm"
       ],
       "apiAreas": [
@@ -23279,7 +23349,10 @@
         "special"
       ],
       "sourceFiles": [
+        "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
         "src/distributions/normal.ts",
+        "src/internal/invert.ts",
         "src/linalg/eigen.ts",
         "src/random/as241.ts",
         "src/random/continuous.ts",
@@ -23288,6 +23361,13 @@
         "src/random/mvrnorm.ts",
         "src/random/rng.ts",
         "src/special/erf.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/special/ndtri.ts"
       ]
     },
@@ -24448,10 +24528,18 @@
         {
           "label": "HoltWinters / predict.HoltWinters",
           "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/HoltWinters.html"
+        },
+        {
+          "label": "Beta distribution",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html"
+        },
+        {
+          "label": "Gamma distribution",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html"
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p><p>同じ公式マニュアルの optim.html は optim / optimHess の各手法と制御引数、nlm.html は Newton 型最小化、integrate.html は QUADPACK と既定の誤差許容値、optimize.html / uniroot.html は Brent の一次元最小化・求根の API 仕様を確認するために用いる。</p><p>HoltWinters.html は stats の HoltWinters / predict.HoltWinters の引数・返却値・予測区間オプションを確認するために用いる。予測区間の分散式そのものは Yar & Chatfield (1990) と Chatfield & Yar (1991) を参照する。</p>",
+      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p><p>同じ公式マニュアルの optim.html は optim / optimHess の各手法と制御引数、nlm.html は Newton 型最小化、integrate.html は QUADPACK と既定の誤差許容値、optimize.html / uniroot.html は Brent の一次元最小化・求根の API 仕様を確認するために用いる。</p><p>HoltWinters.html は stats の HoltWinters / predict.HoltWinters の引数・返却値・予測区間オプションを確認するために用いる。予測区間の分散式そのものは Yar & Chatfield (1990) と Chatfield & Yar (1991) を参照する。</p><p>Beta.html と GammaDist.html は dbeta / pbeta / qbeta および dgamma / pgamma / qgamma の引数・端点・tail/log オプションと返却値の API 仕様を確認するために用いる。密度・CDF・分位点の数値アルゴリズムは Loader、DiDonato & Morris、Temme、Wilson & Hilferty などの方法文献を別に参照する。</p>",
       "apiFunctions": [
         "SSasymp",
         "SSasympOff",
@@ -24464,6 +24552,8 @@
         "SSmicmen",
         "SSweibull",
         "alias",
+        "dbeta",
+        "dgamma",
         "dummyCoef",
         "forecast",
         "getInitial",
@@ -24474,13 +24564,18 @@
         "optim",
         "optimHess",
         "optimize",
+        "pbeta",
+        "pgamma",
         "predictHoltWinters",
         "proj",
+        "qbeta",
+        "qgamma",
         "replications",
         "seContrast",
         "uniroot"
       ],
       "apiAreas": [
+        "distributions",
         "numerics",
         "regression",
         "timeseries"
@@ -24488,7 +24583,10 @@
       "sourceFiles": [
         "experiments/tsmeta120-log.md",
         "oracle/tsmeta-behaviour.md",
+        "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
         "src/integrate/quadpack.ts",
+        "src/internal/invert.ts",
         "src/models/aovTables.ts",
         "src/models/selfStart.ts",
         "src/numerics/integrate.ts",
@@ -24496,6 +24594,14 @@
         "src/optim/localmin.ts",
         "src/optim/nlm.ts",
         "src/optim/optim.ts",
+        "src/special/beta.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
         "src/timeseries/forecastDispatch.ts",
         "src/timeseries/holtWinters.ts"
       ]
@@ -25036,6 +25142,53 @@
       ],
       "sourceFiles": [
         "src/special/besselIK.ts"
+      ]
+    },
+    {
+      "id": "wilson_hilferty1931",
+      "citationKey": "wilson_hilferty1931",
+      "type": "article",
+      "title": "The Distribution of Chi-Square",
+      "authors": [
+        "Wilson EB",
+        "Hilferty MM"
+      ],
+      "year": 1931,
+      "publication": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": 17,
+        "issue": 12,
+        "pages": "684-688"
+      },
+      "identifiers": {
+        "DOI": "10.1073/pnas.17.12.684",
+        "PMID": "16577411"
+      },
+      "canonicalDOI": "https://doi.org/10.1073/pnas.17.12.684",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1073/pnas.17.12.684"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16577411/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>カイ二乗分布の立方根変換近似（Wilson-Hilferty transformation）の原著。src/distributions/gamma.ts の qgammaStd が深い裾で用いる Gamma(shape, 1) 分位点の初期値 x = a(1 - 1/(9a) + z/√(9a))³ の根拠。</p>",
+      "apiFunctions": [
+        "qgamma"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/gamma.ts",
+        "src/internal/invert.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts"
       ]
     }
   ]

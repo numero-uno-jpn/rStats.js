@@ -63,7 +63,7 @@ At the audited 1.46.0 snapshot:
 
 The 805 linked functions carry 1,689 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and a linked status does not imply that every overload or option has a primary method paper.
 
-The YAML source contains **615 unique record IDs** (151 imported plus 464 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 615 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,711 API-map links resolve. The index has 522 records with API backlinks, 479 DOI identifiers, 106 PMID identifiers and 75 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **616 unique record IDs** (151 imported plus 465 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 616 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,742 API-map links resolve. The index has 524 records with API backlinks, 480 DOI identifiers, 106 PMID identifiers and 75 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -165,7 +165,7 @@ These are gaps in the *reference audit*, not claims that the corresponding imple
 
 ## Audit status and interpretation
 
-- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 131 source-cited references had been added in the earlier audit; this continuation has added 9 further method-source records, 4 official manuals, and 1 software-lineage record; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
+- **Completed:** all 18 package entry points were enumerated and their functional domains classified; the main public method families were compared against the current bibliography; 131 source-cited references had been added in the earlier audit; this continuation has added 10 further method-source records, 4 official manuals, and 1 software-lineage record; the source-to-reference map was expanded for distributions, random generation, p-value adjustment, class intervals, clustering, mixed-model inference, optimization, quadrature, time series and Cox frailty; remaining gaps are recorded above.
 - **Not claimed:** a fresh Compiler-API export inventory for version 1.46.0; a one-row-per-overload API/citation matrix; verification of every paper in the inherited 152-record bibliography; proof that every method variant has an adequate primary source.
 - **No runtime source or statistical implementation was changed.** Changes are limited to `docs/references/` on the requested branch.
 

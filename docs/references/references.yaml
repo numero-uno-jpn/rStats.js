@@ -3033,7 +3033,7 @@ references:
     links:
       PDF: "https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf"
     note_ja: |
-      <p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。rStats.js の dbinom 系内部関数で使う Loader 法の数値計算上の根拠。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>
+      <p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の dbinomExponent / dpoisRaw を通じ、src/distributions/beta.ts の Beta 密度（二項確率との関係）と src/distributions/gamma.ts の Gamma 密度（Poisson 確率との関係）に利用される。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>
 
   holm1979:
     type: article
@@ -9771,6 +9771,8 @@ references:
       optimize: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optimize.html"
       uniroot: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/uniroot.html"
       HoltWinters / predict.HoltWinters: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/HoltWinters.html"
+      Beta distribution: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html"
+      Gamma distribution: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html"
     note_ja: |
       <p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p>
       <p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p>
@@ -9965,3 +9967,21 @@ references:
       Publisher: "https://www.sciencedirect.com/science/article/pii/0010465587901111"
     note_ja: |
       <p>実数次数・複素引数の modified Bessel Iν/Kν を選択精度で計算する BESSCC の原著。Steed の連分数と隣接次数の比を用いる src/special/besselIK.ts の cf2IKScaled の根拠。論文自身は Temme (1975) の小引数法も参照する。</p>
+
+
+  wilson_hilferty1931:
+    type: article
+    authors: [Wilson EB, Hilferty MM]
+    year: 1931
+    title: "The Distribution of Chi-Square"
+    journal: "Proceedings of the National Academy of Sciences"
+    volume: 17
+    issue: 12
+    pages: "684-688"
+    doi: "10.1073/pnas.17.12.684"
+    pmid: "16577411"
+    links:
+      DOI: "https://doi.org/10.1073/pnas.17.12.684"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16577411/"
+    note_ja: |
+      <p>カイ二乗分布の立方根変換近似（Wilson-Hilferty transformation）の原著。src/distributions/gamma.ts の qgammaStd が深い裾で用いる Gamma(shape, 1) 分位点の初期値 x = a(1 - 1/(9a) + z/√(9a))³ の根拠。</p>

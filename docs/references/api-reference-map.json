@@ -573,10 +573,32 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for dgamma."
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Gamma density expressed through a stable Poisson-probability kernel (dpoisRaw)."
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes log-gamma normalization kernel used by the density."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct XSF port lineage for the lgamma normalization kernel."
         }
       ],
       "evidence": [
-        "src/distributions/gamma.ts"
+        "src/distributions/gamma.ts",
+        "src/special/loader.ts",
+        "src/special/gamma.ts"
       ]
     },
     {
@@ -591,10 +613,42 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for pgamma."
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes incomplete-gamma kernel lineage for the CDF."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct XSF source snapshot for the incomplete-gamma CDF kernel."
+        },
+        {
+          "id": "didonato_morris1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Region-specific incomplete-gamma ratio evaluation used by gammaInc."
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Uniform asymptotic expansion for large-shape incomplete-gamma evaluation."
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Regularized incomplete-gamma definitions, recurrence identities and large-parameter asymptotics."
         }
       ],
       "evidence": [
-        "src/distributions/gamma.ts"
+        "src/distributions/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/gamma.ts"
       ]
     },
     {
@@ -609,10 +663,54 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for qgamma."
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes incomplete-gamma and inverse-initial-value kernel lineage for the quantile."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct XSF source snapshot for incomplete-gamma evaluation and inverse starting values."
+        },
+        {
+          "id": "didonato_morris1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Initial value for the inverse incomplete-gamma problem (findInverseGamma; DiDonato & Morris equations 21-34)."
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Uniform asymptotic expansion for large-shape incomplete-gamma evaluation."
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Regularized incomplete-gamma definitions, recurrence identities and large-parameter asymptotics."
+        },
+        {
+          "id": "wilson_hilferty1931",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Deep-tail Wilson-Hilferty cube-root starting approximation for Gamma(shape, 1) quantiles."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Normal quantile z used in the Wilson-Hilferty deep-tail starting approximation."
         }
       ],
       "evidence": [
-        "src/distributions/gamma.ts"
+        "src/distributions/gamma.ts",
+        "src/internal/invert.ts",
+        "src/special/igami.ts",
+        "src/special/igam.ts",
+        "src/special/gamma.ts"
       ]
     },
     {
@@ -843,10 +941,32 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for dbeta."
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Beta density expressed through a stable binomial-probability kernel (dbinomExponent)."
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes log-beta normalization kernel used by the density."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct XSF port lineage for the lbeta normalization kernel."
         }
       ],
       "evidence": [
-        "src/distributions/beta.ts"
+        "src/distributions/beta.ts",
+        "src/special/loader.ts",
+        "src/special/beta.ts"
       ]
     },
     {
@@ -886,6 +1006,11 @@
           "id": "nist_dlmf2010",
           "role": "theoretical-background",
           "appliesTo": "Definitions, identities and asymptotic behavior of the regularized incomplete beta function."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for pbeta."
         }
       ],
       "evidence": [
@@ -907,10 +1032,55 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for qbeta."
+        },
+        {
+          "id": "abramowitz_stegun1964_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "A&S 26.5.22 starting approximation for beta quantiles when both shape parameters exceed one."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Normal quantile used by the A&S 26.5.22 starting approximation."
+        },
+        {
+          "id": "didonato_morris1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Incomplete-beta ratio evaluation used inside the beta-quantile solver."
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Large-parameter uniform asymptotic expansion used by the incomplete-beta CDF during quantile inversion."
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Incomplete-beta tail approximations and identities used for endpoint and initial-value handling."
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes incomplete-beta kernel lineage used by betaInc in the quantile solver."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct XSF source snapshot for the incomplete-beta kernel used by qbeta."
         }
       ],
       "evidence": [
-        "src/distributions/beta.ts"
+        "src/distributions/beta.ts",
+        "src/internal/invert.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts"
       ]
     },
     {
