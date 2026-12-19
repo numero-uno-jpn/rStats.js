@@ -9083,11 +9083,6 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "greenland_robins1985",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=MH; sparse-data rate ratio / rate difference estimators"
-        },
-        {
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
