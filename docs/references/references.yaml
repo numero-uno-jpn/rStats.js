@@ -414,6 +414,36 @@ references:
       あり、推奨されない手法が R の標準として使われているという問題を
       指摘する文脈でも引用される。</p>
 
+  gibbons_pratt1975:
+    type: article
+    authors: [Gibbons JD, Pratt JW]
+    year: 1975
+    title: "P-values: Interpretation and Methodology"
+    journal: "The American Statistician"
+    volume: 29
+    issue: 1
+    pages: "20-25"
+    doi: "10.2307/2683674"
+    links:
+      DOI: "https://doi.org/10.2307/2683674"
+    note_ja: |
+      <p>離散分布の両側検定における p 値の定義を比較し、観測値以下の確率質量を持つ全結果の確率を合計する minimum-likelihood principle を明示した論文。powerPaired2x2 の tsmethod="minlike" の両側 p 値の順序付けの根拠。</p>
+
+  blaker2000:
+    type: article
+    authors: [Blaker H]
+    year: 2000
+    title: "Confidence curves and improved exact confidence intervals for discrete distributions"
+    journal: "Canadian Journal of Statistics"
+    volume: 28
+    issue: 4
+    pages: "783-798"
+    doi: "10.2307/3315916"
+    links:
+      DOI: "https://doi.org/10.2307/3315916"
+    note_ja: |
+      <p>離散分布の exact 区間推定を改善する方法を提案した論文。二項分布における Blaker の combined-tail 法の出典であり、powerPaired2x2 の tsmethod="blaker" が厳密な両側検定を行う場合の p 値構成の根拠。</p>
+
   fagerland2014:
     type: article
     authors: [Fagerland MW, Lydersen S, Laake P]
