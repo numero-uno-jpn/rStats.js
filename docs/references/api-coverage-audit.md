@@ -90,7 +90,7 @@ Important provenance decisions in this pass:
 The following grouped list shows representative sources added for public source comments and algorithm files; it is not a complete enumeration of the additions. The existing `dunn1964` record was reused and its source note was expanded:
 
 - **Clustering and class intervals:** `ckmeans2011` (Wang & Song 2011), `fisher1958`, `jenks1977`, `jiang2013`, `leisch1999`, `wand1997`.
-- **Mixed-model inference:** `kenward_roger1997`, `halekoh_hojsgaard2014`.
+- **Mixed-model inference:** `patterson_thompson1971`, `harville1977`, `satterthwaite1946`, `kenward_roger1997`, `breslow_clayton1993`, `pinheiro_bates1995`, `bates2015`, `kuznetsova2017`, and `halekoh_hojsgaard2014`; method papers and lme4/lmerTest/pbkrtest software sources are kept distinct.
 - **Numerical integration and optimization:** `quadpack1983_book`, `byrd_lu_nocedal_zhu1995`, `zhu_byrd_lu_nocedal1997`, `dennis_schnabel1983_book`, `brent1973_book`, `nash1990_book`, `belisle1992`.
 - **Time series and smoothing:** `cleveland1990_stl`, `friedman1984_report`, `hyndman2008_book`, `brockwell_davis1996_book`, `durbin_koopman2001_book`, `gardner_harvey_phillips1980`, `jones1980_arma`.
 - **Cox frailty models:** `ripatti_palmgren2000`.
