@@ -13,9 +13,12 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 終わり」の ChatGPT 向けの項目 (c2・外部の読み手) はこの決定で置き換わった。記録は experiments/w147-log.md の「セッション 89」。
 
 **次のセッションはここから:**
-1. **② W9 の表:** 19 件の再現は台帳に記録済み (60efad896。R070 は R が落ちて report repro では記録できない: 下書きの出力のまま)。ChatGPT w9 の答え
-   (experiments/w147/w9/precheck-answer.md) と突き合わせて送る・直して送る・送らないの表をユーザーに (下書きは haiku で)。R045 の「NaN に変わった」を確かめる。
-2. ③ → ④。CHANGELOG に c2 の分 (結果の欄の説明・日本語 API) を足すのを忘れない。
+1. ② W9 の表は**済み** (experiments/w147/w9/table.ja.md、ユーザーが承認): **送る 14 件** (R045・R046・R047・R050・R052・R054・R055・R059・R060・R061・
+   R062・R070・R077・R078、文面は直して手元のファイルへの参照も外した)、送らない 5 件 (R048・R051・R053・R056・R058)。**送るのはユーザー**
+   (送ったら `report submit`)。R045 は CRAN の R-devel r91121 を arm64 でビルドして確かめた (イメージ rstats-rdevel-src-arm64)。
+2. **③ W3 の残り 8 件と forecast 9.1.0** (Claude のエージェント 1 体、依頼文 experiments/w147/request-agent-w3b.ja.md。先に
+   `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`)。12-20 はエージェントを使えない日だった。
+3. ④ 公開 (W10)。CHANGELOG に c2 の分 (結果の欄の説明・日本語 API) を足すのを忘れない。
 
 **セッション 88 の終わり (2026-12-18) の記録 (①・W9 の再現はセッション 89 で済み):**
 
