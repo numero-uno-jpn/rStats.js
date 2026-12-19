@@ -8620,8 +8620,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -8632,6 +8632,11 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -8774,8 +8779,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -8806,6 +8811,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -8855,8 +8865,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -8887,6 +8897,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -8931,8 +8946,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -8963,6 +8978,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9022,8 +9042,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9049,6 +9069,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9123,8 +9148,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9140,6 +9165,11 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9188,8 +9218,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9220,6 +9250,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9279,8 +9314,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9306,6 +9341,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9345,8 +9385,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9377,6 +9417,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9451,8 +9496,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9483,6 +9528,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9527,8 +9577,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9559,6 +9609,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -9603,8 +9658,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -9635,6 +9690,11 @@
           "id": "sidik_jonkman2005",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
@@ -11080,6 +11140,11 @@
           "id": "knapp_hartung2003",
           "role": "algorithm-or-method-source",
           "appliesTo": "meta-regression with a single moderator: Knapp–Hartung small-sample test"
+        },
+        {
+          "id": "metafor_manual_5_2_1_2026",
+          "role": "manual",
+          "appliesTo": "metafor 5.2-1 rma.mv official API documentation: multivariate/multilevel model structure, variance-component terms, covariance structures, and ML/REML estimation options; software manual, not a method paper."
         }
       ],
       "evidence": [
@@ -11167,8 +11232,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General meta-analysis background; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -11178,17 +11243,43 @@
         {
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+          "appliesTo": "method=HS; Hunter–Schmidt estimator of between-study variance. The small-sample corrected HSk variant is separately sourced to Brannick et al. (2019)."
         },
         {
           "id": "viechtbauer2021_median_unbiased_tau",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=PMM (Paule–Mandel median-unbiased estimator) and method=GENQM (generalized-Q median-unbiased estimator); conference presentation, not a peer-reviewed journal article."
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=HE; original unbiased Hedges estimator of the between-study variance component τ²."
+        },
+        {
+          "id": "brannick_potter_benitez_morris2019_hsk",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=HSk; Hunter–Schmidt estimator with the small-sample-size (k) correction. Distinct from the Morris estimator introduced in the same paper."
+        },
+        {
+          "id": "veroniki_jackson_viechtbauer2016_tau_review",
+          "role": "theoretical-background",
+          "appliesTo": "Broad review and comparison of between-study variance estimators and their uncertainty; survey context, not a substitute for each estimator's original source."
+        },
+        {
+          "id": "harville1977",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "ML/REML/EB variance-component estimation and Fisher-scoring/likelihood-based computational background."
+        },
+        {
+          "id": "metafor_manual_5_2_1_2026",
+          "role": "manual",
+          "appliesTo": "metafor 5.2-1 rma.uni official API documentation: supported tau² estimators (including HSk, PMM, GENQ and GENQM), model options, control parameters and inference settings; software manual, not a method paper."
         }
       ],
       "evidence": [
         "src/meta/genq.ts",
-        "src/meta/metagen.ts"
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -12065,8 +12156,8 @@
         },
         {
           "id": "hedges_olkin1985_meta_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+          "role": "theoretical-background",
+          "appliesTo": "General statistical background for meta-analysis; the original HE tau² estimator is separately sourced to Hedges (1983)."
         },
         {
           "id": "morris1983_empirical_bayes",
@@ -12097,6 +12188,11 @@
           "id": "imhof1961",
           "role": "algorithm-or-method-source",
           "appliesTo": "weighted chi-square distribution integral used for generalized-Q interval"
+        },
+        {
+          "id": "hedges1983_random_effects",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
         }
       ],
       "evidence": [
