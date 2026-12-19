@@ -17,7 +17,7 @@ private def RStats.meanValue (xs : List ℝ) : ℝ :=
 
 /-- Population variance, with divisor n; undefined for an empty list. -/
 def RStats.populationVariance (xs : List ℝ) : Option ℝ :=
-  if h : 0 < xs.length then
+  if 0 < xs.length then
     some ((xs.map (fun x => (x - RStats.meanValue xs) ^ 2)).sum /
       (xs.length : ℝ))
   else
@@ -25,7 +25,7 @@ def RStats.populationVariance (xs : List ℝ) : Option ℝ :=
 
 /-- Sample variance, with Bessel's correction (divisor n - 1). -/
 def RStats.sampleVariance (xs : List ℝ) : Option ℝ :=
-  if h : 1 < xs.length then
+  if 1 < xs.length then
     some ((xs.map (fun x => (x - RStats.meanValue xs) ^ 2)).sum /
       ((xs.length - 1 : ℕ) : ℝ))
   else
