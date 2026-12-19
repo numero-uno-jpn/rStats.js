@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 617,
+    "records": 618,
     "withDOI": 481,
     "withPMID": 108,
-    "withISBN": 75,
-    "withJapaneseNotes": 617,
-    "linkedToApi": 525
+    "withISBN": 76,
+    "withJapaneseNotes": 618,
+    "linkedToApi": 526
   },
   "records": [
     {
@@ -1330,6 +1330,51 @@
       ],
       "sourceFiles": [
         "src/htest/varTest.ts"
+      ]
+    },
+    {
+      "id": "bates_chambers1992",
+      "citationKey": "bates_chambers1992",
+      "type": "book_chapter",
+      "title": "Nonlinear Models",
+      "authors": [
+        "Bates DM",
+        "Chambers JM"
+      ],
+      "year": 1992,
+      "publication": {
+        "containerTitle": "Statistical Models in S",
+        "editors": [
+          "Chambers JM",
+          "Hastie TJ"
+        ],
+        "publisher": "Wadsworth & Brooks/Cole Advanced Books & Software",
+        "series": "Wadsworth & Brooks/Cole computer science series"
+      },
+      "identifiers": {
+        "ISBN": "0-534-16765-9"
+      },
+      "links": [
+        {
+          "label": "Publisher",
+          "url": "https://www.routledge.com/Statistical-Models-in-S/Chambers-Hastie/p/book/9780203738535"
+        },
+        {
+          "label": "NII Bibliographic record",
+          "url": "https://ci.nii.ac.jp/ncid/BA18464264"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Statistical Models in S 第10章。非線形モデルの統計的方法、S 関数、モデル fitting、要約、微分、目的関数のプロファイリング、部分線形モデル、最適化および非線形最小二乗アルゴリズムを扱う。src/models/nls.ts の非線形回帰実装の理論的・歴史的背景。rStats.js の algorithm=\"port\" は独自の有界 Gauss–Newton 経路であり、この章や PORT/NL2SOL の実装を移植したものではない。</p>",
+      "apiFunctions": [
+        "nls"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/nls.ts",
+        "src/models/nlsFormula.ts"
       ]
     },
     {
@@ -14776,7 +14821,6 @@
       "apiFunctions": [
         "geeAnova",
         "geePredict",
-        "geeQIC",
         "geeSummary",
         "geeVcov",
         "geeglm"
@@ -18458,7 +18502,6 @@
       "apiFunctions": [
         "geeAnova",
         "geePredict",
-        "geeQIC",
         "geeSummary",
         "geeVcov",
         "geeglm"
