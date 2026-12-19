@@ -5,19 +5,22 @@ import Mathlib
 
 A first formal specification for the arithmetic mean used by rStats.js.
 
-This file specifies the mathematical function over exact real numbers. It does
-not, by itself, prove that the JavaScript implementation using IEEE-754
-numbers is equivalent to this specification.
+The empty input is represented by none rather than assigning it an artificial
+numeric mean. Values are exact real numbers; JavaScript IEEE-754 behavior is
+a separate implementation-verification obligation.
 -/
 
-/-- Arithmetic mean of a finite list of real observations. -/
-def RStats.mean (xs : List ℝ) : ℝ :=
-  xs.sum / (xs.length : ℝ)
+/-- Arithmetic mean of a nonempty finite list of real observations. -/
+def RStats.mean (xs : List ℝ) : Option ℝ :=
+  if h : 0 < xs.length then
+    some (xs.sum / (xs.length : ℝ))
+  else
+    none
 
 @[simp]
-theorem RStats.mean_nil : RStats.mean [] = 0 := by
+theorem RStats.mean_nil : RStats.mean [] = none := by
   simp [RStats.mean]
 
 @[simp]
-theorem RStats.mean_singleton (x : ℝ) : RStats.mean [x] = x := by
+theorem RStats.mean_singleton (x : ℝ) : RStats.mean [x] = some x := by
   simp [RStats.mean]
