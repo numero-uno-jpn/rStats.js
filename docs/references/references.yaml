@@ -2632,7 +2632,7 @@ references:
     note_ja: |
       <p>傾向スコア・遺伝的マッチングを行う Matching パッケージの解説論文。</p>
 
-rosenbaum_rubin1983:
+  rosenbaum_rubin1983:
     type: article
     authors: [Rosenbaum PR, Rubin DB]
     year: 1983
@@ -2664,6 +2664,7 @@ rosenbaum_rubin1983:
       JSTOR: "https://www.jstor.org/stable/2683903"
     note_ja: |
       <p>傾向スコアを用いたマッチド対照群の構成と nearest available matching を説明した原著。src/causal/match.ts の傾向スコア上の最近傍・非復元マッチングの方法論的根拠。rStats.js の M 件マッチと caliper は実装上の設定として別途スコープを限定する。</p>
+
   hothorn2008b:
     type: article
     authors: [Hothorn T, Bretz F, Westfall P]
