@@ -220,3 +220,8 @@ The three `methodTauCi` branches are now separately sourced: `QP` to Viechtbauer
 ### Shared meta-analysis implementation evidence
 
 The evidence paths for the 11 APIs using `metaCore` now explicitly include the shared `metagen.ts` core, `models/metaAnalysis.ts` variance estimators, and `genq.ts` interval distribution implementation. The index's source-file backlinks were updated to match those shared implementation paths.
+
+
+### Tau estimator and interval result scope
+
+The eight `methodTau` sources are also linked to `metaSubgroup` (including its common-τ² path) and `trimfill`. QP/J/BJ interval sources are linked to `trimfill`, which returns a full nested meta-analysis result, but not to `metacum` or `metainf`: those step results expose τ² point estimates but do not return τ² confidence intervals. The crosswalk therefore distinguishes accepted options from options whose corresponding statistic is actually returned.
