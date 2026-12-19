@@ -75,7 +75,7 @@ Important provenance decisions in this pass:
 
 ## Verified bibliography additions made in this audit
 
-450 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+452 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -107,7 +107,7 @@ The following grouped list shows representative sources added for public source 
 - **Distribution summaries and naive Bayes:** `johnson_kotz_balakrishnan1994_v1`, `johnson_kotz_balakrishnan1995_v2`, `johnson_kotz_kemp1992_discrete`, `domingos_pazzani1997`, `zhang2004_naive_bayes`, and the `r_covwt_manual` implementation reference.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **601 records: 151 imported records and 450 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **603 records: 151 imported records and 452 rStats.js-specific additions**.
 
 
 The descriptive-statistics pass has now verified two additional function-level relationships: `ecdf` links to Donsker (1952) for empirical-process asymptotics, and `cv` links to Sokal & Braumann (1980) for the finite-sample expectation expansion underlying its small-sample adjustment. The latter is deliberately described as theoretical background; the map does not label the implementation's `unbiased` option as an exact unbiased estimator. The core summary functions `mean`, `variance`, `sd`, `median`, `geometricMean`, `modes`, `meanAD`, `weightedMean`, and `scale` are linked to the specific descriptive-statistics sections of Sokal & Rohlf (1995); `rank` is linked to Conover (1999), with implementation-specific tie-ordering options explicitly excluded from the citation scope.
