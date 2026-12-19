@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 649,
-    "withDOI": 503,
+    "records": 650,
+    "withDOI": 504,
     "withPMID": 115,
     "withISBN": 79,
-    "withJapaneseNotes": 649,
-    "linkedToApi": 556
+    "withJapaneseNotes": 650,
+    "linkedToApi": 557
   },
   "records": [
     {
@@ -13852,6 +13852,50 @@
       ]
     },
     {
+      "id": "katz_baptista_azen_pike1978",
+      "citationKey": "katz_baptista_azen_pike1978",
+      "type": "article",
+      "title": "Obtaining Confidence Intervals for the Risk Ratio in Cohort Studies",
+      "authors": [
+        "Katz D",
+        "Baptista J",
+        "Azen SP",
+        "Pike MC"
+      ],
+      "year": 1978,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 34,
+        "issue": 3,
+        "pages": "469-474"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2530610"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2530610",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2530610"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2530610"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二つの独立した二項標本のリスク比について、対数変換に基づく信頼区間 (Method C) を提案・比較した論文。src/meta/metabin.ts の sm=\"RR\", method=\"Inverse\" における log(RR) と標準誤差 sqrt(1/a - 1/n1 + 1/c - 1/n2) の根拠として参照する。研究間の逆分散統合そのものではなく、研究内リスク比の推定・分散式の出典である。</p>",
+      "apiFunctions": [
+        "metabin"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metabin.ts"
+      ]
+    },
+    {
       "id": "kaufman1990_book",
       "citationKey": "kaufman1990_book",
       "type": "book",
@@ -26035,15 +26079,17 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>2×2 表のオッズ比を対数尺度で扱う古典的手法。src/htest/diagnosticTests.ts の診断オッズ比の log(OR) ± z sqrt(1/a + 1/b + 1/c + 1/d) 区間の出典。</p>",
+      "noteJa": "<p>2×2 表のオッズ比を対数尺度で扱い、log(OR) と標準誤差 sqrt(1/a + 1/b + 1/c + 1/d) を用いる古典的手法。src/htest/diagnosticTests.ts の診断オッズ比区間と src/meta/metabin.ts の sm=OR, method=Inverse の研究内効果量・分散式の出典。</p>",
       "apiFunctions": [
-        "diagnosticTests"
+        "diagnosticTests",
+        "metabin"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/htest/diagnosticTests.ts"
+        "src/htest/diagnosticTests.ts",
+        "src/meta/metabin.ts"
       ]
     },
     {
