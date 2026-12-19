@@ -9,6 +9,8 @@ specification does not silently assign a numeric result where the statistic
 is undefined.
 -/
 
+noncomputable section
+
 /-- Arithmetic mean used internally after the nonempty-input precondition. -/
 private def RStats.meanValue (xs : List ℝ) : ℝ :=
   xs.sum / (xs.length : ℝ)
@@ -48,3 +50,5 @@ theorem RStats.sampleVariance_nil :
 theorem RStats.sampleVariance_singleton (x : ℝ) :
     RStats.sampleVariance [x] = none := by
   simp [RStats.sampleVariance]
+
+end
