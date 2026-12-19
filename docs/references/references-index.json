@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 618,
-    "withDOI": 481,
+    "records": 620,
+    "withDOI": 482,
     "withPMID": 108,
     "withISBN": 76,
-    "withJapaneseNotes": 618,
-    "linkedToApi": 526
+    "withJapaneseNotes": 620,
+    "linkedToApi": 527
   },
   "records": [
     {
@@ -2524,6 +2524,36 @@
       ]
     },
     {
+      "id": "boost_math_digamma_2006",
+      "citationKey": "boost_math_digamma_2006",
+      "type": "webpage",
+      "title": "Boost.Math Digamma Function: Implementation and Accuracy",
+      "authors": [
+        "Maddock J"
+      ],
+      "year": 2006,
+      "publication": {
+        "publisher": "Boost C++ Libraries"
+      },
+      "links": [
+        {
+          "label": "Boost 1.50.0 documentation",
+          "url": "https://www.boost.org/doc/libs/1_50_0/libs/math/doc/sf_and_dist/html/math_toolkit/special/sf_gamma/digamma.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>John Maddock が設計した digamma の [1, 2] 上の有理近似、その前後の反射・漸化式・漸近展開を説明する Boost.Math 公式文書。src/special/psigamma.ts の [1, 2] 有理近似が Boost.Math 由来であるというソースコメントを裏付ける。</p>",
+      "apiFunctions": [
+        "digamma"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/special/psigamma.ts"
+      ]
+    },
+    {
       "id": "boschloo1970",
       "citationKey": "boschloo1970",
       "type": "article",
@@ -3840,6 +3870,97 @@
       "sourceFiles": []
     },
     {
+      "id": "chambers_freeny_heiberger1992",
+      "citationKey": "chambers_freeny_heiberger1992",
+      "type": "book_chapter",
+      "title": "Analysis of Variance; Designed Experiments",
+      "authors": [
+        "Chambers JM",
+        "Freeny AE",
+        "Heiberger RM"
+      ],
+      "year": 1992,
+      "publication": {
+        "containerTitle": "Statistical Models in S",
+        "editors": [
+          "Chambers JM",
+          "Hastie TJ"
+        ],
+        "publisher": "Wadsworth & Brooks/Cole Advanced Books & Software"
+      },
+      "identifiers": {
+        "ISBN": "0534167659"
+      },
+      "links": [
+        {
+          "label": "CiNii",
+          "url": "https://ci.nii.ac.jp/ncid/BA18464264"
+        },
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=uyfvAAAAMAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>実験計画における分散分析、因子効果、バランス、エイリアシング、射影の計算を扱う Statistical Models in S 第5章。R stats の alias、proj、replications の公式マニュアルがこの章を明示的に引用している。src/models/aovTables.ts の alias、proj、replications に対する理論的背景として用い、Rマニュアルの関数仕様と区別する。</p>",
+      "apiFunctions": [
+        "alias",
+        "proj",
+        "replications"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/aovTables.ts"
+      ]
+    },
+    {
+      "id": "chatfield_yar1991",
+      "citationKey": "chatfield_yar1991",
+      "type": "article",
+      "title": "Prediction Intervals for Multiplicative Holt-Winters",
+      "authors": [
+        "Chatfield C",
+        "Yar M"
+      ],
+      "year": 1991,
+      "publication": {
+        "journal": "International Journal of Forecasting",
+        "volume": 7,
+        "pages": "31-37"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0169-2070(91)90030-2"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0169-2070(91)90030-2",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0169-2070(91)90030-2"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/science/article/pii/0169207091900302"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>乗法型 Holt-Winters 法の予測区間を扱う原著。src/timeseries/holtWinters.ts の季節係数比 s_h / s_{h-j} を含む乗法型予測誤差分散式の根拠。</p>",
+      "apiFunctions": [
+        "forecast",
+        "predictHoltWinters"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "experiments/tsmeta120-log.md",
+        "oracle/tsmeta-behaviour.md",
+        "src/timeseries/forecastDispatch.ts",
+        "src/timeseries/holtWinters.ts"
+      ]
+    },
+    {
       "id": "cheng1978",
       "citationKey": "cheng1978",
       "type": "article",
@@ -4070,6 +4191,47 @@
       "sourceFiles": []
     },
     {
+      "id": "ckmeans_manual_2026",
+      "citationKey": "ckmeans_manual_2026",
+      "type": "webpage",
+      "title": "Ckmeans.1d.dp 4.3.6: Official Reference Manual",
+      "authors": [
+        "Song J",
+        "Zhong H",
+        "Wang H"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "identifiers": {
+        "DOI": "10.32614/CRAN.package.Ckmeans.1d.dp"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp"
+        },
+        {
+          "label": "CRAN reference manual",
+          "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN が公開する Ckmeans.1d.dp 4.3.6 の公式リファレンス。重み付き一次元 k-means の引数・返却値、Gaussian mixture BIC、同値データに対する新 BIC と旧版 3.4.12 の選択肢を確認するための版固定の仕様資料。Wang & Song (2011) と Song & Zhong (2020) の方法論論文を補完するが、rStats.js は外部パッケージのコードを移植していない。rStats.js の method オプションは互換性のため受け付け、内部では独自の divide-and-conquer DP を用いる。</p>",
+      "apiFunctions": [
+        "ckmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/ckmeans.ts"
+      ]
+    },
+    {
       "id": "ckmeans2011",
       "citationKey": "ckmeans2011",
       "type": "article",
@@ -4110,6 +4272,55 @@
       "sourceFiles": [
         "experiments/cluster138-log.md",
         "src/multivariate/ckmeans.ts"
+      ]
+    },
+    {
+      "id": "classint_manual_2025",
+      "citationKey": "classint_manual_2025",
+      "type": "webpage",
+      "title": "classInt 0.4-11: Choose Univariate Class Intervals — Reference Manual",
+      "authors": [
+        "Bivand R",
+        "Denney B",
+        "Dunlap R",
+        "Hernangómez D",
+        "Ono H",
+        "Parry J",
+        "Stigler M"
+      ],
+      "year": 2025,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "identifiers": {
+        "DOI": "10.32614/CRAN.package.classInt"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.classInt",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/CRAN.package.classInt"
+        },
+        {
+          "label": "CRAN reference manual",
+          "url": "https://cran.r-project.org/web/packages/classInt/refman/classInt.html"
+        },
+        {
+          "label": "CRAN package page",
+          "url": "https://cran.r-project.org/web/packages/classInt/index.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN の classInt 0.4-11 公式リファレンス。classIntervals の style 名、引数、区間閉包、サンプリング、各スタイルの出力規則を確認する互換性資料。原著論文の代替ではないため、fisher、jenks、headtails、bclust、dpih などは各手法の原著も併記する。classIntervals の個別ヘルプには box スタイルも記載されている。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts"
       ]
     },
     {
@@ -7637,6 +7848,41 @@
       ]
     },
     {
+      "id": "forgy1965",
+      "citationKey": "forgy1965",
+      "type": "article",
+      "title": "Cluster analysis of multivariate data: efficiency versus interpretability of classifications",
+      "authors": [
+        "Forgy EW"
+      ],
+      "year": 1965,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 21,
+        "pages": "768-769"
+      },
+      "links": [
+        {
+          "label": "CiNii",
+          "url": "https://cir.nii.ac.jp/crid/1571980074621944832"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>初期中心への割当てと各クラスタの重心再計算を反復する Forgy 型 k-means の原著。src/multivariate/kmeans.ts の algorithm=Forgy、および src/multivariate/classIntervals.ts の style=kmeans で algorithm=Forgy を選んだ場合の根拠。</p>",
+      "apiFunctions": [
+        "classIntervals",
+        "kmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
+        "src/multivariate/kmeans.ts"
+      ]
+    },
+    {
       "id": "forsythe_malcolm_moler1977_book",
       "citationKey": "forsythe_malcolm_moler1977_book",
       "type": "book",
@@ -10907,16 +11153,9 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>多変量平均の検定に用いる Hotelling T-squared 統計量の原著。src/multivariate/manova.ts の Hotelling–Lawley trace と関連統計量の背景資料。</p>",
-      "apiFunctions": [
-        "manova",
-        "manovaSummary"
-      ],
-      "apiAreas": [
-        "multivariate"
-      ],
-      "sourceFiles": [
-        "src/multivariate/manova.ts"
-      ]
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "hotelling1933",
@@ -11023,6 +11262,43 @@
       ],
       "sourceFiles": [
         "src/descriptive/qccTools.ts"
+      ]
+    },
+    {
+      "id": "hotelling1951",
+      "citationKey": "hotelling1951",
+      "type": "book_chapter",
+      "title": "A Generalized T Test and Measure of Multivariate Dispersion",
+      "authors": [
+        "Hotelling H"
+      ],
+      "year": 1951,
+      "publication": {
+        "containerTitle": "Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability",
+        "editors": [
+          "Neyman J"
+        ],
+        "publisher": "University of California Press",
+        "volume": 2,
+        "pages": "23-41"
+      },
+      "links": [
+        {
+          "label": "Project Euclid",
+          "url": "https://projecteuclid.org/euclid.bsmsp/1200500217"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>多変量分散と一般化 T 検定を扱う Berkeley Symposium の論文。MANOVA の Hotelling–Lawley trace（一般化固有値の和）に関する原典の一つとして src/multivariate/manova.ts の対応統計量に用いる。Hotelling (1931) の一標本 T² 論文とは区別する。</p>",
+      "apiFunctions": [
+        "manova",
+        "manovaSummary"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/manova.ts"
       ]
     },
     {
@@ -11493,6 +11769,52 @@
       "sourceFiles": [
         "src/timeseries/autoArima.ts",
         "src/timeseries/forecastUtils.ts"
+      ]
+    },
+    {
+      "id": "hyndman_koehler_snyder_grose2005",
+      "citationKey": "hyndman_koehler_snyder_grose2005",
+      "type": "article",
+      "title": "Prediction Intervals for Exponential Smoothing Using Two New Classes of State Space Models",
+      "authors": [
+        "Hyndman RJ",
+        "Koehler AB",
+        "Snyder RD",
+        "Grose S"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "Journal of Forecasting",
+        "volume": 24,
+        "issue": 1,
+        "pages": "17-37"
+      },
+      "identifiers": {
+        "DOI": "10.1002/for.963"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/for.963",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/for.963"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/for.963"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>指数平滑法を状態空間モデルとして表現し、予測区間を導く原著。src/timeseries/ets.ts の ETS クラス別予測誤差分散、厳密モーメント、および解析式が使えないモデルでのシミュレーション区間の理論的根拠。Hyndman et al. (2008) 第6章を補完する。</p>",
+      "apiFunctions": [
+        "forecastEts"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "experiments/tsmeta120-log.md",
+        "oracle/tsmeta-behaviour.md",
+        "src/timeseries/ets.ts"
       ]
     },
     {
@@ -14393,6 +14715,48 @@
       ]
     },
     {
+      "id": "lawley1938",
+      "citationKey": "lawley1938",
+      "type": "article",
+      "title": "A Generalization of Fisher's z Test",
+      "authors": [
+        "Lawley DN"
+      ],
+      "year": 1938,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 30,
+        "issue": "1-2",
+        "pages": "180-187"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/30.1-2.180"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/30.1-2.180",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/30.1-2.180"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/30/1-2/180/176616"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Lawley–Hotelling trace に関する原著の一つ。MANOVA の一般化根の和による統計量の方法論的根拠として src/multivariate/manova.ts の Hotelling-Lawley 統計量に対応する。Hotelling (1931) の一標本 T² と混同しない。</p>",
+      "apiFunctions": [
+        "manova",
+        "manovaSummary"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "src/multivariate/manova.ts"
+      ]
+    },
+    {
       "id": "lawley1940",
       "citationKey": "lawley1940",
       "type": "article",
@@ -15464,6 +15828,42 @@
         "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts",
         "src/multivariate/kmeans.ts"
+      ]
+    },
+    {
+      "id": "maechler2012_log1mexp",
+      "citationKey": "maechler2012_log1mexp",
+      "type": "webpage",
+      "title": "Accurately Computing log(1 - exp(-|a|))",
+      "authors": [
+        "Mächler M"
+      ],
+      "year": 2012,
+      "publication": {
+        "publisher": "Rmpfr / CRAN"
+      },
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf"
+        },
+        {
+          "label": "Rmpfr package",
+          "url": "https://cran.r-project.org/package=Rmpfr"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>log1mexp(x) を log(-expm1(-x)) と log1p(-exp(-x)) のどちらで評価するかを切り替える最適なしきい値を、高精度演算で理論・数値の両面から検証したノート。log1pexp の安定な切替点も扱う。src/special/log1p.ts と src/internal/ddexp.ts の分岐の根拠。</p>",
+      "apiFunctions": [
+        "log1mexp",
+        "log1pexp"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/internal/ddexp.ts",
+        "src/special/log1p.ts"
       ]
     },
     {
@@ -18668,6 +19068,37 @@
       ]
     },
     {
+      "id": "r_base_pretty_manual_2026",
+      "citationKey": "r_base_pretty_manual_2026",
+      "type": "webpage",
+      "title": "R: Pretty Breakpoints (base package documentation)",
+      "authors": [
+        "R Core Team"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "R Core Team"
+      },
+      "links": [
+        {
+          "label": "R-devel base manual",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>R base の pretty() がデータ範囲を覆う 1・2・5 × 10 の丸い等間隔ブレークを選ぶ公式仕様。src/multivariate/classIntervals.ts の style=pretty が利用するブレークポイントの意味とオプションを確認するためのマニュアルであり、独立した方法論論文ではない。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts"
+      ]
+    },
+    {
       "id": "r_covwt_manual",
       "citationKey": "r_covwt_manual",
       "type": "webpage",
@@ -18699,6 +19130,195 @@
       ],
       "sourceFiles": [
         "src/multivariate/princomp.ts"
+      ]
+    },
+    {
+      "id": "r_stats_manual_2026",
+      "citationKey": "r_stats_manual_2026",
+      "type": "webpage",
+      "title": "R: The R Stats Package — Official Reference Manual",
+      "authors": [
+        "R Core Team"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "R Core Team"
+      },
+      "links": [
+        {
+          "label": "R-devel stats reference",
+          "url": "https://stat.ethz.ch/CRAN/doc/manuals/r-devel/packages/stats/refman/stats.html"
+        },
+        {
+          "label": "SSasymp",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasymp.html"
+        },
+        {
+          "label": "SSasympOff",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOff.html"
+        },
+        {
+          "label": "SSasympOrig",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOrig.html"
+        },
+        {
+          "label": "SSbiexp",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSbiexp.html"
+        },
+        {
+          "label": "SSfol",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfol.html"
+        },
+        {
+          "label": "SSfpl",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfpl.html"
+        },
+        {
+          "label": "SSgompertz",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSgompertz.html"
+        },
+        {
+          "label": "SSlogis",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSlogis.html"
+        },
+        {
+          "label": "SSmicmen",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSmicmen.html"
+        },
+        {
+          "label": "SSweibull",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSweibull.html"
+        },
+        {
+          "label": "getInitial",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/getInitial.html"
+        },
+        {
+          "label": "alias",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/alias.html"
+        },
+        {
+          "label": "dummy.coef",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/dummy.coef.html"
+        },
+        {
+          "label": "model.tables",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/model.tables.html"
+        },
+        {
+          "label": "proj",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/proj.html"
+        },
+        {
+          "label": "replications",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/replications.html"
+        },
+        {
+          "label": "se.contrast",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/se.contrast.html"
+        },
+        {
+          "label": "optim / optimHess",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html"
+        },
+        {
+          "label": "nlm",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nlm.html"
+        },
+        {
+          "label": "integrate",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/integrate.html"
+        },
+        {
+          "label": "optimize",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optimize.html"
+        },
+        {
+          "label": "uniroot",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/uniroot.html"
+        },
+        {
+          "label": "HoltWinters / predict.HoltWinters",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/HoltWinters.html"
+        },
+        {
+          "label": "Beta distribution",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html"
+        },
+        {
+          "label": "Gamma distribution",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p><p>同じ公式マニュアルの optim.html は optim / optimHess の各手法と制御引数、nlm.html は Newton 型最小化、integrate.html は QUADPACK と既定の誤差許容値、optimize.html / uniroot.html は Brent の一次元最小化・求根の API 仕様を確認するために用いる。</p><p>HoltWinters.html は stats の HoltWinters / predict.HoltWinters の引数・返却値・予測区間オプションを確認するために用いる。予測区間の分散式そのものは Yar & Chatfield (1990) と Chatfield & Yar (1991) を参照する。</p><p>Beta.html と GammaDist.html は dbeta / pbeta / qbeta および dgamma / pgamma / qgamma の引数・端点・tail/log オプションと返却値の API 仕様を確認するために用いる。密度・CDF・分位点の数値アルゴリズムは Loader、DiDonato & Morris、Temme、Wilson & Hilferty などの方法文献を別に参照する。</p>",
+      "apiFunctions": [
+        "SSasymp",
+        "SSasympOff",
+        "SSasympOrig",
+        "SSbiexp",
+        "SSfol",
+        "SSfpl",
+        "SSgompertz",
+        "SSlogis",
+        "SSmicmen",
+        "SSweibull",
+        "alias",
+        "dbeta",
+        "dgamma",
+        "dist",
+        "dummyCoef",
+        "forecast",
+        "getInitial",
+        "holtWinters",
+        "integrate",
+        "modelTables",
+        "nlm",
+        "optim",
+        "optimHess",
+        "optimize",
+        "pbeta",
+        "pgamma",
+        "predictHoltWinters",
+        "proj",
+        "qbeta",
+        "qgamma",
+        "replications",
+        "seContrast",
+        "uniroot"
+      ],
+      "apiAreas": [
+        "distributions",
+        "multivariate",
+        "numerics",
+        "regression",
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "experiments/tsmeta120-log.md",
+        "oracle/tsmeta-behaviour.md",
+        "src/distributions/beta.ts",
+        "src/distributions/gamma.ts",
+        "src/integrate/quadpack.ts",
+        "src/internal/invert.ts",
+        "src/models/aovTables.ts",
+        "src/models/selfStart.ts",
+        "src/multivariate/dist.ts",
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
+        "src/optim/localmin.ts",
+        "src/optim/nlm.ts",
+        "src/optim/optim.ts",
+        "src/special/beta.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts",
+        "src/timeseries/forecastDispatch.ts",
+        "src/timeseries/holtWinters.ts"
       ]
     },
     {
@@ -19938,6 +20558,49 @@
       ]
     },
     {
+      "id": "schnabel_koonatz_weiss1985",
+      "citationKey": "schnabel_koonatz_weiss1985",
+      "type": "article",
+      "title": "A Modular System of Algorithms for Unconstrained Minimization",
+      "authors": [
+        "Schnabel RB",
+        "Koonatz JE",
+        "Weiss BE"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "ACM Transactions on Mathematical Software",
+        "volume": 11,
+        "issue": 4,
+        "pages": "419-440"
+      },
+      "identifiers": {
+        "DOI": "10.1145/6187.6192"
+      },
+      "canonicalDOI": "https://doi.org/10.1145/6187.6192",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/6187.6192"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://dl.acm.org/doi/10.1145/6187.6192"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>非制約最小化のモジュール型アルゴリズム群を記述する論文。R の nlm 公式マニュアルが Dennis & Schnabel (1983) と併記する実装・アルゴリズム参照先。src/optim/nlm.ts の Newton 型 line-search 最小化の補助的根拠。</p>",
+      "apiFunctions": [
+        "nlm"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/optim/nlm.ts"
+      ]
+    },
+    {
       "id": "schoenfeld1983",
       "citationKey": "schoenfeld1983",
       "type": "article",
@@ -21124,6 +21787,54 @@
       ]
     },
     {
+      "id": "song_zhong2020",
+      "citationKey": "song_zhong2020",
+      "type": "article",
+      "title": "Efficient weighted univariate clustering maps outstanding dysregulated genomic zones in human cancers",
+      "authors": [
+        "Song M",
+        "Zhong H"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "Bioinformatics",
+        "volume": 36,
+        "issue": 20,
+        "pages": "5027-5036"
+      },
+      "identifiers": {
+        "DOI": "10.1093/bioinformatics/btaa613",
+        "PMID": "32619008"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/bioinformatics/btaa613",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/bioinformatics/btaa613"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32619008/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/bioinformatics/article/36/20/5027/5866975"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>重み付き一次元クラスタリングの最適性・再現性と、動的計画法を高速化するアルゴリズムを示す原著。src/multivariate/ckmeans.ts の重み付き k-means 目的関数と最適分割の理論的根拠として Wang & Song (2011) を補完する。rStats.js は独自の divide-and-conquer DP を実装しており、論文やパッケージのコードを移植したものではない。</p>",
+      "apiFunctions": [
+        "ckmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/ckmeans.ts"
+      ]
+    },
+    {
       "id": "spearman1904",
       "citationKey": "spearman1904",
       "type": "article",
@@ -22006,6 +22717,49 @@
         "src/models/coxme.ts",
         "src/models/coxphResiduals.ts",
         "src/models/survfitCoxph.ts"
+      ]
+    },
+    {
+      "id": "thompson_barnett1987_bessel",
+      "citationKey": "thompson_barnett1987_bessel",
+      "type": "article",
+      "title": "Modified Bessel Functions Iν(z) and Kν(z) of Real Order and Complex Argument, to Selected Accuracy",
+      "authors": [
+        "Thompson IJ",
+        "Barnett AR"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "Computer Physics Communications",
+        "volume": 47,
+        "issue": "2-3",
+        "pages": "245-257"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0010-4655(87)90111-1"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0010-4655(87)90111-1",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0010-4655(87)90111-1"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/science/article/pii/0010465587901111"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>実数次数・複素引数の modified Bessel Iν/Kν を選択精度で計算する BESSCC の原著。Steed の連分数と隣接次数の比を用いる src/special/besselIK.ts の cf2IKScaled の根拠。論文自身は Temme (1975) の小引数法も参照する。</p>",
+      "apiFunctions": [
+        "besselI",
+        "besselK"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/special/besselIK.ts"
       ]
     },
     {
@@ -23700,6 +24454,53 @@
       ]
     },
     {
+      "id": "wilson_hilferty1931",
+      "citationKey": "wilson_hilferty1931",
+      "type": "article",
+      "title": "The Distribution of Chi-Square",
+      "authors": [
+        "Wilson EB",
+        "Hilferty MM"
+      ],
+      "year": 1931,
+      "publication": {
+        "journal": "Proceedings of the National Academy of Sciences",
+        "volume": 17,
+        "issue": 12,
+        "pages": "684-688"
+      },
+      "identifiers": {
+        "DOI": "10.1073/pnas.17.12.684",
+        "PMID": "16577411"
+      },
+      "canonicalDOI": "https://doi.org/10.1073/pnas.17.12.684",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1073/pnas.17.12.684"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16577411/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>カイ二乗分布の立方根変換近似（Wilson-Hilferty transformation）の原著。src/distributions/gamma.ts の qgammaStd が深い裾で用いる Gamma(shape, 1) 分位点の初期値 x = a(1 - 1/(9a) + z/√(9a))³ の根拠。</p>",
+      "apiFunctions": [
+        "qgamma"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/gamma.ts",
+        "src/internal/invert.ts",
+        "src/special/gamma.ts",
+        "src/special/igam.ts",
+        "src/special/igami.ts"
+      ]
+    },
+    {
       "id": "wilson1927",
       "citationKey": "wilson1927",
       "type": "article",
@@ -23940,6 +24741,51 @@
       ],
       "sourceFiles": [
         "src/causal/balance.ts"
+      ]
+    },
+    {
+      "id": "yar_chatfield1990",
+      "citationKey": "yar_chatfield1990",
+      "type": "article",
+      "title": "Prediction Intervals for the Holt-Winters Forecasting Procedure",
+      "authors": [
+        "Yar M",
+        "Chatfield C"
+      ],
+      "year": 1990,
+      "publication": {
+        "journal": "International Journal of Forecasting",
+        "volume": 6,
+        "pages": "127-137"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0169-2070(90)90054-3"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0169-2070(90)90054-3",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0169-2070(90)90054-3"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/science/article/pii/0169207090900543"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>加法型 Holt-Winters 法の予測誤差分散と予測区間を導く原著。src/timeseries/holtWinters.ts の additive / non-seasonal 予測区間の ψ_j による分散式の根拠。</p>",
+      "apiFunctions": [
+        "forecast",
+        "predictHoltWinters"
+      ],
+      "apiAreas": [
+        "timeseries"
+      ],
+      "sourceFiles": [
+        "experiments/tsmeta120-log.md",
+        "oracle/tsmeta-behaviour.md",
+        "src/timeseries/forecastDispatch.ts",
+        "src/timeseries/holtWinters.ts"
       ]
     },
     {
@@ -24508,777 +25354,6 @@
       ],
       "sourceFiles": [
         "src/htest/roc.ts"
-      ]
-    },
-    {
-      "id": "r_stats_manual_2026",
-      "citationKey": "r_stats_manual_2026",
-      "type": "webpage",
-      "title": "R: The R Stats Package — Official Reference Manual",
-      "authors": [
-        "R Core Team"
-      ],
-      "year": 2026,
-      "publication": {
-        "publisher": "R Core Team"
-      },
-      "links": [
-        {
-          "label": "R-devel stats reference",
-          "url": "https://stat.ethz.ch/CRAN/doc/manuals/r-devel/packages/stats/refman/stats.html"
-        },
-        {
-          "label": "SSasymp",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasymp.html"
-        },
-        {
-          "label": "SSasympOff",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOff.html"
-        },
-        {
-          "label": "SSasympOrig",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOrig.html"
-        },
-        {
-          "label": "SSbiexp",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSbiexp.html"
-        },
-        {
-          "label": "SSfol",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfol.html"
-        },
-        {
-          "label": "SSfpl",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfpl.html"
-        },
-        {
-          "label": "SSgompertz",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSgompertz.html"
-        },
-        {
-          "label": "SSlogis",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSlogis.html"
-        },
-        {
-          "label": "SSmicmen",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSmicmen.html"
-        },
-        {
-          "label": "SSweibull",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSweibull.html"
-        },
-        {
-          "label": "getInitial",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/getInitial.html"
-        },
-        {
-          "label": "alias",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/alias.html"
-        },
-        {
-          "label": "dummy.coef",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/dummy.coef.html"
-        },
-        {
-          "label": "model.tables",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/model.tables.html"
-        },
-        {
-          "label": "proj",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/proj.html"
-        },
-        {
-          "label": "replications",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/replications.html"
-        },
-        {
-          "label": "se.contrast",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/se.contrast.html"
-        },
-        {
-          "label": "optim / optimHess",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html"
-        },
-        {
-          "label": "nlm",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nlm.html"
-        },
-        {
-          "label": "integrate",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/integrate.html"
-        },
-        {
-          "label": "optimize",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optimize.html"
-        },
-        {
-          "label": "uniroot",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/uniroot.html"
-        },
-        {
-          "label": "HoltWinters / predict.HoltWinters",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/HoltWinters.html"
-        },
-        {
-          "label": "Beta distribution",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html"
-        },
-        {
-          "label": "Gamma distribution",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p><p>同じ公式マニュアルの optim.html は optim / optimHess の各手法と制御引数、nlm.html は Newton 型最小化、integrate.html は QUADPACK と既定の誤差許容値、optimize.html / uniroot.html は Brent の一次元最小化・求根の API 仕様を確認するために用いる。</p><p>HoltWinters.html は stats の HoltWinters / predict.HoltWinters の引数・返却値・予測区間オプションを確認するために用いる。予測区間の分散式そのものは Yar & Chatfield (1990) と Chatfield & Yar (1991) を参照する。</p><p>Beta.html と GammaDist.html は dbeta / pbeta / qbeta および dgamma / pgamma / qgamma の引数・端点・tail/log オプションと返却値の API 仕様を確認するために用いる。密度・CDF・分位点の数値アルゴリズムは Loader、DiDonato & Morris、Temme、Wilson & Hilferty などの方法文献を別に参照する。</p>",
-      "apiFunctions": [
-        "SSasymp",
-        "SSasympOff",
-        "SSasympOrig",
-        "SSbiexp",
-        "SSfol",
-        "SSfpl",
-        "SSgompertz",
-        "SSlogis",
-        "SSmicmen",
-        "SSweibull",
-        "alias",
-        "dbeta",
-        "dgamma",
-        "dummyCoef",
-        "forecast",
-        "getInitial",
-        "holtWinters",
-        "integrate",
-        "modelTables",
-        "nlm",
-        "optim",
-        "optimHess",
-        "optimize",
-        "pbeta",
-        "pgamma",
-        "predictHoltWinters",
-        "proj",
-        "qbeta",
-        "qgamma",
-        "replications",
-        "seContrast",
-        "uniroot"
-      ],
-      "apiAreas": [
-        "distributions",
-        "numerics",
-        "regression",
-        "timeseries"
-      ],
-      "sourceFiles": [
-        "experiments/tsmeta120-log.md",
-        "oracle/tsmeta-behaviour.md",
-        "src/distributions/beta.ts",
-        "src/distributions/gamma.ts",
-        "src/integrate/quadpack.ts",
-        "src/internal/invert.ts",
-        "src/models/aovTables.ts",
-        "src/models/selfStart.ts",
-        "src/numerics/integrate.ts",
-        "src/optim/lbfgsb.ts",
-        "src/optim/localmin.ts",
-        "src/optim/nlm.ts",
-        "src/optim/optim.ts",
-        "src/special/beta.ts",
-        "src/special/gamma.ts",
-        "src/special/igam.ts",
-        "src/special/igami.ts",
-        "src/special/incbet.ts",
-        "src/special/incbetLargeA.ts",
-        "src/special/incbetTemme.ts",
-        "src/special/loader.ts",
-        "src/timeseries/forecastDispatch.ts",
-        "src/timeseries/holtWinters.ts"
-      ]
-    },
-    {
-      "id": "chambers_freeny_heiberger1992",
-      "citationKey": "chambers_freeny_heiberger1992",
-      "type": "book_chapter",
-      "title": "Analysis of Variance; Designed Experiments",
-      "authors": [
-        "Chambers JM",
-        "Freeny AE",
-        "Heiberger RM"
-      ],
-      "year": 1992,
-      "publication": {
-        "containerTitle": "Statistical Models in S",
-        "editors": [
-          "Chambers JM",
-          "Hastie TJ"
-        ],
-        "publisher": "Wadsworth & Brooks/Cole Advanced Books & Software"
-      },
-      "identifiers": {
-        "ISBN": "0534167659"
-      },
-      "links": [
-        {
-          "label": "CiNii",
-          "url": "https://ci.nii.ac.jp/ncid/BA18464264"
-        },
-        {
-          "label": "Google Books",
-          "url": "https://books.google.com/books?id=uyfvAAAAMAAJ"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>実験計画における分散分析、因子効果、バランス、エイリアシング、射影の計算を扱う Statistical Models in S 第5章。R stats の alias、proj、replications の公式マニュアルがこの章を明示的に引用している。src/models/aovTables.ts の alias、proj、replications に対する理論的背景として用い、Rマニュアルの関数仕様と区別する。</p>",
-      "apiFunctions": [
-        "alias",
-        "proj",
-        "replications"
-      ],
-      "apiAreas": [
-        "regression"
-      ],
-      "sourceFiles": [
-        "src/models/aovTables.ts"
-      ]
-    },
-    {
-      "id": "song_zhong2020",
-      "citationKey": "song_zhong2020",
-      "type": "article",
-      "title": "Efficient weighted univariate clustering maps outstanding dysregulated genomic zones in human cancers",
-      "authors": [
-        "Song M",
-        "Zhong H"
-      ],
-      "year": 2020,
-      "publication": {
-        "journal": "Bioinformatics",
-        "volume": 36,
-        "issue": 20,
-        "pages": "5027-5036"
-      },
-      "identifiers": {
-        "DOI": "10.1093/bioinformatics/btaa613",
-        "PMID": "32619008"
-      },
-      "canonicalDOI": "https://doi.org/10.1093/bioinformatics/btaa613",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1093/bioinformatics/btaa613"
-        },
-        {
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/32619008/"
-        },
-        {
-          "label": "Publisher",
-          "url": "https://academic.oup.com/bioinformatics/article/36/20/5027/5866975"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>重み付き一次元クラスタリングの最適性・再現性と、動的計画法を高速化するアルゴリズムを示す原著。src/multivariate/ckmeans.ts の重み付き k-means 目的関数と最適分割の理論的根拠として Wang & Song (2011) を補完する。rStats.js は独自の divide-and-conquer DP を実装しており、論文やパッケージのコードを移植したものではない。</p>",
-      "apiFunctions": [
-        "ckmeans"
-      ],
-      "apiAreas": [
-        "multivariate"
-      ],
-      "sourceFiles": [
-        "experiments/cluster138-log.md",
-        "src/multivariate/ckmeans.ts"
-      ]
-    },
-    {
-      "id": "ckmeans_manual_2026",
-      "citationKey": "ckmeans_manual_2026",
-      "type": "webpage",
-      "title": "Ckmeans.1d.dp 4.3.6: Official Reference Manual",
-      "authors": [
-        "Song J",
-        "Zhong H",
-        "Wang H"
-      ],
-      "year": 2026,
-      "publication": {
-        "publisher": "CRAN"
-      },
-      "identifiers": {
-        "DOI": "10.32614/CRAN.package.Ckmeans.1d.dp"
-      },
-      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp"
-        },
-        {
-          "label": "CRAN reference manual",
-          "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>CRAN が公開する Ckmeans.1d.dp 4.3.6 の公式リファレンス。重み付き一次元 k-means の引数・返却値、Gaussian mixture BIC、同値データに対する新 BIC と旧版 3.4.12 の選択肢を確認するための版固定の仕様資料。Wang & Song (2011) と Song & Zhong (2020) の方法論論文を補完するが、rStats.js は外部パッケージのコードを移植していない。rStats.js の method オプションは互換性のため受け付け、内部では独自の divide-and-conquer DP を用いる。</p>",
-      "apiFunctions": [
-        "ckmeans"
-      ],
-      "apiAreas": [
-        "multivariate"
-      ],
-      "sourceFiles": [
-        "experiments/cluster138-log.md",
-        "src/multivariate/ckmeans.ts"
-      ]
-    },
-    {
-      "id": "classint_manual_2025",
-      "citationKey": "classint_manual_2025",
-      "type": "webpage",
-      "title": "classInt 0.4-11: Choose Univariate Class Intervals — Reference Manual",
-      "authors": [
-        "Bivand R",
-        "Denney B",
-        "Dunlap R",
-        "Hernangómez D",
-        "Ono H",
-        "Parry J",
-        "Stigler M"
-      ],
-      "year": 2025,
-      "publication": {
-        "publisher": "CRAN"
-      },
-      "identifiers": {
-        "DOI": "10.32614/CRAN.package.classInt"
-      },
-      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.classInt",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.32614/CRAN.package.classInt"
-        },
-        {
-          "label": "CRAN reference manual",
-          "url": "https://cran.r-project.org/web/packages/classInt/refman/classInt.html"
-        },
-        {
-          "label": "CRAN package page",
-          "url": "https://cran.r-project.org/web/packages/classInt/index.html"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>CRAN の classInt 0.4-11 公式リファレンス。classIntervals の style 名、引数、区間閉包、サンプリング、各スタイルの出力規則を確認する互換性資料。原著論文の代替ではないため、fisher、jenks、headtails、bclust、dpih などは各手法の原著も併記する。classIntervals の個別ヘルプには box スタイルも記載されている。</p>",
-      "apiFunctions": [
-        "classIntervals"
-      ],
-      "apiAreas": [
-        "multivariate"
-      ],
-      "sourceFiles": [
-        "experiments/cluster138-log.md",
-        "src/multivariate/classIntervals.ts"
-      ]
-    },
-    {
-      "id": "r_base_pretty_manual_2026",
-      "citationKey": "r_base_pretty_manual_2026",
-      "type": "webpage",
-      "title": "R: Pretty Breakpoints (base package documentation)",
-      "authors": [
-        "R Core Team"
-      ],
-      "year": 2026,
-      "publication": {
-        "publisher": "R Core Team"
-      },
-      "links": [
-        {
-          "label": "R-devel base manual",
-          "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>R base の pretty() がデータ範囲を覆う 1・2・5 × 10 の丸い等間隔ブレークを選ぶ公式仕様。src/multivariate/classIntervals.ts の style=pretty が利用するブレークポイントの意味とオプションを確認するためのマニュアルであり、独立した方法論論文ではない。</p>",
-      "apiFunctions": [
-        "classIntervals"
-      ],
-      "apiAreas": [
-        "multivariate"
-      ],
-      "sourceFiles": [
-        "experiments/cluster138-log.md",
-        "src/multivariate/classIntervals.ts"
-      ]
-    },
-    {
-      "id": "forgy1965",
-      "citationKey": "forgy1965",
-      "type": "article",
-      "title": "Cluster analysis of multivariate data: efficiency versus interpretability of classifications",
-      "authors": [
-        "Forgy EW"
-      ],
-      "year": 1965,
-      "publication": {
-        "journal": "Biometrics",
-        "volume": 21,
-        "pages": "768-769"
-      },
-      "links": [
-        {
-          "label": "CiNii",
-          "url": "https://cir.nii.ac.jp/crid/1571980074621944832"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>初期中心への割当てと各クラスタの重心再計算を反復する Forgy 型 k-means の原著。src/multivariate/kmeans.ts の algorithm=Forgy、および src/multivariate/classIntervals.ts の style=kmeans で algorithm=Forgy を選んだ場合の根拠。</p>",
-      "apiFunctions": [
-        "classIntervals",
-        "kmeans"
-      ],
-      "apiAreas": [
-        "multivariate"
-      ],
-      "sourceFiles": [
-        "experiments/cluster138-log.md",
-        "src/multivariate/classIntervals.ts",
-        "src/multivariate/kmeans.ts"
-      ]
-    },
-    {
-      "id": "schnabel_koonatz_weiss1985",
-      "citationKey": "schnabel_koonatz_weiss1985",
-      "type": "article",
-      "title": "A Modular System of Algorithms for Unconstrained Minimization",
-      "authors": [
-        "Schnabel RB",
-        "Koonatz JE",
-        "Weiss BE"
-      ],
-      "year": 1985,
-      "publication": {
-        "journal": "ACM Transactions on Mathematical Software",
-        "volume": 11,
-        "issue": 4,
-        "pages": "419-440"
-      },
-      "identifiers": {
-        "DOI": "10.1145/6187.6192"
-      },
-      "canonicalDOI": "https://doi.org/10.1145/6187.6192",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1145/6187.6192"
-        },
-        {
-          "label": "Publisher",
-          "url": "https://dl.acm.org/doi/10.1145/6187.6192"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>非制約最小化のモジュール型アルゴリズム群を記述する論文。R の nlm 公式マニュアルが Dennis & Schnabel (1983) と併記する実装・アルゴリズム参照先。src/optim/nlm.ts の Newton 型 line-search 最小化の補助的根拠。</p>",
-      "apiFunctions": [
-        "nlm"
-      ],
-      "apiAreas": [
-        "numerics"
-      ],
-      "sourceFiles": [
-        "src/optim/nlm.ts"
-      ]
-    },
-    {
-      "id": "yar_chatfield1990",
-      "citationKey": "yar_chatfield1990",
-      "type": "article",
-      "title": "Prediction Intervals for the Holt-Winters Forecasting Procedure",
-      "authors": [
-        "Yar M",
-        "Chatfield C"
-      ],
-      "year": 1990,
-      "publication": {
-        "journal": "International Journal of Forecasting",
-        "volume": 6,
-        "pages": "127-137"
-      },
-      "identifiers": {
-        "DOI": "10.1016/0169-2070(90)90054-3"
-      },
-      "canonicalDOI": "https://doi.org/10.1016/0169-2070(90)90054-3",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1016/0169-2070(90)90054-3"
-        },
-        {
-          "label": "Publisher",
-          "url": "https://www.sciencedirect.com/science/article/pii/0169207090900543"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>加法型 Holt-Winters 法の予測誤差分散と予測区間を導く原著。src/timeseries/holtWinters.ts の additive / non-seasonal 予測区間の ψ_j による分散式の根拠。</p>",
-      "apiFunctions": [
-        "forecast",
-        "predictHoltWinters"
-      ],
-      "apiAreas": [
-        "timeseries"
-      ],
-      "sourceFiles": [
-        "experiments/tsmeta120-log.md",
-        "oracle/tsmeta-behaviour.md",
-        "src/timeseries/forecastDispatch.ts",
-        "src/timeseries/holtWinters.ts"
-      ]
-    },
-    {
-      "id": "chatfield_yar1991",
-      "citationKey": "chatfield_yar1991",
-      "type": "article",
-      "title": "Prediction Intervals for Multiplicative Holt-Winters",
-      "authors": [
-        "Chatfield C",
-        "Yar M"
-      ],
-      "year": 1991,
-      "publication": {
-        "journal": "International Journal of Forecasting",
-        "volume": 7,
-        "pages": "31-37"
-      },
-      "identifiers": {
-        "DOI": "10.1016/0169-2070(91)90030-2"
-      },
-      "canonicalDOI": "https://doi.org/10.1016/0169-2070(91)90030-2",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1016/0169-2070(91)90030-2"
-        },
-        {
-          "label": "Publisher",
-          "url": "https://www.sciencedirect.com/science/article/pii/0169207091900302"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>乗法型 Holt-Winters 法の予測区間を扱う原著。src/timeseries/holtWinters.ts の季節係数比 s_h / s_{h-j} を含む乗法型予測誤差分散式の根拠。</p>",
-      "apiFunctions": [
-        "forecast",
-        "predictHoltWinters"
-      ],
-      "apiAreas": [
-        "timeseries"
-      ],
-      "sourceFiles": [
-        "experiments/tsmeta120-log.md",
-        "oracle/tsmeta-behaviour.md",
-        "src/timeseries/forecastDispatch.ts",
-        "src/timeseries/holtWinters.ts"
-      ]
-    },
-    {
-      "id": "hyndman_koehler_snyder_grose2005",
-      "citationKey": "hyndman_koehler_snyder_grose2005",
-      "type": "article",
-      "title": "Prediction Intervals for Exponential Smoothing Using Two New Classes of State Space Models",
-      "authors": [
-        "Hyndman RJ",
-        "Koehler AB",
-        "Snyder RD",
-        "Grose S"
-      ],
-      "year": 2005,
-      "publication": {
-        "journal": "Journal of Forecasting",
-        "volume": 24,
-        "issue": 1,
-        "pages": "17-37"
-      },
-      "identifiers": {
-        "DOI": "10.1002/for.963"
-      },
-      "canonicalDOI": "https://doi.org/10.1002/for.963",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1002/for.963"
-        },
-        {
-          "label": "Publisher",
-          "url": "https://onlinelibrary.wiley.com/doi/10.1002/for.963"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>指数平滑法を状態空間モデルとして表現し、予測区間を導く原著。src/timeseries/ets.ts の ETS クラス別予測誤差分散、厳密モーメント、および解析式が使えないモデルでのシミュレーション区間の理論的根拠。Hyndman et al. (2008) 第6章を補完する。</p>",
-      "apiFunctions": [
-        "forecastEts"
-      ],
-      "apiAreas": [
-        "timeseries"
-      ],
-      "sourceFiles": [
-        "experiments/tsmeta120-log.md",
-        "oracle/tsmeta-behaviour.md",
-        "src/timeseries/ets.ts"
-      ]
-    },
-    {
-      "id": "maechler2012_log1mexp",
-      "citationKey": "maechler2012_log1mexp",
-      "type": "webpage",
-      "title": "Accurately Computing log(1 - exp(-|a|))",
-      "authors": [
-        "Mächler M"
-      ],
-      "year": 2012,
-      "publication": {
-        "publisher": "Rmpfr / CRAN"
-      },
-      "links": [
-        {
-          "label": "PDF",
-          "url": "https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf"
-        },
-        {
-          "label": "Rmpfr package",
-          "url": "https://cran.r-project.org/package=Rmpfr"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>log1mexp(x) を log(-expm1(-x)) と log1p(-exp(-x)) のどちらで評価するかを切り替える最適なしきい値を、高精度演算で理論・数値の両面から検証したノート。log1pexp の安定な切替点も扱う。src/special/log1p.ts と src/internal/ddexp.ts の分岐の根拠。</p>",
-      "apiFunctions": [
-        "log1mexp",
-        "log1pexp"
-      ],
-      "apiAreas": [
-        "special"
-      ],
-      "sourceFiles": [
-        "src/internal/ddexp.ts",
-        "src/special/log1p.ts"
-      ]
-    },
-    {
-      "id": "boost_math_digamma_2006",
-      "citationKey": "boost_math_digamma_2006",
-      "type": "webpage",
-      "title": "Boost.Math Digamma Function: Implementation and Accuracy",
-      "authors": [
-        "Maddock J"
-      ],
-      "year": 2006,
-      "publication": {
-        "publisher": "Boost C++ Libraries"
-      },
-      "links": [
-        {
-          "label": "Boost 1.50.0 documentation",
-          "url": "https://www.boost.org/doc/libs/1_50_0/libs/math/doc/sf_and_dist/html/math_toolkit/special/sf_gamma/digamma.html"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>John Maddock が設計した digamma の [1, 2] 上の有理近似、その前後の反射・漸化式・漸近展開を説明する Boost.Math 公式文書。src/special/psigamma.ts の [1, 2] 有理近似が Boost.Math 由来であるというソースコメントを裏付ける。</p>",
-      "apiFunctions": [
-        "digamma"
-      ],
-      "apiAreas": [
-        "special"
-      ],
-      "sourceFiles": [
-        "src/special/psigamma.ts"
-      ]
-    },
-    {
-      "id": "thompson_barnett1987_bessel",
-      "citationKey": "thompson_barnett1987_bessel",
-      "type": "article",
-      "title": "Modified Bessel Functions Iν(z) and Kν(z) of Real Order and Complex Argument, to Selected Accuracy",
-      "authors": [
-        "Thompson IJ",
-        "Barnett AR"
-      ],
-      "year": 1987,
-      "publication": {
-        "journal": "Computer Physics Communications",
-        "volume": 47,
-        "issue": "2-3",
-        "pages": "245-257"
-      },
-      "identifiers": {
-        "DOI": "10.1016/0010-4655(87)90111-1"
-      },
-      "canonicalDOI": "https://doi.org/10.1016/0010-4655(87)90111-1",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1016/0010-4655(87)90111-1"
-        },
-        {
-          "label": "Publisher",
-          "url": "https://www.sciencedirect.com/science/article/pii/0010465587901111"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>実数次数・複素引数の modified Bessel Iν/Kν を選択精度で計算する BESSCC の原著。Steed の連分数と隣接次数の比を用いる src/special/besselIK.ts の cf2IKScaled の根拠。論文自身は Temme (1975) の小引数法も参照する。</p>",
-      "apiFunctions": [
-        "besselI",
-        "besselK"
-      ],
-      "apiAreas": [
-        "special"
-      ],
-      "sourceFiles": [
-        "src/special/besselIK.ts"
-      ]
-    },
-    {
-      "id": "wilson_hilferty1931",
-      "citationKey": "wilson_hilferty1931",
-      "type": "article",
-      "title": "The Distribution of Chi-Square",
-      "authors": [
-        "Wilson EB",
-        "Hilferty MM"
-      ],
-      "year": 1931,
-      "publication": {
-        "journal": "Proceedings of the National Academy of Sciences",
-        "volume": 17,
-        "issue": 12,
-        "pages": "684-688"
-      },
-      "identifiers": {
-        "DOI": "10.1073/pnas.17.12.684",
-        "PMID": "16577411"
-      },
-      "canonicalDOI": "https://doi.org/10.1073/pnas.17.12.684",
-      "links": [
-        {
-          "label": "DOI",
-          "url": "https://doi.org/10.1073/pnas.17.12.684"
-        },
-        {
-          "label": "PubMed",
-          "url": "https://pubmed.ncbi.nlm.nih.gov/16577411/"
-        }
-      ],
-      "hasJapaneseAnnotation": true,
-      "noteJa": "<p>カイ二乗分布の立方根変換近似（Wilson-Hilferty transformation）の原著。src/distributions/gamma.ts の qgammaStd が深い裾で用いる Gamma(shape, 1) 分位点の初期値 x = a(1 - 1/(9a) + z/√(9a))³ の根拠。</p>",
-      "apiFunctions": [
-        "qgamma"
-      ],
-      "apiAreas": [
-        "distributions"
-      ],
-      "sourceFiles": [
-        "src/distributions/gamma.ts",
-        "src/internal/invert.ts",
-        "src/special/gamma.ts",
-        "src/special/igam.ts",
-        "src/special/igami.ts"
       ]
     }
   ]
