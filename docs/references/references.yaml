@@ -4588,6 +4588,47 @@ references:
 
   # ─── 生存時間解析・競合リスク ─────────────────────────────────
 
+  amemiya1984:
+    type: article
+    authors: [Amemiya T]
+    year: 1984
+    title: "Tobit Models: A Survey"
+    journal: "Journal of Econometrics"
+    volume: 24
+    issue: "1-2"
+    pages: "3-61"
+    doi: "10.1016/0304-4076(84)90074-5"
+    links:
+      DOI: "https://doi.org/10.1016/0304-4076(84)90074-5"
+      Publisher: "https://www.sciencedirect.com/science/article/abs/pii/0304407684900745"
+      CiNii: "https://cir.nii.ac.jp/crid/1363107368971063552"
+    note_ja: |
+      <p>標準 Type I Tobit を含む打ち切り・切断従属変数モデルを尤度の形で分類し、推定と計算方法を整理した総説。src/models/tobit.ts の左・右打ち切りを伴う Type I Tobit の一般的背景。正規誤差の古典モデルの原著は Tobin (1958)、AFT 分布の仕様は Kalbfleisch & Prentice (2002) と区別する。</p>
+
+  aer_tobit_manual2026:
+    type: webpage
+    authors: [Kleiber C, Zeileis A]
+    year: 2026
+    title: "AER 1.2-17 Reference Manual: Tobit Regression"
+    publisher: "CRAN"
+    links:
+      AER manual PDF: "https://cran.r-project.org/web/packages/AER/AER.pdf#page=169"
+      AER tobit help: "https://cran.r-project.org/web/packages/AER/refman/AER.html#tobit"
+    note_ja: |
+      <p>AER 1.2-17 の公式 tobit マニュアル。left / right の打ち切り限界、dist を survreg に渡す仕様、既定の Tobin 型正規左打ち切りモデルを確認するための API・ソフトウェア資料であり、Tobit モデルの原著ではない。</p>
+
+  survival_survreg_manual2026:
+    type: webpage
+    authors: [Therneau TM, Lumley T]
+    year: 2026
+    title: "survival 3.8-13 Reference Manual: survreg and survreg.distributions"
+    publisher: "CRAN"
+    links:
+      survreg help: "https://cran.r-project.org/web/packages/survival/refman/survival.html#survreg"
+      survreg.distributions help: "https://cran.r-project.org/web/packages/survival/refman/survival.html#survreg.distributions"
+    note_ja: |
+      <p>survival 3.8-13 の公式マニュアル。location-scale 型の survreg と、extreme / gaussian / logistic / t、および Weibull / exponential / Rayleigh / lognormal / loglogistic の分布変換・パラメータ化を説明する。src/models/tobit.ts が dist / df / parms を survreg に渡す仕様の根拠であり、各分布の歴史的原著を主張するものではない。</p>
+
   tobin1958:
     type: article
     authors: [Tobin J]
