@@ -13327,8 +13327,8 @@
         },
         {
           "id": "cribari_neto_zeileis2010",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "beta regression mean/precision model, maximum likelihood and package implementation"
+          "role": "software-lineage",
+          "appliesTo": "R betareg package interface and software implementation lineage; not the original beta-regression model or bias-reduction algorithm."
         }
       ],
       "evidence": [
@@ -13350,8 +13350,8 @@
         },
         {
           "id": "cribari_neto_zeileis2010",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "beta regression mean/precision model, maximum likelihood and package implementation"
+          "role": "software-lineage",
+          "appliesTo": "R betareg package interface and software implementation lineage; not the original beta-regression model or bias-reduction algorithm."
         }
       ],
       "evidence": [
@@ -13373,8 +13373,18 @@
         },
         {
           "id": "cribari_neto_zeileis2010",
+          "role": "software-lineage",
+          "appliesTo": "R betareg package interface and software implementation lineage; not the original beta-regression model or bias-reduction algorithm."
+        },
+        {
+          "id": "espinheira_ferrari_cribari_neto2008",
           "role": "algorithm-or-method-source",
-          "appliesTo": "beta regression mean/precision model, maximum likelihood and package implementation"
+          "appliesTo": "weighted, sweighted and sweighted2 beta-regression residuals."
+        },
+        {
+          "id": "dunn_smyth1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "type=quantile; randomized quantile residual definition via the fitted distribution function."
         }
       ],
       "evidence": [
@@ -13396,8 +13406,13 @@
         },
         {
           "id": "cribari_neto_zeileis2010",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "beta regression mean/precision model, maximum likelihood and package implementation"
+          "role": "software-lineage",
+          "appliesTo": "R betareg package interface and software implementation lineage; not the original beta-regression model or bias-reduction algorithm."
+        },
+        {
+          "id": "kosmidis_firth2010",
+          "role": "theoretical-background",
+          "appliesTo": "When the fitted model uses type=BC or BR; adjusted-score estimator and its information-based inference. This is not a claim that the Wald table is a bias-reduced test."
         }
       ],
       "evidence": [
@@ -13419,8 +13434,13 @@
         },
         {
           "id": "cribari_neto_zeileis2010",
+          "role": "software-lineage",
+          "appliesTo": "R betareg package interface and software implementation lineage; not the original beta-regression model or bias-reduction algorithm."
+        },
+        {
+          "id": "kosmidis_firth2010",
           "role": "algorithm-or-method-source",
-          "appliesTo": "beta regression mean/precision model, maximum likelihood and package implementation"
+          "appliesTo": "type=BC and BR; adjusted-score bias correction and bias reduction with Fisher scoring. ML remains sourced to Ferrari & Cribari-Neto (2004)."
         }
       ],
       "evidence": [
