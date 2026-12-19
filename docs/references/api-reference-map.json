@@ -14386,13 +14386,13 @@
       "references": [
         {
           "id": "bates_watts1988_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "role": "theoretical-background",
+          "appliesTo": "General nonlinear least-squares formulation, Gauss–Newton linearization, and statistical inference; not evidence that algorithm=\"port\" implements PORT/NL2SOL."
         },
         {
           "id": "golub_pereyra1973",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
         }
       ],
       "evidence": [
@@ -14410,13 +14410,13 @@
       "references": [
         {
           "id": "bates_watts1988_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "role": "theoretical-background",
+          "appliesTo": "General nonlinear least-squares formulation, Gauss–Newton linearization, and statistical inference; not evidence that algorithm=\"port\" implements PORT/NL2SOL."
         },
         {
           "id": "golub_pereyra1973",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
         }
       ],
       "evidence": [
@@ -14434,13 +14434,13 @@
       "references": [
         {
           "id": "bates_watts1988_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "role": "theoretical-background",
+          "appliesTo": "General nonlinear least-squares formulation, Gauss–Newton linearization, and statistical inference; not evidence that algorithm=\"port\" implements PORT/NL2SOL."
         },
         {
           "id": "golub_pereyra1973",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
         }
       ],
       "evidence": [
@@ -14458,13 +14458,13 @@
       "references": [
         {
           "id": "bates_watts1988_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "role": "theoretical-background",
+          "appliesTo": "General nonlinear least-squares formulation, Gauss–Newton linearization, and statistical inference; not evidence that algorithm=\"port\" implements PORT/NL2SOL."
         },
         {
           "id": "golub_pereyra1973",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
         }
       ],
       "evidence": [
@@ -14482,13 +14482,13 @@
       "references": [
         {
           "id": "bates_watts1988_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "role": "theoretical-background",
+          "appliesTo": "General nonlinear least-squares formulation, Gauss–Newton linearization, and statistical inference; not evidence that algorithm=\"port\" implements PORT/NL2SOL."
         },
         {
           "id": "golub_pereyra1973",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
         }
       ],
       "evidence": [
@@ -14506,19 +14506,25 @@
       "references": [
         {
           "id": "bates_watts1988_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "role": "theoretical-background",
+          "appliesTo": "General nonlinear least-squares formulation, Gauss–Newton linearization, and statistical inference; not evidence that algorithm=\"port\" implements PORT/NL2SOL."
         },
         {
           "id": "golub_pereyra1973",
           "role": "algorithm-or-method-source",
-          "appliesTo": "nonlinear least squares; Golub–Pereyra applies to separable-variable / pseudoinverse differentiation path"
+          "appliesTo": "Only when the fitted model uses algorithm=\"plinear\": separable nonlinear least squares and pseudo-inverse differentiation."
+        },
+        {
+          "id": "bates_chambers1992",
+          "role": "theoretical-background",
+          "appliesTo": "Chapter 10 of Statistical Models in S: nonlinear model fitting, derivatives, profiling, and partially linear models; historical/theoretical background, not the source of rStats.js's custom bounded algorithm."
         }
       ],
       "evidence": [
         "src/models/nls.ts",
         "src/models/nlsFormula.ts"
-      ]
+      ],
+      "reviewNote": "The option name algorithm=\"port\" is compatibility nomenclature only. src/models/nls.ts explicitly says no R or PORT source was used; this branch is a custom projected, bound-constrained Gauss–Newton path, not PORT/NL2SOL. Do not attribute Dennis–Gay–Welsch NL2SOL to this implementation."
     },
     {
       "id": "rstats.models.polr-anova",
