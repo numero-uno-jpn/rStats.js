@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 642,
-    "withDOI": 498,
-    "withPMID": 111,
+    "records": 644,
+    "withDOI": 500,
+    "withPMID": 113,
     "withISBN": 78,
-    "withJapaneseNotes": 642,
-    "linkedToApi": 549
+    "withJapaneseNotes": 644,
+    "linkedToApi": 551
   },
   "records": [
     {
@@ -23231,6 +23231,54 @@
       ]
     },
     {
+      "id": "sweeting_sutton_lambert2004",
+      "citationKey": "sweeting_sutton_lambert2004",
+      "type": "article",
+      "title": "What to add to nothing? Use and avoidance of continuity corrections in meta-analysis of sparse data",
+      "authors": [
+        "Sweeting MJ",
+        "Sutton AJ",
+        "Lambert PC"
+      ],
+      "year": 2004,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 23,
+        "issue": 9,
+        "pages": "1351-1375"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.1761",
+        "PMID": "15116347"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.1761",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.1761"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15116347/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1761"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>疎な二値アウトカムのメタ解析で、固定 0.5 補正と、対照群サイズの逆数などに基づく代替補正を比較した方法比較研究。群サイズが不均衡な場合の補正バイアスと感度分析の必要性を示す。rStats.js の metabin は固定値 incr のみで treatment-arm continuity correction (TACC) は実装していないため、本論文は実装アルゴリズムの出典ではなく、methodIncr / incr の限界と解釈に関する比較根拠として参照する。</p>",
+      "apiFunctions": [
+        "metabin"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metabin.ts"
+      ]
+    },
+    {
       "id": "syntetos_boylan2005",
       "citationKey": "syntetos_boylan2005",
       "type": "article",
@@ -24877,6 +24925,56 @@
       ],
       "sourceFiles": [
         "src/smoothing/ksmooth.ts"
+      ]
+    },
+    {
+      "id": "weber_knapp_ickstadt_kundt_glass2020",
+      "citationKey": "weber_knapp_ickstadt_kundt_glass2020",
+      "type": "article",
+      "title": "Zero-cell corrections in random-effects meta-analyses",
+      "authors": [
+        "Weber F",
+        "Knapp G",
+        "Ickstadt K",
+        "Kundt G",
+        "Glass Ä"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 11,
+        "issue": 6,
+        "pages": "913-919"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.1460",
+        "PMID": "32991790"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.1460",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.1460"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32991790/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1460"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ランダム効果オッズ比メタ解析における 0.5 のゼロセル補正をシミュレーション比較し、全研究に一律加算する方法はゼロセルを含む研究だけに加算する方法より悪い結果となることを示した短報。src/meta/metabin.ts の methodIncr=\"only0\" を既定とする選択を比較研究の範囲内で補強する。すべての効果指標・モデル・補正法に対する普遍的な最適性を示すものではない。</p>",
+      "apiFunctions": [
+        "metabin"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metabin.ts"
       ]
     },
     {
