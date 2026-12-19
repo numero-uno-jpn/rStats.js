@@ -3638,6 +3638,16 @@
           "id": "mardia_kent_bibby1979_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "Bartlett decomposition used to generate Wishart matrices"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3831,6 +3841,16 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3863,6 +3883,11 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3905,6 +3930,16 @@
           "id": "johnson_kotz_balakrishnan1995_v2",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3947,6 +3982,16 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3984,6 +4029,16 @@
           "id": "johnson_kotz_kemp1992_discrete",
           "role": "theoretical-background",
           "appliesTo": "discrete distribution definition, probability mass, cumulative probability, quantiles and random variates"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4107,6 +4162,11 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4238,6 +4298,16 @@
           "id": "johnson_kotz_kemp1992_discrete",
           "role": "theoretical-background",
           "appliesTo": "discrete distribution definition, probability mass, cumulative probability, quantiles and random variates"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4331,6 +4401,16 @@
           "id": "johnson_kotz_kemp1992_discrete",
           "role": "theoretical-background",
           "appliesTo": "discrete distribution definition, probability mass, cumulative probability, quantiles and random variates"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4419,6 +4499,16 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "ahrens_dieter1972_exponential",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
