@@ -22,14 +22,12 @@ jobs:
   lean:
     name: Lean / Mathlib
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: formal
     steps:
       - uses: actions/checkout@v4
         with:
           ref: chatgpt/lean-foundations
       - uses: leanprover/lean-action@v1
         with:
+          lake-package-directory: formal
           use-mathlib-cache: true
           build: true
