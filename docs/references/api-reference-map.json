@@ -8414,12 +8414,32 @@
         {
           "id": "egger_smith_schneider_minder1997",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Egger regression test for funnel-plot asymmetry"
+          "appliesTo": "method=Egger; regression of standardized study effects on precision for funnel-plot asymmetry."
         },
         {
           "id": "begg_mazumdar1994",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Begg–Mazumdar rank-correlation test for publication bias"
+          "appliesTo": "method=Begg; rank-correlation test for publication bias."
+        },
+        {
+          "id": "kendall1970_book",
+          "role": "theoretical-background",
+          "appliesTo": "method=Begg; tie-adjusted variance of Kendall's S when ties occur in either ranking."
+        },
+        {
+          "id": "thompson_sharp1999",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Thompson; REML meta-regression of study effects on standard errors and t-based inference."
+        },
+        {
+          "id": "harbord2006",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Harbord; efficient-score regression for binary outcomes. The implementation's risk-ratio score extension is a software-specific branch, not attributed to the original odds-ratio derivation."
+        },
+        {
+          "id": "peters2006",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Peters; weighted regression using inverse total sample size for binary outcomes."
         }
       ],
       "evidence": [
