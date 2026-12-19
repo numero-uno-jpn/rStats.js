@@ -209,4 +209,9 @@ Newcombe (1998) is now linked to `metabin(sm="RD")` as background for independen
 
 ### Shared tau-estimator source completion
 
-All eight `MetaTauMethod` choices now have explicit references across the 11 public APIs using `metaCore`: REML/ML (Viechtbauer, 2005), DL (DerSimonian & Laird, 1986), PM (Paule & Mandel, 1982), SJ (Sidik & Jonkman, 2005), HE (Hedges & Olkin, 1985), EB (Morris, 1983), and HS (Hunter & Schmidt, 2015). This closes the method-source gap for the shared `methodTau` option; it does not close the separate `methodTauCi` Q-profile/J/BJ interval matrix or the binary MH-specific DL/Q.Cochrane branch.
+All eight `MetaTauMethod` choices now have explicit references across the 11 public APIs using `metaCore`: REML/ML (Viechtbauer, 2005), DL (DerSimonian & Laird, 1986), PM (Paule & Mandel, 1982), SJ (Sidik & Jonkman, 2005), HE (Hedges & Olkin, 1985), EB (Morris, 1983), and HS (Hunter & Schmidt, 2015). This closes the method-source gap for the shared `methodTau` option; it is now paired with explicit QP (Viechtbauer, 2007), J (Jackson, 2013), and BJ (Biggerstaff & Jackson, 2008) sources for the `methodTauCi` interval matrix; the binary MH-specific DL/Q.Cochrane branch remains separately under review.
+
+
+### Between-study variance interval methods
+
+The three `methodTauCi` branches are now separately sourced: `QP` to Viechtbauer (2007), `J` to Jackson (2013), and `BJ` to Biggerstaff & Jackson (2008). The map's implementation evidence for the QP path now includes `src/models/metaAnalysis.ts`, where `confintRma(..., type="QP")` is called. Imhof (1961) remains the numerical method source for the weighted-chi-square distribution integral in the generalized-Q paths.
