@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 635,
-    "withDOI": 493,
+    "records": 636,
+    "withDOI": 494,
     "withPMID": 111,
     "withISBN": 78,
-    "withJapaneseNotes": 635,
-    "linkedToApi": 542
+    "withJapaneseNotes": 636,
+    "linkedToApi": 543
   },
   "records": [
     {
@@ -3002,13 +3002,16 @@
       "noteJa": "<p>一般化線形混合モデルにおけるランダム効果の近似推論を定式化し、penalized quasi-likelihood (PQL) を導く。src/models/bradleyterry.ts の Bradley–Terry モデルでランダム効果を指定した場合の PQL 推定の方法論的出典。</p>",
       "apiFunctions": [
         "btAbilities",
-        "btm"
+        "btm",
+        "glmer"
       ],
       "apiAreas": [
+        "mixed",
         "regression"
       ],
       "sourceFiles": [
-        "src/models/bradleyterry.ts"
+        "src/models/bradleyterry.ts",
+        "src/models/glmer.ts"
       ]
     },
     {
@@ -10684,18 +10687,21 @@
       "noteJa": "<p>分散成分の ML / REML 推定と関連問題を体系的に扱う論文。src/meta/rmaMv.ts の分散成分推定の理論的背景。</p>",
       "apiFunctions": [
         "confintRmaMv",
+        "lmer",
         "predictRmaMv",
         "profileRmaMv",
         "rmaMv"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "mixed"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/lmer.ts"
       ]
     },
     {
@@ -14494,12 +14500,14 @@
       "noteJa": "<p>線形混合効果モデルの固定効果に p 値を与える lmerTest パッケージの解説論文。LMM/HLM で使用。</p>",
       "apiFunctions": [
         "lmerAnova",
-        "lmerContest"
+        "lmerContest",
+        "lmerSummary"
       ],
       "apiAreas": [
         "mixed"
       ],
       "sourceFiles": [
+        "src/models/lmer.ts",
         "src/models/lmerTest.ts"
       ]
     },
@@ -18534,6 +18542,48 @@
       ]
     },
     {
+      "id": "patterson_thompson1971",
+      "citationKey": "patterson_thompson1971",
+      "type": "article",
+      "title": "Recovery of Inter-Block Information When Block Sizes Are Unequal",
+      "authors": [
+        "Patterson HD",
+        "Thompson R"
+      ],
+      "year": 1971,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 58,
+        "issue": 3,
+        "pages": "545-554"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/58.3.545"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/58.3.545",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/58.3.545"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/58/3/545/233319"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ブロックサイズが不均衡な線形モデルで、固定効果の推定に残差情報を利用する制限付き最尤法 (REML) の原著。src/models/lmer.ts の REML 目的関数と分散成分推定の方法論的根拠。実装の数値最適化器そのものの出典ではない。</p>",
+      "apiFunctions": [
+        "lmer"
+      ],
+      "apiAreas": [
+        "mixed"
+      ],
+      "sourceFiles": [
+        "src/models/lmer.ts"
+      ]
+    },
+    {
       "id": "paule_mandel1982",
       "citationKey": "paule_mandel1982",
       "type": "article",
@@ -20942,19 +20992,24 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>複数の独立分散成分の加重和を近似的な scaled chi-square 分布で表す方法の原著。src/htest/tTest.ts の Welch–Satterthwaite 自由度近似の根拠。</p>",
+      "noteJa": "<p>分散成分の線形結合の近似分布を導き、Satterthwaite の自由度近似を与えた原著。src/htest/tTest.ts の Welch–Satterthwaite 自由度近似、および src/models/lmer.ts の係数 t 検定・lmerSummary / lmerAnova の Satterthwaite 自由度の原著。</p>",
       "apiFunctions": [
+        "lmerAnova",
+        "lmerSummary",
         "pairwiseTTest",
         "tTest",
         "twoSampleMeanEquality"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "mixed"
       ],
       "sourceFiles": [
         "src/htest/pairwise.ts",
         "src/htest/tTest.ts",
-        "src/htest/trialSize.ts"
+        "src/htest/trialSize.ts",
+        "src/models/lmer.ts",
+        "src/models/lmerTest.ts"
       ]
     },
     {
