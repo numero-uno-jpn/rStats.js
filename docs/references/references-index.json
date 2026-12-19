@@ -3167,6 +3167,8 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
@@ -6261,8 +6263,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>一般化 Q 統計量を含むランダム効果メタ解析の方法モーメント推定量を整理した論文。src/meta/genq.ts の GENQ 法の根拠。</p>",
       "apiFunctions": [
-        "rma",
-        "rmaMv"
+        "rma"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -6270,8 +6271,7 @@
       "sourceFiles": [
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -6318,7 +6318,6 @@
         "metarate",
         "metareg",
         "rma",
-        "rmaMv",
         "trimfill"
       ],
       "apiAreas": [
@@ -6326,10 +6325,10 @@
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts",
+        "src/meta/metaother.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
@@ -7042,7 +7041,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaextra.ts"
+        "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -13105,8 +13107,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>一般化 Cochran Q 統計量とそのモーメントをメタ回帰へ拡張する方法を提示した論文。src/meta/genq.ts の moderators を含む GENQM 系の根拠。Jackson (2013) の単純メタ解析における Q-profile 区間とは区別する。</p>",
       "apiFunctions": [
-        "rma",
-        "rmaMv"
+        "rma"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -13114,8 +13115,7 @@
       "sourceFiles": [
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -17944,6 +17944,8 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
         "src/meta/rmaGlmm.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
@@ -19557,7 +19559,6 @@
         "metarate",
         "metareg",
         "rma",
-        "rmaMv",
         "trimfill"
       ],
       "apiAreas": [
@@ -19565,10 +19566,10 @@
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts",
+        "src/meta/metaother.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
@@ -22577,10 +22578,9 @@
       ],
       "sourceFiles": [
         "src/htest/iccPsych.ts",
-        "src/meta/genq.ts",
-        "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -23027,7 +23027,6 @@
         "metareg",
         "predictRma",
         "rma",
-        "rmaMv",
         "trimfill"
       ],
       "apiAreas": [
@@ -23035,10 +23034,10 @@
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts",
+        "src/meta/metaother.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
@@ -23692,11 +23691,11 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts",
-        "src/models/glmer.ts",
-        "src/models/glm.ts",
         "src/meta/genq.ts",
-        "src/meta/rmaGlmm.ts"
+        "src/meta/metaother.ts",
+        "src/meta/rmaGlmm.ts",
+        "src/models/glm.ts",
+        "src/models/glmer.ts"
       ]
     },
     {
@@ -25341,6 +25340,8 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
@@ -25550,6 +25551,7 @@
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metagen.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
