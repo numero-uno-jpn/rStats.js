@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 632,
-    "withDOI": 492,
+    "records": 635,
+    "withDOI": 493,
     "withPMID": 111,
     "withISBN": 78,
-    "withJapaneseNotes": 632,
-    "linkedToApi": 539
+    "withJapaneseNotes": 635,
+    "linkedToApi": 542
   },
   "records": [
     {
@@ -155,6 +155,42 @@
         "src/special/loader.ts",
         "src/special/log1p.ts",
         "src/special/ndtri.ts"
+      ]
+    },
+    {
+      "id": "aer_tobit_manual2026",
+      "citationKey": "aer_tobit_manual2026",
+      "type": "webpage",
+      "title": "AER 1.2-17 Reference Manual: Tobit Regression",
+      "authors": [
+        "Kleiber C",
+        "Zeileis A"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "links": [
+        {
+          "label": "AER manual PDF",
+          "url": "https://cran.r-project.org/web/packages/AER/AER.pdf#page=169"
+        },
+        {
+          "label": "AER tobit help",
+          "url": "https://cran.r-project.org/web/packages/AER/refman/AER.html#tobit"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>AER 1.2-17 の公式 tobit マニュアル。left / right の打ち切り限界、dist を survreg に渡す仕様、既定の Tobin 型正規左打ち切りモデルを確認するための API・ソフトウェア資料であり、Tobit モデルの原著ではない。</p>",
+      "apiFunctions": [
+        "tobit",
+        "tobitSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/tobit.ts"
       ]
     },
     {
@@ -491,6 +527,52 @@
       ],
       "sourceFiles": [
         "src/timeseries/forecastUtils.ts"
+      ]
+    },
+    {
+      "id": "amemiya1984",
+      "citationKey": "amemiya1984",
+      "type": "article",
+      "title": "Tobit Models: A Survey",
+      "authors": [
+        "Amemiya T"
+      ],
+      "year": 1984,
+      "publication": {
+        "journal": "Journal of Econometrics",
+        "volume": 24,
+        "issue": "1-2",
+        "pages": "3-61"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0304-4076(84)90074-5"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0304-4076(84)90074-5",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0304-4076(84)90074-5"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/0304407684900745"
+        },
+        {
+          "label": "CiNii",
+          "url": "https://cir.nii.ac.jp/crid/1363107368971063552"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>標準 Type I Tobit を含む打ち切り・切断従属変数モデルを尤度の形で分類し、推定と計算方法を整理した総説。src/models/tobit.ts の左・右打ち切りを伴う Type I Tobit の一般的背景。正規誤差の古典モデルの原著は Tobin (1958)、AFT 分布の仕様は Kalbfleisch & Prentice (2002) と区別する。</p>",
+      "apiFunctions": [
+        "tobit",
+        "tobitSummary"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/tobit.ts"
       ]
     },
     {
@@ -13452,15 +13534,18 @@
         "survSplit",
         "survfitCoxph",
         "survreg",
-        "survregPredict"
+        "survregPredict",
+        "tobit"
       ],
       "apiAreas": [
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "regression"
       ],
       "sourceFiles": [
         "src/models/survfitCoxph.ts",
         "src/models/survival.ts",
-        "src/models/survreg.ts"
+        "src/models/survreg.ts",
+        "src/models/tobit.ts"
       ]
     },
     {
@@ -22767,6 +22852,44 @@
       ],
       "sourceFiles": [
         "src/htest/rocTest.ts"
+      ]
+    },
+    {
+      "id": "survival_survreg_manual2026",
+      "citationKey": "survival_survreg_manual2026",
+      "type": "webpage",
+      "title": "survival 3.8-13 Reference Manual: survreg and survreg.distributions",
+      "authors": [
+        "Therneau TM",
+        "Lumley T"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "links": [
+        {
+          "label": "survreg help",
+          "url": "https://cran.r-project.org/web/packages/survival/refman/survival.html#survreg"
+        },
+        {
+          "label": "survreg.distributions help",
+          "url": "https://cran.r-project.org/web/packages/survival/refman/survival.html#survreg.distributions"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>survival 3.8-13 の公式マニュアル。location-scale 型の survreg と、extreme / gaussian / logistic / t、および Weibull / exponential / Rayleigh / lognormal / loglogistic の分布変換・パラメータ化を説明する。src/models/tobit.ts が dist / df / parms を survreg に渡す仕様の根拠であり、各分布の歴史的原著を主張するものではない。</p>",
+      "apiFunctions": [
+        "survreg",
+        "tobit"
+      ],
+      "apiAreas": [
+        "hypothesis-tests",
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/survreg.ts",
+        "src/models/tobit.ts"
       ]
     },
     {
