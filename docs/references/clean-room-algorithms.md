@@ -19,11 +19,19 @@ The following references were identified from rStats.js source comments, method 
 | Benjamini–Hochberg FDR adjustment | Benjamini & Hochberg (1995), `benjamini_hochberg1995` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
 | Benjamini–Yekutieli FDR adjustment under dependency | Benjamini & Yekutieli (2001), `benjamini_yekutieli2001` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
 | Adjusted p-value interpretation | Wright (1992), `wright1992` | [src/htest/pAdjust.ts](../../src/htest/pAdjust.ts) |
-| Optimal one-dimensional k-means by dynamic programming | Wang & Song (2011), `ckmeans2011` | [src/multivariate/ckmeans.ts](../../src/multivariate/ckmeans.ts) |
+| Optimal one-dimensional k-means by dynamic programming | Wang & Song (2011), `ckmeans2011`; Song & Zhong (2020), `song_zhong2020`; Ckmeans.1d.dp 4.3.6 manual, `ckmeans_manual_2026` | [src/multivariate/ckmeans.ts](../../src/multivariate/ckmeans.ts) |
 | Fisher / Jenks optimal class intervals | Fisher (1958), `fisher1958`; Jenks (1977), `jenks1977` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
 | Head/tail breaks | Jiang (2013), `jiang2013` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
 | Bagged clustering for class intervals | Leisch (1999), `leisch1999` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
 | Data-based histogram bin width (dpih) | Wand (1997), `wand1997` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+
+| classInt class-interval interface and style semantics | classInt 0.4-11 reference manual, `classint_manual_2025` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Quantile class intervals | Hyndman & Fan (1996), `hyndman_fan1996` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Pretty class-interval breaks | R base `pretty()` manual, `r_base_pretty_manual_2026` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Box class intervals and IQR fences | Tukey (1977), `tukey1977_book` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| Standard-deviation class intervals | Sokal & Rohlf (1995), `sokal_rohlf1995_book` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts) |
+| k-means class intervals | Hartigan & Wong (1979), `hartigan_wong1979`; Lloyd (1982), `lloyd1982`; MacQueen (1967), `macqueen1967`; Forgy (1965), `forgy1965` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts), [src/multivariate/kmeans.ts](../../src/multivariate/kmeans.ts) |
+| Hierarchical-clustering class intervals | Lance & Williams (1967), `lance_williams1967`; Ward (1963), `ward1963`; Murtagh & Legendre (2014), `murtagh_legendre2014`; Gower & Ross (1969), `gower_ross1969` | [src/multivariate/classIntervals.ts](../../src/multivariate/classIntervals.ts), [src/multivariate/hclust.ts](../../src/multivariate/hclust.ts) |
 | Kenward–Roger small-sample inference | Kenward & Roger (1997), `kenward_roger1997`; Halekoh & Højsgaard (2014), `halekoh_hojsgaard2014` | [src/models/kenwardRoger.ts](../../src/models/kenwardRoger.ts) |
 | Population marginal means in linear models | Searle, Speed & Milliken (1980), `searle_population_1980` | [src/models/emmGrid.ts](../../src/models/emmGrid.ts), [src/models/emmeans.ts](../../src/models/emmeans.ts) |
 | Estimated marginal means and contrast package lineage | Lenth (2016), `lenth2016_lsmeans` | [src/models/emmGrid.ts](../../src/models/emmGrid.ts), [src/models/emmeans.ts](../../src/models/emmeans.ts) |

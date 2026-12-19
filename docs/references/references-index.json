@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 603,
-    "withDOI": 471,
-    "withPMID": 105,
+    "records": 608,
+    "withDOI": 474,
+    "withPMID": 106,
     "withISBN": 75,
-    "withJapaneseNotes": 603,
-    "linkedToApi": 510
+    "withJapaneseNotes": 608,
+    "linkedToApi": 515
   },
   "records": [
     {
@@ -4016,7 +4016,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>一次元の最適 k-means を動的計画法で求める方法の論文。src/multivariate/ckmeans.ts の Ckmeans.1d.dp 系アルゴリズムの根拠。一般の多次元 k-means の最適性を意味しない。</p>",
+      "noteJa": "<p>固定 k に対して一次元データを連続するクラスタへ分割し、クラスタ内平方和を最小化する動的計画法の原著。src/multivariate/ckmeans.ts の基本的な最適分割の根拠。重み付き拡張と高速化理論は Song & Zhong (2020)、BIC の版別仕様は Ckmeans.1d.dp 4.3.6 の公式マニュアルを併記する。</p>",
       "apiFunctions": [
         "ckmeans"
       ],
@@ -4024,6 +4024,7 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/multivariate/ckmeans.ts"
       ]
     },
@@ -7214,6 +7215,7 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts"
       ]
     },
@@ -8633,6 +8635,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>最小全域木と single-linkage クラスタリングの同値性を示す論文。src/multivariate/hclust.ts の single linkage 実装の根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "cutree",
         "hclust"
       ],
@@ -8640,6 +8643,8 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/hclust.ts"
       ]
     },
@@ -9868,12 +9873,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Hartigan–Wong の最適移動型 k-means アルゴリズム AS 136 の原著。src/multivariate/kmeans.ts の Hartigan–Wong オプションの根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "kmeans"
       ],
       "apiAreas": [
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/kmeans.ts"
       ]
     },
@@ -11325,15 +11333,19 @@
       "noteJa": "<p>統計ソフト間で異なる標本分位点の定義を共通記法で比較し、9 種の標本分位点定義を整理した論文。src/descriptive の quantile と関連する分位点 API の根拠。</p>",
       "apiFunctions": [
         "IQR",
+        "classIntervals",
         "qqline",
         "quantile"
       ],
       "apiAreas": [
-        "descriptive"
+        "descriptive",
+        "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/descriptive/qq.ts",
-        "src/descriptive/quantile.ts"
+        "src/descriptive/quantile.ts",
+        "src/multivariate/classIntervals.ts"
       ]
     },
     {
@@ -11991,6 +12003,7 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts"
       ]
     },
@@ -12067,6 +12080,7 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts"
       ]
     },
@@ -13773,6 +13787,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>階層的クラスタリングの距離更新を統一する Lance–Williams 再帰式の原著。src/multivariate/hclust.ts の single / complete / average / centroid / median 等の更新式の根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "cutree",
         "hclust"
       ],
@@ -13780,6 +13795,8 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/hclust.ts"
       ]
     },
@@ -14466,6 +14483,7 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts"
       ]
     },
@@ -15046,12 +15064,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>最近傍割当と重心更新を交互に行う Lloyd k-means / least-squares quantization アルゴリズムの公刊原著。src/multivariate/kmeans.ts の Lloyd オプションの根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "kmeans"
       ],
       "apiAreas": [
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/kmeans.ts"
       ]
     },
@@ -15308,12 +15329,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>逐次更新型 k-means 法を含む多変量分類法の原著。src/multivariate/kmeans.ts の MacQueen オプションの根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "kmeans"
       ],
       "apiAreas": [
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/kmeans.ts"
       ]
     },
@@ -16454,6 +16478,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Ward 法の二つの実装アルゴリズムの違いと Ward 基準を保持する条件を明確化した論文。src/multivariate/hclust.ts の ward.D / ward.D2 の距離更新の区別の根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "cutree",
         "hclust"
       ],
@@ -16461,6 +16486,8 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/hclust.ts"
       ]
     },
@@ -20855,6 +20882,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>第 4 章 (pp. 39–57) で算術平均、幾何平均・調和平均、中央値、最頻値、平均偏差、標準偏差、加重平均を説明し、4.7 節・8.1 節で標本統計量と分散を扱う。src/descriptive/basic.ts と src/descriptive/moments.ts の基本記述統計の理論的根拠。トリム平均や meanAD の中央値・任意中心オプションまでを直接裏付けるものではない。</p>",
       "apiFunctions": [
+        "classIntervals",
         "geometricMean",
         "mean",
         "meanAD",
@@ -20868,12 +20896,15 @@
       ],
       "apiAreas": [
         "descriptive",
-        "hypothesis-tests"
+        "hypothesis-tests",
+        "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/descriptive/basic.ts",
         "src/descriptive/moments.ts",
-        "src/htest/aov.ts"
+        "src/htest/aov.ts",
+        "src/multivariate/classIntervals.ts"
       ]
     },
     {
@@ -22182,6 +22213,7 @@
       "noteJa": "<p>探索的データ解析の原典書。五数要約・hinge と箱ひげ図、median polish など Tukey の抵抗性手法の基礎資料。src/descriptive/quantile.ts、src/descriptive/boxplotStats.ts、src/models/tukeyEda.ts の根拠。</p>",
       "apiFunctions": [
         "boxplotStats",
+        "classIntervals",
         "fivenum",
         "line",
         "medpolish",
@@ -22193,14 +22225,17 @@
       ],
       "apiAreas": [
         "descriptive",
+        "multivariate",
         "regression",
         "smoothing",
         "timeseries"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/descriptive/boxplotStats.ts",
         "src/descriptive/quantile.ts",
         "src/models/tukeyEda.ts",
+        "src/multivariate/classIntervals.ts",
         "src/smoothing/runmed.ts",
         "src/smoothing/tukeySmooth.ts",
         "src/timeseries/forecastUtils.ts"
@@ -22689,6 +22724,7 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts"
       ]
     },
@@ -22807,6 +22843,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>群内平方和を目的関数とする Ward 階層的クラスタリングの原著。src/multivariate/hclust.ts の Ward 法の根拠。</p>",
       "apiFunctions": [
+        "classIntervals",
         "cutree",
         "hclust"
       ],
@@ -22814,6 +22851,8 @@
         "multivariate"
       ],
       "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
         "src/multivariate/hclust.ts"
       ]
     },
@@ -24387,6 +24426,214 @@
       ],
       "sourceFiles": [
         "src/models/aovTables.ts"
+      ]
+    },
+    {
+      "id": "song_zhong2020",
+      "citationKey": "song_zhong2020",
+      "type": "article",
+      "title": "Efficient weighted univariate clustering maps outstanding dysregulated genomic zones in human cancers",
+      "authors": [
+        "Song M",
+        "Zhong H"
+      ],
+      "year": 2020,
+      "publication": {
+        "journal": "Bioinformatics",
+        "volume": 36,
+        "issue": 20,
+        "pages": "5027-5036"
+      },
+      "identifiers": {
+        "DOI": "10.1093/bioinformatics/btaa613",
+        "PMID": "32619008"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/bioinformatics/btaa613",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/bioinformatics/btaa613"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32619008/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/bioinformatics/article/36/20/5027/5866975"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>重み付き一次元クラスタリングの最適性・再現性と、動的計画法を高速化するアルゴリズムを示す原著。src/multivariate/ckmeans.ts の重み付き k-means 目的関数と最適分割の理論的根拠として Wang & Song (2011) を補完する。rStats.js は独自の divide-and-conquer DP を実装しており、論文やパッケージのコードを移植したものではない。</p>",
+      "apiFunctions": [
+        "ckmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/ckmeans.ts"
+      ]
+    },
+    {
+      "id": "ckmeans_manual_2026",
+      "citationKey": "ckmeans_manual_2026",
+      "type": "webpage",
+      "title": "Ckmeans.1d.dp 4.3.6: Official Reference Manual",
+      "authors": [
+        "Song J",
+        "Zhong H",
+        "Wang H"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "identifiers": {
+        "DOI": "10.32614/CRAN.package.Ckmeans.1d.dp"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp"
+        },
+        {
+          "label": "CRAN reference manual",
+          "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html"
+        },
+        {
+          "label": "CRAN package page",
+          "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/index.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN が公開する Ckmeans.1d.dp 4.3.6 の公式リファレンス。重み付き一次元 k-means の引数・返却値、Gaussian mixture BIC、同値データに対する新 BIC と旧版 3.4.12 の選択肢を確認するための版固定の仕様資料。Wang & Song (2011) と Song & Zhong (2020) の方法論論文を補完するが、rStats.js は外部パッケージのコードを移植していない。rStats.js の method オプションは互換性のため受け付け、内部では独自の divide-and-conquer DP を用いる。</p>",
+      "apiFunctions": [
+        "ckmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/ckmeans.ts"
+      ]
+    },
+    {
+      "id": "classint_manual_2025",
+      "citationKey": "classint_manual_2025",
+      "type": "webpage",
+      "title": "classInt 0.4-11: Choose Univariate Class Intervals — Reference Manual",
+      "authors": [
+        "Bivand R",
+        "Denney B",
+        "Dunlap R",
+        "Hernangómez D",
+        "Ono H",
+        "Parry J",
+        "Stigler M"
+      ],
+      "year": 2025,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "identifiers": {
+        "DOI": "10.32614/CRAN.package.classInt"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.classInt",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.32614/CRAN.package.classInt"
+        },
+        {
+          "label": "CRAN reference manual",
+          "url": "https://cran.r-project.org/web/packages/classInt/refman/classInt.html"
+        },
+        {
+          "label": "CRAN package page",
+          "url": "https://cran.r-project.org/web/packages/classInt/index.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN の classInt 0.4-11 公式リファレンス。classIntervals の style 名、引数、区間閉包、サンプリング、各スタイルの出力規則を確認する互換性資料。原著論文の代替ではないため、fisher、jenks、headtails、bclust、dpih などは各手法の原著も併記する。classIntervals の個別ヘルプには box スタイルも記載されている。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts"
+      ]
+    },
+    {
+      "id": "r_base_pretty_manual_2026",
+      "citationKey": "r_base_pretty_manual_2026",
+      "type": "webpage",
+      "title": "R: Pretty Breakpoints (base package documentation)",
+      "authors": [
+        "R Core Team"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "R Core Team"
+      },
+      "links": [
+        {
+          "label": "R-devel base manual",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>R base の pretty() がデータ範囲を覆う 1・2・5 × 10 の丸い等間隔ブレークを選ぶ公式仕様。src/multivariate/classIntervals.ts の style=pretty が利用するブレークポイントの意味とオプションを確認するためのマニュアルであり、独立した方法論論文ではない。</p>",
+      "apiFunctions": [
+        "classIntervals"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts"
+      ]
+    },
+    {
+      "id": "forgy1965",
+      "citationKey": "forgy1965",
+      "type": "article",
+      "title": "Cluster analysis of multivariate data: efficiency versus interpretability of classifications",
+      "authors": [
+        "Forgy EW"
+      ],
+      "year": 1965,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 21,
+        "pages": "768-769"
+      },
+      "links": [
+        {
+          "label": "CiNii",
+          "url": "https://cir.nii.ac.jp/crid/1571980074621944832"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>初期中心への割当てと各クラスタの重心再計算を反復する Forgy 型 k-means の原著。src/multivariate/kmeans.ts の algorithm=Forgy、および src/multivariate/classIntervals.ts の style=kmeans で algorithm=Forgy を選んだ場合の根拠。</p>",
+      "apiFunctions": [
+        "classIntervals",
+        "kmeans"
+      ],
+      "apiAreas": [
+        "multivariate"
+      ],
+      "sourceFiles": [
+        "experiments/cluster138-log.md",
+        "src/multivariate/classIntervals.ts",
+        "src/multivariate/kmeans.ts"
       ]
     }
   ]

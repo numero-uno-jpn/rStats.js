@@ -15249,11 +15249,22 @@
         {
           "id": "ckmeans2011",
           "role": "algorithm-or-method-source",
-          "appliesTo": "one-dimensional optimal k-means dynamic programming"
+          "appliesTo": "固定 k に対する一次元 k-means の動的計画法と、クラスタ内平方和を最小化する分割。"
+        },
+        {
+          "id": "song_zhong2020",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "重み付き一次元 k-means の目的関数・最適性と高速化理論。rStats.js は独自の divide-and-conquer DP を実装し、論文のコードは移植していない。"
+        },
+        {
+          "id": "ckmeans_manual_2026",
+          "role": "manual",
+          "appliesTo": "Ckmeans.1d.dp 4.3.6 の重み y、Gaussian-mixture BIC、BIC 3.4.12 の版別仕様。rStats.js の method は互換性のため受け付けるが、外部パッケージの各実装経路は選択しない。"
         }
       ],
       "evidence": [
-        "src/multivariate/ckmeans.ts"
+        "src/multivariate/ckmeans.ts",
+        "experiments/cluster138-log.md"
       ]
     },
     {
@@ -15265,33 +15276,99 @@
       "referenceStatus": "linked",
       "references": [
         {
+          "id": "classint_manual_2025",
+          "role": "manual",
+          "appliesTo": "classInt 0.4-11 の classIntervals スタイル名・引数・区間閉包・大標本時のサンプリング・各スタイルの仕様。原著手法の代替ではない。"
+        },
+        {
+          "id": "r_base_pretty_manual_2026",
+          "role": "manual",
+          "appliesTo": "style=pretty の丸い等間隔ブレークポイントの定義と R base pretty() の仕様。"
+        },
+        {
           "id": "fisher1958",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Fisher/Jenks, head/tail breaks, bagged clustering and dpih; each source applies only to its named style"
+          "appliesTo": "style=fisher の群内変動を最小化する最適分割。"
         },
         {
           "id": "jenks1977",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Fisher/Jenks, head/tail breaks, bagged clustering and dpih; each source applies only to its named style"
+          "appliesTo": "style=jenks のコロプレス地図向け最適分類。rStats.js はクラス最大値を境界にし、右閉区間を用いる。"
         },
         {
           "id": "jiang2013",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Fisher/Jenks, head/tail breaks, bagged clustering and dpih; each source applies only to its named style"
+          "appliesTo": "style=headtails の平均による反復分割と head share threshold。"
         },
         {
           "id": "leisch1999",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Fisher/Jenks, head/tail breaks, bagged clustering and dpih; each source applies only to its named style"
+          "appliesTo": "style=bclust の bootstrap aggregation による bagged clustering。"
         },
         {
           "id": "wand1997",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Fisher/Jenks, head/tail breaks, bagged clustering and dpih; each source applies only to its named style"
+          "appliesTo": "style=dpih の plug-in histogram bin-width selection。"
+        },
+        {
+          "id": "hyndman_fan1996",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=quantile の type=1..9 による標本分位点定義。"
+        },
+        {
+          "id": "tukey1977_book",
+          "role": "theoretical-background",
+          "appliesTo": "style=box の四分位数と 1.5 IQR fence による箱ひげ図型の区間。"
+        },
+        {
+          "id": "sokal_rohlf1995_book",
+          "role": "theoretical-background",
+          "appliesTo": "style=sd の平均 ± 標準偏差倍数。標本標準偏差の定義に限る。"
+        },
+        {
+          "id": "hartigan_wong1979",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=kmeans で algorithm=Hartigan-Wong を選択した場合。"
+        },
+        {
+          "id": "lloyd1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=kmeans で algorithm=Lloyd を選択した場合。"
+        },
+        {
+          "id": "macqueen1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=kmeans で algorithm=MacQueen を選択した場合。"
+        },
+        {
+          "id": "forgy1965",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=kmeans で algorithm=Forgy を選択した場合。"
+        },
+        {
+          "id": "lance_williams1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=hclust の complete、average、mcquitty、median、centroid など Lance–Williams 更新式を使う linkage。"
+        },
+        {
+          "id": "ward1963",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=hclust で method=ward.D / ward.D2 を選択した場合の Ward 最小平方和基準。"
+        },
+        {
+          "id": "murtagh_legendre2014",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=hclust で method=ward.D2 を選択した場合の Ward 基準を保持する実装と ward.D との差。"
+        },
+        {
+          "id": "gower_ross1969",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "style=hclust で method=single を選択した場合の最小全域木との同値性。"
         }
       ],
       "evidence": [
-        "src/multivariate/classIntervals.ts"
+        "src/multivariate/classIntervals.ts",
+        "experiments/cluster138-log.md"
       ]
     },
     {
@@ -15469,19 +15546,24 @@
       "referenceStatus": "linked",
       "references": [
         {
+          "id": "forgy1965",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "algorithm=Forgy; initial seed assignment followed by batch centroid recomputation."
+        },
+        {
           "id": "hartigan_wong1979",
           "role": "algorithm-or-method-source",
           "appliesTo": "algorithm=Hartigan-Wong; optimal relocation k-means"
         },
         {
-          "id": "macqueen1967",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "algorithm=MacQueen; online sequential centroid updates"
-        },
-        {
           "id": "lloyd1982",
           "role": "algorithm-or-method-source",
           "appliesTo": "algorithm=Lloyd; nearest-centroid / least-squares quantization iterations"
+        },
+        {
+          "id": "macqueen1967",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "algorithm=MacQueen; online sequential centroid updates"
         }
       ],
       "evidence": [

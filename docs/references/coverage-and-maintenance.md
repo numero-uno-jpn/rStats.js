@@ -90,6 +90,13 @@ The 17 previously pending regression functions now have explicit, scope-limited 
 
 The `getInitial` crosswalk distinguishes R's initializer contract from rStats.js behavior: rStats.js currently calls `nls` and returns least-squares parameter estimates rather than evaluating each R `selfStart` object's `initial` attribute. Bates & Watts (1988) is linked for the nonlinear least-squares background, not as a claim of algorithm identity.
 
+
+## One-dimensional clustering and class-interval references completed
+
+The current audit now distinguishes the fixed-k univariate DP source (Wang & Song, 2011), the weighted optimal-clustering extension (Song & Zhong, 2020), and the Ckmeans.1d.dp 4.3.6 manual for the version-specific BIC and legacy `BIC 3.4.12` behavior. The implementation-specific weighted and zero-variance BIC rules remain traceable to `experiments/cluster138-log.md`; the manual is not presented as a substitute for the algorithm papers.
+
+The `classIntervals` crosswalk is now style-scoped: Fisher, Jenks, head/tail breaks, bagged clustering, and dpih each have their own method source; quantile, pretty, box, and sd styles have their respective statistical or official documentation; and the kmeans/hclust styles inherit the precise algorithm/linkage references selected by their options. The classInt 0.4-11 manual documents the interface and style semantics, not the original algorithms. In particular, `algorithm=Forgy` is now separately cited, and `box` is documented as the Tukey-IQR-fence style.
+
 ## Adding or correcting a record
 
 For each new or corrected record:

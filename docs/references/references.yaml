@@ -9784,3 +9784,74 @@ references:
       Google Books: "https://books.google.com/books?id=uyfvAAAAMAAJ"
     note_ja: |
       <p>実験計画における分散分析、因子効果、バランス、エイリアシング、射影の計算を扱う Statistical Models in S 第5章。R stats の alias、proj、replications の公式マニュアルがこの章を明示的に引用している。src/models/aovTables.ts の alias、proj、replications に対する理論的背景として用い、Rマニュアルの関数仕様と区別する。</p>
+
+
+  song_zhong2020:
+    type: article
+    authors: [Song M, Zhong H]
+    year: 2020
+    title: "Efficient weighted univariate clustering maps outstanding dysregulated genomic zones in human cancers"
+    journal: "Bioinformatics"
+    volume: 36
+    issue: 20
+    pages: "5027-5036"
+    doi: "10.1093/bioinformatics/btaa613"
+    pmid: 32619008
+    links:
+      DOI: "https://doi.org/10.1093/bioinformatics/btaa613"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/32619008/"
+      Publisher: "https://academic.oup.com/bioinformatics/article/36/20/5027/5866975"
+    note_ja: |
+      <p>重み付き一次元クラスタリングの最適性・再現性と、動的計画法を高速化するアルゴリズムを示す原著。src/multivariate/ckmeans.ts の重み付き k-means 目的関数と最適分割の理論的根拠として Wang & Song (2011) を補完する。rStats.js は独自の divide-and-conquer DP を実装しており、論文やパッケージのコードを移植したものではない。</p>
+
+  ckmeans_manual_2026:
+    type: webpage
+    authors: [Song J, Zhong H, Wang H]
+    year: 2026
+    title: "Ckmeans.1d.dp 4.3.6: Official Reference Manual"
+    publisher: "CRAN"
+    doi: "10.32614/CRAN.package.Ckmeans.1d.dp"
+    links:
+      DOI: "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp"
+      CRAN reference manual: "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html"
+      CRAN package page: "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/index.html"
+    note_ja: |
+      <p>CRAN が公開する Ckmeans.1d.dp 4.3.6 の公式リファレンス。重み付き一次元 k-means の引数・返却値、Gaussian mixture BIC、同値データに対する新 BIC と旧版 3.4.12 の選択肢を確認するための版固定の仕様資料。Wang & Song (2011) と Song & Zhong (2020) の方法論論文を補完するが、rStats.js は外部パッケージのコードを移植していない。rStats.js の method オプションは互換性のため受け付け、内部では独自の divide-and-conquer DP を用いる。</p>
+
+  classint_manual_2025:
+    type: webpage
+    authors: [Bivand R, Denney B, Dunlap R, Hernangómez D, Ono H, Parry J, Stigler M]
+    year: 2025
+    title: "classInt 0.4-11: Choose Univariate Class Intervals — Reference Manual"
+    publisher: "CRAN"
+    doi: "10.32614/CRAN.package.classInt"
+    links:
+      DOI: "https://doi.org/10.32614/CRAN.package.classInt"
+      CRAN reference manual: "https://cran.r-project.org/web/packages/classInt/refman/classInt.html"
+      CRAN package page: "https://cran.r-project.org/web/packages/classInt/index.html"
+    note_ja: |
+      <p>CRAN の classInt 0.4-11 公式リファレンス。classIntervals の style 名、引数、区間閉包、サンプリング、各スタイルの出力規則を確認する互換性資料。原著論文の代替ではないため、fisher、jenks、headtails、bclust、dpih などは各手法の原著も併記する。classIntervals の個別ヘルプには box スタイルも記載されている。</p>
+
+  r_base_pretty_manual_2026:
+    type: webpage
+    authors: [R Core Team]
+    year: 2026
+    title: "R: Pretty Breakpoints (base package documentation)"
+    publisher: "R Core Team"
+    links:
+      R-devel base manual: "https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html"
+    note_ja: |
+      <p>R base の pretty() がデータ範囲を覆う 1・2・5 × 10 の丸い等間隔ブレークを選ぶ公式仕様。src/multivariate/classIntervals.ts の style=pretty が利用するブレークポイントの意味とオプションを確認するためのマニュアルであり、独立した方法論論文ではない。</p>
+
+  forgy1965:
+    type: article
+    authors: [Forgy EW]
+    year: 1965
+    title: "Cluster analysis of multivariate data: efficiency versus interpretability of classifications"
+    journal: "Biometrics"
+    volume: 21
+    pages: "768-769"
+    links:
+      CiNii: "https://cir.nii.ac.jp/crid/1571980074621944832"
+    note_ja: |
+      <p>初期中心への割当てと各クラスタの重心再計算を反復する Forgy 型 k-means の原著。src/multivariate/kmeans.ts の algorithm=Forgy、および src/multivariate/classIntervals.ts の style=kmeans で algorithm=Forgy を選んだ場合の根拠。</p>
