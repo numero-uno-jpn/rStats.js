@@ -26,6 +26,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: chatgpt/lean-foundations
+      # The Lean action expects lake-manifest.json to exist before it starts.
+      # Generate the manifest in the isolated formal package first.
+      - name: Install Lean and resolve Lake dependencies
+        working-directory: formal
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          "$HOME/.elan/bin/lake" update
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: formal
