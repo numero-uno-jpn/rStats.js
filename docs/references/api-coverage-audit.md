@@ -225,3 +225,8 @@ The evidence paths for the 11 APIs using `metaCore` now explicitly include the s
 ### Tau estimator and interval result scope
 
 The eight `methodTau` sources are also linked to `metaSubgroup` (including its common-τ² path) and `trimfill`. QP/J/BJ interval sources are linked to `trimfill`, which returns a full nested meta-analysis result, but not to `metacum` or `metainf`: those step results expose τ² point estimates but do not return τ² confidence intervals. The crosswalk therefore distinguishes accepted options from options whose corresponding statistic is actually returned.
+
+
+### Complete shared tau-estimator backlinks
+
+DL, Paule–Mandel and Sidik–Jonkman references are now linked to all 13 public APIs that use `methodTau`, alongside the REML/ML, HE, EB and HS sources. The `metabin` `Q.Cochrane` option is scoped to MH pooling plus DL estimation, with Cochran (1954) for Q, DerSimonian & Laird (1986) for tau², and the meta manual for option semantics.
