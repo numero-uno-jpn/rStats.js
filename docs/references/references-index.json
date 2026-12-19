@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 622,
-    "withDOI": 483,
-    "withPMID": 109,
+    "records": 623,
+    "withDOI": 484,
+    "withPMID": 110,
     "withISBN": 77,
-    "withJapaneseNotes": 622,
-    "linkedToApi": 529
+    "withJapaneseNotes": 623,
+    "linkedToApi": 530
   },
   "records": [
     {
@@ -12284,6 +12284,60 @@
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts"
+      ]
+    },
+    {
+      "id": "jackson_white_riley2012",
+      "citationKey": "jackson_white_riley2012",
+      "type": "article",
+      "title": "Quantifying the Impact of Between-Study Heterogeneity in Multivariate Meta-Analyses",
+      "authors": [
+        "Jackson D",
+        "White IR",
+        "Riley RD"
+      ],
+      "year": 2012,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 31,
+        "issue": 29,
+        "pages": "3805-3820"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.5453",
+        "PMID": "22763950",
+        "PMC": "PMC3546377"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.5453",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/22763950/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.5453"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22763950/"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3546377/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.5453"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>多変量メタ解析における研究間異質性の影響を定量化し、一般化 H²・I² と残差二次形式の期待値を導出した論文。src/meta/netmeta.ts の多群試験を含むネットワークで、Q と自由度およびトレース分母から τ² を求めるモーメント法の根拠として用いる。ネットワークグラフ上の共通効果推定そのものの出典は Rücker (2012) と区別する。</p>",
+      "apiFunctions": [
+        "netmeta"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/netmeta.ts"
       ]
     },
     {
