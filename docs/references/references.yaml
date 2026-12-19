@@ -10705,3 +10705,18 @@ references:
       Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1164"
     note_ja: |
       <p>メタ解析における研究間分散 τ² の推定量と不確実性評価法を体系的にレビューした論文。rma の複数の tau² estimator とその信頼区間の選択肢を俯瞰する理論的背景・比較資料として参照し、個別推定量の原著とは区別する。</p>
+
+
+  davison_hinkley1997_bootstrap_book:
+    type: book
+    authors: [Davison AC, Hinkley DV]
+    year: 1997
+    title: "Bootstrap Methods and Their Application"
+    publisher: "Cambridge University Press"
+    doi: "10.1017/CBO9780511802843"
+    isbn: "9780521574716"
+    links:
+      DOI: "https://doi.org/10.1017/CBO9780511802843"
+      Cambridge University Press: "https://www.cambridge.org/core/books/bootstrap-methods-and-their-application/ED2FD043579F27952363566DC09CBD6A"
+    note_ja: |
+      <p>パラメトリック・セミパラメトリック・ノンパラメトリックなブートストラップの理論と応用を扱う標準的教科書。混合モデルの confint(method="boot") と bootMerLmer/bootMerGlmer が、当てはめたモデルから応答をシミュレートして再推定するパラメトリック・ブートストラップ、および percentile/basic/normal 区間を構成する際の一般的理論背景。lme4 の具体的な実装選択は Bates et al. (2015) と区別する。</p>
