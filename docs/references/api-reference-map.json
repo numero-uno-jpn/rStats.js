@@ -519,6 +519,16 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
+        },
+        {
+          "id": "lenth1989",
+          "role": "theoretical-background",
+          "appliesTo": "Alternative AS 243 series CDF method cited for comparison only; rStats deliberately uses direct integration to avoid the cancellation noted in the source comment."
         }
       ],
       "evidence": [
@@ -537,6 +547,11 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
         }
       ],
       "evidence": [
@@ -555,6 +570,11 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
         }
       ],
       "evidence": [
@@ -1095,6 +1115,21 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "benton_krishnamoorthy2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Poisson-mixture computation for the noncentral chi-square distribution; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral chi-square implementation consulted for the shared Poisson-mixture summation kernel; TypeScript implementation is independent."
+        },
+        {
+          "id": "nist_dlmf_bessel_asymptotics",
+          "role": "theoretical-background",
+          "appliesTo": "Extreme-parameter branch using large-argument and large-order asymptotic expansions of modified Bessel I."
         }
       ],
       "evidence": [
@@ -1113,6 +1148,21 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "benton_krishnamoorthy2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Poisson-mixture computation for the noncentral chi-square distribution; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral chi-square implementation consulted for the shared Poisson-mixture summation kernel; TypeScript implementation is independent."
+        },
+        {
+          "id": "nist_dlmf_bessel_asymptotics",
+          "role": "theoretical-background",
+          "appliesTo": "Extreme-parameter branch using large-argument and large-order asymptotic expansions of modified Bessel I."
         }
       ],
       "evidence": [
@@ -1131,6 +1181,26 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "benton_krishnamoorthy2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Poisson-mixture computation for the noncentral chi-square distribution; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral chi-square implementation consulted for the shared Poisson-mixture summation kernel; TypeScript implementation is independent."
+        },
+        {
+          "id": "nist_dlmf_bessel_asymptotics",
+          "role": "theoretical-background",
+          "appliesTo": "Extreme-parameter branch using large-argument and large-order asymptotic expansions of modified Bessel I."
+        },
+        {
+          "id": "patnaik1949",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Starting approximation for Newton inversion of the noncentral chi-square quantile; not the final quantile algorithm."
         }
       ],
       "evidence": [
@@ -1473,6 +1543,16 @@
           "id": "johnson_kotz_balakrishnan1995_v2",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "benton_krishnamoorthy2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Poisson-mixture computation for noncentral beta/F distributions; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral chi-square Poisson-mixture implementation consulted for the shared mixture summation kernel; TypeScript implementation is independent."
         }
       ],
       "evidence": [
@@ -1491,6 +1571,16 @@
           "id": "johnson_kotz_balakrishnan1995_v2",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "benton_krishnamoorthy2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Poisson-mixture computation for noncentral beta/F distributions; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral chi-square Poisson-mixture implementation consulted for the shared mixture summation kernel; TypeScript implementation is independent."
         }
       ],
       "evidence": [
@@ -1509,6 +1599,16 @@
           "id": "johnson_kotz_balakrishnan1995_v2",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "benton_krishnamoorthy2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Poisson-mixture computation for noncentral beta/F distributions; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+        },
+        {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral chi-square Poisson-mixture implementation consulted for the shared mixture summation kernel; TypeScript implementation is independent."
         }
       ],
       "evidence": [
