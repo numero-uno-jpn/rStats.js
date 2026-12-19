@@ -222,3 +222,8 @@ The `rma` API also exposes estimators beyond the shared `metaCore` set. Its cros
 ## rma method and manual crosswalk refinement
 
 The scalar `rma` estimator sources now distinguish the original Hedges HE estimator (Hedges, 1983), the small-sample corrected Hunter–Schmidt HSk estimator (Brannick et al., 2019), and the ordinary HS estimator (Hunter & Schmidt, 2015). Viechtbauer (2021) remains scoped to PMM/GENQM, while the Veroniki et al. (2016) review is background only. Harville (1977) is linked to the ML/REML/EB variance-component computation. The metafor 5.2-1 manual record now covers `rma.uni`, `rma.mv`, and `rma.glmm` as separate API-semantics sections.
+
+
+## Multivariate rmaMv estimator scope correction
+
+The `rmaMv` implementation accepts only `method="ML"` or `method="REML"` for variance-component estimation. Univariate DL, Paule–Mandel, Sidik–Jonkman and generalized-Q tau² estimator references have therefore been removed from its crosswalk. The multivariate API retains Harville (1977) and Searle, Casella & McCulloch (1992) for ML/REML variance components, Cochran (1954) for the QE heterogeneity statistic, Higgins & Thompson (2002) for I², and Hartung–Knapp / Knapp–Hartung for t/F inference. Its evidence paths now point only to the actual multivariate implementation and profile code.
