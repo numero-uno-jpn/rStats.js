@@ -8972,16 +8972,13 @@
         {
           "id": "stijnen_hamza_ozdemir2010",
           "role": "algorithm-or-method-source",
-          "appliesTo": "random-effects GLMM meta-analysis for binary event data / sparse events"
-        },
-        {
-          "id": "jackson_law_stijnen_viechtbauer_white2018",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "random-effects GLMM meta-analysis for binary event data / sparse events"
+          "appliesTo": "Random-effects GLMM for event outcomes in one or more groups, including the binomial-normal random-intercept logistic model for single proportions used by metapropGlmm; does not cover the separate experimental link/measure branches of rmaGlmm."
         }
       ],
       "evidence": [
-        "src/meta/rmaGlmm.ts"
+        "src/meta/metaother.ts",
+        "src/models/glmer.ts",
+        "src/models/glm.ts"
       ]
     },
     {
@@ -10386,12 +10383,17 @@
         {
           "id": "stijnen_hamza_ozdemir2010",
           "role": "algorithm-or-method-source",
-          "appliesTo": "random-effects GLMM meta-analysis for binary event data / sparse events"
+          "appliesTo": "Generalized linear mixed-model likelihoods for event outcomes: OR, IRR, PLO and IRLN families, including binomial/Poisson event models and exact conditional likelihood background; not the experimental RR, RD, PLN or PR link branches."
         },
         {
           "id": "jackson_law_stijnen_viechtbauer_white2018",
           "role": "algorithm-or-method-source",
-          "appliesTo": "random-effects GLMM meta-analysis for binary event data / sparse events"
+          "appliesTo": "Random-effects model comparison for summary odds ratios (OR) only; not the IRR, PLO, IRLN or experimental RR/RD/PLN/PR measures."
+        },
+        {
+          "id": "metafor_manual_5_2_1_2026",
+          "role": "manual",
+          "appliesTo": "metafor 5.2-1 rma.glmm API semantics: supported measure names, UM.FS/UM.RS/CM.EL/CM.AL model families, ML/EE, coding, correlation and quadrature controls; official software documentation, not an original method paper."
         }
       ],
       "evidence": [
