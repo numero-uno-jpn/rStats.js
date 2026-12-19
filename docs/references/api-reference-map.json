@@ -8779,6 +8779,11 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "borenstein_hedges_higgins_rothstein2009_corr",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=COR; approximate sampling variance of the raw sample correlation, (1-r²)²/(n-1). Fisher-z transformation and its 1/(n-3) variance remain separately sourced to Fisher (1921)."
         }
       ],
       "evidence": [
