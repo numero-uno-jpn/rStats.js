@@ -8735,7 +8735,7 @@
         {
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+          "appliesTo": "Cochran Q heterogeneity statistic; for metabin(Q.Cochrane=true), Q is calculated around the Mantel–Haenszel pooled estimate and supplies the DL tau² calculation, only when method=MH and methodTau=DL."
         },
         {
           "id": "sweeting_sutton_lambert2004",
@@ -8750,7 +8750,7 @@
         {
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
-          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+          "appliesTo": "meta 9.0-0 official API semantics; for metabin, documents Q.Cochrane and its use only with method=MH and method.tau=DL, as well as other upstream arguments. Not a primary method source or a claim that every upstream option is implemented."
         },
         {
           "id": "woolf1955",
@@ -8791,6 +8791,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; includes the MH-specific Q.Cochrane variant in metabin, where the DL tau² estimate uses Q around the Mantel–Haenszel pooled estimate."
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -8857,6 +8872,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -8918,6 +8948,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -8989,6 +9034,21 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -9145,6 +9205,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -9216,6 +9291,21 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -9272,6 +9362,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -9363,6 +9468,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -9424,6 +9544,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
@@ -9485,6 +9620,21 @@
           "id": "viechtbauer2007_tau_ci",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
         }
       ],
       "evidence": [
