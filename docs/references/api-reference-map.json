@@ -1546,8 +1546,8 @@
         },
         {
           "id": "benton_krishnamoorthy2003",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Poisson-mixture computation for noncentral beta/F distributions; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+          "role": "theoretical-background",
+          "appliesTo": "Discrete-mixture representation for noncentral beta/F distributions. The paper's detailed algorithm examples focus on noncentral chi-square and t; rStats's noncentral beta/F recurrence is an independent implementation, not an exact reproduction."
         },
         {
           "id": "boost_math_noncentral2026",
@@ -1574,8 +1574,8 @@
         },
         {
           "id": "benton_krishnamoorthy2003",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Poisson-mixture computation for noncentral beta/F distributions; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+          "role": "theoretical-background",
+          "appliesTo": "Discrete-mixture representation for noncentral beta/F distributions. The paper's detailed algorithm examples focus on noncentral chi-square and t; rStats's noncentral beta/F recurrence is an independent implementation, not an exact reproduction."
         },
         {
           "id": "boost_math_noncentral2026",
@@ -1602,8 +1602,8 @@
         },
         {
           "id": "benton_krishnamoorthy2003",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Poisson-mixture computation for noncentral beta/F distributions; rStats uses its own mode-centered recurrence and extreme-parameter fallbacks."
+          "role": "theoretical-background",
+          "appliesTo": "Discrete-mixture representation for noncentral beta/F distributions. The paper's detailed algorithm examples focus on noncentral chi-square and t; rStats's noncentral beta/F recurrence is an independent implementation, not an exact reproduction."
         },
         {
           "id": "boost_math_noncentral2026",
