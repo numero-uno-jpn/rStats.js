@@ -10553,3 +10553,68 @@ references:
       Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
     note_ja: |
       <p>独立二項比率の差について11種類の信頼区間法を比較し、単純な非補正 Wald 法を含む漸近法の被覆率・挙動を評価した研究。metabin(sm="RD") の研究内分散式の一般的背景として参照する。ただし rStats.js は continuity correction 時に推定値を未補正のまま保ち、標準誤差のセルだけを調整するため、本論文の非補正 Wald 法をそのまま実装したという意味ではない。</p>
+
+
+  viechtbauer2005_tau_estimators:
+    type: article
+    authors: [Viechtbauer W]
+    year: 2005
+    title: "Bias and Efficiency of Meta-Analytic Variance Estimators in the Random-Effects Model"
+    journal: "Journal of Educational and Behavioral Statistics"
+    volume: 30
+    issue: 3
+    pages: "261-293"
+    doi: "10.3102/10769986030003261"
+    links:
+      DOI: "https://doi.org/10.3102/10769986030003261"
+      Publisher: "https://journals.sagepub.com/doi/10.3102/10769986030003261"
+    note_ja: |
+      <p>ランダム効果メタ解析の異質性分散推定量を解析的・シミュレーション的に比較した論文。metaCore の methodTau="ML" および "REML" の方法論的根拠として参照する。HE・HS・EB の個別の原著とは区別する。</p>
+
+
+  hedges_olkin1985_meta_book:
+    type: book
+    authors: [Hedges LV, Olkin I]
+    year: 1985
+    title: "Statistical Methods for Meta-Analysis"
+    publisher: "Academic Press"
+    doi: "10.1016/C2009-0-03396-0"
+    isbn: "9780123363800"
+    links:
+      DOI: "https://doi.org/10.1016/C2009-0-03396-0"
+      Publisher: "https://www.sciencedirect.com/book/monograph/9780080570655/statistical-methods-for-meta-analysis"
+    note_ja: |
+      <p>メタ解析の統計的方法を体系的に扱う教科書。meta 公式マニュアルが methodTau="HE" として挙げる Hedges estimator の出典。Hedges の標準化平均差とは別の、研究間分散 τ² の推定量として参照する。</p>
+
+
+  morris1983_empirical_bayes:
+    type: article
+    authors: [Morris CN]
+    year: 1983
+    title: "Parametric Empirical Bayes Inference: Theory and Applications"
+    journal: "Journal of the American Statistical Association"
+    volume: 78
+    issue: 381
+    pages: "47-55"
+    doi: "10.1080/01621459.1983.10477920"
+    links:
+      DOI: "https://doi.org/10.1080/01621459.1983.10477920"
+      Publisher: "https://www.tandfonline.com/doi/abs/10.1080/01621459.1983.10477920"
+    note_ja: |
+      <p>パラメトリック経験ベイズ推定の理論と応用を扱う論文。meta 公式マニュアルが methodTau="EB" の参照として指定する。Paule–Mandel (1982) の反復推定量と同一の出典として扱わず、経験ベイズ推定の背景に限定する。</p>
+
+
+  hunter_schmidt2015_meta_book:
+    type: book
+    authors: [Schmidt FL, Hunter JE]
+    year: 2015
+    title: "Methods of Meta-Analysis: Correcting Error and Bias in Research Findings"
+    edition: "3rd"
+    publisher: "SAGE Publications"
+    doi: "10.4135/9781483398105"
+    isbn: "9781483313085"
+    links:
+      DOI: "https://doi.org/10.4135/9781483398105"
+      Publisher: "https://www.sagepub.com/shop/buy-a-book/methods-of-meta-analysis-3-240589"
+    note_ja: |
+      <p>メタ解析における誤差・バイアスの補正と統合方法を扱う第3版教科書。meta 公式マニュアルが methodTau="HS" の Hunter–Schmidt estimator の参照として指定する。特にこの実装の methodTau 選択肢に関する出典として用い、他の τ² 推定量とは区別する。</p>
