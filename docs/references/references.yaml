@@ -10481,3 +10481,22 @@ references:
       Version 9.0-0 source archive: "https://cran.r-project.org/src/contrib/meta_9.0-0.tar.gz"
     note_ja: |
       <p>CRAN 版 meta 9.0-0 (2026-11-14 公開) の公式リファレンス。metabin、metacont、metacor、metacum、metagen、metainc、metainf、metamean、metaprop、metarate、metareg、metabias などの upstream API の引数、既定値、効果尺度、連続性補正、推定・表示オプションを照合するためのソフトウェア資料。rStats.js の対応関数が upstream の全オプションを実装していることや、数値アルゴリズムが同一であることを意味しない。統計手法の原著・理論文献は別レコードで参照する。</p>
+
+
+  friedrich_adhikari_beyene2008:
+    type: article
+    authors: [Friedrich JO, Adhikari NKJ, Beyene J]
+    year: 2008
+    title: "The ratio of means method as an alternative to mean differences for analyzing continuous outcome variables in meta-analysis: A simulation study"
+    journal: "BMC Medical Research Methodology"
+    volume: 8
+    pages: "32"
+    doi: "10.1186/1471-2288-8-32"
+    pmid: 18492289
+    links:
+      DOI: "https://doi.org/10.1186/1471-2288-8-32"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/18492289/"
+      Full text: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2430201/"
+      Publisher: "https://link.springer.com/article/10.1186/1471-2288-8-32"
+    note_ja: |
+      <p>連続アウトカムのメタ解析で、平均差・標準化平均差に代わる ratio of means (RoM) を提案し、各研究の平均値比を対数変換して delta method で分散を求める方法をシミュレーション評価した論文。src/meta/metaother.ts の metacont(sm="ROM") の log(m1/m2) と、各群の相対標準誤差を二乗和する分散式に直接対応する。RoM は平均値が正である尺度に適用する点も併記する。</p>
