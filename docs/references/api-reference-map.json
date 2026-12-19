@@ -13722,11 +13722,6 @@
           "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
-          "id": "pinheiro_bates1995",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
-        },
-        {
           "id": "davison_hinkley1997_bootstrap_book",
           "role": "theoretical-background",
           "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
@@ -13898,11 +13893,6 @@
           "id": "bates2015",
           "role": "software-lineage",
           "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
-        },
-        {
-          "id": "pinheiro_bates1995",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
         },
         {
           "id": "venzon_moolgavkar1988",
