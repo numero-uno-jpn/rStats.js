@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 663 records: 151 imported records and 512 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 664 records: 151 imported records and 513 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,973 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions have at least one verified, scope-qualified reference. This does not mean every function has an original method paper: some utility APIs are supported by official manuals, and model-specific primary literature remains a separate research task. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 663 records have unique IDs, 570 records carry API backlinks, and all 1,973 API-map links resolve. The index counts 516 DOI, 117 PMID, and 82 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,975 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions have at least one verified, scope-qualified reference. This does not mean every function has an original method paper: some utility APIs are supported by official manuals, and model-specific primary literature remains a separate research task. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 664 records have unique IDs, 571 records carry API backlinks, and all 1,975 API-map links resolve. The index counts 517 DOI, 117 PMID, and 82 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -262,3 +262,8 @@ The `coxme` crosswalk now includes the versioned CRAN 2.2-22 manual for API argu
 ## lme4 upstream manual
 
 The lme4 2.0-6 CRAN manual is now linked to `lmer`, `glmer`, `confintLmer`, `confintGlmer`, `bootMerLmer` and `bootMerGlmer` for current upstream argument/default/control semantics. The crosswalk explicitly treats it as an upstream reference, not a claim that rStats.js implements all lme4 options.
+
+
+## Mixed-model minimizer and unsupported controls
+
+Moré & Sorensen (1983) is linked to `lmer` and `glmer` as general trust-region Newton subproblem background. The implementation is a new rStats.js minimizer with explicit boundary handling and restarts, not a port of lme4's optimizer. The lme4 manual links are upstream references only: `lmer` rejects `control`, `start`, `verbose` and `devFunOnly`; `glmer` rejects `control`, `verbose` and `devFunOnly`. Both report a singular-fit flag using the documented 1e-4 diagonal-factor threshold; their optimizer/convergence warnings are not reproduced.
