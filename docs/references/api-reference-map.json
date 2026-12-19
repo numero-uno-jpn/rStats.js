@@ -8713,6 +8713,16 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "woolf1955",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=OR with method=Inverse; log odds ratio from a 2×2 table and its standard error sqrt(1/a + 1/b + 1/c + 1/d). This is the within-study effect/variance source, not the between-study pooling estimator."
+        },
+        {
+          "id": "katz_baptista_azen_pike1978",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=RR with method=Inverse; log risk ratio and its within-study standard error for two independent binomial groups (Katz Method C). This is not the between-study pooling estimator."
         }
       ],
       "evidence": [
