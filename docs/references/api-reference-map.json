@@ -702,7 +702,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Normal quantile z used in the Wilson-Hilferty deep-tail starting approximation."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -1046,7 +1046,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Normal quantile used by the A&S 26.5.22 starting approximation."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         },
         {
           "id": "didonato_morris1992",
@@ -3118,7 +3118,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "standard-normal draws used to construct multivariate normal vectors"
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         },
         {
           "id": "eispack1976_book",
@@ -3647,7 +3647,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3850,7 +3850,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3939,7 +3939,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -3991,7 +3991,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4038,7 +4038,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4166,7 +4166,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4307,7 +4307,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4339,7 +4339,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "inverse-transform normal variates via PPND16 / Algorithm AS 241"
+          "appliesTo": "PPND16 inverse standard-normal quantile algorithm applied to uniform variates; this is the normal-transform subroutine, not the uniform RNG itself."
         },
         {
           "id": "johnson_kotz_balakrishnan1994_v1",
@@ -4410,7 +4410,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -4508,7 +4508,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Standard-normal random-number subroutine normRand (PPND16) used by this variate generator."
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -18189,7 +18189,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "inverse normal quantile approximation used through the erf/normal transformation"
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -18218,7 +18218,7 @@
         {
           "id": "wichura1988",
           "role": "algorithm-or-method-source",
-          "appliesTo": "inverse normal quantile approximation used through the erf/normal transformation"
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
