@@ -255,3 +255,8 @@ The `rma` API's `test="knha"` applies the Knapp–Hartung adjustment; Hartung & 
 ### Proportion and rate correction branch scope
 
 The `metaprop` crosswalk now separates PLOGIT, PRAW and PLN edge-count behavior from PFT/PAS, which do not use `incr`. The `metarate` crosswalk distinguishes IRLN/IR (zero-event correction) from IRS/IRFT (no correction). Oehlert (1992) is linked only as delta-method background for inverse-variance log-IRR and log-rate variance, not as the continuity-correction source.
+
+
+### Binary meta-analysis option semantics
+
+The `MHexact` flag is documented as disabling the increment in the Mantel–Haenszel pooled estimate, not as exact conditional inference. `methodIncr` variants and `allstudies` are API-option behavior sourced to the `meta` manual; Sweeting and Weber are comparative statistical evidence with narrower scopes. `metainc` applies its increment to inverse-variance study-level effects when either arm has zero events, while the MH pooled estimator uses raw event counts.
