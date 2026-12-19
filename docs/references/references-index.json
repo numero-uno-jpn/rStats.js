@@ -17444,7 +17444,7 @@
         },
         {
           "label": "Version 5.2-1 source archive",
-          "url": "https://cran.r-project.org/src/contrib/Archive/metafor/metafor_5.2-1.tar.gz"
+          "url": "https://cran.r-project.org/src/contrib/metafor_5.2-1.tar.gz"
         }
       ],
       "hasJapaneseAnnotation": true,
