@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 648,
-    "withDOI": 502,
+    "records": 649,
+    "withDOI": 503,
     "withPMID": 115,
-    "withISBN": 78,
-    "withJapaneseNotes": 648,
-    "linkedToApi": 555
+    "withISBN": 79,
+    "withJapaneseNotes": 649,
+    "linkedToApi": 556
   },
   "records": [
     {
@@ -2835,6 +2835,55 @@
         "src/distributions/chisq.ts",
         "src/distributions/f.ts",
         "src/distributions/t.ts"
+      ]
+    },
+    {
+      "id": "borenstein_hedges_higgins_rothstein2009_corr",
+      "citationKey": "borenstein_hedges_higgins_rothstein2009_corr",
+      "type": "book_chapter",
+      "title": "Effect Sizes Based on Correlations",
+      "authors": [
+        "Borenstein M",
+        "Hedges LV",
+        "Higgins JPT",
+        "Rothstein HR"
+      ],
+      "year": 2009,
+      "publication": {
+        "book": "Introduction to Meta-Analysis",
+        "editors": [
+          "Borenstein M",
+          "Hedges LV",
+          "Higgins JPT",
+          "Rothstein HR"
+        ],
+        "publisher": "John Wiley & Sons"
+      },
+      "identifiers": {
+        "DOI": "10.1002/9780470743386.ch6",
+        "ISBN": "9780470057247"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/9780470743386.ch6",
+      "links": [
+        {
+          "label": "Chapter DOI",
+          "url": "https://doi.org/10.1002/9780470743386.ch6"
+        },
+        {
+          "label": "Wiley book",
+          "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470743386"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>相関係数を効果量として統合する方法を解説する第6章。生の相関係数 r の近似標本分散 Var(r) ≈ (1-r²)²/(n-1) と、通常は Fisher の z 尺度に変換して統合する理由を示す。src/meta/metaother.ts の metacor(sm=\"COR\") の分散式に直接対応し、sm=\"ZCOR\" の変換・分散は Fisher (1921) を別に参照する。</p>",
+      "apiFunctions": [
+        "metacor"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
       ]
     },
     {
