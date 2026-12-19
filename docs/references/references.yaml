@@ -5,7 +5,7 @@
 #          同一著者・同年の場合は末尾に a/b を付加
 #          書籍は末尾に _book を付加
 #
-# type: article | book | report | webpage
+# type: article | book | book_chapter | chapter | report | webpage
 #
 # links: ラベル → URL のマッピング。複数指定可。
 #   使用例: PubMed / DOI / Full text / PDF / Web
@@ -4227,7 +4227,7 @@ references:
     links:
       DOI: "https://doi.org/10.1002/9780470316757"
     note_ja: |
-      <p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定の理論的背景。</p>
+      <p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定、および src/models/selfStart.ts の getInitial が行う nls による最小二乗パラメータ推定の理論的背景。R の selfStart 初期化ルーチンそのものの出典としては用いない。</p>
 
   golub_pereyra1973:
     type: article
@@ -9738,3 +9738,49 @@ references:
       Publisher: "https://www.tandfonline.com/doi/abs/10.1080/10485259308832561"
     note_ja: |
       <p>回帰ランクスコアに基づく線形仮説検定を提案する。src/models/rq.ts の se = "rank" による rank-inversion 区間と分位点係数のランクベース推論の理論的背景。</p>
+
+
+  r_stats_manual_2026:
+    type: webpage
+    authors: [R Core Team]
+    year: 2026
+    title: "R: The R Stats Package — Official Reference Manual"
+    publisher: "R Core Team"
+    links:
+      R-devel stats reference: "https://stat.ethz.ch/CRAN/doc/manuals/r-devel/packages/stats/refman/stats.html"
+      SSasymp: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasymp.html"
+      SSasympOff: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOff.html"
+      SSasympOrig: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOrig.html"
+      SSbiexp: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSbiexp.html"
+      SSfol: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfol.html"
+      SSfpl: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfpl.html"
+      SSgompertz: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSgompertz.html"
+      SSlogis: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSlogis.html"
+      SSmicmen: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSmicmen.html"
+      SSweibull: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSweibull.html"
+      getInitial: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/getInitial.html"
+      alias: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/alias.html"
+      dummy.coef: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/dummy.coef.html"
+      model.tables: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/model.tables.html"
+      proj: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/proj.html"
+      replications: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/replications.html"
+      se.contrast: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/se.contrast.html"
+    note_ja: |
+      <p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p>
+      <p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p>
+
+  chambers_freeny_heiberger1992:
+    type: book_chapter
+    authors: [Chambers JM, Freeny AE, Heiberger RM]
+    year: 1992
+    title: "Analysis of Variance; Designed Experiments"
+    publication:
+      containerTitle: "Statistical Models in S"
+      editors: [Chambers JM, Hastie TJ]
+      publisher: "Wadsworth & Brooks/Cole Advanced Books & Software"
+    isbn: "0534167659"
+    links:
+      CiNii: "https://ci.nii.ac.jp/ncid/BA18464264"
+      Google Books: "https://books.google.com/books?id=uyfvAAAAMAAJ"
+    note_ja: |
+      <p>実験計画における分散分析、因子効果、バランス、エイリアシング、射影の計算を扱う Statistical Models in S 第5章。R stats の alias、proj、replications の公式マニュアルがこの章を明示的に引用している。src/models/aovTables.ts の alias、proj、replications に対する理論的背景として用い、Rマニュアルの関数仕様と区別する。</p>

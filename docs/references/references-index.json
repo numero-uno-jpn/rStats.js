@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 601,
-    "withDOI": 471,
-    "withPMID": 105,
-    "withISBN": 74,
-    "withJapaneseNotes": 601,
-    "linkedToApi": 508
+    "records": 603,
+    "withDOI": 472,
+    "withPMID": 106,
+    "withISBN": 75,
+    "withJapaneseNotes": 603,
+    "linkedToApi": 510
   },
   "records": [
     {
@@ -1361,8 +1361,9 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定の理論的背景。</p>",
+      "noteJa": "<p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定、および src/models/selfStart.ts の getInitial が行う nls による最小二乗パラメータ推定の理論的背景。R の selfStart 初期化ルーチンそのものの出典としては用いない。</p>",
       "apiFunctions": [
+        "getInitial",
         "grad",
         "hessian",
         "jacobian",
@@ -1380,6 +1381,7 @@
       "sourceFiles": [
         "src/models/nls.ts",
         "src/models/nlsFormula.ts",
+        "src/models/selfStart.ts",
         "src/numerics/deriv.ts"
       ]
     },
@@ -24224,6 +24226,167 @@
       ],
       "sourceFiles": [
         "src/htest/roc.ts"
+      ]
+    },
+    {
+      "id": "r_stats_manual_2026",
+      "citationKey": "r_stats_manual_2026",
+      "type": "webpage",
+      "title": "R: The R Stats Package — Official Reference Manual",
+      "authors": [
+        "R Core Team"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "R Core Team"
+      },
+      "links": [
+        {
+          "label": "R-devel stats reference",
+          "url": "https://stat.ethz.ch/CRAN/doc/manuals/r-devel/packages/stats/refman/stats.html"
+        },
+        {
+          "label": "SSasymp",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasymp.html"
+        },
+        {
+          "label": "SSasympOff",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOff.html"
+        },
+        {
+          "label": "SSasympOrig",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSasympOrig.html"
+        },
+        {
+          "label": "SSbiexp",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSbiexp.html"
+        },
+        {
+          "label": "SSfol",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfol.html"
+        },
+        {
+          "label": "SSfpl",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSfpl.html"
+        },
+        {
+          "label": "SSgompertz",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSgompertz.html"
+        },
+        {
+          "label": "SSlogis",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSlogis.html"
+        },
+        {
+          "label": "SSmicmen",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSmicmen.html"
+        },
+        {
+          "label": "SSweibull",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/SSweibull.html"
+        },
+        {
+          "label": "getInitial",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/getInitial.html"
+        },
+        {
+          "label": "alias",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/alias.html"
+        },
+        {
+          "label": "dummy.coef",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/dummy.coef.html"
+        },
+        {
+          "label": "model.tables",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/model.tables.html"
+        },
+        {
+          "label": "proj",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/proj.html"
+        },
+        {
+          "label": "replications",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/replications.html"
+        },
+        {
+          "label": "se.contrast",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/se.contrast.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p>",
+      "apiFunctions": [
+        "SSasymp",
+        "SSasympOff",
+        "SSasympOrig",
+        "SSbiexp",
+        "SSfol",
+        "SSfpl",
+        "SSgompertz",
+        "SSlogis",
+        "SSmicmen",
+        "SSweibull",
+        "alias",
+        "dummyCoef",
+        "getInitial",
+        "modelTables",
+        "proj",
+        "replications",
+        "seContrast"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/aovTables.ts",
+        "src/models/selfStart.ts"
+      ]
+    },
+    {
+      "id": "chambers_freeny_heiberger1992",
+      "citationKey": "chambers_freeny_heiberger1992",
+      "type": "book_chapter",
+      "title": "Analysis of Variance; Designed Experiments",
+      "authors": [
+        "Chambers JM",
+        "Freeny AE",
+        "Heiberger RM"
+      ],
+      "year": 1992,
+      "publication": {
+        "containerTitle": "Statistical Models in S",
+        "editors": [
+          "Chambers JM",
+          "Hastie TJ"
+        ],
+        "publisher": "Wadsworth & Brooks/Cole Advanced Books & Software"
+      },
+      "identifiers": {
+        "ISBN": "0534167659"
+      },
+      "links": [
+        {
+          "label": "CiNii",
+          "url": "https://ci.nii.ac.jp/ncid/BA18464264"
+        },
+        {
+          "label": "Google Books",
+          "url": "https://books.google.com/books?id=uyfvAAAAMAAJ"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>実験計画における分散分析、因子効果、バランス、エイリアシング、射影の計算を扱う Statistical Models in S 第5章。R stats の alias、proj、replications の公式マニュアルがこの章を明示的に引用している。src/models/aovTables.ts の alias、proj、replications に対する理論的背景として用い、Rマニュアルの関数仕様と区別する。</p>",
+      "apiFunctions": [
+        "alias",
+        "proj",
+        "replications"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/aovTables.ts"
       ]
     }
   ]

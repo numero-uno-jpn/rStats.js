@@ -56,14 +56,14 @@ At the audited 1.46.0 snapshot:
 
 | Crosswalk status | Functions | Meaning |
 |---|---:|---|
-| `linked` | 788 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
-| `needs-method-review` | 17 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
+| `linked` | 805 | At least one verified reference ID is linked to an implementation source file, with an `appliesTo` scope. |
+| `needs-method-review` | 0 | No verified function-level reference has yet been assigned. This is deliberately not filled by name-based inference. |
 | `not-statistical-method` | 118 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 788 linked functions carry 1,644 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 17 pending functions are not claimed to lack literature.
+The 805 linked functions carry 1,665 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and the 17 pending functions are not claimed to lack literature.
 
-The YAML source contains **601 unique record IDs** (151 imported plus 450 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 601 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,644 API-map links resolve. The index has 508 records with API backlinks, 471 DOI identifiers, 105 PMID identifiers and 74 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **603 unique record IDs** (151 imported plus 452 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 603 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,665 API-map links resolve. The index has 510 records with API backlinks, 471 DOI identifiers, 105 PMID identifiers and 75 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -131,6 +131,15 @@ The ANOVA pass now maps `Anova` and `anova` to Fox & Weisberg (2019) for Type II
 The survival-model pass links `clogit` to Gail, Lubin & Rubinstein (1981) for exact conditional likelihood, Cox (1972) and Breslow (1974) for the approximate partial-likelihood/ties method, and Therneau & Grambsch (2000) for fitting. `svyglm` is linked to Lumley (2004, 2010). `timepoints`, `tmerge`, and `tmergeCounts` are explicitly classified as curve-extraction/data-transformation utilities rather than statistical methods.
 
 The ROC pass adds method-specific links: `multiclassRoc` to Hand & Till (2001), `ciCoords` to Carpenter & Bithell (2000) for percentile bootstrap intervals, and `smoothRoc` to Hanley (1988) for binormal smoothing and Zou, Hall & Shapiro (1997) for kernel smoothing.
+
+
+## Regression helpers and self-starting nonlinear models
+
+The 17 previously pending regression functions are now linked to function-specific pages in the official R stats manual. The ten `SS*` functions are documented for their model equations, parameterizations, and analytic gradients; these manual links establish the exact documented model form, not the historical origin of each scientific model. `alias`, `dummyCoef`, `modelTables`, `proj`, `replications`, and `seContrast` are linked to their corresponding R help pages for function semantics and output conventions. The original ANOVA designed-experiments chapter by Chambers, Freeny & Heiberger (1992) is additionally linked to `alias`, `proj`, and `replications`, for which the R manual explicitly cites that chapter.
+
+`getInitial` requires a scope qualification: R's function evaluates a self-start model's `initial` attribute, whereas rStats.js currently fits the formula with `nls` and returns its least-squares coefficients. The R manual is therefore linked only for API ancestry and terminology; Bates & Watts (1988) is linked for the nonlinear least-squares background. Neither citation is presented as evidence that the two initialization algorithms are identical.
+
+These are verified documentation and method-background links, not a claim that every model has a newly identified original scientific paper. The remaining priority list below continues to track method variants that need primary or authoritative numerical sources.
 
 ## Explicit coverage gaps and next references to verify
 

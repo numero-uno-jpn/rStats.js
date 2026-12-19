@@ -8,8 +8,8 @@
   },
   "counts": {
     "apiFunctions": 923,
-    "linked": 788,
-    "needsMethodReview": 17,
+    "linked": 805,
+    "needsMethodReview": 0,
     "notStatisticalMethod": 118
   },
   "entries": [
@@ -13027,9 +13027,22 @@
       "area": "regression",
       "spec": "functions/models/alias.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "線形モデル・分散分析における完全／部分エイリアシングの関数仕様。"
+        },
+        {
+          "id": "chambers_freeny_heiberger1992",
+          "role": "theoretical-background",
+          "appliesTo": "実験計画における完全・部分エイリアシングと推定可能性。"
+        }
+      ],
+      "evidence": [
+        "src/models/aovTables.ts"
+      ]
     },
     {
       "id": "rstats.models.betareg-confint",
@@ -13441,9 +13454,17 @@
       "area": "regression",
       "spec": "functions/models/dummy-coef.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "対比符号化された線形モデル係数を因子水準の元の符号化へ戻す関数仕様。"
+        }
+      ],
+      "evidence": [
+        "src/models/aovTables.ts"
+      ]
     },
     {
       "id": "rstats.models.gee-anova",
@@ -13619,9 +13640,22 @@
       "area": "regression",
       "spec": "functions/models/get-initial.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R getInitial API の由来と selfStart の用語・呼び出し仕様。rStats.js は R の initial 属性評価を再現せず、nls による最小二乗フィットを返す。"
+        },
+        {
+          "id": "bates_watts1988_book",
+          "role": "theoretical-background",
+          "appliesTo": "rStats.js getInitial が nls を用いて返す非線形最小二乗パラメータ推定の理論的背景。R の initial 属性による初期値推定アルゴリズムとは区別する。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.glm-nb-anova",
@@ -13976,9 +14010,17 @@
       "area": "regression",
       "spec": "functions/models/model-tables.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "aov フィットから因子項の effects / means 表と均衡デザインの標準誤差を構成する関数仕様。"
+        }
+      ],
+      "evidence": [
+        "src/models/aovTables.ts"
+      ]
     },
     {
       "id": "rstats.models.multinom-anova",
@@ -14429,9 +14471,22 @@
       "area": "regression",
       "spec": "functions/models/proj.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "lm / aov の項別・係数別射影と多層誤差項の関数仕様。"
+        },
+        {
+          "id": "chambers_freeny_heiberger1992",
+          "role": "theoretical-background",
+          "appliesTo": "分散分析の項別射影、直交分解、逐次平方和。"
+        }
+      ],
+      "evidence": [
+        "src/models/aovTables.ts"
+      ]
     },
     {
       "id": "rstats.models.psi-bisquare",
@@ -14531,9 +14586,22 @@
       "area": "regression",
       "spec": "functions/models/replications.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "モデル項ごとの反復数とデザインの均衡性を要約する関数仕様。"
+        },
+        {
+          "id": "chambers_freeny_heiberger1992",
+          "role": "theoretical-background",
+          "appliesTo": "実験計画における項ごとの反復数と均衡性の評価。"
+        }
+      ],
+      "evidence": [
+        "src/models/aovTables.ts"
+      ]
     },
     {
       "id": "rstats.models.rlm-summary",
@@ -14760,9 +14828,17 @@
       "area": "regression",
       "spec": "functions/models/s-sasymp-off.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSasympOff のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sasymp-orig",
@@ -14770,9 +14846,17 @@
       "area": "regression",
       "spec": "functions/models/s-sasymp-orig.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSasympOrig のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sasymp",
@@ -14780,9 +14864,17 @@
       "area": "regression",
       "spec": "functions/models/s-sasymp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSasymp のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sbiexp",
@@ -14790,9 +14882,17 @@
       "area": "regression",
       "spec": "functions/models/s-sbiexp.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSbiexp のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sfol",
@@ -14800,9 +14900,17 @@
       "area": "regression",
       "spec": "functions/models/s-sfol.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSfol のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sfpl",
@@ -14810,9 +14918,17 @@
       "area": "regression",
       "spec": "functions/models/s-sfpl.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSfpl のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sgompertz",
@@ -14820,9 +14936,17 @@
       "area": "regression",
       "spec": "functions/models/s-sgompertz.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSgompertz のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-slogis",
@@ -14830,9 +14954,17 @@
       "area": "regression",
       "spec": "functions/models/s-slogis.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSlogis のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-smicmen",
@@ -14840,9 +14972,17 @@
       "area": "regression",
       "spec": "functions/models/s-smicmen.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSmicmen のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.s-sweibull",
@@ -14850,9 +14990,17 @@
       "area": "regression",
       "spec": "functions/models/s-sweibull.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "公式R仕様に記載された SSweibull のモデル式・パラメータ化・解析勾配。モデルの歴史的原著論文を示すものではない。"
+        }
+      ],
+      "evidence": [
+        "src/models/selfStart.ts"
+      ]
     },
     {
       "id": "rstats.models.se-contrast",
@@ -14860,9 +15008,17 @@
       "area": "regression",
       "spec": "functions/models/se-contrast.json",
       "status": "scaffold",
-      "referenceStatus": "needs-method-review",
-      "references": [],
-      "evidence": []
+      "referenceStatus": "linked",
+      "references": [
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "aov フィットの線形対比に対する標準誤差の関数仕様。"
+        }
+      ],
+      "evidence": [
+        "src/models/aovTables.ts"
+      ]
     },
     {
       "id": "rstats.models.theta-md",

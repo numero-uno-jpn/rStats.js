@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 601 records: 151 imported records and 450 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 603 records: 151 imported records and 452 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 788 functions have verified reference links (1,644 links), 17 remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 788 mapped functions are only the verified subset; the remaining 17 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 601 records have unique IDs, 508 records carry API backlinks, and all 1,644 API-map links resolve. The index counts 471 DOI, 105 PMID, and 74 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,665 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions are only the verified subset; the remaining 17 statistical functions are deliberately not filled by inference. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 603 records have unique IDs, 510 records carry API backlinks, and all 1,665 API-map links resolve. The index counts 471 DOI, 105 PMID, and 75 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -82,6 +82,13 @@ The generic MLE API now links Pawitan (2001) for likelihood-based estimation and
 ## Robust and quantile-regression sources added in the current audit
 
 The robust-regression helpers now distinguish Huber's clipped psi (Huber, 1964), Hampel's three-part psi (Hampel, 1974), Tukey's bisquare (Beaton & Tukey, 1974), and the three-stage MM estimator (Yohai, 1987); `rlmSummary` and `rlmVcov` are scoped to robust M/MM covariance and inference references. The quantile-regression functions now distinguish the original regression-quantile estimator (Koenker & Bassett, 1978), computation (Portnoy & Koenker, 1997), Hall–Sheather bandwidth (1988), joint inference (Koenker & Machado, 1999), rank-score inference (Gutenbrunner et al., 1993), and the comprehensive method reference (Koenker, 2005).
+
+
+## Regression-helper documentation sources added in the current audit
+
+The 17 previously pending regression functions now have explicit, scope-limited links to the official R stats reference manual. The ten self-starting nonlinear model functions cite their individual R help pages for equations, parameterizations, and gradients. The six ANOVA helpers cite their matching function documentation. Chambers, Freeny & Heiberger (1992), chapter 5, is additionally linked to `alias`, `proj`, and `replications` for designed-experiment aliasing, projection decomposition, and replication/balance concepts. These manual citations document R-compatible function semantics; they are not represented as original papers for every underlying scientific model.
+
+The `getInitial` crosswalk distinguishes R's initializer contract from rStats.js behavior: rStats.js currently calls `nls` and returns least-squares parameter estimates rather than evaluating each R `selfStart` object's `initial` attribute. Bates & Watts (1988) is linked for the nonlinear least-squares background, not as a claim of algorithm identity.
 
 ## Adding or correcting a record
 
