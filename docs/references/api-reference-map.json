@@ -14008,17 +14008,22 @@
         {
           "id": "ripatti_palmgren2000",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Gaussian frailty / penalized partial likelihood and Laplace approximation"
+          "appliesTo": "Gaussian multivariate frailty/random-effects Cox model and penalized partial likelihood; supports the implemented Gaussian random-effects model, not gamma frailty."
         },
         {
           "id": "therneau2000_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Gaussian frailty / penalized partial likelihood and Laplace approximation"
+          "appliesTo": "General Cox proportional-hazards model background and survival-analysis conventions; not the source of the Gaussian frailty integration method."
         },
         {
           "id": "therneau_gramsch_pankratz2003",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Gaussian frailty / penalized partial likelihood and Laplace approximation"
+          "appliesTo": "Penalized survival models and Gaussian frailty; Laplace approximation and variance-component estimation background for coxme."
+        },
+        {
+          "id": "coxme_manual_2_2_22_2024",
+          "role": "manual",
+          "appliesTo": "coxme 2.2-22 official API documentation for Gaussian random-effects Cox models, vfixed/vinit, sparse approximation, ties and control options; manual only, not a method paper."
         }
       ],
       "evidence": [
