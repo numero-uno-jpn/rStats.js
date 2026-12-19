@@ -230,3 +230,8 @@ The eight `methodTau` sources are also linked to `metaSubgroup` (including its c
 ### Complete shared tau-estimator backlinks
 
 DL, Paule–Mandel and Sidik–Jonkman references are now linked to all 13 public APIs that use `methodTau`, alongside the REML/ML, HE, EB and HS sources. The `metabin` `Q.Cochrane` option is scoped to MH pooling plus DL estimation, with Cochran (1954) for Q, DerSimonian & Laird (1986) for tau², and the meta manual for option semantics.
+
+
+### rma-specific tau estimators
+
+The `rma` method list includes additional estimators not exposed by `MetaCommonOptions`: HSk and PMM, plus generalized-Q GENQ/GENQM. The crosswalk now maps HS/HSk to Hunter & Schmidt (2015), ML/REML to Viechtbauer (2005), HE to Hedges & Olkin (1985), EB to Morris (1983), and PMM/GENQM to Viechtbauer's 2021 conference presentation. The latter is marked as a conference presentation, not a peer-reviewed article. `rmaMv` is kept separate because its exposed variance-component estimator is ML/REML only.
