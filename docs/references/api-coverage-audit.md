@@ -260,3 +260,8 @@ The `metaprop` crosswalk now separates PLOGIT, PRAW and PLN edge-count behavior 
 ### Binary meta-analysis option semantics
 
 The `MHexact` flag is documented as disabling the increment in the Mantel–Haenszel pooled estimate, not as exact conditional inference. `methodIncr` variants and `allstudies` are API-option behavior sourced to the `meta` manual; Sweeting and Weber are comparative statistical evidence with narrower scopes. `metainc` applies its increment to inverse-variance study-level effects when either arm has zero events, while the MH pooled estimator uses raw event counts.
+
+
+### Mixed-model approximation and interval source correction
+
+The `glmer` nAGQ branches are now explicitly separated: nAGQ=0 uses penalized IRLS for fixed effects at the joint mode (not PQL), nAGQ=1 uses the Laplace approximation, and nAGQ>1 uses adaptive Gauss–Hermite quadrature subject to the implemented single-scalar-random-effect and family restrictions. Breslow & Clayton (1993) is therefore removed from `glmer` and retained for the Bradley–Terry PQL implementation only. Profile confidence intervals in `confintLmer`/`confintGlmer` cite Venzon & Moolgavkar (1988); parametric bootstrap intervals and `bootMerLmer`/`bootMerGlmer` cite Davison & Hinkley (1997), with Bates et al. (2015) for lme4-specific behavior.
