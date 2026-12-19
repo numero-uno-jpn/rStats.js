@@ -16804,12 +16804,17 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の stirlerr / bd0 / dpoisRaw の数値カーネルの出典。これらは src/distributions/beta.ts の Beta 密度、src/distributions/gamma.ts の Gamma 密度に加え、src/distributions/t.ts の中心 t 密度と src/distributions/nt.ts の非心 t 混合積分の正規化・密度評価にも使われる。t 分布自体の理論や非心 t の積分・求積アルゴリズムを Loader が提案したという意味ではない。2000 年の原稿と公開 PDF の再掲年 (2002) を混同しない。</p>",
+      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の stirlerr / bd0 / dbinomRaw / dpoisRaw の数値カーネルの出典。これらは src/distributions/beta.ts と f.ts の密度・不完全ベータ前置因子、src/distributions/gamma.ts の Gamma 密度、src/distributions/t.ts の中心 t 密度、src/distributions/nt.ts の非心 t 混合積分の正規化・密度評価に使われる。各リンクは当該カーネルの使用範囲に限定し、分布自体の理論や CDF・分位点の全アルゴリズムを Loader に帰属させない。2000 年の原稿と公開 PDF の再掲年 (2002) を混同しない。</p>",
       "apiFunctions": [
         "dbeta",
+        "df",
         "dgamma",
         "dt",
+        "pbeta",
+        "pf",
         "pt",
+        "qbeta",
+        "qf",
         "qt"
       ],
       "apiAreas": [
@@ -16817,6 +16822,7 @@
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/f.ts",
         "src/distributions/gamma.ts",
         "src/distributions/nt.ts",
         "src/distributions/t.ts",
