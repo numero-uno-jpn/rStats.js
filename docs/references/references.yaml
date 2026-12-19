@@ -1198,7 +1198,7 @@ references:
       DOI: "https://doi.org/10.1093/biomet/35.3-4.246"
       Publisher: "https://academic.oup.com/biomet/article-abstract/35/3-4/246/280278"
     note_ja: |
-      <p>Poisson・二項・負の二項データに対する分散安定化変換を扱う原著。src/meta/metaother.ts の metaprop(sm="PAS") の arcsine-square-root 変換と metarate(sm="IRS") の平方根率変換の理論的背景として用いる。</p>
+      <p>Poisson・二項・負の二項データに対する分散安定化変換を扱う原著。src/meta/metaother.ts の metaprop(sm="PAS") の arcsine-square-root 変換の背景として用いる。metarate(sm="IRS") は Anscombe の +3/8 補正を使わない単純な平方根率変換なので、ここでは変換族の理論的背景に限って参照する。</p>
 
   freeman_tukey1950:
     type: article
