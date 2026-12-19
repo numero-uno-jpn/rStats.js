@@ -10912,8 +10912,7 @@
         "confintRma",
         "metagen",
         "predictRma",
-        "rma",
-        "rmaMv"
+        "rma"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -10921,8 +10920,6 @@
       "sourceFiles": [
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
@@ -14644,7 +14641,7 @@
       "apiFunctions": [
         "confintRma",
         "metareg",
-        "rmaMv"
+        "rma"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -14652,8 +14649,6 @@
       "sourceFiles": [
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
-        "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts",
         "src/models/metaAnalysis.ts"
       ]
     },
