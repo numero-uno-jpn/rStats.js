@@ -8728,6 +8728,26 @@
           "id": "newcombe1998_independent_proportions",
           "role": "theoretical-background",
           "appliesTo": "sm=RD with method=Inverse; comparison of independent binomial-proportion difference intervals and the uncorrected Wald within-study variance. rStats.js leaves the point estimate uncorrected and adjusts cells for the SE when incr is active, so this is background rather than an exact source for that correction."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -8766,6 +8786,26 @@
           "id": "friedrich_adhikari_beyene2008",
           "role": "algorithm-or-method-source",
           "appliesTo": "sm=ROM; log ratio of the two group means and its delta-method sampling variance for continuous-outcome meta-analysis; applicable when outcome means are positive."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -8799,6 +8839,26 @@
           "id": "borenstein_hedges_higgins_rothstein2009_corr",
           "role": "algorithm-or-method-source",
           "appliesTo": "sm=COR; approximate sampling variance of the raw sample correlation, (1-r²)²/(n-1). Fisher-z transformation and its 1/(n-3) variance remain separately sourced to Fisher (1921)."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -8847,6 +8907,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -8910,6 +8990,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -8949,6 +9049,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -8997,6 +9117,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -9025,6 +9165,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -9088,6 +9248,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -9121,6 +9301,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
@@ -9154,6 +9354,26 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
