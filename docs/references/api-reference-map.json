@@ -8746,6 +8746,11 @@
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
           "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+        },
+        {
+          "id": "friedrich_adhikari_beyene2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=ROM; log ratio of the two group means and its delta-method sampling variance for continuous-outcome meta-analysis; applicable when outcome means are positive."
         }
       ],
       "evidence": [
