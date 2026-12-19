@@ -13729,19 +13729,14 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "liang_zeger1986",
+          "id": "pan2001",
           "role": "algorithm-or-method-source",
-          "appliesTo": "GEE marginal mean/correlation models; Prentice applies to correlated binary responses with observation-specific covariates"
-        },
-        {
-          "id": "prentice1988",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "GEE marginal mean/correlation models; Prentice applies to correlated binary responses with observation-specific covariates"
+          "appliesTo": "Pan's QIC and QICu: independence quasi-likelihood, trace penalty using the independence-model covariance and robust covariance, and mean-parameter penalty."
         },
         {
           "id": "hojsgaard2006",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "GEE marginal mean/correlation models; Prentice applies to correlated binary responses with observation-specific covariates"
+          "role": "software-lineage",
+          "appliesTo": "geepack::QIC implementation lineage and package-specific outputs, including the CIC trace output and finite-sample QICC correction; these package details are not attributed to Pan (2001)."
         }
       ],
       "evidence": [
