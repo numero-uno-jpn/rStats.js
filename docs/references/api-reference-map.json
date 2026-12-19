@@ -15679,6 +15679,11 @@
           "id": "mahalanobis1936",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=Mahalanobis; covariance-standardized distance"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "Official stats::dist definitions for euclidean, maximum, manhattan, canberra, binary and minkowski metrics, p, and missing-value rescaling; documentation of behavior, not historical origins of the metrics."
         }
       ],
       "evidence": [
@@ -15847,11 +15852,6 @@
           "appliesTo": "Wilks likelihood-ratio lambda statistic"
         },
         {
-          "id": "hotelling1931",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Hotelling–Lawley trace / multivariate mean testing"
-        },
-        {
           "id": "pillai1955",
           "role": "algorithm-or-method-source",
           "appliesTo": "Pillai–Bartlett trace statistic"
@@ -15860,6 +15860,16 @@
           "id": "roy1953",
           "role": "algorithm-or-method-source",
           "appliesTo": "Roy largest-root statistic"
+        },
+        {
+          "id": "lawley1938",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Lawley–Hotelling trace: original development of the generalized-root trace statistic."
+        },
+        {
+          "id": "hotelling1951",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hotelling's generalized T test and multivariate dispersion; supports the Hotelling–Lawley trace in MANOVA, distinct from the one-sample T-squared paper of 1931."
         }
       ],
       "evidence": [
@@ -15880,11 +15890,6 @@
           "appliesTo": "Wilks likelihood-ratio lambda statistic"
         },
         {
-          "id": "hotelling1931",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Hotelling–Lawley trace / multivariate mean testing"
-        },
-        {
           "id": "pillai1955",
           "role": "algorithm-or-method-source",
           "appliesTo": "Pillai–Bartlett trace statistic"
@@ -15893,6 +15898,16 @@
           "id": "roy1953",
           "role": "algorithm-or-method-source",
           "appliesTo": "Roy largest-root statistic"
+        },
+        {
+          "id": "lawley1938",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Lawley–Hotelling trace: original development of the generalized-root trace statistic."
+        },
+        {
+          "id": "hotelling1951",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Hotelling's generalized T test and multivariate dispersion; supports the Hotelling–Lawley trace in MANOVA, distinct from the one-sample T-squared paper of 1931."
         }
       ],
       "evidence": [
