@@ -2299,13 +2299,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ランダム効果モデルにおける Cochran Q の厳密分布と近似分布を導く論文。src/meta/metagen.ts の Biggerstaff–Jackson 型 tau² 区間の根拠。</p>",
       "apiFunctions": [
-        "metagen"
+        "metagen",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/models/metaAnalysis.ts"
       ]
@@ -6259,15 +6261,18 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>DerSimonian-Laird 法の原著論文。</p>\n<p>メタ解析におけるランダム効果モデルの推定法として\n現在最も広く使われているモーメント法による τ² 推定量を提案した。</p>\n<p>各研究間の異質性 (heterogeneity) をランダム効果として扱い、\n研究間分散 τ² を推定してから効果量の重み付き平均を求める。</p>\n<p>医学研究のメタ解析で標準的に使用されており、\n引用回数は数万件に達する。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metagen",
         "rma",
-        "rmaMv"
+        "rmaMv",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
@@ -11144,6 +11149,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>メタ解析の統計的方法を体系的に扱う教科書。meta 公式マニュアルが methodTau=\"HE\" として挙げる Hedges estimator の出典。Hedges の標準化平均差とは別の、研究間分散 τ² の推定量として参照する。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metabin",
         "metacont",
         "metacor",
@@ -11154,7 +11160,8 @@
         "metamean",
         "metaprop",
         "metarate",
-        "metareg"
+        "metareg",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -12196,6 +12203,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>メタ解析における誤差・バイアスの補正と統合方法を扱う第3版教科書。meta 公式マニュアルが methodTau=\"HS\" の Hunter–Schmidt estimator の参照として指定する。特にこの実装の methodTau 選択肢に関する出典として用い、他の τ² 推定量とは区別する。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metabin",
         "metacont",
         "metacor",
@@ -12206,7 +12214,8 @@
         "metamean",
         "metaprop",
         "metarate",
-        "metareg"
+        "metareg",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -12798,13 +12807,15 @@
         "genqInterval",
         "heterogeneityIntervals",
         "metagen",
-        "pWeightedChisq"
+        "pWeightedChisq",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/models/metaAnalysis.ts"
       ]
@@ -13076,13 +13087,15 @@
         "genqInterval",
         "heterogeneityIntervals",
         "metagen",
-        "netmeasures"
+        "netmeasures",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/meta/netmeta.ts",
         "src/models/metaAnalysis.ts"
@@ -17995,6 +18008,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>パラメトリック経験ベイズ推定の理論と応用を扱う論文。meta 公式マニュアルが methodTau=\"EB\" の参照として指定する。Paule–Mandel (1982) の反復推定量と同一の出典として扱わず、経験ベイズ推定の背景に限定する。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metabin",
         "metacont",
         "metacor",
@@ -18005,7 +18019,8 @@
         "metamean",
         "metaprop",
         "metarate",
-        "metareg"
+        "metareg",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -19394,15 +19409,18 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>複数実験の統合値と重みを反復計算する Paule–Mandel 法の原著。src/meta/metagen.ts の methodTau=PM の根拠。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metagen",
         "rma",
-        "rmaMv"
+        "rmaMv",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
@@ -22850,16 +22868,19 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ランダム効果メタ解析における Sidik–Jonkman 異質性分散推定量の原著。src/meta/metagen.ts の methodTau=SJ の根拠。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metagen",
         "predictRma",
         "rma",
-        "rmaMv"
+        "rmaMv",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
@@ -25146,6 +25167,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>ランダム効果メタ解析の異質性分散推定量を解析的・シミュレーション的に比較した論文。metaCore の methodTau=\"ML\" および \"REML\" の方法論的根拠として参照する。HE・HS・EB の個別の原著とは区別する。</p>",
       "apiFunctions": [
+        "metaSubgroup",
         "metabin",
         "metacont",
         "metacor",
@@ -25156,7 +25178,8 @@
         "metamean",
         "metaprop",
         "metarate",
-        "metareg"
+        "metareg",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
@@ -25211,14 +25234,13 @@
         "metabin",
         "metacont",
         "metacor",
-        "metacum",
         "metagen",
         "metainc",
-        "metainf",
         "metamean",
         "metaprop",
         "metarate",
-        "metareg"
+        "metareg",
+        "trimfill"
       ],
       "apiAreas": [
         "hypothesis-tests"
