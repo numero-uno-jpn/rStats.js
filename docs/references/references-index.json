@@ -6708,7 +6708,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metabias.ts の回帰型出版バイアス検定の根拠。</p>",
+      "noteJa": "<p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metaextra.ts の metabias(method=\"Egger\") による回帰型出版バイアス検定の根拠。</p>",
       "apiFunctions": [
         "metabias"
       ],
@@ -10095,7 +10095,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>二値アウトカムのメタ分析で small-study effects を検出する、効率スコアとその分散に基づく回帰検定を提案した論文。src/models/metaAnalysis.ts の regtest における Harbord 検定の根拠。</p>",
+      "noteJa": "<p>二値アウトカムのメタ分析で small-study effects を検出する、効率スコアとその分散に基づく回帰検定を提案した論文。src/meta/metaextra.ts の metabias(method=\"Harbord\") による二値アウトカムの効率スコア回帰検定の根拠。</p>",
       "apiFunctions": [
         "metabias",
         "regtest"
@@ -18465,7 +18465,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/models/metaAnalysis.ts の regtest における Peters 検定の根拠。</p>",
+      "noteJa": "<p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/meta/metaextra.ts の metabias(method=\"Peters\") による標本サイズを用いる重み付き回帰検定の根拠。</p>",
       "apiFunctions": [
         "metabias",
         "regtest"
