@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 665,
-    "withDOI": 518,
+    "records": 667,
+    "withDOI": 520,
     "withPMID": 118,
     "withISBN": 82,
-    "withJapaneseNotes": 665,
-    "linkedToApi": 572
+    "withJapaneseNotes": 667,
+    "linkedToApi": 574
   },
   "records": [
     {
@@ -7566,6 +7566,85 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>マクネマー検定の 4 手法 (漸近検定、連続性補正付き漸近検定、\n正確検定、mid-p 検定) を広範なシミュレーションで比較した\n決定的論文。BMC オープンアクセスで誰でも全文取得可能。</p>\n<p>主な知見は以下の通り。</p>\n<p>(1) Mid-p 検定が第一種過誤率・検出力のバランスで最も優れており、\nあらゆるサンプルサイズで推奨できる第一選択手法である。</p>\n<p>(2) 正確検定 (Exact test) は理論的に正確だが、離散性により\n過度に保守的になり検出力が著しく低い。b+c < 6 では\n必ず非有意 (p > 0.05) になるという致命的な欠陥がある。</p>\n<p>(3) 連続性補正付き漸近検定も過度に保守的であり推奨しない。</p>\n<p>(4) 大サンプル (b+c ≥ 30) では漸近検定も許容できる。</p>\n<p>R の mcnemar.test() は連続性補正あり (correct=TRUE) がデフォルトで\nあり、推奨されない手法が R の標準として使われているという問題を\n指摘する文脈でも引用される。</p>",
+      "apiFunctions": [
+        "powerPaired2x2",
+        "ssizePaired2x2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts",
+        "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "gibbons_pratt1975",
+      "citationKey": "gibbons_pratt1975",
+      "type": "article",
+      "title": "P-values: Interpretation and Methodology",
+      "authors": [
+        "Gibbons JD",
+        "Pratt JW"
+      ],
+      "year": 1975,
+      "publication": {
+        "journal": "The American Statistician",
+        "volume": 29,
+        "issue": 1,
+        "pages": "20-25"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2683674"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2683674",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2683674"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>離散分布の両側検定における p 値の定義を比較し、観測値以下の確率質量を持つ全結果の確率を合計する minimum-likelihood principle を明示した論文。powerPaired2x2 の tsmethod=\"minlike\" の両側 p 値の順序付けの根拠。</p>",
+      "apiFunctions": [
+        "powerPaired2x2",
+        "ssizePaired2x2"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/sampleSize.ts",
+        "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "blaker2000",
+      "citationKey": "blaker2000",
+      "type": "article",
+      "title": "Confidence curves and improved exact confidence intervals for discrete distributions",
+      "authors": [
+        "Blaker H"
+      ],
+      "year": 2000,
+      "publication": {
+        "journal": "Canadian Journal of Statistics",
+        "volume": 28,
+        "issue": 4,
+        "pages": "783-798"
+      },
+      "identifiers": {
+        "DOI": "10.2307/3315916"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/3315916",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/3315916"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>離散分布の exact 区間推定を改善する方法を提案した論文。二項分布における Blaker の combined-tail 法の出典であり、powerPaired2x2 の tsmethod=\"blaker\" が厳密な両側検定を行う場合の p 値構成の根拠。</p>",
       "apiFunctions": [
         "powerPaired2x2",
         "ssizePaired2x2"
