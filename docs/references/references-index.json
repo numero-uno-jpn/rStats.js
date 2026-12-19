@@ -12689,7 +12689,6 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>要約オッズ比を推定するランダム効果メタ解析モデルを比較した論文。src/meta/rmaGlmm.ts の GLMM モデル選択・比較の根拠。</p>",
       "apiFunctions": [
-        "metapropGlmm",
         "rmaGlmm"
       ],
       "apiAreas": [
@@ -23047,6 +23046,9 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/metaother.ts",
+        "src/models/glmer.ts",
+        "src/models/glm.ts",
         "src/meta/genq.ts",
         "src/meta/rmaGlmm.ts"
       ]
