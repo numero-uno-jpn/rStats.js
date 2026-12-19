@@ -61,7 +61,7 @@ At the audited 1.46.0 snapshot:
 | `not-statistical-method` | 118 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 805 linked functions carry 1,689 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and a linked status does not imply that every overload or option has a primary method paper.
+The 805 linked functions carry 1,742 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and a linked status does not imply that every overload or option has a primary method paper.
 
 The YAML source contains **616 unique record IDs** (151 imported plus 465 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 616 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,742 API-map links resolve. The index has 524 records with API backlinks, 480 DOI identifiers, 107 PMID identifiers and 75 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
