@@ -22861,7 +22861,9 @@
       "title": "survival 3.8-13 Reference Manual: survreg and survreg.distributions",
       "authors": [
         "Therneau TM",
-        "Lumley T"
+        "Lumley T",
+        "Atkinson E",
+        "Crowson C"
       ],
       "year": 2026,
       "publication": {
