@@ -8723,6 +8723,11 @@
           "id": "katz_baptista_azen_pike1978",
           "role": "algorithm-or-method-source",
           "appliesTo": "sm=RR with method=Inverse; log risk ratio and its within-study standard error for two independent binomial groups (Katz Method C). This is not the between-study pooling estimator."
+        },
+        {
+          "id": "newcombe1998_independent_proportions",
+          "role": "theoretical-background",
+          "appliesTo": "sm=RD with method=Inverse; comparison of independent binomial-proportion difference intervals and the uncorrected Wald within-study variance. rStats.js leaves the point estimate uncorrected and adjusts cells for the SE when incr is active, so this is background rather than an exact source for that correction."
         }
       ],
       "evidence": [
