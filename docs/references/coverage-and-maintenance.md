@@ -197,3 +197,8 @@ The `MetaCommonOptions.methodTau` choices are now individually sourced across th
 ## Q-profile interval for between-study variance
 
 Viechtbauer (2007), `viechtbauer2007_tau_ci`, is linked to the shared `methodTauCi="QP"` option across the 11 inverse-variance meta-analysis APIs. The crosswalk now distinguishes the three interval methods: QP (Viechtbauer, 2007), J (Jackson, 2013), and BJ (Biggerstaff & Jackson, 2008). The numerical weighted-chi-square integration used by the generalized-Q paths remains separately attributed to Imhof (1961).
+
+
+## Shared metaCore implementation evidence
+
+The function-level evidence for the 11 inverse-variance meta-analysis APIs now includes the shared implementation chain: `src/meta/metagen.ts` (MetaCommonOptions and metaCore), `src/models/metaAnalysis.ts` (between-study variance estimators), and `src/meta/genq.ts` (generalized-Q and weighted-chi-square interval calculations). The normalized index source-file backlinks were updated for every reference attached to these APIs, not only the newly added interval citation.
