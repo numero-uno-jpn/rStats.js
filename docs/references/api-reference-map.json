@@ -469,13 +469,24 @@
       "referenceStatus": "linked",
       "references": [
         {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes erf/erfcx rational approximations used by pnorm through src/special/erf.ts; this records numerical software lineage, not an independent mathematical derivation."
+        },
+        {
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct SciPy XSF source snapshot for the Cephes erf/erfcx kernels used by pnorm; rStats retains its own tail scaling and log-probability handling."
         }
       ],
       "evidence": [
-        "src/distributions/normal.ts"
+        "src/distributions/normal.ts",
+        "src/special/erf.ts"
       ]
     },
     {
