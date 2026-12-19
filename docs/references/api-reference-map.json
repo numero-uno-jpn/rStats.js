@@ -11087,16 +11087,6 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "dersimonian_kacker2007",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalised-Q method-of-moments estimator only; other estimators require separate mapping"
-        },
-        {
-          "id": "jackson_turner_rhodes_viechtbauer2014",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalised-Q moment estimator / residual heterogeneity in meta-regression only"
-        },
-        {
           "id": "harville1977",
           "role": "algorithm-or-method-source",
           "appliesTo": "multivariate meta-analysis variance components; ML/REML estimation and profile likelihood"
@@ -11107,11 +11097,6 @@
           "appliesTo": "multivariate meta-analysis variance components; ML/REML estimation and profile likelihood"
         },
         {
-          "id": "dersimonian1986",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=DL; DerSimonian–Laird moment estimator"
-        },
-        {
           "id": "higgins2002",
           "role": "algorithm-or-method-source",
           "appliesTo": "H and I² heterogeneity measures"
@@ -11120,16 +11105,6 @@
           "id": "hartung_knapp2001",
           "role": "algorithm-or-method-source",
           "appliesTo": "method test=HK; small-sample random-effects inference"
-        },
-        {
-          "id": "paule_mandel1982",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=PM; Paule–Mandel heterogeneity variance estimator"
-        },
-        {
-          "id": "sidik_jonkman2005",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=SJ; Sidik–Jonkman heterogeneity variance estimator"
         },
         {
           "id": "cochran_estimates1954",
@@ -11148,10 +11123,9 @@
         }
       ],
       "evidence": [
-        "src/meta/genq.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
-        "src/meta/metagen.ts"
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
