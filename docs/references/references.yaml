@@ -5,7 +5,7 @@
 #          同一著者・同年の場合は末尾に a/b を付加
 #          書籍は末尾に _book を付加
 #
-# type: article | book | book_chapter | chapter | report | webpage
+# type: article | book | book_chapter | chapter | report | software | webpage | thesis
 #
 # links: ラベル → URL のマッピング。複数指定可。
 #   使用例: PubMed / DOI / Full text / PDF / Web
