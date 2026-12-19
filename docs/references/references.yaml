@@ -10735,3 +10735,18 @@ references:
       Version 2.2-22 source archive: "https://cran.r-project.org/src/contrib/coxme_2.2-22.tar.gz"
     note_ja: |
       <p>CRAN 版 coxme 2.2-22 (2024-08-23 公開) の公式マニュアル。coxme の式、Gaussian random effects、vfixed/vinit、sparse、ties、control 等のAPI引数と既定値を確認するためのソフトウェア資料。Gaussian frailty と penalized partial likelihood/Laplace の方法論的根拠は Ripatti & Palmgren (2000) および Therneau, Grambsch & Pankratz (2003) と区別する。</p>
+
+
+  lme4_manual_2_0_6_2026:
+    type: software
+    authors: [Bates D, Maechler M, Bolker B, Walker S]
+    year: 2026
+    title: "lme4 2.0-6 Reference Manual"
+    publisher: "CRAN"
+    doi: "10.32614/CRAN.package.lme4"
+    links:
+      Official lme4 manual: "https://cran.r-project.org/web/packages/lme4/refman/lme4.html"
+      CRAN version page: "https://cran.r-project.org/web/packages/lme4/"
+      Version 2.0-6 source archive: "https://cran.r-project.org/src/contrib/lme4_2.0-6.tar.gz"
+    note_ja: |
+      <p>CRAN 版 lme4 2.0-6 (2026-07-16 公開) の公式リファレンス。lmer/glmer の式・引数・制御オプション、REML、nAGQ、ランダム効果構造、confint と bootMer のAPI仕様を確認するためのソフトウェア資料。rStats.js が upstream の全機能を実装しているという意味ではなく、実装範囲は各関数の evidence と appliesTo に明記した。</p>
