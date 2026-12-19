@@ -10720,3 +10720,18 @@ references:
       Cambridge University Press: "https://www.cambridge.org/core/books/bootstrap-methods-and-their-application/ED2FD043579F27952363566DC09CBD6A"
     note_ja: |
       <p>パラメトリック・セミパラメトリック・ノンパラメトリックなブートストラップの理論と応用を扱う標準的教科書。混合モデルの confint(method="boot") と bootMerLmer/bootMerGlmer が、当てはめたモデルから応答をシミュレートして再推定するパラメトリック・ブートストラップ、および percentile/basic/normal 区間を構成する際の一般的理論背景。lme4 の具体的な実装選択は Bates et al. (2015) と区別する。</p>
+
+
+  coxme_manual_2_2_22_2024:
+    type: software
+    authors: [Therneau TM]
+    year: 2024
+    title: "coxme 2.2-22 Reference Manual: Mixed Effects Cox Models"
+    publisher: "CRAN"
+    doi: "10.32614/CRAN.package.coxme"
+    links:
+      Official coxme manual: "https://cran.r-project.org/web/packages/coxme/refman/coxme.html#coxme"
+      CRAN version page: "https://cran.r-project.org/web/packages/coxme/"
+      Version 2.2-22 source archive: "https://cran.r-project.org/src/contrib/coxme_2.2-22.tar.gz"
+    note_ja: |
+      <p>CRAN 版 coxme 2.2-22 (2024-08-23 公開) の公式マニュアル。coxme の式、Gaussian random effects、vfixed/vinit、sparse、ties、control 等のAPI引数と既定値を確認するためのソフトウェア資料。Gaussian frailty と penalized partial likelihood/Laplace の方法論的根拠は Ripatti & Palmgren (2000) および Therneau, Grambsch & Pankratz (2003) と区別する。</p>
