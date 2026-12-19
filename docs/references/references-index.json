@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 645,
+    "records": 646,
     "withDOI": 501,
     "withPMID": 114,
     "withISBN": 78,
-    "withJapaneseNotes": 645,
-    "linkedToApi": 552
+    "withJapaneseNotes": 646,
+    "linkedToApi": 553
   },
   "records": [
     {
@@ -17419,6 +17419,44 @@
         "src/htest/mcnemarTest.ts",
         "src/htest/sampleSize.ts",
         "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "metafor_manual_5_2_1_2026",
+      "citationKey": "metafor_manual_5_2_1_2026",
+      "type": "software",
+      "title": "metafor 5.2-1 Reference Manual: rma.glmm",
+      "authors": [
+        "Viechtbauer W"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "links": [
+        {
+          "label": "Official rma.glmm manual",
+          "url": "https://cran.r-project.org/web/packages/metafor/refman/metafor.html#rma.glmm"
+        },
+        {
+          "label": "CRAN version page",
+          "url": "https://cran.r-project.org/web/packages/metafor/"
+        },
+        {
+          "label": "Version 5.2-1 source archive",
+          "url": "https://cran.r-project.org/src/contrib/Archive/metafor/metafor_5.2-1.tar.gz"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN 版 metafor 5.2-1 (2026-09-15 公開) の rma.glmm 公式仕様資料。OR・IRR・PLO・IRLN のデータ尺度、UM.FS / UM.RS / CM.EL / CM.AL のモデル区分、ML / EE、coding、cor、nAGQ、反復計算アルゴリズムの説明を確認する。RR・RD・PLN・PR は metafor 側でも experimental measures とされるため、これらの実装を確立した原著としては扱わない。方法論の原著は Stijnen et al. (2010) や対象モデル別の論文と区別する。</p>",
+      "apiFunctions": [
+        "rmaGlmm"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/rmaGlmm.ts"
       ]
     },
     {
