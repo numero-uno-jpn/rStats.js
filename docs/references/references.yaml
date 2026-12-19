@@ -1184,6 +1184,59 @@ references:
       部分 AUC の計算や最適カットオフ点の選択機能も実装している。</p>
       <p>BMC オープンアクセス誌での公開のため全文が無料で入手可能。</p>
 
+  anscombe1948:
+    type: article
+    authors: [Anscombe FJ]
+    year: 1948
+    title: "The Transformation of Poisson, Binomial and Negative-Binomial Data"
+    journal: "Biometrika"
+    volume: 35
+    issue: "3-4"
+    pages: "246-254"
+    doi: "10.1093/biomet/35.3-4.246"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/35.3-4.246"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/35/3-4/246/280278"
+    note_ja: |
+      <p>Poisson・二項・負の二項データに対する分散安定化変換を扱う原著。src/meta/metaother.ts の metaprop(sm="PAS") の arcsine-square-root 変換と metarate(sm="IRS") の平方根率変換の理論的背景として用いる。</p>
+
+  freeman_tukey1950:
+    type: article
+    authors: [Freeman MF, Tukey JW]
+    year: 1950
+    title: "Transformations Related to the Angular and the Square Root"
+    journal: "The Annals of Mathematical Statistics"
+    volume: 21
+    issue: 4
+    pages: "607-611"
+    doi: "10.1214/aoms/1177729756"
+    links:
+      DOI: "https://doi.org/10.1214/aoms/1177729756"
+      Project Euclid: "https://projecteuclid.org/download/pdf_1/euclid.aoms/1177729756"
+    note_ja: |
+      <p>二項比率の double-arcsine 変換と Poisson データの平方根系変換に関する原著。src/meta/metaother.ts の metaprop(sm="PFT") および metarate(sm="IRFT") に対応する。metaprop の実装は原著の二つの arcsine 項の平均を使うため、原著の和の形に対して 1/2 倍の尺度であり、標準誤差も同じ尺度に合わせている。</p>
+
+  schwarzer_ruecker2022:
+    type: book_chapter
+    authors: [Schwarzer G, Rücker G]
+    year: 2022
+    title: "Meta-Analysis of Proportions"
+    book: "Meta-Research: Methods and Protocols"
+    editors: [Evangelou E, Veroniki AA]
+    publisher: "Springer"
+    series: "Methods in Molecular Biology"
+    volume: 2345
+    pages: "159-172"
+    doi: "10.1007/978-1-0716-1566-9_10"
+    pmid: 34550590
+    isbn: "978-1-0716-1566-9"
+    links:
+      DOI: "https://doi.org/10.1007/978-1-0716-1566-9_10"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/34550590/"
+      Publisher: "https://link.springer.com/chapter/10.1007/978-1-0716-1566-9_10"
+    note_ja: |
+      <p>単一比率のメタ解析について、逆分散法、GLMM、logit・log・arcsine・Freeman–Tukey 変換と逆変換をまとめた方法論章。src/meta/metaother.ts の metaprop の PLOGIT・PLN・PRAW と各変換の解釈・連続性補正を確認するための総説的背景。PFT と PAS の原著はそれぞれ Freeman & Tukey (1950)、Anscombe (1948) を優先する。</p>
+
   # ─── メタ解析 ───────────────────────────────────────────────────
 
   balduzzi2019:
