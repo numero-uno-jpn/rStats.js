@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 649 records: 151 imported records and 498 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 650 records: 151 imported records and 499 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,839 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions have at least one verified, scope-qualified reference. This does not mean every function has an original method paper: some utility APIs are supported by official manuals, and model-specific primary literature remains a separate research task. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 649 records have unique IDs, 556 records carry API backlinks, and all 1,839 API-map links resolve. The index counts 498 DOI, 111 PMID, and 78 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,841 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions have at least one verified, scope-qualified reference. This does not mean every function has an original method paper: some utility APIs are supported by official manuals, and model-specific primary literature remains a separate research task. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 650 records have unique IDs, 557 records carry API backlinks, and all 1,841 API-map links resolve. The index counts 498 DOI, 111 PMID, and 78 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -177,3 +177,8 @@ The `metarate` implementation accepts single-group event counts and person-time 
 ## Raw-correlation pooling variance source
 
 Borenstein, Hedges, Higgins & Rothstein (2009), chapter 6, `borenstein_hedges_higgins_rothstein2009_corr`, is linked to `metacor(sm="COR")` for the approximate variance of the raw sample correlation, `(1-r²)²/(n-1)`. Fisher (1921) remains the separate source for the `ZCOR` transformation and its variance. This avoids treating Fisher's z paper as support for the raw-correlation variance branch.
+
+
+## Within-study binary effect and variance sources
+
+The `metabin` inverse-variance branches now cite the within-study formulas separately from between-study pooling: Woolf (1955) for `sm="OR"` and Katz et al. (1978) for `sm="RR"`. Katz's logarithmic risk-ratio method is explicitly not presented as the random-effects/fixed-effect pooling estimator. Mantel–Haenszel and Peto pooling remain linked to their own method sources.
