@@ -5,7 +5,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 ## Contents
 
 - [references.yaml](./references.yaml) — annotated bibliography, imported from [ReactiveStat](https://github.com/numero-uno-jpn/ReactiveStat/blob/main/scripts/resources/references.yaml) and extended with verified rStats.js sources.
-- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths. The rebuilt JSON index contains all 645 YAML records with unique IDs. It has 501 DOI, 114 PMID, and 78 ISBN identifiers; 552 records have verified API backlinks.
+- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths. The rebuilt JSON index contains all 646 YAML records with unique IDs. It has 501 DOI, 114 PMID, and 78 ISBN identifiers; 553 records have verified API backlinks.
 - [api-reference-map.json](./api-reference-map.json) — one record for every function in the current rStats-CS catalogue, with verified reference links or an explicit review status.
 - [references-index.schema.json](./references-index.schema.json) and [api-reference-map.schema.json](./api-reference-map.schema.json) — JSON Schemas for the machine-readable datasets.
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
@@ -15,7 +15,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 
 ## Imported bibliography
 
-The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. The current YAML contains **645 records** (151 imported records and 494 rStats.js-specific records). Earlier 294-record totals are obsolete. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
+The initial bibliography was copied from ReactiveStat with its existing record IDs, bibliographic metadata, DOI/PMID/URL links, Japanese annotations, and topical section headings preserved: **152 imported records across 35 topical sections**. The current YAML contains **646 records** (151 imported records and 495 rStats.js-specific records). Earlier 294-record totals are obsolete. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
 
 The imported bibliography is a valuable starting corpus, not a claim that every rStats.js public method is already covered. Some entries support whole subject areas, while others are method-specific. See the coverage notes before treating a citation as the exact source for a particular implementation.
 
