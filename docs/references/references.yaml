@@ -10467,3 +10467,17 @@ references:
       Version 5.2-1 source archive: "https://cran.r-project.org/src/contrib/metafor_5.2-1.tar.gz"
     note_ja: |
       <p>CRAN 版 metafor 5.2-1 (2026-09-15 公開) の rma.glmm 公式仕様資料。OR・IRR・PLO・IRLN のデータ尺度、UM.FS / UM.RS / CM.EL / CM.AL のモデル区分、ML / EE、coding、cor、nAGQ、反復計算アルゴリズムの説明を確認する。RR・RD・PLN・PR は metafor 側でも experimental measures とされるため、これらの実装を確立した原著としては扱わない。方法論の原著は Stijnen et al. (2010) や対象モデル別の論文と区別する。</p>
+
+
+  meta_manual_9_0_0_2026:
+    type: software
+    authors: [Schwarzer G]
+    year: 2026
+    title: "meta 9.0-0 Reference Manual: General Package for Meta-Analysis"
+    publisher: "CRAN"
+    links:
+      Official reference manual: "https://cran.r-project.org/web/packages/meta/refman/meta.html"
+      CRAN version page: "https://cran.r-project.org/web/packages/meta/"
+      Version 9.0-0 source archive: "https://cran.r-project.org/src/contrib/meta_9.0-0.tar.gz"
+    note_ja: |
+      <p>CRAN 版 meta 9.0-0 (2026-11-14 公開) の公式リファレンス。metabin、metacont、metacor、metacum、metagen、metainc、metainf、metamean、metaprop、metarate、metareg、metabias などの upstream API の引数、既定値、効果尺度、連続性補正、推定・表示オプションを照合するためのソフトウェア資料。rStats.js の対応関数が upstream の全オプションを実装していることや、数値アルゴリズムが同一であることを意味しない。統計手法の原著・理論文献は別レコードで参照する。</p>
