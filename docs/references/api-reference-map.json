@@ -8693,6 +8693,16 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "sweeting_sutton_lambert2004",
+          "role": "theoretical-background",
+          "appliesTo": "Sparse binary-outcome meta-analysis with zero cells: comparative evidence on fixed and arm-size-dependent continuity corrections and bias under imbalanced study arms. The implemented fixed incr does not implement the paper's treatment-arm correction."
+        },
+        {
+          "id": "weber_knapp_ickstadt_kundt_glass2020",
+          "role": "theoretical-background",
+          "appliesTo": "methodIncr=\"only0\": simulation comparison of applying a 0.5 correction only to studies with zero cells versus applying it to all studies under random-effects odds-ratio meta-analysis; not a universal optimality claim."
         }
       ],
       "evidence": [
