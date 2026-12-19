@@ -242,3 +242,8 @@ The shared `methodTau` estimator matrix and the QP/J/BJ `methodTauCi` interval s
 ## Proportion and rate correction branch audit
 
 The `metaprop` transformation crosswalk now distinguishes the edge-count behavior: PLOGIT adjusts both cells at 0/n boundaries, PRAW leaves the point estimate raw while adjusting only the variance inputs, PLN has its own zero-event and full-event variance rules, and PFT/PAS do not use `incr`. For `metarate`, `incr` applies only to zero events in IRLN/IR; IRS and IRFT do not use it. Oehlert (1992) is linked to the inverse-variance log-IRR branch in `metainc` and the log-rate delta-method branch in `metarate` as general theoretical background, not as the source of the continuity correction.
+
+
+## Binary meta-analysis option semantics
+
+The `metabin` manual crosswalk now explicitly records that `MHexact` disables the increment in the MH pooled estimate; it is not an exact conditional test. It also scopes `methodIncr` variants, `allstudies`, and `Q.Cochrane` to the upstream manual. For `metainc`, the map distinguishes inverse-variance study-level continuity correction from the MH pooled estimator, which uses raw event counts without the increment.
