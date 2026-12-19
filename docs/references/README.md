@@ -5,7 +5,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 ## Contents
 
 - [references.yaml](./references.yaml) — annotated bibliography, imported from [ReactiveStat](https://github.com/numero-uno-jpn/ReactiveStat/blob/main/scripts/resources/references.yaml) and extended with verified rStats.js sources.
-- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths. The rebuilt JSON index contains all 608 YAML records with unique IDs. It has 480 DOI, 107 PMID, and 75 ISBN identifiers; 524 records have verified API backlinks.
+- [references-index.json](./references-index.json) — normalized machine-readable records with stable citation keys, authors, publication metadata, DOI/PMID/ISBN identifiers, Japanese annotations, canonical URLs, verified API backlinks and implementation-source paths. The rebuilt JSON index contains all 616 YAML records with unique IDs. It has 480 DOI, 107 PMID, and 75 ISBN identifiers; 524 records have verified API backlinks.
 - [api-reference-map.json](./api-reference-map.json) — one record for every function in the current rStats-CS catalogue, with verified reference links or an explicit review status.
 - [references-index.schema.json](./references-index.schema.json) and [api-reference-map.schema.json](./api-reference-map.schema.json) — JSON Schemas for the machine-readable datasets.
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
