@@ -4587,7 +4587,7 @@ references:
       DOI: "https://doi.org/10.1002/sim.4040"
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/20827667/"
     note_ja: |
-      <p>希少事象を含む二値アウトカムのランダム効果メタ解析を GLMM で推定する方法。src/meta/rmaGlmm.ts の GLMM メタ解析の根拠。</p>
+      <p>研究ごとに一群または複数群の二値イベント数・非イベント数、あるいはイベント数・追跡時間を扱う GLMM メタ解析の方法論。binomial / Poisson の尤度、単一比率の binomial-normal モデル、発生率・発生率比のモデル、ゼロイベント時の連続性補正を避ける尤度ベースの方法を説明する。src/meta/metaother.ts の metapropGlmm と src/meta/rmaGlmm.ts の OR・IRR・PLO・IRLN の背景に対応するが、実験的な RR・RD・PLN・PR 分岐の根拠とはしない。</p>
 
   jackson_law_stijnen_viechtbauer_white2018:
     type: article
@@ -4602,7 +4602,7 @@ references:
     links:
       DOI: "https://doi.org/10.1002/sim.7588"
     note_ja: |
-      <p>要約オッズ比を推定するランダム効果メタ解析モデルを比較した論文。src/meta/rmaGlmm.ts の GLMM モデル選択・比較の根拠。</p>
+      <p>要約オッズ比 (OR) を推定するランダム効果メタ解析モデルの比較研究。src/meta/rmaGlmm.ts の OR に対するランダム効果モデル比較に限って参照する。IRR・PLO・IRLN、実験的な RR・RD・PLN・PR、および単一比率の metapropGlmm の直接的な方法論出典ではない。</p>
 
   searle_casella_mcculloch1992_book:
     type: book
