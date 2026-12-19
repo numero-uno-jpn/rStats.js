@@ -10434,3 +10434,22 @@ references:
       Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1460"
     note_ja: |
       <p>ランダム効果オッズ比メタ解析における 0.5 のゼロセル補正をシミュレーション比較し、全研究に一律加算する方法はゼロセルを含む研究だけに加算する方法より悪い結果となることを示した短報。src/meta/metabin.ts の methodIncr="only0" を既定とする選択を比較研究の範囲内で補強する。すべての効果指標・モデル・補正法に対する普遍的な最適性を示すものではない。</p>
+
+
+  spittal_pirkis_gurrin2015:
+    type: article
+    authors: [Spittal MJ, Pirkis J, Gurrin LC]
+    year: 2015
+    title: "Meta-analysis of incidence rate data in the presence of zero events"
+    journal: "BMC Medical Research Methodology"
+    volume: 15
+    pages: "42"
+    doi: "10.1186/s12874-015-0031-0"
+    pmid: 25925169
+    links:
+      DOI: "https://doi.org/10.1186/s12874-015-0031-0"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/25925169/"
+      Full text: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4422043/"
+      Publisher: "https://link.springer.com/article/10.1186/s12874-015-0031-0"
+    note_ja: |
+      <p>ゼロイベントを含む発生率比メタ解析について、連続性補正を用いる逆分散法と、固定・変量効果を持つ Poisson 回帰をシミュレーション比較した論文。ゼロが増えると逆分散法のバイアスと被覆率が悪化し、変量効果 Poisson 回帰が頑健だったと報告する。src/meta/metaother.ts の metainc のゼロイベント補正と逆分散推定の限界を説明する比較根拠であり、実装にない Poisson 回帰法を提供する出典ではない。MH 統合式そのものの出典とは区別する。</p>
