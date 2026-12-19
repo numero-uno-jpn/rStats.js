@@ -232,3 +232,8 @@ The `rmaMv` implementation accepts only `method="ML"` or `method="REML"` for var
 ## rma versus rmaMv small-sample inference
 
 The univariate `rma` API supports `test="knha"`; Hartung & Knapp (2001) is now scoped to the coefficient adjustment, and Knapp & Hartung (2003) to the single-moderator omnibus test. The multivariate `rmaMv` API exposes only `test="z"|"t"` with residual/containment degrees of freedom and does not implement the Knapp–Hartung variance adjustment; both Knapp–Hartung references have been removed from its crosswalk. Its test semantics are documented by the metafor `rma.mv` manual.
+
+
+## Meta-analysis coverage status refresh
+
+The shared `methodTau` estimator matrix and the QP/J/BJ `methodTauCi` interval sources are now closed at the method-source level. The `rma` method set (including HSk, PMM, GENQ and GENQM) and the distinct ML/REML-only `rmaMv` path are documented separately. Remaining work is limited to zero-event/continuity-correction variants, the full measure × pooling × correction combinations in `metabin`/`metainc`, GLMM model/measure combinations, network multi-arm/additive-component methods, and CR2/Satterthwaite/HTZ inference.
