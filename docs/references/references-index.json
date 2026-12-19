@@ -891,7 +891,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -2303,7 +2306,8 @@
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
-        "src/meta/metagen.ts"
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -2883,7 +2887,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -3264,9 +3271,12 @@
       ],
       "sourceFiles": [
         "src/htest/mantelhaenTest.ts",
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/metagen.ts",
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -5057,7 +5067,8 @@
         "src/meta/metagen.ts",
         "src/meta/metaother.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -6259,7 +6270,8 @@
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -7795,7 +7807,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -8560,7 +8575,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -8769,7 +8787,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -9905,10 +9926,13 @@
       ],
       "sourceFiles": [
         "src/htest/mantelhaenTest.ts",
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
         "src/meta/metaother.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -11140,7 +11164,8 @@
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/metaother.ts"
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -11232,7 +11257,10 @@
       "sourceFiles": [
         "src/htest/effectSize.ts",
         "src/htest/tTOST.ts",
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -11318,7 +11346,8 @@
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -12187,7 +12216,8 @@
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/metaother.ts"
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -12775,7 +12805,8 @@
       ],
       "sourceFiles": [
         "src/meta/genq.ts",
-        "src/meta/metagen.ts"
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -13053,7 +13084,8 @@
       "sourceFiles": [
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
-        "src/meta/netmeta.ts"
+        "src/meta/netmeta.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -14001,7 +14033,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metabin.ts"
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -17726,7 +17761,8 @@
         "src/meta/metagen.ts",
         "src/meta/metaother.ts",
         "src/models/glm.ts",
-        "src/models/glmer.ts"
+        "src/models/glmer.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -17979,7 +18015,8 @@
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/metaother.ts"
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -18506,7 +18543,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metabin.ts"
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -18804,8 +18844,11 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
         "src/meta/metaother.ts",
-        "src/models/emmeans.ts"
+        "src/models/emmeans.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -19362,7 +19405,8 @@
         "src/meta/genq.ts",
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
-        "src/meta/rmaMvProfile.ts"
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -20942,8 +20986,11 @@
       "sourceFiles": [
         "src/htest/core/mantelhaen.ts",
         "src/htest/mantelhaenTest.ts",
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/metagen.ts",
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -21214,9 +21261,12 @@
       ],
       "sourceFiles": [
         "src/htest/mantelhaenTest.ts",
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/metagen.ts",
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -21689,10 +21739,13 @@
       ],
       "sourceFiles": [
         "src/htest/mantelhaenTest.ts",
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
         "src/meta/metaother.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -22157,7 +22210,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -23292,7 +23348,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metaother.ts"
+        "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -23777,7 +23836,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metabin.ts"
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -23891,8 +23953,11 @@
       ],
       "sourceFiles": [
         "src/htest/mantelhaenTest.ts",
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/metagen.ts",
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -24316,8 +24381,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/genq.ts",
         "src/meta/metaextra.ts",
-        "src/meta/metagen.ts"
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -25099,7 +25166,8 @@
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
-        "src/meta/metaother.ts"
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -25593,7 +25661,10 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/metabin.ts"
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -26417,7 +26488,10 @@
       ],
       "sourceFiles": [
         "src/htest/diagnosticTests.ts",
-        "src/meta/metabin.ts"
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -26708,9 +26782,12 @@
         "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/genq.ts",
         "src/meta/metabin.ts",
         "src/meta/metaextra.ts",
-        "src/meta/rmaMh.ts"
+        "src/meta/metagen.ts",
+        "src/meta/rmaMh.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
