@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 663,
-    "withDOI": 516,
+    "records": 664,
+    "withDOI": 517,
     "withPMID": 117,
     "withISBN": 82,
-    "withJapaneseNotes": 663,
-    "linkedToApi": 570
+    "withJapaneseNotes": 664,
+    "linkedToApi": 571
   },
   "records": [
     {
@@ -18234,6 +18234,58 @@
       ],
       "sourceFiles": [
         "src/htest/rankTests.ts"
+      ]
+    },
+    {
+      "id": "more_sorensen1983_trust_region",
+      "citationKey": "more_sorensen1983_trust_region",
+      "type": "article",
+      "title": "Computing a Trust Region Step",
+      "authors": [
+        "Moré JJ",
+        "Sorensen DC"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "SIAM Journal on Scientific and Statistical Computing",
+        "volume": 4,
+        "issue": 3,
+        "pages": "553-572"
+      },
+      "identifiers": {
+        "DOI": "10.1137/0904038"
+      },
+      "canonicalDOI": "https://doi.org/10.1137/0904038",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1137/0904038"
+        },
+        {
+          "label": "SIAM",
+          "url": "https://epubs.siam.org/doi/10.1137/0904038"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二次近似を楕円体制約下で最小化する trust-region step と、trust-region Newton 法での収束性を示した論文。lmer/glmer が用いる独自の trust-region Newton minimiser の一般的な数値最適化背景として参照する。rStats.js は原著の Fortran 実装を移植したものではなく、境界制約・再始動・収束判定は独自実装である。</p>",
+      "apiFunctions": [
+        "glmer",
+        "lmer"
+      ],
+      "apiAreas": [
+        "models"
+      ],
+      "sourceFiles": [
+        "src/models/glmer.ts",
+        "src/models/glmerDeviance.ts",
+        "src/models/glmerFamily.ts",
+        "src/models/glmerGradient.ts",
+        "src/models/glmerStructure.ts",
+        "src/models/lmer.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
