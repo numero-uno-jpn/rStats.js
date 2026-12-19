@@ -4247,6 +4247,22 @@ references:
     note_ja: |
       <p>非線形最小二乗、局所線形化、収束診断と推論の体系的教科書。src/models/nls.ts の非線形回帰・Gauss–Newton 型推定、および src/models/selfStart.ts の getInitial が行う nls による最小二乗パラメータ推定の理論的背景。R の selfStart 初期化ルーチンそのものの出典としては用いない。</p>
 
+  bates_chambers1992:
+    type: book_chapter
+    authors: [Bates DM, Chambers JM]
+    year: 1992
+    title: "Nonlinear Models"
+    book: "Statistical Models in S"
+    editors: [Chambers JM, Hastie TJ]
+    publisher: "Wadsworth & Brooks/Cole Advanced Books & Software"
+    series: "Wadsworth & Brooks/Cole computer science series"
+    isbn: "0-534-16765-9"
+    links:
+      Publisher: "https://www.routledge.com/Statistical-Models-in-S/Chambers-Hastie/p/book/9780203738535"
+      NII Bibliographic record: "https://ci.nii.ac.jp/ncid/BA18464264"
+    note_ja: |
+      <p>Statistical Models in S 第10章。非線形モデルの統計的方法、S 関数、モデル fitting、要約、微分、目的関数のプロファイリング、部分線形モデル、最適化および非線形最小二乗アルゴリズムを扱う。src/models/nls.ts の非線形回帰実装の理論的・歴史的背景。rStats.js の algorithm="port" は独自の有界 Gauss–Newton 経路であり、この章や PORT/NL2SOL の実装を移植したものではない。</p>
+
   golub_pereyra1973:
     type: article
     authors: [Golub GH, Pereyra V]
