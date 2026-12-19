@@ -15467,7 +15467,7 @@
         {
           "id": "aer_tobit_manual2026",
           "role": "manual",
-          "appliesTo": "AER 1.2-17 tobit wrapper semantics: left/right limits, dist forwarding to survreg, and classical default behavior."
+          "appliesTo": "AER 1.2-17 tobit wrapper semantics: scalar left/right limits in rStats, dist forwarding to survreg, and classical default behavior. AER also documents vector-valued limits, which rStats does not currently accept."
         },
         {
           "id": "survival_survreg_manual2026",
