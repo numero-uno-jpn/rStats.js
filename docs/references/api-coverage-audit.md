@@ -245,3 +245,8 @@ The `rma` method map now distinguishes HE (Hedges, 1983) from the general Hedges
 ### Multivariate rmaMv scope correction
 
 The `rmaMv` source exposes only ML and REML for variance-component estimation; it does not implement the univariate DL, PM, SJ, GENQ or GENQM tau² estimators. Those citations have been removed. Its remaining references are limited to ML/REML variance components, QE/I² heterogeneity summaries, and t/F small-sample inference. The map's evidence files now match `rmaMv.ts`, `rmaMvProfile.ts`, and the shared model-design utilities.
+
+
+### rma and rmaMv inference distinction
+
+The `rma` API's `test="knha"` applies the Knapp–Hartung adjustment; Hartung & Knapp (2001) is scoped to coefficient inference and Knapp & Hartung (2003) to the single-moderator omnibus test. `rmaMv` instead exposes `test="z"|"t"` and residual/containment degrees of freedom, without the Knapp–Hartung variance adjustment, so those citations were removed from its crosswalk.
