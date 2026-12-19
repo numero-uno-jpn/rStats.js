@@ -250,3 +250,7 @@
   推測を外して 1 文。render・check 通過、13 件の送る文面に参照なし。
 - R045 の確認: rocker/r-devel:latest はまだ r91079 (作り直しても同じ。前のイメージは rstats-rdevel-amd64:r91079 として残した)。CRAN の R-devel の
   日々のスナップショットを arm64 でビルド中 ($CLAUDE_JOB_DIR/tmp/rdevel-src、repo の外)。
+- R045: CRAN の R-devel の日々のスナップショット r91121 (2026-12-19) を arm64 でビルド (約 3 分、イメージ rstats-rdevel-src-arm64、Dockerfile は
+  $CLAUDE_JOB_DIR/tmp/rdevel-src)。再現は R 4.6.2・r91079 と同じ: hat[10] = 1、sigma[10] = 2.377394、行を消した当てはめは 2.170253。読み手の
+  「r91108 で NaN」(ソースを読んだ判断) は実行と合わない。2.377394 = sqrt(RSS/(n − p − 1)) (RSS = 2.170253² × 6、df を 1 つ多く引いた削除の公式) と
+  見える。推奨は送る (ユーザーの判断待ち)。証拠 experiments/repro/R045-r91121-arm64.{R,out} を R045 につないだ。

@@ -2417,7 +2417,9 @@
       "suggestion": "For h_i = 1 (within the tolerance used for the hat values), return s (or NaN with a note), not the formula's value. The refit in the reproduction shows the value.",
       "severity": "low",
       "evidence": [
-        "experiments/core129-log.md"
+        "experiments/core129-log.md",
+        "experiments/repro/R045-r91121-arm64.R",
+        "experiments/repro/R045-r91121-arm64.out"
       ],
       "reproduction": {
         "code": "y <- c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30)\ng <- factor(c(\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\"))\nfit <- lm(y ~ g)\nlm.influence(fit)$hat[10]\nlm.influence(fit)$sigma[10]\nsummary(fit)$sigma\nsummary(lm(y ~ g, subset = -10))$sigma",
