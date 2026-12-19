@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 664,
-    "withDOI": 517,
-    "withPMID": 117,
+    "records": 665,
+    "withDOI": 518,
+    "withPMID": 118,
     "withISBN": 82,
-    "withJapaneseNotes": 664,
-    "linkedToApi": 571
+    "withJapaneseNotes": 665,
+    "linkedToApi": 572
   },
   "records": [
     {
@@ -18014,6 +18014,49 @@
         "src/htest/mcnemarTest.ts",
         "src/htest/sampleSize.ts",
         "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "edwards1948",
+      "citationKey": "edwards1948",
+      "type": "article",
+      "title": "Note on the correction for continuity in testing the significance of the difference between correlated proportions",
+      "authors": [
+        "Edwards AL"
+      ],
+      "year": 1948,
+      "publication": {
+        "journal": "Psychometrika",
+        "volume": 13,
+        "issue": 3,
+        "pages": "185-187"
+      },
+      "identifiers": {
+        "DOI": "10.1007/BF02289261",
+        "PMID": 18885738
+      },
+      "canonicalDOI": "https://doi.org/10.1007/BF02289261",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/18885738/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/BF02289261"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18885738/"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>対応のある比率差を検定する McNemar (1947) の近似式に対する連続性補正を提案した論文。2×2 表の McNemar 検定で correct=true のときに用いる (|b-c|-1)²/(b+c) の補正の出典。rStats.js は分数セルにも対応するため補正差を 0 で下限処理しており、その入力域では原著式に追加の安全策を施している。</p>",
+      "apiFunctions": [
+        "mcnemarTest"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/htest/mcnemarTest.ts"
       ]
     },
     {
