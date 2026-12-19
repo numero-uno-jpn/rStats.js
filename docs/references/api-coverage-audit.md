@@ -61,9 +61,9 @@ At the audited 1.46.0 snapshot:
 | `not-statistical-method` | 118 | I/O, formatting, locale, data-wrangling, or plot-data utility; use format, translation, or data-operation documentation rather than statistical-method papers. |
 | **Total** | **923** | Every catalogue function is represented. |
 
-The 805 linked functions carry 1,749 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and a linked status does not imply that every overload or option has a primary method paper.
+The 805 linked functions carry 1,750 function-to-reference links. One function may link to multiple papers for distinct sub-methods; the `appliesTo` field narrows the scope. The map is a conservative first pass: a linked function is not necessarily covered for every overload or option, and a linked status does not imply that every overload or option has a primary method paper.
 
-The YAML source contains **622 unique record IDs** (151 imported plus 471 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 622 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,749 API-map links resolve. The index has 529 records with API backlinks, 483 DOI identifiers, 109 PMID identifiers and 77 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
+The YAML source contains **623 unique record IDs** (151 imported plus 472 rStats.js-specific records). The rebuilt [references-index.json](./references-index.json) contains all 623 unique YAML records; the duplicate `cochran1954` collision and duplicate `venables2002_book` record are merged, and all 1,750 API-map links resolve. The index has 530 records with API backlinks, 484 DOI identifiers, 110 PMID identifiers and 77 ISBN identifiers. It is validated against [references-index.schema.json](./references-index.schema.json). The YAML remains the annotated source.
 
 Important provenance decisions in this pass:
 
@@ -75,7 +75,7 @@ Important provenance decisions in this pass:
 
 ## Verified bibliography additions made in this audit
 
-471 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
+472 rStats.js-specific records are currently present in `references.yaml` after checking source citations and bibliographic metadata against authoritative publisher, DOI registry, PubMed, university repository, R manual, or original-report pages. The seven records that close the clearest source-comment omissions are:
 
 | Record ID | Source | Public API / implementation relevance |
 |---|---|---|
@@ -107,7 +107,7 @@ The following grouped list shows representative sources added for public source 
 - **Distribution summaries and naive Bayes:** `johnson_kotz_balakrishnan1994_v1`, `johnson_kotz_balakrishnan1995_v2`, `johnson_kotz_kemp1992_discrete`, `domingos_pazzani1997`, `zhang2004_naive_bayes`, and the `r_covwt_manual` implementation reference.
 - **Meta-analysis and smoothing:** `imhof1961`, `harville1977`, `green_silverman1994_book`, `jackson2013`, `ruecker2012`, `white_barrett_jackson_higgins2012`, `ruecker_schwarzer2015`, `ruecker_petropoulou_schwarzer2020`.
 
-The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **622 records: 151 imported records and 471 rStats.js-specific additions**.
+The three preserved clean-room method papers (Dufey 2020, Zou 2013, Obuchowski & McClish 1997) and eight original random-number/SVD papers remain in the corpus. The current YAML bibliography has **623 records: 151 imported records and 472 rStats.js-specific additions**.
 
 
 The descriptive-statistics pass has now verified two additional function-level relationships: `ecdf` links to Donsker (1952) for empirical-process asymptotics, and `cv` links to Sokal & Braumann (1980) for the finite-sample expectation expansion underlying its small-sample adjustment. The latter is deliberately described as theoretical background; the map does not label the implementation's `unbiased` option as an exact unbiased estimator. The core summary functions `mean`, `variance`, `sd`, `median`, `geometricMean`, `modes`, `meanAD`, `weightedMean`, and `scale` are linked to the specific descriptive-statistics sections of Sokal & Rohlf (1995); `rank` is linked to Conover (1999), with implementation-specific tie-ordering options explicitly excluded from the citation scope.
