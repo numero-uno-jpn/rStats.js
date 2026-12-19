@@ -539,7 +539,7 @@
         {
           "id": "didonato_morris1992",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Region-specific evaluation of the regularized incomplete-beta ratio used in the central Student-t tail identity I_{ν/(ν+t²)}(ν/2, 1/2)."
+          "appliesTo": "DiDonato–Morris equations 9–9.6 are the source for the betaIncLargeA asymptotic branch when its large-a/small-b region tests are met (for Student-t, a = ν/2 and b = 1/2); not a blanket attribution for every central-t tail evaluation."
         },
         {
           "id": "johnson_kotz_balakrishnan1994_v1",
@@ -566,6 +566,7 @@
         "src/distributions/nt.ts",
         "src/distributions/t.ts",
         "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
         "src/special/loader.ts"
       ]
     },
@@ -590,7 +591,7 @@
         {
           "id": "didonato_morris1992",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Region-specific evaluation of the regularized incomplete-beta ratio used by the central Student-t quantile solver through the CDF identity I_{ν/(ν+t²)}(ν/2, 1/2)."
+          "appliesTo": "DiDonato–Morris equations 9–9.6 are the source for the betaIncLargeA asymptotic branch when its large-a/small-b region tests are met (for Student-t, a = ν/2 and b = 1/2); not a blanket attribution for every central-t tail evaluation."
         },
         {
           "id": "johnson_kotz_balakrishnan1994_v1",
@@ -612,6 +613,7 @@
         "src/distributions/nt.ts",
         "src/distributions/t.ts",
         "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
         "src/special/loader.ts"
       ]
     },
