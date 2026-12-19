@@ -270,3 +270,8 @@ The `glmer` nAGQ branches are now explicitly separated: nAGQ=0 uses penalized IR
 ### Coxme frailty and manual scope
 
 The `coxme` crosswalk now includes the official CRAN 2.2-22 manual for `vfixed`, `vinit`, `sparse`, `ties` and `control` semantics. Ripatti & Palmgren (2000) and Therneau, Grambsch & Pankratz (2003) remain method sources for Gaussian frailty and penalized partial likelihood/Laplace estimation. The implementation supports Gaussian random effects (including nested/crossed terms and correlated slopes), not gamma frailty distributions; the map does not imply broader frailty-family coverage.
+
+
+### lme4 upstream manual and low-level controls
+
+The official CRAN lme4 2.0-6 manual is now linked to `lmer`, `glmer`, `confintLmer`, `confintGlmer`, `bootMerLmer` and `bootMerGlmer` for formulas, REML/nAGQ, random-effect structures, control arguments and interval/bootstrap API semantics. The manual is explicitly treated as upstream documentation rather than evidence of full rStats.js parity. The mixed-model row remains Partial only for low-level optimizer/control and boundary/singularity diagnostics that have not yet been audited option by option.
