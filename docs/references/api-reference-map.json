@@ -10991,6 +10991,11 @@
           "id": "kalbfleisch_prentice2002_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "parametric accelerated-failure-time / location-scale survival regression"
+        },
+        {
+          "id": "survival_survreg_manual2026",
+          "role": "manual",
+          "appliesTo": "Official survival 3.8-13 survreg and survreg.distributions semantics, distribution families and location-scale parameterization."
         }
       ],
       "evidence": [
@@ -15420,6 +15425,16 @@
           "id": "tobin1958",
           "role": "algorithm-or-method-source",
           "appliesTo": "censored-normal Tobit likelihood"
+        },
+        {
+          "id": "amemiya1984",
+          "role": "theoretical-background",
+          "appliesTo": "Likelihood and inference background for Type I Tobit models."
+        },
+        {
+          "id": "aer_tobit_manual2026",
+          "role": "manual",
+          "appliesTo": "AER summary.tobit output and Wald/LR test conventions."
         }
       ],
       "evidence": [
@@ -15438,6 +15453,26 @@
           "id": "tobin1958",
           "role": "algorithm-or-method-source",
           "appliesTo": "censored-normal Tobit likelihood"
+        },
+        {
+          "id": "amemiya1984",
+          "role": "theoretical-background",
+          "appliesTo": "Type I left/right-censored Tobit likelihood and its generalization; Tobin (1958) remains the classical Gaussian model's original source."
+        },
+        {
+          "id": "kalbfleisch_prentice2002_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Positive-response accelerated-failure-time distribution branches (Weibull, exponential, Rayleigh, lognormal and loglogistic) implemented through survreg."
+        },
+        {
+          "id": "aer_tobit_manual2026",
+          "role": "manual",
+          "appliesTo": "AER 1.2-17 tobit wrapper semantics: left/right limits, dist forwarding to survreg, and classical default behavior."
+        },
+        {
+          "id": "survival_survreg_manual2026",
+          "role": "manual",
+          "appliesTo": "survreg distribution names and location-scale parameterization, including t df/parms and positive-response transformation families."
         }
       ],
       "evidence": [
