@@ -10750,3 +10750,20 @@ references:
       Version 2.0-6 source archive: "https://cran.r-project.org/src/contrib/lme4_2.0-6.tar.gz"
     note_ja: |
       <p>CRAN 版 lme4 2.0-6 (2026-07-16 公開) の公式リファレンス。lmer/glmer の式・引数・制御オプション、REML、nAGQ、ランダム効果構造、confint と bootMer のAPI仕様を確認するためのソフトウェア資料。rStats.js が upstream の全機能を実装しているという意味ではなく、実装範囲は各関数の evidence と appliesTo に明記した。</p>
+
+
+  more_sorensen1983_trust_region:
+    type: article
+    authors: [Moré JJ, Sorensen DC]
+    year: 1983
+    title: "Computing a Trust Region Step"
+    journal: "SIAM Journal on Scientific and Statistical Computing"
+    volume: 4
+    issue: 3
+    pages: "553-572"
+    doi: "10.1137/0904038"
+    links:
+      DOI: "https://doi.org/10.1137/0904038"
+      SIAM: "https://epubs.siam.org/doi/10.1137/0904038"
+    note_ja: |
+      <p>二次近似を楕円体制約下で最小化する trust-region step と、trust-region Newton 法での収束性を示した論文。lmer/glmer が用いる独自の trust-region Newton minimiser の一般的な数値最適化背景として参照する。rStats.js は原著の Fortran 実装を移植したものではなく、境界制約・再始動・収束判定は独自実装である。</p>
