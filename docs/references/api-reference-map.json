@@ -1931,9 +1931,19 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "sekhon2011",
+          "id": "rosenbaum_rubin1983",
+          "role": "theoretical-background",
+          "appliesTo": "Propensity score as a balancing score and the rationale for matching on a scalar propensity score."
+        },
+        {
+          "id": "rosenbaum_rubin1985",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Matching::Match nearest-neighbour matching interface and package procedure; rStats.js uses the documented no-replacement, ties=FALSE configuration"
+          "appliesTo": "Nearest-available matching on the propensity score. rStats implements nearest-neighbour matching without replacement; M>1 and caliper are implementation options and should not be read as exact reproductions of every design in the paper."
+        },
+        {
+          "id": "sekhon2011",
+          "role": "software-lineage",
+          "appliesTo": "Matching::Match interface and package procedure with ties=FALSE and replace=FALSE; software behavior and option ancestry, not the original causal matching method."
         }
       ],
       "evidence": [
