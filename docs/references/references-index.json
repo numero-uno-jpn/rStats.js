@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 646,
+    "records": 647,
     "withDOI": 501,
     "withPMID": 114,
     "withISBN": 78,
-    "withJapaneseNotes": 646,
-    "linkedToApi": 553
+    "withJapaneseNotes": 647,
+    "linkedToApi": 554
   },
   "records": [
     {
@@ -17418,6 +17418,62 @@
         "src/htest/mcnemarTest.ts",
         "src/htest/sampleSize.ts",
         "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "meta_manual_9_0_0_2026",
+      "citationKey": "meta_manual_9_0_0_2026",
+      "type": "software",
+      "title": "meta 9.0-0 Reference Manual: General Package for Meta-Analysis",
+      "authors": [
+        "Schwarzer G"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "links": [
+        {
+          "label": "Official reference manual",
+          "url": "https://cran.r-project.org/web/packages/meta/refman/meta.html"
+        },
+        {
+          "label": "CRAN version page",
+          "url": "https://cran.r-project.org/web/packages/meta/"
+        },
+        {
+          "label": "Version 9.0-0 source archive",
+          "url": "https://cran.r-project.org/src/contrib/meta_9.0-0.tar.gz"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN 版 meta 9.0-0 (2026-11-14 公開) の公式リファレンス。metabin、metacont、metacor、metacum、metagen、metainc、metainf、metamean、metaprop、metarate、metareg、metabias などの upstream API の引数、既定値、効果尺度、連続性補正、推定・表示オプションを照合するためのソフトウェア資料。rStats.js の対応関数が upstream の全オプションを実装していることや、数値アルゴリズムが同一であることを意味しない。統計手法の原著・理論文献は別レコードで参照する。</p>",
+      "apiFunctions": [
+        "metabias",
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metapropGlmm",
+        "metarate",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/glm.ts",
+        "src/models/glmer.ts"
       ]
     },
     {
