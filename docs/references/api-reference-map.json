@@ -8597,10 +8597,48 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
         }
       ],
       "evidence": [
-        "src/meta/metaextra.ts"
+        "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -8951,11 +8989,6 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
-        },
-        {
-          "id": "viechtbauer2007_tau_ci",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -9183,11 +9216,6 @@
           "id": "hunter_schmidt2015_meta_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
-        },
-        {
-          "id": "viechtbauer2007_tau_ci",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
         }
       ],
       "evidence": [
@@ -11839,10 +11867,68 @@
           "id": "duval_tweedie2000",
           "role": "algorithm-or-method-source",
           "appliesTo": "L0 trim-and-fill estimator for publication-bias adjustment"
+        },
+        {
+          "id": "dersimonian1986",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=DL; DerSimonian–Laird moment estimator"
+        },
+        {
+          "id": "paule_mandel1982",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=PM; Paule–Mandel estimator"
+        },
+        {
+          "id": "sidik_jonkman2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=SJ; Sidik–Jonkman estimator"
+        },
+        {
+          "id": "viechtbauer2005_tau_estimators",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"ML\" and \"REML\"; comparison and properties of maximum-likelihood and restricted maximum-likelihood estimators of between-study variance."
+        },
+        {
+          "id": "hedges_olkin1985_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HE\"; Hedges estimator of between-study variance (the Hedges estimator, not the Hedges standardized mean difference)."
+        },
+        {
+          "id": "morris1983_empirical_bayes",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"EB\"; parametric empirical-Bayes background, following the meta package manual's attribution to Morris (1983); distinct from the Paule–Mandel estimator."
+        },
+        {
+          "id": "hunter_schmidt2015_meta_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTau=\"HS\"; Hunter–Schmidt estimator of between-study variance, as cited by the meta 9.0-0 manual."
+        },
+        {
+          "id": "viechtbauer2007_tau_ci",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"QP\"; Q-profile confidence interval for the between-study variance τ²."
+        },
+        {
+          "id": "jackson2013",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"J\"; Jackson generalized-Q confidence interval for between-study variance."
+        },
+        {
+          "id": "biggerstaff_jackson2008",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "methodTauCi=\"BJ\"; Biggerstaff–Jackson confidence interval based on the exact distribution of Cochran's Q; not the Q-profile (QP) interval."
+        },
+        {
+          "id": "imhof1961",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "weighted chi-square distribution integral used for generalized-Q interval"
         }
       ],
       "evidence": [
-        "src/meta/metaextra.ts"
+        "src/meta/genq.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
