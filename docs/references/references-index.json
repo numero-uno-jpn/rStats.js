@@ -12390,8 +12390,7 @@
       },
       "identifiers": {
         "DOI": "10.1002/sim.5453",
-        "PMID": "22763950",
-        "PMC": "PMC3546377"
+        "PMID": "22763950"
       },
       "canonicalDOI": "https://doi.org/10.1002/sim.5453",
       "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/22763950/",
@@ -13570,11 +13569,10 @@
         "Kendall MG"
       ],
       "year": 1970,
-      "edition": 4,
       "publication": {
         "publisher": "Griffin",
-        "location": "London",
-        "pages": 202
+        "edition": 4,
+        "pages": "202"
       },
       "identifiers": {
         "ISBN": "0-85264-199-0"
