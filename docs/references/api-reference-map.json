@@ -11102,19 +11102,9 @@
           "appliesTo": "H and I² heterogeneity measures"
         },
         {
-          "id": "hartung_knapp2001",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method test=HK; small-sample random-effects inference"
-        },
-        {
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
-        },
-        {
-          "id": "knapp_hartung2003",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "meta-regression with a single moderator: Knapp–Hartung small-sample test"
         },
         {
           "id": "metafor_manual_5_2_1_2026",
@@ -11182,7 +11172,7 @@
         {
           "id": "hartung_knapp2001",
           "role": "algorithm-or-method-source",
-          "appliesTo": "method test=HK; small-sample random-effects inference"
+          "appliesTo": "test=\"knha\"; Knapp–Hartung small-sample adjustment to coefficient inference in the univariate random-effects model."
         },
         {
           "id": "paule_mandel1982",
@@ -11248,6 +11238,11 @@
           "id": "metafor_manual_5_2_1_2026",
           "role": "manual",
           "appliesTo": "metafor 5.2-1 rma.uni official API documentation: supported tau² estimators (including HSk, PMM, GENQ and GENQM), model options, control parameters and inference settings; software manual, not a method paper."
+        },
+        {
+          "id": "knapp_hartung2003",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "test=\"knha\"; omnibus moderator test in random-effects meta-regression, with the original paper focused on a single moderator."
         }
       ],
       "evidence": [
