@@ -3742,6 +3742,22 @@ references:
     note_ja: |
       <p>正規変数の二次形式の分布を数値積分で計算する方法の原著。src/meta/metagen.ts の重み付きカイ二乗分布の積分に用いる理論的根拠。</p>
 
+  patterson_thompson1971:
+    type: article
+    authors: [Patterson HD, Thompson R]
+    year: 1971
+    title: "Recovery of Inter-Block Information When Block Sizes Are Unequal"
+    journal: "Biometrika"
+    volume: 58
+    issue: 3
+    pages: "545-554"
+    doi: "10.1093/biomet/58.3.545"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/58.3.545"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/58/3/545/233319"
+    note_ja: |
+      <p>ブロックサイズが不均衡な線形モデルで、固定効果の推定に残差情報を利用する制限付き最尤法 (REML) の原著。src/models/lmer.ts の REML 目的関数と分散成分推定の方法論的根拠。実装の数値最適化器そのものの出典ではない。</p>
+
   harville1977:
     type: article
     authors: [Harville DA]
@@ -7092,7 +7108,7 @@ references:
     links:
       DOI: "https://doi.org/10.2307/3002019"
     note_ja: |
-      <p>複数の独立分散成分の加重和を近似的な scaled chi-square 分布で表す方法の原著。src/htest/tTest.ts の Welch–Satterthwaite 自由度近似の根拠。</p>
+      <p>複数の独立分散成分の加重和を近似的な scaled chi-square 分布で表す方法の原著。src/htest/tTest.ts の Welch–Satterthwaite 自由度近似、および src/models/lmer.ts の係数 t 検定・lmerSummary / lmerAnova の Satterthwaite 自由度の原著。</p>
 
   clopper_pearson1934:
     type: article
