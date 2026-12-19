@@ -265,3 +265,8 @@ The `MHexact` flag is documented as disabling the increment in the Mantel–Haen
 ### Mixed-model approximation and interval source correction
 
 The `glmer` nAGQ branches are now explicitly separated: nAGQ=0 uses penalized IRLS for fixed effects at the joint mode (not PQL), nAGQ=1 uses the Laplace approximation, and nAGQ>1 uses adaptive Gauss–Hermite quadrature subject to the implemented single-scalar-random-effect and family restrictions. Breslow & Clayton (1993) is therefore removed from `glmer` and retained for the Bradley–Terry PQL implementation only. Profile confidence intervals in `confintLmer`/`confintGlmer` cite Venzon & Moolgavkar (1988); parametric bootstrap intervals and `bootMerLmer`/`bootMerGlmer` cite Davison & Hinkley (1997), with Bates et al. (2015) for lme4-specific behavior.
+
+
+### Coxme frailty and manual scope
+
+The `coxme` crosswalk now includes the official CRAN 2.2-22 manual for `vfixed`, `vinit`, `sparse`, `ties` and `control` semantics. Ripatti & Palmgren (2000) and Therneau, Grambsch & Pankratz (2003) remain method sources for Gaussian frailty and penalized partial likelihood/Laplace estimation. The implementation supports Gaussian random effects (including nested/crossed terms and correlated slopes), not gamma frailty distributions; the map does not imply broader frailty-family coverage.
