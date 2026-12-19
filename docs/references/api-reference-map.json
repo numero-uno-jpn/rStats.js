@@ -4722,7 +4722,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -4795,7 +4795,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -4868,7 +4868,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -4941,7 +4941,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -5019,7 +5019,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -5116,7 +5116,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -5150,7 +5150,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -5173,8 +5173,8 @@
         },
         {
           "id": "halekoh_hojsgaard2014",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Kenward–Roger covariance adjustment and denominator degrees of freedom"
+          "role": "software-lineage",
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -5252,7 +5252,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -5285,7 +5285,7 @@
         {
           "id": "halekoh_hojsgaard2014",
           "role": "software-lineage",
-          "appliesTo": "lmer fits when the grid uses lmer.df: \"kenward-roger\"; pbkrtest implementation of the covariance adjustment and tests"
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -7683,8 +7683,8 @@
         },
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Profiled REML criterion used for unbalanced/missing-rating fits"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         }
       ],
       "evidence": [
@@ -12785,8 +12785,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
           "id": "pinheiro_bates1995",
@@ -12808,8 +12808,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "linear mixed-effects model estimation / prediction / bootstrap / summary"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         }
       ],
       "evidence": [
@@ -12941,8 +12941,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
           "id": "pinheiro_bates1995",
@@ -12964,8 +12964,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "linear mixed-effects model estimation / prediction / bootstrap / summary"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         }
       ],
       "evidence": [
@@ -13067,7 +13067,7 @@
         {
           "id": "bates2015",
           "role": "software-lineage",
-          "appliesTo": "lme4 glmer ANOVA conventions: sequential Wald table for one fit and likelihood-ratio comparison for nested fits"
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         }
       ],
       "evidence": [
@@ -13084,8 +13084,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
           "id": "pinheiro_bates1995",
@@ -13107,8 +13107,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
           "id": "pinheiro_bates1995",
@@ -13130,13 +13130,18 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
           "id": "pinheiro_bates1995",
           "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "appliesTo": "nAGQ>1 adaptive Gauss–Hermite quadrature integration for mixed-effects likelihoods; this is numerical-integration background from nonlinear mixed-effects models, not the GLMM model's original theory."
+        },
+        {
+          "id": "breslow_clayton1993",
+          "role": "theoretical-background",
+          "appliesTo": "Laplace approximation for integrating GLMM random effects. The paper's PQL estimator is not claimed to be identical to rStats's maximum-likelihood Laplace fit."
         }
       ],
       "evidence": [
@@ -13153,8 +13158,8 @@
       "references": [
         {
           "id": "kuznetsova2017",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "lmerTest Satterthwaite / Kenward–Roger tests and denominator degrees of freedom"
+          "role": "software-lineage",
+          "appliesTo": "lmerTest package interface and implementation of Satterthwaite/Kenward-Roger inference; original df approximations are cited separately."
         },
         {
           "id": "kenward_roger1997",
@@ -13163,8 +13168,13 @@
         },
         {
           "id": "halekoh_hojsgaard2014",
+          "role": "software-lineage",
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
+        },
+        {
+          "id": "satterthwaite1946",
           "role": "algorithm-or-method-source",
-          "appliesTo": "lmerTest Satterthwaite / Kenward–Roger tests and denominator degrees of freedom"
+          "appliesTo": "Satterthwaite denominator degrees of freedom for fixed-effect F tests."
         }
       ],
       "evidence": [
@@ -13181,8 +13191,8 @@
       "references": [
         {
           "id": "kuznetsova2017",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "lmerTest Satterthwaite / Kenward–Roger tests and denominator degrees of freedom"
+          "role": "software-lineage",
+          "appliesTo": "lmerTest package interface and implementation of Satterthwaite/Kenward-Roger inference; original df approximations are cited separately."
         },
         {
           "id": "kenward_roger1997",
@@ -13191,8 +13201,8 @@
         },
         {
           "id": "halekoh_hojsgaard2014",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "lmerTest Satterthwaite / Kenward–Roger tests and denominator degrees of freedom"
+          "role": "software-lineage",
+          "appliesTo": "pbkrtest package implementation of Kenward-Roger and parametric-bootstrap tests; Kenward & Roger (1997) is the original method source."
         }
       ],
       "evidence": [
@@ -13209,8 +13219,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "linear mixed-effects model estimation / prediction / bootstrap / summary"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         }
       ],
       "evidence": [
@@ -13227,8 +13237,18 @@
       "references": [
         {
           "id": "bates2015",
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
+        },
+        {
+          "id": "satterthwaite1946",
           "role": "algorithm-or-method-source",
-          "appliesTo": "linear mixed-effects model estimation / prediction / bootstrap / summary"
+          "appliesTo": "Satterthwaite denominator degrees of freedom for coefficient t tests."
+        },
+        {
+          "id": "kuznetsova2017",
+          "role": "software-lineage",
+          "appliesTo": "lmerTest package implementation and interface for Satterthwaite summary tables."
         }
       ],
       "evidence": [
@@ -13245,8 +13265,18 @@
       "references": [
         {
           "id": "bates2015",
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
+        },
+        {
+          "id": "patterson_thompson1971",
           "role": "algorithm-or-method-source",
-          "appliesTo": "linear mixed-effects model estimation / prediction / bootstrap / summary"
+          "appliesTo": "method=REML; restricted likelihood construction for variance-component estimation. This is not the numerical optimizer's source."
+        },
+        {
+          "id": "harville1977",
+          "role": "theoretical-background",
+          "appliesTo": "ML/REML variance-component estimation and likelihood-based inference."
         }
       ],
       "evidence": [
@@ -13263,8 +13293,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "generalized linear mixed models; Pinheiro–Bates reference applies to adaptive quadrature / likelihood approximation"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         },
         {
           "id": "pinheiro_bates1995",
@@ -13286,8 +13316,8 @@
       "references": [
         {
           "id": "bates2015",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "linear mixed-effects model estimation / prediction / bootstrap / summary"
+          "role": "software-lineage",
+          "appliesTo": "lme4 package design and software implementation lineage; not the original REML, GLMM integration or small-sample inference theory."
         }
       ],
       "evidence": [
