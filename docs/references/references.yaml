@@ -5013,7 +5013,41 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/9310563/"
       Full text: "https://www.bmj.com/content/315/7109/629.long"
     note_ja: |
-      <p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metabias.ts の回帰型出版バイアス検定の根拠。</p>
+      <p>標準誤差と効果量の関係によるファンネルプロット非対称性検定 (Egger test) の原著。src/meta/metaextra.ts の metabias(method="Egger") による回帰型出版バイアス検定の根拠。</p>
+
+  thompson_sharp1999:
+    type: article
+    authors: [Thompson SG, Sharp SJ]
+    year: 1999
+    title: "Explaining Heterogeneity in Meta-Analysis: A Comparison of Methods"
+    journal: "Statistics in Medicine"
+    volume: 18
+    issue: 20
+    pages: "2693-2708"
+    doi: "10.1002/(sici)1097-0258(19991030)18:20<2693::aid-sim235>3.0.co;2-v"
+    pmid: 10521860
+    links:
+      DOI: "https://doi.org/10.1002/%28SICI%291097-0258%2819991030%2918%3A20%3C2693%3A%3AAID-SIM235%3E3.0.CO%3B2-V"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/10521860/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819991030%2918%3A20%3C2693%3A%3AAID-SIM235%3E3.0.CO%3B2-V"
+    note_ja: |
+      <p>研究間の異質性を説明する共変量について、重み付き回帰・ランダム効果回帰などを比較した論文。src/meta/metaextra.ts の metabias(method="Thompson") が標準誤差を説明変数とする REML メタ回帰を行う方法の根拠。</p>
+
+  kendall1970_book:
+    type: book
+    authors: [Kendall MG]
+    year: 1970
+    title: "Rank Correlation Methods"
+    edition: 4
+    publisher: "Griffin"
+    location: "London"
+    pages: 202
+    isbn: "0-85264-199-0"
+    links:
+      Google Books: "https://books.google.com/books?id=Mm2jjgEACAAJ"
+      Smithsonian Libraries: "https://siris-libraries.si.edu/ipac20/ipac.jsp?uri=full=3100001~!7477~!0"
+    note_ja: |
+      <p>順位相関と同順位の扱いを体系化した第4版。src/meta/metaextra.ts の metabias(method="Begg") が Kendall の S の分散を、x と y の双方の同順位で補正する計算の理論的根拠。Begg–Mazumdar (1994) は出版バイアス検定への適用、Kendall (1970) は順位統計量と tie correction の背景として区別する。</p>
 
   aalen_johansen1978:
     type: article
@@ -8359,7 +8393,7 @@ references:
       DOI: "https://doi.org/10.1002/sim.2380"
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/16345038/"
     note_ja: |
-      <p>二値アウトカムのメタ分析で small-study effects を検出する、効率スコアとその分散に基づく回帰検定を提案した論文。src/models/metaAnalysis.ts の regtest における Harbord 検定の根拠。</p>
+      <p>二値アウトカムのメタ分析で small-study effects を検出する、効率スコアとその分散に基づく回帰検定を提案した論文。src/meta/metaextra.ts の metabias(method="Harbord") による二値アウトカムの効率スコア回帰検定の根拠。</p>
 
   peters2006:
     type: article
@@ -8376,7 +8410,7 @@ references:
       DOI: "https://doi.org/10.1001/jama.295.6.676"
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/16467236/"
     note_ja: |
-      <p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/models/metaAnalysis.ts の regtest における Peters 検定の根拠。</p>
+      <p>Egger 回帰検定と、標本数を説明変数とする代替回帰検定を比較した論文。src/meta/metaextra.ts の metabias(method="Peters") による標本サイズを用いる重み付き回帰検定の根拠。</p>
 
 
   cox1974_polyserial:
