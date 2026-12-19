@@ -8516,6 +8516,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "oehlert1992_delta",
+          "role": "theoretical-background",
+          "appliesTo": "sm=ROM; delta-method variance of the log ratio of independent sample means."
         }
       ],
       "evidence": [
@@ -8730,6 +8735,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "oehlert1992_delta",
+          "role": "theoretical-background",
+          "appliesTo": "sm=MLN; delta-method approximation for the variance of a log-transformed sample mean."
         }
       ],
       "evidence": [
@@ -8771,6 +8781,21 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "anscombe1948",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=PAS; arcsine-square-root transformation and binomial variance stabilization."
+        },
+        {
+          "id": "freeman_tukey1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=PFT; Freeman–Tukey double-arcsine transform. rStats uses the half-scale mean of the two arcsine terms, with the standard error on the same scale."
+        },
+        {
+          "id": "schwarzer_ruecker2022",
+          "role": "theoretical-background",
+          "appliesTo": "sm=PLOGIT, PLN and PRAW; single-proportion inverse-variance meta-analysis, transformations, back-transformations and continuity-correction context. PFT/PAS original sources are cited separately."
         }
       ],
       "evidence": [
@@ -8794,6 +8819,16 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "anscombe1948",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=IRS; square-root variance-stabilizing transformation for Poisson rate data."
+        },
+        {
+          "id": "freeman_tukey1950",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "sm=IRFT; Freeman–Tukey square-root transformation for Poisson rate data."
         }
       ],
       "evidence": [
