@@ -9814,7 +9814,6 @@ references:
     links:
       DOI: "https://doi.org/10.32614/CRAN.package.Ckmeans.1d.dp"
       CRAN reference manual: "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html"
-      CRAN package page: "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/index.html"
     note_ja: |
       <p>CRAN が公開する Ckmeans.1d.dp 4.3.6 の公式リファレンス。重み付き一次元 k-means の引数・返却値、Gaussian mixture BIC、同値データに対する新 BIC と旧版 3.4.12 の選択肢を確認するための版固定の仕様資料。Wang & Song (2011) と Song & Zhong (2020) の方法論論文を補完するが、rStats.js は外部パッケージのコードを移植していない。rStats.js の method オプションは互換性のため受け付け、内部では独自の divide-and-conquer DP を用いる。</p>
 

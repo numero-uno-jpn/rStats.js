@@ -24502,10 +24502,6 @@
         {
           "label": "CRAN reference manual",
           "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html"
-        },
-        {
-          "label": "CRAN package page",
-          "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/index.html"
         }
       ],
       "hasJapaneseAnnotation": true,
