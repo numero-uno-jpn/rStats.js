@@ -10637,3 +10637,16 @@ references:
       Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/sim.2514"
     note_ja: |
       <p>ランダム効果メタ解析の研究間分散 τ² に対する Q-profile 信頼区間を提案し、有限標本での被覆率を評価した論文。metagen の methodTauCi="QP" が confintRma(..., type="QP") を呼ぶ経路の直接的な方法論出典。Jackson (2013) の一般化 Q 区間や Biggerstaff–Jackson (2008) の BJ 法とは区別する。</p>
+
+
+  viechtbauer2021_median_unbiased_tau:
+    type: report
+    authors: [Viechtbauer W]
+    year: 2021
+    title: "Median-unbiased estimators for the amount of heterogeneity in meta-analysis"
+    publisher: "European Association of Methodology"
+    links:
+      Conference presentation: "https://www.wvbauer.com/lib/exe/fetch.php/talks:2021_viechtbauer_eam_median_tau2.pdf"
+      Conference proceedings: "https://roderic.uv.es/rest/api/core/bitstreams/636a52e7-605e-4e47-a81f-021570216d05/content"
+    note_ja: |
+      <p>第9回 European Congress of Methodology (2021) の会議発表資料。Paule–Mandel median-unbiased estimator (PMM) と generalized-Q median-unbiased estimator (DLM/GENQM) の構成を説明する。src/models/metaAnalysis.ts の method="PMM" と src/meta/genq.ts の method="GENQM" の方法論的根拠として参照する。査読付き雑誌論文ではなく会議発表資料であることを明示する。</p>
