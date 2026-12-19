@@ -527,23 +527,30 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "johnson_kotz_balakrishnan1994_v1",
-          "role": "theoretical-background",
-          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
-        },
-        {
           "id": "boost_math_noncentral2026",
           "role": "software-lineage",
           "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
         },
         {
+          "id": "johnson_kotz_balakrishnan1994_v1",
+          "role": "theoretical-background",
+          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
           "id": "lenth1989",
           "role": "theoretical-background",
           "appliesTo": "Alternative AS 243 series CDF method cited for comparison only; rStats deliberately uses direct integration to avoid the cancellation noted in the source comment."
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's stirlerr/dpoisRaw numerical kernels are used in the noncentral-t integral path (ncp option) to normalize/evaluate the mixing density; this does not describe the central-t CDF algorithm or the noncentral-t quadrature itself."
         }
       ],
       "evidence": [
-        "src/distributions/t.ts"
+        "src/distributions/nt.ts",
+        "src/distributions/t.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -555,18 +562,25 @@
       "referenceStatus": "linked",
       "references": [
         {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
+        },
+        {
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
         },
         {
-          "id": "boost_math_noncentral2026",
-          "role": "software-lineage",
-          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's stirlerr/dpoisRaw numerical kernels are used in the noncentral-t integral path (ncp option) underlying quantile inversion; this does not describe the central-t quantile algorithm or the noncentral-t inversion itself."
         }
       ],
       "evidence": [
-        "src/distributions/t.ts"
+        "src/distributions/nt.ts",
+        "src/distributions/t.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -578,18 +592,25 @@
       "referenceStatus": "linked",
       "references": [
         {
+          "id": "boost_math_noncentral2026",
+          "role": "software-lineage",
+          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
+        },
+        {
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
         },
         {
-          "id": "boost_math_noncentral2026",
-          "role": "software-lineage",
-          "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's stirlerr and bd0 stable-evaluation building blocks are used directly in the central Student-t density; the noncentral-t density path also uses Loader's stirlerr/dpoisRaw kernels. This is numerical-kernel provenance, not the theoretical source for the t distribution."
         }
       ],
       "evidence": [
-        "src/distributions/t.ts"
+        "src/distributions/nt.ts",
+        "src/distributions/t.ts",
+        "src/special/loader.ts"
       ]
     },
     {
