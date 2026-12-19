@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 651,
-    "withDOI": 505,
+    "records": 655,
+    "withDOI": 509,
     "withPMID": 116,
-    "withISBN": 79,
-    "withJapaneseNotes": 651,
-    "linkedToApi": 558
+    "withISBN": 81,
+    "withJapaneseNotes": 655,
+    "linkedToApi": 562
   },
   "records": [
     {
@@ -11090,6 +11090,60 @@
       ]
     },
     {
+      "id": "hedges_olkin1985_meta_book",
+      "citationKey": "hedges_olkin1985_meta_book",
+      "type": "book",
+      "title": "Statistical Methods for Meta-Analysis",
+      "authors": [
+        "Hedges LV",
+        "Olkin I"
+      ],
+      "year": 1985,
+      "publication": {
+        "publisher": "Academic Press"
+      },
+      "identifiers": {
+        "DOI": "10.1016/C2009-0-03396-0",
+        "ISBN": "9780123363800"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/C2009-0-03396-0",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/C2009-0-03396-0"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/book/monograph/9780080570655/statistical-methods-for-meta-analysis"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>メタ解析の統計的方法を体系的に扱う教科書。meta 公式マニュアルが methodTau=\"HE\" として挙げる Hedges estimator の出典。Hedges の標準化平均差とは別の、研究間分散 τ² の推定量として参照する。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metarate",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts"
+      ]
+    },
+    {
       "id": "hedges_tipton_johnson2010",
       "citationKey": "hedges_tipton_johnson2010",
       "type": "article",
@@ -12079,6 +12133,61 @@
       ],
       "sourceFiles": [
         "src/htest/sampleSizeExtra.ts"
+      ]
+    },
+    {
+      "id": "hunter_schmidt2015_meta_book",
+      "citationKey": "hunter_schmidt2015_meta_book",
+      "type": "book",
+      "title": "Methods of Meta-Analysis: Correcting Error and Bias in Research Findings",
+      "authors": [
+        "Schmidt FL",
+        "Hunter JE"
+      ],
+      "year": 2015,
+      "publication": {
+        "publisher": "SAGE Publications",
+        "edition": "3rd"
+      },
+      "identifiers": {
+        "DOI": "10.4135/9781483398105",
+        "ISBN": "9781483313085"
+      },
+      "canonicalDOI": "https://doi.org/10.4135/9781483398105",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.4135/9781483398105"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sagepub.com/shop/buy-a-book/methods-of-meta-analysis-3-240589"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>メタ解析における誤差・バイアスの補正と統合方法を扱う第3版教科書。meta 公式マニュアルが methodTau=\"HS\" の Hunter–Schmidt estimator の参照として指定する。特にこの実装の methodTau 選択肢に関する出典として用い、他の τ² 推定量とは区別する。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metarate",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts"
       ]
     },
     {
@@ -17817,6 +17926,61 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "morris1983_empirical_bayes",
+      "citationKey": "morris1983_empirical_bayes",
+      "type": "article",
+      "title": "Parametric Empirical Bayes Inference: Theory and Applications",
+      "authors": [
+        "Morris CN"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "Journal of the American Statistical Association",
+        "volume": 78,
+        "issue": 381,
+        "pages": "47-55"
+      },
+      "identifiers": {
+        "DOI": "10.1080/01621459.1983.10477920"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/01621459.1983.10477920",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/01621459.1983.10477920"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1983.10477920"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>パラメトリック経験ベイズ推定の理論と応用を扱う論文。meta 公式マニュアルが methodTau=\"EB\" の参照として指定する。Paule–Mandel (1982) の反復推定量と同一の出典として扱わず、経験ベイズ推定の背景に限定する。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metarate",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts"
+      ]
     },
     {
       "id": "muirhead1982_book",
@@ -24881,6 +25045,61 @@
       "sourceFiles": [
         "src/models/glmConfint.ts",
         "src/models/mle.ts"
+      ]
+    },
+    {
+      "id": "viechtbauer2005_tau_estimators",
+      "citationKey": "viechtbauer2005_tau_estimators",
+      "type": "article",
+      "title": "Bias and Efficiency of Meta-Analytic Variance Estimators in the Random-Effects Model",
+      "authors": [
+        "Viechtbauer W"
+      ],
+      "year": 2005,
+      "publication": {
+        "journal": "Journal of Educational and Behavioral Statistics",
+        "volume": 30,
+        "issue": 3,
+        "pages": "261-293"
+      },
+      "identifiers": {
+        "DOI": "10.3102/10769986030003261"
+      },
+      "canonicalDOI": "https://doi.org/10.3102/10769986030003261",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.3102/10769986030003261"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://journals.sagepub.com/doi/10.3102/10769986030003261"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ランダム効果メタ解析の異質性分散推定量を解析的・シミュレーション的に比較した論文。metaCore の methodTau=\"ML\" および \"REML\" の方法論的根拠として参照する。HE・HS・EB の個別の原著とは区別する。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metarate",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts"
       ]
     },
     {
