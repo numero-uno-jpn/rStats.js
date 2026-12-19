@@ -8640,6 +8640,11 @@
           "id": "peters2006",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=Peters; weighted regression using inverse total sample size for binary outcomes."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8703,6 +8708,11 @@
           "id": "weber_knapp_ickstadt_kundt_glass2020",
           "role": "theoretical-background",
           "appliesTo": "methodIncr=\"only0\": simulation comparison of applying a 0.5 correction only to studies with zero cells versus applying it to all studies under random-effects odds-ratio meta-analysis; not a universal optimality claim."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8731,6 +8741,11 @@
           "id": "oehlert1992_delta",
           "role": "theoretical-background",
           "appliesTo": "sm=ROM; delta-method variance of the log ratio of independent sample means."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8754,6 +8769,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8797,6 +8817,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8855,6 +8880,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8889,6 +8919,11 @@
           "id": "spittal_pirkis_gurrin2015",
           "role": "theoretical-background",
           "appliesTo": "Zero-event incidence-rate ratio meta-analysis: simulation evidence comparing inverse-variance pooling with and without continuity correction against fixed- and random-intervention-effect Poisson regression. It supports the limitations of the implemented inverse-variance branch; the Poisson regression alternatives are not implemented, and the Mantel–Haenszel pooled estimator is sourced separately."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8932,6 +8967,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8955,6 +8995,11 @@
           "id": "oehlert1992_delta",
           "role": "theoretical-background",
           "appliesTo": "sm=MLN; delta-method approximation for the variance of a log-transformed sample mean."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -8973,6 +9018,11 @@
           "id": "stijnen_hamza_ozdemir2010",
           "role": "algorithm-or-method-source",
           "appliesTo": "Random-effects GLMM for event outcomes in one or more groups, including the binomial-normal random-intercept logistic model for single proportions used by metapropGlmm; does not cover the separate experimental link/measure branches of rmaGlmm."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -9008,6 +9058,11 @@
           "id": "schwarzer_ruecker2022",
           "role": "theoretical-background",
           "appliesTo": "sm=PLOGIT, PLN and PRAW; single-proportion inverse-variance meta-analysis, transformations, back-transformations and continuity-correction context. PFT/PAS original sources are cited separately."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -9041,6 +9096,11 @@
           "id": "freeman_tukey1950",
           "role": "algorithm-or-method-source",
           "appliesTo": "sm=IRFT; Freeman–Tukey square-root transformation for Poisson rate data."
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
@@ -9069,6 +9129,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "meta_manual_9_0_0_2026",
+          "role": "manual",
+          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         }
       ],
       "evidence": [
