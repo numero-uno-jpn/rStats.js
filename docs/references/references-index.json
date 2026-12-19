@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 612,
-    "withDOI": 478,
+    "records": 615,
+    "withDOI": 479,
     "withPMID": 106,
     "withISBN": 75,
-    "withJapaneseNotes": 612,
-    "linkedToApi": 520
+    "withJapaneseNotes": 615,
+    "linkedToApi": 522
   },
   "records": [
     {
@@ -145,8 +145,7 @@
         "src/special/choose.ts",
         "src/special/erf.ts",
         "src/special/gamma.ts",
-        "src/special/incbet.ts",
-        "src/special/incbetTemme.ts",
+        "src/special/log1p.ts",
         "src/special/ndtri.ts"
       ]
     },
@@ -512,20 +511,10 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>複素引数・非負次数の Bessel I, J, K, Y と Hankel 関数を計算する Algorithm 644 の原著。Bessel 関数の数値計算・漸化式・漸近法の参照資料。</p>",
-      "apiFunctions": [
-        "besselI",
-        "besselJ",
-        "besselK",
-        "besselY"
-      ],
-      "apiAreas": [
-        "special"
-      ],
-      "sourceFiles": [
-        "src/special/besselIK.ts",
-        "src/special/besselJY.ts"
-      ]
+      "noteJa": "<p>AMOS は Bessel 関数計算の比較対象として残す関連ソフトウェア資料であり、現在の rStats.js 実装の直接の移植元ではない。現在の直接のソフトウェア系譜は Boost.Math のソーススナップショットで、modified I/K の Steed 連分数は Thompson & Barnett (1987) に対応する。</p>",
+      "apiFunctions": [],
+      "apiAreas": [],
+      "sourceFiles": []
     },
     {
       "id": "andersen_gill1982",
@@ -3720,22 +3709,41 @@
       ],
       "hasJapaneseAnnotation": true,
       "version": "Cephes 2.8",
-      "noteJa": "<p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/ndtri.ts および erf.ts が Cephes 由来の近似式・有理関数を含むことを示すアルゴリズム系譜の資料。個々の実装は SciPy xsf の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>",
+      "noteJa": "<p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/gamma.ts、beta.ts、psigamma.ts、log1pmx.ts、igam.ts、incbet.ts、erf.ts および ndtri.ts に含まれる Cephes 由来の近似式・級数・有理関数のアルゴリズム系譜の資料。個々の実装は SciPy XSF の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>",
       "apiFunctions": [
+        "beta",
+        "digamma",
         "erf",
         "erfc",
+        "gamma",
         "gammainc",
-        "qnorm"
+        "lbeta",
+        "lgamma",
+        "lgamma1p",
+        "log1pmx",
+        "pbeta",
+        "psigamma",
+        "qnorm",
+        "trigamma"
       ],
       "apiAreas": [
         "distributions",
         "special"
       ],
       "sourceFiles": [
+        "src/distributions/beta.ts",
         "src/distributions/normal.ts",
+        "src/special/beta.ts",
         "src/special/erf.ts",
+        "src/special/gamma.ts",
         "src/special/igam.ts",
-        "src/special/ndtri.ts"
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/log1p.ts",
+        "src/special/log1pmx.ts",
+        "src/special/ndtri.ts",
+        "src/special/psigamma.ts"
       ]
     },
     {
@@ -5748,14 +5756,15 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>正規化不完全ベータ比とその補数を有効桁数を保って計算する Algorithm 708 の原著。src/special/incbet.ts と incbetLargeA.ts の領域別計算法の根拠。</p>",
       "apiFunctions": [
-        "beta"
+        "pbeta"
       ],
       "apiAreas": [
-        "special"
+        "distributions"
       ],
       "sourceFiles": [
-        "src/special/beta.ts",
+        "src/distributions/beta.ts",
         "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts"
       ]
     },
@@ -8339,6 +8348,7 @@
         "special"
       ],
       "sourceFiles": [
+        "src/internal/ddexp.ts",
         "src/special/log1p.ts",
         "src/special/log1pmx.ts"
       ]
@@ -10451,6 +10461,7 @@
         "special"
       ],
       "sourceFiles": [
+        "src/internal/ddexp.ts",
         "src/special/log1p.ts",
         "src/special/log1pmx.ts"
       ]
@@ -12273,6 +12284,9 @@
         "src/random/lecuyer.ts",
         "src/random/mt.ts",
         "src/random/rng.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
         "src/special/ndtri.ts"
       ]
     },
@@ -16962,14 +16976,17 @@
         "lfactorial",
         "lgamma",
         "lgamma1p",
+        "pbeta",
         "perm",
         "psigamma",
         "trigamma"
       ],
       "apiAreas": [
+        "distributions",
         "special"
       ],
       "sourceFiles": [
+        "src/distributions/beta.ts",
         "src/special/besselIK.ts",
         "src/special/besselJY.ts",
         "src/special/beta.ts",
@@ -16978,7 +16995,9 @@
         "src/special/gamma.ts",
         "src/special/igam.ts",
         "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts",
+        "src/special/log1p.ts",
         "src/special/ndtri.ts",
         "src/special/psigamma.ts"
       ]
@@ -19987,22 +20006,41 @@
       ],
       "hasJapaneseAnnotation": true,
       "version": "commit c6a3afef194c58892c67266c28d52773e7a61389",
-      "noteJa": "<p>src/special/ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>",
+      "noteJa": "<p>src/special/gamma.ts、beta.ts、psigamma.ts、log1pmx.ts、ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>",
       "apiFunctions": [
+        "beta",
+        "digamma",
         "erf",
         "erfc",
+        "gamma",
         "gammainc",
-        "qnorm"
+        "lbeta",
+        "lgamma",
+        "lgamma1p",
+        "log1pmx",
+        "pbeta",
+        "psigamma",
+        "qnorm",
+        "trigamma"
       ],
       "apiAreas": [
         "distributions",
         "special"
       ],
       "sourceFiles": [
+        "src/distributions/beta.ts",
         "src/distributions/normal.ts",
+        "src/special/beta.ts",
         "src/special/erf.ts",
+        "src/special/gamma.ts",
         "src/special/igam.ts",
-        "src/special/ndtri.ts"
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts",
+        "src/special/log1p.ts",
+        "src/special/log1pmx.ts",
+        "src/special/ndtri.ts",
+        "src/special/psigamma.ts"
       ]
     },
     {
@@ -21588,16 +21626,18 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>不完全ラプラス積分の一様漸近展開と不完全ベータ関数への応用を導く論文。src/special/incbetTemme.ts の大パラメータ Temme 展開の根拠。</p>",
       "apiFunctions": [
-        "beta",
-        "gammainc"
+        "gammainc",
+        "pbeta"
       ],
       "apiAreas": [
+        "distributions",
         "special"
       ],
       "sourceFiles": [
-        "src/special/beta.ts",
+        "src/distributions/beta.ts",
         "src/special/igam.ts",
         "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
         "src/special/incbetTemme.ts"
       ]
     },
@@ -24887,6 +24927,115 @@
         "experiments/tsmeta120-log.md",
         "oracle/tsmeta-behaviour.md",
         "src/timeseries/ets.ts"
+      ]
+    },
+    {
+      "id": "maechler2012_log1mexp",
+      "citationKey": "maechler2012_log1mexp",
+      "type": "webpage",
+      "title": "Accurately Computing log(1 - exp(-|a|))",
+      "authors": [
+        "Mächler M"
+      ],
+      "year": 2012,
+      "publication": {
+        "publisher": "Rmpfr / CRAN"
+      },
+      "links": [
+        {
+          "label": "PDF",
+          "url": "https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf"
+        },
+        {
+          "label": "Rmpfr package",
+          "url": "https://cran.r-project.org/package=Rmpfr"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>log1mexp(x) を log(-expm1(-x)) と log1p(-exp(-x)) のどちらで評価するかを切り替える最適なしきい値を、高精度演算で理論・数値の両面から検証したノート。log1pexp の安定な切替点も扱う。src/special/log1p.ts と src/internal/ddexp.ts の分岐の根拠。</p>",
+      "apiFunctions": [
+        "log1mexp",
+        "log1pexp"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/internal/ddexp.ts",
+        "src/special/log1p.ts"
+      ]
+    },
+    {
+      "id": "boost_math_digamma_2006",
+      "citationKey": "boost_math_digamma_2006",
+      "type": "webpage",
+      "title": "Boost.Math Digamma Function: Implementation and Accuracy",
+      "authors": [
+        "Maddock J"
+      ],
+      "year": 2006,
+      "publication": {
+        "publisher": "Boost C++ Libraries"
+      },
+      "links": [
+        {
+          "label": "Boost 1.50.0 documentation",
+          "url": "https://www.boost.org/doc/libs/1_50_0/libs/math/doc/sf_and_dist/html/math_toolkit/special/sf_gamma/digamma.html"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>John Maddock が設計した digamma の [1, 2] 上の有理近似、その前後の反射・漸化式・漸近展開を説明する Boost.Math 公式文書。src/special/psigamma.ts の [1, 2] 有理近似が Boost.Math 由来であるというソースコメントを裏付ける。</p>",
+      "apiFunctions": [
+        "digamma"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/special/psigamma.ts"
+      ]
+    },
+    {
+      "id": "thompson_barnett1987_bessel",
+      "citationKey": "thompson_barnett1987_bessel",
+      "type": "article",
+      "title": "Modified Bessel Functions Iν(z) and Kν(z) of Real Order and Complex Argument, to Selected Accuracy",
+      "authors": [
+        "Thompson IJ",
+        "Barnett AR"
+      ],
+      "year": 1987,
+      "publication": {
+        "journal": "Computer Physics Communications",
+        "volume": 47,
+        "issue": "2-3",
+        "pages": "245-257"
+      },
+      "identifiers": {
+        "DOI": "10.1016/0010-4655(87)90111-1"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/0010-4655(87)90111-1",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/0010-4655(87)90111-1"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.sciencedirect.com/science/article/pii/0010465587901111"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>実数次数・複素引数の modified Bessel Iν/Kν を選択精度で計算する BESSCC の原著。Steed の連分数と隣接次数の比を用いる src/special/besselIK.ts の cf2IKScaled の根拠。論文自身は Temme (1975) の小引数法も参照する。</p>",
+      "apiFunctions": [
+        "besselI",
+        "besselK"
+      ],
+      "apiAreas": [
+        "special"
+      ],
+      "sourceFiles": [
+        "src/special/besselIK.ts"
       ]
     }
   ]

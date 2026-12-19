@@ -79,8 +79,14 @@ The following references were identified from rStats.js source comments, method 
 | Inverse-normal tail rational approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/ndtri.ts](../../src/special/ndtri.ts) |
 | Error function and complementary error-function approximations | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/erf.ts](../../src/special/erf.ts) |
 | Incomplete gamma series / continued fraction | Moshier, Cephes double-precision documentation, `cephes_doubledoc`; SciPy XSF snapshot, `scipy_xsf_c6a3afe` | [src/special/igam.ts](../../src/special/igam.ts) |
+
+| Complete gamma, log-gamma and beta kernels | Cephes double-precision library, `cephes_doubledoc`; SciPy XSF source snapshot, `scipy_xsf_c6a3afe`; NIST DLMF | [src/special/gamma.ts](../../src/special/gamma.ts), [src/special/beta.ts](../../src/special/beta.ts) |
+| Digamma and polygamma | Cephes `psi.h` / `zeta.h`, `cephes_doubledoc`; Boost.Math digamma approximation, `boost_math_digamma_2006`; Temme (1996), `temme1996_book` | [src/special/psigamma.ts](../../src/special/psigamma.ts) |
+| Incomplete beta ratios | DiDonato & Morris (1992), `didonato_morris1992`; Temme (1987), `temme1987`; Cephes / SciPy XSF lineage | [src/special/incbet.ts](../../src/special/incbet.ts), [src/special/incbetLargeA.ts](../../src/special/incbetLargeA.ts), [src/special/incbetTemme.ts](../../src/special/incbetTemme.ts) |
+| Stable log(1 − exp(x)) and log(1 + exp(x)) | Mächler (2012), `maechler2012_log1mexp`; Goldberg (1991), `goldberg1991`; Higham (2002), `higham2002_book` | [src/special/log1p.ts](../../src/special/log1p.ts), [src/internal/ddexp.ts](../../src/internal/ddexp.ts) |
+| Modified Bessel I/K continued fractions | Thompson & Barnett (1987), `thompson_barnett1987_bessel`; Temme (1975), `temme1975_bessel`; Boost.Math source snapshot | [src/special/besselIK.ts](../../src/special/besselIK.ts) |
 | Bessel J/Y functions | Boost.Math source snapshot, `boost_math_bessel_0a0fb4e` | [src/special/besselJY.ts](../../src/special/besselJY.ts) |
-| Modified Bessel I/K functions | Boost.Math source snapshot, `boost_math_bessel_0a0fb4e` | [src/special/besselIK.ts](../../src/special/besselIK.ts) |
+| Modified Bessel I/K functions | Boost.Math source snapshot, `boost_math_bessel_0a0fb4e`; Thompson & Barnett (1987), `thompson_barnett1987_bessel`; Temme (1975), `temme1975_bessel` | [src/special/besselIK.ts](../../src/special/besselIK.ts) |
 | Fixed-step Euler, Heun and classical RK4 ODE integration | Hairer, Nørsett & Wanner (1993), `hairer_noersett_wanner1993_book` (theoretical background) | [src/numerics/ode.ts](../../src/numerics/ode.ts) |
 | Cubic spline interpolation (fmm / natural / periodic) | Forsythe, Malcolm & Moler (1977), `forsythe_malcolm_moler1977_book` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |
 | Hyman monotonicity-preserving cubic interpolation | Hyman (1983), `hyman1983` | [src/numerics/interp.ts](../../src/numerics/interp.ts) |

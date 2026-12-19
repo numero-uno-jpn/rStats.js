@@ -861,10 +861,38 @@
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes incomplete-beta kernel lineage used by betaInc/betaIncBoth."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact XSF source snapshot for the incbet kernel used by pbeta."
+        },
+        {
+          "id": "didonato_morris1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Region-specific evaluation of the regularized incomplete beta ratio and its complement."
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Large-parameter uniform asymptotic expansion used by the Temme incomplete-beta branch."
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Definitions, identities and asymptotic behavior of the regularized incomplete beta function."
         }
       ],
       "evidence": [
-        "src/distributions/beta.ts"
+        "src/distributions/beta.ts",
+        "src/special/incbet.ts",
+        "src/special/incbetLargeA.ts",
+        "src/special/incbetTemme.ts"
       ]
     },
     {
@@ -17391,14 +17419,14 @@
           "appliesTo": "classical Bessel function identities and numerical tables"
         },
         {
-          "id": "amos1986",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
-        },
-        {
           "id": "temme1975_bessel",
           "role": "algorithm-or-method-source",
-          "appliesTo": "small-argument modified Bessel K / related I-K recurrence expansion"
+          "appliesTo": "Small-argument K seed in the I/K pair used for Wronskian normalization; see source-comment discrepancy noted in the audit."
+        },
+        {
+          "id": "thompson_barnett1987_bessel",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Steed continued fraction / adjacent-order method for modified Bessel I and K used in besselIK.ts."
         }
       ],
       "evidence": [
@@ -17429,14 +17457,9 @@
           "appliesTo": "classical Bessel function identities and numerical tables"
         },
         {
-          "id": "amos1986",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
-        },
-        {
           "id": "temme1976_bessel",
           "role": "algorithm-or-method-source",
-          "appliesTo": "small-argument ordinary Bessel Y and stable recurrence direction"
+          "appliesTo": "Small-argument ordinary Y seed in the J/Y pair used for Wronskian normalization."
         }
       ],
       "evidence": [
@@ -17467,14 +17490,14 @@
           "appliesTo": "classical Bessel function identities and numerical tables"
         },
         {
-          "id": "amos1986",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
-        },
-        {
           "id": "temme1975_bessel",
           "role": "algorithm-or-method-source",
-          "appliesTo": "small-argument modified Bessel K / related I-K recurrence expansion"
+          "appliesTo": "Temme small-argument series for modified Kν and adjacent order."
+        },
+        {
+          "id": "thompson_barnett1987_bessel",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Steed continued fraction for scaled Kν and Kν+1 in besselIK.ts."
         }
       ],
       "evidence": [
@@ -17505,14 +17528,9 @@
           "appliesTo": "classical Bessel function identities and numerical tables"
         },
         {
-          "id": "amos1986",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "portable Bessel I/J/K/Y algorithms and recurrence/continued-fraction methods"
-        },
-        {
           "id": "temme1976_bessel",
           "role": "algorithm-or-method-source",
-          "appliesTo": "small-argument ordinary Bessel Y and stable recurrence direction"
+          "appliesTo": "Temme small-argument series for ordinary Yν and adjacent order."
         }
       ],
       "evidence": [
@@ -17538,20 +17556,18 @@
           "appliesTo": "beta/gamma identities and classical special-function formulas"
         },
         {
-          "id": "didonato_morris1992",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "incomplete beta ratios and high-accuracy computation used by beta-tail implementation"
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the beta numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
         },
         {
-          "id": "temme1987",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "large-parameter incomplete beta uniform asymptotic expansion"
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the beta kernel."
         }
       ],
       "evidence": [
-        "src/special/beta.ts",
-        "src/special/incbet.ts",
-        "src/special/incbetTemme.ts"
+        "src/special/beta.ts"
       ]
     },
     {
@@ -17594,6 +17610,21 @@
           "id": "temme1996_book",
           "role": "theoretical-background",
           "appliesTo": "numerical evaluation of gamma derivatives and polygamma functions"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the digamma numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the digamma kernel."
+        },
+        {
+          "id": "boost_math_digamma_2006",
+          "role": "software-lineage",
+          "appliesTo": "Rational approximation on [1, 2] and the adjacent recurrence/reflection/asymptotic strategy in the digamma kernel."
         }
       ],
       "evidence": [
@@ -17764,6 +17795,16 @@
           "id": "abramowitz_stegun1964_book",
           "role": "theoretical-background",
           "appliesTo": "gamma function approximations and classical formulas"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the gamma numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the gamma kernel."
         }
       ],
       "evidence": [
@@ -17825,6 +17866,16 @@
           "id": "abramowitz_stegun1964_book",
           "role": "theoretical-background",
           "appliesTo": "beta/gamma identities and classical special-function formulas"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the lbeta numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the lbeta kernel."
         }
       ],
       "evidence": [
@@ -17894,6 +17945,16 @@
           "id": "abramowitz_stegun1964_book",
           "role": "theoretical-background",
           "appliesTo": "gamma function approximations and classical formulas"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the lgamma numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the lgamma kernel."
         }
       ],
       "evidence": [
@@ -17917,10 +17978,21 @@
           "id": "abramowitz_stegun1964_book",
           "role": "theoretical-background",
           "appliesTo": "gamma function approximations and classical formulas"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the lgamma1p numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the lgamma1p kernel."
         }
       ],
       "evidence": [
-        "src/special/gamma.ts"
+        "src/special/gamma.ts",
+        "src/special/log1p.ts"
       ]
     },
     {
@@ -17940,9 +18012,15 @@
           "id": "higham2002_book",
           "role": "theoretical-background",
           "appliesTo": "stable evaluation of elementary functions, relative error and rounding"
+        },
+        {
+          "id": "maechler2012_log1mexp",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Optimal switching between log(-expm1(-x)) and log1p(-exp(-x)) for stable log1mexp."
         }
       ],
       "evidence": [
+        "src/internal/ddexp.ts",
         "src/special/log1p.ts"
       ]
     },
@@ -17963,9 +18041,15 @@
           "id": "higham2002_book",
           "role": "theoretical-background",
           "appliesTo": "stable evaluation of elementary functions, relative error and rounding"
+        },
+        {
+          "id": "maechler2012_log1mexp",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Stable log(1 + exp(x)) switching points; the note discusses this as an auxiliary function."
         }
       ],
       "evidence": [
+        "src/internal/ddexp.ts",
         "src/special/log1p.ts"
       ]
     },
@@ -17986,10 +18070,21 @@
           "id": "higham2002_book",
           "role": "theoretical-background",
           "appliesTo": "stable evaluation of elementary functions, relative error and rounding"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the log1pmx numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the log1pmx kernel."
         }
       ],
       "evidence": [
-        "src/special/log1pmx.ts"
+        "src/special/log1pmx.ts",
+        "src/special/log1p.ts"
       ]
     },
     {
@@ -18032,6 +18127,16 @@
           "id": "temme1996_book",
           "role": "theoretical-background",
           "appliesTo": "numerical evaluation of gamma derivatives and polygamma functions"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the psigamma numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the psigamma kernel."
         }
       ],
       "evidence": [
@@ -18055,6 +18160,16 @@
           "id": "temme1996_book",
           "role": "theoretical-background",
           "appliesTo": "numerical evaluation of gamma derivatives and polygamma functions"
+        },
+        {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Cephes double-precision kernel lineage for the trigamma numerical approximation/series; direct port source is the linked SciPy XSF snapshot."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact SciPy XSF source snapshot named in the rStats.js source header for the trigamma kernel."
         }
       ],
       "evidence": [

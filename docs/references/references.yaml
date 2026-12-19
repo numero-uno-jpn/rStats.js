@@ -3877,7 +3877,7 @@ references:
       Documentation: "https://netlib.sandia.gov/cephes/doubldoc.html"
       Library: "https://netlib.sandia.gov/cephes/"
     note_ja: |
-      <p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/ndtri.ts および erf.ts が Cephes 由来の近似式・有理関数を含むことを示すアルゴリズム系譜の資料。個々の実装は SciPy xsf の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>
+      <p>Cephes 数学ライブラリの倍精度特殊関数の公式説明。src/special/gamma.ts、beta.ts、psigamma.ts、log1pmx.ts、igam.ts、incbet.ts、erf.ts および ndtri.ts に含まれる Cephes 由来の近似式・級数・有理関数のアルゴリズム系譜の資料。個々の実装は SciPy XSF の明記されたスナップショットから移植されているため、そのソース参照も併記する。</p>
 
   scipy_xsf_c6a3afe:
     type: software
@@ -3889,7 +3889,7 @@ references:
     links:
       Source commit: "https://github.com/scipy/xsf/commit/c6a3afef194c58892c67266c28d52773e7a61389"
     note_ja: |
-      <p>src/special/ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>
+      <p>src/special/gamma.ts、beta.ts、psigamma.ts、log1pmx.ts、ndtri.ts、incbet.ts、igam.ts、erf.ts のヘッダーに記録された移植元コミット。rStats.js の実装は当該ソースのライセンス・出典表示に従う移植であり、数学的原著とソフトウェア上の直接の由来を区別して参照する。</p>
 
   boost_math_bessel_0a0fb4e:
     type: software
@@ -9925,3 +9925,43 @@ references:
       Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/for.963"
     note_ja: |
       <p>指数平滑法を状態空間モデルとして表現し、予測区間を導く原著。src/timeseries/ets.ts の ETS クラス別予測誤差分散、厳密モーメント、および解析式が使えないモデルでのシミュレーション区間の理論的根拠。Hyndman et al. (2008) 第6章を補完する。</p>
+
+
+  maechler2012_log1mexp:
+    type: webpage
+    authors: [Mächler M]
+    year: 2012
+    title: "Accurately Computing log(1 - exp(-|a|))"
+    publisher: "Rmpfr / CRAN"
+    links:
+      PDF: "https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf"
+      Rmpfr package: "https://cran.r-project.org/package=Rmpfr"
+    note_ja: |
+      <p>log1mexp(x) を log(-expm1(-x)) と log1p(-exp(-x)) のどちらで評価するかを切り替える最適なしきい値を、高精度演算で理論・数値の両面から検証したノート。log1pexp の安定な切替点も扱う。src/special/log1p.ts と src/internal/ddexp.ts の分岐の根拠。</p>
+
+  boost_math_digamma_2006:
+    type: webpage
+    authors: [Maddock J]
+    year: 2006
+    title: "Boost.Math Digamma Function: Implementation and Accuracy"
+    publisher: "Boost C++ Libraries"
+    links:
+      Boost 1.50.0 documentation: "https://www.boost.org/doc/libs/1_50_0/libs/math/doc/sf_and_dist/html/math_toolkit/special/sf_gamma/digamma.html"
+    note_ja: |
+      <p>John Maddock が設計した digamma の [1, 2] 上の有理近似、その前後の反射・漸化式・漸近展開を説明する Boost.Math 公式文書。src/special/psigamma.ts の [1, 2] 有理近似が Boost.Math 由来であるというソースコメントを裏付ける。</p>
+
+  thompson_barnett1987_bessel:
+    type: article
+    authors: [Thompson IJ, Barnett AR]
+    year: 1987
+    title: "Modified Bessel Functions Iν(z) and Kν(z) of Real Order and Complex Argument, to Selected Accuracy"
+    journal: "Computer Physics Communications"
+    volume: 47
+    issue: "2-3"
+    pages: "245-257"
+    doi: "10.1016/0010-4655(87)90111-1"
+    links:
+      DOI: "https://doi.org/10.1016/0010-4655(87)90111-1"
+      Publisher: "https://www.sciencedirect.com/science/article/pii/0010465587901111"
+    note_ja: |
+      <p>実数次数・複素引数の modified Bessel Iν/Kν を選択精度で計算する BESSCC の原著。Steed の連分数と隣接次数の比を用いる src/special/besselIK.ts の cf2IKScaled の根拠。論文自身は Temme (1975) の小引数法も参照する。</p>
