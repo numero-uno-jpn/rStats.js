@@ -13730,6 +13730,11 @@
           "id": "davison_hinkley1997_bootstrap_book",
           "role": "theoretical-background",
           "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
+        },
+        {
+          "id": "lme4_manual_2_0_6_2026",
+          "role": "manual",
+          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
         }
       ],
       "evidence": [
@@ -13754,6 +13759,11 @@
           "id": "davison_hinkley1997_bootstrap_book",
           "role": "theoretical-background",
           "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
+        },
+        {
+          "id": "lme4_manual_2_0_6_2026",
+          "role": "manual",
+          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
         }
       ],
       "evidence": [
@@ -13903,6 +13913,11 @@
           "id": "davison_hinkley1997_bootstrap_book",
           "role": "theoretical-background",
           "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
+        },
+        {
+          "id": "lme4_manual_2_0_6_2026",
+          "role": "manual",
+          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
         }
       ],
       "evidence": [
@@ -13933,6 +13948,11 @@
           "id": "davison_hinkley1997_bootstrap_book",
           "role": "theoretical-background",
           "appliesTo": "method=\"boot\"; parametric bootstrap from the fitted model with refitting, and percentile/basic/normal bootstrap interval families. General bootstrap theory; lme4 implementation details remain sourced to Bates et al. (2015)."
+        },
+        {
+          "id": "lme4_manual_2_0_6_2026",
+          "role": "manual",
+          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
         }
       ],
       "evidence": [
@@ -14111,6 +14131,11 @@
           "id": "pinheiro_bates1995",
           "role": "algorithm-or-method-source",
           "appliesTo": "Numerical background for Laplace and adaptive Gauss–Hermite approximations to nonlinear mixed-model likelihoods; for this GLMM, nAGQ option semantics and the penalized-IRLS nAGQ=0 path are specified by Bates et al. (2015), not by PQL."
+        },
+        {
+          "id": "lme4_manual_2_0_6_2026",
+          "role": "manual",
+          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
         }
       ],
       "evidence": [
@@ -14254,6 +14279,11 @@
           "id": "harville1977",
           "role": "theoretical-background",
           "appliesTo": "ML/REML variance-component estimation and likelihood-based inference."
+        },
+        {
+          "id": "lme4_manual_2_0_6_2026",
+          "role": "manual",
+          "appliesTo": "lme4 2.0-6 official API documentation for model formulas, REML/nAGQ, random-effects structures, profile/bootstrap intervals and control arguments; upstream semantics only, not a claim of full rStats.js parity."
         }
       ],
       "evidence": [
