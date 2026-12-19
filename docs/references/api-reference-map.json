@@ -8884,6 +8884,11 @@
           "id": "cochran_estimates1954",
           "role": "algorithm-or-method-source",
           "appliesTo": "Cochran Q heterogeneity statistic / weighted combination of independent study estimates"
+        },
+        {
+          "id": "spittal_pirkis_gurrin2015",
+          "role": "theoretical-background",
+          "appliesTo": "Zero-event incidence-rate ratio meta-analysis: simulation evidence comparing inverse-variance pooling with and without continuity correction against fixed- and random-intervention-effect Poisson regression. It supports the limitations of the implemented inverse-variance branch; the Poisson regression alternatives are not implemented, and the Mantel–Haenszel pooled estimator is sourced separately."
         }
       ],
       "evidence": [
