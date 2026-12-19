@@ -18771,16 +18771,23 @@
         {
           "id": "hyndman2002_ets",
           "role": "algorithm-or-method-source",
-          "appliesTo": "ETS state-space innovations models and automatic AIC model selection"
+          "appliesTo": "ETS state-space innovations model family, likelihood and automatic AIC model selection; not the forecast-interval formula."
+        },
+        {
+          "id": "hyndman_koehler_snyder_grose2005",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "State-space forecast-error distributions and prediction intervals for exponential-smoothing models."
         },
         {
           "id": "hyndman2008_book",
           "role": "theoretical-background",
-          "appliesTo": "state-space recursions, likelihood, admissible parameter regions and forecasting"
+          "appliesTo": "Class 1 (additive errors, non-multiplicative trend/season) analytic variance; class 2 (multiplicative errors, non-multiplicative trend/season) variance recursion; class 3 (multiplicative errors and season, non-multiplicative trend) exact first/second moments; simulation for all other model classes, including multiplicative trend."
         }
       ],
       "evidence": [
-        "src/timeseries/ets.ts"
+        "src/timeseries/ets.ts",
+        "experiments/tsmeta120-log.md",
+        "oracle/tsmeta-behaviour.md"
       ]
     },
     {
@@ -18853,10 +18860,27 @@
           "id": "hyndman2008_book",
           "role": "theoretical-background",
           "appliesTo": "standard time-series forecasting baselines, seasonal regressors and forecast workflow"
+        },
+        {
+          "id": "yar_chatfield1990",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "forecast が stats::HoltWinters fit を受け取った場合の additive / non-seasonal prediction interval variance."
+        },
+        {
+          "id": "chatfield_yar1991",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "forecast が stats::HoltWinters fit を受け取った場合の multiplicative seasonal prediction interval variance."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "forecast の stats::HoltWinters branch が呼ぶ predict.HoltWinters の R API 仕様。"
         }
       ],
       "evidence": [
-        "src/timeseries/forecastDispatch.ts"
+        "src/timeseries/forecastDispatch.ts",
+        "src/timeseries/holtWinters.ts",
+        "experiments/tsmeta120-log.md"
       ]
     },
     {
@@ -18899,6 +18923,11 @@
           "id": "gardner1985",
           "role": "theoretical-background",
           "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "HoltWinters fit API, smoothing-parameter options, seasonal initialization and returned fit structure."
         }
       ],
       "evidence": [
@@ -19680,21 +19709,33 @@
         {
           "id": "holt1957_report",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Holt linear-trend exponential smoothing component"
+          "appliesTo": "Underlying Holt linear-trend point-forecast recursion used in the interval calculation."
         },
         {
           "id": "winters1960",
           "role": "algorithm-or-method-source",
-          "appliesTo": "seasonal Holt–Winters additive/multiplicative smoothing component"
+          "appliesTo": "Underlying additive/multiplicative seasonal Holt-Winters recursion."
         },
         {
-          "id": "gardner1985",
-          "role": "theoretical-background",
-          "appliesTo": "general exponential-smoothing framework and initialization/forecasting context"
+          "id": "yar_chatfield1990",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Additive and non-seasonal prediction interval variance: sigma²(1 + sum psi_j²), with psi_j = alpha(1 + j beta) + gamma(1-alpha) at seasonal lags."
+        },
+        {
+          "id": "chatfield_yar1991",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Multiplicative seasonal prediction interval variance, including the cyclic seasonal-factor ratio s_h / s_{h-j}."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "predict.HoltWinters API options, predictionInterval flag, confidence level and returned interval vectors; not the source of the variance equations."
         }
       ],
       "evidence": [
-        "src/timeseries/holtWinters.ts"
+        "src/timeseries/holtWinters.ts",
+        "experiments/tsmeta120-log.md",
+        "oracle/tsmeta-behaviour.md"
       ]
     },
     {

@@ -45,7 +45,7 @@ The following references were identified from rStats.js source comments, method 
 | Simulated annealing (SANN) | Bélisle (1992), `belisle1992` | [src/optim/optim.ts](../../src/optim/optim.ts) |
 | STL seasonal-trend decomposition | Cleveland et al. (1990), `cleveland1990_stl` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
 | SUPSMU variable-span smoothing | Friedman (1984), `friedman1984_report` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
-| ETS state-space exponential smoothing | Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
+| ETS state-space exponential smoothing | Hyndman et al. (2002), `hyndman2002_ets`; Hyndman, Koehler, Snyder & Grose (2005), `hyndman_koehler_snyder_grose2005`; Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
 | ARIMA / state-space likelihood | Brockwell & Davis (1996), `brockwell_davis1996_book`; Durbin & Koopman (2001), `durbin_koopman2001_book`; Gardner et al. (1980), `gardner_harvey_phillips1980`; Jones (1980), `jones1980_arma` | [src/timeseries/arima.ts](../../src/timeseries/arima.ts) |
 | Cox mixed-effects / multivariate frailty | Ripatti & Palmgren (2000), `ripatti_palmgren2000`; Therneau & Grambsch (2000), `therneau2000_book`; Therneau, Grambsch & Pankratz (2003), `therneau_gramsch_pankratz2003` | [src/models/coxme.ts](../../src/models/coxme.ts) |
 | Dunn and Steel rank-based post-hoc comparisons | Dunn (1964), `dunn1964`; Steel (1960), `steel1960` | [src/htest/multipleComparisons.ts](../../src/htest/multipleComparisons.ts) |
@@ -138,6 +138,8 @@ The following references were identified from rStats.js source comments, method 
 | Automatic ARIMA order selection | Hyndman & Khandakar (2008), `hyndman_khandakar2008`; Osborn et al. (1988), `osborn_chui_smith_birchenhall1988` | [src/timeseries/autoArima.ts](../../src/timeseries/autoArima.ts) |
 | ETS state-space exponential smoothing | Hyndman et al. (2002), `hyndman2002_ets`; Hyndman et al. (2008), `hyndman2008_book` | [src/timeseries/ets.ts](../../src/timeseries/ets.ts) |
 | Holt–Winters exponential smoothing | Holt (1957), `holt1957_report`; Winters (1960), `winters1960`; Gardner (1985), `gardner1985` | [src/timeseries/holtWinters.ts](../../src/timeseries/holtWinters.ts) |
+| Additive / non-seasonal Holt-Winters prediction intervals | Yar & Chatfield (1990), `yar_chatfield1990` | [src/timeseries/holtWinters.ts](../../src/timeseries/holtWinters.ts) |
+| Multiplicative seasonal Holt-Winters prediction intervals | Chatfield & Yar (1991), `chatfield_yar1991` | [src/timeseries/holtWinters.ts](../../src/timeseries/holtWinters.ts) |
 | STL and multiple-seasonal MSTL decomposition | Cleveland et al. (1990), `cleveland1990_stl`; Bandara et al. (2021), `bandara_hyndman_bergmeir2021` | [src/timeseries/stl.ts](../../src/timeseries/stl.ts) |
 | ADF / KPSS / Phillips–Perron unit-root tests | Dickey & Fuller (1979), `dickey_fuller1979`; Kwiatkowski et al. (1992), `kpss1992`; Phillips & Perron (1988), `phillips_perron1988`; Fuller (1976), `fuller1976_book` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |
 | Phillips–Ouliaris cointegration test | Phillips & Ouliaris (1990), `phillips_ouliaris1990` | [src/timeseries/tseries.ts](../../src/timeseries/tseries.ts) |

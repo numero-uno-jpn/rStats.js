@@ -6,7 +6,7 @@ The package-wide review is recorded in [api-coverage-audit.md](./api-coverage-au
 
 ## What is covered now
 
-The current YAML bibliography contains 609 records: 151 imported records and 458 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
+The current YAML bibliography contains 612 records: 151 imported records and 461 rStats.js-specific records. This is an inventory count, not a claim that every record has been re-verified in the current audit. The earlier documented additions included three preserved clean-room method papers, eight original random-number/SVD algorithm papers, and 131 method/algorithm sources identified during the initial public-API audit. The current sections cover:
 
 - 2×2 contingency tables and McNemar tests
 - propensity-score matching and inverse-probability weighting
@@ -38,7 +38,7 @@ These three papers have now been added as `dufey2020`, `zou2013`, and `obuchowsk
 
 ## Current function-level coverage and important boundary
 
-The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,682 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions have at least one verified, scope-qualified reference. This does not mean every function has an original method paper: some utility APIs are supported by official manuals, and model-specific primary literature remains a separate research task. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 609 records have unique IDs, 517 records carry API backlinks, and all 1,682 API-map links resolve. The index counts 475 DOI, 106 PMID, and 75 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
+The crosswalk now contains all 923 function records from the current catalogue: 805 functions have verified reference links (1,689 links), none remain `needs-method-review`, and 118 I/O, formatting, locale, data-wrangling, plot-data, or general-purpose matrix utility functions are `not-statistical-method`. The 805 mapped functions have at least one verified, scope-qualified reference. This does not mean every function has an original method paper: some utility APIs are supported by official manuals, and model-specific primary literature remains a separate research task. Fifteen general-purpose functions in `src/linalg/ops.ts` and `src/linalg/basic.ts` (element-wise arithmetic, matrix construction/manipulation, sequence generation, and general matrix products) were separately reviewed and classified as non-statistical utilities; this classification does not assert a statistical-method citation. Core triangular solves and matrix norms are instead linked to their numerical source routines. The normalized JSON index has been regenerated from the YAML and API map: all 612 records have unique IDs, 520 records carry API backlinks, and all 1,689 API-map links resolve. The index counts 478 DOI, 106 PMID, and 75 ISBN identifiers. The `thesis` record type is included in the Draft 2020-12 schema. The map is documentation data and does not add citation fields to runtime declarations or generated bindings.
 
 A later coverage pass should compare the exported API inventory with the bibliography, identify:
 - methods with a direct primary-paper citation;
@@ -101,6 +101,13 @@ The `classIntervals` crosswalk is now style-scoped: Fisher, Jenks, head/tail bre
 ## Numerical optimization and integration sources completed
 
 The numerical-method crosswalk now scopes each public method to its actual implementation. `optim` includes the complete method set, with separate sources for L-BFGS-B's 1995 algorithm and 1997 Fortran implementation, Bélisle's SANN convergence theory, and Brent's one-dimensional method. `optimHess` is treated as a finite-difference Hessian routine and no longer inherits optimization-method citations. `nlm` links its Newton-type line-search sources; `integrate` links QUADPACK only; `optimize` and `uniroot` link Brent. The R stats manual is attached to all six API functions for option, default, and return-value semantics, with the explicit caveat that manual links do not imply algorithmic identity.
+
+
+## ETS and Holt-Winters prediction-interval sources completed
+
+The ETS forecast path now records the exact variance strategy used by model class: analytic variance for additive-error models without multiplicative trend/season, a variance recursion for multiplicative-error models without multiplicative trend/season, exact first and second moments for multiplicative-error/multiplicative-season models without multiplicative trend, and simulation for all remaining classes. Hyndman, Koehler, Snyder & Grose (2005) and Hyndman et al. (2008, chapter 6) are the method sources; Hyndman et al. (2002) is limited to the ETS state-space family and AIC selection.
+
+The classical Holt-Winters predictor is separate from ETS state-space forecasting. Additive/non-seasonal prediction intervals cite Yar & Chatfield (1990); multiplicative seasonal intervals cite Chatfield & Yar (1991). The implementation uses cyclic seasonal factors in the multiplicative variance formula and the experiment log records the R 19369 indexing difference. The R stats manual is attached for API arguments and return structure only, not as the source of either variance formula.
 
 ## Adding or correcting a record
 
