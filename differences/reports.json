@@ -2464,7 +2464,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "It seems that a -Inf from the log of an exact 0 is taken as a failure of the exact algorithm, which then falls back to simulation for the whole vector. See experiments/core129-log.md (section 10).",
+      "analysis": "It seems that a -Inf from the log of an exact 0 is taken as a failure of the exact algorithm, which then falls back to simulation for the whole vector.",
       "suggestion": "Return log(exact) (with -Inf for exact zeros) when log.p = TRUE; keep the Monte Carlo fallback for real failures.",
       "severity": "medium",
       "evidence": [
@@ -2511,11 +2511,11 @@
     "bugReport": {
       "title": "loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p)",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "From the help page of loess (argument span): \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\" Fitting the same data by local regression with tricube weights on the radius (max distance) x f, the fits of loess(..., span = 1.5, surface = \"direct\") are reproduced to 4e-15 with f = sqrt(1.5) for one, two and three predictors, and are off by 3e-3 to 1.5e-2 with f = 1.5^(1/p) for p = 1 and 3 (for p = 2 the two agree). Either the documentation or the code is wrong.",
+      "body": "From the help page of loess (argument span): \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\" Fitting the same data by local regression with tricube weights on the radius (max distance) x f, the fits of loess(..., span = 1.5, surface = \"direct\") are reproduced to 4e-15 with f = sqrt(1.5) for one, two and three predictors, and are off with f = 1.5^(1/p) for p = 1 and 3 (by up to 0.049 for p = 1, the reproduction below; for p = 2 the two agree). Either the documentation or the code is wrong.",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The factor found by scanning f for p = 1 was 1.2245 = sqrt(1.5) (experiments/smooth130-log.md, the loess section). See experiments/smooth130-log.md (loess, span > 1).",
+      "analysis": "The fits with f = sqrt(1.5) match fitted() to all printed digits, while the fits with f = 1.5 differ (for example, 2.427612 vs 2.378444 for the first point).",
       "suggestion": "Make the code and the help page agree (span^(1/p) as documented, or document sqrt(span)).",
       "severity": "low",
       "evidence": [
@@ -2680,7 +2680,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The non-finite value at the start is replaced (nlm by the largest double, nlminb by Inf) and the iteration then finds no direction. See experiments/optim131-log.md (nlm and nlminb, non-finite values).",
+      "analysis": "The non-finite value at the start is replaced (nlm by the largest double, nlminb by Inf) and the iteration then finds no direction.",
       "suggestion": "Stop with an error at a non-finite start, as optim does.",
       "severity": "low",
       "evidence": [
@@ -2778,12 +2778,12 @@
     "bugReport": {
       "title": "constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par, value, counts and outer.iterations (3) in both results. Also, a `ci` of the wrong length is recycled with a warning from %*% instead of an error.",
+      "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par, value, counts and outer.iterations (3) in both results.",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The status is set from the loop count rather than from the test (observed from the outputs). See experiments/optim131-log.md (section 3).",
-      "suggestion": "Report convergence 0 when the test holds at the last iteration; check length(ci) == nrow(ui).",
+      "analysis": "The status is set from the loop count rather than from the test (observed from the outputs).",
+      "suggestion": "Report convergence 0 when the test holds at the last iteration.",
       "severity": "low",
       "evidence": [
         "experiments/optim131-log.md"
@@ -2880,11 +2880,11 @@
     "bugReport": {
       "title": "convolve(type = \"filter\") drops values when y has length 1 and returns an empty vector when n = m = 1",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "`convolve(1:4, 2, type = \"f\")` returns (4, 6), not (2, 4, 6, 8). `convolve(2, 3, type = \"f\")` returns numeric(0), not 6. For m >= 2 the result is the middle n - m + 1 values of type \"open\" (convolve(1:6, c(1, 1), type = \"f\") is 3 5 7 9 11).",
+      "body": "`convolve(2, 3, type = \"f\")` returns numeric(0), not 6. `convolve(1:4, 2, type = \"f\")` returns (4, 6), not (2, 4, 6, 8). For m >= 2 the result is the middle n - m + 1 values of type \"open\" (convolve(1:6, c(1, 1), type = \"f\") is 3 5 7 9 11).",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The middle part seems to be taken by dropping indices 1:(m-1) and the last m-1, which for m = 1 is r[-c(1, 0)], dropping the first element (and the same at the end). See experiments/ts132-log.md (section 1).",
+      "analysis": "The middle part seems to be taken by dropping indices 1:(m-1) and the last m-1, which for m = 1 is r[-c(1, 0)], dropping the first element (and the same at the end).",
       "suggestion": "Return r[m:n] of the open result (all of it when m = 1); an error for m > n.",
       "severity": "low",
       "evidence": [
@@ -2935,7 +2935,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The value is consistent with an average over the N observed terms scaled up by the length n of the series (found by rebuilding the value with the filter's pieces, experiments/ts132-log.md section 6). See experiments/ts132-log.md (section 6).",
+      "analysis": "The value is consistent with an average over the N observed terms scaled up by the length n of the series (found by rebuilding the value with the filter's pieces).",
       "suggestion": "Use the sum over the observed values (no n/N factor), and the same in loglik0.",
       "severity": "medium",
       "evidence": [
@@ -3151,7 +3151,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "From the outputs only. See experiments/rest133-log.md (section 3.2).",
+      "analysis": "From the outputs only.",
       "suggestion": "The same error for derivs < 0.",
       "severity": "low",
       "evidence": [
@@ -3202,7 +3202,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The singular system seems to come from a tolerance on an unscaled design matrix (observed only from the outputs). See experiments/rest133-log.md (section 3.3).",
+      "analysis": "The singular system seems to come from a tolerance on an unscaled design matrix (observed only from the outputs).",
       "suggestion": "Scale x (e.g. to [0, 1]) before solving; document or remove period and ord.",
       "severity": "low",
       "evidence": [
@@ -3249,11 +3249,11 @@
     "bugReport": {
       "title": "backSpline of a decreasing interpolation spline returns a meaningless inverse",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
-      "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse is between 3 and 5, between 2 and 3, and between 1 and 2. For the increasing spline of the same x the inverse is fine.",
+      "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse is between 5 and 8, between 2 and 3, and between 1 and 2. For the increasing spline of the same x the inverse is fine.",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only). See experiments/rest133-log.md (sections 3.5 and 3.7).",
+      "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only).",
       "suggestion": "Sort by the fitted values and mirror (or use y -> -y) for decreasing splines, or stop with an error.",
       "severity": "medium",
       "evidence": [
@@ -3304,7 +3304,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The permutation statistic seems to be computed from the model matrix of the groups, whose Helmert column is (-1, 1) instead of (0, 1), without rescaling (observed from the outputs only). See experiments/rest133-log.md (section 6.8); demo/examples.json (aov-helpers-free1way-133).",
+      "analysis": "The groups and the responses are the same in both calls; only the coding of the group factor differs, which should not change a test statistic.",
       "suggestion": "Build the permutation statistic from group indicators, independently of options(contrasts).",
       "severity": "medium",
       "evidence": [
@@ -4131,7 +4131,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "Observed only from outputs (experiments/hold1444/probe1.out, probe2.out). The pattern is consistent with the left-end rule reading the third smoothed value before it is set when n = 3; this is a hypothesis.",
+      "analysis": "Observed only from outputs. The pattern is consistent with the left-end rule reading the third smoothed value before it is set when n = 3; this is a hypothesis.",
       "expected": "For n = 3, the end-point rule with y[3] the smoothed third value (as for kind \"3R\" and n >= 4): smooth(c(5, 1, 1), \"3\") = 1 1 1.",
       "reproduction": {
         "code": "print(smooth(c(5, 1, 1), kind = \"3\"))\nprint(smooth(c(105, 101, 101), kind = \"3\"))\nprint(smooth(c(1, 2, 3), kind = \"3\"))\nprint(smooth(c(5, 1, 1), kind = \"3R\"))\nprint(smooth(c(5, 1, 1, 1), kind = \"3\"))\n",
@@ -4175,13 +4175,13 @@
     ],
     "notes": "Drafted by Claude on 2026-12-14 (session 80); found from R's plotted numbers (recordPlot, 1.32.0: experiments/ts132-log.md 5, 21 lengths). Checked first by the outside reader (experiments/review1444-cpgram-chatgpt-answer.md): no earlier report, no NEWS entry (read by Claude 2026-12-14), the rule as we described; the intent (Venables & Ripley 2002, ch. 14) unchecked, so the text asks whether it is intended. The outside reader suggested component Models; Analyses as R048. The user sends it.",
     "bugReport": {
-      "title": "cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows",
+      "title": "Is the rule for the frequencies cpgram plots, and the band's m, intended when the number of points is even?",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
       "body": "cpgram(ts) draws the cumulative periodogram at the frequencies 0, 1/n, ..., (n %/% 2)/n and drops the last one when the number of these points (n %/% 2 + 1) is even; the Kolmogorov-Smirnov band then uses m = (points kept) - 1. (cpgram returns nothing; the numbers were read from the recorded plot, pdf(NULL) with dev.control(\"enable\") and recordPlot(), for 21 lengths in R 4.6.2.)\n\nSo the rule depends on the parity of the number of points, not of n:\n\n    n = 7: points 0, 1/7, 2/7 (the Fourier frequency 3/7 is dropped)\n    n = 8: points up to 4/8 (the Nyquist frequency is kept)\n    n = 48 (lh): 25 points, m = 24, band +- 0.269\n\nThe cumulative periodogram test (Bartlett; the Kolmogorov-Smirnov band) is usually defined on the Fourier frequencies 0 < j/n < 1/2, leaving out the Nyquist frequency of an even n; that rule agrees with cpgram's only for n = 1, 2 (mod 4). For lh it would give 24 points, m = 23 and a band of +- 0.275. Is the present rule intended?",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "Observed only from the plotted numbers (experiments/ts132-log.md 5). The parity test looks as if it was meant for n.",
+      "analysis": "Observed only from the plotted numbers.",
       "expected": "Leave out the Nyquist ordinate when n is even and keep every Fourier frequency when n is odd (or document the present rule).",
       "reproduction": {
         "code": "nums <- function(e) if (is.numeric(e)) list(e) else if (is.list(e) || is.pairlist(e)) do.call(c, lapply(as.list(e), nums)) else list()\nplotted_x <- function(n) { set.seed(1); pdf(NULL); dev.control(\"enable\"); cpgram(rnorm(n)); dl <- recordPlot()[[1]]; dev.off(); Filter(function(v) length(v) > 2 && v[1] == 0 && all(diff(v) > 0), do.call(c, lapply(dl, nums)))[[1]] }\nsapply(c(7, 8, 9, 10, 48), function(n) length(plotted_x(n)))\nsapply(c(7, 8, 9, 10, 48), function(n) max(plotted_x(n)))\n",
@@ -4193,7 +4193,8 @@
         "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {},
-      "evidence": []
+      "evidence": [],
+      "suggestion": ""
     }
   },
   {

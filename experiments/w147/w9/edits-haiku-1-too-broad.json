@@ -1,0 +1,222 @@
+[
+ {
+  "id": "R046",
+  "title": null,
+  "body": null,
+  "analysis": "A -Inf produced by log() of an exact 0 may be treated as a failure of the exact computation, which would switch the whole vector to the Monte Carlo approximation. This is a hypothesis and has not been confirmed.",
+  "suggestion": null,
+  "expected": "`psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7), log.p = TRUE)` should return the same values as `log(psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7)))`, that is `[1]       -Inf -3.2088255 -0.3979179`. The last two values should also match `psmirnov(c(0.25, 0.5), sizes = c(5, 7), log.p = TRUE)`, which returns `[1] -3.2088255 -0.3979179`.",
+  "changes": [
+   "analysisの内部ファイル参照（experiments/core129-log.md、section 10）を削除",
+   "analysisの機構説明を「It seems that」の断定から、未確認の仮説であることを示す文に書き換え",
+   "expectedの「the second line」「the fourth line」を、対象のコードと出力値の明示的な記述に置き換え"
+  ],
+  "cost": 0.0011187
+ },
+ {
+  "id": "R050",
+  "title": null,
+  "body": "`nlm(function(p) NaN, c(1, 2))` returns estimate c(1, 2), minimum 1.797693e+308 and `a$code` 1. `nlminb(c(1, 2), function(p) NaN)` returns convergence 0 with message \"X-convergence (3)\" and objective Inf (with warnings). Both report a successful result although the objective is NaN at the starting point. optim stops with \"function cannot be evaluated at initial parameters\".",
+  "analysis": "At the starting point the objective is NaN. nlm replaces it with the largest finite double and warns \"NA/NaN replaced by maximum positive value\". nlminb warns \"NA/NaN function evaluation\" and returns objective Inf. optim reports an error for the same starting point.",
+  "suggestion": "Consider stopping with an error at a non-finite starting point, as optim does.",
+  "expected": "An error, as optim gives, is one option. Other handling that does not report success is also possible.",
+  "changes": [
+   "experiments/optim131-log.md への参照を analysis から削除した",
+   "「the iteration then finds no direction」を削除し、初期点での目的関数値が NaN であるという観測に留めた",
+   "nlm の code 1 の message 引用を削除し、a$code のみの記述にした",
+   "「Both report success on a function that was never evaluated to a number」を、初期点の目的関数値が NaN である事実に基づく表現に書き換えた",
+   "suggestion と expected を必須仕様と断定せず、optim と同様のエラーを一つの選択肢として示す表現に弱めた",
+   "R-devel の版番号はいずれの欄にも書かれていないため変更なし"
+  ],
+  "cost": 0.0009442
+ },
+ {
+  "id": "R052",
+  "title": "constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration",
+  "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par and outer.iterations (3) in both results. The same output appears on R 4.6.2 and on R Under development (unstable) (2026-12-13 r91079).",
+  "analysis": "The status is set from the loop count rather than from the test.",
+  "suggestion": "Report convergence 0 when the test holds at the last iteration.",
+  "expected": "convergence 0 for outer.iterations = 3, as for outer.iterations = 4, since both return the same par.",
+  "changes": [
+   "本文から ci の長さに関する一文を削除し、報告を convergence の不一致に絞った",
+   "本文の「value, counts」の記述を削除（転写に出力がないため）",
+   "本文に R-devel の版を r91079 として追記した",
+   "analysis から「observed from the outputs」と experiments/optim131-log.md への参照を削除した",
+   "suggestion から ci の長さの確認を削除した",
+   "expected を転写で確認できる範囲（同じ par、convergence 0）に書き換えた。反復3で判定が成立したことを示す出力は転写にないため未追加で、取得後に追記が必要",
+   "「最新 NEWS に修正記録なし」は送信文に含めていない"
+  ],
+  "cost": 0.0011437
+ },
+ {
+  "id": "R059",
+  "title": "splineDesign silently treats a negative derivs as 0",
+  "body": "`splineDesign(1:10, 4:7, derivs = -1)` equals `splineDesign(1:10, 4:7)`. derivs = 4 with ord = 4 is an error (\"derivs = 4 >= ord = 4, but should be in {0,..,ord-1}\"), so the lower end of the range is not checked. The error message gives the valid range as {0,..,ord-1}.",
+  "analysis": "From the outputs only.",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysis：社内ログ（experiments/rest133-log.md）への参照を削除し、「From the outputs only.」のみに変更",
+   "body：範囲の根拠として、エラーメッセージが有効範囲を {0,..,ord-1} と示している旨の一文を追加（ヘルプ文の逐語引用は元データにないため含めていない）",
+   "R-devel の版（r91079 と r91108 の食い違い）：本文・解析に版番号の記載がないためフィールドは変更していない。送信前に r91108 で再実行し、結果を確認すること",
+   "ヘルプの逐語引用：提供された資料にヘルプ本文がないため追加していない。送信前にヘルプの該当文を確認して追記が必要"
+  ],
+  "cost": 0.0011736
+ },
+ {
+  "id": "R077",
+  "title": null,
+  "body": "With the default endrule = \"Tukey\", smooth(x, kind = \"3\") on a vector of length 3 does not appear to apply Tukey's end-point rule at the left end. The output below is the same on R 4.6.2 and on R Under development (unstable) (2026-12-13 r91079):\n\n    smooth(c(5, 1, 1), kind = \"3\")        # 3 1 1\n    smooth(c(105, 101, 101), kind = \"3\")  # 105 101 101\n    smooth(c(1, 2, 3), kind = \"3\")        # 2 2 2\n    smooth(c(5, 1, 1), kind = \"3R\")       # 1 1 1\n    smooth(c(5, 1, 1, 1), kind = \"3\")     # 1 1 1 1\n\nWorked by hand from ?smoothEnds: for c(5, 1, 1), the interior value is median(5, 1, 1) = 1, the third value is also 1, and the left end is median(5, 1, 3*1 - 2*1) = median(5, 1, 1) = 1. So the expected result is 1 1 1. For c(105, 101, 101), the interior value is 101, and the left end is median(105, 101, 101) = 101. So the expected result is 101 101 101.\n\nThe left end is 3 for c(5, 1, 1) and 105 for c(105, 101, 101). Adding 100 to every value changes the left end by 102, not by 100. Lengths 4 and more, and kind \"3R\", give the expected values in the cases above.",
+  "analysis": "This is based only on the outputs above. A possible cause is that for n = 3 the left-end computation reads the third smoothed value before it is set. This is a guess and I have not checked the source.",
+  "suggestion": "",
+  "expected": "For c(5, 1, 1) and kind = \"3\", 1 1 1 (Tukey's rule). For c(105, 101, 101), 101 101 101. For c(1, 2, 3), 1 2 3. For kind = \"3R\", 1 1 1 (already as expected). For n = 4, 1 1 1 1 (already as expected).",
+  "changes": [
+   "版表記を transcript に合わせ、R-devel を r91079 に統一した",
+   "本文の「14 個の設計ベクトル」の記述を削除し、確認した入力のみに限定した",
+   "「(not 103 101 101 ...)」の括弧書きを削除し、入力に 100 を加えたときの左端の変化（3 から 105 で 102）に差し替えた",
+   "ヘルプ ?smoothEnds に基づく Tukey 規則の手計算（c(5,1,1) → 1 1 1、c(105,101,101) → 101 101 101）を追加した",
+   "analysis から実験ファイルのパスを削除し、左端の原因を推測として明記した",
+   "expected を手計算と transcript の値に合わせて整理した",
+   "title と suggestion は変更なし"
+  ],
+  "cost": 0.0024297
+ },
+ {
+  "id": "R047",
+  "title": "loess: with span > 1 and one predictor, the neighbourhood is max distance × sqrt(span), not the documented span^(1/p)",
+  "body": "The help page for loess (argument span) says: \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\"\n\nWith one predictor, local linear regression with tricube weights on radius (maximum distance) × f reproduces loess(y ~ x, span = 1.5, degree = 1, surface = \"direct\") to the printed 7 digits when f = sqrt(1.5). With f = 1.5 (span^(1/p) for p = 1) the fitted values differ by up to about 0.049, e.g. 2.427612 vs 2.378444 at x = 1, and 10.992495 vs 10.943405 at x = 14.\n\nChecked with R 4.6.2 and R Under development (r91079).\n\nIs the documentation or the code wrong? Which one is the intended behaviour?",
+  "analysis": "Scanning f for one predictor gave about 1.2245, which is sqrt(1.5).",
+  "suggestion": "Make the code and the help page agree. Please tell us whether span^(1/p) (as documented) or max distance × sqrt(span) is the intended rule.",
+  "expected": "The first line (loess output) matches the second line (f = sqrt(1.5)) and differs from the third line (f = 1.5, which is span^(1/p) for p = 1).",
+  "changes": [
+   "タイトルを、説明変数1個の場合に限定し、「すべての p で sqrt(span)」という未確認の主張を削除",
+   "本文の 4e-15 と p=2,3 の一致・不一致の記述を削除(該当 transcript がないため追加不可)",
+   "本文の差の範囲「3e-3 から 1.5e-2」を削除し、実測値に基づく最大約 0.049 と具体的な 2 組の値に置換",
+   "R-devel の版表記を r91079 に統一し、使用版を本文に追記",
+   "Expected を、第1行が第2行(sqrt(span))と一致し第3行(span^(1/p))と食い違う、という内容に書き換え",
+   "「documentation or code is wrong」は残し、どちらが意図かを作者に尋ねる形に変更",
+   "analysis から experiments/smooth130-log.md への参照を削除",
+   "suggestion で、どちらを正とするかを作者に尋ねる形に変更"
+  ],
+  "cost": 0.0019962
+ },
+ {
+  "id": "R054",
+  "title": "convolve(type = \"filter\") returns numeric(0) when x and y both have length 1",
+  "body": "`convolve(2, 3, type = \"f\")` returns `numeric(0)`. Both arguments have length 1. The same output appears in R 4.6.2 and in R Under development (unstable) (2026-12-13 r91079).",
+  "analysis": "With both arguments of length 1, the filter result is empty. The help page describes the filter result as the middle part of the open result, so for this same-length case one value would be expected.",
+  "suggestion": "For inputs of length 1 and 1, return the single value of the open result instead of an empty vector.",
+  "expected": "A single value, 6, is the expected result. This is based on the help page's description of the filter result as the middle part of the open result.",
+  "changes": [
+   "タイトルから「y の長さが1のとき」を外し、n=m=1 の同じ長さの場合に絞って書き直した",
+   "本文を convolve(2, 3, type = \"f\") の numeric(0) の出力だけに絞り、再現版として R 4.6.2 と R-devel r91079 を記載した",
+   "異なる長さの例(1:4 と 2、1:6 と c(1,1)、1:3 と 1:5)を削除した",
+   "添字の計算過程(1:(m-1)、r[-c(1,0)] など)と experiments への参照を削除した",
+   "analysis を観測された出力とヘルプの記述に基づく説明に書き換えた",
+   "suggestion を添字を使わず、結果を言葉で書く形に変えた",
+   "「open の中央部分」「n-m+1 個」の記述を削除し、ヘルプの記述を根拠として示した",
+   "expected の 2 4 6 8 と error/empty の選択肢を削除し、6 を根拠付きの期待される値として控えめに書いた",
+   "R-devel の版番号は transcript どおり r91079 と記載した",
+   "NEWS に修正記録がない旨は本文に書かず、送信前に NEWS を確認する作業として残した"
+  ],
+  "cost": 0.0014606
+ },
+ {
+  "id": "R055",
+  "title": "StructTS: loglik with missing values differs from the Gaussian log-likelihood over the observed values",
+  "body": "With Nile and three values set to NA, fit <- StructTS(x, \"level\") gives fit$loglik = -642.1179 on R 4.6.2 and on R-devel r91079.\n\nThe Gaussian log-likelihood of the same fitted model, computed over the observed values, gives -625.5285:\n\nx <- Nile\nx[c(20, 21, 50)] <- NA\nfit <- StructTS(x, \"level\")\nk <- KalmanLike(as.vector(x), fit$model0, nit = -1L)\nN <- sum(!is.na(x))\n-0.5 * (N * (2 * k$Lik - log(k$s2)) + N * k$s2) - 0.5 * N * log(2 * pi)\n\nThe two values differ.",
+  "analysis": "Hypothesis only, not confirmed: the reported value may include a factor n/N, where n is the length of the series and N is the number of observed values. No reconstruction is shown that establishes this.",
+  "suggestion": "Compare the normalisation used for loglik and loglik0 with the Gaussian log-likelihood over the observed values before changing the code.",
+  "expected": "fit$loglik agrees with the Gaussian log-likelihood of the fitted model over the observed values, computed from the same variance estimates by summing the prediction errors directly.",
+  "changes": [
+   "タイトルを、原因を断定しない「観測値の対数尤度との相違」の表現に変更",
+   "本文に再現手順（コードと出力）を埋め込み、外部からの参照をなくした",
+   "R-devel の版表記を r91079 に統一",
+   "「分散の推定値は影響を受けない」の主張を削除（transcript で確認できていないため）",
+   "「完全観測では一致する」の主張を削除（transcript に示せる結果がないため）",
+   "「logLik、AIC、尤度比検定が影響を受ける」の主張を削除（確認できていないため）",
+   "原因の n/N 係数を断定から仮説の表現に変更し、再構成の結果は示せないことを明記",
+   "期待値を断定的な数値から、直接計算した予測誤差の和と一致するという記述に変更",
+   "修正案を、変更箇所と検証結果が示せるまでの確認作業の記述に変更",
+   "作者の態度に関する記述がないため、ヘルプの引用は追加していない"
+  ],
+  "cost": 0.0015739
+ },
+ {
+  "id": "R060",
+  "title": "interpSpline fails for x scaled by 1e8; 'period' has no effect",
+  "body": "The natural cubic interpolating spline does not depend on the unit of x, but `interpSpline(c(1, 2, 4, 5, 7, 8, 10) * 1e8, y)` stops with \"system is computationally singular\". `interpSpline(x, y, period = 6)` returns the natural spline (class npolySpline), so period has no visible effect. The help page describes period as the period of a periodic interpolating spline, and periodicSpline is the function that builds one. Is period meant to be used by interpSpline, or is the help text out of date?",
+  "analysis": "The cause has not been confirmed. The error reports a reciprocal condition number of 3.25813e-17 for the scaled x.",
+  "suggestion": "Please confirm whether period is meant to select a periodic spline in interpSpline, or whether the help text should be updated.",
+  "expected": "The same value (1.8747) for the scaled x; a periodic spline for period, or documentation that interpSpline does not use period.",
+  "changes": [
+   "タイトルから 1e-8 と ord に関する記述を削除し、period の問題に絞った",
+   "本文の『(likewise 1e-8)』を削除した",
+   "本文の ord = 3L に関する記述を削除した",
+   "period の記述を、ヘルプの周期補間の説明と実装の不一致として書き直し、意図を確認する形にした",
+   "analysis から実験ログへの参照と『observed only from the outputs』を削除し、原因は未確認と明記した",
+   "suggestion の修正案を削除し、period の意図を確認する内容に置き換えた",
+   "expected から ord の項目を削除した",
+   "R-devel の版表記(r91079)は編集対象フィールドに含まれないため変更なし"
+  ],
+  "cost": 0.0015127
+ },
+ {
+  "id": "R061",
+  "title": null,
+  "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse lies between 5 and 8 (y = 2), between 2 and 3 (y = 4) and between 1 and 2 (y = 7). The output below is from R 4.6.2 and R-devel r91079. This report is separate from PR#14386, which was fixed and concerned a decreasing knot sequence; this report concerns decreasing fitted values.",
+  "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only).",
+  "suggestion": "Possible fix (not verified): sort by the fitted values and mirror (or use y -> -y) for decreasing splines, or stop with an error.",
+  "expected": "predict() at 2 should return a value between 5 and 8, at 4 between 2 and 3, and at 7 between 1 and 2.",
+  "changes": [
+   "本文の y = 2 の区間を「3 と 5 の間」から「5 と 8 の間」に修正した",
+   "「増加の spline では逆関数は正しい」の文を、transcript で確認していないため削除した",
+   "analysis から experiments/rest133-log.md への参照を削除した",
+   "本文に使用した R 版（4.6.2、R-devel r91079）を明記し、PR#14386 とは別問題であることを一文で示した",
+   "expected の「about 2.6」は transcript に無い数値のため削除し、区間の記述のみにした",
+   "suggestion を「Possible fix (not verified)」として修正案であることを明示した",
+   "R-devel r91108 での再実行は未実施のため、本文は r91079 の transcript に基づく。r91108 で再現しなければ送付しない"
+  ],
+  "cost": 0.0023123
+ },
+ {
+  "id": "R078",
+  "title": "cpgram: is the rule that drops the last plotted frequency based on the parity of n %/% 2 + 1 intended?",
+  "body": "cpgram(ts) plots the cumulative periodogram at the frequencies 0, 1/n, ..., (n %/% 2)/n. In the recorded plots I read, the last of these points is dropped when the number of points (n %/% 2 + 1) is even. The Kolmogorov-Smirnov band is drawn with m = (points kept) - 1. cpgram returns nothing, so the x values were read from the recorded plot (pdf(NULL), dev.control(\"enable\"), recordPlot()) in R Under development (unstable) (2026-12-13 r91079). The data are rnorm(n) with set.seed(1).\n\nThe rule depends on the parity of n %/% 2 + 1, not on the parity of n:\n\n    n = 7: points 0, 1/7, 2/7 (the Fourier frequency 3/7 is dropped)\n    n = 8: points up to 4/8 (the Nyquist frequency is kept)\n    n = 48: 25 points, largest x = 0.5\n\nLeaving out the Nyquist frequency only when n is even would give a different set of points. Is the present rule intended?",
+  "analysis": "Observed from the plotted x values only (R Under development (unstable) r91079 and R 4.6.2 give the same counts). The band's m is taken as stated above.",
+  "suggestion": "",
+  "expected": "Current output for n = 7, 8, 9, 10, 48: 3 5 5 5 25 points, largest x 2/7, 0.5, 4/9, 0.4, 0.5. If only the Nyquist frequency of an even n were left out, the counts would be 4 4 5 5 24. This is an assumed comparison and has not been run.",
+  "changes": [
+   "タイトルを「点数の偶奇に基づく末尾の除外は意図的か」を尋ねる形式に変更",
+   "本文から『Why this is wrong』相当の説明とバグ断定を削除し、規則が意図的かを尋ねる質問に変更",
+   "n = 48 の例を lh ではなく rnorm(48) with set.seed(1) の結果として記述に変更",
+   "±0.269 と ±0.275 の帯の値を削除（transcript に無いため）",
+   "R-devel の版を r91079 に統一し、r91108 の記述を削除",
+   "『4 4 5 5 24』が仮定の比較で未再現であることを expected に明記",
+   "analysis から『parity test は n 用だったように見える』という推測を削除し、観察根拠のみ記載",
+   "suggestion を空にして、修正提案ではなく質問として送る形に変更"
+  ],
+  "cost": 0.0017406
+ },
+ {
+  "id": "R062",
+  "title": "free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts)",
+  "body": "With a two-group data set (8 and 7 observations), summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic gives Perm Z = 1.504458 with the default contrasts. After options(contrasts = c(\"contr.helmert\", \"contr.poly\")) in the same session, the same call gives Perm Z = 0.7522288, which is exactly half. The output is the same on R 4.6.2 and on R Under development (unstable) (2026-12-13 r91079).",
+  "analysis": "The two calls were run one after the other in one session, with only the contrasts option changed between them. The cause has not been investigated.",
+  "suggestion": "Proposal, not verified: compute the permutation statistic independently of options(contrasts).",
+  "expected": "Perm Z should be the same under both contrast settings.",
+  "changes": [
+   "タイトルはそのまま残し、観測事実(halved under Helmert contrasts)を維持した",
+   "本文を、transcript にある Perm Z の値(1.504458 と 0.7522288)と版の記述だけに絞った",
+   "内部ファイル参照(experiments/rest133-log.md、demo/examples.json)と『observed from the outputs only』の推測を削除した",
+   "p 値 0.1325 と 0.452 は transcript に無いため削除した",
+   "『estimate と他の 3 検定は変わらない』と『WMW z と一致する』は確認していないため削除した",
+   "coef の出力は Helmert 設定の後に得られたもので比較対象になっていないため、本文と expected から除いた",
+   "原因説明を削除し、原因は未調査と明記した",
+   "修正案は『提案、未検証』として分けて記載した",
+   "R-devel は r91079 のみ transcript にあるため、r91108 での再実行は未実施として残した(報告前に必要)",
+   "同一セッション内での順次実行であることを明記し、『fresh session での再現』は未確認として扱った"
+  ],
+  "cost": 0.0011912
+ }
+]
