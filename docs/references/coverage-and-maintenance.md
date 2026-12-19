@@ -227,3 +227,8 @@ The scalar `rma` estimator sources now distinguish the original Hedges HE estima
 ## Multivariate rmaMv estimator scope correction
 
 The `rmaMv` implementation accepts only `method="ML"` or `method="REML"` for variance-component estimation. Univariate DL, Paule–Mandel, Sidik–Jonkman and generalized-Q tau² estimator references have therefore been removed from its crosswalk. The multivariate API retains Harville (1977) and Searle, Casella & McCulloch (1992) for ML/REML variance components, Cochran (1954) for the QE heterogeneity statistic, Higgins & Thompson (2002) for I², and Hartung–Knapp / Knapp–Hartung for t/F inference. Its evidence paths now point only to the actual multivariate implementation and profile code.
+
+
+## rma versus rmaMv small-sample inference
+
+The univariate `rma` API supports `test="knha"`; Hartung & Knapp (2001) is now scoped to the coefficient adjustment, and Knapp & Hartung (2003) to the single-moderator omnibus test. The multivariate `rmaMv` API exposes only `test="z"|"t"` with residual/containment degrees of freedom and does not implement the Knapp–Hartung variance adjustment; both Knapp–Hartung references have been removed from its crosswalk. Its test semantics are documented by the metafor `rma.mv` manual.
