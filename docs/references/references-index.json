@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 608,
-    "withDOI": 474,
+    "records": 609,
+    "withDOI": 475,
     "withPMID": 106,
     "withISBN": 75,
-    "withJapaneseNotes": 608,
-    "linkedToApi": 515
+    "withJapaneseNotes": 609,
+    "linkedToApi": 517
   },
   "records": [
     {
@@ -1688,9 +1688,17 @@
       ],
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>適応的な冷却スケジュールを含む simulated annealing アルゴリズムの収束定理。src/optim/optim.ts の SANN 法の理論的根拠。</p>",
-      "apiFunctions": [],
-      "apiAreas": [],
-      "sourceFiles": []
+      "apiFunctions": [
+        "optim"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
+        "src/optim/optim.ts"
+      ]
     },
     {
       "id": "bell_mccaffrey2002_report",
@@ -2750,7 +2758,7 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>導関数を用いない最小化・一次元求根アルゴリズムの古典的教科書。src/numerics/integrate.ts の Brent 法による optimize / uniroot の根拠。</p>",
       "apiFunctions": [
-        "integrate",
+        "optim",
         "optimize",
         "uniroot"
       ],
@@ -2758,8 +2766,10 @@
         "numerics"
       ],
       "sourceFiles": [
-        "src/integrate/quadpack.ts",
-        "src/numerics/integrate.ts"
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
+        "src/optim/localmin.ts",
+        "src/optim/optim.ts"
       ]
     },
     {
@@ -3137,13 +3147,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Broyden 型 rank-two quasi-Newton 更新の原著。src/optim/optim.ts の BFGS 変数計量法の理論的背景。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -3341,14 +3352,17 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>境界制約付き大規模最適化の limited-memory BFGS 法の原著。src/optim/lbfgsb.ts の L-BFGS-B の理論的根拠。Fortran 実装論文 Zhu et al. (1997) と併せて参照する。</p>",
       "apiFunctions": [
-        "nlminb"
+        "nlminb",
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
         "src/optim/lbfgsb.ts",
-        "src/optim/nlminb.ts"
+        "src/optim/nlminb.ts",
+        "src/optim/optim.ts"
       ]
     },
     {
@@ -7453,13 +7467,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Fletcher–Reeves 共役勾配更新の原著。src/optim/optim.ts の method=CG, type=Fletcher–Reeves の根拠。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -7491,13 +7506,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>正定値性と収束性を保つ変数計量更新を扱う論文。src/optim/optim.ts の BFGS 更新の理論的背景。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -8356,13 +8372,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>変分原理から導く変数計量 rank-two 更新の原著。src/optim/optim.ts の BFGS 更新の理論的背景。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -16645,13 +16662,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>線形代数と関数最小化のコンパクトな数値アルゴリズムをまとめた教科書。src/optim/optim.ts の Nelder–Mead、BFGS、共役勾配法に対応する Algorithms 19・21・22 の出典。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -16684,13 +16702,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>単体の反射・拡張・収縮による微分不要最適化法 Nelder–Mead simplex の原著。src/optim/optim.ts の method=Nelder-Mead の根拠。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -16988,14 +17007,15 @@
       "noteJa": "<p>非線形最適化、ラインサーチ、準 Newton 法、制約付き最適化の標準的教科書。src/optim の BFGS / L-BFGS-B と収束条件の理論的背景。</p>",
       "apiFunctions": [
         "constrOptim",
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
         "src/optim/constrOptim.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -18108,13 +18128,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>Polak–Ribiere 共役勾配更新の収束性を扱う原著。src/optim/optim.ts の method=CG, type=Polak–Ribiere の根拠。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -20273,13 +20294,14 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>準 Newton 法の近似 Hessian の条件数と安定性を扱う論文。src/optim/optim.ts の BFGS 更新の理論的背景。</p>",
       "apiFunctions": [
-        "optim",
-        "optimHess"
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
         "src/optim/optim.ts"
       ]
     },
@@ -24096,14 +24118,17 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>L-BFGS-B version 2.1 の Fortran サブルーチンと実装上の詳細を示す論文。src/optim/lbfgsb.ts が参照する Netlib 版コードとアルゴリズムの出典。</p>",
       "apiFunctions": [
-        "nlminb"
+        "nlminb",
+        "optim"
       ],
       "apiAreas": [
         "numerics"
       ],
       "sourceFiles": [
+        "src/numerics/integrate.ts",
         "src/optim/lbfgsb.ts",
-        "src/optim/nlminb.ts"
+        "src/optim/nlminb.ts",
+        "src/optim/optim.ts"
       ]
     },
     {
@@ -24351,10 +24376,30 @@
         {
           "label": "se.contrast",
           "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/se.contrast.html"
+        },
+        {
+          "label": "optim / optimHess",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html"
+        },
+        {
+          "label": "nlm",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nlm.html"
+        },
+        {
+          "label": "integrate",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/integrate.html"
+        },
+        {
+          "label": "optimize",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optimize.html"
+        },
+        {
+          "label": "uniroot",
+          "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/uniroot.html"
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p>",
+      "noteJa": "<p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p><p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p><p>同じ公式マニュアルの optim.html は optim / optimHess の各手法と制御引数、nlm.html は Newton 型最小化、integrate.html は QUADPACK と既定の誤差許容値、optimize.html / uniroot.html は Brent の一次元最小化・求根の API 仕様を確認するために用いる。</p>",
       "apiFunctions": [
         "SSasymp",
         "SSasympOff",
@@ -24369,17 +24414,30 @@
         "alias",
         "dummyCoef",
         "getInitial",
+        "integrate",
         "modelTables",
+        "nlm",
+        "optim",
+        "optimHess",
+        "optimize",
         "proj",
         "replications",
-        "seContrast"
+        "seContrast",
+        "uniroot"
       ],
       "apiAreas": [
+        "numerics",
         "regression"
       ],
       "sourceFiles": [
+        "src/integrate/quadpack.ts",
         "src/models/aovTables.ts",
-        "src/models/selfStart.ts"
+        "src/models/selfStart.ts",
+        "src/numerics/integrate.ts",
+        "src/optim/lbfgsb.ts",
+        "src/optim/localmin.ts",
+        "src/optim/nlm.ts",
+        "src/optim/optim.ts"
       ]
     },
     {
@@ -24630,6 +24688,49 @@
         "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts",
         "src/multivariate/kmeans.ts"
+      ]
+    },
+    {
+      "id": "schnabel_koonatz_weiss1985",
+      "citationKey": "schnabel_koonatz_weiss1985",
+      "type": "article",
+      "title": "A Modular System of Algorithms for Unconstrained Minimization",
+      "authors": [
+        "Schnabel RB",
+        "Koonatz JE",
+        "Weiss BE"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "ACM Transactions on Mathematical Software",
+        "volume": 11,
+        "issue": 4,
+        "pages": "419-440"
+      },
+      "identifiers": {
+        "DOI": "10.1145/6187.6192"
+      },
+      "canonicalDOI": "https://doi.org/10.1145/6187.6192",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/6187.6192"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://dl.acm.org/doi/10.1145/6187.6192"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>非制約最小化のモジュール型アルゴリズム群を記述する論文。R の nlm 公式マニュアルが Dennis & Schnabel (1983) と併記する実装・アルゴリズム参照先。src/optim/nlm.ts の Newton 型 line-search 最小化の補助的根拠。</p>",
+      "apiFunctions": [
+        "nlm"
+      ],
+      "apiAreas": [
+        "numerics"
+      ],
+      "sourceFiles": [
+        "src/optim/nlm.ts"
       ]
     }
   ]

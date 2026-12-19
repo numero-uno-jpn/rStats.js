@@ -9765,9 +9765,15 @@ references:
       proj: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/proj.html"
       replications: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/replications.html"
       se.contrast: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/se.contrast.html"
+      optim / optimHess: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optim.html"
+      nlm: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nlm.html"
+      integrate: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/integrate.html"
+      optimize: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/optimize.html"
+      uniroot: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/uniroot.html"
     note_ja: |
       <p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p>
       <p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p>
+      <p>同じ公式マニュアルの optim.html は optim / optimHess の各手法と制御引数、nlm.html は Newton 型最小化、integrate.html は QUADPACK と既定の誤差許容値、optimize.html / uniroot.html は Brent の一次元最小化・求根の API 仕様を確認するために用いる。</p>
 
   chambers_freeny_heiberger1992:
     type: book_chapter
@@ -9854,3 +9860,20 @@ references:
       CiNii: "https://cir.nii.ac.jp/crid/1571980074621944832"
     note_ja: |
       <p>初期中心への割当てと各クラスタの重心再計算を反復する Forgy 型 k-means の原著。src/multivariate/kmeans.ts の algorithm=Forgy、および src/multivariate/classIntervals.ts の style=kmeans で algorithm=Forgy を選んだ場合の根拠。</p>
+
+
+  schnabel_koonatz_weiss1985:
+    type: article
+    authors: [Schnabel RB, Koonatz JE, Weiss BE]
+    year: 1985
+    title: "A Modular System of Algorithms for Unconstrained Minimization"
+    journal: "ACM Transactions on Mathematical Software"
+    volume: 11
+    issue: 4
+    pages: "419-440"
+    doi: "10.1145/6187.6192"
+    links:
+      DOI: "https://doi.org/10.1145/6187.6192"
+      Publisher: "https://dl.acm.org/doi/10.1145/6187.6192"
+    note_ja: |
+      <p>非制約最小化のモジュール型アルゴリズム群を記述する論文。R の nlm 公式マニュアルが Dennis & Schnabel (1983) と併記する実装・アルゴリズム参照先。src/optim/nlm.ts の Newton 型 line-search 最小化の補助的根拠。</p>

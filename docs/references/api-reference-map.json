@@ -16071,12 +16071,12 @@
         {
           "id": "quadpack1983_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "QUADPACK dqags/dqagi adaptive Gauss–Kronrod quadrature"
+          "appliesTo": "dqagse / dqagie adaptive Gauss-Kronrod quadrature and Wynn epsilon extrapolation for finite and infinite intervals."
         },
         {
-          "id": "brent1973_book",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Brent parabolic/golden-section minimization and safeguarded zero finding"
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "integrate API, default subdivisions/tolerances, finite/infinite interval behavior, error codes, and QUADPACK provenance."
         }
       ],
       "evidence": [
@@ -16118,7 +16118,17 @@
         {
           "id": "dennis_schnabel1983_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Newton-type minimization, line search, BFGS Hessian update and finite-difference Hessian"
+          "appliesTo": "Newton-type line-search minimization, BFGS Hessian update, stopping tests, and finite-difference derivative rules."
+        },
+        {
+          "id": "schnabel_koonatz_weiss1985",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Modular algorithm design for unconstrained minimization; cited by the R nlm reference manual alongside Dennis & Schnabel (1983)."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "nlm API, derivative attributes, scaling and stopping controls, return codes, and R-compatible behavior."
         }
       ],
       "evidence": [
@@ -16186,49 +16196,9 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "nash1990_book",
-          "role": "theoretical-background",
-          "appliesTo": "Nelder–Mead, BFGS and conjugate-gradient algorithms as documented in Nash Algorithms 19/21/22"
-        },
-        {
-          "id": "nelder_mead1965",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=Nelder-Mead; simplex reflection/expansion/contraction"
-        },
-        {
-          "id": "broyden1970",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
-        },
-        {
-          "id": "fletcher1970",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
-        },
-        {
-          "id": "goldfarb1970",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
-        },
-        {
-          "id": "shanno1970",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=BFGS; variable-metric rank-two quasi-Newton update"
-        },
-        {
-          "id": "nocedal_wright2006_book",
-          "role": "theoretical-background",
-          "appliesTo": "BFGS and line-search quasi-Newton convergence and implementation theory"
-        },
-        {
-          "id": "fletcher_reeves1964",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=CG, type=Fletcher-Reeves"
-        },
-        {
-          "id": "polak_ribiere1969",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "method=CG, type=Polak-Ribiere"
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "optimHess computes the numerically differentiated Hessian; it does not run the Nelder-Mead, BFGS, CG, or L-BFGS-B optimization iterations."
         }
       ],
       "evidence": [
@@ -16287,10 +16257,37 @@
           "id": "polak_ribiere1969",
           "role": "algorithm-or-method-source",
           "appliesTo": "method=CG, type=Polak-Ribiere"
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "optim の全6手法（Nelder-Mead、BFGS、CG、L-BFGS-B、SANN、Brent）の引数・制御オプション・収束コード。"
+        },
+        {
+          "id": "byrd_lu_nocedal_zhu1995",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=L-BFGS-B; bound-constrained limited-memory BFGS optimization."
+        },
+        {
+          "id": "zhu_byrd_lu_nocedal1997",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=L-BFGS-B; Fortran subroutine implementation and workspace/line-search algorithm."
+        },
+        {
+          "id": "belisle1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=SANN; simulated annealing convergence framework and logarithmic cooling schedule."
+        },
+        {
+          "id": "brent1973_book",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "method=Brent; one-dimensional bounded minimization delegated to optimizeWarned."
         }
       ],
       "evidence": [
-        "src/optim/optim.ts"
+        "src/optim/optim.ts",
+        "src/optim/lbfgsb.ts",
+        "src/numerics/integrate.ts"
       ]
     },
     {
@@ -16304,11 +16301,17 @@
         {
           "id": "brent1973_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Brent parabolic/golden-section minimization and safeguarded zero finding"
+          "appliesTo": "Brent's safeguarded parabolic interpolation and golden-section search for one-dimensional bounded minimization."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "optimize API, interval bounds, maximum flag, tolerance, and return values."
         }
       ],
       "evidence": [
-        "src/numerics/integrate.ts"
+        "src/numerics/integrate.ts",
+        "src/optim/localmin.ts"
       ]
     },
     {
@@ -16424,7 +16427,12 @@
         {
           "id": "brent1973_book",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Brent parabolic/golden-section minimization and safeguarded zero finding"
+          "appliesTo": "Brent's safeguarded zero-finding procedure (zeroin) for a continuous function on a sign-changing interval."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "uniroot API, endpoint sign requirements, extendInt rules, tolerances, iteration limits, and result semantics."
         }
       ],
       "evidence": [

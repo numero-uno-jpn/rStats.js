@@ -164,7 +164,7 @@ The following references were identified from rStats.js source comments, method 
 | Conjugate-gradient optimization | Fletcher & Reeves (1964), `fletcher_reeves1964`; Polak & Ribiere (1969), `polak_ribiere1969` | [src/optim/optim.ts](../../src/optim/optim.ts) |
 | L-BFGS-B bound-constrained optimization | Byrd et al. (1995), `byrd_lu_nocedal_zhu1995`; Zhu et al. (1997), `zhu_byrd_lu_nocedal1997` | [src/optim/lbfgsb.ts](../../src/optim/lbfgsb.ts) |
 | SANN simulated annealing | Bélisle (1992), `belisle1992` | [src/optim/optim.ts](../../src/optim/optim.ts) |
-| Newton-type nonlinear minimization | Dennis & Schnabel (1983), `dennis_schnabel1983_book` | [src/optim/nlm.ts](../../src/optim/nlm.ts) |
+| Newton-type nonlinear minimization | Dennis & Schnabel (1983), `dennis_schnabel1983_book`; Schnabel et al. (1985), `schnabel_koonatz_weiss1985` | [src/optim/nlm.ts](../../src/optim/nlm.ts) |
 | PORT trust-region reference semantics for nlminb | Gay (1983), `gay1983`; actual rStats.js engine is L-BFGS-B, not PORT | [src/optim/nlminb.ts](../../src/optim/nlminb.ts) |
 | Adaptive Gauss–Kronrod integration | QUADPACK (1983), `quadpack1983_book` | [src/integrate/quadpack.ts](../../src/integrate/quadpack.ts) |
 | Brent minimization and root finding | Brent (1973), `brent1973_book` | [src/numerics/integrate.ts](../../src/numerics/integrate.ts), [src/optim/localmin.ts](../../src/optim/localmin.ts) |
