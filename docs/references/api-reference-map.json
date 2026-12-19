@@ -532,6 +532,16 @@
           "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
         },
         {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Central Student-t tail probabilities use the regularized incomplete-beta kernel betaIncBothDD; src/special/incbet.ts records the Cephes implementation lineage."
+        },
+        {
+          "id": "didonato_morris1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Region-specific evaluation of the regularized incomplete-beta ratio used in the central Student-t tail identity I_{ν/(ν+t²)}(ν/2, 1/2)."
+        },
+        {
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
@@ -545,11 +555,17 @@
           "id": "loader2000",
           "role": "algorithm-or-method-source",
           "appliesTo": "Loader's stirlerr/dpoisRaw numerical kernels are used in the noncentral-t integral path (ncp option) to normalize/evaluate the mixing density; this does not describe the central-t CDF algorithm or the noncentral-t quadrature itself."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct SciPy XSF source snapshot for the Cephes incomplete-beta kernel used by the central Student-t tail path; the implementation retains rStats-specific tail handling."
         }
       ],
       "evidence": [
         "src/distributions/nt.ts",
         "src/distributions/t.ts",
+        "src/special/incbet.ts",
         "src/special/loader.ts"
       ]
     },
@@ -567,6 +583,16 @@
           "appliesTo": "Boost.Math noncentral-t implementation consulted for the direct integral representation; rStats uses an independent integral implementation and ports no Boost code."
         },
         {
+          "id": "cephes_doubledoc",
+          "role": "software-lineage",
+          "appliesTo": "Central Student-t quantile inversion repeatedly evaluates the regularized incomplete-beta kernel betaIncBothDD through the central-t CDF."
+        },
+        {
+          "id": "didonato_morris1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Region-specific evaluation of the regularized incomplete-beta ratio used by the central Student-t quantile solver through the CDF identity I_{ν/(ν+t²)}(ν/2, 1/2)."
+        },
+        {
           "id": "johnson_kotz_balakrishnan1994_v1",
           "role": "theoretical-background",
           "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
@@ -575,11 +601,17 @@
           "id": "loader2000",
           "role": "algorithm-or-method-source",
           "appliesTo": "Loader's stirlerr/dpoisRaw numerical kernels are used in the noncentral-t integral path (ncp option) underlying quantile inversion; this does not describe the central-t quantile algorithm or the noncentral-t inversion itself."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Direct SciPy XSF source snapshot for the Cephes incomplete-beta kernel used by the central Student-t quantile path; the inversion and tail handling are rStats-specific."
         }
       ],
       "evidence": [
         "src/distributions/nt.ts",
         "src/distributions/t.ts",
+        "src/special/incbet.ts",
         "src/special/loader.ts"
       ]
     },
