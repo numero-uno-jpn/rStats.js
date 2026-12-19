@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 661,
-    "withDOI": 514,
+    "records": 662,
+    "withDOI": 515,
     "withPMID": 117,
     "withISBN": 82,
-    "withJapaneseNotes": 661,
-    "linkedToApi": 568
+    "withJapaneseNotes": 662,
+    "linkedToApi": 569
   },
   "records": [
     {
@@ -5853,6 +5853,48 @@
       ],
       "sourceFiles": [
         "src/htest/polycor.ts"
+      ]
+    },
+    {
+      "id": "coxme_manual_2_2_22_2024",
+      "citationKey": "coxme_manual_2_2_22_2024",
+      "type": "software",
+      "title": "coxme 2.2-22 Reference Manual: Mixed Effects Cox Models",
+      "authors": [
+        "Therneau TM"
+      ],
+      "year": 2024,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "identifiers": {
+        "DOI": "10.32614/CRAN.package.coxme"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.coxme",
+      "links": [
+        {
+          "label": "Official coxme manual",
+          "url": "https://cran.r-project.org/web/packages/coxme/refman/coxme.html#coxme"
+        },
+        {
+          "label": "CRAN version page",
+          "url": "https://cran.r-project.org/web/packages/coxme/"
+        },
+        {
+          "label": "Version 2.2-22 source archive",
+          "url": "https://cran.r-project.org/src/contrib/coxme_2.2-22.tar.gz"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN 版 coxme 2.2-22 (2024-08-23 公開) の公式マニュアル。coxme の式、Gaussian random effects、vfixed/vinit、sparse、ties、control 等のAPI引数と既定値を確認するためのソフトウェア資料。Gaussian frailty と penalized partial likelihood/Laplace の方法論的根拠は Ripatti & Palmgren (2000) および Therneau, Grambsch & Pankratz (2003) と区別する。</p>",
+      "apiFunctions": [
+        "coxme"
+      ],
+      "apiAreas": [
+        "models"
+      ],
+      "sourceFiles": [
+        "src/models/coxme.ts"
       ]
     },
     {
