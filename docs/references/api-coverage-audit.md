@@ -272,3 +272,8 @@ The `coxme` crosswalk now includes the official CRAN 2.2-22 manual for `vfixed`,
 ### lme4 upstream manual and low-level controls
 
 The official CRAN lme4 2.0-6 manual is now linked to `lmer`, `glmer`, `confintLmer`, `confintGlmer`, `bootMerLmer` and `bootMerGlmer` for formulas, REML/nAGQ, random-effect structures, control arguments and interval/bootstrap API semantics. The manual is explicitly treated as upstream documentation rather than evidence of full rStats.js parity. The mixed-model row remains Partial only for low-level optimizer/control and boundary/singularity diagnostics that have not yet been audited option by option.
+
+
+### Mixed-model optimizer and boundary behavior
+
+Moré & Sorensen (1983) is now linked to `lmer` and `glmer` for the trust-region Newton subproblem. The code uses a new rStats.js minimizer with boundary handling/restarts, not a port of lme4's optimizer. Upstream lme4 control semantics are documented but not claimed as implemented: `lmer` rejects `control`, `start`, `verbose` and `devFunOnly`; `glmer` rejects `control`, `verbose` and `devFunOnly`. Both expose a singular-fit flag based on a 1e-4 diagonal-factor threshold; lme4 optimizer/convergence warnings are not reproduced.
