@@ -239,3 +239,4 @@
   説明のない 10 欄 (EmmGrid の model・cov・covExp・sd、classIntervals の結果の style・intervalClosure・dataPrecision・warnings、naiveBayes の
   tables・warnings) は同じファイルの説明から Claude が書いた。spec:scaffold (spec 12 ファイルだけ変わる) → (pending) 0、spec:validate 通過、tsc 0、
   増えた訳 6 件を haiku で ($0.0010)。注: translate-api-ja の --budget はこの job の台帳の合計 ($0.082) に効く。
+- 4a379038d の後の全体の試験 (Node 24): 1160 ファイル・13602 件通過、失敗 0 (飛ばし 36)。(1 回目は出力を tail に通して件数が残らなかったので流し直した。)
