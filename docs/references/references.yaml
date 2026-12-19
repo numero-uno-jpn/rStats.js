@@ -4308,6 +4308,18 @@ references:
     note_ja: |
       <p>比例オッズモデルを含む順序カテゴリ回帰モデルの原著。src/models/polr.ts、clm.ts、clmm.ts の累積リンクモデルの理論的根拠。</p>
 
+  christensen2019_ordinal:
+    type: webpage
+    authors: [Christensen RHB]
+    year: 2019
+    title: "Cumulative Link Models for Ordinal Regression with the R Package ordinal"
+    publisher: "CRAN"
+    links:
+      CRAN vignette: "https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf"
+      Archived ordinal 2019.12-10: "https://cran.r-project.org/src/contrib/Archive/ordinal/ordinal_2019.12-10.tar.gz"
+    note_ja: |
+      <p>ordinal 2019.12-10 の clm_article vignette。閾値構造 (flexible / symmetric / symmetric2 / equidistant)、nominal effects、scale effects、リンク関数、プロファイル尤度、Type I–III 検定、予測など clm パッケージ固有のモデル仕様・API を説明する。src/models/clm.ts が参照するソフトウェア由来の資料であり、累積リンクモデルの理論原著 McCullagh (1980) とは区別する。</p>
+
   ferrari_cribari_neto2004:
     type: article
     authors: [Ferrari SLP, Cribari-Neto F]
