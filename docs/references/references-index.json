@@ -16798,10 +16798,13 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の dbinomExponent / dpoisRaw を通じ、src/distributions/beta.ts の Beta 密度（二項確率との関係）と src/distributions/gamma.ts の Gamma 密度（Poisson 確率との関係）に利用される。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>",
+      "noteJa": "<p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の stirlerr / bd0 / dpoisRaw の数値カーネルの出典。これらは src/distributions/beta.ts の Beta 密度、src/distributions/gamma.ts の Gamma 密度に加え、src/distributions/t.ts の中心 t 密度と src/distributions/nt.ts の非心 t 混合積分の正規化・密度評価にも使われる。t 分布自体の理論や非心 t の積分・求積アルゴリズムを Loader が提案したという意味ではない。2000 年の原稿と公開 PDF の再掲年 (2002) を混同しない。</p>",
       "apiFunctions": [
         "dbeta",
-        "dgamma"
+        "dgamma",
+        "dt",
+        "pt",
+        "qt"
       ],
       "apiAreas": [
         "distributions"
@@ -16809,6 +16812,8 @@
       "sourceFiles": [
         "src/distributions/beta.ts",
         "src/distributions/gamma.ts",
+        "src/distributions/nt.ts",
+        "src/distributions/t.ts",
         "src/special/beta.ts",
         "src/special/gamma.ts",
         "src/special/loader.ts"
