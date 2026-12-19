@@ -8755,7 +8755,7 @@
         {
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
-          "appliesTo": "meta 9.0-0 official API semantics; for metabin, documents Q.Cochrane and its use only with method=MH and method.tau=DL, as well as other upstream arguments. Not a primary method source or a claim that every upstream option is implemented."
+          "appliesTo": "meta 9.0-0 official API semantics for methodIncr=only0/all/if0all, allstudies, MHexact and QCochrane. MHexact disables the increment in the MH pooled estimate; it is not an exact conditional test. QCochrane is only considered with method=MH and method.tau=DL. Manual only, not a primary method source or a claim that every upstream option is implemented."
         },
         {
           "id": "woolf1955",
@@ -9209,7 +9209,7 @@
         {
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
-          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+          "appliesTo": "meta 9.0-0 official API semantics for metainc effect measures, pooling methods and continuity correction. The implementation applies incr to study-level inverse-variance effects when either arm has zero events; the MH pooled estimator itself uses raw event counts without continuity correction. Manual only, not a primary method source."
         },
         {
           "id": "viechtbauer2005_tau_estimators",
