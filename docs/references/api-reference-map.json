@@ -1064,19 +1064,9 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "johnson_kotz_balakrishnan1994_v1",
-          "role": "theoretical-background",
-          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
-        },
-        {
           "id": "cephes_doubledoc",
           "role": "software-lineage",
           "appliesTo": "Cephes incomplete-beta kernel lineage used by betaInc/betaIncBoth."
-        },
-        {
-          "id": "scipy_xsf_c6a3afe",
-          "role": "software-lineage",
-          "appliesTo": "Exact XSF source snapshot for the incbet kernel used by pbeta."
         },
         {
           "id": "didonato_morris1992",
@@ -1084,9 +1074,14 @@
           "appliesTo": "Region-specific evaluation of the regularized incomplete beta ratio and its complement."
         },
         {
-          "id": "temme1987",
+          "id": "johnson_kotz_balakrishnan1994_v1",
+          "role": "theoretical-background",
+          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "loader2000",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Large-parameter uniform asymptotic expansion used by the Temme incomplete-beta branch."
+          "appliesTo": "Loader's dbinomRaw/dbinomExponent kernel is used only to evaluate the incomplete-beta prefactor in the CDF; this is numerical-kernel provenance, not the source of the incomplete-beta ratio algorithm."
         },
         {
           "id": "nist_dlmf2010",
@@ -1097,13 +1092,24 @@
           "id": "r_stats_manual_2026",
           "role": "manual",
           "appliesTo": "R stats official API semantics for pbeta."
+        },
+        {
+          "id": "scipy_xsf_c6a3afe",
+          "role": "software-lineage",
+          "appliesTo": "Exact XSF source snapshot for the incbet kernel used by pbeta."
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Large-parameter uniform asymptotic expansion used by the Temme incomplete-beta branch."
         }
       ],
       "evidence": [
         "src/distributions/beta.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
-        "src/special/incbetTemme.ts"
+        "src/special/incbetTemme.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -1115,39 +1121,9 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "johnson_kotz_balakrishnan1994_v1",
-          "role": "theoretical-background",
-          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
-        },
-        {
-          "id": "r_stats_manual_2026",
-          "role": "manual",
-          "appliesTo": "R stats official API semantics for qbeta."
-        },
-        {
           "id": "abramowitz_stegun1964_book",
           "role": "algorithm-or-method-source",
           "appliesTo": "A&S 26.5.22 starting approximation for beta quantiles when both shape parameters exceed one."
-        },
-        {
-          "id": "wichura1988",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
-        },
-        {
-          "id": "didonato_morris1992",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Incomplete-beta ratio evaluation used inside the beta-quantile solver."
-        },
-        {
-          "id": "temme1987",
-          "role": "algorithm-or-method-source",
-          "appliesTo": "Large-parameter uniform asymptotic expansion used by the incomplete-beta CDF during quantile inversion."
-        },
-        {
-          "id": "nist_dlmf2010",
-          "role": "theoretical-background",
-          "appliesTo": "Incomplete-beta tail approximations and identities used for endpoint and initial-value handling."
         },
         {
           "id": "cephes_doubledoc",
@@ -1155,9 +1131,44 @@
           "appliesTo": "Cephes incomplete-beta kernel lineage used by betaInc in the quantile solver."
         },
         {
+          "id": "didonato_morris1992",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Incomplete-beta ratio evaluation used inside the beta-quantile solver."
+        },
+        {
+          "id": "johnson_kotz_balakrishnan1994_v1",
+          "role": "theoretical-background",
+          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's dbinomRaw/dbinomExponent kernel is used only to evaluate the incomplete-beta prefactor during CDF evaluations inside quantile inversion; this is not the quantile solver or incomplete-beta algorithm source."
+        },
+        {
+          "id": "nist_dlmf2010",
+          "role": "theoretical-background",
+          "appliesTo": "Incomplete-beta tail approximations and identities used for endpoint and initial-value handling."
+        },
+        {
+          "id": "r_stats_manual_2026",
+          "role": "manual",
+          "appliesTo": "R stats official API semantics for qbeta."
+        },
+        {
           "id": "scipy_xsf_c6a3afe",
           "role": "software-lineage",
           "appliesTo": "Direct XSF source snapshot for the incomplete-beta kernel used by qbeta."
+        },
+        {
+          "id": "temme1987",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Large-parameter uniform asymptotic expansion used by the incomplete-beta CDF during quantile inversion."
+        },
+        {
+          "id": "wichura1988",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Uniform-to-normal inverse-CDF subroutine (PPND16) used by this variate generator."
         }
       ],
       "evidence": [
@@ -1606,11 +1617,6 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "johnson_kotz_balakrishnan1995_v2",
-          "role": "theoretical-background",
-          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
-        },
-        {
           "id": "benton_krishnamoorthy2003",
           "role": "theoretical-background",
           "appliesTo": "Discrete-mixture representation for noncentral beta/F distributions. The paper's detailed algorithm examples focus on noncentral chi-square and t; rStats's noncentral beta/F recurrence is an independent implementation, not an exact reproduction."
@@ -1619,10 +1625,21 @@
           "id": "boost_math_noncentral2026",
           "role": "software-lineage",
           "appliesTo": "Boost.Math noncentral chi-square Poisson-mixture implementation consulted for the shared mixture summation kernel; TypeScript implementation is independent."
+        },
+        {
+          "id": "johnson_kotz_balakrishnan1995_v2",
+          "role": "theoretical-background",
+          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's stable binomial-probability kernel is used by the central F density's binomial-probability identity; this is numerical-kernel provenance, not the theoretical source for the F distribution."
         }
       ],
       "evidence": [
-        "src/distributions/f.ts"
+        "src/distributions/f.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -1634,11 +1651,6 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "johnson_kotz_balakrishnan1995_v2",
-          "role": "theoretical-background",
-          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
-        },
-        {
           "id": "benton_krishnamoorthy2003",
           "role": "theoretical-background",
           "appliesTo": "Discrete-mixture representation for noncentral beta/F distributions. The paper's detailed algorithm examples focus on noncentral chi-square and t; rStats's noncentral beta/F recurrence is an independent implementation, not an exact reproduction."
@@ -1647,10 +1659,21 @@
           "id": "boost_math_noncentral2026",
           "role": "software-lineage",
           "appliesTo": "Boost.Math noncentral chi-square Poisson-mixture implementation consulted for the shared mixture summation kernel; TypeScript implementation is independent."
+        },
+        {
+          "id": "johnson_kotz_balakrishnan1995_v2",
+          "role": "theoretical-background",
+          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's dbinomRaw/dbinomExponent kernel is used only for the incomplete-beta prefactor in the central F tail path; this is not the F-distribution theory or the full CDF algorithm."
         }
       ],
       "evidence": [
-        "src/distributions/f.ts"
+        "src/distributions/f.ts",
+        "src/special/loader.ts"
       ]
     },
     {
@@ -1662,11 +1685,6 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "johnson_kotz_balakrishnan1995_v2",
-          "role": "theoretical-background",
-          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
-        },
-        {
           "id": "benton_krishnamoorthy2003",
           "role": "theoretical-background",
           "appliesTo": "Discrete-mixture representation for noncentral beta/F distributions. The paper's detailed algorithm examples focus on noncentral chi-square and t; rStats's noncentral beta/F recurrence is an independent implementation, not an exact reproduction."
@@ -1675,10 +1693,21 @@
           "id": "boost_math_noncentral2026",
           "role": "software-lineage",
           "appliesTo": "Boost.Math noncentral chi-square Poisson-mixture implementation consulted for the shared mixture summation kernel; TypeScript implementation is independent."
+        },
+        {
+          "id": "johnson_kotz_balakrishnan1995_v2",
+          "role": "theoretical-background",
+          "appliesTo": "continuous distribution definition, density, CDF, quantile and parameterization"
+        },
+        {
+          "id": "loader2000",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Loader's dbinomRaw/dbinomExponent kernel is used only for incomplete-beta prefactors in CDF evaluations during central F quantile inversion; this is not the quantile solver or F-distribution theory."
         }
       ],
       "evidence": [
-        "src/distributions/f.ts"
+        "src/distributions/f.ts",
+        "src/special/loader.ts"
       ]
     },
     {
