@@ -3153,7 +3153,7 @@ references:
     links:
       PDF: "https://www.r-project.org/doc/reports/CLoader-dbinom-2002.pdf"
     note_ja: |
-      <p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の dbinomExponent / dpoisRaw を通じ、src/distributions/beta.ts の Beta 密度（二項確率との関係）と src/distributions/gamma.ts の Gamma 密度（Poisson 確率との関係）に利用される。2000 年の原稿であり、公開 PDF のファイル名・再掲年 (2002) と原稿年を混同しない。</p>
+      <p>二項確率質量関数を saddle-point expansion で高精度に計算する方法。src/special/loader.ts の stirlerr / bd0 / dbinomRaw / dpoisRaw の数値カーネルの出典。これらは src/distributions/beta.ts と f.ts の密度・不完全ベータ前置因子、src/distributions/gamma.ts の Gamma 密度、src/distributions/t.ts の中心 t 密度、src/distributions/nt.ts の非心 t 混合積分の正規化・密度評価に使われる。各リンクは当該カーネルの使用範囲に限定し、分布自体の理論や CDF・分位点の全アルゴリズムを Loader に帰属させない。2000 年の原稿と公開 PDF の再掲年 (2002) を混同しない。</p>
 
   holm1979:
     type: article
