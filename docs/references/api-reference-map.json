@@ -9255,6 +9255,11 @@
           "id": "hedges1983_random_effects",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
+        },
+        {
+          "id": "oehlert1992_delta",
+          "role": "theoretical-background",
+          "appliesTo": "method=Inverse, sm=IRR; first-order delta-method background for the log incidence-rate ratio and its 1/e1 + 1/e2 sampling variance. The MH estimator is sourced separately."
         }
       ],
       "evidence": [
@@ -9482,12 +9487,12 @@
         {
           "id": "schwarzer_ruecker2022",
           "role": "theoretical-background",
-          "appliesTo": "sm=PLOGIT, PLN and PRAW; single-proportion inverse-variance meta-analysis, transformations, back-transformations and continuity-correction context. PFT/PAS original sources are cited separately."
+          "appliesTo": "sm=PLOGIT, PLN and PRAW; single-proportion inverse-variance methods and edge-count handling. PLOGIT adds incr to event and non-event cells when x=0 or x=n; PRAW leaves the point estimate raw and adjusts only the variance inputs; PLN corrects zero events and uses its separate full-event variance convention. PFT/PAS are separately sourced and do not use incr."
         },
         {
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
-          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+          "appliesTo": "meta 9.0-0 official manual for metaprop arguments, defaults, effect measures and documented continuity-correction behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
         },
         {
           "id": "viechtbauer2005_tau_estimators",
@@ -9558,17 +9563,17 @@
         {
           "id": "anscombe1948",
           "role": "algorithm-or-method-source",
-          "appliesTo": "sm=IRS; square-root variance-stabilizing transform family for Poisson rates. rStats uses sqrt(event/time) without Anscombe's +3/8 correction; the paper is background, not an exact formula match."
+          "appliesTo": "sm=IRS; square-root variance-stabilizing transform family for Poisson rates. rStats uses sqrt(event/time) without Anscombe's +3/8 correction; no incr is applied in this branch."
         },
         {
           "id": "freeman_tukey1950",
           "role": "algorithm-or-method-source",
-          "appliesTo": "sm=IRFT; Freeman–Tukey square-root transformation for Poisson rate data."
+          "appliesTo": "sm=IRFT; Freeman–Tukey square-root transformation for Poisson rate data; no incr is applied in this branch."
         },
         {
           "id": "meta_manual_9_0_0_2026",
           "role": "manual",
-          "appliesTo": "meta 9.0-0 official manual for the corresponding upstream function's arguments, defaults, effect measures and documented behavior; API-semantics reference only, not a primary method source or a claim that every upstream option is implemented."
+          "appliesTo": "meta 9.0-0 official manual for metarate arguments and rate transformations. In rStats, incr is used only for zero events in IRLN and IR; IRS and IRFT do not use incr. API-semantics reference only, not a primary method source."
         },
         {
           "id": "viechtbauer2005_tau_estimators",
@@ -9614,6 +9619,11 @@
           "id": "hedges1983_random_effects",
           "role": "algorithm-or-method-source",
           "appliesTo": "methodTau=HE; original unbiased Hedges estimator of the between-study variance component τ²."
+        },
+        {
+          "id": "oehlert1992_delta",
+          "role": "theoretical-background",
+          "appliesTo": "sm=IRLN; first-order delta-method background for the log Poisson rate and its 1/e sampling variance. The zero-event continuity correction itself is documented separately and is not derived from Oehlert."
         }
       ],
       "evidence": [
