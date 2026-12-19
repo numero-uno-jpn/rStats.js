@@ -4212,9 +4212,11 @@
         "pgamma",
         "pnorm",
         "psigamma",
+        "pt",
         "qbeta",
         "qgamma",
         "qnorm",
+        "qt",
         "trigamma"
       ],
       "apiAreas": [
@@ -4225,6 +4227,7 @@
         "src/distributions/beta.ts",
         "src/distributions/gamma.ts",
         "src/distributions/normal.ts",
+        "src/distributions/t.ts",
         "src/internal/invert.ts",
         "src/special/beta.ts",
         "src/special/erf.ts",
@@ -6583,13 +6586,16 @@
       "noteJa": "<p>正規化不完全ベータ比とその補数を有効桁数を保って計算する Algorithm 708 の原著。src/special/incbet.ts と incbetLargeA.ts の領域別計算法の根拠。</p>",
       "apiFunctions": [
         "pbeta",
-        "qbeta"
+        "pt",
+        "qbeta",
+        "qt"
       ],
       "apiAreas": [
         "distributions"
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/t.ts",
         "src/internal/invert.ts",
         "src/special/incbet.ts",
         "src/special/incbetLargeA.ts",
@@ -22644,9 +22650,11 @@
         "pgamma",
         "pnorm",
         "psigamma",
+        "pt",
         "qbeta",
         "qgamma",
         "qnorm",
+        "qt",
         "trigamma"
       ],
       "apiAreas": [
@@ -22657,6 +22665,7 @@
         "src/distributions/beta.ts",
         "src/distributions/gamma.ts",
         "src/distributions/normal.ts",
+        "src/distributions/t.ts",
         "src/internal/invert.ts",
         "src/special/beta.ts",
         "src/special/erf.ts",
