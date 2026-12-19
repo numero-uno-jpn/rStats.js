@@ -237,3 +237,8 @@ The univariate `rma` API supports `test="knha"`; Hartung & Knapp (2001) is now s
 ## Meta-analysis coverage status refresh
 
 The shared `methodTau` estimator matrix and the QP/J/BJ `methodTauCi` interval sources are now closed at the method-source level. The `rma` method set (including HSk, PMM, GENQ and GENQM) and the distinct ML/REML-only `rmaMv` path are documented separately. Remaining work is limited to zero-event/continuity-correction variants, the full measure × pooling × correction combinations in `metabin`/`metainc`, GLMM model/measure combinations, network multi-arm/additive-component methods, and CR2/Satterthwaite/HTZ inference.
+
+
+## Proportion and rate correction branch audit
+
+The `metaprop` transformation crosswalk now distinguishes the edge-count behavior: PLOGIT adjusts both cells at 0/n boundaries, PRAW leaves the point estimate raw while adjusting only the variance inputs, PLN has its own zero-event and full-event variance rules, and PFT/PAS do not use `incr`. For `metarate`, `incr` applies only to zero events in IRLN/IR; IRS and IRFT do not use it. Oehlert (1992) is linked to the inverse-variance log-IRR branch in `metainc` and the log-rate delta-method branch in `metarate` as general theoretical background, not as the source of the continuity correction.
