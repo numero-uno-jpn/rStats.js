@@ -10453,3 +10453,17 @@ references:
       Publisher: "https://link.springer.com/article/10.1186/s12874-015-0031-0"
     note_ja: |
       <p>ゼロイベントを含む発生率比メタ解析について、連続性補正を用いる逆分散法と、固定・変量効果を持つ Poisson 回帰をシミュレーション比較した論文。ゼロが増えると逆分散法のバイアスと被覆率が悪化し、変量効果 Poisson 回帰が頑健だったと報告する。src/meta/metaother.ts の metainc のゼロイベント補正と逆分散推定の限界を説明する比較根拠であり、実装にない Poisson 回帰法を提供する出典ではない。MH 統合式そのものの出典とは区別する。</p>
+
+
+  metafor_manual_5_2_1_2026:
+    type: software
+    authors: [Viechtbauer W]
+    year: 2026
+    title: "metafor 5.2-1 Reference Manual: rma.glmm"
+    publisher: "CRAN"
+    links:
+      Official rma.glmm manual: "https://cran.r-project.org/web/packages/metafor/refman/metafor.html#rma.glmm"
+      CRAN version page: "https://cran.r-project.org/web/packages/metafor/"
+      Version 5.2-1 source archive: "https://cran.r-project.org/src/contrib/Archive/metafor/metafor_5.2-1.tar.gz"
+    note_ja: |
+      <p>CRAN 版 metafor 5.2-1 (2026-09-15 公開) の rma.glmm 公式仕様資料。OR・IRR・PLO・IRLN のデータ尺度、UM.FS / UM.RS / CM.EL / CM.AL のモデル区分、ML / EE、coding、cor、nAGQ、反復計算アルゴリズムの説明を確認する。RR・RD・PLN・PR は metafor 側でも experimental measures とされるため、これらの実装を確立した原著としては扱わない。方法論の原著は Stijnen et al. (2010) や対象モデル別の論文と区別する。</p>
