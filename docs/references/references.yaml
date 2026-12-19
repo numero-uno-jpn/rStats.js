@@ -10618,3 +10618,22 @@ references:
       Publisher: "https://www.sagepub.com/shop/buy-a-book/methods-of-meta-analysis-3-240589"
     note_ja: |
       <p>メタ解析における誤差・バイアスの補正と統合方法を扱う第3版教科書。meta 公式マニュアルが methodTau="HS" の Hunter–Schmidt estimator の参照として指定する。特にこの実装の methodTau 選択肢に関する出典として用い、他の τ² 推定量とは区別する。</p>
+
+
+  viechtbauer2007_tau_ci:
+    type: article
+    authors: [Viechtbauer W]
+    year: 2007
+    title: "Confidence intervals for the amount of heterogeneity in meta-analysis"
+    journal: "Statistics in Medicine"
+    volume: 26
+    issue: 1
+    pages: "37-52"
+    doi: "10.1002/sim.2514"
+    pmid: 16463355
+    links:
+      DOI: "https://doi.org/10.1002/sim.2514"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/16463355/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/sim.2514"
+    note_ja: |
+      <p>ランダム効果メタ解析の研究間分散 τ² に対する Q-profile 信頼区間を提案し、有限標本での被覆率を評価した論文。metagen の methodTauCi="QP" が confintRma(..., type="QP") を呼ぶ経路の直接的な方法論出典。Jackson (2013) の一般化 Q 区間や Biggerstaff–Jackson (2008) の BJ 法とは区別する。</p>
