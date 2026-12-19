@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 650,
-    "withDOI": 504,
-    "withPMID": 115,
+    "records": 651,
+    "withDOI": 505,
+    "withPMID": 116,
     "withISBN": 79,
-    "withJapaneseNotes": 650,
-    "linkedToApi": 557
+    "withJapaneseNotes": 651,
+    "linkedToApi": 558
   },
   "records": [
     {
@@ -18296,6 +18296,53 @@
         "src/htest/propTest.ts",
         "src/htest/tostExtra.ts",
         "src/htest/trialSize.ts"
+      ]
+    },
+    {
+      "id": "newcombe1998_independent_proportions",
+      "citationKey": "newcombe1998_independent_proportions",
+      "type": "article",
+      "title": "Interval estimation for the difference between independent proportions: comparison of eleven methods",
+      "authors": [
+        "Newcombe RG"
+      ],
+      "year": 1998,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 17,
+        "issue": 8,
+        "pages": "873-890"
+      },
+      "identifiers": {
+        "DOI": "10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I",
+        "PMID": "9595617"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/(SICI)1097-0258(19980430)17:8<873::AID-SIM779>3.0.CO;2-I"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>独立二項比率の差について11種類の信頼区間法を比較し、単純な非補正 Wald 法を含む漸近法の被覆率・挙動を評価した研究。metabin(sm=\"RD\") の研究内分散式の一般的背景として参照する。ただし rStats.js は continuity correction 時に推定値を未補正のまま保ち、標準誤差のセルだけを調整するため、本論文の非補正 Wald 法をそのまま実装したという意味ではない。</p>",
+      "apiFunctions": [
+        "metabin"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metabin.ts"
       ]
     },
     {
