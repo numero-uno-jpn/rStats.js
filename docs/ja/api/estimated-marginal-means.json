@@ -42,14 +42,12 @@
   "ContrastOptions.reverse#summary": {
     "hash": "f94c669e6f63",
     "en": "Reverse the direction of the comparisons: pairwise differences (pairs, and also pairwise and revpairwise here,\nwhere emmeans' contrast ignores it), the control minus each treatment (trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk,\ndunnett), each level minus the next (consec), the mean changes negated (mean_chg), as emmeans. Ignored by eff,\ndel.eff, poly and identity, as in emmeans.",
-    "ja": "対比較の差の順序を逆にします (pairs と pairwise のみ)。",
-    "stale": true
+    "ja": "比較の向きを反転します: 対比較の差 (pairs。加えて、emmeans の contrast では無視される pairwise と revpairwise もここでは反転します)、対照から各処理を引いた値 (trt.vs.ctrl、trt.vs.ctrl1、trt.vs.ctrlk、dunnett)、各水準から次の水準を引いた値 (consec)、平均の変化の符号を反対にした値 (mean_chg)。emmeans と同じです。eff、del.eff、poly、identity では無視されます (emmeans と同じです)。"
   },
   "ContrastOptions.simple#summary": {
     "hash": "68cc670d53ee",
     "en": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".",
-    "ja": "単純な対比です: 対比する変数を指定し、残りの変数は `by` の変数になります。",
-    "stale": true
+    "ja": "単純対比: 対比する変数を指定します。ほかの変数は `by` 変数になります (指定された `by` は無視されます。emmeans と同じです)。`\"each\"`: 各変数の単純対比を順に求め、emmeans の対比のリストのデータフレームと同じように 1 つのグリッドにまとめます (すべての部分の `by` 列を含み、ある部分にその列がない所は \".\" です)。各部分は族と調整を保持します。一部の部分にだけ当てはまる注記は \"The following messages apply only to some rows:\" の後に続きます。"
   },
   "CovReduce#summary": {
     "hash": "0db1c553a5cc",
@@ -154,7 +152,7 @@
   "EmmGrid.nuisance#summary": {
     "hash": "9129e9575e9f",
     "en": "The nuisance factors among them (R's `nuisance`; its summaries count them, \"1 nuisance factors\").",
-    "ja": ""
+    "ja": "そのうち撹乱因子 (nuisance factor) です。R の `nuisance` に相当し、その要約では \"1 nuisance factors\" のように数えられます。"
   },
   "EmmGrid.offset#summary": {
     "hash": "274745d7090c",
@@ -664,8 +662,7 @@
   "contrast#summary": {
     "hash": "2f9a832532a3",
     "en": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others (`\"each\"`: every variable in turn).\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
-    "ja": "推定周辺平均の対比です。R の `contrast(emm, method)` と同じで、\"pairwise\" (すべての組の \"a - b\")、\n\"revpairwise\"、\"trt.vs.ctrl\" (各水準から参照水準 `ref` を引いたもの。既定は最初の水準。\"trt.vs.ctrlk\" は最後の水準)、\n\"dunnett\" (同じ)、\"consec\" (各水準から直前の水準を引いたもの)、\"poly\" (直交多項式、整数の係数)、\"eff\" (各水準から全体の平均を引いたもの)、\"del.eff\" (他の水準の平均を引いたもの)、\"mean_chg\" (後の水準の平均から前の水準の平均を引いたもの)、\"identity\"、または名前付きの係数ベクトルを指定できます。各 `by` の群が 1 つの族になります。`interaction` は複数の変数の交互作用の対比を作ります (方法の積)。`simple` は、ある変数を他の変数の水準ごとに対比します。\n\n既定の p 値の調整は方法によって異なります: 対比較 (pairwise) は tukey、trt.vs.ctrl は dunnettx、consec と mean_chg は mvt、eff と del.eff は fdr、それ以外は none です。R の `emmeans::contrast()` と同等です。",
-    "stale": true
+    "ja": "推定周辺平均の対比です。R の `contrast(emm, method)` と同じく、次の方法を指定できます: \"pairwise\" (すべての組について \"a - b\")、\n\"revpairwise\"、\"trt.vs.ctrl\" (各水準から参照水準 `ref` を引きます。既定は最初の水準です。\"trt.vs.ctrlk\" は最後の水準、\n\"dunnett\" も同じ)、\"consec\" (各水準から直前の水準を引きます)、\"poly\" (直交多項式。整数の係数)、\"eff\" (各水準から全体の平均を引きます)、\"del.eff\" (ほかの水準の平均を引きます)、\"mean_chg\"\n(後の水準の平均から前の水準の平均を引きます)、\"identity\"、または名前付きの係数ベクトル。各 `by` の群が 1 つの族になります。`interaction` は複数の変数の交互作用の対比を作ります (方法の積)。`simple` は、ほかの変数の水準ごとに 1 つの変数を対比します (`\"each\"`: すべての変数を順に)。\n\n既定の p 値の調整は方法によって異なります: pairwise は tukey、trt.vs.ctrl は dunnettx、consec と mean_chg は mvt、eff と del.eff は fdr、それ以外は none です。R の `emmeans::contrast()` と同等です。"
   },
   "emmConfint#@param grid": {
     "hash": "75408c5b4b93",
@@ -850,8 +847,7 @@
   "emtrends(0)#summary": {
     "hash": "694d0cc1d460",
     "en": "Estimated marginal means of linear trends: the slopes of the linear predictor with respect to a numeric variable\n(of the values on the scale of `regrid`, and of an ordinal fit's values in its `mode`, with their delta-method\nstandard errors), by difference quotients of the reference-grid predictions, averaged as {@link emmeans}, as R's\n`emtrends(fit, specs, var)`. Use {@link pairs} or {@link contrast} to compare the slopes, or a two-sided formula\n`\"pairwise ~ A\"` for the trends and their contrasts together ({@link EmtrendsList}). Equivalent to `emmeans::emtrends()` in R.",
-    "ja": "線形の傾きの推定周辺平均です。数値変数に関する線形予測子の傾きを、\n参照グリッドの予測値の差分商で求め、{@link emmeans} と同じく平均します。R の\n`emtrends(fit, specs, var)` と同じです。傾きを比較するには {@link pairs} または {@link contrast} を使います。両辺の式\n`\"pairwise ~ A\"` では、傾きとその対比を合わせて返します ({@link EmtrendsList})。R の `emmeans::emtrends()` と同等です。",
-    "stale": true
+    "ja": "線形傾向の推定周辺平均です。数値変数に関する線形予測子の傾きを、参照グリッドの予測値の差分商から求め、{@link emmeans} と同じように平均します。`regrid` の尺度での値を使います。順序回帰の当てはめでは、その `mode` での値を使います。傾きの標準誤差はデルタ法によります。R の `emtrends(fit, specs, var)` に相当します。傾きを比較するには {@link pairs} または {@link contrast} を使います。傾きとその対比をまとめて求めるには、両側の式 `\"pairwise ~ A\"` を使います ({@link EmtrendsList})。R の `emmeans::emtrends()` と同等です。"
   },
   "emtrends(1)#@example": {
     "hash": "f2167be5edf2",
