@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 631,
+    "records": 632,
     "withDOI": 492,
     "withPMID": 111,
     "withISBN": 78,
-    "withJapaneseNotes": 631,
-    "linkedToApi": 538
+    "withJapaneseNotes": 632,
+    "linkedToApi": 539
   },
   "records": [
     {
@@ -4231,6 +4231,49 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "christensen2019_ordinal",
+      "citationKey": "christensen2019_ordinal",
+      "type": "webpage",
+      "title": "Cumulative Link Models for Ordinal Regression with the R Package ordinal",
+      "authors": [
+        "Christensen RHB"
+      ],
+      "year": 2019,
+      "publication": {
+        "publisher": "CRAN",
+        "containerTitle": "ordinal package vignette (version 2019.12-10)"
+      },
+      "links": [
+        {
+          "label": "CRAN vignette",
+          "url": "https://cran.r-project.org/web/packages/ordinal/vignettes/clm_article.pdf"
+        },
+        {
+          "label": "Archived ordinal 2019.12-10",
+          "url": "https://cran.r-project.org/src/contrib/Archive/ordinal/ordinal_2019.12-10.tar.gz"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ordinal 2019.12-10 の clm_article vignette。閾値構造 (flexible / symmetric / symmetric2 / equidistant)、nominal effects、scale effects、リンク関数、プロファイル尤度、Type I–III 検定、予測など clm パッケージ固有のモデル仕様・API を説明する。src/models/clm.ts が参照するソフトウェア由来の資料であり、累積リンクモデルの理論原著 McCullagh (1980) とは区別する。</p>",
+      "apiFunctions": [
+        "clm",
+        "clmAnova",
+        "clmConfint",
+        "clmNominalTest",
+        "clmPredict",
+        "clmScaleTest",
+        "clmSummary",
+        "clmVcov"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/clm.ts",
+        "src/models/clmCore.ts"
+      ]
     },
     {
       "id": "ckmeans_manual_2026",
