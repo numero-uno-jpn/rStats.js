@@ -3642,7 +3642,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential subroutine used by the gamma/chi-square diagonal draws in Bartlett's Wishart decomposition."
         },
         {
           "id": "wichura1988",
@@ -3845,7 +3845,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential subroutine used by the gamma draw underlying the chi-square variate."
         },
         {
           "id": "wichura1988",
@@ -3887,7 +3887,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Direct exponential variates from expRand (Ahrens–Dieter Algorithm SA)."
         }
       ],
       "evidence": [
@@ -3934,7 +3934,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential subroutine used by the gamma draws for numerator and denominator chi-square components."
         },
         {
           "id": "wichura1988",
@@ -3986,7 +3986,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential random-number subroutine expRand used by the Ahrens–Dieter gamma algorithms (shape-dependent acceptance branches)."
         },
         {
           "id": "wichura1988",
@@ -4033,7 +4033,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential latent-rate draw in the geometric-as-Poisson-mixture construction and the expRand calls inside the Poisson sampler."
         },
         {
           "id": "wichura1988",
@@ -4302,7 +4302,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential subroutine used inside the gamma–Poisson mixture for the negative-binomial variate."
         },
         {
           "id": "wichura1988",
@@ -4405,7 +4405,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential variates used by the Ahrens–Dieter Poisson rejection algorithm's expRand branch."
         },
         {
           "id": "wichura1988",
@@ -4503,7 +4503,7 @@
         {
           "id": "ahrens_dieter1972_exponential",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Exponential random-number subroutine expRand (Ahrens–Dieter Algorithm SA) used by this variate generator."
+          "appliesTo": "Exponential subroutine used by the gamma draw for the chi-square denominator of the t variate."
         },
         {
           "id": "wichura1988",
