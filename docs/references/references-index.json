@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 655,
-    "withDOI": 509,
-    "withPMID": 116,
+    "records": 656,
+    "withDOI": 510,
+    "withPMID": 117,
     "withISBN": 81,
-    "withJapaneseNotes": 655,
-    "linkedToApi": 562
+    "withJapaneseNotes": 656,
+    "linkedToApi": 563
   },
   "records": [
     {
@@ -25100,6 +25100,68 @@
         "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/meta/metaother.ts"
+      ]
+    },
+    {
+      "id": "viechtbauer2007_tau_ci",
+      "citationKey": "viechtbauer2007_tau_ci",
+      "type": "article",
+      "title": "Confidence intervals for the amount of heterogeneity in meta-analysis",
+      "authors": [
+        "Viechtbauer W"
+      ],
+      "year": 2007,
+      "publication": {
+        "journal": "Statistics in Medicine",
+        "volume": 26,
+        "issue": 1,
+        "pages": "37-52"
+      },
+      "identifiers": {
+        "DOI": "10.1002/sim.2514",
+        "PMID": "16463355"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/sim.2514",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/16463355/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/sim.2514"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16463355/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2514"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>ランダム効果メタ解析の研究間分散 τ² に対する Q-profile 信頼区間を提案し、有限標本での被覆率を評価した論文。metagen の methodTauCi=\"QP\" が confintRma(..., type=\"QP\") を呼ぶ経路の直接的な方法論出典。Jackson (2013) の一般化 Q 区間や Biggerstaff–Jackson (2008) の BJ 法とは区別する。</p>",
+      "apiFunctions": [
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metarate",
+        "metareg"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
