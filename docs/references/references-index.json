@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 616,
-    "withDOI": 480,
-    "withPMID": 107,
+    "records": 617,
+    "withDOI": 481,
+    "withPMID": 108,
     "withISBN": 75,
-    "withJapaneseNotes": 616,
-    "linkedToApi": 524
+    "withJapaneseNotes": 617,
+    "linkedToApi": 525
   },
   "records": [
     {
@@ -17514,6 +17514,53 @@
       ],
       "sourceFiles": [
         "src/htest/gsdesign.ts"
+      ]
+    },
+    {
+      "id": "pan2001",
+      "citationKey": "pan2001",
+      "type": "article",
+      "title": "Akaike's Information Criterion in Generalized Estimating Equations",
+      "authors": [
+        "Pan W"
+      ],
+      "year": 2001,
+      "publication": {
+        "journal": "Biometrics",
+        "volume": 57,
+        "issue": 1,
+        "pages": "120-125"
+      },
+      "identifiers": {
+        "DOI": "10.1111/j.0006-341x.2001.00120.x",
+        "PMID": "11252586"
+      },
+      "canonicalDOI": "https://doi.org/10.1111/j.0006-341x.2001.00120.x",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/11252586/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1111/j.0006-341x.2001.00120.x"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11252586/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.0006-341X.2001.00120.x"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>一般化推定方程式 (GEE) に対する準尤度情報量規準 QIC の原著。独立作業相関の下で評価した準尤度と、独立モデルのモデルベース共分散の逆行列・対象モデルのロバスト共分散の積のトレースによる罰則を組み合わせる。src/models/gee.ts の geeQIC における QIC と、平均モデル係数数を罰則とする QICu の根拠。有限標本補正版 QICC の出典とは区別する。</p>",
+      "apiFunctions": [
+        "geeQIC"
+      ],
+      "apiAreas": [
+        "regression"
+      ],
+      "sourceFiles": [
+        "src/models/gee.ts"
       ]
     },
     {
