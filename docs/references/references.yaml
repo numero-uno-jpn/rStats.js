@@ -3715,6 +3715,26 @@ references:
     note_ja: |
       <p>ネットワークメタ解析をグラフ・電気回路として定式化し、ラプラシアン行列の Moore–Penrose 逆行列で整合的な治療効果を推定する方法。src/meta/netmeta.ts の graph-theoretic frequentist NMA の根拠。</p>
 
+  jackson_white_riley2012:
+    type: article
+    authors: [Jackson D, White IR, Riley RD]
+    year: 2012
+    title: "Quantifying the Impact of Between-Study Heterogeneity in Multivariate Meta-Analyses"
+    journal: "Statistics in Medicine"
+    volume: 31
+    issue: 29
+    pages: "3805-3820"
+    doi: "10.1002/sim.5453"
+    pmid: 22763950
+    pmc: "PMC3546377"
+    links:
+      DOI: "https://doi.org/10.1002/sim.5453"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/22763950/"
+      Full text: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3546377/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/sim.5453"
+    note_ja: |
+      <p>多変量メタ解析における研究間異質性の影響を定量化し、一般化 H²・I² と残差二次形式の期待値を導出した論文。src/meta/netmeta.ts の多群試験を含むネットワークで、Q と自由度およびトレース分母から τ² を求めるモーメント法の根拠として用いる。ネットワークグラフ上の共通効果推定そのものの出典は Rücker (2012) と区別する。</p>
+
   white_barrett_jackson_higgins2012:
     type: article
     authors: [White IR, Barrett JK, Jackson D, Higgins JPT]
