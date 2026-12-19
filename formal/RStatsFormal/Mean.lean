@@ -14,7 +14,7 @@ noncomputable section
 
 /-- Arithmetic mean of a nonempty finite list of real observations. -/
 def RStats.mean (xs : List ℝ) : Option ℝ :=
-  if h : 0 < xs.length then
+  if 0 < xs.length then
     some (xs.sum / (xs.length : ℝ))
   else
     none
