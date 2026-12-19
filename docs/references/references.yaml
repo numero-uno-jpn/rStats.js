@@ -5370,12 +5370,11 @@ references:
     authors: [Hotelling H]
     year: 1951
     title: "A Generalized T Test and Measure of Multivariate Dispersion"
-    publication:
-      containerTitle: "Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability"
-      editors: [Neyman J]
-      publisher: "University of California Press"
-      volume: 2
-      pages: "23-41"
+    book: "Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability"
+    editors: [Neyman J]
+    publisher: "University of California Press"
+    volume: 2
+    pages: "23-41"
     links:
       Project Euclid: "https://projecteuclid.org/euclid.bsmsp/1200500217"
     note_ja: |
