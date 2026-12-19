@@ -352,6 +352,23 @@ references:
       <p>実際に広く使われるようになったのは後年のことで、
       現在では対応のある 2 値データ比較の標準手法として確立している。</p>
 
+  edwards1948:
+    type: article
+    authors: [Edwards AL]
+    year: 1948
+    title: "Note on the correction for continuity in testing the significance of the difference between correlated proportions"
+    journal: "Psychometrika"
+    volume: 13
+    issue: 3
+    pages: "185-187"
+    doi: "10.1007/BF02289261"
+    pmid: 18885738
+    links:
+      DOI: "https://doi.org/10.1007/BF02289261"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/18885738/"
+    note_ja: |
+      <p>対応のある比率差を検定する McNemar (1947) の近似式に対する連続性補正を提案した論文。2×2 表の McNemar 検定で correct=true のときに用いる (|b-c|-1)²/(b+c) の補正の出典。rStats.js は分数セルにも対応するため補正差を 0 で下限処理しており、その入力域では原著式に追加の安全策を施している。</p>
+
   connor1987:
     type: article
     authors: [Connor RJ]
