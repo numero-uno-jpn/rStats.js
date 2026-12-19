@@ -169,9 +169,9 @@ export interface Free1wayResult extends DataUsageResult {
   jeffreys: number;
   /** Warnings. */
   warnings: string[];
-  /** @internal the score of the shifts at delta = mu (the sign of the one-sided Rao statistic). */
+  /** The score of the shifts at delta = mu (the sign of the one-sided Rao statistic). @internal */
   raoScore: number[];
-  /** @internal the fitting state for confint. */
+  /** The fitting state for confint. @internal */
   fitAt: (mu: readonly number[], fixedIndex?: number) => { logLik: number; rao: number; perm?: { centred: number[]; covariance: number[][] } };
 }
 

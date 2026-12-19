@@ -1929,7 +1929,7 @@
         "id": "model",
         "type": "typescript-type",
         "tsType": "EmmModel",
-        "description": "(pending)",
+        "description": "What emmeans needs from the fitted model (EmmModel), kept for the functions that work further on the grid",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1939,16 +1939,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "bhat",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "The coefficients and their covariance (sd² 2^(−e_a − e_b) cov_ab), after regrid too",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1958,16 +1955,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "cov",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "The scaled covariance of `bhat`: the covariance of the coefficients a and b is sd² 2^(−e_a − e_b) cov_ab with e =\n`covExp` (after regrid too)",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1977,16 +1971,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "covExp",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "The binary exponents e of the scaling of `cov`, one per coefficient (kept apart so that extreme scales do not\noverflow or underflow)",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1996,16 +1987,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sd",
         "type": "number",
         "tsType": "number",
-        "description": "(pending)",
+        "description": "The common factor of `cov` (its square multiplies every element)",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2015,16 +2003,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "rowDf",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "After regrid: the df of each row of the new coefficients, else undefined",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2034,16 +2019,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "type",
         "type": "string",
         "tsType": "\"link\" | \"response\"",
-        "description": "(pending)",
+        "description": "The predict.type (\"response\") given to ref_grid or emmeans",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2053,16 +2035,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "nullBasis",
         "type": "typescript-type",
         "tsType": "{ basis: number[][]; scales: number[]; }",
-        "description": "(pending)",
+        "description": "The null basis of the model matrix (scaled columns), for the estimability of the rows",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2072,16 +2051,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "regridded",
         "type": "boolean",
         "tsType": "boolean",
-        "description": "(pending)",
+        "description": "Whether the grid is a regridded one (no model-matrix structure)",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2091,10 +2067,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "messages",
@@ -2116,7 +2089,7 @@
         "id": "labelVars",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "(pending)",
+        "description": "The label columns of a contrast grid",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2126,16 +2099,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "stillOn",
         "type": "string",
         "tsType": "string",
-        "description": "(pending)",
+        "description": "Contrasts of a transformation without a ratio scale: its name (the note of the summaries)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2145,16 +2115,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "factorVars",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "(pending)",
+        "description": "The variables counted as factors (factors and covariates kept)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2164,10 +2131,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "nesting",
@@ -2189,7 +2153,7 @@
         "id": "rowFam",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "The family of each row for tukey (the number of means of its by group, contrasts of uneven groups)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2199,10 +2163,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sigma",
@@ -2240,7 +2201,7 @@
         "id": "counterfactuals",
         "type": "typescript-type",
         "tsType": "{ vars: string[]; actual: Record<string, string>; averaged: string[]; }",
-        "description": "(pending)",
+        "description": "Counterfactual grids (1.35.0): the counterfactual variables (each with its \"actual_\" factor when it is a\nfactor) and the model's variables averaged over the observations (for R's note on interactions)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2250,16 +2211,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "multVars",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "(pending)",
+        "description": "The factors of a multivariate response (rep.meas, or those of multLevs)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2269,16 +2227,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "valueBase",
         "type": "typescript-type",
         "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
-        "description": "(pending)",
+        "description": "A grid whose estimates are values (an ordinal fit's probability modes, a regridded grid): the\ncoefficients they come from (the model's), their covariance, and the Jacobian of `bhat` in them, so that emtrends\ncan take the differences of the values with their delta-method covariance (1.47.0 W4)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2288,16 +2243,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "simpleParts",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "Contrast's `simple: \"each\"`: the rows of each variable's simple contrasts (the summaries' families and notes)",
         "required": false,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -2307,10 +2259,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "dataUsage",

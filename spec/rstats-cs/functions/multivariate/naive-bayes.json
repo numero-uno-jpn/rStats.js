@@ -460,7 +460,7 @@
         "id": "tables",
         "type": "typescript-type",
         "tsType": "Readonly<Record<string, NaiveBayesTable>>",
-        "description": "(pending)",
+        "description": "Each predictor's table by name (e1071's `tables`): its mean and standard deviation within each class, or its levels' proportions within each class",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -468,16 +468,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "warnings",
         "type": "typescript-type",
         "tsType": "readonly string[]",
-        "description": "(pending)",
+        "description": "R's warnings.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -485,10 +482,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "naAction",

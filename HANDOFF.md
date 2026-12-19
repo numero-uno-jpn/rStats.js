@@ -5,7 +5,19 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-18、セッション 88。次のセッションはここから)
+## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-20、セッション 89。次のセッションはここから)
+
+**セッション 89 の決定 (ユーザー、2026-12-20): ChatGPT への依頼はやめ、OpenRouter の anthropic/claude-haiku-5.5 を積極的に (1 回 $1 以下は確認なし、
+費用は毎回報告)。順は ① c2 の置き換え (済み) → ② W9 の表 → ③ W3 の残り 8 件と forecast 9.1.0 (R、Claude のエージェント 1 体) → ④ 公開 (W10、
+独立レビューも haiku の glm-review.mjs)。W1 の外部の読み手が要る差・W4 の細かい残り・W7・W8 は次の版 1.47.x に回す。** 下の「セッション 88 の
+終わり」の ChatGPT 向けの項目 (c2・外部の読み手) はこの決定で置き換わった。記録は experiments/w147-log.md の「セッション 89」。
+
+**次のセッションはここから:**
+1. **② W9 の表:** 19 件の再現は台帳に記録済み (60efad896。R070 は R が落ちて report repro では記録できない: 下書きの出力のまま)。ChatGPT w9 の答え
+   (experiments/w147/w9/precheck-answer.md) と突き合わせて送る・直して送る・送らないの表をユーザーに (下書きは haiku で)。R045 の「NaN に変わった」を確かめる。
+2. ③ → ④。CHANGELOG に c2 の分 (結果の欄の説明・日本語 API) を足すのを忘れない。
+
+**セッション 88 の終わり (2026-12-18) の記録 (①・W9 の再現はセッション 89 で済み):**
 
 **計画 briefs/w147/completion-plan.ja.md (W0〜W10)**、見直しの表 briefs/w147/completion-triage.ja.md (推奨どおりに決定)、記録
 **experiments/w147-log.md** (時系列。決定もここ)。ユーザーの決定: 範囲は誤り・文書・訳 + 理由不明の差 (UNRESOLVED) + 照合の網羅の残り
@@ -16,7 +28,6 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
 W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
 
-**セッション 88 の終わり (2026-12-18、token の都合で止めた) — 次のセッションはここから:**
 1. **W9 の再現の結果を見る:** 止めた時点で `node scripts/differences.mjs report repro R045 … R070` (19 件、R 4.6.2 と R-devel r91079) を後ろで流していた。
    結果は differences/reports.json の bugReport.reproduction と experiments/repro/ (dev/w-1.47 の作業ツリーに**未コミット**)。終わっていなければ同じ
    コマンドで流し直す。ChatGPT w9 の答え (experiments/w147/w9/precheck-answer.md: 送る 6・直して送る 6・送らない 7) と突き合わせて、送る・直して送る・
@@ -56,7 +67,7 @@ W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差�
   rstats-ui 0.3.0)、Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md を最終の内容に)、ブランチの片づけ (chatgpt/w147-*・dev/w147-num・
   worktree w147num、briefs/fit-state-fields はユーザーに聞く)。
 
-**token の節約 (ユーザー、2026-12-18): 次のセッションから、ChatGPT (1 会話ずつ) と OpenRouter の claude-haiku-5.5 (使う前に費用の見込みを添えて確認) を積極的に使い、Claude のエージェントは R を流す・試験を回すなど Claude にしかできない所に絞る。**
+**token の節約 (ユーザー、2026-12-18、12-20 に更新): ChatGPT は使わない。OpenRouter の claude-haiku-5.5 を積極的に (1 回 $1 以下は確認なし)、Claude のエージェントは R を流す・試験を回すなど Claude にしかできない所に絞る。** 注: scripts/translate-api-ja.mjs の --budget は job の台帳 ($CLAUDE_JOB_DIR/tmp/translate-api-ja/ledger.jsonl) の合計に効く。
 
 **道具と決まり:** 検査 `experiments/w147/tools/check-branch.sh` (rStats.js) と `check-ui-branch.sh` (rstats-ui)。エージェントは 1 体ずつ、worktree
 w147num で (始める前に `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`)、終わったら dev/w-1.47 に merge。エージェントへの依頼は

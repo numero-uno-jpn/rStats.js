@@ -1017,7 +1017,7 @@
         "id": "ridge",
         "type": "typescript-type",
         "tsType": "{ z: number[]; f: number[]; }[]",
-        "description": "(pending)",
+        "description": "Each term's ridge function as sorted (z, value) for predictions",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1025,10 +1025,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "dataUsage",

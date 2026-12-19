@@ -222,3 +222,20 @@
   R-devel の NEWS で R048 (PR#19280 で修正済み) を確かめた。R-devel のイメージを作り直して `report repro` で 19 件を R 4.6.2 と R-devel で流す (答えの
   「r91108 でも残る」「NaN に変わった」は実行でなくソースを読んだ判断なので)。
 - W4 (2) の merge の後の全体の試験 (Node 24、8f89ef721 の時点): 1160 ファイル・13602 件通過、失敗 0。R-devel のイメージは r91079 (2026-12-13) で作り直し、W9 の 19 件を report repro 中。
+
+## 2026-12-19〜20 — セッション 89
+
+- W9 の再現: 前のセッションの `report repro` (19 件) は最後の R070 (e1071 bclust) で止まっていた (12-18 22:34 から CPU 0%)。止めて R070 だけ
+  コンテナの中の `timeout -k 10 300` で流し直した: 下書きどおり bclust のエラーの後の gc() で segfault (`address 0x70000001e`)。その後 qemu の
+  層が CPU 0% で残り、中の timeout では終わらない (docker kill で止めた)。R が落ちると JSON が出ないので **R070 は report repro では記録できない**
+  (下書きの出力のまま)。残りの 18 件を流し直して台帳に記録 (60efad896): 16 件は R-devel r91005 と同じ出力、R077・R078 は R-devel の出力を新しく。
+- R015 (DescTools JonckheereTerpstraTest): ユーザーの Windows 11 / R 4.5.2 での確認 (再現せず) を原文のまま
+  experiments/w147/w9/R015-windows-check-2026-12-19.ja.md に残し、証拠につないだ (158e1bb3a)。D0263 の「R 4.5.2 では正しい」と合う。
+- **ユーザーの決定 (2026-12-20):** ChatGPT への依頼はやめ、OpenRouter の anthropic/claude-haiku-5.5 を積極的に (1 回 $1 以下は確認なし)。順は
+  c2 の置き換え → W9 の表 → W3 の残りと forecast 9.1.0 → 公開 (独立レビューも haiku)。**W1 の外部の読み手が要る差・W4 の細かい残り・W7・W8 は
+  次の版 1.47.x に回す。** OpenRouter の鍵は期限切れだった (401) → ユーザーが作り直した。
+- c2 の置き換え: 日本語 API の未訳 1・stale 5 を haiku で ($0.0077、却下 1 は `by` が 1 つ多い訳: 手で直した)。結果の欄の説明 (spec の (pending)
+  124 = 38 種類) は、ほとんどが `/** @internal 説明 */` の形 (spec は @internal の後ろを説明と読まない) だったので、説明を @internal の前に出した。
+  説明のない 10 欄 (EmmGrid の model・cov・covExp・sd、classIntervals の結果の style・intervalClosure・dataPrecision・warnings、naiveBayes の
+  tables・warnings) は同じファイルの説明から Claude が書いた。spec:scaffold (spec 12 ファイルだけ変わる) → (pending) 0、spec:validate 通過、tsc 0、
+  増えた訳 6 件を haiku で ($0.0010)。注: translate-api-ja の --budget はこの job の台帳の合計 ($0.082) に効く。

@@ -68,7 +68,9 @@ export interface NaiveBayesFit extends NaActionResult {
   readonly apriori: readonly number[];
   /** The predictors in order, each with its table */
   readonly predictors: readonly string[];
+  /** Each predictor's table by name (e1071's `tables`): its mean and standard deviation within each class, or its levels' proportions within each class */
   readonly tables: Readonly<Record<string, NaiveBayesTable>>;
+  /** R's warnings. */
   readonly warnings: readonly string[];
 }
 

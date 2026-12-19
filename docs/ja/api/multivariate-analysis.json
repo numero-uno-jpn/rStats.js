@@ -539,6 +539,16 @@
     "en": "The breaks, increasing",
     "ja": "区切りです。小さい順です"
   },
+  "ClassIntervalsResult.dataPrecision#summary": {
+    "hash": "1008a78722fc",
+    "en": "The number of decimals of the data given (classInt's `dataPrecision`), or null; the breaks are not rounded",
+    "ja": "与えられたデータの小数点以下の桁数 (classInt の `dataPrecision`)、または null。区切り点は丸められません。"
+  },
+  "ClassIntervalsResult.intervalClosure#summary": {
+    "hash": "2f435e72b09f",
+    "en": "Whether the intervals are closed on the left (\"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
+    "ja": "区間が左側で閉じている (\"[a, b)\") か、右側で閉じている (\"(a, b]\") かを示します。jenks では \"right\" です。"
+  },
   "ClassIntervalsResult.nobs#summary": {
     "hash": "afdcc014cd20",
     "en": "The number of distinct values",
@@ -549,10 +559,20 @@
     "en": "style \"sd\": the mean and standard deviation",
     "ja": "style \"sd\": 平均と標準偏差です"
   },
+  "ClassIntervalsResult.style#summary": {
+    "hash": "51ca65c8e167",
+    "en": "The style used (classInt's `style`)",
+    "ja": "使用されたスタイル (classInt の `style`)。"
+  },
   "ClassIntervalsResult.var#summary": {
     "hash": "31dbbf359c9a",
     "en": "The values (missing values dropped)",
     "ja": "値です (欠測値を除いたもの)"
+  },
+  "ClassIntervalsResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告。"
   },
   "CmdscaleInputTable.cols#summary": {
     "hash": "3b457c8626c6",
@@ -1648,6 +1668,16 @@
     "hash": "b6ad1e645891",
     "en": "The predictors in order, each with its table",
     "ja": "予測変数を順に並べたもので、それぞれに表があります"
+  },
+  "NaiveBayesFit.tables#summary": {
+    "hash": "a56302d9caae",
+    "en": "Each predictor's table by name (e1071's `tables`): its mean and standard deviation within each class, or its levels' proportions within each class",
+    "ja": "各説明変数の表を名前で示したもの (e1071 の `tables`)。各クラス内での平均と標準偏差、または各クラス内での水準ごとの比率です。"
+  },
+  "NaiveBayesFit.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告。"
   },
   "NaiveBayesOptions#summary": {
     "hash": "e6b0b17a405c",

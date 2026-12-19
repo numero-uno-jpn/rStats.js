@@ -350,7 +350,7 @@
         "id": "_residualSSPScaled",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "Scaled residual SSP retained for numerically stable summary calculations.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -358,16 +358,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_termSSPScaled",
         "type": "typescript-type",
         "tsType": "Record<string, number[][]>",
-        "description": "(pending)",
+        "description": "Scaled term SSP matrices retained for numerically stable summary calculations.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -375,10 +372,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "formulaInfo",

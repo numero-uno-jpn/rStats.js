@@ -107,13 +107,17 @@ export interface ClassIntervalsResult {
   readonly var: readonly number[];
   /** The breaks, increasing */
   readonly brks: readonly number[];
+  /** The style used (classInt's `style`) */
   readonly style: ClassIntervalStyle;
   /** The number of distinct values */
   readonly nobs: number;
+  /** Whether the intervals are closed on the left ("[a, b)") or the right ("(a, b]"); jenks gives "right" */
   readonly intervalClosure: "left" | "right";
+  /** The number of decimals of the data given (classInt's `dataPrecision`), or null; the breaks are not rounded */
   readonly dataPrecision: number | null;
   /** style "sd": the mean and standard deviation */
   readonly parameters?: { readonly mean: number; readonly sd: number };
+  /** R's warnings. */
   readonly warnings: readonly string[];
 }
 

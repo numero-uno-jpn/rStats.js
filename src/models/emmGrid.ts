@@ -866,35 +866,46 @@ export interface EmmGrid extends DataUsageResult {
    * experiments/check134-C2-log.md).
    */
   warnings: string[];
-  /** @internal */
+  /**
+   * What emmeans needs from the fitted model (EmmModel), kept for the functions that work further on the grid
+   * @internal
+   */
   model: EmmModel;
-  /** @internal The coefficients and their covariance (sd² 2^(−e_a − e_b) cov_ab), after regrid too */
+  /** The coefficients and their covariance (sd² 2^(−e_a − e_b) cov_ab), after regrid too @internal */
   bhat: number[];
-  /** @internal */
+  /**
+   * The scaled covariance of `bhat`: the covariance of the coefficients a and b is sd² 2^(−e_a − e_b) cov_ab with e =
+   * `covExp` (after regrid too)
+   * @internal
+   */
   cov: number[][];
-  /** @internal */
+  /**
+   * The binary exponents e of the scaling of `cov`, one per coefficient (kept apart so that extreme scales do not
+   * overflow or underflow)
+   * @internal
+   */
   covExp: number[];
-  /** @internal */
+  /** The common factor of `cov` (its square multiplies every element) @internal */
   sd: number;
-  /** @internal After regrid: the df of each row of the new coefficients, else undefined */
+  /** After regrid: the df of each row of the new coefficients, else undefined @internal */
   rowDf?: number[];
-  /** @internal The predict.type ("response") given to ref_grid or emmeans */
+  /** The predict.type ("response") given to ref_grid or emmeans @internal */
   type?: "link" | "response";
-  /** @internal The null basis of the model matrix (scaled columns), for the estimability of the rows */
+  /** The null basis of the model matrix (scaled columns), for the estimability of the rows @internal */
   nullBasis: { basis: number[][]; scales: number[] };
-  /** @internal Whether the grid is a regridded one (no model-matrix structure) */
+  /** Whether the grid is a regridded one (no model-matrix structure) @internal */
   regridded: boolean;
   /** R's messages at the construction (the note on interactions). */
   messages?: string[];
-  /** @internal The label columns of a contrast grid */
+  /** The label columns of a contrast grid @internal */
   labelVars?: string[];
-  /** @internal Contrasts of a transformation without a ratio scale: its name (the note of the summaries) */
+  /** Contrasts of a transformation without a ratio scale: its name (the note of the summaries) @internal */
   stillOn?: string;
-  /** @internal The variables counted as factors (factors and covariates kept) */
+  /** The variables counted as factors (factors and covariates kept) @internal */
   factorVars?: string[];
   /** The nesting: each nested factor with its grouping factors (R's `nesting`, `drug %in% route`). */
   nesting?: Record<string, string[]>;
-  /** @internal The family of each row for tukey (the number of means of its by group, contrasts of uneven groups) */
+  /** The family of each row for tukey (the number of means of its by group, contrasts of uneven groups) @internal */
   rowFam?: number[];
   /**
    * The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,
@@ -905,19 +916,24 @@ export interface EmmGrid extends DataUsageResult {
   /** Whether the summaries adjust back-transformed estimates for bias by default (the `biasAdjust` given). */
   biasAdjust?: boolean;
   /**
-   * @internal Counterfactual grids (1.35.0): the counterfactual variables (each with its "actual_" factor when it is a
+   * Counterfactual grids (1.35.0): the counterfactual variables (each with its "actual_" factor when it is a
    * factor) and the model's variables averaged over the observations (for R's note on interactions)
+   * @internal
    */
   counterfactuals?: { vars: string[]; actual: Record<string, string>; averaged: string[] };
-  /** @internal The factors of a multivariate response (rep.meas, or those of multLevs) */
+  /** The factors of a multivariate response (rep.meas, or those of multLevs) @internal */
   multVars?: string[];
   /**
-   * @internal A grid whose estimates are values (an ordinal fit's probability modes, a regridded grid): the
+   * A grid whose estimates are values (an ordinal fit's probability modes, a regridded grid): the
    * coefficients they come from (the model's), their covariance, and the Jacobian of `bhat` in them, so that emtrends
    * can take the differences of the values with their delta-method covariance (1.47.0 W4)
+   * @internal
    */
   valueBase?: { bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid["nullBasis"] };
-  /** @internal contrast's `simple: "each"`: the rows of each variable's simple contrasts (the summaries' families and notes) */
+  /**
+   * Contrast's `simple: "each"`: the rows of each variable's simple contrasts (the summaries' families and notes)
+   * @internal
+   */
   simpleParts?: number[][];
 }
 

@@ -92,7 +92,7 @@ export interface PprResult extends DataUsageResult {
   ml: number;
   /** R's warnings. */
   warnings: string[];
-  /** @internal each term's ridge function as sorted (z, value) for predictions */
+  /** Each term's ridge function as sorted (z, value) for predictions @internal */
   ridge: { z: number[]; f: number[] }[];
 }
 

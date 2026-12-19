@@ -99,27 +99,27 @@ export interface LdaFit extends NaActionResult {
   lev: string[];
   /** Warnings produced while fitting the model. */
   warnings: string[];
-  /** @internal Unscaled class means retained for prediction. */
+  /** Unscaled class means retained for prediction. @internal */
   _means: number[][];
-  /** @internal Class labels with non-empty training observations. */
+  /** Class labels with non-empty training observations. @internal */
   _activeLev: string[];
-  /** @internal Prior-weighted center of the predictor columns. */
+  /** Prior-weighted center of the predictor columns. @internal */
   _center: number[];
-  /** @internal Internal discriminant directions in scaled predictor coordinates. */
+  /** Internal discriminant directions in scaled predictor coordinates. @internal */
   _scaling: number[][];
-  /** @internal Inverse pooled within-class covariance matrix. */
+  /** Inverse pooled within-class covariance matrix. @internal */
   _covInverse: number[][];
-  /** @internal Predictor scale factors used internally. */
+  /** Predictor scale factors used internally. @internal */
   _scale: number[];
-  /** @internal Column origins in coordinates divided by `_scale`. */
+  /** Column origins in coordinates divided by `_scale`. @internal */
   _origin: number[];
-  /** @internal Column spread factors after removing a dominant offset. */
+  /** Column spread factors after removing a dominant offset. @internal */
   _spread: number[];
-  /** @internal Scaled training predictor matrix. */
+  /** Scaled training predictor matrix. @internal */
   _x: number[][];
-  /** @internal Predictor column names. */
+  /** Predictor column names. @internal */
   _xNames: string[];
-  /** @internal Rank tolerance used to fit the model. */
+  /** Rank tolerance used to fit the model. @internal */
   _tol: number;
 }
 /** Plug-in prediction from an LDA fit.

@@ -595,7 +595,7 @@
         "id": "raoScore",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "The score of the shifts at delta = mu (the sign of the one-sided Rao statistic).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -603,16 +603,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "fitAt",
         "type": "typescript-type",
         "tsType": "(mu: readonly number[], fixedIndex?: number) => { logLik: number; rao: number; perm?: { centred: number[]; covariance: number[][]; }; }",
-        "description": "(pending)",
+        "description": "The fitting state for confint.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -620,10 +617,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "dataUsage",

@@ -751,7 +751,7 @@
         "id": "style",
         "type": "string",
         "tsType": "ClassIntervalStyle",
-        "description": "(pending)",
+        "description": "The style used (classInt's `style`)",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -759,10 +759,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "nobs",
@@ -782,7 +779,7 @@
         "id": "intervalClosure",
         "type": "string",
         "tsType": "\"left\" | \"right\"",
-        "description": "(pending)",
+        "description": "Whether the intervals are closed on the left (\"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -790,16 +787,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "dataPrecision",
         "type": "number-or-null",
         "tsType": "null | number",
-        "description": "(pending)",
+        "description": "The number of decimals of the data given (classInt's `dataPrecision`), or null; the breaks are not rounded",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -807,10 +801,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "parameters",
@@ -830,7 +821,7 @@
         "id": "warnings",
         "type": "typescript-type",
         "tsType": "readonly string[]",
-        "description": "(pending)",
+        "description": "R's warnings.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -838,10 +829,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ],
     "provenance": {

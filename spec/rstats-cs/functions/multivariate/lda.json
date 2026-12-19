@@ -1376,7 +1376,7 @@
         "id": "_means",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "Unscaled class means retained for prediction.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1386,16 +1386,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_activeLev",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "(pending)",
+        "description": "Class labels with non-empty training observations.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1405,16 +1402,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_center",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "Prior-weighted center of the predictor columns.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1424,16 +1418,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_scaling",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "Internal discriminant directions in scaled predictor coordinates.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1443,16 +1434,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_covInverse",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "Inverse pooled within-class covariance matrix.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1462,16 +1450,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_scale",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "Predictor scale factors used internally.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1481,16 +1466,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_origin",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "Column origins in coordinates divided by `_scale`.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1500,16 +1482,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_spread",
         "type": "numeric-vector",
         "tsType": "number[]",
-        "description": "(pending)",
+        "description": "Column spread factors after removing a dominant offset.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1519,16 +1498,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_x",
         "type": "matrix",
         "tsType": "number[][]",
-        "description": "(pending)",
+        "description": "Scaled training predictor matrix.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1538,16 +1514,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_xNames",
         "type": "string-vector",
         "tsType": "string[]",
-        "description": "(pending)",
+        "description": "Predictor column names.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1557,16 +1530,13 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "_tol",
         "type": "number",
         "tsType": "number",
-        "description": "(pending)",
+        "description": "Rank tolerance used to fit the model.",
         "required": true,
         "conditional": "overload == \"sig-01\" or overload == \"sig-03\"",
         "provenance": {
@@ -1576,10 +1546,7 @@
           "required": "typescript",
           "tsType": "typescript",
           "type": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "naAction",
