@@ -5241,7 +5241,39 @@ references:
     links:
       DOI: "https://doi.org/10.1214/aoms/1177732979"
     note_ja: |
-      <p>多変量平均の検定に用いる Hotelling T-squared 統計量の原著。src/multivariate/manova.ts の Hotelling–Lawley trace と関連統計量の背景資料。</p>
+      <p>多変量平均の検定に用いる Hotelling T-squared 統計量の原著。Hotelling の T² の原著。MANOVA の Hotelling–Lawley trace の原典ではなく、同統計量には Lawley (1938) と Hotelling (1951) を参照する。</p>
+
+  lawley1938:
+    type: article
+    authors: [Lawley DN]
+    year: 1938
+    title: "A Generalization of Fisher's z Test"
+    journal: "Biometrika"
+    volume: 30
+    issue: "1-2"
+    pages: "180-187"
+    doi: "10.1093/biomet/30.1-2.180"
+    links:
+      DOI: "https://doi.org/10.1093/biomet/30.1-2.180"
+      Publisher: "https://academic.oup.com/biomet/article-abstract/30/1-2/180/176616"
+    note_ja: |
+      <p>Lawley–Hotelling trace に関する原著の一つ。MANOVA の一般化根の和による統計量の方法論的根拠として src/multivariate/manova.ts の Hotelling-Lawley 統計量に対応する。Hotelling (1931) の一標本 T² と混同しない。</p>
+
+  hotelling1951:
+    type: book_chapter
+    authors: [Hotelling H]
+    year: 1951
+    title: "A Generalized T Test and Measure of Multivariate Dispersion"
+    publication:
+      containerTitle: "Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability"
+      editors: [Neyman J]
+      publisher: "University of California Press"
+      volume: 2
+      pages: "23-41"
+    links:
+      Project Euclid: "https://projecteuclid.org/euclid.bsmsp/1200500217"
+    note_ja: |
+      <p>多変量分散と一般化 T 検定を扱う Berkeley Symposium の論文。MANOVA の Hotelling–Lawley trace（一般化固有値の和）に関する原典の一つとして src/multivariate/manova.ts の対応統計量に用いる。Hotelling (1931) の一標本 T² 論文とは区別する。</p>
 
   pillai1955:
     type: article
@@ -9807,6 +9839,7 @@ references:
       HoltWinters / predict.HoltWinters: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/HoltWinters.html"
       Beta distribution: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html"
       Gamma distribution: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/GammaDist.html"
+      dist / as.dist: "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/dist.html"
     note_ja: |
       <p>R Core Team が公開する stats パッケージの公式リファレンス。各 SS* 項目は自己開始型非線形モデルの式・パラメータ・解析勾配を確認するための関数別仕様書であり、モデルの歴史的な原著論文を特定したものではない。alias、dummy.coef、model.tables、proj、replications、se.contrast は線形モデル・分散分析における関数の意味と出力仕様を確認するために用いる。</p>
       <p>getInitial の R 仕様は selfStart 関数の initial 属性を評価するものだが、rStats.js の実装は src/models/selfStart.ts に記載のとおり nls による最小二乗フィットを返す。したがって、このマニュアルは API の由来と用語・モデル式の照合に限って用い、初期値推定アルゴリズムの同一性を主張しない。</p>
