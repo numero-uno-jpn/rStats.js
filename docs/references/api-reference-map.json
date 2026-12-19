@@ -10581,14 +10581,24 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "mcnemar1947",
+          "id": "blaker2000",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Original paired-binary discordance test and its large-sample chi-square statistic; this citation does not establish the exact conditional variant"
+          "appliesTo": "Blaker's combined-tail two-sided p-value ordering for tsmethod = 'blaker', used only in strict, two-sided power calculations; the observed tail is combined with the largest opposite-tail probability not exceeding it."
         },
         {
           "id": "fagerland2013",
           "role": "theoretical-background",
           "appliesTo": "Exact conditional McNemar test and its discreteness; this citation supports tsmethod='central' only, not the minlike or blaker options"
+        },
+        {
+          "id": "gibbons_pratt1975",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Minimum-likelihood two-sided p-value ordering for tsmethod = 'minlike': sum null-binomial probabilities for outcomes whose point probability is no greater than the observed outcome's probability. This is used only in strict, two-sided power calculations."
+        },
+        {
+          "id": "mcnemar1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Original paired-binary discordance test and its large-sample chi-square statistic; this citation does not establish the exact conditional variant"
         }
       ],
       "evidence": [
@@ -11687,14 +11697,24 @@
       "referenceStatus": "linked",
       "references": [
         {
-          "id": "mcnemar1947",
+          "id": "blaker2000",
           "role": "algorithm-or-method-source",
-          "appliesTo": "Original paired-binary discordance test and its large-sample chi-square statistic; this citation does not establish the exact conditional variant"
+          "appliesTo": "Blaker's combined-tail two-sided p-value ordering for tsmethod = 'blaker', used only in strict, two-sided power calculations; the observed tail is combined with the largest opposite-tail probability not exceeding it."
         },
         {
           "id": "fagerland2013",
           "role": "theoretical-background",
           "appliesTo": "Exact conditional McNemar test underlying the exhaustive sample-size search; this citation supports tsmethod='central' only, not the minlike or blaker options. The sample-size search is an implementation wrapper, not a published closed-form formula"
+        },
+        {
+          "id": "gibbons_pratt1975",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Minimum-likelihood two-sided p-value ordering for tsmethod = 'minlike': sum null-binomial probabilities for outcomes whose point probability is no greater than the observed outcome's probability. This is used only in strict, two-sided power calculations."
+        },
+        {
+          "id": "mcnemar1947",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "Original paired-binary discordance test and its large-sample chi-square statistic; this citation does not establish the exact conditional variant"
         }
       ],
       "evidence": [
