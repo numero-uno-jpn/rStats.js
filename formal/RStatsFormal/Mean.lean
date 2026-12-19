@@ -10,6 +10,8 @@ numeric mean. Values are exact real numbers; JavaScript IEEE-754 behavior is
 a separate implementation-verification obligation.
 -/
 
+noncomputable section
+
 /-- Arithmetic mean of a nonempty finite list of real observations. -/
 def RStats.mean (xs : List ℝ) : Option ℝ :=
   if h : 0 < xs.length then
@@ -24,3 +26,5 @@ theorem RStats.mean_nil : RStats.mean [] = none := by
 @[simp]
 theorem RStats.mean_singleton (x : ℝ) : RStats.mean [x] = some x := by
   simp [RStats.mean]
+
+end
