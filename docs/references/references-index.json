@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 623,
-    "withDOI": 484,
-    "withPMID": 110,
-    "withISBN": 77,
-    "withJapaneseNotes": 623,
-    "linkedToApi": 530
+    "records": 626,
+    "withDOI": 487,
+    "withPMID": 111,
+    "withISBN": 78,
+    "withJapaneseNotes": 626,
+    "linkedToApi": 533
   },
   "records": [
     {
@@ -704,6 +704,48 @@
       "sourceFiles": [
         "src/htest/ansariTest.ts",
         "src/htest/core/ansari.ts"
+      ]
+    },
+    {
+      "id": "anscombe1948",
+      "citationKey": "anscombe1948",
+      "type": "article",
+      "title": "The Transformation of Poisson, Binomial and Negative-Binomial Data",
+      "authors": [
+        "Anscombe FJ"
+      ],
+      "year": 1948,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 35,
+        "issue": "3-4",
+        "pages": "246-254"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/35.3-4.246"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/35.3-4.246",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/35.3-4.246"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/35/3-4/246/280278"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Poisson・二項・負の二項データに対する分散安定化変換を扱う原著。src/meta/metaother.ts の metaprop(sm=\"PAS\") の arcsine-square-root 変換と metarate(sm=\"IRS\") の平方根率変換の理論的背景として用いる。</p>",
+      "apiFunctions": [
+        "metaprop",
+        "metarate"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
       ]
     },
     {
@@ -8054,6 +8096,49 @@
       "sourceFiles": [
         "src/htest/sampleSize.ts",
         "src/htest/trialSize.ts"
+      ]
+    },
+    {
+      "id": "freeman_tukey1950",
+      "citationKey": "freeman_tukey1950",
+      "type": "article",
+      "title": "Transformations Related to the Angular and the Square Root",
+      "authors": [
+        "Freeman MF",
+        "Tukey JW"
+      ],
+      "year": 1950,
+      "publication": {
+        "journal": "The Annals of Mathematical Statistics",
+        "volume": 21,
+        "issue": 4,
+        "pages": "607-611"
+      },
+      "identifiers": {
+        "DOI": "10.1214/aoms/1177729756"
+      },
+      "canonicalDOI": "https://doi.org/10.1214/aoms/1177729756",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1214/aoms/1177729756"
+        },
+        {
+          "label": "Project Euclid",
+          "url": "https://projecteuclid.org/download/pdf_1/euclid.aoms/1177729756"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>二項比率の double-arcsine 変換と Poisson データの平方根系変換に関する原著。src/meta/metaother.ts の metaprop(sm=\"PFT\") および metarate(sm=\"IRFT\") に対応する。metaprop の実装は原著の二つの arcsine 項の平均を使うため、原著の和の形に対して 1/2 倍の尺度であり、標準誤差も同じ尺度に合わせている。</p>",
+      "apiFunctions": [
+        "metaprop",
+        "metarate"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
       ]
     },
     {
@@ -17757,12 +17842,16 @@
       "hasJapaneseAnnotation": true,
       "noteJa": "<p>滑らかな関数で変換した確率変数のモーメントを Taylor 展開で近似する delta method と、その近似が妥当となる条件を解説する。src/models/emmeans.ts の regrid が応答尺度への変換時にヤコビアンで共分散を変換する計算の方法論的根拠。</p>",
       "apiFunctions": [
+        "metacont",
+        "metamean",
         "regrid"
       ],
       "apiAreas": [
-        "emmeans"
+        "emmeans",
+        "hypothesis-tests"
       ],
       "sourceFiles": [
+        "src/meta/metaother.ts",
         "src/models/emmeans.ts"
       ]
     },
@@ -20886,6 +20975,60 @@
       "sourceFiles": [
         "src/models/mle.ts",
         "src/timeseries/forecastUtils.ts"
+      ]
+    },
+    {
+      "id": "schwarzer_ruecker2022",
+      "citationKey": "schwarzer_ruecker2022",
+      "type": "book_chapter",
+      "title": "Meta-Analysis of Proportions",
+      "authors": [
+        "Schwarzer G",
+        "Rücker G"
+      ],
+      "year": 2022,
+      "publication": {
+        "containerTitle": "Meta-Research: Methods and Protocols",
+        "editors": [
+          "Evangelou E",
+          "Veroniki AA"
+        ],
+        "publisher": "Springer",
+        "series": "Methods in Molecular Biology",
+        "volume": 2345,
+        "pages": "159-172"
+      },
+      "identifiers": {
+        "DOI": "10.1007/978-1-0716-1566-9_10",
+        "PMID": "34550590",
+        "ISBN": "978-1-0716-1566-9"
+      },
+      "canonicalDOI": "https://doi.org/10.1007/978-1-0716-1566-9_10",
+      "canonicalPubMed": "https://pubmed.ncbi.nlm.nih.gov/34550590/",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1007/978-1-0716-1566-9_10"
+        },
+        {
+          "label": "PubMed",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34550590/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://link.springer.com/chapter/10.1007/978-1-0716-1566-9_10"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>単一比率のメタ解析について、逆分散法、GLMM、logit・log・arcsine・Freeman–Tukey 変換と逆変換をまとめた方法論章。src/meta/metaother.ts の metaprop の PLOGIT・PLN・PRAW と各変換の解釈・連続性補正を確認するための総説的背景。PFT と PAS の原著はそれぞれ Freeman & Tukey (1950)、Anscombe (1948) を優先する。</p>",
+      "apiFunctions": [
+        "metaprop"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/metaother.ts"
       ]
     },
     {
