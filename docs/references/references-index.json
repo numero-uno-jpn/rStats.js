@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 626,
-    "withDOI": 487,
+    "records": 628,
+    "withDOI": 489,
     "withPMID": 111,
     "withISBN": 78,
-    "withJapaneseNotes": 626,
-    "linkedToApi": 533
+    "withJapaneseNotes": 628,
+    "linkedToApi": 535
   },
   "records": [
     {
@@ -19940,6 +19940,94 @@
       "apiFunctions": [],
       "apiAreas": [],
       "sourceFiles": []
+    },
+    {
+      "id": "rosenbaum_rubin1983",
+      "citationKey": "rosenbaum_rubin1983",
+      "type": "article",
+      "title": "The Central Role of the Propensity Score in Observational Studies for Causal Effects",
+      "authors": [
+        "Rosenbaum PR",
+        "Rubin DB"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 70,
+        "issue": 1,
+        "pages": "41-55"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/70.1.41"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/70.1.41",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/70.1.41"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/70/1/41/240879"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>傾向スコアを共変量ベクトルから処置割付を予測するスカラーの balancing score として定義し、傾向スコア上のマッチング・層別化によって観測共変量の偏りを調整できることを示した原著。src/causal/match.ts のスカラー傾向スコアによるマッチングの理論的背景。</p>",
+      "apiFunctions": [
+        "match"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/match.ts"
+      ]
+    },
+    {
+      "id": "rosenbaum_rubin1985",
+      "citationKey": "rosenbaum_rubin1985",
+      "type": "article",
+      "title": "Constructing a Control Group Using Multivariate Matched Sampling Methods That Incorporate the Propensity Score",
+      "authors": [
+        "Rosenbaum PR",
+        "Rubin DB"
+      ],
+      "year": 1985,
+      "publication": {
+        "journal": "The American Statistician",
+        "volume": 39,
+        "issue": 1,
+        "pages": "33-38"
+      },
+      "identifiers": {
+        "DOI": "10.1080/00031305.1985.10479383"
+      },
+      "canonicalDOI": "https://doi.org/10.1080/00031305.1985.10479383",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1080/00031305.1985.10479383"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://www.tandfonline.com/doi/abs/10.1080/00031305.1985.10479383"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2683903"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>傾向スコアを用いたマッチド対照群の構成と nearest available matching を説明した原著。src/causal/match.ts の傾向スコア上の最近傍・非復元マッチングの方法論的根拠。rStats.js の M 件マッチと caliper は実装上の設定として別途スコープを限定する。</p>",
+      "apiFunctions": [
+        "match"
+      ],
+      "apiAreas": [
+        "causal"
+      ],
+      "sourceFiles": [
+        "src/causal/match.ts"
+      ]
     },
     {
       "id": "rosner1983",
