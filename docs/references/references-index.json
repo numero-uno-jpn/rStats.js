@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 636,
-    "withDOI": 494,
+    "records": 637,
+    "withDOI": 495,
     "withPMID": 111,
     "withISBN": 78,
-    "withJapaneseNotes": 636,
-    "linkedToApi": 543
+    "withJapaneseNotes": 637,
+    "linkedToApi": 544
   },
   "records": [
     {
@@ -351,6 +351,70 @@
       ],
       "sourceFiles": [
         "src/htest/sampleSize.ts"
+      ]
+    },
+    {
+      "id": "ahrens_dieter1972_exponential",
+      "citationKey": "ahrens_dieter1972_exponential",
+      "type": "article",
+      "title": "Computer Methods for Sampling from the Exponential and Normal Distributions",
+      "authors": [
+        "Ahrens JH",
+        "Dieter U"
+      ],
+      "year": 1972,
+      "publication": {
+        "journal": "Communications of the ACM",
+        "volume": 15,
+        "issue": 10,
+        "pages": "873-882"
+      },
+      "identifiers": {
+        "DOI": "10.1145/355604.361593"
+      },
+      "canonicalDOI": "https://doi.org/10.1145/355604.361593",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1145/355604.361593"
+        },
+        {
+          "label": "ACM",
+          "url": "https://dl.acm.org/doi/10.1145/355604.361593"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>指数乱数生成の Algorithm SA を提案した原著。src/random/rng.ts の expRand が実装する指数乱数サブルーチンの出典。論文は正規乱数法も扱うが、rStats.js の正規乱数は Wichura (1988) の PPND16 を使うため、その部分は対応付けない。</p>",
+      "apiFunctions": [
+        "rWishart",
+        "rchisq",
+        "rexp",
+        "rf",
+        "rgamma",
+        "rgeom",
+        "rnbinom",
+        "rpois",
+        "rt"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/chisq.ts",
+        "src/distributions/exponential.ts",
+        "src/distributions/f.ts",
+        "src/distributions/gamma.ts",
+        "src/distributions/geometric.ts",
+        "src/distributions/negbinomial.ts",
+        "src/distributions/poisson.ts",
+        "src/distributions/t.ts",
+        "src/random/continuous.ts",
+        "src/random/gamma.ts",
+        "src/random/lecuyer.ts",
+        "src/random/mt.ts",
+        "src/random/poisson.ts",
+        "src/random/rng.ts",
+        "src/random/wishart.ts"
       ]
     },
     {
@@ -24915,7 +24979,16 @@
         "mvrnorm",
         "qbeta",
         "qgamma",
-        "rnorm"
+        "rWishart",
+        "rchisq",
+        "rf",
+        "rgamma",
+        "rgeom",
+        "rlnorm",
+        "rnbinom",
+        "rnorm",
+        "rpois",
+        "rt"
       ],
       "apiAreas": [
         "distributions",
@@ -24923,16 +24996,25 @@
       ],
       "sourceFiles": [
         "src/distributions/beta.ts",
+        "src/distributions/chisq.ts",
+        "src/distributions/f.ts",
         "src/distributions/gamma.ts",
+        "src/distributions/geometric.ts",
+        "src/distributions/negbinomial.ts",
         "src/distributions/normal.ts",
+        "src/distributions/poisson.ts",
+        "src/distributions/t.ts",
         "src/internal/invert.ts",
         "src/linalg/eigen.ts",
         "src/random/as241.ts",
         "src/random/continuous.ts",
+        "src/random/gamma.ts",
         "src/random/lecuyer.ts",
         "src/random/mt.ts",
         "src/random/mvrnorm.ts",
+        "src/random/poisson.ts",
         "src/random/rng.ts",
+        "src/random/wishart.ts",
         "src/special/erf.ts",
         "src/special/gamma.ts",
         "src/special/igam.ts",
