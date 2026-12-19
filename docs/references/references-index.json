@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 662,
-    "withDOI": 515,
+    "records": 663,
+    "withDOI": 516,
     "withPMID": 117,
     "withISBN": 82,
-    "withJapaneseNotes": 662,
-    "linkedToApi": 569
+    "withJapaneseNotes": 663,
+    "linkedToApi": 570
   },
   "records": [
     {
@@ -16715,6 +16715,67 @@
         "experiments/cluster138-log.md",
         "src/multivariate/classIntervals.ts",
         "src/multivariate/kmeans.ts"
+      ]
+    },
+    {
+      "id": "lme4_manual_2_0_6_2026",
+      "citationKey": "lme4_manual_2_0_6_2026",
+      "type": "software",
+      "title": "lme4 2.0-6 Reference Manual",
+      "authors": [
+        "Bates D",
+        "Maechler M",
+        "Bolker B",
+        "Walker S"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "CRAN"
+      },
+      "identifiers": {
+        "DOI": "10.32614/CRAN.package.lme4"
+      },
+      "canonicalDOI": "https://doi.org/10.32614/CRAN.package.lme4",
+      "links": [
+        {
+          "label": "Official lme4 manual",
+          "url": "https://cran.r-project.org/web/packages/lme4/refman/lme4.html"
+        },
+        {
+          "label": "CRAN version page",
+          "url": "https://cran.r-project.org/web/packages/lme4/"
+        },
+        {
+          "label": "Version 2.0-6 source archive",
+          "url": "https://cran.r-project.org/src/contrib/lme4_2.0-6.tar.gz"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>CRAN 版 lme4 2.0-6 (2026-07-16 公開) の公式リファレンス。lmer/glmer の式・引数・制御オプション、REML、nAGQ、ランダム効果構造、confint と bootMer のAPI仕様を確認するためのソフトウェア資料。rStats.js が upstream の全機能を実装しているという意味ではなく、実装範囲は各関数の evidence と appliesTo に明記した。</p>",
+      "apiFunctions": [
+        "lmer",
+        "glmer",
+        "confintLmer",
+        "confintGlmer",
+        "bootMerLmer",
+        "bootMerGlmer"
+      ],
+      "apiAreas": [
+        "models"
+      ],
+      "sourceFiles": [
+        "src/models/glmer.ts",
+        "src/models/glmerDeviance.ts",
+        "src/models/glmerFamily.ts",
+        "src/models/glmerGradient.ts",
+        "src/models/glmerStructure.ts",
+        "src/models/lmer.ts",
+        "src/models/mixedBoot.ts",
+        "src/models/mixedConfint.ts",
+        "src/models/mixedDerivatives.ts",
+        "src/models/mixedDeviance.ts",
+        "src/models/mixedMinimiser.ts",
+        "src/models/mixedStructure.ts"
       ]
     },
     {
