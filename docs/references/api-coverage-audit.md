@@ -215,3 +215,8 @@ All eight `MetaTauMethod` choices now have explicit references across the 11 pub
 ### Between-study variance interval methods
 
 The three `methodTauCi` branches are now separately sourced: `QP` to Viechtbauer (2007), `J` to Jackson (2013), and `BJ` to Biggerstaff & Jackson (2008). The map's implementation evidence for the QP path now includes `src/models/metaAnalysis.ts`, where `confintRma(..., type="QP")` is called. Imhof (1961) remains the numerical method source for the weighted-chi-square distribution integral in the generalized-Q paths.
+
+
+### Shared meta-analysis implementation evidence
+
+The evidence paths for the 11 APIs using `metaCore` now explicitly include the shared `metagen.ts` core, `models/metaAnalysis.ts` variance estimators, and `genq.ts` interval distribution implementation. The index's source-file backlinks were updated to match those shared implementation paths.
