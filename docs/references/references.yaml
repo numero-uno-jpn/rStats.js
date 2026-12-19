@@ -3020,6 +3020,22 @@ references:
     note_ja: |
       <p>二項正規 ROC モデルに基づく AUC・部分 AUC・固定 FPR での感度の標本サイズ設計を扱い、ROC パラメータの分散・共分散近似を導出した論文。rStats.js の Obuchowski 法の分散・共分散の研究記録が参照する一次資料。標本サイズ設計の式と観測データに対する区間推定を混同しないこと。</p>
 
+  ahrens_dieter1972_exponential:
+    type: article
+    authors: [Ahrens JH, Dieter U]
+    year: 1972
+    title: "Computer Methods for Sampling from the Exponential and Normal Distributions"
+    journal: "Communications of the ACM"
+    volume: 15
+    issue: 10
+    pages: "873-882"
+    doi: "10.1145/355604.361593"
+    links:
+      DOI: "https://doi.org/10.1145/355604.361593"
+      ACM: "https://dl.acm.org/doi/10.1145/355604.361593"
+    note_ja: |
+      <p>指数乱数生成の Algorithm SA を提案した原著。src/random/rng.ts の expRand が実装する指数乱数サブルーチンの出典。論文は正規乱数法も扱うが、rStats.js の正規乱数は Wichura (1988) の PPND16 を使うため、その部分は対応付けない。</p>
+
   ahrens_dieter1982_gamma:
     type: article
     authors: [Ahrens JH, Dieter U]
