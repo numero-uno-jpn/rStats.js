@@ -180,3 +180,8 @@ The next rigorous step is to regenerate the current export inventory and join ea
 ### GLMM source-scope correction
 
 The single-proportion `metapropGlmm` is implemented in `src/meta/metaother.ts` as a random-intercept logistic model using `glmer` and a common-effect `glm`; its evidence is now scoped to Stijnen, Hamza & Özdemir (2010), and the map's implementation evidence points to the actual wrapper and delegated model sources. Jackson et al. (2018) is not used as a blanket source for single-proportion GLMMs; it is limited to random-effects summary-OR model comparisons on `rmaGlmm`. The official metafor 5.2-1 `rma.glmm` manual has been added for model/measure/option semantics. The manual identifies RR, RD, PLN and PR as experimental measures; these branches remain separately flagged for primary-method review rather than inheriting the OR/IRR/PLO/IRLN citations.
+
+
+### Versioned meta package manual
+
+The CRAN `meta` 9.0-0 reference manual (published 2026-11-14) is now linked as an API-semantics source to the 13 corresponding public functions. Its scope is upstream argument/default/effect-measure behavior only; it is not used as a substitute for method papers, nor as evidence that every upstream option or internal algorithm is implemented in rStats.js. The `metapropGlmm` mapping remains separately grounded in Stijnen et al. (2010) and the actual local `glm`/`glmer` implementation.
