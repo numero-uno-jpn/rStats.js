@@ -18983,7 +18983,9 @@
       "noteJa": "<p>滑らかな関数で変換した確率変数のモーメントを Taylor 展開で近似する delta method と、その近似が妥当となる条件を解説する。src/models/emmeans.ts の regrid が応答尺度への変換時にヤコビアンで共分散を変換する計算の方法論的根拠。</p>",
       "apiFunctions": [
         "metacont",
+        "metainc",
         "metamean",
+        "metarate",
         "regrid"
       ],
       "apiAreas": [
