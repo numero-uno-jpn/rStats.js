@@ -8623,6 +8623,11 @@
       "referenceStatus": "linked",
       "references": [
         {
+          "id": "edwards1948",
+          "role": "algorithm-or-method-source",
+          "appliesTo": "correct = true for 2 × 2 tables only: Edwards' continuity correction; the implementation additionally clamps |b − c| − 1 at zero for fractional counts."
+        },
+        {
           "id": "mcnemar1947",
           "role": "algorithm-or-method-source",
           "appliesTo": "McNemar matched-pair test for correlated proportions"
