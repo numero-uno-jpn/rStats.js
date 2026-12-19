@@ -250,3 +250,8 @@ The `rmaMv` source exposes only ML and REML for variance-component estimation; i
 ### rma and rmaMv inference distinction
 
 The `rma` API's `test="knha"` applies the Knapp–Hartung adjustment; Hartung & Knapp (2001) is scoped to coefficient inference and Knapp & Hartung (2003) to the single-moderator omnibus test. `rmaMv` instead exposes `test="z"|"t"` and residual/containment degrees of freedom, without the Knapp–Hartung variance adjustment, so those citations were removed from its crosswalk.
+
+
+### Proportion and rate correction branch scope
+
+The `metaprop` crosswalk now separates PLOGIT, PRAW and PLN edge-count behavior from PFT/PAS, which do not use `incr`. The `metarate` crosswalk distinguishes IRLN/IR (zero-event correction) from IRS/IRFT (no correction). Oehlert (1992) is linked only as delta-method background for inverse-variance log-IRR and log-rate variance, not as the continuity-correction source.
