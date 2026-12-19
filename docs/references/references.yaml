@@ -10397,3 +10397,40 @@ references:
       PubMed: "https://pubmed.ncbi.nlm.nih.gov/16577411/"
     note_ja: |
       <p>カイ二乗分布の立方根変換近似（Wilson-Hilferty transformation）の原著。src/distributions/gamma.ts の qgammaStd が深い裾で用いる Gamma(shape, 1) 分位点の初期値 x = a(1 - 1/(9a) + z/√(9a))³ の根拠。</p>
+
+
+  sweeting_sutton_lambert2004:
+    type: article
+    authors: [Sweeting MJ, Sutton AJ, Lambert PC]
+    year: 2004
+    title: "What to add to nothing? Use and avoidance of continuity corrections in meta-analysis of sparse data"
+    journal: "Statistics in Medicine"
+    volume: 23
+    issue: 9
+    pages: "1351-1375"
+    doi: "10.1002/sim.1761"
+    pmid: 15116347
+    links:
+      DOI: "https://doi.org/10.1002/sim.1761"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/15116347/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/sim.1761"
+    note_ja: |
+      <p>疎な二値アウトカムのメタ解析で、固定 0.5 補正と、対照群サイズの逆数などに基づく代替補正を比較した方法比較研究。群サイズが不均衡な場合の補正バイアスと感度分析の必要性を示す。rStats.js の metabin は固定値 incr のみで treatment-arm continuity correction (TACC) は実装していないため、本論文は実装アルゴリズムの出典ではなく、methodIncr / incr の限界と解釈に関する比較根拠として参照する。</p>
+
+  weber_knapp_ickstadt_kundt_glass2020:
+    type: article
+    authors: [Weber F, Knapp G, Ickstadt K, Kundt G, Glass Ä]
+    year: 2020
+    title: "Zero-cell corrections in random-effects meta-analyses"
+    journal: "Research Synthesis Methods"
+    volume: 11
+    issue: 6
+    pages: "913-919"
+    doi: "10.1002/jrsm.1460"
+    pmid: 32991790
+    links:
+      DOI: "https://doi.org/10.1002/jrsm.1460"
+      PubMed: "https://pubmed.ncbi.nlm.nih.gov/32991790/"
+      Publisher: "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1460"
+    note_ja: |
+      <p>ランダム効果オッズ比メタ解析における 0.5 のゼロセル補正をシミュレーション比較し、全研究に一律加算する方法はゼロセルを含む研究だけに加算する方法より悪い結果となることを示した短報。src/meta/metabin.ts の methodIncr="only0" を既定とする選択を比較研究の範囲内で補強する。すべての効果指標・モデル・補正法に対する普遍的な最適性を示すものではない。</p>
