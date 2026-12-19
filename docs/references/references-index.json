@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 637,
-    "withDOI": 495,
+    "records": 642,
+    "withDOI": 498,
     "withPMID": 111,
     "withISBN": 78,
-    "withJapaneseNotes": 637,
-    "linkedToApi": 544
+    "withJapaneseNotes": 642,
+    "linkedToApi": 549
   },
   "records": [
     {
@@ -2144,6 +2144,54 @@
       "sourceFiles": []
     },
     {
+      "id": "benton_krishnamoorthy2003",
+      "citationKey": "benton_krishnamoorthy2003",
+      "type": "article",
+      "title": "Computing Discrete Mixtures of Continuous Distributions: Noncentral Chi-Square, Noncentral t and the Distribution of the Square of the Sample Multiple Correlation Coefficient",
+      "authors": [
+        "Benton D",
+        "Krishnamoorthy K"
+      ],
+      "year": 2003,
+      "publication": {
+        "journal": "Computational Statistics & Data Analysis",
+        "volume": 43,
+        "issue": 2,
+        "pages": "249-267"
+      },
+      "identifiers": {
+        "DOI": "10.1016/S0167-9473(02)00283-9"
+      },
+      "canonicalDOI": "https://doi.org/10.1016/S0167-9473(02)00283-9",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1016/S0167-9473(02)00283-9"
+        },
+        {
+          "label": "Author PDF",
+          "url": "https://userweb.ucs.louisiana.edu/~kxk4695/CSDA-03.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>非心 χ²・非心 β・非心 F などを含む離散混合分布の計算を扱い、Poisson 混合の和を安定に評価する方法を示した論文。src/distributions/nchisq.ts と nbeta.ts の Poisson 混合方式の方法論的背景。rStats.js の mode-centered recurrence、極端な裾の処理、漸近フォールバックは独自実装であり、論文のコードを移植したものではない。</p>",
+      "apiFunctions": [
+        "dchisq",
+        "df",
+        "pchisq",
+        "pf",
+        "qchisq",
+        "qf"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/chisq.ts",
+        "src/distributions/f.ts"
+      ]
+    },
+    {
       "id": "bernaards2005",
       "citationKey": "bernaards2005",
       "type": "article",
@@ -2739,6 +2787,54 @@
       ],
       "sourceFiles": [
         "src/special/psigamma.ts"
+      ]
+    },
+    {
+      "id": "boost_math_noncentral2026",
+      "citationKey": "boost_math_noncentral2026",
+      "type": "software",
+      "title": "Boost.Math Noncentral Distribution Algorithms (commit 4a6ce785)",
+      "authors": [
+        "Boost C++ Libraries contributors"
+      ],
+      "year": 2026,
+      "publication": {
+        "publisher": "Boost C++ Libraries"
+      },
+      "links": [
+        {
+          "label": "Commit",
+          "url": "https://github.com/boostorg/math/commit/4a6ce7851dc3e54ca7a6e3db3181e86e39d6d9ce"
+        },
+        {
+          "label": "Noncentral t source",
+          "url": "https://github.com/boostorg/math/blob/4a6ce7851dc3e54ca7a6e3db3181e86e39d6d9ce/include/boost/math/distributions/non_central_t.hpp"
+        },
+        {
+          "label": "Noncentral chi-square source",
+          "url": "https://github.com/boostorg/math/blob/4a6ce7851dc3e54ca7a6e3db3181e86e39d6d9ce/include/boost/math/distributions/non_central_chi_squared.hpp"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Boost.Math の固定コミットに含まれる非心 t の直接積分法と非心 χ² の Poisson 混合アルゴリズムを参照したソフトウェア由来資料。src/internal/poissonMixture.ts と src/distributions/nt.ts の実装は独立に書かれており、Boost のコードは移植していない。ライセンスは Boost Software License 1.0。</p>",
+      "apiFunctions": [
+        "dchisq",
+        "df",
+        "dt",
+        "pchisq",
+        "pf",
+        "pt",
+        "qchisq",
+        "qf",
+        "qt"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/chisq.ts",
+        "src/distributions/f.ts",
+        "src/distributions/t.ts"
       ]
     },
     {
@@ -15508,6 +15604,47 @@
       "sourceFiles": []
     },
     {
+      "id": "lenth1989",
+      "citationKey": "lenth1989",
+      "type": "article",
+      "title": "Algorithm AS 243: Cumulative Distribution Function of the Non-Central t Distribution",
+      "authors": [
+        "Lenth RV"
+      ],
+      "year": 1989,
+      "publication": {
+        "journal": "Applied Statistics",
+        "volume": 38,
+        "issue": 1,
+        "pages": "185-189"
+      },
+      "identifiers": {
+        "DOI": "10.2307/2347693"
+      },
+      "canonicalDOI": "https://doi.org/10.2307/2347693",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.2307/2347693"
+        },
+        {
+          "label": "JSTOR",
+          "url": "https://www.jstor.org/stable/2347693"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>非心 t 分布の CDF を計算する Algorithm AS 243 の原著。src/distributions/nt.ts が比較対象として参照する級数法。rStats.js は符号の組合せによる項の相殺を避けるためこの級数を実装せず、直接積分法を採用している。したがって本リンクは代替アルゴリズムの比較資料であり、実装アルゴリズムの出典ではない。</p>",
+      "apiFunctions": [
+        "pt"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/t.ts"
+      ]
+    },
+    {
       "id": "lenth2016_lsmeans",
       "citationKey": "lenth2016_lsmeans",
       "type": "article",
@@ -17925,6 +18062,45 @@
       ]
     },
     {
+      "id": "nist_dlmf_bessel_asymptotics",
+      "citationKey": "nist_dlmf_bessel_asymptotics",
+      "type": "webpage",
+      "title": "NIST Digital Library of Mathematical Functions, Chapter 10: Bessel Functions, Sections 10.40–10.41",
+      "authors": [
+        "Olver FWJ",
+        "Lozier DW",
+        "Boisvert RF",
+        "Clark CW"
+      ],
+      "year": 2010,
+      "publication": {
+        "publisher": "National Institute of Standards and Technology"
+      },
+      "links": [
+        {
+          "label": "Large-argument expansions",
+          "url": "https://dlmf.nist.gov/10.40"
+        },
+        {
+          "label": "Large-order expansions",
+          "url": "https://dlmf.nist.gov/10.41"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>修正 Bessel 関数 Iν の大引数漸近展開 (10.40) と大次数一様漸近展開 (10.41) を収録する NIST の標準資料。src/distributions/nchisq.ts の非心 χ² 密度・裾確率で、Poisson 混合が広がり過ぎる極端領域に使う Hankel / Debye 型展開の数学的根拠。</p>",
+      "apiFunctions": [
+        "dchisq",
+        "pchisq",
+        "qchisq"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/chisq.ts"
+      ]
+    },
+    {
       "id": "nist_dlmf2010",
       "citationKey": "nist_dlmf2010",
       "type": "book",
@@ -18603,6 +18779,47 @@
         "src/random/mt.ts",
         "src/random/r2dtable.ts",
         "src/random/rng.ts"
+      ]
+    },
+    {
+      "id": "patnaik1949",
+      "citationKey": "patnaik1949",
+      "type": "article",
+      "title": "The Non-Central χ²- and F-Distributions and Their Applications",
+      "authors": [
+        "Patnaik PB"
+      ],
+      "year": 1949,
+      "publication": {
+        "journal": "Biometrika",
+        "volume": 36,
+        "issue": "1-2",
+        "pages": "202-232"
+      },
+      "identifiers": {
+        "DOI": "10.1093/biomet/36.1-2.202"
+      },
+      "canonicalDOI": "https://doi.org/10.1093/biomet/36.1-2.202",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1093/biomet/36.1-2.202"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://academic.oup.com/biomet/article-abstract/36/1-2/202/200823"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>非心 χ²・F 分布の近似と応用を扱う原著。src/distributions/nchisq.ts の非心 χ² 分位点計算で Newton 法の初期値に使う Patnaik 近似の出典。非心分布の全計算アルゴリズムをこの近似に帰属させない。</p>",
+      "apiFunctions": [
+        "qchisq"
+      ],
+      "apiAreas": [
+        "distributions"
+      ],
+      "sourceFiles": [
+        "src/distributions/chisq.ts"
       ]
     },
     {
