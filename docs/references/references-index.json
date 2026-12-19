@@ -6,12 +6,12 @@
     "description": "Normalized reference lookup generated from the annotated bibliography and verified API crosswalk. The YAML remains the annotated bibliographic source."
   },
   "counts": {
-    "records": 657,
-    "withDOI": 510,
+    "records": 660,
+    "withDOI": 513,
     "withPMID": 117,
     "withISBN": 81,
-    "withJapaneseNotes": 657,
-    "linkedToApi": 564
+    "withJapaneseNotes": 660,
+    "linkedToApi": 567
   },
   "records": [
     {
@@ -3124,6 +3124,50 @@
       ],
       "sourceFiles": [
         "src/models/bradleyterry.ts"
+      ]
+    },
+    {
+      "id": "brannick_potter_benitez_morris2019_hsk",
+      "citationKey": "brannick_potter_benitez_morris2019_hsk",
+      "type": "article",
+      "title": "Bias and Precision of Alternate Estimators in Meta-Analysis: Benefits of Blending Schmidt-Hunter and Hedges Approaches",
+      "authors": [
+        "Brannick MT",
+        "Potter SM",
+        "Benitez B",
+        "Morris SB"
+      ],
+      "year": 2019,
+      "publication": {
+        "journal": "Organizational Research Methods",
+        "volume": 22,
+        "issue": 2,
+        "pages": "490-514"
+      },
+      "identifiers": {
+        "DOI": "10.1177/1094428117741966"
+      },
+      "canonicalDOI": "https://doi.org/10.1177/1094428117741966",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1177/1094428117741966"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://journals.sagepub.com/doi/10.1177/1094428117741966"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>Schmidt–Hunter、k 補正付き Schmidt–Hunter、Hedges 等の異質性推定量を比較した研究。metafor の rma(method=\"HSk\") が用いる Hunter–Schmidt の小標本数補正付き推定量を比較対象として明示する。論文が新たに提案する Morris estimator と HSk を混同しない。</p>",
+      "apiFunctions": [
+        "rma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -10989,6 +11033,7 @@
         "lmer",
         "predictRmaMv",
         "profileRmaMv",
+        "rma",
         "rmaMv"
       ],
       "apiAreas": [
@@ -11000,7 +11045,8 @@
         "src/meta/metagen.ts",
         "src/meta/rmaMv.ts",
         "src/meta/rmaMvProfile.ts",
-        "src/models/lmer.ts"
+        "src/models/lmer.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -11276,6 +11322,69 @@
         "src/htest/effectSize.ts",
         "src/htest/tTOST.ts",
         "src/meta/genq.ts",
+        "src/meta/metagen.ts",
+        "src/meta/metaother.ts",
+        "src/models/metaAnalysis.ts"
+      ]
+    },
+    {
+      "id": "hedges1983_random_effects",
+      "citationKey": "hedges1983_random_effects",
+      "type": "article",
+      "title": "A Random Effects Model for Effect Sizes",
+      "authors": [
+        "Hedges LV"
+      ],
+      "year": 1983,
+      "publication": {
+        "journal": "Psychological Bulletin",
+        "volume": 93,
+        "issue": 2,
+        "pages": "388-395"
+      },
+      "identifiers": {
+        "DOI": "10.1037/0033-2909.93.2.388"
+      },
+      "canonicalDOI": "https://doi.org/10.1037/0033-2909.93.2.388",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1037/0033-2909.93.2.388"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://psycnet.apa.org/doi/10.1037/0033-2909.93.2.388"
+        },
+        {
+          "label": "Full text",
+          "url": "https://gwern.net/doc/statistics/causality/1983-hedges.pdf"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>効果量のランダム効果モデルを導入し、研究間分散成分の不偏推定量と均質性検定を導出した原著。rma(method=\"HE\") および共有 metaCore の methodTau=\"HE\" の直接的な方法論出典。Hedges g の小標本バイアス補正とは別の、研究間分散 τ² の推定量を指す。</p>",
+      "apiFunctions": [
+        "metaSubgroup",
+        "metabin",
+        "metacont",
+        "metacor",
+        "metacum",
+        "metagen",
+        "metainc",
+        "metainf",
+        "metamean",
+        "metaprop",
+        "metarate",
+        "metareg",
+        "rma",
+        "trimfill"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/meta/genq.ts",
+        "src/meta/metabin.ts",
+        "src/meta/metaextra.ts",
         "src/meta/metagen.ts",
         "src/meta/metaother.ts",
         "src/models/metaAnalysis.ts"
@@ -12212,7 +12321,7 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>メタ解析における誤差・バイアスの補正と統合方法を扱う第3版教科書。meta 公式マニュアルが methodTau=\"HS\" の Hunter–Schmidt estimator の参照として指定する。特にこの実装の methodTau 選択肢に関する出典として用い、他の τ² 推定量とは区別する。</p>",
+      "noteJa": "<p>メタ解析における誤差・バイアスの補正と統合方法を扱う第3版教科書。rma の method=HS に対する Hunter–Schmidt estimator の背景資料。小標本補正付き HSk は Brannick et al. (2019) に別途対応付ける。</p>",
       "apiFunctions": [
         "metaSubgroup",
         "metabin",
@@ -17794,7 +17903,7 @@
       "id": "metafor_manual_5_2_1_2026",
       "citationKey": "metafor_manual_5_2_1_2026",
       "type": "software",
-      "title": "metafor 5.2-1 Reference Manual: rma.glmm",
+      "title": "metafor 5.2-1 Reference Manual",
       "authors": [
         "Viechtbauer W"
       ],
@@ -17803,6 +17912,14 @@
         "publisher": "CRAN"
       },
       "links": [
+        {
+          "label": "Official rma.uni manual",
+          "url": "https://cran.r-project.org/web/packages/metafor/refman/metafor.html#rma.uni"
+        },
+        {
+          "label": "Official rma.mv manual",
+          "url": "https://cran.r-project.org/web/packages/metafor/refman/metafor.html#rma.mv"
+        },
         {
           "label": "Official rma.glmm manual",
           "url": "https://cran.r-project.org/web/packages/metafor/refman/metafor.html#rma.glmm"
@@ -17817,15 +17934,20 @@
         }
       ],
       "hasJapaneseAnnotation": true,
-      "noteJa": "<p>CRAN 版 metafor 5.2-1 (2026-09-15 公開) の rma.glmm 公式仕様資料。OR・IRR・PLO・IRLN のデータ尺度、UM.FS / UM.RS / CM.EL / CM.AL のモデル区分、ML / EE、coding、cor、nAGQ、反復計算アルゴリズムの説明を確認する。RR・RD・PLN・PR は metafor 側でも experimental measures とされるため、これらの実装を確立した原著としては扱わない。方法論の原著は Stijnen et al. (2010) や対象モデル別の論文と区別する。</p>",
+      "noteJa": "<p>CRAN 版 metafor 5.2-1 (2026-09-15 公開) の公式リファレンス。rma.uni の tau² 推定法・モデル制御、rma.mv の多変量分散成分・共分散構造・ML/REML、rma.glmm の OR・IRR・PLO・IRLN 尺度、UM.FS / UM.RS / CM.EL / CM.AL、coding、cor、nAGQ 等のAPI仕様を照合する。RR・RD・PLN・PR は experimental measures として明記される。これは引数・既定値・実装選択肢のソフトウェア資料であり、統計手法の原著ではない。</p>",
       "apiFunctions": [
-        "rmaGlmm"
+        "rma",
+        "rmaGlmm",
+        "rmaMv"
       ],
       "apiAreas": [
         "hypothesis-tests"
       ],
       "sourceFiles": [
-        "src/meta/rmaGlmm.ts"
+        "src/meta/rmaGlmm.ts",
+        "src/meta/rmaMv.ts",
+        "src/meta/rmaMvProfile.ts",
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
@@ -25166,6 +25288,60 @@
       "sourceFiles": [
         "src/models/glmConfint.ts",
         "src/models/mle.ts"
+      ]
+    },
+    {
+      "id": "veroniki_jackson_viechtbauer2016_tau_review",
+      "citationKey": "veroniki_jackson_viechtbauer2016_tau_review",
+      "type": "article",
+      "title": "Methods to estimate the between-study variance and its uncertainty in meta-analysis",
+      "authors": [
+        "Veroniki AA",
+        "Jackson D",
+        "Viechtbauer W",
+        "Bender R",
+        "Bowden J",
+        "Knapp G",
+        "Kuss O",
+        "Higgins JPT",
+        "Langan D",
+        "Salanti G"
+      ],
+      "year": 2016,
+      "publication": {
+        "journal": "Research Synthesis Methods",
+        "volume": 7,
+        "issue": 1,
+        "pages": "55-79"
+      },
+      "identifiers": {
+        "DOI": "10.1002/jrsm.1164"
+      },
+      "canonicalDOI": "https://doi.org/10.1002/jrsm.1164",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://doi.org/10.1002/jrsm.1164"
+        },
+        {
+          "label": "Full text",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4950030/"
+        },
+        {
+          "label": "Publisher",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1164"
+        }
+      ],
+      "hasJapaneseAnnotation": true,
+      "noteJa": "<p>メタ解析における研究間分散 τ² の推定量と不確実性評価法を体系的にレビューした論文。rma の複数の tau² estimator とその信頼区間の選択肢を俯瞰する理論的背景・比較資料として参照し、個別推定量の原著とは区別する。</p>",
+      "apiFunctions": [
+        "rma"
+      ],
+      "apiAreas": [
+        "hypothesis-tests"
+      ],
+      "sourceFiles": [
+        "src/models/metaAnalysis.ts"
       ]
     },
     {
