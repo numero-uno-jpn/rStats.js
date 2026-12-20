@@ -21548,10 +21548,27 @@
     },
     "quade1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1979.10481670",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Dana Quade, journal, volume 74, issue 367, pages 680–683, DOI, and abstract.",
+            "notes": "The publisher page confirms the weighted-rankings procedure for complete blocks with additive block effects."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21570,10 +21587,30 @@
     },
     "quadpack1983_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/978-3-642-61786-7",
+            "checkedOn": "2026-12-21",
+            "supports": "Title and subtitle, four authors and order, 1983 copyright, publisher, first edition, Springer Series in Computational Mathematics volume 1, hardcover ISBN 9783540125532, eBook ISBN, DOI, and VIII + 304 pages.",
+            "notes": "The publisher record confirms the protected DOI and exact original print ISBN; the eBook ISBN was assigned in 2012."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21592,10 +21629,26 @@
     },
     "r_base_pretty_manual_2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "documentation title",
+          "function name",
+          "package",
+          "package version",
+          "author/corporate author",
+          "manual build date",
+          "official URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "R Core Team (official R-devel base documentation)",
+            "url": "https://stat.ethz.ch/R-manual/R-devel/library/base/html/pretty.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Documentation title 'Pretty Breakpoints', function pretty, base package, package version 4.7.0, and R-devel documentation.",
+            "notes": "The page footer identifies base package version 4.7.0; the R 4.7.0 build date is 7 August 2026 in the corresponding official package manual."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21614,10 +21667,26 @@
     },
     "r_covwt_manual": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "documentation title",
+          "function name",
+          "package",
+          "package version",
+          "author/corporate author",
+          "manual build date",
+          "official URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "R Core Team (official R-devel stats documentation)",
+            "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cov.wt.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Documentation title 'Weighted Covariance Matrices', function stats::cov.wt, package stats version 4.7.0, usage, and method details.",
+            "notes": "The page footer identifies stats package version 4.7.0; the official package reference manual gives the corresponding 2026 build metadata."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21636,10 +21705,26 @@
     },
     "r_stats_manual_2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "manual title",
+          "package",
+          "version",
+          "author/corporate author",
+          "maintainer",
+          "manual build date",
+          "official URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "R Core Team (official R-devel package reference manual)",
+            "url": "https://stat.ethz.ch/CRAN/doc/manuals/r-devel/packages/stats/refman/stats.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Package title, version 4.7.0, author R Core Team and contributors, maintainer, license, and built date 7 August 2026.",
+            "notes": "The package manual itself lists version 4.7.0 and the exact build date; it is the current R-devel stats reference manual checked on 21 December 2026."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21658,10 +21743,34 @@
     },
     "rao1948": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Royal Statistical Society (official journal publisher)",
+            "url": "https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2517-6161.1948.tb00008.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author C. Radhakrishna Rao, journal, volume 10, issue 2, pages 159–193, DOI, and first publication date July 1948.",
+            "notes": "The publisher issue record confirms the article and its discussion in the following pages."
+          },
+          {
+            "source": "Oxford Academic (issue table of contents)",
+            "url": "https://academic.oup.com/jrsssb/issue/10/2",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author, issue, page range, and DOI.",
+            "notes": "The issue contents independently confirm the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21680,10 +21789,27 @@
     },
     "reinsch1967": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official journal publisher)",
+            "url": "https://link.springer.com/article/10.1007/BF02162161",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal Numerische Mathematik, volume 10, issue 3, pages 177–183, DOI, and publication date 1967.",
+            "notes": "The publisher record confirms the original spline-smoothing article and citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21702,10 +21828,34 @@
     },
     "revelle_zinbarg2009": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Original article PDF (author-hosted copy)",
+            "url": "https://personality-project.org/dev/pdf/RevelleZinbarg2009.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 74, issue 1, March 2009, pages 145–154, DOI, and first page.",
+            "notes": "The original first page confirms the 2009 issue citation and author order."
+          },
+          {
+            "source": "Cambridge University Press / Psychometrika (current journal platform)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/coefficients-alpha-beta-omega-and-the-glb-comments-on-sijtsma/7F80B49C0794420DCFAC7CBA771A542B",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, volume, issue, pages, DOI, and the platform's 2025 online republication date.",
+            "notes": "The platform's 2025 date reflects journal-platform migration, not the original 2009 publication."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21724,10 +21874,33 @@
     },
     "richardson1911": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Royal Society Publishing (official journal publisher)",
+            "url": "https://royalsocietypublishing.org/doi/10.1098/rsta.1911.0009",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author L. F. Richardson, journal, volume 210, pages 307–357, DOI, and publication year 1911.",
+            "notes": "The publisher record confirms the original paper and its finite-difference treatment of differential-equation problems."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i205588",
+            "checkedOn": "2026-12-21",
+            "supports": "Volume 210 (1911), article title, author, and pages 307–357.",
+            "notes": "The issue contents independently confirm the article's page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21746,10 +21919,35 @@
     },
     "richardson2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.4116",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 30, issue 8, first page 890, DOI, and publication date 15 April 2011.",
+            "notes": "The publisher record identifies this as a comment/letter, not a conventional multi-page research article."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21432882/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, date, journal, volume, issue, page 890, DOI, PMID, and author reply at pages 891–892.",
+            "notes": "PubMed clarifies that the cited item itself is page 890; the author reply occupies pages 891–892."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
