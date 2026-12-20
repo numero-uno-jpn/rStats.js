@@ -22905,10 +22905,36 @@
     },
     "ruecker_schwarzer2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature / BMC Medical Research Methodology (official publisher)",
+            "url": "https://link.springer.com/article/10.1186/s12874-015-0060-8",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 15, article number 58, DOI, publication date 31 July 2015, and abstract.",
+            "notes": "The publisher confirms the P-score method and article-number citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26227148/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, article number, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22927,10 +22953,43 @@
     },
     "ruecker2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "duplicate identity"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference",
+            "existingValue": "Separate citation key ruecker2012",
+            "proposedValue": "Duplicate of rucker2012; consolidate or designate one canonical ID",
+            "explanation": "Both entries identify the same Rücker (2012) article with DOI 10.1002/jrsm.1058, volume 3, issue 4, pages 312–324. The latter adds a PMID and uses the same author spelling with diacritic."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1058",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Gerta Rücker, journal, volume 3, issue 4, pages 312–324, DOI, and publication date.",
+            "notes": "This is the same publisher record used for rucker2012."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26053424/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author with umlaut, publication date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22949,10 +23008,34 @@
     },
     "sammon1969": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "IEEE Xplore (official journal publisher)",
+            "url": "https://ieeexplore.ieee.org/document/1671271/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author John W. Sammon Jr., journal, volume C-18, issue 5, pages 401–409, DOI, and publication date 31 May 1969.",
+            "notes": "The publisher record confirms the nonlinear mapping article and full citation."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1361418520804055680",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, May 1969, journal, volume, issue, pages, and DOI.",
+            "notes": "The national bibliographic record independently confirms the issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22971,10 +23054,34 @@
     },
     "sato_greenland_robins1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Original correspondence PDF",
+            "url": "https://eurekamag.com/research/062/055/062055868.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all three authors and order, letter/correspondence format, journal, volume 45, issue 4, pages 1323–1324, and article text.",
+            "notes": "The first page identifies the correspondence and its exact printed citation."
+          },
+          {
+            "source": "EurekaMag bibliographic record",
+            "url": "https://eurekamag.com/research/062/055/062055868.php",
+            "checkedOn": "2026-12-21",
+            "supports": "Authors, title, Biometrics 45(4), pages 1323–1324, 1989, and DOI 10.2307/2531784.",
+            "notes": "The bibliographic record independently confirms the protected DOI and page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22993,10 +23100,34 @@
     },
     "satterthwaite1946": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i350476",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal Biometrics Bulletin, volume 2, issue 6, pages 110–114, and DOI 10.2307/3002019.",
+            "notes": "The December 1946 issue contents list the article at pages 110–114."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20287815/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, date, journal, volume, issue, and pages.",
+            "notes": "PubMed independently confirms the article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23015,14 +23146,45 @@
     },
     "scheffe1953": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/40/1-2/87/338564",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Henry Scheffé, journal, volume 40, combined issue 1–2, pages 87–110, DOI, publication date, and abstract.",
+            "notes": "The publisher explicitly links a correction in Biometrika 56(1), page 229, March 1969, DOI 10.1093/biomet/56.1.229."
+          },
+          {
+            "source": "Oxford Academic (official correction notice)",
+            "url": "https://academic.oup.com/biomet/article/56/1/229/227983",
+            "checkedOn": "2026-12-21",
+            "supports": "Correction citation, volume 56, issue 1, page 229, March 1969, and DOI.",
+            "notes": "The correction notice should be considered when checking the exact method."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "published correction",
+            "existingValue": "The note describes Scheffé's all-contrasts procedure without noting the 1969 correction.",
+            "proposedValue": "Add a brief reference to the published correction and ensure exact formulas are checked against it.",
+            "explanation": "The official publisher page for the 1953 paper links a correction in Biometrika 56(1), page 229 (1969)."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -23037,10 +23199,34 @@
     },
     "schmid_leiman1957": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Psychometrika (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/development-of-hierarchical-factor-solutions/A51D885B2C1017C371EE96F340BD2B9F",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 22, issue 1, pages 53–61, DOI, and March 1957 issue date.",
+            "notes": "The publisher platform's 2025 online date is a journal-migration date; the original issue date is March 1957."
+          },
+          {
+            "source": "Original article scan",
+            "url": "https://gwern.net/doc/psychology/1957-schmid.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title page, author spellings, volume, issue, date, and page range.",
+            "notes": "The scan confirms the original printed citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23059,10 +23245,35 @@
     },
     "schmoor_sauerbrei_schumacher2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2820000229%2919%3A4%3C441%3A%3AAID-SIM349%3E3.0.CO%3B2-N",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 19, issue 4, pages 441–452, DOI, first publication date 23 February 2000, and abstract.",
+            "notes": "The publisher record confirms the original article and its sample-size/power formula for prognostic-factor studies."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10694729/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23081,10 +23292,34 @@
     },
     "schnabel_koonatz_weiss1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM (official journal publisher)",
+            "url": "https://dl.acm.org/doi/10.1145/6187.6192",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 11, issue 4, pages 419–440, DOI, and abstract.",
+            "notes": "The publisher abstract describes the UNCMIN and REVMIN modular systems for unconstrained minimization."
+          },
+          {
+            "source": "National Bureau of Standards publications catalogue",
+            "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-cf853e8a39163b8a1871934d3b50158d/pdf/GOVPUB-C13-cf853e8a39163b8a1871934d3b50158d.pdf#page=142",
+            "checkedOn": "2026-12-21",
+            "supports": "Authors Robert B. Schnabel, John E. Koonatz, Barry E. Weiss, report date, and the 1985 ACM journal citation.",
+            "notes": "The government catalogue confirms the author spelling Koonatz and the journal pagination."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23103,10 +23338,35 @@
     },
     "schoenfeld1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6354290/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author David A. Schoenfeld, journal, volume 39, issue 2, pages 499–503, publication date June 1983, and PMID.",
+            "notes": "The abstract describes the sample-size formula for proportional-hazards regression with concomitant information."
+          },
+          {
+            "source": "JSTOR (official journal archive)",
+            "url": "https://www.jstor.org/stable/2531021",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, issue citation, pages, and DOI 10.2307/2531021.",
+            "notes": "The JSTOR record confirms the protected DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
