@@ -277,6 +277,8 @@ The new `references-review.json` file contains one review entry for every canoni
 
 The new `references-locales.json` file contains annotation text only. It is keyed by existing reference IDs and supports `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. It must not duplicate bibliographic metadata or API/source-file lists. Only fact-checked annotations should be treated as approved; provisional drafts must remain marked `needs_review` in the ledger.
 
-The current ledger has 667 entries, 28 records with documented screening issues, and 49 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
+The current ledger has 667 entries, 32 records with documented screening issues, and 63 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
+
+The review ledger additionally records a second suspected duplicate pair: `begg_mazumdar1994` and `begg1994` identify the same 1994 Begg–Mazumdar publication. Both IDs remain intact pending an explicit deduplication decision. The `bell_mccaffrey2002_report` entry is also flagged because the source is published as an article in *Survey Methodology*, although the current record type is `report`.
