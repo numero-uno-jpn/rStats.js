@@ -1888,6 +1888,66 @@
         "ja": "同じ種類の2者からなる交換可能なダイアド（例：同じ属性の成人2人）について、個人がダイアド内にネストされることによる依存を考慮した相関分析法を提案した論文。2変数間の相関検定と、全体相関を個人レベル・ダイアドレベルの関係に分解する方法を示す。Griffin–Gonzalez（1995）の交換可能ケースは、Gonzalez–Griffin（1999）の区別可能ケースと対になる。",
         "en": "This paper develops correlational methods for exchangeable dyads whose two members belong to the same class (for example, two adults of the same category), accounting for the dependence created by individuals nested within dyads. It provides tests of correlations between two variables and a method for decomposing an overall correlation into individual-level and dyad-level relationships. The exchangeable case in Griffin and Gonzalez (1995) complements the distinguishable case in Gonzalez and Griffin (1999)."
       }
+    },
+    "grubbs1950": {
+      "note": {
+        "ja": "単一の外れ値候補を、標本平均からの最大標準化偏差に基づいて検定するGrubbs検定の原著論文。正規母集団を仮定し、最大絶対偏差の統計量とその臨界値を用いる。rStats.jsの`grubbsTest`および対応する分布関数の方法論的出典である。",
+        "en": "This is the original paper for Grubbs' test, which tests a single suspected outlier using the maximum standardized deviation from the sample mean. It assumes a normally distributed population and uses the maximum absolute deviation statistic with its corresponding critical value. It is the methodological source for rStats.js's `grubbsTest` and its associated distribution functions."
+      }
+    },
+    "guerrero1993": {
+      "note": {
+        "ja": "時系列解析でBox–Cox型のべき変換を選択するため、分散安定化と元尺度での予測バイアス低減という2つの手順を提案した論文。変換選択法は特定の時系列モデルに依存せず、rStats.jsの`boxCoxLambda(method=\"guerrero\")`および`autoArima(lambda=\"auto\")`に関係する。",
+        "en": "This paper proposes two procedures for choosing power transformations in time-series analysis: one for variance stabilization and another for reducing forecast bias on the original scale. The transformation-selection methods are essentially model-independent and are relevant to rStats.js's `boxCoxLambda(method=\"guerrero\")` and `autoArima(lambda=\"auto\")`."
+      }
+    },
+    "guttman1945": {
+      "note": {
+        "ja": "再検査信頼性とテスト得点の信頼性を分析するため、信頼性係数の6つの下限（Guttmanのλ1〜λ6）を体系化した原著論文。CronbachのαはGuttmanのλ3に対応し、λ6とは別の係数である。rStats.jsの`cronbachAlpha`はα（λ3）を計算するため、この論文は信頼性理論の基礎資料となる。",
+        "en": "This paper develops six lower bounds for the reliability of test scores (Guttman's λ1 through λ6) and provides a framework for analysing test–retest reliability. Cronbach's alpha corresponds to Guttman's λ3, not λ6. Since rStats.js's `cronbachAlpha` computes alpha (λ3), this paper is foundational background for its reliability theory."
+      }
+    },
+    "haberman1972": {
+      "note": {
+        "ja": "分割表の階層対数線形モデルを適合する方法を扱い、周辺度数制約を満たす反復比例調整（IPF）を用いた計算手順を示す論文。rStats.jsの`loglin`・`loglm`における対数線形モデルの適合と周辺度数制約の理論的・計算的背景となる。1976年に本論文の訂正が公表されているため、原著と訂正を併せて参照する。",
+        "en": "This paper describes methods for fitting hierarchical log-linear models to contingency tables, including iterative proportional fitting (IPF) to satisfy marginal constraints. It provides theoretical and computational background for fitting log-linear models and marginal constraints in rStats.js's `loglin` and `loglm`. A correction to the original article was published in 1976, so the paper and its correction should be consulted together."
+      }
+    },
+    "haberman1973": {
+      "note": {
+        "ja": "クロス分類表の対数線形モデルにおいて、各セルの残差を適切に標準化して解釈する方法を提示した論文。調整済み残差を用いることで、全体の適合度検定後に、どのセルがモデルの期待値より多い・少ないかを診断できる。rStats.jsの`loglmResiduals`におけるHaberman型調整済み残差の方法論的出典である。",
+        "en": "This paper develops methods for standardizing and interpreting cell residuals in log-linear models for cross-classified tables. Adjusted residuals can be used after an overall goodness-of-fit assessment to identify cells whose observed counts are higher or lower than expected under the model. It is the methodological source for the Haberman-style adjusted residuals in rStats.js's `loglmResiduals`."
+      }
+    },
+    "hainmueller2012": {
+      "note": {
+        "ja": "二値処置を含む観察研究で、処置群と対照群の共変量モーメントを指定した値に一致させるentropy balancingを提案した論文。最大エントロピーの再重み付けにより、平均だけでなく分散などの高次モーメントも直接バランスさせる。rStats.jsの`weightit(method=\"ebal\")`の原著である。",
+        "en": "This paper introduces entropy balancing for observational studies with binary treatments. It uses maximum-entropy reweighting to make prespecified covariate moments agree between treated and control groups, balancing not only means but also variances and potentially higher moments. It is the original methodological source for rStats.js's `weightit(method=\"ebal\")`."
+      }
+    },
+    "hairer_noersett_wanner1993_book": {
+      "note": {
+        "ja": "非剛性常微分方程式の数値解法を体系的に扱う第2改訂版の教科書。Runge–Kutta法、埋め込み型公式、刻み幅制御、多段法などの理論と安定性を解説する。rStats.jsのODE積分器に対する数値解析上の背景資料であり、固定刻みEuler・Heun・古典的RK4の各係数を直接導入した原典ではない。",
+        "en": "The second revised edition is a comprehensive textbook on numerical methods for nonstiff ordinary differential equations. It covers Runge–Kutta methods, embedded formulas, step-size control, multistep methods, and stability. It provides numerical-analysis background for rStats.js's ODE integrators, but is not the original source for the specific coefficients of fixed-step Euler, Heun, or classical RK4 methods."
+      }
+    },
+    "halekoh_hojsgaard2014": {
+      "note": {
+        "ja": "線形混合モデルの固定効果構造を検定するため、Kenward–Roger近似によるF検定とパラメトリック・ブートストラップを実装したRの`pbkrtest`パッケージ論文。小〜中標本での漸近カイ二乗検定の問題を扱い、rStats.jsの`kenwardRoger`や混合モデルの検定機能に関係する。一般的な`emmeans`・`contrast`・`pairs` API全体の出典ではない。",
+        "en": "This paper describes the R package `pbkrtest`, which implements Kenward–Roger F tests and parametric-bootstrap tests for hypotheses about the fixed-effects structure of linear mixed models. It addresses the poor performance of asymptotic chi-square tests in small and moderate samples and is relevant to rStats.js's `kenwardRoger` and mixed-model testing functions. It is not a source for the full general-purpose `emmeans`, `contrast`, or `pairs` API."
+      }
+    },
+    "hampel1974": {
+      "note": {
+        "ja": "推定量を汎関数とみなしたときの一次微分として影響曲線（influence curve）を定式化し、推定量の局所的な頑健性を評価する理論を展開した論文。トリム平均、Winsor化平均、Huber推定量、最尤推定・M推定などを例に、外れ値への感度を分析する。Hampel型ψ関数の具体的な三分割形状は、Hampel et al.（1986）の教科書も併せて参照する。",
+        "en": "This paper formulates the influence curve as the first derivative of an estimator viewed as a functional and develops a theory for assessing local robustness. It discusses trimmed and Winsorized means, Huber estimators, maximum likelihood, and M-estimators as examples for analysing sensitivity to contamination. For the explicit three-part form of Hampel's ψ-function, consult the later textbook by Hampel et al. (1986) as well."
+      }
+    },
+    "hampel1986_book": {
+      "note": {
+        "ja": "影響関数に基づくロバスト統計学を体系化した教科書。ロバスト位置・尺度推定、M推定、回帰、影響関数、Hampelの三分割redescending ψ関数などを詳述する。rStats.jsの`psiHampel`・`rlm`・`rlmVcov`の理論的背景となり、中央値絶対偏差（MAD）などのロバスト尺度についても解説する。",
+        "en": "This textbook develops robust statistics based on influence functions. It covers robust location and scale estimation, M-estimation, regression, influence curves, and Hampel's three-part redescending ψ-function in detail. It provides theoretical background for rStats.js's `psiHampel`, `rlm`, and `rlmVcov`, and also discusses robust scale measures such as the median absolute deviation (MAD)."
+      }
     }
   }
 }
