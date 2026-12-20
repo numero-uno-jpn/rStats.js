@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "locales": [
+    "ja",
+    "en",
+    "de",
+    "es",
+    "fr",
+    "ko",
+    "pt",
+    "zh"
+  ],
+  "references": {
+    "agresti2012": {
+      "note": {
+        "ja": "カテゴリカルデータ解析の第3版。分割表、ロジスティック回帰、順序カテゴリデータ、対数線形モデルなどを体系的に扱う。既存の第3版の書誌情報は確認できたが、第4版が2024年に刊行されたという記述は出版社情報で確認できていないため、版の更新情報は別途確認する。",
+        "en": "Third edition of a comprehensive textbook on categorical data analysis, covering contingency tables, logistic regression, ordinal data, and loglinear models. The third-edition record is supported; a claim that a fourth edition appeared in 2024 has not been confirmed from publisher information and should be checked separately."
+      }
+    },
+    "fagerland2017_book": {
+      "note": {
+        "ja": "2×2表から多次元分割表までを扱う分割表解析の教科書。各種検定、効果量、信頼区間を含む方法を体系的に解説する。特定の査読対応を正当化するための権威としてではなく、手法の選択と解釈を確認する方法論資料として参照する。",
+        "en": "A textbook on contingency-table analysis, ranging from 2×2 tables to multidimensional tables. It provides a systematic treatment of tests, effect measures, and confidence intervals. It is best cited as a methodological reference for selecting and interpreting methods, rather than as an authority to invoke in a reviewer rebuttal."
+      }
+    },
+    "zou2004": {
+      "note": {
+        "ja": "二値アウトカムのリスク比を直接推定するため、対数リンクのポアソン回帰にロバスト分散推定を組み合わせる方法を検討した論文。log-binomialモデルの収束上の問題を避ける実用的な選択肢として、コホート研究や横断研究で用いられる。推定の妥当性は研究デザインやモデル条件に依存し、常に正しい推定値を保証するものではない。",
+        "en": "This paper examines modified Poisson regression, combining a log-link Poisson model with robust variance estimation to estimate risk ratios for binary outcomes. It is used as a practical alternative when log-binomial models have convergence difficulties. Its validity depends on the study design and model conditions; it does not guarantee correct estimates in every setting."
+      }
+    },
+    "lancaster1961": {
+      "note": {
+        "ja": "離散分布に基づく検定で mid-p 値を論じた論文。観測結果と同じ確率を持つ部分の確率質量を半分だけ加えることで、通常の正確検定に生じる保守性を緩和する考え方を示す。",
+        "en": "This paper discusses the mid-p value for tests based on discrete distributions. The approach adds half the probability mass associated with the observed outcome, reducing the conservatism that can arise with conventional exact tests."
+      }
+    },
+    "fagerland2013": {
+      "note": {
+        "ja": "対応のある二値データに対するMcNemar検定について、漸近検定、連続性補正付き漸近検定、条件付き正確検定、mid-p検定を比較した研究。mid-pと通常の漸近検定は、検討された条件で正確条件付き検定より良好な性能を示した。推奨は標本規模や評価基準を踏まえて解釈し、すべての条件に一律に適用しない。",
+        "en": "This study compares asymptotic, continuity-corrected asymptotic, exact conditional, and mid-p procedures for McNemar's test with matched binary data. The mid-p and ordinary asymptotic procedures performed better than the exact conditional procedure under the scenarios studied. Recommendations should be interpreted in light of sample size and evaluation criteria, not treated as universal for every setting."
+      }
+    },
+    "gibbons_pratt1975": {
+      "note": {
+        "ja": "離散分布におけるp値の解釈と両側検定の順序付けを論じた論文。minimum-likelihood principleは、観測結果以下の確率を持つ結果の確率を合計する考え方を与える。ただし、分布によっては直感に反する結果を生じ得るため、両側p値の定義を明示し、適用上の限界を考慮する必要がある。",
+        "en": "This paper discusses p-value interpretation and ordering for two-sided tests of discrete distributions. The minimum-likelihood principle sums probabilities of outcomes no more likely than the observed outcome. Because this ordering can produce counterintuitive results for some distributions, the chosen definition of a two-sided p-value and its limitations should be made explicit."
+      }
+    },
+    "fagerland2014": {
+      "note": {
+        "ja": "対応のある二値比率について、複数の検定法と信頼区間の性能を比較した研究。McNemar検定のp値だけでなく、比率差、比率比、オッズ比などの効果量と区間推定を併せて検討する際の方法論的資料となる。",
+        "en": "This study compares tests and confidence-interval procedures for paired binary proportions. It provides methodological guidance for considering effect measures and interval estimates—including differences, ratios, and odds ratios—alongside the p-value from McNemar's test."
+      }
+    },
+    "cox1972": {
+      "note": {
+        "ja": "Cox比例ハザードモデルを提示した原著論文。ベースラインハザードを特定のパラメトリック分布に仮定せず、回帰係数を条件付き尤度に基づいて推定する枠組みを示した。後に部分尤度と呼ばれる方法の基礎となった。",
+        "en": "The original paper introducing the Cox proportional-hazards model. It presents a framework for estimating regression coefficients without specifying a parametric form for the baseline hazard, using a conditional likelihood. This became the basis of the method later known as partial likelihood."
+      }
+    },
+    "kaplan1958": {
+      "note": {
+        "ja": "打ち切りを含む観測から生存関数を推定する積極限推定量を提示した原著論文。通常の解釈には、打ち切り機構が生存時間と独立であるなどの条件が必要であり、打ち切りの多さや標本数だけで推定の妥当性を判断することはできない。",
+        "en": "The original paper presenting the product-limit estimator for estimating a survival function from censored observations. Its usual interpretation requires assumptions such as independence between the censoring mechanism and survival time. Validity cannot be judged from sample size or the amount of censoring alone."
+      }
+    },
+    "preacher2010": {
+      "note": {
+        "ja": "マルチレベル構造方程式モデリングによって、媒介過程の個人内効果と集団間効果を区別して評価する一般的枠組みを示した論文。従来の分析で異なるレベルの間接効果が混同され得る問題を扱い、レベル別の効果を明示的にモデル化する。",
+        "en": "This paper presents a general multilevel structural equation modeling framework for distinguishing within-cluster and between-cluster mediation effects. It addresses the risk that indirect effects at different levels may be conflated in conventional analyses and models level-specific effects explicitly."
+      }
+    },
+    "vanbuuren2011": {
+      "note": {
+        "ja": "連鎖方程式による多重代入（MICE）のR実装を解説した論文。変数ごとに条件付き代入モデルを指定し、異なる型の変数を扱う。妥当な推論には欠測機構などの仮定が必要であり、MARは欠測が観測済み情報に依存し得ることを表す。MNARへの対応が自動的に保証されるわけではない。",
+        "en": "This paper describes the R implementation of multiple imputation by chained equations (MICE), in which conditional imputation models are specified for individual variables and can accommodate different data types. Valid inference depends on assumptions about the missingness mechanism. Under MAR, missingness may depend on observed information; MICE does not automatically guarantee valid inference under MNAR."
+      }
+    },
+    "austin2015": {
+      "note": {
+        "ja": "傾向スコアによる逆確率治療重み付け（IPTW）の実践的な方法論を整理した論文。重み付け後の共変量バランス評価、安定化重み、極端な重みへの対処などを論じる。適用時には重みの分布とバランス診断を確認する必要がある。",
+        "en": "This practical methods paper reviews inverse-probability-of-treatment weighting (IPTW) using propensity scores. It discusses post-weighting covariate-balance assessment, stabilized weights, and handling extreme weights. Applications should examine the weight distribution and balance diagnostics."
+      }
+    },
+    "pearson1895": {
+      "note": {
+        "ja": "回帰と親子間の遺伝に関する初期の論文。書誌レコードの題名表記には出版社記録との不一致が疑われ、またPearson積率相関係数の定義をこの論文に帰属させる根拠も未確定である。題名と方法史上の位置づけを原文で確認するまで、相関係数の原著として断定しない。",
+        "en": "An early paper on regression and inheritance between parents and offspring. The title in the current record may differ from the publisher's form, and the basis for attributing the formal definition of Pearson's product-moment correlation to this paper remains uncertain. Do not identify it as the definitive original source for the correlation coefficient until the original text and its historical role have been checked."
+      }
+    },
+    "mann1947": {
+      "note": {
+        "ja": "Mann–Whitney検定の原著論文。独立2標本について、一方の分布が他方より確率的に大きいかという問題を順位に基づいて扱う。一般には分布の同一性に関する検定として理解し、中央値差の検定と解釈するには分布形などの追加条件が必要である。",
+        "en": "The original paper on the Mann–Whitney test. It uses ranks to address whether one of two independent distributions is stochastically larger than the other. It is generally understood as a test concerning equality of distributions; interpreting it as a test of median differences requires additional assumptions, such as comparable distribution shapes."
+      }
+    },
+    "wilcoxon1945": {
+      "note": {
+        "ja": "順位に基づく2標本比較法を提示した原著論文で、符号順位法と順位和法の基礎となった。符号順位検定の位置・対称性に関する解釈と、順位和検定の分布比較としての解釈を区別し、どちらも無条件に中央値差の検定と説明しない。",
+        "en": "The original paper presenting rank-based methods for comparing samples and forming the basis of the signed-rank and rank-sum procedures. Distinguish the location and symmetry assumptions relevant to signed-rank inference from the distributional comparison represented by the rank-sum test; neither should unconditionally be described as a test of median differences."
+      }
+    },
+    "therneau2000_book": {
+      "note": {
+        "ja": "Coxモデルの拡張を扱う専門書。時間依存共変量、層別モデル、フレイルティなど、生存データの回帰モデルを理論と実例に沿って解説する。survivalパッケージそのものの設計・実装を主題とする書籍ではない。",
+        "en": "A specialized textbook on extensions of the Cox model. It discusses regression models for survival data, including time-dependent covariates, stratified models, and frailty, with theoretical development and examples. The design and implementation of the R survival package are not the book's primary subject."
+      }
+    },
+    "anderson1954": {
+      "note": {
+        "ja": "Anderson–Darling適合度検定に関する論文で、大標本臨界値を扱う。検定の最初の理論的提案そのものではないため、原著と説明する場合はAnderson and Darling (1952) と区別する。",
+        "en": "A paper on the Anderson–Darling goodness-of-fit test that addresses large-sample critical values. It is not the original theoretical proposal of the test; references to the foundational work should distinguish it from Anderson and Darling (1952)."
+      }
+    },
+    "nelson1972": {
+      "note": {
+        "ja": "打ち切りを含む故障時間データのハザードプロットを扱った論文。Nelson–Aalen累積ハザード推定量の歴史的背景の一つだが、生存関数を推定するKaplan–Meier法と同じ推定対象ではない。",
+        "en": "This paper concerns hazard plotting for censored failure-time data. It is part of the historical background of the Nelson–Aalen cumulative-hazard estimator, but the estimand is not the same as the survival function estimated by the Kaplan–Meier method."
+      }
+    },
+    "brunner2000": {
+      "note": {
+        "ja": "ノンパラメトリックなBehrens–Fisher問題について、漸近理論と小標本近似を提示した論文。2群の分散や分布形が異なる状況を許容し、確率的優越性に関わる相対効果を扱う。単純な分布同一性検定と説明しない。",
+        "en": "This paper develops asymptotic theory and a small-sample approximation for the nonparametric Behrens–Fisher problem. It allows the two groups to have different variances and distribution shapes and concerns a relative effect related to stochastic superiority. It should not be summarized simply as a test of identical distributions."
+      }
+    },
+    "mauchly1940": {
+      "note": {
+        "ja": "正規多変量分布の球面性を検定する方法を提示した論文。反復測定でいう球面性は、各測定時点間の差の分散が等しいという条件であり、共分散行列が複合対称であることと同義ではない。",
+        "en": "This paper presents a test of sphericity for a multivariate normal distribution. In repeated-measures analysis, sphericity means that the variances of pairwise differences among measurement occasions are equal; it is not equivalent to compound symmetry of the covariance matrix."
+      }
+    },
+    "passing1983": {
+      "note": {
+        "ja": "2つの分析測定法の比較に用いるPassing–Bablok回帰を提示した論文。順位に基づく回帰手法として、測定法間の比例・一定バイアスを評価する際に用いられる。相関の高さだけで測定法の一致を判断する方法ではない。",
+        "en": "This paper presents Passing–Bablok regression for comparing two analytical measurement methods. The rank-based regression procedure is used to assess proportional and constant bias between methods. Agreement should not be inferred from a high correlation alone."
+      }
+    }
+  }
+}
