@@ -3675,13 +3675,30 @@
     },
     "cailliez1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Psychometrika",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/analytical-solution-of-the-additive-constant-problem/EF67AF89E7F7B20FC7B34147407297E2",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 48, issue 2, pages 305–308, June 1983 and DOI; abstract states the smallest additive constant is the largest eigenvalue of a 2n×2n matrix.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3697,13 +3714,30 @@
     },
     "cain_lange1984": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/6386066/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 40, issue 2, pages 493–499, June 1984 and DOI; abstract describes approximate case influence for Cox regression.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3719,13 +3753,30 @@
     },
     "cameron_miller2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "UC eScholarship / Journal of Human Resources",
+            "url": "https://escholarship.org/uc/item/1jq5d0pq",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 50, issue 2, pages 317–372, 2015 and DOI; full text addresses cluster-robust inference, few clusters and multiway clustering.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -3741,13 +3792,30 @@
     },
     "cameron_trivedi1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Journal of Applied Econometrics",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/jae.3950010104",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 1, issue 1, pages 29–53, January 1986 and DOI; abstract covers Poisson, compound Poisson and alternative count-data models.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3803,13 +3871,30 @@
     },
     "carkeet2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Optometry and Vision Science",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1097/OPX.0000000000000513",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 92, issue 3, pages e71–e80, March 2015 and DOI; abstract specifies exact parametric confidence intervals assuming normally distributed paired differences.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3825,14 +3910,38 @@
     },
     "carpenter_bithell2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Statistics in Medicine",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10797513/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 19, issue 9, pages 1141–1164, May 2000 and DOI; abstract describes a practical review of bootstrap resampling and confidence-interval methods.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "percentile interval implementation",
+            "existingValue": "Claims that type-7 percentile intervals are grounded in this article",
+            "proposedValue": "Describe the article as a review of bootstrap confidence-interval methods; cite R quantile documentation or a dedicated source for type-7 interpolation",
+            "explanation": "The article reviews bootstrap CI procedures but does not establish R's type-7 quantile interpolation convention. That implementation detail is not supported by the paper."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -3847,13 +3956,30 @@
     },
     "casagrande_pike1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/719125/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 34, issue 3, pages 483–486, September 1978; abstract confirms sample-size formula for comparing two binomial distributions.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -3869,13 +3995,30 @@
     },
     "cephes_doubledoc": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Netlib / Cephes documentation",
+            "url": "https://netlib.sandia.gov/cephes/doubldoc.html",
+            "checkedOn": "2026-12-20",
+            "supports": "Official double-precision special-functions documentation and library scope; cross-checks the author's dated distribution record.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -3891,13 +4034,30 @@
     },
     "chalmers2012_mirt": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software",
+            "url": "https://www.jstatsoft.org/article/view/v048i06",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 48, issue 6, pages 1–29, May 2012 and DOI; abstract describes multidimensional IRT and maximum-likelihood/stochastic estimation.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3913,13 +4073,30 @@
     },
     "chambers_freeny_heiberger1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / Statistical Models in S",
+            "url": "https://www.routledge.com/Statistical-Models-in-S/Chambers-Hastie/p/book/9780203738535",
+            "checkedOn": "2026-12-20",
+            "supports": "Book title, editors, copyright year 1992, publisher and chapter 5 authors/title; chapter begins on page 145 in the book preview.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3935,13 +4112,37 @@
     },
     "chatfield_yar1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": "10.1016/0169-2070(91)90030-2",
+            "proposedValue": "10.1016/0169-2070(91)90030-Y",
+            "explanation": "The publisher's article record identifies the DOI suffix as uppercase Y, not the digit 2."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Elsevier / International Journal of Forecasting",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/016920709190030Y",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 7, issue 1, pages 31–37, May 1991; correct DOI is 10.1016/0169-2070(91)90030-Y, differing from the existing record.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3957,13 +4158,37 @@
     },
     "cheng1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": "No DOI recorded in protected references.yaml",
+            "proposedValue": "10.1145/359460.359482",
+            "explanation": "The ACM DOI record resolves to Cheng's 1978 beta-variate generation article; record this missing identifier for later bibliography maintenance."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "ACM / Communications of the ACM",
+            "url": "https://doi.org/10.1145/359460.359482",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 21, issue 4, pages 317–322, 1978 and DOI; existing record omits the DOI.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3979,13 +4204,30 @@
     },
     "choi2011_lordif": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software",
+            "url": "https://www.jstatsoft.org/article/view/v039i08",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 39, issue 8, pages 1–30, March 2011 and DOI; abstract describes iterative hybrid ordinal-logistic/IRT DIF detection and Monte Carlo criteria.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4001,13 +4243,30 @@
     },
     "chou_owen_borrego1990": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Quality Technology",
+            "url": "https://www.tandfonline.com/toc/ujqt20/22/3",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 22, issue 3, pages 223–229 and DOI; abstract describes lower confidence limits for Cp, CPU, CPL and Cpk.",
+            "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
