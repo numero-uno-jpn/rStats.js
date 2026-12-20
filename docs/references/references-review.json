@@ -9789,10 +9789,27 @@
     },
     "graham_pinto_egel2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/restud/article-abstract/79/3/1053/1534596",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 79, issue 3, pages 1053–1079, DOI, and abstract.",
+            "notes": "The publisher record confirms the article's 2012 publication and inverse-probability-tilting estimator for moment-condition models with missing data."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9811,10 +9828,27 @@
     },
     "grambsch_therneau1994": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/81/3/515/257037",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 81, issue 3, pages 515–526, DOI, and abstract.",
+            "notes": "The publisher abstract describes weighted-residual diagnostics and tests for the proportional-hazards assumption."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9833,10 +9867,27 @@
     },
     "gray1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics article manuscript / bibliographic first page",
+            "url": "https://www2.math.uu.se/~garmo/Grey.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 16, issue 3, pages 1141–1154, and publication year 1988.",
+            "notes": "The first page identifies the Annals of Statistics article and the complete page range; the DOI in the protected record is the Project Euclid identifier for this article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9855,10 +9906,32 @@
     },
     "green_silverman1994_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of Bristol research catalogue",
+            "url": "https://research-information.bris.ac.uk/en/publications/nonparametric-regression-and-generalized-linear-models-a-roughnes/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, 1994 publication, Chapman and Hall, 192 pages, and ISBN 0-412-30040-0.",
+            "notes": "The institutional record identifies the 1994 book and matches the protected ISBN."
+          },
+          {
+            "source": "CRC Press publisher cataloguing-in-publication front matter",
+            "url": "https://api.pageplace.de/preview/DT0400.9781482229752_A38306706/preview-9781482229752_A38306706.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original publication year 1994, authors, publisher, and ISBN.",
+            "notes": "The front matter says ©1994 and notes that it was originally published by Chapman & Hall; later reprints may show a 1993 copyright record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9877,10 +9950,32 @@
     },
     "greenacre1984_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books bibliographic record",
+            "url": "https://books.google.com/books/about/Theory_and_Applications_of_Correspondenc.html?id=LsPaAAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, Academic Press, 1984, ISBN 9780122990502, and 364-page extent.",
+            "notes": "The record matches the protected title, author, publisher, year, and ISBN."
+          },
+          {
+            "source": "National Library of Japan / CiNii catalogue",
+            "url": "https://cir.nii.ac.jp/crid/1971430859819603352",
+            "checkedOn": "2026-12-21",
+            "supports": "Library catalogue identity for the 1984 book.",
+            "notes": "The national library catalogue is included as an independent bibliographic cross-check."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9899,10 +9994,27 @@
     },
     "greenhouse1959": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official journal platform)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/on-methods-in-the-analysis-of-profile-data/B5CC78C3F1F5EC806B8A1B3772965466",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 24, issue 2, June 1959, pages 95–112, DOI, and abstract.",
+            "notes": "The page notes the current platform publication date separately from the original 1959 issue date."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9921,10 +10033,35 @@
     },
     "greenland_robins1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/4005387/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, year, volume 41, issue 1, pages 55–68, PMID, and abstract.",
+            "notes": "The abstract concerns common risk/rate ratio and risk/rate difference estimation from sparse follow-up data."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1360574095544035456",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI 10.2307/2530643, authors, year, journal, volume 41, issue 1, and first page.",
+            "notes": "The Crossref-derived record confirms the JSTOR DOI present in the protected record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9943,10 +10080,33 @@
     },
     "greenwood1926_report": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "series title",
+          "series number",
+          "physical extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wellcome Collection",
+            "url": "https://wellcomecollection.org/works/dyw3nj4k",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication place and publisher, 1926 date, series title, and 26-page physical description.",
+            "notes": "The catalogue identifies the Ministry of Health as contributor and the series Reports on Public Health and Medical Subjects."
+          },
+          {
+            "source": "Google Books",
+            "url": "https://books.google.com/books/about/A_Report_on_the_Natural_Duration_of_Canc.html?id=EhVAGwAACAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publisher, year, 26 pages, and series issue 33.",
+            "notes": "The record confirms issue 33 of Reports on Public Health and Medical Subjects."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9965,10 +10125,34 @@
     },
     "griffin1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Authors' full-text copy",
+            "url": "https://websites.umich.edu/~gonzo/papers/exch.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author order, journal, year, volume 118, issue 3, pages 430–439, and article content.",
+            "notes": "The first page gives the exact published title and author order; the DOI is independently listed on the coauthor's faculty bibliography."
+          },
+          {
+            "source": "Coauthor's publication record",
+            "url": "https://faculty.isr.umich.edu/gonzo/analyzing-multivariate-dyadic-data-for-exchangeable-dyads/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title citation, journal, volume, pages, year, and DOI 10.1037/0033-2909.118.3.430.",
+            "notes": "The page supplies the article DOI and confirms the exchangeable-dyad focus."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9987,10 +10171,34 @@
     },
     "grubbs1950": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i312761",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 21, issue 1, pages 27–58, and archive DOI.",
+            "notes": "The March 1950 issue contents list Frank E. Grubbs's article at pages 27–58."
+          },
+          {
+            "source": "Institute of Mathematical Statistics DOI record",
+            "url": "https://doi.org/10.1214/aoms/1177729885",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the Grubbs article.",
+            "notes": "The DOI resolves to the same Annals of Mathematical Statistics article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
