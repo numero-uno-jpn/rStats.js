@@ -2920,6 +2920,66 @@
         "ja": "離散選択データに対する条件付きロジットモデルを定式化し、選択肢属性に基づく選択確率と係数推定を導いた論文。尤度比に基づくMcFadden擬似R²も提示し、線形回帰のR²とは異なる尺度として解釈する。rStats.jsの`clogit`・`multinomSummary`の条件付き選択モデルと擬似R²の直接の出典である。",
         "en": "This paper formulates the conditional logit model for discrete-choice data, deriving choice probabilities and coefficient estimation from alternative-specific attributes. It also introduces McFadden's likelihood-ratio-based pseudo-R², which should be interpreted on a scale different from the R² of linear regression. It is the direct source for the conditional-choice model in rStats.js's `clogit` and the pseudo-R² in `multinomSummary`."
       }
+    },
+    "mcgraw_wong1996": {
+      "note": {
+        "ja": "級内相関係数（ICC）のモデル、単位（単一測定・平均測定）、一致の定義（absolute agreement・consistency）を区別し、1要因・2要因のrandom/mixed ANOVAモデルに基づく検定と信頼区間を整理した論文。ICCの6形式そのものの原著はShrout & Fleiss（1979）であり、本論文は推論手順の体系化と実務的解釈の主要資料である。ICC(A,k)の信頼区間については1996年の訂正記事も参照する。",
+        "en": "This paper distinguishes ICC models, measurement units (single versus average measures), and agreement definitions (absolute agreement versus consistency), and organizes tests and confidence intervals for one-way and two-way random- and mixed-effects ANOVA models. The original source for the six ICC forms is Shrout and Fleiss (1979); McGraw and Wong is a major source for inferential procedures and practical interpretation. The 1996 correction should also be consulted for confidence intervals for ICC(A,k)."
+      }
+    },
+    "mchugh2012": {
+      "note": {
+        "ja": "医療研究における評価者間一致を題材に、単純一致率とCohenのκの違い、κの限界、解釈上の注意を解説したレビュー論文。著者は医療分野では従来のLandis–Koch区分が寛容すぎると論じ、κ<0.60を不十分、0.60–0.79をmoderate、0.80–0.90をstrong、0.90超をalmost perfectとする独自の目安を提案する。これは医療研究向けの著者提案であり、普遍的な合意基準ではない。",
+        "en": "This review discusses inter-rater agreement in healthcare research, contrasting raw percent agreement with Cohen's κ and explaining limitations and interpretive cautions. The author argues that the conventional Landis–Koch categories are too lenient for healthcare and proposes her own guide: κ below 0.60 is inadequate, 0.60–0.79 is moderate, 0.80–0.90 is strong, and above 0.90 is almost perfect. These are the author's recommendations for healthcare research, not universally accepted standards."
+      }
+    },
+    "mcnemar1947": {
+      "note": {
+        "ja": "対応のある二値データで、相関する2つの比率の差を評価するための2つの式を提示した原著ノート。現在のMcNemar検定で用いられるχ²統計量(b−c)²/(b+c)は、そのうちの一つに対応するカイ二乗同値として論文中で説明される。rStats.jsの`mcnemarTest`および対応のある2×2表の標本サイズ計算の基礎資料である。",
+        "en": "This original note presents two formulas for assessing the difference between correlated proportions in paired binary data. The chi-square statistic used in the standard McNemar test, (b−c)²/(b+c), is identified in the paper as the chi-square equivalent of one of those formulas. It provides the foundational source for rStats.js's `mcnemarTest` and sample-size calculations for paired 2×2 tables."
+      }
+    },
+    "edwards1948": {
+      "note": {
+        "ja": "McNemar（1947）が示した対応比率差の検定式に対し、離散性による連続性補正を複数提案した短報。rStats.jsの`mcnemarTest(correct=true)`が用いる(|b−c|−1)²/(b+c)型の補正の歴史的出典である。分数セルを許す実装では、補正後の差が負にならないよう0で下限処理するが、これは原著式に対する実装上の安全策である。",
+        "en": "This short paper proposes continuity corrections for the tests of correlated-proportion differences developed by McNemar (1947). It is the historical source for the form (|b−c|−1)²/(b+c) used by rStats.js's `mcnemarTest(correct=true)`. Because the implementation also accepts fractional cells, it floors the corrected difference at zero; this is an implementation safeguard beyond the original formula."
+      }
+    },
+    "meta_manual_9_0_0_2026": {
+      "note": {
+        "ja": "CRAN版`meta` 9.0-0（2026年11月公開）の公式リファレンスマニュアル。`metabin`・`metacont`・`metagen`・`metareg`・`metabias`などの引数、既定値、効果尺度、連続性補正、推定・表示オプションを照合するソフトウェア資料である。rStats.jsの対応関数とupstream APIの挙動を比較するために用いるが、upstreamの全オプションを実装していることや数値アルゴリズムが同一であることを意味しない。統計手法の原著・理論文献は別途参照する。",
+        "en": "The official reference manual for CRAN's `meta` 9.0-0, released in November 2026. It documents arguments, defaults, effect measures, continuity corrections, and estimation/display options for functions such as `metabin`, `metacont`, `metagen`, `metareg`, and `metabias`. It is a software reference for comparing rStats.js functions with the upstream API; it does not imply that rStats.js implements every upstream option or uses identical numerical algorithms. Original and theoretical sources for the statistical methods are cited separately."
+      }
+    },
+    "metafor_manual_5_2_1_2026": {
+      "note": {
+        "ja": "CRAN版`metafor` 5.2-1（2026年9月公開）の公式リファレンスマニュアル。`rma.uni`のτ²推定法・モデル制御、`rma.mv`の多変量分散成分・共分散構造・ML/REML、`rma.glmm`の効果尺度とモデル選択肢など、upstream APIの引数・既定値・実装選択肢を照合するソフトウェア資料である。RR・RD・PLN・PRなどexperimental measuresの扱いも含む。統計手法の原著ではなく、rStats.jsが全機能を実装していることを意味しない。",
+        "en": "The official reference manual for CRAN's `metafor` 5.2-1, released in September 2026. It documents upstream arguments, defaults, and implementation choices, including τ² estimators and controls in `rma.uni`, multivariate variance components and covariance structures with ML/REML in `rma.mv`, and effect measures and model options in `rma.glmm`. It also identifies experimental measures such as RR, RD, PLN, and PR. It is a software reference, not an original source for statistical methods or a claim that rStats.js implements every upstream feature."
+      }
+    },
+    "miettinen_nurminen1985": {
+      "note": {
+        "ja": "2群の率の差（RD）・比（RR）・オッズ比（OR）を比較するため、パラメータ制約付き推定とχ²ベースの区間・検定を論じた論文。RDとRRでは制約付き推定を提案し、ORについてはCornfieldおよびGartに由来する効率的score χ²の性質を説明する。rStats.jsの`oddsRatio(method=\"score\")`における制約付きscore推論の主要な方法論的資料だが、ORのscore統計量そのものを最初に提案した論文ではない。",
+        "en": "This paper discusses parameter-constrained estimation and chi-square-based intervals and tests for comparing two groups on the rate difference (RD), rate ratio (RR), and odds ratio (OR). It proposes constrained procedures for RD and RR; for OR, it explains the efficient-score chi-square function originating with Cornfield and extended by Gart. It is a principal methodological reference for constrained score inference in rStats.js's `oddsRatio(method=\"score\")`, but it is not the original proposal of the OR score statistic itself."
+      }
+    },
+    "mizumoto2008": {
+      "note": {
+        "ja": "効果量を研究論文で報告するための日本語の実践的解説。Cohenのd、相関係数r、η²・ω²などの基本概念、計算、解釈と報告上の注意を、外国語教育研究の例を用いて説明する。特定の効果量の原著ではなく、日本語で効果量の選択・報告を理解するための入門資料として参照する。",
+        "en": "This Japanese practical guide explains how to report effect sizes in research papers. Using examples from foreign-language education research, it introduces the concepts, calculations, interpretation, and reporting cautions for measures such as Cohen's d, correlation r, η², and ω². It is not the original source of any individual effect-size measure; it is an introductory reference for understanding effect-size selection and reporting in Japanese."
+      }
+    },
+    "montgomery2019_book": {
+      "note": {
+        "ja": "統計的品質管理を体系化したMontgomeryの第8版教科書（2019年）。X̄-R/S管理図、I-MR管理図、p・np・c・u管理図、工程能力分析、受入検査などを扱い、rStats.jsの`qcc`系APIの理論・実務上の背景となる。個々の管理図や工程能力指標の原著ではなく、方法の選択・設計・解釈を確認する標準的な教科書資料である。",
+        "en": "The eighth edition (2019) is Montgomery's comprehensive textbook on statistical quality control. It covers X-bar/R/S charts, I-MR charts, p/np/c/u charts, process-capability analysis, and acceptance sampling, providing theoretical and practical background for rStats.js's `qcc` APIs. It is not the original source of each control chart or capability index; it is a standard textbook for method selection, design, and interpretation."
+      }
+    },
+    "mood1954": {
+      "note": {
+        "ja": "順位スコアを用いて2群の尺度（ばらつき）の差を検定するMoodの二標本scale testを扱った論文。観測値の順位位置に基づく二乗スコアを用い、位置の差ではなく尺度の差を検出する。rStats.jsの`moodTest`が実装するのは中央値の差を検定するMood median testではない。実装で同順位のスコアを平均する処理は、論文の主題である尺度検定とは区別する。",
+        "en": "This paper concerns Mood's two-sample test of scale, which uses rank scores to test differences in variability between two groups. It uses squared scores based on ranked positions and targets scale differences rather than location differences. The `moodTest` function in rStats.js implements this scale test, not Mood's median test. The implementation's averaging of scores for tied positions is a tie-handling detail distinct from the paper's central scale-testing method."
+      }
     }
   }
 }
