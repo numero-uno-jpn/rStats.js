@@ -2008,6 +2008,66 @@
         "ja": "トレンド、季節、循環、不規則成分などの潜在成分から構成する構造時系列モデルと、状態空間表現・Kalmanフィルタ・Kalmanスムーザを体系化した教科書。ARIMAとは異なる成分解釈に基づく予測と平滑化を扱い、rStats.jsの`structTS`および`tsSmooth`の理論的背景となる。",
         "en": "This textbook develops structural time-series models built from latent components such as trend, seasonality, cycles, and irregular variation, together with their state-space representation, Kalman filter, and Kalman smoother. It covers forecasting and smoothing based on interpretable components rather than the ARIMA formulation and provides theoretical background for rStats.js's `structTS` and `tsSmooth`."
       }
+    },
+    "harville1977": {
+      "note": {
+        "ja": "分散成分の最尤推定（ML）と制限付き最尤推定（REML）の理論・計算を整理し、固定効果推定に伴う自由度損失を考慮するREMLの位置づけを解説した論文。混合線形モデルやメタ解析のランダム効果分散成分を推定する際の理論的背景となる。ML/REMLの原著そのものではなく、Patterson–Thompson（1971）などの先行研究を踏まえた体系的な解説である。",
+        "en": "This paper reviews the theory and computation of maximum-likelihood (ML) and restricted maximum-likelihood (REML) estimation of variance components, explaining how REML accounts for the loss of degrees of freedom from estimating fixed effects. It provides theoretical background for variance-component estimation in mixed linear models and random-effects meta-analysis. It is a synthesis of the ML/REML literature rather than the original proposal of REML, which is due to earlier work by Patterson and Thompson (1971)."
+      }
+    },
+    "hastie_tibshirani1990_book": {
+      "note": {
+        "ja": "一般化加法モデル（GAM）と平滑化手法を体系化した教科書。平滑化スプライン、局所回帰、加法モデル、回帰スプライン基底、一般化加法モデルへの拡張を扱う。rStats.jsの`bs`・`ns`などのスプライン基底と、非パラメトリック平滑化を組み合わせた加法モデルの理論的背景となる。",
+        "en": "This textbook develops generalized additive models (GAMs) and smoothing methods. It covers smoothing splines, local regression, additive models, regression-spline bases, and extensions to generalized additive models. It provides theoretical background for spline bases such as `bs` and `ns` and for additive models combining nonparametric smoothing in rStats.js."
+      }
+    },
+    "hayes2015": {
+      "note": {
+        "ja": "線形媒介モデルにおいて、間接効果がモデレーターに応じて線形に変化する関係を表すindex of moderated mediationと、その信頼区間に基づく検定を提案した論文。単にモデレーターの高値・低値で間接効果を別々に検定するのではなく、間接効果とモデレーターの関係を表す係数を推論対象とする。rStats.jsの`moderatedMediation`が返す条件付き間接効果の差を解釈する理論的出典である。",
+        "en": "This paper introduces the index of moderated mediation, a parameter describing the linear change in an indirect effect across values of a moderator, and a test based on an interval estimate of that index. Rather than testing indirect effects separately at arbitrarily selected high and low moderator values, it targets the coefficient linking the indirect effect to the moderator. It provides theoretical background for interpreting the difference in conditional indirect effects returned by rStats.js's `moderatedMediation`."
+      }
+    },
+    "heagerty2000": {
+      "note": {
+        "ja": "打ち切り生存データに対する時点依存ROC曲線を定義し、累積・動的な症例対照定義の下で推定する方法を提案した原著論文。Kaplan–Meier型推定とnearest-neighbor型推定を示し、診断マーカーの識別能が時間とともに変化する状況を扱う。rStats.jsの`timeROC`・`survivalROC`の理論的背景となる。",
+        "en": "This paper defines time-dependent ROC curves for censored survival data and proposes estimators under cumulative/dynamic case-control definitions. It develops Kaplan–Meier-type and nearest-neighbour estimators for settings in which the discriminatory ability of a diagnostic marker changes over time. It provides theoretical background for rStats.js's `timeROC` and `survivalROC`."
+      }
+    },
+    "hedges_olkin1985_meta_book": {
+      "note": {
+        "ja": "独立した研究結果を統合するための統計的方法を体系的に扱う教科書。効果量の統合、固定効果・ランダム効果モデル、研究間分散、異質性、標準化平均差などを扱う。Hedges estimator（methodTau=\"HE\"）の理解に使う際は、Hedges（1983）のランダム効果モデルの原著と併せて参照し、Hedgesの標準化平均差gとは区別する。",
+        "en": "This textbook provides a systematic treatment of statistical methods for combining results from independent studies. It covers pooled effect sizes, fixed- and random-effects models, between-study variance, heterogeneity, and standardized mean differences. For the Hedges estimator (`methodTau=\"HE\"`), it should be read alongside Hedges's (1983) original random-effects paper and distinguished from Hedges's standardized mean difference g."
+      }
+    },
+    "hedges1981": {
+      "note": {
+        "ja": "Glassの標準化効果量と関連する推定量の有限標本分布を導き、標本平均差を標準偏差で割った推定量に小標本バイアスがあることを示した論文。最小分散不偏推定量と効果量推定の重みも導出し、HedgesのJ補正を用いるHedges gの理論的基礎となる。rStats.jsの`hedgesG`や`tsumTOST`のバイアス補正に対応する。",
+        "en": "This paper derives the finite-sample distribution of Glass's standardized effect size and related estimators, showing that the sample mean difference divided by a standard deviation is biased in small samples. It derives a minimum-variance unbiased estimator and optimal weights for effect-size estimation, providing the theoretical basis for Hedges's J correction and Hedges g in rStats.js's `hedgesG` and `tsumTOST`."
+      }
+    },
+    "hedges1983_random_effects": {
+      "note": {
+        "ja": "研究間で真の効果量が異なることを許すランダム効果モデルを、メタ解析のために定式化した原著論文。効果量の分布の分散が0であるという均質性仮説の検定を導き、研究間分散τ²の推定に用いるHedges型モーメント推定量（HE）の方法論的出典となる。Hedges（1981）の標準化平均差gのバイアス補正とは別の文献である。",
+        "en": "This paper formulates a random-effects model for meta-analysis in which true effect sizes may vary across studies. It develops a large-sample test of the hypothesis that the variance of the effect-size distribution is zero and provides the methodological source for the Hedges-type method-of-moments estimator (HE) of the between-study variance τ². It is distinct from Hedges's (1981) bias correction for the standardized mean difference g."
+      }
+    },
+    "hendrickson_white1964": {
+      "note": {
+        "ja": "Promax斜交回転法を提案した原著論文。まず既存の方法で直交単純構造を得た後、その負荷量をべき乗した目標行列に近づけるよう斜交解へ変換する。rStats.jsの`promax`および`factanal`のPromax回転オプションの方法論的出典であり、因子分析そのものの原著ではない。",
+        "en": "This is the original paper introducing the Promax oblique-rotation method. It first obtains an orthogonal simple structure using an existing rotation method and then transforms it into an oblique solution by fitting a powered target matrix. It is the methodological source for rStats.js's `promax` and the Promax rotation option in `factanal`, not the original source of factor analysis itself."
+      }
+    },
+    "higgins2002": {
+      "note": {
+        "ja": "メタ解析の異質性が統合結果に与える影響を、研究数や効果指標に依存しにくい相対指標で評価する方法を提案した論文。H、R、I²を導き、I²を研究間異質性に起因する研究効果推定値の総変動の割合として定義する。I²は研究間分散τ²そのものではなく、異質性の相対的な影響を表す指標である。",
+        "en": "This paper proposes relative measures for assessing the impact of heterogeneity in meta-analysis that are less dependent on the number of studies and the effect metric. It derives H, R, and I², defining I² as the proportion of the total variation in study estimates attributable to between-study heterogeneity. I² is not the between-study variance τ² itself; it is a relative measure of heterogeneity's impact."
+      }
+    },
+    "higgins2003": {
+      "note": {
+        "ja": "メタ解析の不整合性を理解し、I²を実務的に解釈するための解説論文。I²が約25%、50%、75%の場合を、それぞれ低・中・高の異質性のrough guideとして提示した。これらは固定的な判定閾値ではなく、研究内容、効果の方向・大きさ、I²の不確実性と併せて解釈する必要がある。",
+        "en": "This explanatory paper discusses inconsistency in meta-analysis and the practical interpretation of I². It presents values around 25%, 50%, and 75% as rough guides for low, moderate, and high heterogeneity, respectively. These are not rigid decision thresholds and should be interpreted alongside the study context, the direction and magnitude of effects, and the uncertainty in I²."
+      }
     }
   }
 }
