@@ -23829,10 +23829,34 @@
     },
     "sekhon2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v042i07",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Jasjeet S. Sekhon, journal, volume 42, issue 7, pages 1–52, DOI, and publication date 19 July 2011.",
+            "notes": "The publisher abstract confirms the Matching package, propensity-score matching, and genetic-search balance optimization."
+          },
+          {
+            "source": "CRAN (official Matching package citation)",
+            "url": "https://cran.r-project.org/web/packages/Matching/citation.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Full title, author, journal, volume, issue, page range, year, and DOI.",
+            "notes": "The package citation reproduces the official JSS reference."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23851,10 +23875,34 @@
     },
     "shale_boylan_johnston2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/full/10.1057/palgrave.jors.2602031",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 57, issue 5, pages 588–592, DOI, and issue publication date May 2006.",
+            "notes": "The publisher distinguishes the 2006 issue date from the online publication date 21 December 2017."
+          },
+          {
+            "source": "RePEc / publisher citation record",
+            "url": "https://ideas.repec.org/a/pal/jorsoc/v57y2006i5d10.1057_palgrave.jors.2602031.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Full title, authors, journal, volume, issue, pages, year, and DOI.",
+            "notes": "The suggested citation independently confirms the original 2006 issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23873,10 +23921,34 @@
     },
     "shanno1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "American Mathematical Society (official journal publisher)",
+            "url": "https://www.ams.org/journals/mcom/1970-24-111/S0025-5718-1970-0274029-X/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 24, issue 111, pages 647–656, DOI, and abstract.",
+            "notes": "The publisher abstract describes the conditioning of quasi-Newton approximations to the inverse Hessian."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1361137044290707456",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1970, Mathematics of Computation 24(111), 647–656, and DOI.",
+            "notes": "The record independently confirms the complete citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23895,10 +23967,27 @@
     },
     "shapiro_francia1972": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1972.10481232",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 67, issue 337, pages 215–216, DOI, and abstract.",
+            "notes": "The abstract confirms the large-sample modification of the Shapiro–Wilk W statistic, now known as the Shapiro–Francia test."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23917,10 +24006,34 @@
     },
     "shapiro1965": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article/52/3-4/591/336553",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 52, combined issue 3–4, pages 591–611, DOI, and publication date 1 December 1965.",
+            "notes": "The publisher page confirms the original Shapiro–Wilk normality-test article and full citation."
+          },
+          {
+            "source": "Oxford Academic (issue table of contents)",
+            "url": "https://academic.oup.com/biomet/issue/52/3-4",
+            "checkedOn": "2026-12-21",
+            "supports": "The article's title, authors, volume, issue, pages, and DOI.",
+            "notes": "The issue contents independently confirm the original article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23939,10 +24052,32 @@
     },
     "shewhart1931_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "HathiTrust Digital Library (digitized original book record)",
+            "url": "https://catalog.hathitrust.org/Record/001604994",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Walter A. Shewhart, D. Van Nostrand Company, New York, 1931, and 501-page extent.",
+            "notes": "The digitized book record confirms the original first edition and physical extent."
+          },
+          {
+            "source": "National Institute of Standards and Technology library catalogue",
+            "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook91.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title and author, 1931 publication, publisher, and historical bibliographic context.",
+            "notes": "The NIST historical bibliography identifies the original Shewhart monograph."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23961,10 +24096,34 @@
     },
     "shimizu2016": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title (Japanese)",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "page range",
+          "publisher",
+          "official article URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Media, Information and Communication (official journal publisher)",
+            "url": "https://jmic-weblab.org/ojs/index.php/jmic/article/view/6",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact Japanese title, author Hiroshi Shimizu, journal, volume 1, pages 59–73, publication date March 2016, and abstract.",
+            "notes": "The official journal page confirms the article and describes HAD as Excel-based GUI software for psychological statistics."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R000000025-I008950007521261",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publisher WebLab, March 2016, journal volume 1, pages 59–73, and language.",
+            "notes": "The national library record independently confirms the printed citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23983,10 +24142,35 @@
     },
     "shirley1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive)",
+            "url": "https://www.jstor.org/stable/2529789",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author Eryl Shirley, journal, volume 33, issue 2, pages 386–389, DOI, and abstract.",
+            "notes": "The abstract confirms a Wilcoxon-type nonparametric analogue of Williams' increasing-dose test."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/884197/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, journal, volume, issue, pages, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24005,10 +24189,34 @@
     },
     "shojima2022_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/978-981-16-9986-3",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Kenji Shojima, 2022 publication, Springer, eBook ISBN, DOI, and book description.",
+            "notes": "The publisher record confirms the protected DOI and title; the hardcover and eBook identifiers are listed separately."
+          },
+          {
+            "source": "CiNii Books / National Institute of Informatics",
+            "url": "https://ci.nii.ac.jp/ncid/BC14122433",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 2022, Springer Singapore, ISBN 9789811699863, and book extent.",
+            "notes": "The national library catalogue confirms the print ISBN and publication year."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24027,10 +24235,35 @@
     },
     "shrout_fleiss1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "American Psychological Association (official journal publisher)",
+            "url": "https://psycnet.apa.org/doi/10.1037/0033-2909.86.2.420",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 86, issue 2, pages 420–428, DOI, and abstract.",
+            "notes": "The publisher record confirms the six intraclass-correlation forms and their application to rater-reliability studies."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18839484/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
