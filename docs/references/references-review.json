@@ -12792,12 +12792,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12831,12 +12831,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12870,12 +12870,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12909,12 +12909,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12955,12 +12955,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13001,12 +13001,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13047,12 +13047,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13160,12 +13160,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13206,12 +13206,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13248,12 +13248,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13284,12 +13284,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / status and scope",
+            "existingValue": "The current note describes the ICMJE Recommendations as an international uniform standard adopted by major journals and claims that the statistical chapter prescribes effect sizes, confidence intervals, significance levels, and multiple-comparison handling.",
+            "proposedValue": "Describe them as ICMJE recommendations for manuscript preparation; state the specific statistical guidance actually present (sufficient method detail, uncertainty indicators such as confidence intervals, do not rely solely on p-values, and software/version reporting). Do not imply a universal legal standard or a specific multiple-comparison rule.",
+            "explanation": "The current ICMJE web recommendations' Statistics section contains the listed reporting guidance but does not prescribe a general multiple-comparison procedure or set a universal significance level. Journal-specific author instructions remain controlling."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13331,12 +13338,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
