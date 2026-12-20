@@ -14355,12 +14355,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14399,12 +14399,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / scope",
+            "existingValue": "The current note describes the manual as a general standard adopted by major Japanese psychology journals.",
+            "proposedValue": "Identify it as the Japanese Psychological Association's guide, primarily applicable to its own journals, and distinguish it from a universal standard or statistical-methods source.",
+            "explanation": "The Association's official page identifies the guide as the submission and writing manual for its journals. Individual journals outside the Association may have their own instructions."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14452,12 +14459,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14512,12 +14519,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14558,12 +14565,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14597,12 +14604,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14642,12 +14649,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14682,12 +14689,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14782,12 +14789,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -14828,12 +14835,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
