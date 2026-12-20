@@ -2980,6 +2980,66 @@
         "ja": "順位スコアを用いて2群の尺度（ばらつき）の差を検定するMoodの二標本scale testを扱った論文。観測値の順位位置に基づく二乗スコアを用い、位置の差ではなく尺度の差を検出する。rStats.jsの`moodTest`が実装するのは中央値の差を検定するMood median testではない。実装で同順位のスコアを平均する処理は、論文の主題である尺度検定とは区別する。",
         "en": "This paper concerns Mood's two-sample test of scale, which uses rank scores to test differences in variability between two groups. It uses squared scores based on ranked positions and targets scale differences rather than location differences. The `moodTest` function in rStats.js implements this scale test, not Mood's median test. The implementation's averaging of scores for tied positions is a tie-handling detail distinct from the paper's central scale-testing method."
       }
+    },
+    "more_sorensen1983_trust_region": {
+      "note": {
+        "ja": "二次関数を楕円体制約下で最小化するtrust-region stepのアルゴリズムを提案し、有限回でほぼ最適なステップを得る性質とtrust-region Newton法の収束性を示した論文。rStats.jsの`lmer`・`glmer`が用いるプロファイルREML/ML目的関数・GLMM devianceの独自trust-region Newton最小化に対する一般的な数値最適化背景である。原著のFortran実装を移植したものではない。",
+        "en": "This paper proposes an algorithm for minimizing a quadratic function subject to an ellipsoidal constraint and establishes properties of nearly optimal steps and convergence of trust-region Newton methods. It provides general numerical-optimization background for the custom trust-region Newton minimization of the profiled REML/ML criterion and GLMM deviance in rStats.js's `lmer` and `glmer`. It is not a port of the original Fortran implementation."
+      }
+    },
+    "moritz2017": {
+      "note": {
+        "ja": "Rの`imputeTS`パッケージによる単変量時系列の欠測値補完を解説したソフトウェア論文。平均補完、LOCF、線形・スプライン補間、移動平均、季節分解、構造時系列・ARIMAによるKalman smoothingと欠測可視化を紹介する。個々の補完法の原著ではなく、rStats.jsの実行時依存でもない。単変量時系列補完の関連ソフトウェアと手法選択を確認する資料である。",
+        "en": "This software paper describes missing-value imputation for univariate time series with R's `imputeTS` package. It introduces mean imputation, LOCF, linear and spline interpolation, moving averages, seasonal decomposition, Kalman smoothing with structural time-series and ARIMA models, and missingness visualization. It is not the original source of each imputation method or a runtime dependency of rStats.js; it is a reference for related software and method selection in univariate time-series imputation."
+      }
+    },
+    "morris1983_empirical_bayes": {
+      "note": {
+        "ja": "パラメトリック事前分布を用いる多母数縮小推定について、経験ベイズの観点から理論・応用、誤差推定、信頼区間を整理した論文。rStats.jsでは`meta`マニュアルがτ²推定法`methodTau=\"EB\"`の参照として指定するため、経験ベイズ推定の背景として用いる。Paule–Mandel反復推定量の原著・別名として扱わない。",
+        "en": "This paper reviews theory and applications of multiparameter shrinkage estimation with parametric prior distributions from an empirical-Bayes perspective, including error estimation and confidence intervals. In rStats.js it is cited by the `meta` manual as background for the τ² estimator `methodTau=\"EB\"`. It should not be treated as the original source or an alternative name for the iterative Paule–Mandel estimator."
+      }
+    },
+    "muirhead1982_book": {
+      "note": {
+        "ja": "多変量正規分布、Wishart分布、行列変量分布、固有値・行列分解の理論を体系化した教科書。Bartlett分解によるWishart行列の構成と多変量正規乱数の理論的背景を与え、rStats.jsの`rWishart`・`mvrnorm`の方法論的出典となる。",
+        "en": "This textbook develops the theory of the multivariate normal distribution, Wishart distributions, matrix-variate distributions, eigenvalues, and matrix decompositions. It provides theoretical background for constructing Wishart matrices by Bartlett decomposition and for multivariate normal random variates, and is a methodological source for rStats.js's `rWishart` and `mvrnorm`."
+      }
+    },
+    "murtagh_legendre2014": {
+      "note": {
+        "ja": "Wardの最小分散基準を実際に満たす階層的クラスタリングの更新法を、既存ソフトウェアの2種類の実装と比較して明確化した論文。Ward基準を保持するのは、非類似度を二乗して更新するWard.D2であり、従来型Ward.Dは同じ基準を実装しない。rStats.jsの`hclust(method=\"ward.D2\")`と`classIntervals(style=\"hclust\",method=\"ward.D2\")`の直接の出典である。`cutree`は構築済み樹形図を切る処理で、Ward基準を実装する関数ではない。",
+        "en": "This paper clarifies which hierarchical-clustering update algorithm actually satisfies Ward's minimum-variance criterion by comparing two implementations found in software. Ward.D2, which squares dissimilarities before updating, preserves Ward's criterion; the legacy Ward.D algorithm does not implement the same criterion. It is the direct source for rStats.js's `hclust(method=\"ward.D2\")` and `classIntervals(style=\"hclust\",method=\"ward.D2\")`. `cutree` only cuts an already constructed dendrogram and does not implement Ward's criterion."
+      }
+    },
+    "muthen1994": {
+      "note": {
+        "ja": "潜在変数を含むマルチレベル共分散構造モデルの基本的な枠組みを紹介した論文。観測共分散を個人内・集団間の成分に分け、それぞれに構造を指定する方法と、通常の構造方程式ソフトウェアで扱えるMUML推定の考え方を説明する。マルチレベルSEMの理論的背景資料であり、特定のrStats.js APIや全ての推定法の原著ではない。",
+        "en": "This paper introduces a framework for multilevel covariance-structure models with latent variables. It separates observed covariance into within- and between-group components, describes how to specify structures for each, and discusses MUML estimation using conventional structural-equation software. It is theoretical background for multilevel SEM, not an original source for a specific rStats.js API or for every multilevel estimation method."
+      }
+    },
+    "nadaraya1964": {
+      "note": {
+        "ja": "カーネル重み付き局所平均による回帰推定量を示した原著論文の一つ。Nadaraya（1964）とWatson（1964）が独立に同じNadaraya–Watson推定量を提案しており、rStats.jsの`ksmooth`は両方を出典としている。本論文はそのうちNadaraya側の独立した原著である。",
+        "en": "This is one of the original papers for kernel-weighted local-average regression estimation. Nadaraya (1964) and Watson (1964) independently proposed the same Nadaraya–Watson estimator; rStats.js's `ksmooth` cites both. This paper is the independent original contribution by Nadaraya."
+      }
+    },
+    "nagelkerke1991": {
+      "note": {
+        "ja": "Cox–Snellの一般化決定係数を、離散応答モデルでも最大値1を取るよう再尺度化したNagelkerke R²を提案した短報。尤度比に基づく擬似決定係数であり、通常の最小二乗回帰のR²と同じ意味ではない。rStats.jsの`multinomSummary`におけるNagelkerke擬似R²の直接の出典である。",
+        "en": "This short paper modifies the generalized Cox–Snell coefficient of determination so that it can attain a maximum of 1, including for discrete-response models. Nagelkerke R² is a likelihood-based pseudo-R² and does not have the same interpretation as the ordinary least-squares R². It is the direct source for the Nagelkerke pseudo-R² in rStats.js's `multinomSummary`."
+      }
+    },
+    "nakagawa2007": {
+      "note": {
+        "ja": "生物学研究で効果量と信頼区間を報告する実務を解説したレビュー論文。主に標準化平均差dと相関係数rを取り上げ、共変量、推定バイアス、非正規誤差、非独立データなどで生じる計算上の問題と対処を論じる。p値だけに依存せず効果の大きさと推定精度を示す重要性を説明する実践資料であり、個々の効果量の原著ではない。",
+        "en": "This review explains practical reporting of effect sizes and confidence intervals in biological research. It focuses mainly on standardized mean differences (d) and correlation coefficients (r), discussing computational issues and solutions involving covariates, estimation bias, non-normal errors, and non-independent data. It explains why reporting effect magnitude and precision is important rather than relying only on p-values; it is a practical guide, not the original source of individual effect-size measures."
+      }
+    },
+    "nash1990_book": {
+      "note": {
+        "ja": "線形代数と関数最小化の数値アルゴリズムをまとめた第2版教科書（1990年）。Nelder–Mead法（Algorithm 19）、BFGS系準Newton法（Algorithm 21）、共役勾配法（Algorithm 22）など、実装手順と数値安定性を説明する。rStats.jsの`optim`におけるこれらの最適化法の実装参照資料であり、L-BFGS-Bなど別の出典を持つ手法とは区別する。",
+        "en": "The second edition (1990) is a compact textbook of numerical algorithms for linear algebra and function minimization. It documents implementation steps and numerical considerations for Nelder–Mead (Algorithm 19), a BFGS-type quasi-Newton method (Algorithm 21), and conjugate gradients (Algorithm 22). It is an implementation reference for these methods in rStats.js's `optim` and should be distinguished from methods such as L-BFGS-B, which have separate sources."
+      }
     }
   }
 }
