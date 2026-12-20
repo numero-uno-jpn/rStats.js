@@ -198,10 +198,33 @@
     },
     "agresti2002": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book DOI"
+        ],
+        "issues": [
+          {
+            "field": "ISBN",
+            "existingValue": null,
+            "proposedValue": "978-0-471-36093-3 (print ISBN)",
+            "explanation": "Wiley's official record identifies this ISBN for the second edition; the protected record does not contain an ISBN."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/book/10.1002/0471249688",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first-publication date (3 July 2002), second edition, print ISBN, online ISBN, and book DOI.",
+            "notes": "The publisher distinguishes first publication in 2002 from the separate print and online ISBN records."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -944,10 +967,34 @@
     },
     "armitage1955": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "EPA HERO bibliographic database",
+            "url": "https://hero.epa.gov/reference/2916551",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume 11, issue 3, pages 375–386, DOI.",
+            "notes": "The indexed record matches the DOI and bibliographic fields in the protected record."
+          },
+          {
+            "source": "JSTOR DOI record",
+            "url": "https://doi.org/10.2307/3001775",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution for the Armitage (1955) article.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -1091,10 +1138,35 @@
     },
     "austin2011caliper": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/pst.433",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date, journal, volume 10, issue 2, pages 150–161, DOI, and abstract.",
+            "notes": "The abstract describes Monte Carlo simulations to estimate caliper widths for mean differences and risk differences; the work is specifically about propensity-score matching."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20925139/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -2850,10 +2922,27 @@
     },
     "boschloo1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-9574.1970.tb00104.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date, journal, volume 24, issue 1, pages 1–9, DOI, and abstract.",
+            "notes": "The abstract describes the conversion of Fisher's conditional exact test into an unconditional procedure by raising the conditional significance level."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -5001,10 +5090,27 @@
     },
     "cochran1954": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i353435",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 10, issue 4, pages 417–451, and DOI.",
+            "notes": "The December 1954 Biometrics issue lists the article and its DOI in the protected page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -5023,10 +5129,25 @@
     },
     "cochran1977_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://www.wiley.com/en-gb/shop/general-introductory-statistics/sampling-techniques-3rd-edition-p-9780471162407",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, third edition, ISBN, September 1977 publication, publisher, and book description.",
+            "notes": "The publisher identifies the third edition and the matching ISBN 978-0-471-16240-7."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -6205,10 +6326,35 @@
     },
     "dersimonian1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0197245686900462",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 7, issue 3, pages 177–188, DOI, and abstract.",
+            "notes": "The abstract describes a random-effects approach for combining results across trials and a simple noniterative procedure."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3802833/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication date, journal, volume, issue, pages, DOI, PMID, and author order.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -7348,10 +7494,35 @@
     },
     "fagerland2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.6148",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 33, issue 16, pages 2850–2875, DOI, and abstract.",
+            "notes": "The abstract reports evaluation of 24 methods for paired binomial proportions and gives recommendations by estimand (association, difference, ratio, and odds ratio)."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24648355/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, publication date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
