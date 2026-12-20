@@ -136,6 +136,90 @@
         "ja": "2つの分析測定法の比較に用いるPassing–Bablok回帰を提示した論文。順位に基づく回帰手法として、測定法間の比例・一定バイアスを評価する際に用いられる。相関の高さだけで測定法の一致を判断する方法ではない。",
         "en": "This paper presents Passing–Bablok regression for comparing two analytical measurement methods. The rank-based regression procedure is used to assess proportional and constant bias between methods. Agreement should not be inferred from a high correlation alone."
       }
+    },
+    "aalen_johansen1978": {
+      "note": {
+        "ja": "打ち切りを含む観測から、非一様連続時間Markov過程の遷移確率行列を推定する方法を提示した論文。競合リスクや多状態モデルにおけるAalen–Johansen推定量の基礎となる。",
+        "en": "This paper develops an estimator of the transition probability matrix for non-homogeneous continuous-time Markov processes with censored observations. It provides a foundation for the Aalen–Johansen estimator used in competing-risks and multi-state models."
+      }
+    },
+    "aalen1978": {
+      "note": {
+        "ja": "計数過程の枠組みによる非パラメトリック推論を扱い、累積ハザード過程に関する経験過程とその漸近性質を研究した論文。Nelson–Aalen型累積ハザード推定の理論的背景の一つである。",
+        "en": "This paper develops nonparametric inference in the counting-process framework and studies empirical processes for cumulative hazard processes and their asymptotic properties. It is one of the theoretical foundations for Nelson–Aalen-type cumulative-hazard estimation."
+      }
+    },
+    "abramowitz_stegun1964_book": {
+      "note": {
+        "ja": "ガンマ・ベータ・誤差・Bessel関数など、多数の特殊関数について定義、公式、近似、漸近展開、数表をまとめたNBSのハンドブック。数値計算で用いる特殊関数の標準的な参照資料である。",
+        "en": "An NBS handbook collecting definitions, formulas, approximations, asymptotic expansions, and tables for many special functions, including gamma, beta, error, and Bessel functions. It is a standard reference for special functions used in numerical computation."
+      }
+    },
+    "aer_tobit_manual2026": {
+      "note": {
+        "ja": "AER 1.2-17の公式リファレンスマニュアルに含まれるTobit回帰のAPI資料。打ち切り境界や分布指定など、当該バージョンの関数引数と動作を確認するためのソフトウェア資料であり、Tobitモデルの方法論的原著ではない。",
+        "en": "The official reference-manual documentation for the Tobit regression function in AER 1.2-17. It is a software reference for checking function arguments and behavior, including censoring limits and distribution specifications; it is not an original methodological source for the Tobit model."
+      }
+    },
+    "agresti_ordinal2010_book": {
+      "note": {
+        "ja": "順序カテゴリデータの記述・推測、累積ロジットモデル、隣接カテゴリモデル、継続比モデル、順序関連の指標などを体系的に扱う第2版の教科書。",
+        "en": "The second edition of a textbook covering descriptive and inferential methods for ordinal categorical data, including cumulative-logit, adjacent-categories, and continuation-ratio models, as well as measures of ordinal association."
+      }
+    },
+    "ahern2001": {
+      "note": {
+        "ja": "正確二項分布に基づく単群一段階第II相試験デザインの標本数表を提示した論文。許容できない奏効率と望ましい奏効率を区別し、試験の判定規則を正確二項確率に基づいて設計する。",
+        "en": "This paper provides sample-size tables for exact single-stage phase II designs based on the binomial distribution. It designs decision rules using exact binomial probabilities to distinguish an unacceptable response rate from a desirable one."
+      }
+    },
+    "ahrens_dieter1972_exponential": {
+      "note": {
+        "ja": "指数分布および正規分布からの乱数生成法を扱う論文。指数乱数生成のAlgorithm SAなど、乱数生成アルゴリズムの方法論的出典として参照される。論文が扱う全手法をrStats.jsが実装しているという意味ではない。",
+        "en": "This paper describes methods for generating random variates from exponential and normal distributions. It is a methodological source for random-generation algorithms such as Algorithm SA for exponential variates; its citation does not imply that rStats.js implements every method discussed in the paper."
+      }
+    },
+    "ahrens_dieter1982_gamma": {
+      "note": {
+        "ja": "平方根変換と修正棄却法を組み合わせたガンマ乱数生成法を提示した論文。shape parameterが1以上の領域で用いる効率的な生成法の出典として参照される。",
+        "en": "This paper presents a gamma-variate generation method combining a square-root transformation with a modified rejection technique. It is a source for an efficient generation method in the region where the shape parameter is at least one."
+      }
+    },
+    "ahrens_dieter1982_poisson": {
+      "note": {
+        "ja": "平均が大きいポアソン分布に対して修正正規分布を用いる棄却法を提示した論文。平均が小さい場合には反転法を用いるAlgorithm PDを説明する。",
+        "en": "This paper presents a rejection method based on modified normal distributions for Poisson variates with larger means. Its Algorithm PD uses inversion for smaller means."
+      }
+    },
+    "akaike1974": {
+      "note": {
+        "ja": "統計モデルの識別に用いる情報量規準AICを導入した原著論文。最尤推定の下で、適合度と推定パラメータ数に基づくモデル選択基準を提示した。AICは仮説検定の代替としてではなく、候補モデル間の相対的な選択基準として解釈する。",
+        "en": "The original paper introducing the Akaike Information Criterion (AIC) for statistical model identification. It presents a model-selection criterion based on likelihood fit and the number of estimated parameters. AIC is interpreted as a relative criterion for comparing candidate models, not as a replacement for hypothesis testing."
+      }
+    },
+    "allen1974": {
+      "note": {
+        "ja": "線形回帰におけるデータ拡張、変数選択、予測の関係を論じた論文。変数選択をデータ拡張の枠組みの特殊な場合として位置づけ、予測性能に基づく方法を提案する。",
+        "en": "This paper discusses the relationship between data augmentation, variable selection, and prediction in linear regression. It treats variable selection as a limiting case of data augmentation and proposes a prediction-oriented approach."
+      }
+    },
+    "amemiya1984": {
+      "note": {
+        "ja": "Tobitモデルを含む打ち切り・切断従属変数モデルを整理した総説。モデルの分類、尤度に基づく推定、計算上の論点を概観する。Tobin (1958)の原著と区別し、方法論の全体像を把握するための資料として用いる。",
+        "en": "A review of limited dependent-variable models, including Tobit models with censoring and truncation. It surveys model classifications, likelihood-based estimation, and computational issues. It should be distinguished from Tobin's (1958) original paper and used as a broad methodological overview."
+      }
+    },
+    "amos1986": {
+      "note": {
+        "ja": "複素引数・非負次数のBessel関数およびAiry関数を計算するFortranサブルーチン群を提示したACMアルゴリズム論文。数値計算パッケージの歴史的な比較対象・関連実装資料として参照できる。",
+        "en": "This ACM algorithm paper presents a set of Fortran subroutines for computing Bessel functions of complex arguments and nonnegative orders, as well as Airy functions. It can serve as a historical comparison and related implementation reference for numerical software."
+      }
+    },
+    "andersen_gill1982": {
+      "note": {
+        "ja": "計数過程の理論を用いてCox回帰モデルの大標本性質を研究した論文。時変共変量や複数イベント過程を含む生存データ解析における計数過程表現と漸近理論の基礎資料である。",
+        "en": "This paper studies large-sample properties of the Cox regression model using counting-process theory. It provides foundational material on counting-process representations and asymptotic theory for survival analysis involving time-dependent covariates and multiple event processes."
+      }
     }
   }
 }
