@@ -1528,6 +1528,66 @@
         "ja": "分散が等しいと仮定しない複数群の平均値比較について、近似的な検定法を提示した論文。Welchの一元配置分散分析に用いられる検定統計量と自由度近似の方法論的出典であり、通常の等分散ANOVAとは区別する。",
         "en": "This paper presents an approximate procedure for comparing several means without assuming equal variances. It is the methodological source for the test statistic and degrees-of-freedom approximation used in Welch's one-way analysis of variance and should be distinguished from the conventional equal-variance ANOVA."
       }
+    },
+    "wetherill_brown1991_book": {
+      "note": {
+        "ja": "統計的工程管理の理論と実務を解説する第3版。二項・Poissonデータの過分散検定について、CRANのqcc公式マニュアルが本書の216–218頁を明示的に参照している。rStats.jsの`qccOverdispersionTest`が用いる、観測分散と理論分散の比を自由度n−1のカイ二乗分布で評価する方法の出典である。",
+        "en": "The third edition is a textbook on the theory and practice of statistical process control. The official CRAN manual for qcc explicitly cites pages 216–218 for its overdispersion test for binomial and Poisson data. The book is therefore a source for the procedure used by rStats.js's `qccOverdispersionTest`, which compares the observed-to-theoretical variance ratio with a chi-square distribution on n−1 degrees of freedom."
+      }
+    },
+    "white_barrett_jackson_higgins2012": {
+      "note": {
+        "ja": "ネットワークメタ解析の整合性・非整合性モデルを、多変量ランダム効果メタ回帰として推定する頻度論的手法を提案した論文。rStats.jsのネットワーク解析における整合性モデルや設計別分解に関係する資料である。Jackson–White–Riley（2012）の多変量異質性指標の論文とは別の文献であり、研究間異質性のR・I²統計量やτ²のモーメント推定の出典として混同しない。",
+        "en": "This paper proposes frequentist methods for estimating consistency and inconsistency models in network meta-analysis by expressing them as multivariate random-effects meta-regressions. It is relevant to consistency models and design-based decomposition in rStats.js's network-analysis functionality. It is distinct from the Jackson–White–Riley (2012) paper on multivariate heterogeneity measures and should not be cited as the source of the JWR R and I² statistics or their moment estimator of τ²."
+      }
+    },
+    "white1980": {
+      "note": {
+        "ja": "線形回帰モデルで誤差分散が不均一でも一致性を保つ、モデル化に依存しない共分散行列推定量を提案し、通常の共分散推定量との比較から異分散を検定する方法を示した原著。現在HC0と呼ばれる異分散頑健共分散推定量の古典的出典であり、rStats.jsの`vcovHC`の基礎となる。",
+        "en": "This paper proposes a covariance-matrix estimator for linear regression that remains consistent under heteroskedasticity without requiring a parametric model for the error variance, and develops a direct heteroskedasticity test by comparing it with the conventional estimator. It is the classic source of the estimator now commonly called HC0 and provides the foundation for rStats.js's `vcovHC`."
+      }
+    },
+    "white1989": {
+      "note": {
+        "ja": "多層フィードフォワード・ニューラルネットワークにおいて、隠れユニットを追加することで未モデル化の非線形構造を検出する検定を提案した会議論文。rStats.jsの`whiteTest`が扱う、ニューラルネットワーク型補助回帰による非線形性検定の方法論的出典である。",
+        "en": "This conference paper proposes a test for detecting neglected nonlinear structure in a multilayer feedforward network by assessing whether adding hidden units improves the model. It is a methodological source for the neural-network-based auxiliary-regression test of nonlinearity implemented by rStats.js's `whiteTest`."
+      }
+    },
+    "wichura1988": {
+      "note": {
+        "ja": "標準正規分布の百分位点を高精度で計算するAlgorithm AS 241を提示した論文。rStats.jsの`as241`実装（PPND16）に対応し、標準正規乱数の逆変換や正規分位点計算の数値アルゴリズムの出典である。",
+        "en": "This paper presents Algorithm AS 241 for computing percentage points of the standard normal distribution to high accuracy. It is the source of rStats.js's `as241` (PPND16) implementation and provides the numerical algorithm used for inverse-normal calculations and normal quantiles."
+      }
+    },
+    "wilks1932": {
+      "note": {
+        "ja": "多変量分散分析の一般化を扱い、複数変量の平均ベクトルに関する仮説検定で用いるWilksの尤度比統計量（Wilks' Lambda）を導入した古典的論文。rStats.jsの`manova`におけるWilks Lambdaの方法論的出典である。",
+        "en": "This classic paper develops generalizations of analysis of variance and introduces the likelihood-ratio statistic now known as Wilks' Lambda for testing hypotheses about multivariate mean vectors. It is the methodological source for Wilks' Lambda in rStats.js's `manova`."
+      }
+    },
+    "wilks1938": {
+      "note": {
+        "ja": "複合仮説に対する尤度比統計量の大標本分布を導き、正則条件の下で−2 log λが自由度に対応するカイ二乗分布に漸近的に従うことを示した原著。Wilksの定理の出典であり、尤度比検定の漸近的なp値計算の理論的根拠となる。",
+        "en": "This paper derives the large-sample distribution of the likelihood ratio for composite hypotheses, showing under regularity conditions that −2 log λ is asymptotically chi-square with degrees of freedom determined by the restrictions. It is the original source of Wilks' theorem and the asymptotic basis for p-values in likelihood-ratio tests."
+      }
+    },
+    "williams1971": {
+      "note": {
+        "ja": "複数の用量群をゼロ用量対照群と比較し、反応平均に差が生じる最小用量を検討するための検定手順を提案した原著。用量に沿った順序制約を利用するWilliams検定の方法論的出典であり、一般的な無制約の多重比較法とは区別する。",
+        "en": "This paper proposes a procedure for comparing several dose groups with a zero-dose control, with the aim of identifying the lowest dose at which the mean response differs. It is the methodological source of Williams' test, which uses the ordered dose structure, and should be distinguished from general unconstrained multiple-comparison procedures."
+      }
+    },
+    "williams1982": {
+      "note": {
+        "ja": "ロジスティック線形モデルに、二項分布が仮定する変動を超える過分散成分を組み込む方法を示した論文。反復重み付き最小二乗法による推定を簡潔に拡張し、rStats.jsの二項GLMにおける過分散・準尤度の扱いを理解するための方法論的資料となる。",
+        "en": "This paper shows how to incorporate an extra-binomial variation component into logistic-linear models. It provides a simple extension of iteratively reweighted least squares and methodological background for handling overdispersion and quasi-likelihood in rStats.js's binomial GLM."
+      }
+    },
+    "williams1987": {
+      "note": {
+        "ja": "一般化線形モデルで1観測を削除したときのdeviance変化を近似し、外れ値・モデル仮定・個々の観測の影響を評価する診断量を提示した論文。rStats.jsのGLM deviance診断とケース削除型の影響度評価の方法論的出典である。",
+        "en": "This paper uses a one-step approximation to the change in deviance when a single observation is deleted from a generalized linear model. It develops diagnostic residuals and influence measures for identifying outliers, examining model assumptions, and assessing the impact of individual cases. It is a methodological source for rStats.js's GLM deviance diagnostics and case-deletion influence measures."
+      }
     }
   }
 }
