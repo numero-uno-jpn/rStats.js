@@ -2614,6 +2614,72 @@
         "ja": "二項・Poisson型の属性管理図で、時間変動や過分散により従来のp管理図の管理限界が不適切になる問題に対し、p′管理図を提案した論文。標準化した観測値のばらつきを用いて管理限界を調整し、サブグループサイズが異なる場合にも対応する。rStats.jsの属性管理図の背景資料であり、独立した過分散検定`qccOverdispersionTest`の原著ではない。",
         "en": "This paper proposes the p′ chart for attribute data when time variation or overdispersion makes the conventional p-chart control limits inappropriate under binomial or Poisson assumptions. It adjusts control limits using the variability of standardized observations and accommodates varying subgroup sizes. It provides background for attribute control charts in rStats.js, but is not the original source of the separate overdispersion test `qccOverdispersionTest`."
       }
+    },
+    "lange1999_book": {
+      "note": {
+        "ja": "統計計算に必要な数値解析、数値積分、近似、数値最適化を扱う第1版の教科書。統計アルゴリズムの数値安定性や最適化の一般的背景資料となる。ただし、制約付き最適化・penalty・barrier methodsを拡充したのは2010年の第2版であり、この1999年版を`constrOptim`のlog-barrier法の直接の根拠として引用するのは適切でない。",
+        "en": "The first edition is a textbook on numerical analysis for statistical computation, including numerical integration, approximation, and numerical optimization. It provides general background on numerical stability and optimization in statistical algorithms. However, the expanded treatment of constrained optimization, penalty methods, and barrier methods appears in the 2010 second edition; this 1999 edition should not be cited as the direct source for the log-barrier method in `constrOptim`."
+      }
+    },
+    "lapack1999_book": {
+      "note": {
+        "ja": "LAPACKの第3版ユーザーズガイド。LU、Cholesky、QR、Schur分解、固有値・特異値計算などのルーチン群とAPI、引数、ワーク領域、エラー処理を説明する。rStats.jsの`chol`・`lu`・`qr`・`schur`などの実装参照資料であり、個別のルーチンを直接移植した版はLAPACK 3.12.0/3.12.1のソーススナップショットと区別する。`eigen`の固有値計算本体はEISPACK系で、LAPACKは一部のバランス処理に限って参照する。",
+        "en": "The third edition is the LAPACK users' guide. It documents routines and APIs for LU, Cholesky, QR, Schur decompositions, eigenvalue and singular-value calculations, including arguments, workspace, and error handling. It is a reference for implementations such as `chol`, `lu`, `qr`, and `schur` in rStats.js; routines directly ported from a specific release are separately documented in the LAPACK 3.12.0 and 3.12.1 source snapshots. The eigensolver core in `eigen` is EISPACK-style; LAPACK is used only for part of its balancing procedure."
+      }
+    },
+    "lapack3120_source": {
+      "note": {
+        "ja": "rStats.jsのソースコメントが直接指定するLAPACK 3.12.0の参照実装ソース。`chol.ts`のdpotf2/dpstf2/dpotri、`balance.ts`のdgebal/dgebak、`schur.ts`のdlanv2、`solve.ts`のdgetf2/dgetrs/dgecon/dtrcon/dlacn2、BLASのdtrsm、`norm.ts`のdlange/dlassqなど、各ルーチンの版を固定して照合する。`eigen`では固有値計算本体ではなく、dgebal/dgebakによるバランス化・逆変換だけが該当する。",
+        "en": "This is the LAPACK 3.12.0 reference source explicitly identified by rStats.js source comments. It fixes the versions of routines including dpotf2/dpstf2/dpotri in `chol.ts`, dgebal/dgebak in `balance.ts`, dlanv2 in `schur.ts`, dgetf2/dgetrs/dgecon/dtrcon/dlacn2 in `solve.ts`, BLAS dtrsm, and dlange/dlassq in `norm.ts`. For `eigen`, only balancing and back-transformation via dgebal/dgebak are relevant; the eigensolver itself is not a LAPACK port."
+      }
+    },
+    "lapack3121_source": {
+      "note": {
+        "ja": "rStats.jsの`qr.ts`で`lapack:true`を指定した場合に参照するLAPACK 3.12.1の列ピボットQR実装。`dgeqp3`と、その内部で使われる`dlaqp2`・`dlarfg`・`dlarf1f`・`dorm2r`の版を固定して照合する。デフォルトのLINPACK系Householder QR経路とは別の実装経路である。",
+        "en": "This is the LAPACK 3.12.1 reference implementation used by rStats.js's `qr.ts` when `lapack:true` is specified. It fixes the versions of `dgeqp3` and its internal routines `dlaqp2`, `dlarfg`, `dlarf1f`, and `dorm2r`. This is a separate implementation path from the default LINPACK-style Householder QR routine."
+      }
+    },
+    "latouche2004": {
+      "note": {
+        "ja": "競合リスク下で特定原因のsubdistribution hazardを比例ハザードモデルで解析する場合の標本サイズ近似式を導いた論文。共変量が独立の場合と相関する場合を扱い、シミュレーションで近似式の妥当性を検証する。rStats.jsの`numDEpi`・`powerEpi`・`ssizeEpi`における競合リスク比例ハザードの標本サイズ・検出力計算の出典であり、通常の原因別Coxハザードの式とは区別する。",
+        "en": "This paper derives approximate sample-size formulas for proportional-hazards modelling of a cause-specific subdistribution hazard in the presence of competing risks. It considers both independent and correlated covariates and evaluates the approximations by simulation. It is the source for competing-risk proportional-hazards sample-size and power calculations in rStats.js's `numDEpi`, `powerEpi`, and `ssizeEpi`, and should be distinguished from formulas for ordinary cause-specific Cox hazards."
+      }
+    },
+    "lawless1987": {
+      "note": {
+        "ja": "Poisson回帰における過分散に対処するため、負の二項回帰と混合Poisson回帰の推定・推論を比較した論文。効率性と頑健性を準尤度法と比較し、負の二項分布の形状・分散パラメータθの最尤推定を扱う。rStats.jsの`glmNb`・`thetaMl`・負の二項回帰の尤度比検定の方法論的出典である。",
+        "en": "This paper compares negative-binomial and mixed-Poisson regression for handling overdispersion in Poisson regression, examining the efficiency and robustness of inference relative to quasi-likelihood methods. It also treats maximum-likelihood estimation of the negative-binomial shape/dispersion parameter θ. It is the methodological source for rStats.js's `glmNb`, `thetaMl`, and likelihood-ratio testing for negative-binomial regression."
+      }
+    },
+    "lawley1938": {
+      "note": {
+        "ja": "Fisherのz検定を多変量へ一般化し、一般化固有値に基づくLawley–Hotelling trace統計量の初期の定式化を示した論文。MANOVAで仮説行列と誤差行列の一般化固有値の和を用いる検定の方法論的出典であり、rStats.jsの`manova`・`manovaSummary`に対応する。Hotelling（1931）のT²やHotelling–Lawley traceの後年の整理とは区別する。",
+        "en": "This paper generalizes Fisher's z test to multivariate settings and gives an early formulation of the Lawley–Hotelling trace statistic based on generalized eigenvalues. It is a methodological source for tests in MANOVA that use the sum of generalized eigenvalues of the hypothesis and error matrices, corresponding to rStats.js's `manova` and `manovaSummary`. It is distinct from Hotelling's T² (1931) and later treatments of the Hotelling–Lawley trace."
+      }
+    },
+    "lawley1940": {
+      "note": {
+        "ja": "共通因子モデルの因子負荷量と独自性を最尤法で推定する手順を示した原著論文。観測共分散行列をモデル化し、尤度を最大化して因子負荷量・独自分散を求める。rStats.jsの`factanal`における最尤因子分析の推定基礎であり、回転法やRの関数仕様の出典とは区別する。",
+        "en": "This is the original paper describing maximum-likelihood estimation of factor loadings and uniquenesses in a common-factor model. It models the observed covariance matrix and maximizes the likelihood to estimate factor loadings and unique variances. It is the methodological foundation for maximum-likelihood factor analysis in rStats.js's `factanal`, distinct from sources for rotation methods or the R function's interface."
+      }
+    },
+    "le2008": {
+      "note": {
+        "ja": "Rの`FactoMineR`パッケージの設計と実装を解説したソフトウェア論文。主成分分析、対応分析、多重対応分析、因子分析などの探索的多変量解析を統一したワークフローで実行するための機能を紹介する。個々の解析手法の原著ではなく、FactoMineRというソフトウェアの機能・実装系譜を確認する資料である。",
+        "en": "This software paper describes the design and implementation of R's `FactoMineR` package. It presents functions and workflows for exploratory multivariate analyses including principal component analysis, correspondence analysis, multiple correspondence analysis, and factor analysis. It is a reference for the software capabilities and implementation lineage of FactoMineR, not the original methodological source for each analysis."
+      }
+    },
+    "lecuyer1999": {
+      "note": {
+        "ja": "結合多重再帰乱数生成器（CMRG）について、良好なパラメータ組と実装を探索・提示した論文。MRG32k3aの長周期とスペクトル特性、複数の独立ストリーム・サブストリームを構成する方法を示す。rStats.jsの`L'Ecuyer-CMRG`乱数種、`nextRNGStream`・`nextRNGSubStream`および各分布乱数生成器の一様乱数基盤の直接の出典である。",
+        "en": "This paper searches for and presents good parameter sets and implementations for combined multiple recursive generators (CMRGs). It describes the long period and spectral properties of MRG32k3a and methods for constructing multiple independent streams and substreams. It is the direct source for rStats.js's `L'Ecuyer-CMRG` random-number kind, `nextRNGStream`, `nextRNGSubStream`, and the uniform-generator foundation used by distribution samplers."
+      }
+    },
+    "leisch1999": {
+      "note": {
+        "ja": "ブートストラップ標本ごとにクラスタリングを行い、その結果を集約して安定したクラスタ構造を得るbagged clusteringを提案した研究論文。ブートストラップ反復間のクラスタ所属を集約する考え方を示し、rStats.jsの`classIntervals(style=\"bclust\")`の直接の方法論的出典である。",
+        "en": "This paper introduces bagged clustering, in which clustering is performed on bootstrap samples and the results are aggregated to obtain more stable cluster structures. It develops the idea of aggregating cluster memberships across bootstrap replicates and is the direct methodological source for rStats.js's `classIntervals(style=\"bclust\")`."
+      }
     }
   }
 }
