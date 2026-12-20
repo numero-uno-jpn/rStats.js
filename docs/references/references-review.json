@@ -15311,10 +15311,37 @@
     },
     "koenker2005_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "paperback ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official book publisher)",
+            "url": "https://www.cambridge.org/core/books/quantile-regression/C18AE7BCF3EC43C16937390D44A328B1",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date 5 May 2005, publisher, series no. 38, hardback and paperback ISBNs, eBook DOI, and 366-page extent.",
+            "notes": "The publisher page distinguishes the 2005 print edition from the 2010 digital edition; the protected ISBN and DOI match the original book."
+          },
+          {
+            "source": "Original book front matter",
+            "url": "https://assets.cambridge.org/97805218/45731/frontmatter/9780521845731_frontmatter.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, copyright, 'First published 2005', series number 38, and ISBNs.",
+            "notes": "The original front matter directly confirms the first publication year and print ISBN."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15333,10 +15360,34 @@
     },
     "kosmidis_firth2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Electronic Journal of Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/electronic-journal-of-statistics/volume-4/issue-none/A-generic-algorithm-for-reducing-bias-in-parametric-estimation/10.1214/10-EJS579.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 4, pages 1097–1112, DOI, and abstract.",
+            "notes": "The publisher abstract describes iterative score adjustments for reducing first-order bias in regular parametric models."
+          },
+          {
+            "source": "University of Warwick institutional repository",
+            "url": "https://wrap.warwick.ac.uk/id/eprint/4341/1/WRAP_Firth_kosmidis-firth-2010-ejs.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article title page, authors, journal, volume, pages, year, DOI, and full text.",
+            "notes": "The original article PDF confirms all citation fields."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15355,10 +15406,28 @@
     },
     "kosugi2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "publication date"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal (official journal publisher)",
+            "url": "https://rjournal.github.io/articles/RJ-2026-023/",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, authors and order, publication date 4 July 2026, journal, volume 18, issue 2, pages 85–102, DOI, and full text.",
+            "notes": "The article page's H1 title is 'exametrika: Test Data Engineering with R'; 'The R Journal:' is the site/page title prefix, not part of the article title. The BibTeX citation confirms the same volume, issue, pages, and DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15377,10 +15446,34 @@
     },
     "kowarik2016": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v074i07",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, publication date, journal, volume 74, issue 7, pages 1–16, DOI, and abstract.",
+            "notes": "The publisher page identifies the four VIM imputation methods and matches the protected citation."
+          },
+          {
+            "source": "CRAN (official R package repository citation record)",
+            "url": "https://cran.r-project.org/web/packages/VIM/citation.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Author order, 2016, journal, volume, issue, pages, and DOI.",
+            "notes": "The VIM citation record independently reproduces the JSS reference."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15399,10 +15492,34 @@
     },
     "kpss1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/030440769290104Y",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 54, combined issues 1–3, pages 159–178, DOI, and abstract.",
+            "notes": "The abstract identifies the KPSS test as an LM test of the null that the random-walk component has zero variance, corresponding to trend-stationarity."
+          },
+          {
+            "source": "Singapore Management University research portal",
+            "url": "https://smusg.elsevierpure.com/en/publications/testing-the-null-hypothesis-of-stationarity-against-the-alternati/",
+            "checkedOn": "2026-12-21",
+            "supports": "Author order, journal, volume, issue, pages, DOI, and publication year.",
+            "notes": "The institutional record independently confirms the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15421,10 +15538,34 @@
     },
     "kruskal1952": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1952.10483441",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 47, issue 260, pages 583–621, DOI, and abstract.",
+            "notes": "The abstract defines the H statistic for comparing several independent samples using pooled ranks and gives the chi-square approximation."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i314139",
+            "checkedOn": "2026-12-21",
+            "supports": "December 1952 issue, article title, authors, pages 583–621, and JSTOR DOI.",
+            "notes": "The issue contents independently confirm the article's location."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15443,10 +15584,27 @@
     },
     "kruskal1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official journal publisher)",
+            "url": "https://link.springer.com/article/10.1007/BF02289565",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 29, issue 1, pages 1–27, DOI, and abstract.",
+            "notes": "The publisher record confirms the nonmetric multidimensional scaling article and full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15465,10 +15623,27 @@
     },
     "kumaraswamy1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0022169480900360",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 46, combined issues 1–2, March 1980, pages 79–88, DOI, and abstract.",
+            "notes": "The abstract describes a generalized double-bounded probability density function and parameter estimation/simulation examples."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15487,10 +15662,34 @@
     },
     "kuznetsova2017": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v082i13",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, publication date 6 December 2017, journal, volume 82, issue 13, pages 1–26, DOI, and abstract.",
+            "notes": "The abstract confirms Satterthwaite degrees-of-freedom approximation and Kenward–Roger support in lmerTest."
+          },
+          {
+            "source": "DTU Research Database",
+            "url": "https://orbit.dtu.dk/en/publications/lmertest-package-tests-in-linear-mixed-effects-models/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching authors, journal, volume, issue, page count, year, and DOI.",
+            "notes": "The institutional record independently confirms the JSS citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15509,10 +15708,35 @@
     },
     "lakens2013": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "article number",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Frontiers in Psychology (official journal publisher)",
+            "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00863/full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication date, journal, volume 4, article 863, DOI, and full text.",
+            "notes": "The publisher confirms the article's 2013 publication and practical focus on reporting effect sizes for t tests and ANOVAs."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24324449/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, article number, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
