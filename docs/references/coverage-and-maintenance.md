@@ -267,3 +267,14 @@ The lme4 2.0-6 CRAN manual is now linked to `lmer`, `glmer`, `confintLmer`, `con
 ## Mixed-model minimizer and unsupported controls
 
 Moré & Sorensen (1983) is linked to `lmer` and `glmer` as general trust-region Newton subproblem background. The implementation is a new rStats.js minimizer with explicit boundary handling and restarts, not a port of lme4's optimizer. The lme4 manual links are upstream references only: `lmer` rejects `control`, `start`, `verbose` and `devFunOnly`; `glmer` rejects `control`, `verbose` and `devFunOnly`. Both report a singular-fit flag using the documented 1e-4 diagonal-factor threshold; their optimizer/convergence warnings are not reproduced.
+
+
+## Bibliographic screening and multilingual annotation ledger
+
+The annotated bibliography (`references.yaml`), normalized index (`references-index.json`), and API crosswalk (`api-reference-map.json`) remain the protected bibliographic source datasets. Do not edit or regenerate them during the screening and translation workflow.
+
+The new `references-review.json` file contains one review entry for every canonical reference ID. It tracks bibliographic verification, Japanese annotation accuracy, and the status of each of the eight target languages independently. Evidence entries should identify an authoritative source, exact URL, checked date, and the fields or claims supported. Record discrepancies as issues rather than silently changing the protected bibliography.
+
+The new `references-locales.json` file contains annotation text only. It is keyed by existing reference IDs and supports `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. It must not duplicate bibliographic metadata or API/source-file lists. Only fact-checked annotations should be treated as approved; provisional drafts must remain marked `needs_review` in the ledger.
+
+The initial setup has 667 ledger entries, 23 records with documented screening issues, and 21 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
