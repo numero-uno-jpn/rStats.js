@@ -26178,10 +26178,27 @@
     },
     "tibshirani1996": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Royal Statistical Society (official journal publisher)",
+            "url": "https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2517-6161.1996.tb02080.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Robert Tibshirani, journal, volume 58, issue 1, pages 267–288, DOI, and first publication date 1996.",
+            "notes": "The publisher abstract describes the lasso constraint and its shrinkage/selection properties in linear models."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26200,10 +26217,35 @@
     },
     "tibshirani1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819970228%2916%3A4%3C385%3A%3AAID-SIM380%3E3.0.CO%3B2-3",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 16, issue 4, pages 385–395, DOI, and publication history.",
+            "notes": "The publisher confirms the 1997 issue date and separately records online publication on 4 December 1998."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9044528/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26222,10 +26264,34 @@
     },
     "tipton_pustejovsky2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE (official journal publisher)",
+            "url": "https://journals.sagepub.com/doi/10.3102/1076998615606099",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 40, issue 6, pages 604–634, DOI, first online publication date 1 December 2015, and abstract.",
+            "notes": "The abstract describes small-sample adjustments to robust-variance meta-regression tests and confidence intervals."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1360021396153538048",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, journal, volume, issue, pages, issue date December 2015, and DOI.",
+            "notes": "The national library record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26244,10 +26310,34 @@
     },
     "tobin1958": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official Econometrica archive)",
+            "url": "https://www.jstor.org/stable/1907382",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author James Tobin, journal, volume 26, issue 1, January 1958, pages 24–36, and DOI.",
+            "notes": "The original issue record confirms the Tobit model paper and citation."
+          },
+          {
+            "source": "National Bureau of Economic Research (author's Nobel lecture bibliography)",
+            "url": "https://www.nobelprize.org/uploads/2018/06/tobin-lecture.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article title, author, journal, volume, issue, pages, and DOI.",
+            "notes": "The bibliography independently confirms the original citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26266,10 +26356,27 @@
     },
     "torgerson1952": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Psychometrika (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/multidimensional-scaling-i-theory-and-method/5A026426380B7639E7EA6D92D5DF19AB",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Warren S. Torgerson, journal, volume 17, issue 4, December 1952, pages 401–419, DOI, and abstract.",
+            "notes": "The publisher page confirms the original multidimensional-scaling theory and method article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26288,10 +26395,27 @@
     },
     "tsiatis1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/68/1/311/237766",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Anastasios A. Tsiatis, journal, volume 68, issue 1, April 1981, pages 311–315, DOI, and abstract.",
+            "notes": "The abstract describes the asymptotic joint distribution of the efficient score process in the proportional-hazards model."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26310,10 +26434,35 @@
     },
     "tukey1949": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18151955/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author John W. Tukey, journal, volume 5, issue 2, pages 99–114, publication date June 1949, and PMID.",
+            "notes": "The PubMed record confirms the original article citation."
+          },
+          {
+            "source": "JSTOR (official journal archive)",
+            "url": "https://www.jstor.org/stable/3001913",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, issue citation, pages, and DOI 10.2307/3001913.",
+            "notes": "The JSTOR record confirms the protected persistent identifier."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26332,10 +26481,26 @@
     },
     "tukey1977_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of North Texas Libraries (original book catalogue)",
+            "url": "https://discover.library.unt.edu/catalog/b1229161",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author John W. Tukey, Addison-Wesley, 1977, ISBN 0-201-07616-0, and xvi + 688 pages.",
+            "notes": "The library catalogue confirms the protected ISBN and original print extent."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26354,10 +26519,34 @@
     },
     "turner_firth2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v048i09",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors Heather Turner and David Firth, journal, volume 48, issue 9, pages 1–21, DOI, and publication date 24 May 2012.",
+            "notes": "The official article page confirms the full citation and the BradleyTerry2 package description."
+          },
+          {
+            "source": "CRAN (official package citation record)",
+            "url": "https://cran.r-project.org/web/packages/BradleyTerry2/citation.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Full citation, author order, year, volume, issue, pages, and DOI.",
+            "notes": "The package's citation file reproduces the JSS reference."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -26376,10 +26565,67 @@
     },
     "uno2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
+        "issues": [
+          {
+            "field": "author list and order",
+            "existingValue": [
+              "Uno H",
+              "Claggett B",
+              "Tian L",
+              "Inoue E",
+              "Gallo P",
+              "Wei LJ"
+            ],
+            "proposedValue": [
+              "Uno H",
+              "Claggett B",
+              "Tian L",
+              "Inoue E",
+              "Gallo P",
+              "Miyata T",
+              "Schrag D",
+              "Takeuchi M",
+              "Uyama Y",
+              "Zhao L",
+              "Skali H",
+              "Solomon SD",
+              "Jacobus S",
+              "Hughes M",
+              "Packer M",
+              "Wei LJ"
+            ],
+            "explanation": "The publisher and PubMed list 16 authors. The protected index omits ten coauthors between Paul Gallo and Lee-Jen Wei."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "American Society of Clinical Oncology (official journal publisher)",
+            "url": "https://ascopubs.org/doi/abs/10.1200/JCO.2014.55.2208",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all 16 authors and order, journal, volume 32, issue 22, pages 2380–2385, DOI, publication date 30 June 2014, and abstract.",
+            "notes": "The publisher's full author list confirms that ten coauthors are missing from the protected record."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24982461/",
+            "checkedOn": "2026-12-21",
+            "supports": "Full 16-author list, title, publication date, journal, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": "PubMed independently confirms the complete author list and the equal first-author contribution note."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
