@@ -10217,10 +10217,27 @@
     },
     "guerrero1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/for.3980120104",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date, journal, volume 12, issue 1, pages 37–48, DOI, and abstract.",
+            "notes": "The abstract describes variance-stabilizing power-transform selection and bias reduction of forecasts on the original scale."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10239,14 +10256,45 @@
     },
     "gutenbrunner1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/10485259308832561",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all four authors and order, journal, volume 2, issue 4, pages 307–331, DOI, and abstract.",
+            "notes": "The abstract describes asymptotically distribution-free tests of linear hypotheses based on regression rank scores."
+          },
+          {
+            "source": "University of Illinois faculty repository",
+            "url": "https://experts.illinois.edu/en/publications/tests-of-linear-hypotheses-based-on-regression-rank-scores/",
+            "checkedOn": "2026-12-21",
+            "supports": "Independent publication record and author order.",
+            "notes": "The repository citation matches the publisher's bibliographic details."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API attribution",
+            "existingValue": "The annotation attributes rank-inversion confidence intervals in rqSummary to this 1993 paper.",
+            "proposedValue": null,
+            "explanation": "The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -10261,10 +10309,34 @@
     },
     "guttman1945": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Cambridge University Press (official journal platform)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/basis-for-analyzing-testretest-reliability/CABF202660B244C302C4684A788E1C1C",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 10, issue 4, December 1945, pages 255–282, DOI, and abstract.",
+            "notes": "The abstract says six different lower bounds are established for reliability of the sum of n variables."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21007983/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, year, volume, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10283,10 +10355,26 @@
     },
     "haberman1972": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/21/2/218/6882644",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 21, issue 2, June 1972, pages 218–225, DOI, and publisher correction notice.",
+            "notes": "The publisher record identifies the 1972 article and separately lists a correction published in 1976; the correction is not a change to the original article's citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10305,10 +10393,33 @@
     },
     "haberman1973": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i323025",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 29, issue 1, March 1973, pages 205–220, and archive DOI.",
+            "notes": "The Biometrics issue contents list the Haberman article at pages 205–220."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1363951794570038528",
+            "checkedOn": "2026-12-21",
+            "supports": "Author, title, journal, volume, first page, publication year, and DOI 10.2307/2529686.",
+            "notes": "The record independently confirms the JSTOR DOI and article identity."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10327,14 +10438,48 @@
     },
     "had_software": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "webpage title (descriptive)",
+          "author",
+          "site URL",
+          "publication date"
+        ],
+        "issues": [
+          {
+            "field": "publication date",
+            "existingValue": "~",
+            "proposedValue": null,
+            "explanation": "The official page does not state a publication date for the current overview. Keep it undated rather than treating '~' as a bibliographic year."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Developer's official HAD page",
+            "url": "https://norimune.net/had",
+            "checkedOn": "2026-12-21",
+            "supports": "Page title, description of HAD as a free Excel-based statistical program, and its feature overview.",
+            "notes": "The page identifies the work as a software webpage; it does not provide a formal publication year or version history sufficient to substantiate the version-specific claims in the annotation."
+          },
+          {
+            "source": "Developer's HAD overview",
+            "url": "https://norimune.net/696",
+            "checkedOn": "2026-12-21",
+            "supports": "Developer identity, Excel VBA implementation, and general scope of statistical functions.",
+            "notes": "The author identifies HAD as free software developed for psychological statistical analysis."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "version-specific annotation claims",
+            "existingValue": "Pairwise correlation was added in HAD 5.0; APIM in HAD 10.40; current reference to HAD 18.020.",
+            "proposedValue": null,
+            "explanation": "The official developer pages retrieved establish HAD's general scope and Excel VBA implementation but do not substantiate these version numbers, feature introduction versions, or the exact comparison build. Keep these claims unapproved until archived release notes or the relevant software versions are examined."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -10349,10 +10494,33 @@
     },
     "hainmueller2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "source": "Cambridge University Press (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/political-analysis/article/abs/entropy-balancing-for-causal-effects-a-multivariate-reweighting-method-to-produce-balanced-samples-in-observational-studies/220E4FC838066552B53128E647E4FAA7",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 20, issue 1, Winter 2012, pages 25–46, DOI, and abstract.",
+            "notes": "The abstract describes entropy balancing as a maximum-entropy reweighting method that calibrates weights to prespecified covariate-moment balance conditions."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1361981470262781312",
+            "checkedOn": "2026-12-21",
+            "supports": "Japanese national bibliographic record, publication date, journal, volume, issue, pages, publisher, and DOI.",
+            "notes": "The NDL record independently confirms the 2012 article metadata."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10371,10 +10539,34 @@
     },
     "hairer_noersett_wanner1993_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "volume",
+          "ISBN",
+          "book DOI"
+        ],
+        "issues": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/978-3-540-78862-1",
+            "checkedOn": "2026-12-21",
+            "supports": "Title and subtitle, authors and order, copyright year 1993, publisher, second revised edition, series volume 8, hardcover ISBN, e-book ISBN, and DOI.",
+            "notes": "The publisher distinguishes the 1993 hardcover ISBN 978-3-540-56670-0 from the later e-book ISBN; the protected ISBN 3-540-56670-8 is the corresponding ISBN-10."
+          },
+          {
+            "source": "CiNii Books / National Institute of Informatics",
+            "url": "https://ci.nii.ac.jp/ncid/BA20785770?l=ja",
+            "checkedOn": "2026-12-21",
+            "supports": "Author order, second revised edition, 1993, series volume 8, ISBN 0387566708, and extent xv, 528 pages.",
+            "notes": "The library catalogue independently matches the edition and ISBN-10."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10393,10 +10585,33 @@
     },
     "halekoh_hojsgaard2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v059i09",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, publication date, journal, volume 59, issue 9, DOI, and abstract.",
+            "notes": "The publisher's own citation exports give pages 1–32. The CRAN citation page gives 1–30, so the publisher's 1–32 range is retained as authoritative."
+          },
+          {
+            "source": "Journal of Statistical Software (publisher-generated citation)",
+            "url": "https://www.jstatsoft.org/citationstylelanguage/get/apa?publicationId=2166&submissionId=2167",
+            "checkedOn": "2026-12-21",
+            "supports": "Publisher-generated page range 1–32 and DOI.",
+            "notes": "This is the journal's own citation export, resolving the discrepancy with the CRAN citation text."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10415,14 +10630,44 @@
     },
     "hall_sheather1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssb/article/50/3/381/7027843",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 50, issue 3, July 1988, pages 381–391, DOI, and abstract.",
+            "notes": "The abstract discusses the asymptotic variance of sample quantiles and the smoothing parameter used in studentization."
+          },
+          {
+            "source": "Oxford Academic (issue table of contents)",
+            "url": "https://academic.oup.com/jrsssb/issue/50/3",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, volume, issue, page range, and DOI.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API attribution",
+            "existingValue": "The annotation calls the paper the theoretical basis for Hall–Sheather bandwidth selection in rqBandwidth and nid sandwich covariance.",
+            "proposedValue": null,
+            "explanation": "The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
