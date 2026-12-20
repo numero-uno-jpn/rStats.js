@@ -10829,7 +10829,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "PubMed / MEDLINE",
             "url": "https://pubmed.ncbi.nlm.nih.gov/7063747/",
@@ -10868,7 +10869,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "PubMed / MEDLINE",
             "url": "https://pubmed.ncbi.nlm.nih.gov/3398748/",
@@ -10907,7 +10909,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Wiley (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2380",
@@ -11070,7 +11073,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Wiley (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1009",
@@ -11284,7 +11288,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Taylor & Francis (official journal publisher)",
             "url": "https://www.tandfonline.com/doi/full/10.1080/00273171.2014.962683",
@@ -11330,7 +11335,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Oxford Academic (official journal publisher)",
             "url": "https://academic.oup.com/biometrics/article-abstract/56/2/337/7263471",
@@ -11607,7 +11613,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Wiley (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1186/full",
@@ -11654,7 +11661,8 @@
           "PMID",
           "PMCID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "BMJ (official journal publisher)",
             "url": "https://www.bmj.com/content/327/7414/557",
@@ -13283,7 +13291,8 @@
           "PMID",
           "PMCID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "PLOS Medicine (official journal publisher)",
             "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124",
@@ -13434,7 +13443,8 @@
           "PMID",
           "PMCID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Wiley (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.7588",
@@ -13481,7 +13491,8 @@
           "PMID",
           "PMCID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Springer Nature / BMC Medical Research Methodology (official publisher)",
             "url": "https://link.springer.com/article/10.1186/1471-2288-14-103",
@@ -13528,7 +13539,8 @@
           "PMID",
           "PMCID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Wiley (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.5453",
@@ -13574,7 +13586,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Wiley (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1081",
