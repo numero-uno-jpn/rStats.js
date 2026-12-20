@@ -2188,6 +2188,78 @@
         "ja": "感度・特異度が完全ではない診断検査を用いて、群単位の真の有病割合を推定する調査の標本サイズ計算を提案した論文。検査の不完全性を考慮し、見かけの有病割合から真の有病割合に対応する標本サイズを設計する補正式を示す。rStats.jsの`epiSssimpleestb`における感度・特異度補正項の直接の根拠である。",
         "en": "This paper proposes sample-size calculations for surveys estimating true herd-level prevalence when the diagnostic test has imperfect sensitivity and specificity. It develops an adjusted formula that accounts for test imperfection when planning sample sizes from apparent prevalence. It is the direct source for the sensitivity- and specificity-adjustment term in rStats.js's `epiSssimpleestb`."
       }
+    },
+    "hunter_schmidt2015_meta_book": {
+      "note": {
+        "ja": "心理学・教育学などの研究成果を統合するメタ解析を扱う第3版の教科書。研究の測定誤差やアーティファクトによる効果量の減衰を補正する方法を詳述し、Hunter–Schmidt型の研究間分散推定量（methodTau=\"HS\"）の背景資料となる。一般的なメタ解析の全手法を網羅する教科書ではなく、HSkの小標本補正はBrannick et al.（2019）に別途対応する。",
+        "en": "The third edition is a textbook on meta-analysis, particularly the synthesis of findings in psychology and education. It develops methods for correcting attenuation in effect sizes due to measurement error and other study artifacts and provides background for the Hunter–Schmidt estimator of between-study variance (`methodTau=\"HS\"`). It is not a comprehensive source for every general meta-analysis method; the small-sample HSk correction is separately sourced to Brannick et al. (2019)."
+      }
+    },
+    "hurvich_tsai1989": {
+      "note": {
+        "ja": "回帰モデルおよび自己回帰時系列モデルにおけるAICの小標本バイアスを補正するAICcを導出した原著論文。標本サイズが小さい場合や推定パラメータ数が標本サイズに比べて多い場合に、モデル次数・構造の選択を改善する。rStats.jsの`cvLm`が返すAICcの方法論的出典である。",
+        "en": "This paper derives AICc, a small-sample bias correction to AIC for regression and autoregressive time-series models. It improves model-order and structure selection when the sample size is small or the number of fitted parameters is a substantial fraction of the sample size. It is the methodological source for the AICc returned by rStats.js's `cvLm`."
+      }
+    },
+    "huynh1976": {
+      "note": {
+        "ja": "反復測定ANOVAの球面性補正に用いるBoxの自由度補正係数εについて、Greenhouse–Geisser推定量の偏りを減らすHuynh–Feldt推定法を提案した論文。特にεが中〜高い場合に、より偏りの小さい推定量を与える。推定値が1を超えることがあるため、実装では通常1で上限を設ける。rStats.jsの`aovEz`におけるHuynh–Feldt補正の原著である。",
+        "en": "This paper proposes the Huynh–Feldt estimator of the Box degrees-of-freedom correction factor ε used for sphericity corrections in repeated-measures ANOVA. It reduces the bias of the Greenhouse–Geisser estimator, particularly when ε is moderate or large. Because the estimate can exceed 1, implementations commonly cap it at 1. It is the original source for the Huynh–Feldt correction in rStats.js's `aovEz`."
+      }
+    },
+    "hyman1983": {
+      "note": {
+        "ja": "局所単調性を保つ三次Hermite補間法を提案した原著論文。補間多項式の導関数をデータの幾何学的性質に応じて制約し、急激な変化を含むデータでも不要なオーバーシュートや単調性の破れを抑える。rStats.jsの`hymanInterp`・`splinefunH`におけるHyman型単調性保存補間の直接の出典である。",
+        "en": "This paper introduces a monotonicity-preserving cubic Hermite interpolation method. It constrains the derivatives of the interpolant according to the geometry of the data, reducing unwanted overshoot and violations of local monotonicity even when the data contain rapid changes. It is the direct source for Hyman-style monotonicity-preserving interpolation in rStats.js's `hymanInterp` and `splinefunH`."
+      }
+    },
+    "hyndman_billah2003": {
+      "note": {
+        "ja": "Theta法の予測が、ドリフト項を持つ単純指数平滑法の予測と等価であることを示した論文。Theta法の元の提案はAssimakopoulos–Nikolopoulos（2000）であり、本論文はその計算・解釈を簡潔にし、rStats.jsの`thetaf`の実装根拠を与える。",
+        "en": "This paper shows that forecasts from the Theta method are equivalent to forecasts from simple exponential smoothing with drift. The original Theta method was proposed by Assimakopoulos and Nikolopoulos (2000); this paper simplifies its computation and interpretation and provides the implementation basis for rStats.js's `thetaf`."
+      }
+    },
+    "hyndman_fan1996": {
+      "note": {
+        "ja": "統計ソフトウェアで用いられる標本分位点の定義を共通記法で比較し、9種類のHyndman–Fan分位点タイプを整理・推奨した論文。Rの`type=1`〜`type=9`の定義と補間規則の原著であり、rStats.jsの`quantile`に加え、四分位数・分位点を使う`IQR`、`qqline`、quantile型階級区間の背景となる。",
+        "en": "This paper compares definitions of sample quantiles used in statistical software using a common notation and organizes nine Hyndman–Fan quantile types. It is the original source for the definitions and interpolation rules corresponding to R's `type=1` through `type=9`, and provides background for rStats.js's `quantile` as well as quantile-based uses in `IQR`, `qqline`, and quantile class intervals."
+      }
+    },
+    "hyndman_khandakar2008": {
+      "note": {
+        "ja": "Rの`forecast`パッケージにおける自動予測アルゴリズムを解説したソフトウェア論文。指数平滑のinnovation state-spaceモデルと、ARIMAのstepwise order searchを説明し、rStats.jsの`autoArima`の探索手順・AICcによるモデル選択の直接の出典となる。`naInterp`・`tsclean`・`tsoutliers`については、同パッケージの機能系譜を示す資料であり、個々の補間・外れ値処理アルゴリズムの原著は別途参照する。",
+        "en": "This software paper describes automatic forecasting algorithms in R's `forecast` package. It explains innovation state-space models for exponential smoothing and stepwise order search for ARIMA, providing the direct source for the search procedure and AICc-based model selection in rStats.js's `autoArima`. For `naInterp`, `tsclean`, and `tsoutliers`, it documents package lineage; the original methods for interpolation and outlier handling are cited separately."
+      }
+    },
+    "hyndman_koehler2006": {
+      "note": {
+        "ja": "時系列予測精度の指標を比較し、複数系列間で比較可能なMean Absolute Scaled Error（MASE）を提案した論文。従来のMAE・RMSE・MAPEなどが系列の尺度やゼロ値によって退化する状況を示し、MASEを推奨する。rStats.jsの`accuracy`におけるMASEと予測誤差指標の方法論的出典である。",
+        "en": "This paper compares measures of time-series forecast accuracy and proposes the mean absolute scaled error (MASE), which permits comparisons across series. It demonstrates that traditional measures such as MAE, RMSE, and MAPE can become degenerate under common conditions involving scale or zero values and recommends MASE. It is the methodological source for MASE and forecast-accuracy measures in rStats.js's `accuracy`."
+      }
+    },
+    "hyndman2002_ets": {
+      "note": {
+        "ja": "指数平滑法の各モデルをinnovation state-space modelとして表現し、尤度、AICによる自動モデル選択、予測区間、シミュレーションを可能にする枠組みを提案した論文。rStats.jsの`ets`・`forecastEts`におけるETSモデルの状態空間表現と自動選択の原著であり、STL分解そのものの出典ではない。",
+        "en": "This paper represents exponential-smoothing models as innovation state-space models, enabling likelihood calculation, automatic model selection by AIC, prediction intervals, and simulation. It is the original source for the state-space representation and automatic selection in rStats.js's `ets` and `forecastEts`; it is not the source of STL decomposition itself."
+      }
+    },
+    "hyndman2008_book": {
+      "note": {
+        "ja": "指数平滑法を状態空間モデルとして定式化し、尤度推定、モデル選択、予測区間、シミュレーションを体系的に扱う教科書。加法・乗法誤差、トレンド、季節成分の組合せを分類し、解析的予測分散とシミュレーションによる予測区間を説明する。rStats.jsの`ets`・`forecastEts`を中心に、指数平滑ベースの予測関数の理論的背景となる。",
+        "en": "This textbook develops exponential smoothing in a state-space framework and systematically covers likelihood estimation, model selection, prediction intervals, and simulation. It classifies combinations of additive and multiplicative errors, trend, and seasonal components, and explains analytic forecast variances and simulation-based prediction intervals. It provides theoretical background for rStats.js's `ets` and `forecastEts` and related exponential-smoothing forecasting functions."
+      }
+    },
+    "icmje": {
+      "note": {
+        "ja": "医学雑誌への投稿原稿の作成・報告・編集・出版に関するICMJEの勧告。統計の項では、読者が妥当性と再現性を判断できるよう統計手法を十分に記述すること、可能な場合は効果量と信頼区間など不確実性の指標を示すこと、p値だけに依存しないこと、使用ソフトウェアと版を明記することを勧める。特定の統計手法の原著や、全医学誌に一律適用される法的規格ではない。",
+        "en": "The ICMJE Recommendations provide guidance on preparing, reporting, editing, and publishing manuscripts in medical journals. Their statistics section advises authors to describe methods in enough detail for readers to assess appropriateness and reproducibility, quantify findings with measures of uncertainty such as confidence intervals when possible, avoid relying solely on p-values, and identify the statistical software and version used. They are not an original source for a statistical method or a legally binding standard for every medical journal."
+      }
+    },
+    "imai_keele_tingley2010": {
+      "note": {
+        "ja": "線形・非線形モデルに依存しない因果媒介効果の定義、識別条件、推定、感度分析を統一的に提示した論文。潜在アウトカムに基づいて平均因果媒介効果（ACME）と平均直接効果（ADE）を定義し、媒介変数やアウトカムが連続・離散の場合にも拡張できる枠組みを示す。rStats.jsの`mediate`の理論的・アルゴリズム上の基礎となる。",
+        "en": "This paper presents a unified framework for defining, identifying, estimating, and conducting sensitivity analysis for causal mediation effects without relying on a particular linear or nonlinear model. Using potential outcomes, it defines the average causal mediation effect (ACME) and average direct effect (ADE) and develops methods for continuous or discrete mediators and outcomes. It provides the theoretical and algorithmic foundation for rStats.js's `mediate`."
+      }
     }
   }
 }
