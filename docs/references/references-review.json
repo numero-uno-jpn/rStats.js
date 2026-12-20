@@ -5459,13 +5459,28 @@
     },
     "cox_snell1989_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / Chapman & Hall",
+            "url": "https://www.routledge.com/Analysis-of-Binary-Data-2nd-Edition/Cox-Snell/p/book/9780412306204",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, second edition, 1989, publisher, ISBN and 240-page extent; book review and publisher description confirm focus on binary-data analysis and maximum likelihood.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5503,13 +5518,28 @@
     },
     "cox1974_polyserial": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/4813380/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 30, issue 1, pages 171–178, March 1974; DOI 10.2307/2529626 verified via Crossref/OpenAlex and bibliographic citations.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -5525,13 +5555,28 @@
     },
     "coxme_manual_2_2_22_2024": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN archive / coxme package",
+            "url": "https://cran.r-project.org/src/contrib/Archive/coxme/coxme_2.2-22.tar.gz",
+            "checkedOn": "2026-12-20",
+            "supports": "Version 2.2-22 archived source and manual; release metadata 2024-08-23; manual is package-specific API documentation.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5547,13 +5592,28 @@
     },
     "cramer_von_mises1928": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Mathematical Proceedings of the Cambridge Philosophical Society",
+            "url": "https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/on-the-use-of-the-probability-integral-in-frequency-statistics/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 24, issue 2, pages 125–130, 1928 and DOI 10.1017/S0305004100015681.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5569,13 +5629,28 @@
     },
     "cribari_neto_zeileis2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software",
+            "url": "https://www.jstatsoft.org/article/view/v034i02",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 34, issue 2, pages 1–24, 2010 and DOI; article documents beta regression in R and the betareg package.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5591,13 +5666,28 @@
     },
     "critchlow_fligner1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Communications in Statistics—Theory and Methods",
+            "url": "https://www.tandfonline.com/doi/full/10.1080/03610929108830487",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 20, issue 1, pages 127–139 and DOI; abstract describes Steel–Dwass comparisons, large-sample approximations and simultaneous intervals.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5613,13 +5703,28 @@
     },
     "cronbach1951": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Psychometrika",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/coefficient-alpha-and-the-internal-structure-of-tests/81D0CB193FA731FF5220FEB678FC4FAA",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 16, issue 3, pages 297–334, September 1951 and DOI; abstract states alpha is the mean of all split-half coefficients.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5635,13 +5740,28 @@
     },
     "croston1972": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of the Operational Research Society",
+            "url": "https://www.tandfonline.com/doi/abs/10.1057/jors.1972.50",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 23, issue 3, pages 289–303, 1972 and DOI; abstract describes separate estimates of demand size and demand frequency.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5657,13 +5777,28 @@
     },
     "davison_hinkley1997_bootstrap_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press",
+            "url": "https://www.cambridge.org/core/books/bootstrap-methods-and-their-application/ED2FD043579F27952363566DC09CBD6A",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, 1997 first publication, publisher, DOI, ISBNs, series and extent; publisher page distinguishes the 2013 digital publication from original 1997 edition.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5679,13 +5814,28 @@
     },
     "de_boor1978_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer",
+            "url": "https://link.springer.com/book/9780387953663",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, 1978 copyright, publisher, Applied Mathematical Sciences volume 27, first edition and ISBN.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5723,13 +5873,28 @@
     },
     "deming_stephan1940": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Annals of Mathematical Statistics",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-11/issue-4/On-a-Least-Squares-Adjustment-of-a-Sampled-Frequency-Table-When-the/10.1214/aoms/1177731829.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 11, issue 4, pages 427–444, December 1940 and DOI.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5745,13 +5910,28 @@
     },
     "deming1943": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / library catalogue",
+            "url": "https://books.google.com/books/about/Statistical_Adjustment_of_Data.html?id=QXk9AAAAYAAJ",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, Wiley publisher, 1943 edition and book scope on statistical adjustment and measurement error.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5767,13 +5947,28 @@
     },
     "dennis_schnabel1983_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii Books / Prentice-Hall",
+            "url": "https://cir.nii.ac.jp/crid/1971993809801838465",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, publisher, 1983 first publication, series and ISBN 0136272169; 1996 SIAM edition is a republication, not the original year.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5789,13 +5984,28 @@
     },
     "dersimonian_kacker2007": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Contemporary Clinical Trials",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16807131/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 28, issue 2, pages 105–114, 2007 and DOI; abstract describes iterative/non-iterative method-of-moments estimators for between-study variance.",
+            "notes": "Eleventh screening batch; official publisher, journal, CRAN, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
