@@ -1352,13 +1352,30 @@
     },
     "barnard1947": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article-abstract/34/1-2/123/209973",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 34, issue 1–2, pages 123–138, 1947 and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1374,13 +1391,30 @@
     },
     "bartlett_mental_factors1937": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / British Journal of Psychology",
+            "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/10.1111/j.2044-8295.1937.tb00863.x",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 28, issue 1, pages 97–104, July 1937 and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1396,13 +1430,30 @@
     },
     "bartlett1937": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Royal Society Publishing",
+            "url": "https://royalsocietypublishing.org/doi/10.1098/rspa.1937.0109",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, Proceedings of the Royal Society A, volume 160, issue 901, pages 268–282, May 1937 and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1418,13 +1469,30 @@
     },
     "bates_chambers1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "in_progress",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / publisher table of contents",
+            "url": "https://www.routledge.com/Statistical-Models-in-S/Cham-bers-Hastie/p/book/9780203738535",
+            "checkedOn": "2026-12-20",
+            "supports": "Book title, editors, publisher and chapter 10 title/authors; page range is not shown in the publisher content reviewed.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -1440,13 +1508,30 @@
     },
     "bates_watts1988_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316757",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, first publication date, publisher, series, ISBNs and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1462,14 +1547,38 @@
     },
     "bates2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software",
+            "url": "https://www.jstatsoft.org/article/view/v067i01",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, publication date, volume/issue, pages and DOI; article abstract specifically describes lmer for linear mixed-effects models.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API scope and methods described",
+            "existingValue": "Claims that the paper supports glmer, nAGQ options, and profile/Wald/bootstrap mixed-model interval APIs",
+            "proposedValue": "Limit this citation to lmer and linear mixed-effects model fitting; cite separate official documentation or methodological sources for glmer and nAGQ",
+            "explanation": "The JSS paper's abstract and article describe lmer and linear mixed-effects models; the article page has no glmer or nAGQ discussion. Those claims exceed the cited work's scope."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -1484,13 +1593,30 @@
     },
     "bauer_curran2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / PubMed",
+            "url": "https://www.tandfonline.com/doi/abs/10.1207/s15327906mbr4003_5",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue/pages, DOI; abstract describes simple slopes and Johnson–Neyman methods for fixed and random effects regression.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1506,13 +1632,30 @@
     },
     "baujat2002": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1221",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue/pages, DOI; abstract specifies each trial's contribution to Cochran Q and its influence on the pooled result.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1528,13 +1671,30 @@
     },
     "beaton_tukey1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Technometrics",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1974.10489171",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue/pages and DOI; abstract discusses robust/resistant polynomial fitting.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -1550,13 +1710,37 @@
     },
     "begg_mazumdar1994": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs begg_mazumdar1994 and begg1994 contain the same 1994 Begg–Mazumdar paper",
+            "proposedValue": "Retain both records pending explicit deduplication decision",
+            "explanation": "The title, authors, year, journal, volume, issue, pages and DOI identify the same publication. Do not merge or delete either record."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7786990/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue/pages, 1994 and DOI; abstract describes an adjusted rank-correlation test for publication bias.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified_with_issues",
         "issues": []
       },
       "translations": {
@@ -1572,13 +1756,37 @@
     },
     "begg1994": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs begg_mazumdar1994 and begg1994 contain the same 1994 Begg–Mazumdar paper",
+            "proposedValue": "Retain both records pending explicit deduplication decision",
+            "explanation": "The title, authors, year, journal, volume, issue, pages and DOI identify the same publication. Do not merge or delete either record."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7786990/",
+            "checkedOn": "2026-12-20",
+            "supports": "Same publication identity as begg_mazumdar1994: title, authors, journal, volume/issue/pages, year and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified_with_issues",
         "issues": []
       },
       "translations": {
@@ -1594,13 +1802,30 @@
     },
     "belisle1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Journal of Applied Probability",
+            "url": "https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/convergence-theorems-for-a-class-of-simulated-annealing-algorithms-on-d/FCC646C64A013B306AEB5D822BDBE9D1",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 29, issue 4, pages 885–895, 1992 and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1616,13 +1841,37 @@
     },
     "bell_mccaffrey2002_report": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "publication type",
+            "existingValue": "type report",
+            "proposedValue": "article (subject to final schema/record review)",
+            "explanation": "The official Statistics Canada source identifies the item as an article in Survey Methodology, volume 28, issue 2, pages 169–181, rather than a standalone report."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Statistics Canada / Survey Methodology",
+            "url": "https://www150.statcan.gc.ca/n1/en/pub/12-001-x/2002002/article/9058-eng.pdf",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, publication in Survey Methodology, volume 28, issue 2, pages 169–181 and BRL/Satterthwaite abstract.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -1638,13 +1887,30 @@
     },
     "belsley_kuh_welsch1980_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/0471725153",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, first publication date 24 June 1980, publisher, series, print/online ISBNs and DOI.",
+            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
