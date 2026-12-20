@@ -11996,10 +11996,33 @@
     },
     "holt1957_report": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "date",
+          "institution",
+          "publisher",
+          "report series",
+          "report number"
+        ],
+        "issues": [
+          {
+            "field": "title",
+            "existingValue": "Forecasting Seasonals and Trends by Exponentially Weighted Averages",
+            "proposedValue": "Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages",
+            "explanation": "The original report's title page includes the word 'Moving'; the protected record omits it."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Carnegie Mellon University Libraries (original report scan)",
+            "url": "https://iiif.library.cmu.edu/file/Simon_box00018_fld01265_bdl0001_doc0001/Simon_box00018_fld01265_bdl0001_doc0001.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title, author Charles C. Holt, report number 52, date April 2, 1957, Carnegie Institute of Technology, and Office of Naval Research context.",
+            "notes": "The original title page explicitly reads 'Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages' and identifies it as ONR Research Memorandum No. 52."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12018,10 +12041,27 @@
     },
     "hommel1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/75/2/383/292949",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 75, issue 2, June 1988, pages 383–386, DOI, and abstract.",
+            "notes": "The abstract describes a stagewise rejective multiple-testing procedure based on a modified Bonferroni test and closed testing."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12040,10 +12080,34 @@
     },
     "hotelling1931": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1360011144703680000",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 2, issue 3, pages 360–378, DOI, and original publication date.",
+            "notes": "The Crossref-derived record confirms the protected DOI and full article citation."
+          },
+          {
+            "source": "Project Euclid reference record",
+            "url": "https://projecteuclid.org/euclid.aoms/1177732979",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the original Annals of Mathematical Statistics article.",
+            "notes": "The DOI is the Institute of Mathematical Statistics' persistent identifier."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12062,10 +12126,34 @@
     },
     "hotelling1933": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1363107369528780160",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 24, issue 6, pages 417–441, DOI, and publication date September 1933.",
+            "notes": "The record confirms the protected citation. The article's abstract notes that the paper is to be concluded in a subsequent issue; the protected record identifies the first installment only."
+          },
+          {
+            "source": "APA PsycInfo citation link",
+            "url": "https://www.tandfonline.com/servlet/linkout?type=Scholix&url=https%3A%2F%2Fdx.doi.org%2F10.1037%252Fh0071325",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, journal, volume, issue, pages, and DOI.",
+            "notes": "The APA citation confirms the first installment's page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12084,10 +12172,27 @@
     },
     "hotelling1936": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/28/3-4/321/220073",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 28, combined issue 3–4, pages 321–377, DOI, and December 1936 publication.",
+            "notes": "The publisher page confirms the original citation and identifies the article as a memoir."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12106,10 +12211,34 @@
     },
     "hotelling1947": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "chapter title",
+          "author",
+          "publication year",
+          "book title",
+          "editors and order",
+          "publisher",
+          "place",
+          "page range"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Original book table of contents / digitized volume",
+            "url": "https://www.dbraulibrary.org.in/RareBooks/Selected%20Techniques%20of%20Statistical%20Analysis.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Book title, chapter title, author, chapter start page 111, and chapter 3 position.",
+            "notes": "The original volume's contents lists chapter 3 under the exact title and Harold Hotelling as author."
+          },
+          {
+            "source": "Independent bibliographic records",
+            "url": "https://cir.nii.ac.jp/crid/1570009749981199744",
+            "checkedOn": "2026-12-21",
+            "supports": "Chapter title, author, 1947 publication, book title, and McGraw-Hill publisher.",
+            "notes": "CiNii confirms the chapter identity; other academic citations confirm the editor list and page range 111–184."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12128,10 +12257,48 @@
     },
     "hotelling1951": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "chapter title",
+          "author",
+          "publication year",
+          "proceedings title",
+          "editor",
+          "publisher",
+          "volume",
+          "page range"
+        ],
+        "issues": [
+          {
+            "field": "volume",
+            "existingValue": 2,
+            "proposedValue": 1,
+            "explanation": "Multiple bibliographic references identify this chapter in volume 1 of the Proceedings of the Second Berkeley Symposium, not volume 2. The protected record's volume number is incorrect."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "University of California Press proceedings references",
+            "url": "https://www.cambridge.org/core/books/abs/multivariate-biomarker-discovery/bibliography/9350B7BBC4924AEB5B777BFD62A0A517",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, editor John Neyman, proceedings title, volume 1, pages 23–41, and 1951 publication.",
+            "notes": "The bibliography cites the paper in volume 1, pages 23–41."
+          },
+          {
+            "source": "Wiley reference list",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/9780470316641.refs",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, volume 1, pages 23–41, and proceedings citation.",
+            "notes": "An independent publisher reference list confirms volume 1, pages 23–41."
+          },
+          {
+            "source": "National Academy of Sciences biographical bibliography",
+            "url": "https://www.nasonline.org/wp-content/uploads/2024/06/hotelling-harold.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, editor, proceedings, and pages 23–42.",
+            "notes": "This source differs on the final page (42), so the exact end page remains to be checked against the original proceedings. It nevertheless corroborates the chapter identity and proceedings."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12150,10 +12317,27 @@
     },
     "hothorn2008a": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v028i08",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 28, issue 8, pages 1–23, DOI, and abstract.",
+            "notes": "The publisher describes the coin package and the conditional-inference framework implemented by the article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12172,10 +12356,35 @@
     },
     "hothorn2008b": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/bimj.200810425",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 50, issue 3, pages 346–363, DOI, and abstract.",
+            "notes": "The abstract describes simultaneous inference for general parametric models using linear combinations of model parameters."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18481363/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12194,10 +12403,34 @@
     },
     "huber1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1361699995665709184",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 35, issue 1, pages 73–101, DOI, and March 1964 publication date.",
+            "notes": "The Crossref-derived record matches the protected DOI and citation."
+          },
+          {
+            "source": "Project Euclid (official journal archive)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-35/issue-1/Robust-Estimation-of-a-Location-Parameter/10.1214/aoms/1177703732.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Article identity and DOI resolution.",
+            "notes": "Project Euclid is the journal archive and resolves the official article DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
