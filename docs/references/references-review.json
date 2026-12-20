@@ -3,13 +3,30 @@
   "references": {
     "aalen_johansen1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR journal issue contents",
+            "url": "https://www.jstor.org/stable/4615704",
+            "checkedOn": "2026-12-20",
+            "supports": "Article title, authors, 1978 volume/issue and pages 141–150; full-text preprint reviewed for method scope.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -25,13 +42,30 @@
     },
     "aalen1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Annals of Statistics",
+            "url": "https://doi.org/10.1214/aos/1176344247",
+            "checkedOn": "2026-12-20",
+            "supports": "Article metadata and abstract on empirical processes, cumulative hazard, and counting-process inference.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -47,13 +81,30 @@
     },
     "abramowitz_stegun1964_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "NIST",
+            "url": "https://www.nist.gov/mathematics-statistics/handbook-mathematical-functions-abramowitz-and-stegun",
+            "checkedOn": "2026-12-20",
+            "supports": "Official title, 1964 issue date, NBS Applied Mathematics Series 55, scope and original issuing body.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -69,13 +120,30 @@
     },
     "aer_tobit_manual2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN",
+            "url": "https://cran.r-project.org/web/packages/AER/index.html",
+            "checkedOn": "2026-12-20",
+            "supports": "AER version 1.2-17, 2026-07-11 publication date and official reference manual availability.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -91,13 +159,30 @@
     },
     "agresti_ordinal2010_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470594001",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, author, second edition, first publication date 30 March 2010, ISBN/DOI and scope.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -175,13 +260,30 @@
     },
     "ahern2001": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.721",
+            "checkedOn": "2026-12-20",
+            "supports": "Article metadata, publication date, volume/issue/pages, DOI and exact-binomial single-stage phase II design.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -197,13 +299,30 @@
     },
     "ahrens_dieter1972_exponential": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM DOI record / CRAN reference manual",
+            "url": "https://doi.org/10.1145/355604.361593",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue/pages and DOI; paper's stated scope includes exponential and normal sampling.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -219,13 +338,30 @@
     },
     "ahrens_dieter1982_gamma": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Graz University of Technology research repository",
+            "url": "https://tugraz.elsevierpure.com/en/publications/generating-gamma-variates-by-a-modified-rejection-technique/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, year, journal, volume 25 and pages 47–54; abstract describes modified rejection sampling for gamma variates.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -241,13 +377,37 @@
     },
     "ahrens_dieter1982_poisson": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": "No DOI recorded in protected references.yaml",
+            "proposedValue": "10.1145/355993.355997",
+            "explanation": "The ACM DOI resolves to this same article; record the omission for later bibliography maintenance, without editing the protected bibliography in this task."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "ACM DOI record / original article PDF",
+            "url": "https://doi.org/10.1145/355993.355997",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 8, issue 2, pages 163–179, DOI and algorithm PD abstract.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -263,13 +423,30 @@
     },
     "akaike1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "IEEE Xplore",
+            "url": "https://ieeexplore.ieee.org/abstract/document/1100705/",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, author, journal, volume/issue, December 1974, pages 716–723, DOI and AIC/MAICE abstract.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -285,13 +462,30 @@
     },
     "allen1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis",
+            "url": "https://doi.org/10.1080/00401706.1974.10489157",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, article title, journal, volume/issue, pages and DOI; abstract describes data augmentation, variable selection and prediction.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -307,13 +501,30 @@
     },
     "amemiya1984": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier / Journal of Econometrics",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/0304407684900745",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 24, issues 1–2, pages 3–61, January–February 1984 and DOI.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -329,13 +540,30 @@
     },
     "amos1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM / ACM Transactions on Mathematical Software",
+            "url": "https://dl.acm.org/doi/10.1145/7921.214331",
+            "checkedOn": "2026-12-20",
+            "supports": "Algorithm 644 title, author, journal, volume 12, issue 3, pages 265–273, September 1986 and DOI.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -351,13 +579,30 @@
     },
     "andersen_gill1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI (where applicable)"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Annals of Statistics",
+            "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-10/issue-4/Coxs-Regression-Model-for-Counting-Processes-A-Large-Sample/10.1214/aos/1176345976.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 10, issue 4, pages 1100–1120, 1982 and DOI; counting-process Cox regression scope.",
+            "notes": "Second screening batch; primary publisher or official institutional record used where available."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
