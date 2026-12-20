@@ -11104,10 +11104,27 @@
     },
     "harvey_leybourne_newbold1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0169207096007194",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 13, issue 2, June 1997, pages 281–291, DOI, and abstract.",
+            "notes": "The abstract describes tests and modifications for comparing prediction mean squared errors."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11126,10 +11143,32 @@
     },
     "harvey1989_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "original publication year",
+          "publisher",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official book publisher)",
+            "url": "https://www.cambridge.org/core/books/forecasting-structural-time-series-models-and-the-kalman-filter/CE5E112570A56960601760E786A5E631",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publisher, ISBN, book extent, and publisher publication history.",
+            "notes": "The publisher lists the original 1989 ISBN and distinguishes the 1990 reprint/first paperback from the original first publication."
+          },
+          {
+            "source": "Cambridge University Press (original front matter)",
+            "url": "https://assets.cambridge.org/97805214/05737/frontmatter/9780521405737_frontmatter.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Copyright © 1989 and the explicit statement 'First published 1989'; original ISBN 0-521-32196-4.",
+            "notes": "The original front matter directly resolves the year: 1989 is correct; the 1990 date refers to reprinting and first paperback edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11148,10 +11187,27 @@
     },
     "harville1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1977.10480998",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 72, issue 358, pages 320–338, DOI, and abstract.",
+            "notes": "The abstract explicitly covers maximum-likelihood and restricted maximum-likelihood approaches to variance-component estimation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11170,10 +11226,34 @@
     },
     "hastie_tibshirani1990_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "series",
+          "series number",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / CRC Press (official publisher)",
+            "url": "https://www.routledge.com/Generalized-Additive-Models/Hastie-Tibshirani/p/book/9780412343902",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first edition, copyright 1990, publisher, 352-page extent, and ISBN.",
+            "notes": "The publisher identifies the first edition and its original print ISBN."
+          },
+          {
+            "source": "Mathematical Association of America book record",
+            "url": "https://old.maa.org/press/maa-reviews/generalized-additive-models",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication year, series title and number 43, 352 pages, and ISBN.",
+            "notes": "The MAA record independently confirms the Monographs on Statistics and Applied Probability series metadata."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11192,10 +11272,34 @@
     },
     "hayes2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/full/10.1080/00273171.2014.962683",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 50, issue 1, pages 1–22, DOI, and abstract.",
+            "notes": "The abstract defines the index of moderated mediation and describes interval-based testing of linear moderated mediation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26609740/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, 2015 publication year, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11214,10 +11318,34 @@
     },
     "heagerty2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biometrics/article-abstract/56/2/337/7263471",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all authors and order, journal, volume 56, issue 2, June 2000, pages 337–344, DOI, and abstract.",
+            "notes": "The publisher confirms the issue citation and time-dependent ROC method for censored survival data."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10877287/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching authors, title, journal, year, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11236,10 +11364,27 @@
     },
     "hedges_olkin1985_meta_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official book publisher)",
+            "url": "https://shop.elsevier.com/books/statistical-methods-for-meta-analysis/hedges/978-0-08-057065-5",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first edition, July 1985 publication date, Academic Press imprint, hardback ISBN, and eBook ISBN.",
+            "notes": "The publisher distinguishes the original print ISBN 9780123363800 from the eBook ISBN and book DOI in the protected record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11258,14 +11403,53 @@
     },
     "hedges_tipton_johnson2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/jrsm.5",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 1, issue 1, pages 39–65, DOI, and abstract.",
+            "notes": "The abstract describes covariance estimation for meta-regression with clustered/dependent effect sizes."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26056092/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, issue pages, DOI, PMID, and a linked correction notice.",
+            "notes": ""
+          },
+          {
+            "source": "Wiley (official journal publisher), erratum",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.17",
+            "checkedOn": "2026-12-21",
+            "supports": "Erratum citation, pages 164–165, DOI, and the exact corrections to the original article.",
+            "notes": "The erratum corrects the τ² and ω² method-of-moments estimators on pages 47–48 and states that Appendix B R functions contained typesetting errors."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "erratum relevance",
+            "existingValue": "The annotation describes robust variance estimation without noting the published correction.",
+            "proposedValue": "Add an explicit warning that the 2010 erratum corrects the τ² and ω² estimators and Appendix B code.",
+            "explanation": "The official erratum states that estimators on pages 47–48 are incorrect and that Appendix B R functions contain typesetting errors. Any formula-level or code-level attribution must use the corrected erratum, not the original printed expressions."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -11280,10 +11464,34 @@
     },
     "hedges1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE (official journal publisher)",
+            "url": "https://journals.sagepub.com/doi/abs/10.3102/10769986006002107",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 6, issue 2, pages 107–128, publisher DOI, and abstract.",
+            "notes": "SAGE's publisher DOI is an additional identifier for the same article; the protected JSTOR DOI 10.2307/1164588 also resolves to this article."
+          },
+          {
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i249021",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, issue, pages 107–128, and protected JSTOR DOI.",
+            "notes": "The issue contents independently confirm the exact article and its JSTOR DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11302,10 +11510,34 @@
     },
     "hedges1983_random_effects": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "American Psychological Association DOI record",
+            "url": "https://doi.org/10.1037/0033-2909.93.2.388",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 93, issue 2, pages 388–395, and DOI.",
+            "notes": "The DOI resolves to Hedges's 1983 Psychological Bulletin article."
+          },
+          {
+            "source": "Original article full text (first page)",
+            "url": "https://gwern.net/doc/statistics/causality/1983-hedges.pdf#page=1",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, issue, pages, publication year, and abstract.",
+            "notes": "The first page confirms the original article and describes the random-effects model and estimation of between-study effect-size variance."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
