@@ -20554,10 +20554,36 @@
     },
     "paule_mandel1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "NIST (original journal PDF)",
+            "url": "https://nvlpubs.nist.gov/nistpubs/jres/087/5/V87-5.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 87, issue 5, September–October 1982, pages 377–385, DOI, manuscript date 12 May 1982, and abstract.",
+            "notes": "The first page of the original NIST publication confirms the full citation and the Paule–Mandel consensus-weighting method."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34566088/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20576,10 +20602,33 @@
     },
     "pawitan2001_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "book DOI",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford University Press (official book publisher)",
+            "url": "https://academic.oup.com/book/9780198507659",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 2001 publication, Oxford University Press, ISBN 9780198507659, book DOI, and book description.",
+            "notes": "The publisher page confirms the original book and its DOI/ISBN."
+          },
+          {
+            "source": "National Library of Australia catalogue",
+            "url": "https://catalogue.nla.gov.au/catalog/2358991",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, Oxford University Press, 2001, ISBN, and 528-page extent.",
+            "notes": "The national library catalogue independently confirms the print edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20638,10 +20687,34 @@
     },
     "pearson1900": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/14786440009463897",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author Karl Pearson, journal, Series 5 volume 50, issue 302, pages 157–175, DOI, and abstract.",
+            "notes": "The publisher page confirms the original 1900 article and full title."
+          },
+          {
+            "source": "JSTOR (official archive)",
+            "url": "https://www.jstor.org/stable/92080",
+            "checkedOn": "2026-12-21",
+            "supports": "Original Philosophical Magazine issue and article citation.",
+            "notes": "The archive provides an independent record of the original article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20660,10 +20733,34 @@
     },
     "pearson1901": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/14786440109462720",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Karl Pearson, journal, Series 6 volume 2, issue 11, pages 559–572, DOI, and abstract.",
+            "notes": "The publisher page confirms the original principal-component geometric paper."
+          },
+          {
+            "source": "University of Cambridge (historical reference page)",
+            "url": "https://www.damtp.cam.ac.uk/user/na/NA_papers/na_papers.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Original Pearson (1901) citation and its relation to principal component analysis.",
+            "notes": "The academic reference list independently confirms the historical citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20682,10 +20779,34 @@
     },
     "pearson1947": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article/34/1-2/139/210012",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author E. S. Pearson, journal, volume 34, combined issue 1–2, January 1947, pages 139–167, DOI, and article record.",
+            "notes": "The publisher issue record confirms the page range; a separate Barnard note follows at pages 168–169."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20287827/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20704,10 +20825,36 @@
     },
     "perkins_schisterman2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/aje/article-abstract/163/7/670/77813",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 163, issue 7, pages 670–675, DOI, and publication history.",
+            "notes": "The publisher distinguishes online publication 12 January 2006 from the 1 April 2006 issue date."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16410346/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20726,10 +20873,35 @@
     },
     "peters2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JAMA (official journal publisher)",
+            "url": "https://jamanetwork.com/journals/jama/fullarticle/202572",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, five authors and order, journal, volume 295, issue 6, pages 676–680, DOI, publication date 8 February 2006, and abstract.",
+            "notes": "The publisher confirms the comparison of Egger's regression and the Peters regression test for publication bias."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16467236/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20748,10 +20920,34 @@
     },
     "peto_peto1972": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Royal Statistical Society (official journal publisher)",
+            "url": "https://rss.onlinelibrary.wiley.com/doi/10.2307/2344317",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, Series A (General), volume 135, issue 2, March 1972, pages 185–198, DOI, and abstract.",
+            "notes": "The publisher record identifies the paper as the source of rank-invariant procedures, including the log-rank test for censored observations."
+          },
+          {
+            "source": "Oxford Academic (issue table of contents)",
+            "url": "https://academic.oup.com/jrsssa/issue/135/2",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact authors, issue, pages, title, and DOI.",
+            "notes": "The issue contents independently confirm the original 1972 citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20770,10 +20966,34 @@
     },
     "phillips_ouliaris1990": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official Econometrica archive)",
+            "url": "https://www.jstor.org/stable/2938339",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 58, issue 1, January 1990, pages 165–193, and DOI.",
+            "notes": "The JSTOR issue record confirms the article's citation and DOI."
+          },
+          {
+            "source": "University of Rochester research record",
+            "url": "https://www.sas.rochester.edu/eco/faculty/ouliaris/papers/PhillipsOuliaris1990.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article title page, authors, journal, volume, issue, pages, and publication year.",
+            "notes": "The original PDF independently confirms the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -20792,10 +21012,34 @@
     },
     "phillips_perron1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article/75/2/335/292919",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 75, issue 2, June 1988, pages 335–346, DOI, and abstract.",
+            "notes": "The abstract describes nonparametric unit-root tests robust to nuisance-parameter assumptions, with deterministic drift and trend."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3451424/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, journal, volume, issue, pages, and publication year.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
