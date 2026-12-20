@@ -13376,10 +13376,33 @@
     },
     "ishimori2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Osaka University Repository (official institutional repository)",
+            "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4001/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, 2004 date, journal, volume 4, pages 127–133, DOI, and abstract.",
+            "notes": "The repository's metadata record and original PDF agree on the bibliographic fields."
+          },
+          {
+            "source": "Original article PDF",
+            "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4001/jjisp_04_127.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Printed title, authors, journal, volume, and page range.",
+            "notes": "The original PDF is the primary source for the Japanese article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13398,10 +13421,35 @@
     },
     "jackson_law_stijnen_viechtbauer_white2018": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
+        "issues": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.7588",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, five authors and order, journal, volume 37, issue 7, pages 1059–1085, DOI, and abstract.",
+            "notes": "The publisher record matches the protected DOI and issue citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/29315733/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication date, title, authors and order, journal, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13420,10 +13468,35 @@
     },
     "jackson_turner_rhodes_viechtbauer2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
+        "issues": [
+          {
+            "source": "Springer Nature / BMC Medical Research Methodology (official publisher)",
+            "url": "https://link.springer.com/article/10.1186/1471-2288-14-103",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, publication date, journal, volume 14, article 103, DOI, and full text.",
+            "notes": "The publisher identifies the article as volume 14, article number 103, published 6 September 2014."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25196829/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, date, journal, volume, article number, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13442,10 +13515,35 @@
     },
     "jackson_white_riley2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
+        "issues": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.5453",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 31, issue 29, pages 3805–3820, DOI, and abstract.",
+            "notes": "The publisher record confirms the issue citation and discussion of heterogeneity impact in multivariate meta-analysis."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/22763950/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, issue citation, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13464,10 +13562,34 @@
     },
     "jackson2013": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1081",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 4, issue 3, pages 220–229, DOI, and abstract.",
+            "notes": "The abstract describes confidence intervals for the between-study variance using generalized Cochran heterogeneity statistics."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26053842/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13486,10 +13608,34 @@
     },
     "jarque_bera1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0165176580900245",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 6, issue 3, pages 255–259, DOI, and abstract.",
+            "notes": "The abstract confirms joint Lagrange-multiplier tests for residual normality, homoscedasticity, and serial independence."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1360292621412271360",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching author order, year, journal, volume, issue, pages, and DOI.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13508,10 +13654,34 @@
     },
     "jenkins_traub1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/10.1137/0707045",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 7, issue 4, December 1970, pages 545–566, DOI, and abstract.",
+            "notes": "The publisher abstract describes a convergent three-stage real-arithmetic algorithm for finding polynomial zeros."
+          },
+          {
+            "source": "Carnegie Mellon University Archives (original author manuscript copy)",
+            "url": "https://iiif.library.cmu.edu/file/Traub_box00027_fld00055_bdl0001_doc0001/Traub_box00027_fld00055_bdl0001_doc0001.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original first page, title, authors, volume, issue, and publication date.",
+            "notes": "The archival copy independently confirms the SIAM issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13530,10 +13700,33 @@
     },
     "jenks1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "series title",
+          "series number",
+          "page extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of Kansas Occasional Paper bibliographic record (Google Books)",
+            "url": "https://books.google.com/books/about/Optimal_Data_Classification_for_Chorople.html?id=HvAENQAACAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publisher, year 1977, issue 2 of the Department of Geography-Meteorology Occasional Paper series, and 50-page extent.",
+            "notes": "The record confirms the report title and issue number."
+          },
+          {
+            "source": "Open Library (source record from Binghamton University)",
+            "url": "https://openlibrary.org/books/OL22018775M/Optimal_data_classification_for_choropleth_maps",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1977, University of Kansas, Occasional Paper no. 2, Lawrence, and 24-page pagination.",
+            "notes": "The catalogue differs on physical page extent (24 vs 50) but confirms the title, author, year, publisher, and series issue. The protected record does not state a page extent."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13552,10 +13745,32 @@
     },
     "jennison_turnbull2000_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii Books / National Institute of Informatics",
+            "url": "https://cir.nii.ac.jp/crid/1971149384820166706",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, Chapman & Hall/CRC, 2000, ISBN 0-8493-0316-8, and bibliographic description.",
+            "notes": "The national library catalogue confirms the exact ISBN and 2000 edition."
+          },
+          {
+            "source": "Wiley (contemporary book review)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.900",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, publisher, 2000, ISBN, and extent xviii + 390 pages.",
+            "notes": "The 2001 review independently confirms the original book's details."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13574,10 +13789,27 @@
     },
     "jiang2013": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00330124.2012.700499",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 65, issue 3, 2013 issue year, pages 482–494, DOI, and abstract.",
+            "notes": "The publisher lists online publication on 30 July 2012 but the article appears in volume 65 (2013), issue 3; the protected year 2013 is the correct issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
