@@ -2860,6 +2860,66 @@
         "ja": "打ち切りを含む2群の生存時間データを比較するlog-rank検定と関連する順位統計量を提示した原著論文。各イベント時点の観測数と期待数の差を集計し、群間の生存経験を比較する。rStats.jsの`survdiff`における`rho=0`のlog-rank統計量の直接の出典であり、Peto–PetoやHarrington–Flemingの重み付き検定はそれぞれ後続・関連文献と区別する。",
         "en": "This is the original paper presenting the log-rank test and related rank statistics for comparing two groups' survival times with censoring. It aggregates observed-minus-expected event counts at each event time to compare survival experience between groups. It is the direct source for the `rho=0` log-rank statistic in rStats.js's `survdiff`; weighted Peto–Peto and Harrington–Fleming tests should be attributed to their respective later or related sources."
       }
+    },
+    "mardia_kent_bibby1979_book": {
+      "note": {
+        "ja": "多変量解析の理論と実務を体系化した教科書。多変量正規分布、共分散行列、Wishart分布、Bartlett分解、判別分析、主成分分析などを扱う。rStats.jsの`rWishart`におけるWishart行列のBartlett分解による乱数生成の理論的・アルゴリズム上の出典である。",
+        "en": "This textbook develops the theory and practice of multivariate analysis. It covers the multivariate normal distribution, covariance matrices, the Wishart distribution, Bartlett decomposition, discriminant analysis, and principal component analysis. It is the theoretical and algorithmic source for generating Wishart matrices by Bartlett decomposition in rStats.js's `rWishart`."
+      }
+    },
+    "marsaglia_tsang_wang2003": {
+      "note": {
+        "ja": "Kolmogorov–Smirnov統計量の極限分布であるKolmogorov分布のCDFを高精度に評価する数値アルゴリズムを提示した論文。行列級数・漸化式を用いて分布関数を安定に計算し、rStats.jsの`pKolmogorov`・`qKolmogorov`の直接の数値アルゴリズム出典である。有限標本のKS統計量D_nの厳密分布そのものとは区別する。",
+        "en": "This paper presents numerical algorithms for accurately evaluating the CDF of the Kolmogorov distribution, the limiting distribution of the Kolmogorov–Smirnov statistic. It uses matrix series and recurrences for stable distribution-function evaluation and is the direct numerical-algorithm source for rStats.js's `pKolmogorov` and `qKolmogorov`. It should be distinguished from the exact finite-sample distribution of the KS statistic D_n."
+      }
+    },
+    "matsumoto_nishimura1998": {
+      "note": {
+        "ja": "Mersenne Twister MT19937を提案した原著論文。周期2^19937−1と623次元等分布性を持つ32-bit一様擬似乱数生成器を構成し、状態更新と出力変換を定義する。rStats.jsの`Mersenne-Twister` RNG種と、同RNGを選択した場合の各分布乱数生成器の一様乱数基盤の直接の出典である。",
+        "en": "This is the original paper introducing the Mersenne Twister MT19937. It constructs a 32-bit uniform pseudorandom-number generator with period 2^19937−1 and 623-dimensional equidistribution, defining its state transition and output transformation. It is the direct source for rStats.js's `Mersenne-Twister` RNG kind and the uniform-generator foundation used by distribution samplers when this RNG is selected."
+      }
+    },
+    "maxwell_delaney2004_book": {
+      "note": {
+        "ja": "実験計画とデータ解析を体系化した第2版の教科書。独立群・反復測定・混合デザインのANOVA、効果量、検出力、共分散分析、事後比較などを扱う。rStats.jsの`aovEz`・`aovRepeated`・`aovMixed`の実験計画と反復測定ANOVAの理論的背景となる。",
+        "en": "The second edition is a comprehensive textbook on experimental design and data analysis. It covers ANOVA for independent groups, repeated measures, and mixed designs, as well as effect sizes, power, analysis of covariance, and post-hoc comparisons. It provides theoretical background for experimental design and repeated-measures ANOVA in rStats.js's `aovEz`, `aovRepeated`, and `aovMixed`."
+      }
+    },
+    "maxwell1970": {
+      "note": {
+        "ja": "同一対象を2人の評価者が独立に分類した正方分割表で、周辺同質性（marginal homogeneity）を検定するMaxwell検定を提示した論文。Stuart–Maxwell検定の統計量を用い、2×2のMcNemar検定をkカテゴリへ一般化する。rStats.jsの`stuartMaxwellTest`の直接の方法論的出典である。",
+        "en": "This paper introduces Maxwell's test of marginal homogeneity for square contingency tables in which two independent judges classify the same subjects. It uses the Stuart–Maxwell statistic and generalizes the 2×2 McNemar test to k categories. It is the direct methodological source for rStats.js's `stuartMaxwellTest`."
+      }
+    },
+    "mcclish1989": {
+      "note": {
+        "ja": "ROC曲線全体ではなく、事前に定めた偽陽性率範囲の部分AUCを数値積分で評価し、その分散を推定する方法を示した論文。連続値・評定尺度のbinormalデータ、独立・対応のある標本に適用でき、McClish標準化により部分AUCを比較可能な尺度へ変換する。rStats.jsの`auc`におけるpartial AUCとMcClish標準化の直接の出典である。",
+        "en": "This paper develops numerical integration and variance estimation for the partial area under an ROC curve over a prespecified false-positive-rate range rather than the entire curve. The method applies to continuous or rating-scale binormal data from independent or paired samples, and McClish standardization transforms the partial AUC to a comparable scale. It is the direct source for partial AUC and McClish standardization in rStats.js's `auc`."
+      }
+    },
+    "mccullagh1980": {
+      "note": {
+        "ja": "順序カテゴリ応答に対する累積リンク回帰モデルを定式化し、特に比例オッズモデルと比例ハザード型モデルを導いた原著論文。カテゴリに数値スコアを割り当てず、累積確率のリンク関数を通じて順序情報を利用する。rStats.jsの`clm`・`polr`の固定効果比例オッズモデルの理論的出典であり、ランダム効果の積分近似はPinheiro–Batesなど別文献に基づく。",
+        "en": "This paper formulates cumulative-link regression models for ordinal responses, particularly proportional-odds and proportional-hazards-type models. It uses ordinal information through link functions for cumulative probabilities without assigning numerical scores to categories. It is the theoretical source for the fixed-effects proportional-odds models in rStats.js's `clm` and `polr`; integration approximations for random effects rely on separate sources such as Pinheiro and Bates."
+      }
+    },
+    "mccullagh1989_book": {
+      "note": {
+        "ja": "一般化線形モデル（GLM）の理論、尤度推定、反復重み付き最小二乗法、逸脱度、残差、影響診断、モデル比較を体系化した第2版の教科書。二項・Poisson・Gammaなどの分布族とリンク関数を統一的に扱い、rStats.jsの`glm`とGLM診断・推論関数の主要な理論的出典である。",
+        "en": "The second edition is a comprehensive textbook on generalized linear models (GLMs), covering likelihood estimation, iteratively reweighted least squares, deviance, residuals, influence diagnostics, and model comparison. It treats binomial, Poisson, gamma, and other distribution families within a unified link-function framework and is a principal theoretical source for rStats.js's `glm` and its GLM diagnostics and inference functions."
+      }
+    },
+    "mcdonald1999_book": {
+      "note": {
+        "ja": "心理・教育測定における信頼性と測定理論を、共通因子モデルに基づいて統一的に扱う教科書。Cronbachのαだけでなく、ω total・ω hierarchicalなど、因子構造を反映する信頼性係数とその解釈を詳述する。rStats.jsの`omegaTotal`・`omegaHierarchical`・`omegaSem`の理論的出典であり、αとωが異なる仮定・測定モデルに基づくことを理解する資料である。",
+        "en": "This textbook develops reliability and measurement theory in psychology and education using a unified common-factor framework. In addition to Cronbach's alpha, it details reliability coefficients that reflect factor structure, including omega total and omega hierarchical, and explains their interpretation. It is the theoretical source for rStats.js's `omegaTotal`, `omegaHierarchical`, and `omegaSem`, and clarifies that alpha and omega rely on different assumptions and measurement models."
+      }
+    },
+    "mcfadden1974": {
+      "note": {
+        "ja": "離散選択データに対する条件付きロジットモデルを定式化し、選択肢属性に基づく選択確率と係数推定を導いた論文。尤度比に基づくMcFadden擬似R²も提示し、線形回帰のR²とは異なる尺度として解釈する。rStats.jsの`clogit`・`multinomSummary`の条件付き選択モデルと擬似R²の直接の出典である。",
+        "en": "This paper formulates the conditional logit model for discrete-choice data, deriving choice probabilities and coefficient estimation from alternative-specific attributes. It also introduces McFadden's likelihood-ratio-based pseudo-R², which should be interpreted on a scale different from the R² of linear regression. It is the direct source for the conditional-choice model in rStats.js's `clogit` and the pseudo-R² in `multinomSummary`."
+      }
     }
   }
 }
