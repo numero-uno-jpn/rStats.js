@@ -16630,10 +16630,55 @@
     },
     "levene1960": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "chapter title",
+          "author",
+          "publication year",
+          "book title",
+          "editor list",
+          "publisher",
+          "page range"
+        ],
+        "issues": [
+          {
+            "field": "editor list",
+            "existingValue": [
+              "Olkin I"
+            ],
+            "proposedValue": [
+              "Olkin I",
+              "Ghurye SG",
+              "Hoeffding W",
+              "Madow WG",
+              "Mann HB"
+            ],
+            "explanation": "The full book title page and library catalogues identify five editors. The protected index records only Ingram Olkin."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "CiNii / National Institute of Informatics",
+            "url": "https://cir.nii.ac.jp/crid/1573950400526848896",
+            "checkedOn": "2026-12-21",
+            "supports": "Chapter title, author H. Levene, 1960, Stanford University Press, container title, and pages 278–292.",
+            "notes": "The record matches the protected chapter citation."
+          },
+          {
+            "source": "Google Books (digitized original volume)",
+            "url": "https://books.google.com/books/about/Contributions_to_Probability_and_Statist.html?id=hHpEAAAAIAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Book title, Stanford University Press, 1960, 517-page extent, and table of contents.",
+            "notes": "The digitized volume confirms the containing book; its full title page and catalogues identify the editors as Ingram Olkin, S. G. Ghurye, Wassily Hoeffding, William G. Madow, and Herbert B. Mann."
+          },
+          {
+            "source": "KAIST Library catalogue",
+            "url": "https://library.kaist.ac.kr/search/detail/view.do?bibCtrlNo=7587",
+            "checkedOn": "2026-12-21",
+            "supports": "Full editor statement 'Edited by Ingram Olkin' and the Stanford University Press 1960 book record.",
+            "notes": "The catalogue lists Olkin as lead editor and confirms the 1960 volume; the complete editor list is available from the title page/canonical book records."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16652,10 +16697,34 @@
     },
     "levy_lemeshow1999_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Google Books book record",
+            "url": "https://books.google.com/books/about/Sampling_of_Populations.html?id=7vcYAQAAIAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, third edition, 1999, Wiley, Wiley Series in Survey Methodology, ISBN 0-471-15575-6 / 9780471155751, and 568-page extent.",
+            "notes": "The publisher-derived book record confirms the protected ISBN, edition, and year."
+          },
+          {
+            "source": "Open British National Bibliography",
+            "url": "https://obnb.uk/p8064052-sampling-of-populations-methods-and-applications",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author and contributor, 1999, Wiley, third edition, ISBN, and xxxi + 525 pages.",
+            "notes": "The national bibliography independently confirms the ISBN and edition; pagination differs by catalogue treatment of preliminary matter."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16674,10 +16743,34 @@
     },
     "li_morgan_zaslavsky2018": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.2016.1260466",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 113, issue 521, pages 390–400, DOI, and abstract.",
+            "notes": "The publisher's issue citation is 2018; the DOI and online-first date reflect 2016."
+          },
+          {
+            "source": "Penn State University research portal",
+            "url": "https://pure.psu.edu/en/publications/balancing-covariates-via-propensity-score-weighting/",
+            "checkedOn": "2026-12-21",
+            "supports": "Authors and order, issue year 2018, journal, volume, issue, pages, and DOI.",
+            "notes": "The institutional record confirms the full 2018 issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16696,10 +16789,27 @@
     },
     "liang_zeger1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article/73/1/13/246001",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 73, issue 1, April 1986, pages 13–22, DOI, and abstract.",
+            "notes": "The publisher abstract describes estimating equations for longitudinal generalized linear models without specifying the full joint distribution of repeated observations."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16718,10 +16828,35 @@
     },
     "liang1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "duplicate identity"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference",
+            "existingValue": "Separate citation key liang1986",
+            "proposedValue": "Duplicate of liang_zeger1986; consolidate or designate one canonical ID",
+            "explanation": "Both entries have the same authors, title, year, journal, volume, issue, pages, and DOI 10.1093/biomet/73.1.13. They are the same 1986 GEE article, not separate works."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article/73/1/13/246001",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 73, issue 1, pages 13–22, DOI, and abstract.",
+            "notes": "The publisher record is identical to the record referenced by liang_zeger1986."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16740,10 +16875,34 @@
     },
     "lilliefors1967": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1967.10482916",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 62, issue 318, pages 399–402, DOI, and abstract.",
+            "notes": "The publisher page confirms the protected citation."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1570854175889329792",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume, and pages 399–402.",
+            "notes": "The national library catalogue independently confirms the bibliographic fields."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16762,10 +16921,35 @@
     },
     "linnet1990": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.4780091210",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 9, issue 12, pages 1463–1473, DOI, first publication date December 1990, and abstract.",
+            "notes": "The abstract describes weighted errors-in-variables regression with proportional error standard deviations."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2281234/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16784,10 +16968,35 @@
     },
     "linnet1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/clinchem/article-abstract/39/3/424/5646754",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 39, issue 3, pages 424–432, DOI, and publication date 1 March 1993.",
+            "notes": "The publisher record matches the protected DOI and issue citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8448852/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, journal, volume, issue, pages, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16806,10 +17015,29 @@
     },
     "linpack1979_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official book publisher)",
+            "url": "https://epubs.siam.org/doi/book/10.1137/1.9781611971811",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, 1979 publication, SIAM, print ISBN 0-89871-172-X, eBook ISBN, book DOI, series, and xx + 344 page extent.",
+            "notes": "The publisher record confirms the original 1979 edition and protected ISBN; the online publication date 2012 is a later digital release."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16828,10 +17056,27 @@
     },
     "linwei1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1989.10478874",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 84, issue 408, pages 1074–1078, DOI, and abstract.",
+            "notes": "The abstract derives robust inference for the Cox proportional-hazards model under possible model misspecification."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
