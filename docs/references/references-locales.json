@@ -2680,6 +2680,66 @@
         "ja": "ブートストラップ標本ごとにクラスタリングを行い、その結果を集約して安定したクラスタ構造を得るbagged clusteringを提案した研究論文。ブートストラップ反復間のクラスタ所属を集約する考え方を示し、rStats.jsの`classIntervals(style=\"bclust\")`の直接の方法論的出典である。",
         "en": "This paper introduces bagged clustering, in which clustering is performed on bootstrap samples and the results are aggregated to obtain more stable cluster structures. It develops the idea of aggregating cluster memberships across bootstrap replicates and is the direct methodological source for rStats.js's `classIntervals(style=\"bclust\")`."
       }
+    },
+    "leisch2004_flexmix": {
+      "note": {
+        "ja": "Rの`flexmix`パッケージによる有限混合モデルと潜在クラス回帰の汎用的な枠組みを解説したソフトウェア論文。混合分布の回帰、有限混合モデルの推定、モデル構成要素の交換可能な設計を紹介する。rStats.jsの個別の混合モデル推定アルゴリズムの原著ではなく、Rにおける関連ソフトウェアの実装・機能を確認する資料である。",
+        "en": "This software paper describes the general framework for finite mixture models and latent-class regression implemented in R's `flexmix` package. It introduces mixture-of-regressions models, estimation of finite mixtures, and a flexible design with replaceable model components. It is a reference for related software capabilities in R, not the original methodological source for an individual mixture-model algorithm in rStats.js."
+      }
+    },
+    "lenth1989": {
+      "note": {
+        "ja": "非心t分布の累積分布関数を計算するAlgorithm AS 243を提示した論文。級数展開を用いる数値アルゴリズムであり、rStats.jsの`pt`実装が比較対象として検証した代替法である。現在のrStats.jsは級数項の符号相殺を避けるため直接積分法を採用しており、AS 243を実装しているわけではない。",
+        "en": "This paper presents Algorithm AS 243 for computing the cumulative distribution function of the noncentral t distribution. It is a numerical algorithm based on a series expansion and serves as an alternative method against which rStats.js's `pt` implementation was checked. The current implementation uses direct integration to avoid cancellation among alternating series terms; it does not implement AS 243."
+      }
+    },
+    "lenth2016_lsmeans": {
+      "note": {
+        "ja": "Rの`lsmeans`パッケージによる最小二乗平均（推定周辺平均）と線形コントラストの計算・推論を解説したソフトウェア論文。参照グリッドの構成、モデルからの周辺平均、コントラスト、傾向、同時比較を扱う。後継の`emmeans`パッケージに続くソフトウェア系譜の出典であり、現在の`emmeans`の全オプション・全モデルクラスの理論を網羅する原著ではない。",
+        "en": "This software paper describes computation and inference for least-squares means (estimated marginal means) and linear contrasts in R's `lsmeans` package. It covers reference-grid construction, marginal means from fitted models, contrasts, trends, and simultaneous comparisons. It documents the software lineage leading to the successor `emmeans` package; it is not an original source covering every option or model class in current `emmeans`."
+      }
+    },
+    "levene1960": {
+      "note": {
+        "ja": "複数群の分散の等質性を、各観測値と群中心との差の絶対値に対する一元配置ANOVAで検定するLevene検定の原著論文。原著の中心は群平均だが、中央値を用いる変法はBrown–Forsythe（1974）に由来する。rStats.jsの`leveneTest`はデフォルトで中央値中心（Brown–Forsythe型）を用い、`center=\"mean\"`で原著Levene型を計算する。",
+        "en": "This is the original paper for Levene's test of homogeneity of variances, which applies a one-way ANOVA to absolute deviations from each group's centre. The original procedure uses group means; the median-centred variant is due to Brown and Forsythe (1974). rStats.js's `leveneTest` defaults to the median-centred Brown–Forsythe form and computes the original mean-centred Levene form with `center=\"mean\"`."
+      }
+    },
+    "levy_lemeshow1999_book": {
+      "note": {
+        "ja": "標本調査の設計と解析を体系化した第3版の教科書。単純無作為抽出、層化・クラスター抽出、母平均・母比率の推定、有限母集団補正、標本サイズ設計を扱う。rStats.jsの`epiSssimpleestc`における母平均推定の標本サイズ式と有限母集団補正の理論的出典である。",
+        "en": "The third edition is a comprehensive textbook on survey-sampling design and analysis. It covers simple random sampling, stratified and cluster sampling, estimation of population means and proportions, finite-population corrections, and sample-size design. It is the theoretical source for the population-mean sample-size formula and finite-population correction in rStats.js's `epiSssimpleestc`."
+      }
+    },
+    "li_morgan_zaslavsky2018": {
+      "note": {
+        "ja": "傾向スコア重み付けを、共変量バランスを達成する重みの一般的枠組みとして定式化し、overlap weightsを導入した論文。処置効果の対象集団に応じた重みの選択を示し、overlap populationに対する重みは処置確率e(x)と1−e(x)の積に比例する。rStats.jsの`weightit(method=\"overlap\")`の直接の方法論的出典である。",
+        "en": "This paper formulates propensity-score weighting as a general framework for constructing weights that achieve covariate balance and introduces overlap weights. It shows how weights can target different populations; for the overlap population, weights are proportional to the product of the treatment probability e(x) and 1−e(x). It is the direct methodological source for rStats.js's `weightit(method=\"overlap\")`."
+      }
+    },
+    "liang_zeger1986": {
+      "note": {
+        "ja": "相関を持つ縦断・反復測定データに対する一般化推定方程式（GEE）を提案した原著論文。周辺平均モデルを指定し、作業相関行列で個体内相関を表しながら、サンドイッチ型ロバスト分散により作業相関の誤指定に対して頑健な推論を行う。rStats.jsの`geeglm`・`geeVcov`・`geeSummary`などの理論的出典であり、個体別効果を推定する混合モデルとは解釈が異なる。",
+        "en": "This is the original paper introducing generalized estimating equations (GEE) for correlated longitudinal and repeated-measures data. It specifies a marginal mean model, represents within-subject dependence through a working correlation matrix, and uses sandwich-type robust variance for inference that remains valid under working-correlation misspecification. It is the theoretical source for rStats.js's `geeglm`, `geeVcov`, and `geeSummary`; its population-averaged interpretation differs from subject-specific mixed models."
+      }
+    },
+    "liang1986": {
+      "note": {
+        "ja": "このIDは`liang_zeger1986`と同一のGEE原著論文を指す重複レコードである。題名、著者、年、雑誌、巻号、頁、DOIが一致する。独立した別文献として数えず、API対応と詳細な注釈を持つ`liang_zeger1986`を正規レコードとして参照する。",
+        "en": "This ID is a duplicate record for the same original GEE paper as `liang_zeger1986`. The title, authors, year, journal, volume, issue, pages, and DOI are identical. It should not be counted as a separate work; use `liang_zeger1986` as the canonical record with the API mapping and detailed annotation."
+      }
+    },
+    "lilliefors1967": {
+      "note": {
+        "ja": "母平均・母分散を標本から推定した場合の正規性検定として、Kolmogorov–Smirnov統計量の帰無分布と臨界値を再導出した論文。通常のKS検定の既知パラメータ用臨界値をそのまま使えない問題を解決する。rStats.jsの`lillieTest`の直接の方法論的出典である。",
+        "en": "This paper derives the null distribution and critical values of the Kolmogorov–Smirnov statistic for testing normality when the population mean and variance are estimated from the sample. It addresses the fact that the ordinary KS critical values for known parameters cannot be used unchanged in this setting. It is the direct methodological source for rStats.js's `lillieTest`."
+      }
+    },
+    "linnet1990": {
+      "note": {
+        "ja": "2つの測定法の誤差標準偏差が測定値に比例する場合の、重み付きerrors-in-variables回帰を導いた論文。通常のDeming回帰の等分散誤差仮定を緩和し、比例誤差モデルで傾き・切片を推定する。rStats.jsの`mcreg`におけるproportional errorモデルの直接の方法論的出典である。",
+        "en": "This paper develops weighted errors-in-variables regression for comparing two measurement methods when the error standard deviations are proportional to the measurement values. It relaxes the equal-variance error assumption of ordinary Deming regression and estimates slope and intercept under a proportional-error model. It is the direct methodological source for the proportional-error model in rStats.js's `mcreg`."
+      }
     }
   }
 }
