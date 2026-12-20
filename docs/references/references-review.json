@@ -4814,13 +4814,28 @@
     },
     "cochran_estimates1954": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR / Biometrics",
+            "url": "https://www.jstor.org/stable/3001666",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 10, issue 1, pages 101–129, March 1954 and DOI; paper combines estimates from different experiments and develops the heterogeneity statistic.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4942,13 +4957,28 @@
     },
     "cohen1960": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Educational and Psychological Measurement",
+            "url": "https://journals.sagepub.com/doi/full/10.1177/001316446002000104",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 20, issue 1, pages 37–46, April 1960 and DOI.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4964,13 +4994,28 @@
     },
     "cohen1968": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Psychological Bulletin",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19673146/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 70, issue 4, pages 213–220, October 1968 and DOI.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4986,14 +5031,36 @@
     },
     "cohen1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge",
+            "url": "https://www.routledge.com/Statistical-Power-Analysisfor-the-Behavioral-Sciences/Cohen/p/book/9780805802832",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, second edition, copyright/publication year 1988, publisher, ISBN and 590-page extent; table of contents confirms power-analysis coverage.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "historical attribution of Cohen's d",
+            "existingValue": "States that this book is the origin of the name 'Cohen's d'",
+            "proposedValue": "Describe the book as a major systematic treatment of effect sizes and power; omit the naming-origin claim",
+            "explanation": "The book is a major source for conventional effect-size benchmarks, but the claim that the term/name originated in this 1988 edition is not established by the publisher record."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -5008,13 +5075,28 @@
     },
     "cole_hernan2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / American Journal of Epidemiology",
+            "url": "https://academic.oup.com/aje/article-abstract/168/6/656/88658",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 168, issue 6, pages 656–664, 2008 and DOI; abstract lists consistency, exchangeability, positivity and correct weight-model specification assumptions.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5030,13 +5112,28 @@
     },
     "collett2003_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / Chapman & Hall",
+            "url": "https://www.routledge.com/Modelling-Binary-Data/Collett/p/book/9781584883241",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, second edition, copyright year 2003, publisher, ISBN and 408-page extent.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5052,13 +5149,28 @@
     },
     "collett2015_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / CRC Press",
+            "url": "https://www.routledge.com/Modelling-Survival-Data-in-Medical-Research/Collett/p/book/9781482237712",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, third edition, 2015, publisher and ISBN; scope covers parametric and semiparametric survival models.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5074,14 +5186,36 @@
     },
     "conger1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "APA PsycNet / Psychological Bulletin",
+            "url": "https://psycnet.apa.org/record/1980-29309-001",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 88, issue 2, pages 322–328 and DOI; abstract describes generalization of kappa for multiple raters.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "meaning of exact variant",
+            "existingValue": "Calls the Conger multiple-rater kappa an 'exact variant' without explanation",
+            "proposedValue": "Explain that 'exact' refers to Conger's coefficient formula/variant, not an exact hypothesis test; the coefficient itself does not supply a test in this API",
+            "explanation": "The original article generalizes kappa coefficients to multiple raters; the API's exact option returns a coefficient without the z test."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -5096,14 +5230,36 @@
     },
     "connor1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3567305/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 43, issue 1, pages 207–211, March 1987; abstract says the paper proposes a more conservative alternative approximation for matched-pair sample size/power.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "sample-size/power interpretation",
+            "existingValue": "Describes the paper as the direct formula for McNemar sample size and power and implies a generic chi-square normal approximation",
+            "proposedValue": "State that Connor presents a conservative alternative approximation for matched-pair sample size/power; distinguish it from Miettinen's approximation and Duffy's exact power",
+            "explanation": "The PubMed abstract explicitly says Miettinen's approximation may overestimate power, Duffy gives exact power, and Connor proposes a more conservative alternative approximation."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -5118,13 +5274,28 @@
     },
     "conover1999_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://www.wiley.com/en-us/Practical%2BNonparametric%2BStatistics%252C%2B3rd%2BEdition-p-9780471160687",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, third edition, January 1999, publisher, ISBN, 608 pages and table of contents.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5140,13 +5311,28 @@
     },
     "cook_weisberg1982_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of Minnesota Experts / Chapman & Hall",
+            "url": "https://experts.umn.edu/en/publications/residuals-and-influence-in-regression-2/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, 1982, publisher and book classification; corroborates Cook and Weisberg authorship.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5162,13 +5348,28 @@
     },
     "cook2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / International Journal of Behavioral Development",
+            "url": "https://journals.sagepub.com/doi/10.1080/01650250444000405",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 29, issue 2, pages 101–109, first published March 2005 and DOI; abstract describes APIM as a longitudinal dyadic model of bidirectional effects.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5184,13 +5385,28 @@
     },
     "cooley_tukey1965": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR / Mathematics of Computation",
+            "url": "https://www.jstor.org/stable/2003354",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 19, issue 90, pages 297–301, April 1965 and DOI.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -5206,13 +5422,28 @@
     },
     "copenhaver_holland1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Statistical Computation and Simulation",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00949658808811082",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 30, issue 1, pages 1–15 and DOI; abstract describes Gaussian quadrature and secant-method computation of the maximum studentized-range distribution.",
+            "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
