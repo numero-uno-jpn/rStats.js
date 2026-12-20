@@ -2068,6 +2068,66 @@
         "ja": "メタ解析の不整合性を理解し、I²を実務的に解釈するための解説論文。I²が約25%、50%、75%の場合を、それぞれ低・中・高の異質性のrough guideとして提示した。これらは固定的な判定閾値ではなく、研究内容、効果の方向・大きさ、I²の不確実性と併せて解釈する必要がある。",
         "en": "This explanatory paper discusses inconsistency in meta-analysis and the practical interpretation of I². It presents values around 25%, 50%, and 75% as rough guides for low, moderate, and high heterogeneity, respectively. These are not rigid decision thresholds and should be interpreted alongside the study context, the direction and magnitude of effects, and the uncertainty in I²."
       }
+    },
+    "higham2002_book": {
+      "note": {
+        "ja": "浮動小数点演算の誤差解析、数値アルゴリズムの安定性、条件数、桁落ちや丸め誤差を体系化した第2版の教科書。`log1mexp`・`log1pexp`・`log1pmx`など、桁落ちを避ける特殊関数実装の数値解析的背景となる。特定の関数公式の原著ではなく、実装の安定性を評価するための一般的な理論資料である。",
+        "en": "The second edition is a comprehensive treatment of floating-point error analysis, numerical stability, condition numbers, cancellation, and rounding error. It provides numerical-analysis background for implementations such as `log1mexp`, `log1pexp`, and `log1pmx`, which avoid loss of precision. It is a general source for assessing implementation stability, not the original source of the specific function formulas."
+      }
+    },
+    "higham2005": {
+      "note": {
+        "ja": "行列指数関数のスケーリング・二乗法について、後退誤差解析と丸め誤差解析を改良し、Padé近似の次数3・5・7・9・13の選択基準と係数を示した論文。rStats.jsの`expm`における`Higham08`・`Higham08.b`系のPadé近似と1ノルム閾値の方法論的出典である。実装で追加した行列バランス化は、この論文のPadé選択とは別の前処理として扱う。",
+        "en": "This paper improves the backward- and rounding-error analyses of the scaling-and-squaring method for the matrix exponential and gives selection criteria and coefficients for Padé degrees 3, 5, 7, 9, and 13. It is the methodological source for the Padé approximants and 1-norm thresholds used by rStats.js's `Higham08` and `Higham08.b` methods in `expm`. Matrix balancing added by the implementation is a separate preprocessing step, not the Padé-selection result of this paper."
+      }
+    },
+    "hochberg1988": {
+      "note": {
+        "ja": "個々のp値を昇順に並べ、Bonferroni型の臨界値と比較して棄却集合を決めるHochberg step-up手順の原著論文。Holmのstep-down手順より棄却しやすい手順として提案され、独立性または適切な正依存条件の下でFWERを制御する。rStats.jsの`pAdjust(method=\"hochberg\")`および多重比較調整オプションの出典である。",
+        "en": "This is the original paper for Hochberg's step-up procedure, which orders individual p-values and compares them with Bonferroni-type critical values to determine the rejection set. It is proposed as a more powerful alternative to Holm's step-down procedure and controls the family-wise error rate under independence or suitable positive-dependence conditions. It is the source for `pAdjust(method=\"hochberg\")` and related multiple-comparison adjustment options in rStats.js."
+      }
+    },
+    "hoenig1995": {
+      "note": {
+        "ja": "2つの年齢査定法による分類結果を比較するため、Bowkerの対称性検定における情報のない空の非対角セル対を扱う方法を示した論文。対称な2セルの合計が0のペアは検定統計量に寄与しないため除外し、そのペア数だけ自由度を減らす。Stataの`symmetry`とSAS PROC FREQの`DFSYM=ADJUST`がこの自由度調整を採用しており、rStats.jsのBowker検定も同じ考え方を用いる。",
+        "en": "This paper describes how to handle uninformative empty off-diagonal cell pairs in Bowker's test of symmetry when comparing two age-determination methods. A pair whose two symmetric cell counts sum to zero contributes no information, so it is excluded and the degrees of freedom are reduced by the number of such pairs. Stata's `symmetry` command and SAS PROC FREQ's `DFSYM=ADJUST` use this adjustment, as does the Bowker test in rStats.js."
+      }
+    },
+    "hoerl_kennard1970": {
+      "note": {
+        "ja": "説明変数の非直交性・多重共線性により最小二乗推定が不安定になる問題に対し、X'Xの対角に正の定数を加えるridge回帰を提案した原著論文。バイアスを導入する代わりに推定量の平均二乗誤差を小さくする考え方とridge traceを示す。rStats.jsの多項ロジット`multinom`における`decay`のL2正則化の方法論的背景である。",
+        "en": "This paper introduces ridge regression to address instability in least-squares estimates caused by nonorthogonal predictors and multicollinearity, adding a positive constant to the diagonal of X'X. It shows how introducing bias can reduce the mean squared error of the estimates and presents the ridge trace. It provides methodological background for the L2 regularization controlled by `decay` in rStats.js's multinomial-logit `multinom`."
+      }
+    },
+    "hojsgaard2006": {
+      "note": {
+        "ja": "Rの`geepack`パッケージによる一般化推定方程式（GEE）の実装を解説したソフトウェア論文。クラスター化・縦断データの周辺平均モデルを扱い、独立、交換可能、AR(1)などの作業相関構造とサンドイッチ型頑健標準誤差を示す。rStats.jsの`geeglm`とGEE関連関数のソフトウェア上の出典であり、GEE理論の原著であるLiang–Zeger（1986）とは区別する。",
+        "en": "This software paper describes the implementation of generalized estimating equations (GEE) in R's `geepack` package. It covers marginal mean models for clustered and longitudinal data, working correlation structures such as independence, exchangeable, and AR(1), and sandwich-type robust standard errors. It is a software reference for rStats.js's `geeglm` and related GEE functions and should be distinguished from the original GEE theory of Liang and Zeger (1986)."
+      }
+    },
+    "holm1979": {
+      "note": {
+        "ja": "Holmのstep-down型逐次棄却手順を提案し、複数の仮説検定でfamily-wise error rate（FWER）をBonferroni法と同じ水準に制御しながら、単純Bonferroniより検出力を高める方法を示した原著論文。rStats.jsの`pAdjust(method=\"holm\")`および多重比較関数のHolm補正の出典である。",
+        "en": "This paper introduces Holm's step-down sequentially rejective procedure for controlling the family-wise error rate (FWER) across multiple hypotheses at the Bonferroni level while improving power over the simple Bonferroni correction. It is the original source for `pAdjust(method=\"holm\")` and Holm adjustment in rStats.js's multiple-comparison functions."
+      }
+    },
+    "holt1957_report": {
+      "note": {
+        "ja": "指数加重平均を用いたトレンド予測法を示したHoltの研究報告。水準と加法トレンドを逐次更新するHolt線形法の原著資料であり、季節成分を加えたHolt–Winters法はWinters（1960）による拡張と区別する。rStats.jsの`holt`および`holtWinters`の非季節トレンド経路の方法論的出典である。",
+        "en": "This research report presents Holt's forecasting method based on exponentially weighted averages. It is the original source for Holt's linear method, which updates the level and additive trend recursively. It should be distinguished from the seasonal extension introduced by Winters (1960). It is the methodological source for the nonseasonal trend path in rStats.js's `holt` and `holtWinters`."
+      }
+    },
+    "hommel1988": {
+      "note": {
+        "ja": "Simesの修正Bonferroni検定を閉検定手順に組み込み、個々の仮説について結論を出せるstagewise rejective procedureを提案した原著論文。FWERを制御しながら、Simes検定に基づく全体仮説の棄却から個別仮説の棄却へ進む。rStats.jsの`pAdjust(method=\"hommel\")`および多重比較調整オプションの出典である。",
+        "en": "This paper incorporates Simes's modified Bonferroni test into a closed-testing framework and proposes a stagewise rejective procedure that permits conclusions about individual hypotheses. It controls the family-wise error rate while translating rejection of the combined global hypothesis into individual rejections. It is the original source for `pAdjust(method=\"hommel\")` and related multiple-comparison adjustment options in rStats.js."
+      }
+    },
+    "hotelling1931": {
+      "note": {
+        "ja": "Studentのt統計量を多変量へ一般化し、平均ベクトルの差を共分散行列の計量で評価するHotelling T²統計量を導入した原著論文。主に2標本の多変量平均比較の文脈で知られるが、1標本T²も同じ枠組みに含まれる。MANOVAのHotelling–Lawley traceとは別の統計量である。",
+        "en": "This paper generalizes Student's t statistic to multivariate data and introduces Hotelling's T² statistic, which measures differences between mean vectors using the covariance-matrix metric. It is best known in the context of comparing two multivariate means, while the one-sample T² is part of the same framework. It is distinct from the Hotelling–Lawley trace used in MANOVA."
+      }
     }
   }
 }
