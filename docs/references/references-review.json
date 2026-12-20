@@ -19958,12 +19958,42 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Published correction / inferential formulas",
+            "existingValue": "The current annotation cites McGraw and Wong (1996) without noting the published correction to Table 6 and the ICC(A,k) confidence-interval procedure in Table 7.",
+            "proposedValue": "Mention the 1996 correction (Psychological Methods 1(4), 390; DOI 10.1037/1082-989X.1.4.390) when describing ICC(A,k) inference, and keep the original six-form taxonomy attributed to Shrout and Fleiss (1979).",
+            "explanation": "The correction explicitly revises ICC/r values in Table 6 and the confidence-interval procedure for ICC(A,k) in Table 7. The source code implements all six forms and confidence intervals, so the correction is relevant to formula-level validation.",
+            "evidence": [
+              {
+                "source": "American Psychological Association (original article)",
+                "url": "https://doi.org/10.1037/1082-989X.1.1.30",
+                "checkedOn": "2026-12-21",
+                "supports": "The article's scope: ICC distinctions and inference procedures for one-way and two-way random/mixed ANOVA models.",
+                "notes": ""
+              },
+              {
+                "source": "American Psychological Association (published correction)",
+                "url": "https://doi.org/10.1037/1082-989X.1.4.390",
+                "checkedOn": "2026-12-21",
+                "supports": "The correction changes Table 6 ICC/r values and amends the ICC(A,k) confidence-interval procedure in Table 7.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/iccPsych.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation calculates the six ICC forms and their F tests and confidence intervals; this is the code path to compare against the corrected formulas.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20004,12 +20034,28 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / interpretation thresholds",
+            "existingValue": "The current note presents McHugh's stricter κ categories without clearly stating that they are the author's proposal for healthcare research rather than a universal standard.",
+            "proposedValue": "Label the thresholds as McHugh's proposed healthcare-specific interpretation guide and state that they are not universal consensus cutoffs.",
+            "explanation": "The article explicitly criticizes the Landis–Koch categories as too lenient for healthcare and proposes a different Table 3. The proposed thresholds should not be presented as general statistical standards.",
+            "evidence": [
+              {
+                "source": "Biochemia Medica (official full-text article)",
+                "url": "https://www.biochemia-medica.com/en/journal/22/3/10.11613/BM.2012.031",
+                "checkedOn": "2026-12-21",
+                "supports": "The full text and Table 3 give McHugh's proposed categories: below 0.60 inadequate, 0.60–0.79 moderate, 0.80–0.90 strong, and above 0.90 almost perfect.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20051,12 +20097,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20098,12 +20144,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20150,12 +20196,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20202,12 +20248,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20256,12 +20302,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20302,12 +20348,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20354,12 +20400,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20400,12 +20446,35 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / test identity and tie-score attribution",
+            "existingValue": "The current note refers ambiguously to a 'Mood median/scale test', while the mapped API and implementation are specifically Mood's two-sample test of scale. The source comment separately attributes averaging of tied-position scores to Mielke (1967), which is not an existing bibliography record.",
+            "proposedValue": "Identify `moodTest` solely as Mood's two-sample test of scale; do not describe it as a median test. Record the Mielke (1967) tie-score reference as an unresolved citation gap without creating a new bibliography record.",
+            "explanation": "The implementation's TSDoc names the function as a two-sample test of scale, and the source comment says the squared rank scores are averaged over tied positions following Mielke (1967). The index has no Mielke 1967 record, so the tie-handling source is not represented in the bibliography.",
+            "evidence": [
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+                "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-25/issue-3/On-the-Asymptotic-Efficiency-of-Certain-Nonparametric-Two-Sample-Tests/10.1214/aoms/1177728719.full",
+                "checkedOn": "2026-12-21",
+                "supports": "Mood (1954) is the source paper for the two-sample scale test and its squared rank-score statistic.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/rankTests.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The API TSDoc and implementation identify `moodTest` as Mood's two-sample test of scale; the source comment attributes tied-position score averaging to Mielke (1967).",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
