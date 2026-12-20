@@ -14854,10 +14854,34 @@
     },
     "kendall1970_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books bibliographic record",
+            "url": "https://books.google.com/books/about/Rank_Correlation_Methods.html?id=Mm2jjgEACAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, author, fourth edition, Griffin, 1970, ISBN 0-85264-199-0, and 202 pages.",
+            "notes": "The record matches the protected book citation."
+          },
+          {
+            "source": "Oxford Academic (contemporary book review)",
+            "url": "https://academic.oup.com/jrsssa/article/134/4/682/7104571",
+            "checkedOn": "2026-12-21",
+            "supports": "Fourth edition, author, Griffin, London, 1970, and 202-page extent.",
+            "notes": "The 1971 review independently confirms the edition and publication details."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14876,10 +14900,33 @@
     },
     "kenny2006_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "series",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Guilford Press (official publisher)",
+            "url": "https://www.guilford.com/books/Dyadic-Data-Analysis/Kenny-Kashy-Cook/9781462546138",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, 2006 copyright, publisher, Methodology in the Social Sciences series, and 458-page extent.",
+            "notes": "The current page is a later paperback/e-book reissue but explicitly identifies the 2006 copyright."
+          },
+          {
+            "source": "Kansai University Library catalogue",
+            "url": "https://www.lib.kansai-u.ac.jp/webopac/ctlsrh.do?locale=ja&ncid=BA78212259&search_mode=detail&tab_num=0",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, Guilford Press, 2006, original ISBN 1-57230-986-5 / 9781572309869, and xix + 458 pages.",
+            "notes": "The library catalogue confirms the original 2006 edition and ISBN."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14898,10 +14945,35 @@
     },
     "kenny2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20545409/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 24, issue 3, pages 359–366, DOI, PMID, and abstract.",
+            "notes": "The abstract describes the couple, contrast, and actor-only patterns in the actor–partner interdependence model and defines the k parameter."
+          },
+          {
+            "source": "American Psychological Association (official supplemental material page)",
+            "url": "https://supp.apa.org/psycarticles/supplemental/a0019651/a0019651_supp.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Journal, volume, issue, page range, title, authors, and DOI.",
+            "notes": "The APA-hosted supplemental page confirms the published citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14920,10 +14992,35 @@
     },
     "kenward_roger1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9333350/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 53, issue 3, pages 983–997, PMID, and abstract.",
+            "notes": "The abstract describes a scaled Wald statistic with an F approximation and an adjusted covariance estimator for small-sample fixed-effect inference under REML."
+          },
+          {
+            "source": "JSTOR DOI record",
+            "url": "https://doi.org/10.2307/2533558",
+            "checkedOn": "2026-12-21",
+            "supports": "Protected DOI resolution to the Kenward–Roger Biometrics article.",
+            "notes": "The DOI resolves to the same article and citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14942,10 +15039,32 @@
     },
     "kish1965_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books / University of Michigan digitized book record",
+            "url": "https://books.google.com/books/about/Survey_Sampling.html?id=gp1qAAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, Wiley, 15 January 1965, ISBN 0-471-48900-X / 9780471489009, and 643 pages.",
+            "notes": "The digitized book record confirms the protected metadata."
+          },
+          {
+            "source": "CiNii Books / National Institute of Informatics",
+            "url": "https://ci.nii.ac.jp/ncid/BA07220290",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication year, publisher, and ISBN.",
+            "notes": "The library catalogue independently confirms the original book identity."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14964,10 +15083,30 @@
     },
     "klein_moeschberger2003_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/b97377",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, authors and order, 2003 copyright and publication, publisher, second edition, series, DOI, hardcover ISBN, eBook ISBN, and extent XVI + 538 pages.",
+            "notes": "The publisher confirms the protected DOI and hardcover ISBN 978-0-387-95399-1."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14986,10 +15125,35 @@
     },
     "klein2007": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2864",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 26, issue 24, pages 4505–4519, DOI, and abstract.",
+            "notes": "The abstract describes methods for comparing survival curves at a prespecified fixed time point."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17348080/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15008,10 +15172,35 @@
     },
     "knapp_hartung2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1482",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 22, issue 17, pages 2693–2710, DOI, and abstract.",
+            "notes": "The publisher confirms the 2003 issue citation and proposed tests for random-effects meta-regression with a single covariate."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12939780/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, journal, volume, issue, pages, DOI, PMID, and abstract.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15030,10 +15219,34 @@
     },
     "koenker_bassett1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i332765",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order (Roger Koenker; Gilbert Bassett, Jr.), journal, volume 46, issue 1, pages 33–50, and DOI.",
+            "notes": "The January 1978 Econometrica issue lists the article and the DOI 10.2307/1913643."
+          },
+          {
+            "source": "Original article PDF",
+            "url": "https://www.maths.usyd.edu.au/u/jchan/GLM/Koenker%26Bassett1978QuantileReg.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume, issue, page range, and publication year.",
+            "notes": "The first page of the original article confirms the exact citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15052,10 +15265,34 @@
     },
     "koenker_machado1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10473882",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 94, issue 448, pages 1296–1310, DOI, and abstract.",
+            "notes": "The publisher abstract describes a quantile-regression goodness-of-fit process analogous to least-squares R-squared and related inference processes."
+          },
+          {
+            "source": "University of Illinois research portal",
+            "url": "https://experts.illinois.edu/en/publications/goodness-of-fit-and-related-inference-processes-for-quantile-regr/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication year, journal, volume, issue, pages, DOI, author order, and publication date.",
+            "notes": "The institutional record independently confirms the 1999 citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
