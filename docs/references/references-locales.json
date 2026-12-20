@@ -640,6 +640,90 @@
         "ja": "単純な上下限制約を持つ大規模非線形最適化のためのL-BFGS-B法を提示した原著論文。勾配射影とlimited-memory BFGS近似を組み合わせ、制約付き問題を効率的に解く方法を示す。",
         "en": "The original paper presenting L-BFGS-B for large-scale nonlinear optimization with simple bound constraints. It combines gradient projection with a limited-memory BFGS approximation to solve constrained problems efficiently."
       }
+    },
+    "cailliez1983": {
+      "note": {
+        "ja": "非ユークリッド距離をユークリッド距離として表現するために加える最小定数の解析解を導いた論文。最小加法定数を、特定の2n×2n行列の最大固有値として表す。",
+        "en": "This paper derives an analytical solution for the smallest additive constant needed to represent a non-Euclidean dissimilarity matrix in Euclidean space. It expresses the minimum constant as the largest eigenvalue of a particular 2n×2n matrix."
+      }
+    },
+    "cain_lange1984": {
+      "note": {
+        "ja": "Cox比例ハザード回帰の係数推定に対する個々の観測値の影響を近似評価する方法を提示した論文。推定や推論に大きく影響する症例を特定するための影響診断の基礎資料である。",
+        "en": "This paper presents an approximate method for assessing the influence of individual observations on coefficient estimates in Cox proportional-hazards regression. It provides a basis for influence diagnostics that identify cases with potentially large effects on estimation and inference."
+      }
+    },
+    "cameron_miller2015": {
+      "note": {
+        "ja": "クラスター内で誤差が相関する回帰モデルの推論を実務的・理論的に整理した論文。クラスタ頑健標準誤差の基本、クラスター数が少ない場合の推論、多方向クラスタリング、固定効果などを扱う。",
+        "en": "A practical and theoretical guide to inference in regression models with errors correlated within clusters. It covers basic cluster-robust standard errors, inference with few clusters, multiway clustering, and fixed effects."
+      }
+    },
+    "cameron_trivedi1986": {
+      "note": {
+        "ja": "計数アウトカムに対するPoisson、複合Poissonなどの回帰モデルと推定量・検定を比較した論文。分布仮定の違いが推定と検定に与える影響を検討し、医師受診回数データへの適用例を示す。",
+        "en": "This paper compares regression models, estimators, and tests for count outcomes, including Poisson and compound Poisson models. It examines how distributional assumptions affect estimation and testing and illustrates the methods with data on physician consultation counts."
+      }
+    },
+    "carkeet2015": {
+      "note": {
+        "ja": "Bland–Altman一致限界の信頼区間について、測定差が正規分布に従う仮定の下で厳密なパラメトリック区間を導いた論文。従来の近似区間と区別し、正規性仮定が適用条件となることを明示する。",
+        "en": "This paper derives exact parametric confidence intervals for Bland–Altman limits of agreement under the assumption that paired measurement differences are normally distributed. It distinguishes these exact intervals from earlier approximations and makes the normality assumption explicit."
+      }
+    },
+    "carpenter_bithell2000": {
+      "note": {
+        "ja": "医療統計におけるブートストラップ信頼区間について、利用すべき状況、方法の選択、実装上の注意を整理した実践的総説。再標本化法と複数の区間構成法の長所・短所を比較し、シミュレーションと選択フローチャートを示す。Rのtype-7分位点補間規則そのものの出典ではない。",
+        "en": "A practical review of bootstrap confidence intervals in medical statistics, covering when to use them, how to choose a method, and implementation considerations. It compares resampling schemes and several interval-construction methods and provides a simulation study and decision flowchart. It is not the source for R's type-7 quantile interpolation rule."
+      }
+    },
+    "casagrande_pike1978": {
+      "note": {
+        "ja": "二つの二項分布の比率を比較する研究に必要な標本数について、従来式を改良した近似式を提示した論文。標本数設計の方法論的資料として用い、特定の試験デザインへの適用条件を確認する。",
+        "en": "This paper presents an improved approximate formula for calculating sample sizes when comparing two binomial distributions. It is a methodological reference for sample-size planning; the assumptions for a particular trial design should be checked before applying the formula."
+      }
+    },
+    "cephes_doubledoc": {
+      "note": {
+        "ja": "Cephes数学ライブラリの倍精度特殊関数に関する公式ドキュメント。ガンマ・ベータ・誤差関数などの近似式、級数、反復法の実装資料として参照できる。個々のアルゴリズムの原著や、後年の移植元スナップショットとは区別する。",
+        "en": "Official documentation for the double-precision special functions in the Cephes mathematical library. It serves as an implementation reference for approximations, series, and iterative methods for gamma, beta, error, and other special functions. It should be distinguished from original methodological papers and from later ported-source snapshots."
+      }
+    },
+    "chalmers2012_mirt": {
+      "note": {
+        "ja": "多次元項目反応理論を扱うRパッケージmirtの解説論文。探索的・確認的な多次元モデル、二値・多値項目、Gauss–Hermite求積によるEM推定、確率的推定アルゴリズムなどを紹介する。",
+        "en": "A paper describing the mirt package for multidimensional item response theory in R. It introduces exploratory and confirmatory multidimensional models, dichotomous and polytomous items, EM estimation using Gauss–Hermite quadrature, and stochastic estimation algorithms."
+      }
+    },
+    "chambers_freeny_heiberger1992": {
+      "note": {
+        "ja": "Statistical Models in Sの第5章「Analysis of Variance; Designed Experiments」。因子で表される実験計画の分散分析、モデル表現、設計生成、診断、コントラスト、エイリアシングを扱う。",
+        "en": "Chapter 5, “Analysis of Variance; Designed Experiments,” in Statistical Models in S. It covers ANOVA for factor-based experimental designs, model representation, design generation, diagnostics, contrasts, and aliasing."
+      }
+    },
+    "chatfield_yar1991": {
+      "note": {
+        "ja": "乗法型Holt–Winters法の予測区間を導いた論文。予測区間の幅が予測起点や季節位置に依存し、リードタイムとともに必ず拡大するとは限らないことを示す。既存レコードのDOI末尾は数字の2ではなく大文字Yである。",
+        "en": "This paper derives prediction intervals for multiplicative Holt–Winters forecasting. It shows that interval width depends on the forecast origin and seasonal position and need not always increase with lead time. The DOI suffix in the existing record should be uppercase Y, not the digit 2."
+      }
+    },
+    "cheng1978": {
+      "note": {
+        "ja": "非整数の形状母数を持つベータ分布の乱数生成法BB・BCを提示した原著論文。棄却法に基づく効率的な生成アルゴリズムを扱う。DOIは10.1145/359460.359482。",
+        "en": "The original paper presenting the BB and BC methods for generating beta random variates with nonintegral shape parameters. It describes efficient rejection-based generation algorithms. The DOI is 10.1145/359460.359482."
+      }
+    },
+    "choi2011_lordif": {
+      "note": {
+        "ja": "順序ロジスティック回帰と項目反応理論を反復的に組み合わせ、差異項目機能（DIF）を検出するRパッケージlordifの解説論文。群別項目パラメータによるtrait scoreの調整と、Monte Carloシミュレーションによる判定基準の構築を扱う。",
+        "en": "A paper describing the lordif R package, which iteratively combines ordinal logistic regression and item response theory to detect differential item functioning (DIF). It covers adjustment of trait scores using group-specific item parameters and Monte Carlo-based criteria."
+      }
+    },
+    "chou_owen_borrego1990": {
+      "note": {
+        "ja": "正規工程からの標本に基づき、Cp、CPL、CPU、Cpkなどの工程能力指数の下側信頼限界を導いた論文。工程能力を点推定だけで判断せず、推定の不確実性を考慮するための方法論資料である。",
+        "en": "This paper derives lower confidence limits for process capability indices such as Cp, CPL, CPU, and Cpk based on samples from a normally distributed process. It provides methods for accounting for estimation uncertainty rather than relying only on point estimates."
+      }
     }
   }
 }
