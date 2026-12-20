@@ -21104,12 +21104,42 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API implementation scope / Nelson rules",
+            "existingValue": "The protected API map describes `shewhartRules` as 'Nelson tests for special causes', which can imply that all eight Nelson rules are implemented. The source implements only limit violations and a configurable same-side run-length check (default 7).",
+            "proposedValue": "Describe the function as implementing the specific limit and configurable run-length rules it actually checks; do not claim the full eight-rule Nelson set. Update the protected crosswalk only in a separately authorized task.",
+            "explanation": "Nelson (1984) presents eight supplementary rules. The current implementation checks only points beyond the control limits and a run-length condition, with a default of seven points; it does not implement the remaining Nelson rules or the canonical nine-point same-side rule.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://doi.org/10.1080/00224065.1984.11978921",
+                "checkedOn": "2026-12-21",
+                "supports": "The original Nelson paper presents eight supplementary tests for special causes on Shewhart charts.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/descriptive/qcc.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation checks points beyond limits and a configurable same-side run length; the default runLength is seven.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The protected crosswalk currently describes the function broadly as 'Nelson tests', which is the scope wording flagged here.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21148,12 +21178,49 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Protected sourceFiles mapping",
+            "existingValue": "The normalized index lists `src/htest/multipleComparisons.ts` as the implementation source for the Nemenyi API functions.",
+            "proposedValue": "Use `src/htest/conoverNemenyi.ts` as the implementation source for the Nemenyi functions; retain `multipleComparisons.ts` only for its actual Dunn, Dunnett, DSCF, Games–Howell, and Tukey implementations. Do not edit the protected index in this audit.",
+            "explanation": "The Nemenyi function declarations and formulas are in `conoverNemenyi.ts`; `multipleComparisons.ts` contains no Nemenyi implementation. The protected `sourceFiles` field is therefore stale or incorrect.",
+            "evidence": [
+              {
+                "source": "Princeton University library catalogue",
+                "url": "https://catalog.princeton.edu/catalog/994673",
+                "checkedOn": "2026-12-21",
+                "supports": "The original Nemenyi dissertation and its identity as the methodological source.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/conoverNemenyi.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "This file contains the Nemenyi all-pairs and many-to-one functions and their formulas.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/multipleComparisons.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "This file contains other multiple-comparison procedures but no Nemenyi functions.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js normalized index",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-index.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The protected record currently lists multipleComparisons.ts as the source file.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21194,12 +21261,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21241,12 +21308,57 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "in_progress",
+        "issues": [
+          {
+            "field": "Erratum not yet inspected",
+            "existingValue": "The 1998 article is cited as the method source, while PubMed records an ErratumIn citation (Stat Med 1999;18(10):1293) whose content has not been reviewed.",
+            "proposedValue": "Retrieve and inspect the 1999 erratum before treating the article's method-specific formulas as fully verified; record any corrected expression in the annotation.",
+            "explanation": "PubMed confirms the erratum exists but does not expose its content in the article record. This review has verified the article abstract and method scope, not the erratum's correction.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE (original article and linked correction metadata)",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+                "checkedOn": "2026-12-21",
+                "supports": "The record confirms the article's scope and explicitly lists an ErratumIn citation to Stat Med 1999;18(10):1293.",
+                "notes": ""
+              },
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+                "checkedOn": "2026-12-21",
+                "supports": "The publisher abstract confirms that the article compares eleven methods and develops two new approaches, including a Wilson-score combination method.",
+                "notes": ""
+              }
+            ]
+          },
+          {
+            "field": "API reference-map scope / ratio interval",
+            "existingValue": "The protected API map links this difference-of-proportions paper to `binomRatioCI` with an appliesTo label describing a difference interval.",
+            "proposedValue": "Retain the association with proportion-difference procedures; remove the direct source association with `binomRatioCI` or replace it with a ratio-interval source in a separately authorized crosswalk update.",
+            "explanation": "The article is specifically about the difference between independent proportions. It does not derive a confidence interval for the ratio of two proportions. The API map is protected and remains unchanged in this audit.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE (original article abstract)",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract explicitly limits the paper to confidence intervals for the difference between binomial proportions.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The protected crosswalk currently links the article to binomRatioCI as well as difference procedures.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21288,12 +21400,42 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Duplicate identity and API scope",
+            "existingValue": "A second reference ID represents the same Newcombe article and is separately mapped to `metabin`.",
+            "proposedValue": "Treat this ID as a duplicate of `newcombe1998`; retain only a clearly scoped crosswalk use as background for the study-level RD variance, not as a separate publication or a source for the pooling estimator.",
+            "explanation": "The DOI and PMID are identical. The `metabin` implementation calculates study-level risk-difference effects and variances; the paper is only a comparator/background for independent-proportion difference intervals, not the meta-analysis method itself.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+                "checkedOn": "2026-12-21",
+                "supports": "The publisher citation matches the canonical Newcombe article exactly.",
+                "notes": ""
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+                "checkedOn": "2026-12-21",
+                "supports": "The PMID and DOI identify the same publication as the canonical record.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/meta/metabin.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation distinguishes study-level risk-difference estimates and variances from the meta-analytic pooling estimator.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21415,12 +21557,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21456,12 +21598,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21503,12 +21645,42 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference-map role / power formula attribution",
+            "existingValue": "The protected API map assigns this review article the role `algorithm-or-method-source` for `powerRocTest`.",
+            "proposedValue": "Classify the 2004 article as theoretical/background guidance for ROC study design; cite the specific formula source (including Obuchowski 1997 where applicable) for numerical sample-size and power calculations in a separately authorized crosswalk update.",
+            "explanation": "The 2004 paper is a review of ROC uses and misuses. It provides design considerations but is not the original derivation of the binormal variance and sample-size formulas used by the implementation.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/clinchem/article-abstract/50/7/1118/5640054",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract identifies the article as a review of ROC uses and misuses in clinical chemistry.",
+                "notes": ""
+              },
+              {
+                "source": "Wiley (Obuchowski, 1997; official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819970715%2916%3A13%3C1529%3A%3AAID-SIM565%3E3.0.CO%3B2-H",
+                "checkedOn": "2026-12-21",
+                "supports": "The 1997 article is the specific sample-size paper for diagnostic-accuracy studies involving binormal ROC indices.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The protected crosswalk currently assigns the 2004 review a direct algorithm-or-method-source role for powerRocTest.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21550,12 +21722,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -21589,12 +21761,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
