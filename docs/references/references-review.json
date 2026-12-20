@@ -2479,13 +2479,30 @@
     },
     "blom1958_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii Books / Google Books",
+            "url": "https://cir.nii.ac.jp/crid/1970867909861226283",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, Wiley and Almqvist & Wiksell publishers, 1958, and extent 176 pages.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2501,13 +2518,30 @@
     },
     "bloomfield1976_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Library catalogue / Wiley",
+            "url": "https://library.ines.ac.rw/bib/6529",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, Wiley, 1976, first-edition bibliographic record and ISBN 0471082562.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2523,13 +2557,30 @@
     },
     "bonett2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / APA PsycNet",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18557680/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 13, issue 2, pages 99–109, June 2008 and DOI; abstract describes CIs for standardized linear contrasts.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2545,14 +2596,45 @@
     },
     "boost_math_bessel_0a0fb4e": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
+        "issues": [
+          {
+            "field": "source commit identity",
+            "existingValue": "Commit 0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b cited as Bessel implementation snapshot",
+            "proposedValue": "Replace with the actual Bessel implementation commit or exact source-file history",
+            "explanation": "The cited Boost.Math commit message is 'Add TuRBO, trust-region Bayesian optimization'; it does not identify a Bessel-function implementation."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "GitHub / Boost.Math commit",
+            "url": "https://github.com/boostorg/math/commit/0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b",
+            "checkedOn": "2026-12-20",
+            "supports": "The exact SHA resolves, but its commit message is a TuRBO trust-region Bayesian optimization addition, not a Bessel-function implementation.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "software provenance",
+            "existingValue": "Described as the direct source snapshot for Bessel J/Y and I/K implementations",
+            "proposedValue": "Do not attribute Bessel code to this commit until the correct upstream source revision is identified",
+            "explanation": "The cited commit is unrelated to Bessel functions."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -2567,13 +2649,30 @@
     },
     "boost_math_digamma_2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Boost official documentation",
+            "url": "https://www.boost.org/doc/libs/1_50_0/libs/math/doc/sf_and_dist/html/math_toolkit/special/sf_gamma/digamma.html",
+            "checkedOn": "2026-12-20",
+            "supports": "Official digamma implementation notes: reflection, recurrence, [1,2] rational approximation, asymptotic expansion and implementation attribution.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2589,14 +2688,45 @@
     },
     "boost_math_noncentral2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
+        "issues": [
+          {
+            "field": "source commit identity",
+            "existingValue": "Commit 4a6ce7851dc3e54ca7a6e3db3181e86e39d6d9ce cited as noncentral-distribution algorithm snapshot",
+            "proposedValue": "Replace with the actual noncentral distribution implementation commit or exact source-file history",
+            "explanation": "The cited Boost.Math commit message is a policy<> redefinition fix, not a noncentral-distribution algorithm change."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "GitHub / Boost.Math commit",
+            "url": "https://github.com/boostorg/math/commit/4a6ce7851dc3e54ca7a6e3db3181e86e39d6d9ce",
+            "checkedOn": "2026-12-20",
+            "supports": "The exact SHA resolves, but its commit message is a policy<> redefinition fix, not a noncentral-distribution algorithm change.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "software provenance",
+            "existingValue": "Described as the source of noncentral t integration and noncentral chi-square Poisson-mixture algorithms",
+            "proposedValue": "Do not attribute these algorithms to this commit until the correct upstream source revision is identified",
+            "explanation": "The cited commit is unrelated to noncentral distributions."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -2611,13 +2741,30 @@
     },
     "borenstein_hedges_higgins_rothstein2009_corr": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Introduction to Meta-Analysis",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/9780470743386.ch6",
+            "checkedOn": "2026-12-20",
+            "supports": "Chapter title, authors, book, first publication date 2009, chapter DOI and section headings.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2655,13 +2802,30 @@
     },
     "bowker1948": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / JASA",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18123073/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 43, issue 244, pages 572–574, December 1948 and DOI.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2677,13 +2841,37 @@
     },
     "box_cox1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
+        "issues": [
+          {
+            "field": "page range",
+            "existingValue": "211–252",
+            "proposedValue": "211–243",
+            "explanation": "Oxford Academic and Wiley list the Box–Cox article on pp. 211–243. The following discussion is a separate item on pp. 244–252."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series B",
+            "url": "https://academic.oup.com/jrsssb/article/26/2/211/7028064",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 26, issue 2, DOI and article pages 211–243; the discussion follows on pages 244–252 as a separate item.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2699,13 +2887,30 @@
     },
     "box_pierce1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1970.10481180",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 65, issue 332, pages 1509–1526, December 1970 and DOI; abstract describes residual autocorrelation diagnostics.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2721,13 +2926,30 @@
     },
     "boyles1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Quality Technology",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00224065.1991.11979279",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 23, issue 1, pages 17–26, DOI and abstract on Taguchi's Cpm and process centering.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2743,13 +2965,30 @@
     },
     "bradley_terry1952": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article-abstract/39/3-4/324/326091",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 39, issue 3–4, pages 324–345, December 1952 and DOI.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2765,13 +3004,30 @@
     },
     "brannick_potter_benitez_morris2019_hsk": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Organizational Research Methods",
+            "url": "https://journals.sagepub.com/doi/10.1177/1094428117741966",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 22, issue 2, pages 490–514 and DOI; first published online 2017, assigned issue year 2019.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2787,13 +3043,30 @@
     },
     "brant1990": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN or source commit where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2085632/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 46, issue 4, pages 1171–1178, December 1990 and abstract on assessing proportional odds.",
+            "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
