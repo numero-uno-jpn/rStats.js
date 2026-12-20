@@ -49,8 +49,8 @@
     },
     "fagerland2014": {
       "note": {
-        "ja": "対応のある二値比率について、複数の検定法と信頼区間の性能を比較した研究。McNemar検定のp値だけでなく、比率差、比率比、オッズ比などの効果量と区間推定を併せて検討する際の方法論的資料となる。",
-        "en": "This study compares tests and confidence-interval procedures for paired binary proportions. It provides methodological guidance for considering effect measures and interval estimates—including differences, ratios, and odds ratios—alongside the p-value from McNemar's test."
+        "ja": "対応のある二値比率の解析について、検定と信頼区間を合わせて24種類の方法を評価・推奨したチュートリアル論文。関連の検定には漸近McNemar検定とMcNemar mid-p検定、比率差には閉形式の区間およびスコア区間、比率比・オッズ比にも各々の区間法を推奨する。McNemar検定のp値だけでなく、効果量と信頼区間を報告する際の方法論的資料となる。",
+        "en": "This tutorial evaluates and recommends 24 methods for analysing paired binomial proportions, covering both tests and confidence intervals. It recommends the asymptotic McNemar and McNemar mid-p tests for association; closed-form and score intervals for differences in proportions; and specific procedures for ratios and odds ratios. It is a methodological reference for reporting effect estimates and confidence intervals, not just a McNemar-test p-value."
       }
     },
     "cox1972": {
@@ -1773,6 +1773,60 @@
       "note": {
         "ja": "ランダム効果メタ解析の枠組みと、研究間の効果の異質性を取り込む非反復型の推定手順を提案した原著論文。DerSimonian–Laird（DL）法は、研究間分散τ²をモーメント法で推定し、その後に統合効果を求める代表的な方法の一つである。広く使われてきた方法だが、他のτ²推定量と同一視したり、常に最良とみなしたりしない。",
         "en": "This paper introduces a random-effects framework for meta-analysis and a non-iterative procedure that incorporates heterogeneity in treatment effects across studies. The DerSimonian–Laird (DL) method estimates the between-study variance τ² by a method-of-moments procedure and then computes the pooled effect. It is a widely used approach, but should not be conflated with other τ² estimators or treated as universally optimal."
+      }
+    },
+    "friedman1937": {
+      "note": {
+        "ja": "Friedman検定の原著論文。正規性を仮定する分散分析に代わり、対応のある複数条件またはブロックデザインで、各ブロック内の順位を用いて条件間の差を検定する方法を提案した。反復測定の二値・連続データではなく、順位に基づくブロック化比較の方法として位置づける。",
+        "en": "The original paper introducing the Friedman test. It proposes a rank-based alternative to analysis of variance for comparing multiple conditions in a matched or blocked design, using within-block ranks rather than assuming normally distributed errors. It should be understood as a rank-based blocked-comparison procedure, not as a general test for every repeated-measures outcome."
+      }
+    },
+    "goldfarb1970": {
+      "note": {
+        "ja": "変分的な導出に基づくrank-two変数計量法の一つを提案し、DFP法やrank-one法を含む変数計量更新の族を論じた論文。BFGS更新を構成する歴史的な関連研究の一つだが、BFGS公式全体をGoldfarb単独の提案とみなすべきではない。rStats.jsの`optim`における準Newton法の理論的背景となる。",
+        "en": "This paper derives a rank-two variable-metric method through a variational approach and discusses a family of variable-metric updates that includes the DFP and rank-one methods. It is one of the historical contributions related to the BFGS family, but the BFGS formula should not be attributed to Goldfarb alone. It provides theoretical background for the quasi-Newton methods in rStats.js's `optim`."
+      }
+    },
+    "golub_reinsch1970": {
+      "note": {
+        "ja": "実用的な特異値分解（SVD）と最小二乗解の計算手順を示した古典的論文。Householder変換による二重対角化と暗黙的QR反復を用いるGolub–Reinschアルゴリズムを説明する。rStats.jsの`svd`を中心に、SVDに基づく一般化逆行列、条件数、主成分分析などの数値計算の方法論的出典となる。",
+        "en": "This classic paper presents practical algorithms for computing the singular value decomposition (SVD) and least-squares solutions. It describes the Golub–Reinsch algorithm, which uses Householder transformations for bidiagonalization followed by implicit QR iterations. It is the methodological source for rStats.js's `svd` and for numerical routines based on the SVD, including the generalized inverse, condition numbers, and principal component analysis."
+      }
+    },
+    "golub_van_loan2013_book": {
+      "note": {
+        "ja": "数値線形代数の理論と実装を体系的に解説する第4版の標準教科書。固有値問題、構造化行列、行列分解、安定な数値アルゴリズムを扱い、コンパニオン行列の固有値から多項式の根を求めるrStats.jsの`polyroot`の理論的背景となる。",
+        "en": "The fourth edition is a comprehensive textbook on the theory and practice of numerical linear algebra. It covers eigenvalue problems, structured matrices, matrix factorizations, and stable numerical algorithms, providing theoretical background for rStats.js's `polyroot`, which obtains polynomial roots from the eigenvalues of a companion matrix."
+      }
+    },
+    "gonzalez1999": {
+      "note": {
+        "ja": "区別可能な2者からなるダイアド（例：夫婦、親子、専門家と novice）について、個人レベルとダイアドレベルを区別した相関分析法を提案した論文。2者の役割が異なる場合の全体相関の計算と、個人内・ダイアド間の相関成分の分離を扱う。単純な役割調整済みペアワイズ偏相関の方法論として引用しない。",
+        "en": "This paper develops correlational methods for dyads composed of two distinguishable members (for example, spouses, parent–child pairs, or expert–novice pairs). It presents a way to calculate an overall correlation for distinguishable dyads and to separate dyad-level from individual-level components. It should not be cited as a method for ordinary role-adjusted pairwise partial correlations."
+      }
+    },
+    "goodman1954": {
+      "note": {
+        "ja": "名義・順序カテゴリを含むクロス分類表について、カイ二乗統計量だけに依存しない複数の関連指標を体系化した論文。順序変数間の関連を、同順位を除いた一致ペア数Cと不一致ペア数Dから測るGoodman–Kruskalのγ=(C−D)/(C+D)の出典であり、rStats.jsの`goodmanKruskalGamma`に対応する。",
+        "en": "This paper systematizes measures of association for cross-classified categorical variables that are not based solely on the chi-square statistic. It is a source for Goodman–Kruskal's gamma, γ = (C − D)/(C + D), which measures ordinal association using concordant and discordant pairs while excluding ties, and is directly relevant to rStats.js's `goodmanKruskalGamma`."
+      }
+    },
+    "goulet_pelletier_cousineau2018": {
+      "note": {
+        "ja": "Cohenのd・Hedgesのgについて、標準化に用いる分母、バイアス補正、標準誤差、信頼区間を実験計画別に整理し、非心t分布を用いる区間推定法を比較したレビュー論文。rStats.jsの`tsumTOST`にある`smdCi=\"goulet\"`の方法論的出典である。ただし本文には2019年の訂正（反復測定効果量の式）と2020年の付録Cの訂正があるため、実装・引用では訂正後の式と図を確認する。",
+        "en": "This review organizes definitions, bias corrections, standard errors, and confidence intervals for Cohen's d and Hedges' g across experimental designs, including intervals based on the noncentral t distribution. It is the methodological source for `smdCi=\"goulet\"` in rStats.js's `tsumTOST`. The article has a 2019 corrigendum correcting formulas for repeated-measures effect sizes and a 2020 erratum correcting Figure 7 in Appendix C; implementations and citations should take those corrections into account."
+      }
+    },
+    "gower_ross1969": {
+      "note": {
+        "ja": "最小全域木（MST）とsingle-linkage階層クラスタリングの同値性を示した論文。点集合のsingle-linkageクラスタリングに必要な情報がMSTにすべて含まれることを示し、MSTからクラスタ階層を構成できる。rStats.jsの`hclust(method=\"single\")`の方法論的出典であり、一般的な`cutree`や階級区間生成の原著ではない。",
+        "en": "This paper establishes the equivalence between minimum spanning trees (MSTs) and single-linkage hierarchical clustering. It shows that an MST contains all the information needed for single-linkage clustering and that the hierarchy can be recovered from the tree. It is the methodological source for `hclust(method=\"single\")` in rStats.js, not an original source for general `cutree` operations or class-interval construction."
+      }
+    },
+    "gower1966": {
+      "note": {
+        "ja": "距離行列から点をユークリッド空間に配置し、主軸に関する座標を固有値・固有ベクトルから再構成する方法を導いた論文。距離行列が実ユークリッド空間で表現可能となる条件も示す。Gowerの古典的主座標分析（classical MDS）とrStats.jsの`cmdscale`の方法論的出典である。",
+        "en": "This paper derives a method for representing a distance matrix as points in Euclidean space and reconstructing their coordinates on principal axes using eigenvalues and eigenvectors. It also gives necessary and sufficient conditions for such a real Euclidean representation. It is a methodological source for Gower's classical principal coordinates analysis (classical MDS) and rStats.js's `cmdscale`."
       }
     }
   }
