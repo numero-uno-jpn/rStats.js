@@ -28550,18 +28550,43 @@
     },
     "youden1950": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Cancer (official publisher)",
+            "url": "https://acsjournals.onlinelibrary.wiley.com/doi/10.1002/1097-0142%281950%293%3A1%3C32%3A%3AAID-CNCR2820030106%3E3.0.CO%3B2-3",
+            "supports": "Title, W. J. Youden, Cancer, volume 3, issue 1, pages 32–35, 1950 and DOI.",
+            "notes": "Publisher record confirms original article and page range.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15405679/",
+            "supports": "Author, publication date January 1950, journal, volume/issue/pages, DOI and PMID 15405679.",
+            "notes": "Cross-checks bibliographic metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28572,18 +28597,51 @@
     },
     "yusuf_peto_lewis_collins_sleight1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2858114/",
+            "supports": "Title, all five authors and order, Progress in Cardiovascular Diseases, volume 27, issue 5, pages 335–371, March–April 1985, DOI and PMID.",
+            "notes": "Original article record.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "The metafor Project (analysis of the original Yusuf et al. dataset)",
+            "url": "https://metafor-project.org/doku.php/analyses:yusuf1985",
+            "supports": "Yusuf et al. (1985) is explicitly identified as the reference for Peto's one-step/modified Mantel–Haenszel method, with equal-effects interpretation and assumptions.",
+            "notes": "Confirms methodological relevance and the limits of the method.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Cochrane Handbook (current methods chapter)",
+            "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-10",
+            "supports": "Peto method uses O−E statistics, can only combine odds ratios, and is sensitive to group imbalance and large effects.",
+            "notes": "Used to scope the annotation, not to verify bibliographic metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28594,18 +28652,35 @@
     },
     "zeileis2002": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal (official archive of R News)",
+            "url": "https://journal.r-project.org/articles/RN-2002-018/",
+            "supports": "Title, Achim Zeileis and Torsten Hothorn, R News, volume 2, issue 3, pages 7–10, December 2002 and article contents.",
+            "notes": "The R Journal page preserves the original R News article and its citation metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28616,18 +28691,43 @@
     },
     "zeileis2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "publication date"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal article)",
+            "url": "https://www.jstatsoft.org/article/view/v011i10",
+            "supports": "Title, Achim Zeileis, Journal of Statistical Software, volume 11, issue 10, pages 1–17, publication date 29 November 2004 and DOI; abstract describes HC/HAC and the sandwich package.",
+            "notes": "Official article page and abstract inspected.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API reference map associates this 2004 HC/HAC paper with `vcovCL`.",
+            "proposedValue": "Retain the 2004 paper for HC/HAC and `vcovHC`; associate `vcovCL` with Zeileis, Köll, and Graham (2020).",
+            "explanation": "The 2004 paper's abstract and contents concern HC and HAC covariance estimators. The `vcovCL` function for clustered covariances is described in the 2020 JSS paper. The protected API map must be corrected in a separately authorized change."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28638,18 +28738,50 @@
     },
     "zeileis2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "publication date"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal article)",
+            "url": "https://www.jstatsoft.org/article/view/v095i01",
+            "supports": "Title, Achim Zeileis, Susanne Köll and Nathaniel Graham, Journal of Statistical Software, volume 95, issue 1, pages 1–36, publication date 7 October 2020 and DOI.",
+            "notes": "Official article page and abstract inspected.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "The R sandwich package (authors' article companion)",
+            "url": "https://sandwich.r-forge.r-project.org/articles/jss_2020.html",
+            "supports": "The paper explicitly describes `vcovCL`, `vcovPL`, `vcovPC`, and `vcovBS` and their applicability to models beyond `lm` and `glm`.",
+            "notes": "Companion page links the implementation to the 2020 article.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference map coverage",
+            "existingValue": "The protected API reference map does not associate this article with an API function.",
+            "proposedValue": "Associate `vcovCL` with this 2020 paper (and only map additional functions if they are implemented in rStats.js).",
+            "explanation": "The paper's abstract explicitly identifies `vcovCL()` as one of the clustered covariance functions introduced in sandwich 2.4.0. The current rStats.js API includes `vcovCL`, but the protected crosswalk omits this direct source."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28660,18 +28792,41 @@
     },
     "zhang2004_naive_bayes": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "conference proceedings",
+          "publisher",
+          "pages",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "AAAI Press / FLAIRS-2004 proceedings (original paper PDF)",
+            "url": "https://cdn.aaai.org/FLAIRS/2004/Flairs04-097.pdf",
+            "supports": "Title, Harry Zhang, FLAIRS-2004 proceedings, pages 562–567 and full text; copyright notice identifies AAAI.",
+            "notes": "Original conference paper inspected.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "AAAI FLAIRS Library",
+            "url": "https://ocs.aaai.org/Library/FLAIRS/2004/flairs04-097.php",
+            "supports": "Title, author and abstract describing the sufficient and necessary optimality conditions for naive Bayes, including Gaussian distributions.",
+            "notes": "Official proceedings catalogue.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28682,18 +28837,63 @@
     },
     "zhang2018_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "editors",
+          "year",
+          "publisher",
+          "place of publication",
+          "DOI",
+          "ISBN",
+          "publication type"
+        ],
+        "issues": [
+          {
+            "field": "author/editor roles",
+            "existingValue": "The protected record lists Zhang Z and Yuan KH as authors.",
+            "proposedValue": "Identify Zhiyong Zhang and Ke-Hai Yuan as editors (Eds.).",
+            "explanation": "The official WebPower citation explicitly uses “(Eds.)”; the book title page identifies both as editors. Google Books metadata lists Zhang as author and Zhang/Yuan as editors. The protected bibliography currently places both names in the authors field."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "WebPower official project website",
+            "url": "https://webpower.psychstat.org/wiki/start",
+            "supports": "Official recommended citation: Zhang and Yuan (2018), Practical Statistical Power Analysis Using WebPower and R, ISDSA Press, Granger, Indiana, DOI 10.35566/power, with both identified as editors.",
+            "notes": "Author-maintained project website and citation guidance.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Book title page / official online manual",
+            "url": "https://webpower.psychstat.org/wiki/_media/webpower_manual_book.pdf",
+            "supports": "Title, 2018 copyright, ISDSA Press, Granger, Indiana, and ISBN-13 978-1-946728-02-9.",
+            "notes": "Title page identifies publication details.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Google Books",
+            "url": "https://books.google.com/books/about/Practical_Statistical_Power_Analysis.html?id=aJBIswEACAAJ",
+            "supports": "Title, Zhiyong Zhang, Ke-Hai Yuan as editors, ISDSA Press, 2018, 358 pages and ISBN.",
+            "notes": "Catalog record distinguishes author and editor roles.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / bibliographic role",
+            "existingValue": "The current note calls the book an official explanatory book for the WebPower package but does not identify the editors.",
+            "proposedValue": "Retain the scope description and identify Zhang and Yuan as editors in the bibliographic citation.",
+            "explanation": "The official WebPower project citation labels the two names as editors. The content description itself is supported by the book's table of contents."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28704,18 +28904,36 @@
     },
     "zhu_byrd_lu_nocedal1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "publication date"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM (official publisher)",
+            "url": "https://dl.acm.org/doi/10.1145/279232.279236",
+            "supports": "Title, Ciyou Zhu, Richard H. Byrd, Peihuang Lu and Jorge Nocedal, ACM Transactions on Mathematical Software, volume 23, issue 4, pages 550–560, 1 December 1997 and DOI.",
+            "notes": "Official ACM record and abstract confirm L-BFGS-B and Fortran implementation.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28726,18 +28944,43 @@
     },
     "zou_hall_shapiro1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine (official publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291097-0258%2819971015%2916%3A19%3C2143%3A%3AAID-SIM655%3E3.0.CO%3B2-3",
+            "supports": "Title, authors and order, journal, volume 16, issue 19, pages 2143–2156, publication date 15 October 1997 and DOI; abstract describes nonparametric ROC estimation and AUC.",
+            "notes": "Official publisher record.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9330425/",
+            "supports": "Authors, journal issue, pages, publication date, DOI and PMID 9330425.",
+            "notes": "Cross-checks publication metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28809,18 +29052,51 @@
     },
     "zou2013": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year (print issue)",
+          "first online publication date",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Statistical Methods in Medical Research (official publisher)",
+            "url": "https://journals.sagepub.com/doi/10.1177/0962280211402548",
+            "supports": "Title, G. Y. Zou, volume 22, issue 6, pages 630–642, DOI, first online publication 24 June 2011 and issue publication December 2013.",
+            "notes": "The record's year 2013 correctly reflects the print issue; the earlier online-first date is 2011.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21705434/",
+            "supports": "Author, title, journal, 2013 print date, 2011 article date, volume/issue/pages, DOI and PMID.",
+            "notes": "Separates the online-first date from the print issue date.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "NCSS Bland–Altman procedure documentation",
+            "url": "https://www.ncss.com/wp-content/themes/ncss/pdf/Procedures/NCSS/Bland-Altman_Plot_and_Analysis.pdf",
+            "supports": "Describes Zou's adjusted confidence interval using the MOVER procedure and variance components for repeated measurements.",
+            "notes": "Secondary technical corroboration of the annotation's method description.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -28831,18 +29107,43 @@
     },
     "zweig_campbell1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Clinical Chemistry (official publisher)",
+            "url": "https://academic.oup.com/clinchem/article-abstract/39/4/561/5646806",
+            "supports": "Title, authors M. H. Zweig and G. Campbell, Clinical Chemistry, volume 39, issue 4, pages 561–577, 1 April 1993 and DOI.",
+            "notes": "Publisher page and abstract inspected.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8472349/",
+            "supports": "Title, authors, journal, volume/issue/pages, publication date, PMID and abstract.",
+            "notes": "Cross-checks metadata and article scope.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
