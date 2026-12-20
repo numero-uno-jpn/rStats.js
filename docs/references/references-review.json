@@ -1089,19 +1089,40 @@
     },
     "austin2015": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": null,
+            "proposedValue": "10.1002/sim.6607",
+            "explanation": "PubMed and the publisher identify this DOI for the same 2015 article; the protected record currently stores the matching PMID but omits the DOI."
+          }
+        ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "PubMed / MEDLINE",
             "url": "https://pubmed.ncbi.nlm.nih.gov/26238958/",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, year, journal, volume 34, issue 28, pages 3661–3679, DOI, PMID, and abstract.",
+            "notes": ""
+          },
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.6607",
+            "checkedOn": "2026-12-21",
+            "supports": "Publisher record and issue metadata.",
+            "notes": "The publisher confirms the DOI and publication details; first online publication and issue publication dates are distinguished."
           }
         ]
       },
@@ -1117,8 +1138,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -7152,19 +7173,27 @@
     },
     "fagerland2013": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "article number",
+          "PMID"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-13-91",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Springer Nature / BMC Medical Research Methodology (official publisher)",
+            "url": "https://link.springer.com/article/10.1186/1471-2288-13-91",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all authors and order, publication date, journal, volume 13, article number 91, DOI, and abstract.",
+            "notes": "The abstract describes comparison of mid-p, asymptotic, continuity-corrected, exact conditional, and exact unconditional McNemar procedures; it does not support universal recommendations for all sample sizes."
           }
         ]
       },
@@ -7180,8 +7209,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -7192,19 +7221,25 @@
     },
     "gibbons_pratt1975": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://doi.org/10.2307/2683674",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i326385",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 29, issue 1, February 1975, pages 20–25, and DOI.",
+            "notes": "The issue contents list the article and its DOI in the stated page range."
           }
         ]
       },
@@ -7220,8 +7255,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13226,19 +13261,25 @@
     },
     "mann1947": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "Institute of Mathematical Statistics / Project Euclid DOI record",
             "url": "https://doi.org/10.1214/aoms/1177730491",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, year, journal, volume 18, issue 1, pages 50–60, DOI, and abstract.",
+            "notes": "The abstract states the null hypothesis as equality of the two distributions and describes a rank-based test; it does not define the method simply as a median test."
           }
         ]
       },
@@ -13254,8 +13295,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -13398,19 +13439,25 @@
     },
     "mauchly1940": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "Institute of Mathematical Statistics / Project Euclid DOI record",
             "url": "https://doi.org/10.1214/aoms/1177731915",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume 11, issue 2, pages 204–209, and DOI.",
+            "notes": "The DOI record and journal issue contents agree on the bibliographic metadata."
           }
         ]
       },
@@ -13426,8 +13473,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -15010,19 +15057,26 @@
     },
     "preacher2010": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://doi.org/10.1037/a0020141",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20822249/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, year, journal, volume 15, issue 3, pages 209–233, DOI, PMID, and abstract.",
+            "notes": "The abstract describes a two-level MSEM framework that distinguishes within- and between-level indirect effects and can accommodate Level-2 outcomes."
           }
         ]
       },
@@ -15038,8 +15092,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -17598,19 +17652,25 @@
     },
     "vanbuuren2011": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "Journal of Statistical Software (official journal publisher)",
             "url": "https://www.jstatsoft.org/article/view/v045i03",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, publication date, journal, volume 45, issue 3, pages 1–67, DOI, and abstract.",
+            "notes": "The abstract identifies this as documentation of the R mice software and its chained-equations imputation functionality."
           }
         ]
       },
@@ -17626,8 +17686,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -18188,19 +18248,25 @@
     },
     "wilcoxon1945": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://www.jstor.org/stable/3001968",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i350470",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 1, issue 6, December 1945, pages 80–83, and DOI.",
+            "notes": "The issue contents list Wilcoxon's article and DOI at pages 80–83."
           }
         ]
       },
@@ -18216,8 +18282,8 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
