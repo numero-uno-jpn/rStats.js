@@ -1020,10 +1020,35 @@
     },
     "austin2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21337595/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication date, journal, volume 30, issue 11, pages 1292–1301, DOI, PMID, and abstract.",
+            "notes": "The record identifies the 2011 paper and its focus on inference for absolute risk reductions in propensity-score-matched samples."
+          },
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/sim.4200",
+            "checkedOn": "2026-12-21",
+            "supports": "Publisher article record, DOI, and full-text methods.",
+            "notes": "The publisher record matches the DOI and bibliographic details; the full text describes one-to-one propensity-score matching and paired versus unpaired inference."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -4864,10 +4889,35 @@
     },
     "cochran1950": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/37/3-4/256/176193",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 37, combined issue 3–4, December 1950, pages 256–266, and DOI.",
+            "notes": "The publisher's article page matches the protected record. PubMed independently confirms the author, year, volume, issue, and pages."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14801052/",
+            "checkedOn": "2026-12-21",
+            "supports": "Author, journal, publication date, volume, issue, page range, and PMID.",
+            "notes": "The PubMed record independently matches the bibliographic fields."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -5509,18 +5559,42 @@
     },
     "cox1972": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": null,
+            "proposedValue": "10.1111/j.2517-6161.1972.tb00899.x",
+            "explanation": "The publisher's official article record identifies this DOI for the same Cox (1972) paper; the protected bibliography record omits it."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssb/article/34/2/187/7027194",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume 34, issue 2, pages 187–202, DOI, and abstract.",
+            "notes": "The publisher abstract describes censored failure times, a hazard proportional to an arbitrary baseline function, and conditional-likelihood inference for regression coefficients."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -5864,18 +5938,50 @@
     },
     "delong1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "PMID",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": null,
+            "proposedValue": "10.2307/2531595",
+            "explanation": "The JSTOR DOI record identifies the same DeLong et al. (1988) article; the protected bibliography record includes the matching PMID but omits this DOI."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3203132/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, publication year, volume, issue, page range, PMID, and abstract.",
+            "notes": "The abstract identifies a nonparametric comparison of areas under correlated ROC curves using generalized U-statistics and an estimated covariance matrix."
+          },
+          {
+            "source": "JSTOR DOI record",
+            "url": "https://doi.org/10.2307/2531595",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the same Biometrics article.",
+            "notes": "The DOI resolves to the DeLong, DeLong, and Clarke-Pearson paper in Biometrics 44(3), beginning on page 837."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -7655,33 +7761,46 @@
       "bibliography": {
         "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [
           {
-            "field": "bibliographic metadata",
-            "existingValue": "Protected references.yaml record",
-            "proposedValue": null,
-            "explanation": "Publisher metadata indicates pp. 39–54 and DOI 10.1111/j.2397-2335.1935.tb04208.x, conflicting with the protected record. Full text is still needed to establish the article's historical relation to the modern Fisher exact test."
+            "field": "journal title / page range / DOI",
+            "existingValue": "Journal of the Royal Statistical Society, 98(1), 39–82; DOI 10.2307/2342435",
+            "proposedValue": "Journal of the Royal Statistical Society, 98(1), 39–54; DOI 10.1111/j.2397-2335.1935.tb04208.x",
+            "explanation": "The publisher's official record identifies the article as The Logic of Inductive Inference, pages 39–54, with the publisher DOI shown. The protected record's page range and DOI do not match this article."
           }
         ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://doi.org/10.1111/j.2397-2335.1935.tb04208.x",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssa/article/98/1/39/7096012",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume, issue, pages 39–54, and publisher DOI.",
+            "notes": "The publisher's record identifies the article as The Logic of Inductive Inference, not by the metadata currently recorded."
           }
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "annotation attribution",
+            "existingValue": "The note describes this paper as discussing the fixed-margin exact probability for a 2×2 table and as an origin of the Fisher–Irwin test.",
+            "proposedValue": null,
+            "explanation": "The publisher record establishes the paper's title and bibliographic identity but does not substantiate the note's specific Fisher exact-test attribution. The claim must not be retained as verified without checking the full article text and the historical source for the test."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
+        "ja": "needs_review",
         "en": "pending",
         "de": "pending",
         "es": "pending",
@@ -8962,18 +9081,35 @@
     },
     "golub_pereyra1973": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/abs/10.1137/0710036",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 10, issue 2, pages 413–432, DOI, and abstract.",
+            "notes": "The abstract confirms the paper's treatment of separable nonlinear least squares, the Moore–Penrose generalized inverse, and derivatives of pseudoinverses and orthogonal projectors."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
