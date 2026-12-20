@@ -10285,12 +10285,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10324,12 +10324,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10424,12 +10424,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / reliability coefficient",
+            "existingValue": "The current note identifies Guttman λ6 as the theoretical basis for the `cronbachAlpha` API.",
+            "proposedValue": "Explain that the paper presents λ1–λ6, and that Cronbach's alpha corresponds to λ3; λ6 is a distinct lower bound.",
+            "explanation": "Guttman's 1945 paper presents six lower bounds. Cronbach's alpha is equivalent to Guttman's λ3, whereas λ6 is a different reliability estimator. The API name `cronbachAlpha` must not be linked specifically to λ6."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10463,12 +10470,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / correction history",
+            "existingValue": "The current note cites the 1972 paper as the sole source without noting its published correction.",
+            "proposedValue": "Identify the 1976 correction to the 1972 article and require both records to be consulted when relying on its detailed fitting procedure.",
+            "explanation": "The official publisher record explicitly lists “Correction to as 51: Log-Linear Fit for Contingency Tables,” Applied Statistics 25(2), 193 (1976), DOI 10.2307/2346695, as a correction to the 1972 article."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10509,12 +10523,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10611,12 +10625,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10658,12 +10672,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10704,12 +10718,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API reference map associates this `pbkrtest` paper with general `emmeans`, `contrast`, `pairs`, `refGrid`, and related APIs.",
+            "proposedValue": "Restrict the direct mapping to `kenwardRoger` and the linear-mixed-model test functions that use the pbkrtest procedures; use emmeans-specific sources for general `emmeans` APIs.",
+            "explanation": "The paper's abstract and scope concern two procedures in the `pbkrtest` package for tests of fixed-effects structure in linear mixed models. It does not document the general `emmeans` reference-grid and contrast API. The protected API crosswalk should be narrowed separately."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10796,12 +10817,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / ψ-function attribution",
+            "existingValue": "The current note attributes the exact three-part redescending Hampel ψ-function directly to this 1974 influence-curve article.",
+            "proposedValue": "Describe the 1974 article as the foundational influence-curve and local-robustness paper; cite Hampel et al. (1986) for the detailed three-part ψ-function formulation.",
+            "explanation": "The 1974 article's abstract focuses on influence curves, local robustness, and examples of robust estimators. The explicit three-part ψ-function is treated in the robust-statistics framework and should be supported by the 1986 book rather than over-attributed to the 1974 paper."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -10839,12 +10867,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
