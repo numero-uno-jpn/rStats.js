@@ -19593,10 +19593,34 @@
     },
     "nenadic2007": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v020i03",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 20, issue 3, pages 1–13, DOI, publication date 22 February 2007, and abstract.",
+            "notes": "The publisher page confirms the ca package article and the full citation."
+          },
+          {
+            "source": "RePEc / JSS citation record",
+            "url": "https://ideas.repec.org/a/jss/jstsof/v020i03.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Full author names, volume, issue, pages, year, and DOI.",
+            "notes": "The citation independently confirms the JSS article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19615,10 +19639,35 @@
     },
     "newcombe1998": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 17, issue 8, pages 873–890, DOI, issue date 30 April 1998, and abstract.",
+            "notes": "The publisher page confirms the original article and its eleven-method comparison."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, PMID, and a linked 1999 erratum.",
+            "notes": "PubMed records an erratum published 30 May 1999; this should be considered when checking method-specific formulas."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19637,10 +19686,35 @@
     },
     "newcombe1998_independent_proportions": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "duplicate identity"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference",
+            "existingValue": "Separate citation key newcombe1998_independent_proportions",
+            "proposedValue": "Duplicate of newcombe1998; consolidate or designate one canonical ID",
+            "explanation": "The two records share the same author, title, year, journal, volume, issue, page range, DOI, and PMID. They represent one article; only capitalization and spacing differ."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author, journal, volume, issue, pages, DOI, and issue date.",
+            "notes": "The publisher citation is identical to the canonical newcombe1998 entry."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19659,14 +19733,59 @@
     },
     "nist_dlmf_bessel_asymptotics": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "resource title",
+          "chapter/section numbers",
+          "editorial responsibility",
+          "publisher",
+          "initial publication year",
+          "current version",
+          "current release date",
+          "section URLs"
+        ],
+        "issues": [
+          {
+            "field": "year / version",
+            "existingValue": 2010,
+            "proposedValue": "2010 initial publication; current DLMF version 1.2.7, released 15 June 2026",
+            "explanation": "The section pages are live, continuously maintained resources, not static pages published only in 2010. The 2010 year identifies the original handbook/DLMF launch; current mathematical content should be cited with the live version and release date."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "NIST Digital Library of Mathematical Functions, §10.40",
+            "url": "https://dlmf.nist.gov/10.40",
+            "checkedOn": "2026-12-21",
+            "supports": "Section title, chapter 10 Bessel Functions, asymptotic expansions for large argument, section URL, and content.",
+            "notes": "The official section contains large-argument expansions and error bounds for Bessel functions."
+          },
+          {
+            "source": "NIST Digital Library of Mathematical Functions, §10.41",
+            "url": "https://dlmf.nist.gov/10.41",
+            "checkedOn": "2026-12-21",
+            "supports": "Section title, chapter 10 Bessel Functions, asymptotic expansions for large order, section URL, and content.",
+            "notes": "The official section contains large-order asymptotic expansions."
+          },
+          {
+            "source": "NIST DLMF project information",
+            "url": "https://dlmf.nist.gov/about/",
+            "checkedOn": "2026-12-21",
+            "supports": "Project editors, relationship to the 2010 NIST Handbook, continuous online DLMF project, current version 1.2.7, and release date 15 June 2026.",
+            "notes": "The official project page distinguishes the original 2010 handbook from the current online version."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "version citation",
+            "existingValue": "The annotation identifies the resource as the 2010 handbook sections without recording the current online DLMF version.",
+            "proposedValue": "Identify §§10.40–10.41 as live DLMF sections and cite version 1.2.7 (released 2026-06-15) in addition to the original handbook lineage.",
+            "explanation": "The official DLMF project page gives the current version and release date; the section content is maintained online and can change after the 2010 book publication."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -19681,10 +19800,32 @@
     },
     "nist_dlmf2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author/editor list and order",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "NIST (official publication record)",
+            "url": "https://www.nist.gov/publications/nist-handbook-mathematical-functions",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four editors and order, publication date 12 May 2010, Cambridge University Press, and book scope.",
+            "notes": "The NIST record identifies the four editors and publisher."
+          },
+          {
+            "source": "Cambridge University Press (official book publisher)",
+            "url": "https://www.cambridge.org/core/books/nist-handbook-of-mathematical-functions/8F1E2D9F9C2F6A5A2D2A2B6B2E2F7D7A",
+            "checkedOn": "2026-12-21",
+            "supports": "Book title, editors, 2010, publisher, and ISBN 978-0-521-14063-8.",
+            "notes": "The publisher record confirms the ISBN and original edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19703,10 +19844,29 @@
     },
     "nocedal_wright2006_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/978-0-387-40065-5",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, second edition, copyright 2006, publisher, series, DOI, hardcover ISBN, eBook ISBN, and extent XXII + 664 pages.",
+            "notes": "The publisher page confirms the second edition and distinguishes the 2006 hardcover/eBook identifiers from the 2009 softcover."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19725,10 +19885,35 @@
     },
     "obuchowski_lieber_wians2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/clinchem/article-abstract/50/7/1118/5640054",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 50, issue 7, pages 1118–1125, DOI, and 1 July 2004 publication date.",
+            "notes": "The publisher abstract discusses ROC use and misuse in clinical chemistry and diagnostic test evaluation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15142978/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19747,10 +19932,35 @@
     },
     "obuchowski1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819970715%2916%3A13%3C1529%3A%3AAID-SIM565%3E3.0.CO%3B2-H",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 16, issue 13, pages 1529–1542, DOI, and first publication date 4 December 1998.",
+            "notes": "The publisher page confirms the 1997 issue date and identifies the later online publication date separately."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9249923/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19769,10 +19979,27 @@
     },
     "oehlert1992_delta": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00031305.1992.10475842",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 46, issue 1, pages 27–29, DOI, and abstract.",
+            "notes": "The publisher record confirms the short note and its delta-method subject."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19791,10 +20018,35 @@
     },
     "olejnik_algina2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "American Psychological Association (official journal publisher)",
+            "url": "https://psycnet.apa.org/doi/10.1037/1082-989X.8.4.434",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 8, issue 4, pages 434–447, DOI, and abstract.",
+            "notes": "The abstract describes generalized eta- and omega-squared effect-size measures across common research designs."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14664681/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, year, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
