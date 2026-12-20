@@ -2380,6 +2380,66 @@
         "ja": "独立したk群の標本について、群の順序に沿った単調な対立仮説を検定する分布自由なJonckheere検定を提案した原著論文。用量反応など、群の順序を事前に定めた場合に、Kruskal–Wallis検定よりも単調傾向に焦点を当てる。Terpstra（1952）も独立に同様の検定を提案しており、両者を合わせてJonckheere–Terpstra検定と呼ぶ。",
         "en": "This is the original paper for Jonckheere's distribution-free test of ordered alternatives across independent samples from k groups. It targets monotone trends when the group order is specified in advance, as in dose–response settings, whereas the Kruskal–Wallis test targets arbitrary group differences. Terpstra (1952) independently proposed a similar test; the combined procedure is known as the Jonckheere–Terpstra test."
       }
+    },
+    "jones1980_arma": {
+      "note": {
+        "ja": "欠測を含む時系列にARMAモデルを最尤適合するため、状態空間表現とKalmanフィルタを用いる方法を示した論文。欠測時点を単純に補間せず、観測されたデータのみから尤度を計算できる。rStats.jsの欠測対応ARMA推定における尤度計算と初期状態共分散の方法論的出典である。",
+        "en": "This paper develops maximum-likelihood fitting of ARMA models to time series with missing observations using a state-space representation and the Kalman filter. It computes the likelihood from observed data without simply imputing missing time points. It is the methodological source for likelihood calculation and initial-state covariance handling in rStats.js's missing-data ARMA estimation."
+      }
+    },
+    "jpa_manual": {
+      "note": {
+        "ja": "日本心理学会が刊行する学術論文の執筆・投稿ガイド。APA第7版を基礎に、日本語論文の表記、引用、統計記号、表・図の作成などの国内向け規則を示す。主な適用先は同学会の『心理学研究』およびJapanese Psychological Researchであり、全心理学誌に一律適用される規格や統計手法の原著ではない。",
+        "en": "A manuscript-preparation and submission guide published by the Japanese Psychological Association. Based on APA 7, it provides Japan-specific rules for Japanese-language manuscripts, including notation, citations, statistical symbols, and tables and figures. Its primary scope is the Association's journals *Shinrigaku Kenkyu* and *Japanese Psychological Research*; it is neither a universal standard for all psychology journals nor an original source for statistical methods."
+      }
+    },
+    "juran1951_book": {
+      "note": {
+        "ja": "品質管理の実務を体系化した初期の標準的ハンドブック。Pareto分析、累積度数による重点項目の可視化、管理図、工程能力、抜取検査などを品質改善の文脈で解説する。rStats.jsの`paretoChart`における品質管理でのPareto図の使い方を説明する資料であり、Paretoの法則や図の数学的原理の原著ではない。",
+        "en": "An early standard handbook that systematizes quality-control practice. It discusses Pareto analysis, cumulative-frequency displays for prioritizing problems, control charts, process capability, and acceptance sampling in the context of quality improvement. It provides practical background for the use of Pareto charts in quality control in rStats.js's `paretoChart`, not the original source of the Pareto principle or the mathematical construction of the chart."
+      }
+    },
+    "kachitvichyanukul_schmeiser1985": {
+      "note": {
+        "ja": "超幾何分布から効率的に乱数を生成するHINおよびH2PEアルゴリズムを提示した論文。棄却法とパラメータ領域に応じた近似・変換を組み合わせ、極端なパラメータでも効率的な生成を目指す。rStats.jsの`rhyper`が用いるH2PE法の直接のアルゴリズム出典である。",
+        "en": "This paper presents the HIN and H2PE algorithms for efficient generation of random variates from the hypergeometric distribution. The methods combine rejection sampling with transformations or approximations suited to different parameter regions to maintain efficiency for extreme parameter values. It is the direct algorithmic source for the H2PE method used by rStats.js's `rhyper`."
+      }
+    },
+    "kachitvichyanukul_schmeiser1988": {
+      "note": {
+        "ja": "二項分布の乱数生成に対するBTPEアルゴリズムを提示した論文。二項分布のパラメータ領域に応じて、変換・棄却法を組み合わせて効率的に乱数を生成する。rStats.jsの`rbinom`におけるBTPE法の直接のアルゴリズム出典である。",
+        "en": "This paper presents the BTPE algorithm for generating random variates from the binomial distribution. It combines transformations and rejection sampling according to the parameter region to generate variates efficiently. It is the direct algorithmic source for the BTPE method used by rStats.js's `rbinom`."
+      }
+    },
+    "kaiser1958": {
+      "note": {
+        "ja": "因子分析における直交単純構造を得るためのVarimax回転基準を提案した原著論文。各因子の負荷量平方和の分散を最大化することで、各変数が少数の因子に高く負荷する解を得る。rStats.jsの`varimax`の直接の出典であり、`promax`の初期直交回転および`factanal(rotation=\"varimax\")`にも対応する。",
+        "en": "This is the original paper introducing the Varimax criterion for obtaining orthogonal simple structure in factor analysis. By maximizing the variance of squared loadings within each factor, it seeks solutions in which each variable loads highly on only a small number of factors. It is the direct source for rStats.js's `varimax` and is also relevant to the initial orthogonal rotation in `promax` and `factanal(rotation=\"varimax\")`."
+      }
+    },
+    "kalbfleisch_prentice1980_book": {
+      "note": {
+        "ja": "生存時間データの統計解析を体系化した初版の教科書。打ち切り、ハザード関数、Coxモデル、パラメトリック生存モデルに加え、競合リスクと累積発生率を扱う。rStats.jsの`cuminc`・`crr`における競合リスク・subdistributionの理論的背景となる。",
+        "en": "The first edition is a comprehensive textbook on statistical analysis of failure-time data. It covers censoring, hazard functions, Cox models, parametric survival models, competing risks, and cumulative incidence. It provides theoretical background for the competing-risk and subdistribution framework in rStats.js's `cuminc` and `crr`."
+      }
+    },
+    "kalbfleisch_prentice2002_book": {
+      "note": {
+        "ja": "生存時間データの統計解析を拡張した第2版の教科書。Cox比例ハザードモデル、start–stop形式と計数過程、時間依存共変量、パラメトリック加速故障時間（AFT）モデル、予測生存曲線を扱う。rStats.jsの`survSplit`・`survfitCoxph`・`survreg`の方法論的出典であり、`tobit`については正値応答のAFT分布分岐に限った背景資料である。",
+        "en": "The second edition extends the statistical treatment of survival data. It covers Cox proportional-hazards models, start–stop data and counting processes, time-dependent covariates, parametric accelerated-failure-time (AFT) models, and predicted survival curves. It is a methodological source for rStats.js's `survSplit`, `survfitCoxph`, and `survreg`; for `tobit`, it provides background only for the positive-response AFT distribution branches."
+      }
+    },
+    "katz_baptista_azen_pike1978": {
+      "note": {
+        "ja": "コホート研究の2群の発生割合からリスク比（RR）と信頼区間を求めるKatzの対数法を示した論文。log(RR)の標準誤差を各群のイベント数・総数から計算し、対数尺度で区間を構成して元尺度へ戻す。rStats.jsの`metabin(sm=\"RR\", method=\"Inverse\")`における研究内RRと標準誤差の直接の出典であり、研究間の統合推定量の出典ではない。",
+        "en": "This paper presents Katz's log method for estimating a risk ratio (RR) and confidence interval from event proportions in two cohort groups. It calculates the standard error of log(RR) from the event counts and totals in each group, constructs the interval on the log scale, and transforms it back. It is the direct source for the within-study RR and standard error in rStats.js's `metabin(sm=\"RR\", method=\"Inverse\")`, not for the between-study pooling estimator."
+      }
+    },
+    "kaufman1990_book": {
+      "note": {
+        "ja": "外れ値や非球状クラスタに頑健なクラスタ分析法を体系化した教科書。PAM（medoidによる分割）、CLARA、階層的凝集法、silhouette幅によるクラスタ妥当性評価などを扱う。rStats.jsの`pam`・`silhouette`および関連クラスタ関数の理論的・アルゴリズム上の出典である。",
+        "en": "This textbook develops clustering methods that are robust to outliers and non-spherical clusters. It covers PAM (partitioning around medoids), CLARA, hierarchical agglomerative methods, and cluster validation using silhouette widths. It is a theoretical and algorithmic source for rStats.js's `pam`, `silhouette`, and related clustering functions."
+      }
     }
   }
 }
