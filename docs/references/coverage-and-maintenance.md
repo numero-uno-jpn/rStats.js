@@ -277,7 +277,7 @@ The new `references-review.json` file contains one review entry for every canoni
 
 The new `references-locales.json` file contains annotation text only. It is keyed by existing reference IDs and supports `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. It must not duplicate bibliographic metadata or API/source-file lists. Only fact-checked annotations should be treated as approved; provisional drafts must remain marked `needs_review` in the ledger.
 
-The current ledger has 667 entries, 52 records with documented screening issues, and 203 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
+The current ledger has 667 entries, 53 records with documented screening issues, and 217 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
 
@@ -300,3 +300,5 @@ The `dickey_fuller1979` annotation distinguishes the original AR(1) Dickey–Ful
 The ledger records another duplicate pair: `egger_smith_schneider_minder1997` and `egger1997` identify the same 1997 BMJ Egger-test paper. Both IDs remain intact pending an explicit deduplication decision.
 
 The `fine_gray1999` and `fine1999` entries are duplicate records for the same Fine–Gray competing-risks article. Both IDs remain intact pending explicit deduplication. The `filliben1975` annotation is limited to the probability-plot correlation coefficient normality test and is not treated as the source for general plotting functions.
+
+The `fleiss2003` annotation has been corrected to match Wiley's table of contents, which does not include a survival-analysis chapter. The `fox2019_book` entry retains a year discrepancy for follow-up: SAGE lists a September 2018 release, while the author site and some library catalogues cite 2019.
