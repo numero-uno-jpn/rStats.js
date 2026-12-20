@@ -8408,13 +8408,28 @@
     },
     "friedman1984_report": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SLAC National Accelerator Laboratory / Stanford University",
+            "url": "https://www.slac.stanford.edu/pubs/slacpubs/3250/slac-pub-3477.pdf",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, author, report SLAC-PUB-3477 and STAN-LCS 005, October 1984; abstract describes variable-span local-linear smoothing and local cross-validation.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8430,14 +8445,36 @@
     },
     "friedman2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software",
+            "url": "https://www.jstatsoft.org/article/view/v033i01",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 33, issue 1, pages 1–22, published 2 February 2010 and DOI; abstract explicitly lists linear, two-class logistic and multinomial models.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "model families covered by the paper",
+            "existingValue": "States the 2010 article covers Poisson regression as well as Gaussian, logistic and multinomial models",
+            "proposedValue": "Limit the article-specific description to linear, two-class logistic and multinomial models; cite current glmnet documentation separately for Poisson family support",
+            "explanation": "The JSS abstract explicitly lists linear, two-class logistic and multinomial regression; it does not list Poisson regression. Package capability should not be attributed to the paper without full-text support."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -8452,13 +8489,28 @@
     },
     "friedrich_adhikari_beyene2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / BMC Medical Research Methodology",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18492289/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 8, article 32, 21 May 2008 and DOI; abstract describes ratio-of-means meta-analysis and simulation comparison with mean differences.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8474,13 +8526,28 @@
     },
     "fritsch_carlson1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM / SIAM Journal on Numerical Analysis",
+            "url": "https://epubs.siam.org/doi/10.1137/0717021",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 17, issue 2, pages 238–246, April 1980 and DOI; abstract derives necessary and sufficient monotonicity conditions for cubic interpolation.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8496,14 +8563,36 @@
     },
     "fuller1976_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://www.wiley.com/en-us/Introduction+to+Statistical+Time+Series%2C+2nd+Edition-p-9780471210842",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, 1976 first edition, publisher and ISBN; publisher also lists later second edition, which is distinct from the 1976 reference.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "chronological attribution",
+            "existingValue": "Cites Fuller (1976) as the source of ADF and Phillips–Perron critical values",
+            "proposedValue": "Limit this book to pre-ADF unit-root/time-series theory; cite Said and Dickey (1984) for ADF and Phillips and Perron (1988) for PP",
+            "explanation": "The 1976 book predates the augmented Dickey–Fuller extension (1984) and Phillips–Perron test (1988), so it cannot be the source of those procedures' critical values."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -8518,13 +8607,28 @@
     },
     "gail_lubin_rubinstein1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article/68/3/703/218786",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 68, issue 3, pages 703–707, December 1981 and DOI; abstract describes recursive conditional-likelihood computation for matched case-control and tied survival data.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8540,13 +8644,28 @@
     },
     "games_howell1976": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Journal of Educational Statistics",
+            "url": "https://journals.sagepub.com/doi/10.3102/10769986001002113",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 1, issue 2, pages 113–125, first published June 1976 and DOI; abstract compares pairwise procedures under unequal n and/or variances.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8562,13 +8681,28 @@
     },
     "gardner_harvey_phillips1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series C",
+            "url": "https://academic.oup.com/jrsssc/article/29/3/311/6953915",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 29, issue 3, pages 311–322, November 1980 and DOI; abstract describes exact ML estimation of ARMA models via Kalman filtering.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8584,13 +8718,28 @@
     },
     "gardner1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Journal of Forecasting",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/for.3980040103",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 4, issue 1, pages 1–28, 1985 and DOI; abstract identifies a critical review of exponential smoothing and Holt–Winters methods.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8606,13 +8755,28 @@
     },
     "garwood1936": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article/28/3-4/437/220104",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 28, issue 3–4, pages 437–442, December 1936 and DOI; paper provides fiducial limits for Poisson counts.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8628,13 +8792,28 @@
     },
     "gay1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM / ACM Transactions on Mathematical Software",
+            "url": "https://dl.acm.org/doi/10.1145/356914.356917",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, Algorithm 611, volume 9, issue 4, pages 503–524, December 1983 and DOI; article describes model trust-region methods for unconstrained minimization.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8650,13 +8829,28 @@
     },
     "genz_bretz2009_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Lecture Notes in Statistics",
+            "url": "https://link.springer.com/book/10.1007/978-3-642-01689-9",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, 2009, series volume 195, publisher, DOI, ISBN and 126-page extent.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8672,13 +8866,28 @@
     },
     "genz2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Statistics and Computing",
+            "url": "https://link.springer.com/article/10.1023/B:STCO.0000035301.44750.be",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 14, issue 3, pages 251–260, 2004 and DOI; article presents numerical methods for rectangular bivariate/trivariate normal and t probabilities.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8694,13 +8903,28 @@
     },
     "goldberg1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM / ACM Computing Surveys",
+            "url": "https://dl.acm.org/doi/10.1145/103162.103163",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 23, issue 1, pages 5–48, March 1991 and DOI; tutorial covers floating-point representation, rounding error and IEEE standard.",
+            "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
