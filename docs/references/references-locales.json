@@ -1408,6 +1408,66 @@
         "ja": "変数分離可能な非線形最小二乗問題を扱い、線形パラメータをMoore–Penrose一般化逆行列によって消去してから非線形パラメータを最適化する方法を示した論文。一定ランクの条件下で、一般化逆行列と関連する直交射影の微分公式も導いている。変数射影法（variable projection）の基礎文献の一つである。",
         "en": "This paper studies separable nonlinear least-squares problems and shows how to eliminate linear parameters using the Moore–Penrose generalized inverse before optimizing the nonlinear parameters. Under a constant-rank condition, it also derives differentiation formulas for the generalized inverse and the associated orthogonal projectors. It is a foundational reference for variable projection."
       }
+    },
+    "velleman_hoaglin1981_book": {
+      "note": {
+        "ja": "Tukeyが発展させた探索的データ解析の9つの手法について、背景となる導出、具体例、FortranおよびBASICによるプログラムを示す書籍。抵抗性直線を含む探索的解析手法の理解と、rStats.jsのTukey型抵抗性直線の実装を検討する際の資料となる。",
+        "en": "This book introduces nine methods of exploratory data analysis developed by Tukey, explaining their derivations, illustrating their use, and providing Fortran and BASIC programs. It is a methodological and implementation reference for exploratory methods, including resistant lines, relevant to rStats.js's Tukey-style resistant-line implementation."
+      }
+    },
+    "venables_ripley2002_book": {
+      "note": {
+        "ja": "S環境を用いた統計解析の方法と実装を解説する第4版。回帰、一般化線形モデル、平滑化、多変量解析、生存時間解析、時系列解析などを扱い、MASSやnnetに関連する関数の使用法・実装系譜を確認する資料となる。個々の統計手法の原著や、すべての実装選択の理論的根拠を代替するものではない。",
+        "en": "The fourth edition is a practical and computational guide to statistical analysis in the S environment. It covers regression, generalized linear models, smoothing, multivariate analysis, survival analysis, and time-series analysis, and provides context for the use and software lineage of functions associated with MASS and nnet. It is not an original source for every method or the theoretical justification for every implementation choice."
+      }
+    },
+    "venzon_moolgavkar1988": {
+      "note": {
+        "ja": "他のパラメータを再最適化しながら、一般化尤度比に基づく信頼区間の端点を求める方法を示した論文。端点を定める連立方程式をmodified Newton–Raphson反復で解く効率的なアルゴリズムを提示しており、プロファイル尤度区間の数値的な端点探索を支える方法論資料である。",
+        "en": "This paper develops a method for finding confidence-interval endpoints based on the generalized likelihood-ratio statistic while repeatedly maximizing over the other parameters. It presents an efficient modified Newton–Raphson algorithm for solving the system of equations that defines the endpoints, providing methodological support for numerical endpoint searches in profile-likelihood intervals."
+      }
+    },
+    "veroniki_jackson_viechtbauer2016_tau_review": {
+      "note": {
+        "ja": "メタ解析における研究間分散τ²の推定と、その不確実性を評価する方法を体系的にレビューした論文。16種類の分散推定量と7種類の信頼区間法を整理し、シミュレーションおよび実証研究による比較結果をまとめている。個別の推定量の原著ではなく、方法の選択と性能を比較するための総説である。",
+        "en": "This review surveys methods for estimating the between-study variance (τ²) in meta-analysis and quantifying its uncertainty. It identifies 16 variance estimators and seven confidence-interval methods and summarizes simulation and empirical comparisons. It is a comparative review for understanding method choice and performance, not the original source for each estimator."
+      }
+    },
+    "viechtbauer2005_tau_estimators": {
+      "note": {
+        "ja": "ランダム効果メタ解析における研究間分散推定量を、解析的検討とモンテカルロ・シミュレーションによってバイアスと効率の観点から比較した論文。最尤法や制限付き最尤法を含む推定量の性質を比較する資料であり、これらの推定法自体の原著と混同しない。",
+        "en": "This paper compares estimators of between-study variance in random-effects meta-analysis analytically and by Monte Carlo simulation, assessing their bias and efficiency. It provides comparative evidence on estimators including maximum likelihood and restricted maximum likelihood; it should not be mistaken for the original source of those estimation methods."
+      }
+    },
+    "viechtbauer2007_tau_ci": {
+      "note": {
+        "ja": "メタ解析の研究間分散τ²に対するQ-profile信頼区間を提案し、モデル仮定の下で小標本における被覆率を検討した論文。Q-profile法の方法論的出典であり、プロファイル尤度法や一般化Q統計量に基づく区間推定とは区別する。",
+        "en": "This paper proposes Q-profile confidence intervals for the between-study variance (τ²) in meta-analysis and examines their coverage in small samples under the model assumptions. It is the methodological source for the Q-profile procedure and should be distinguished from profile-likelihood and generalized-Q confidence intervals."
+      }
+    },
+    "viechtbauer2010": {
+      "note": {
+        "ja": "Rのmetaforパッケージによるメタ解析を解説したソフトウェア論文。固定・ランダム効果モデル、メタ回帰、2×2表のメタ解析、図示、適合度評価、影響診断、出版バイアスの検討などを紹介する。関数の使用法やパッケージの系譜を示す資料であり、個別の統計手法の原著とは区別する。vcalcなど後年に追加された関数の仕様は、対応する公式マニュアルで確認する。",
+        "en": "This software paper describes meta-analysis with the R package metafor, including fixed- and random-effects models, meta-regression, meta-analysis of 2×2 tables, plotting, model-fit assessment, influence diagnostics, and publication-bias tests. It documents the package and its capabilities rather than serving as the original source for each statistical method. Specifications for functions added later, such as vcalc, should be checked against their current official manuals."
+      }
+    },
+    "viechtbauer2021_median_unbiased_tau": {
+      "note": {
+        "ja": "2021年のEuropean Congress of Methodologyで行われた会議発表。研究間分散τ²について、Paule–Mandel推定量の中央値不偏版PMMと、一般化Q統計量に基づく中央値不偏推定量DLM（rStats.jsのmethod=\"GENQM\"）を説明する。査読付き雑誌論文ではなく、発表スライドおよび会議抄録として扱う。",
+        "en": "A conference presentation at the 2021 European Congress of Methodology. It describes the median-unbiased Paule–Mandel estimator (PMM) for the between-study variance τ² and the median-unbiased generalized-Q estimator DLM (named method=\"GENQM\" in rStats.js). This is a presentation and conference abstract, not a peer-reviewed journal article."
+      }
+    },
+    "wald_wolfowitz1940": {
+      "note": {
+        "ja": "Wald–Wolfowitzの1940年論文は、2標本を併合して値の順に並べたときの標本ラベルの連続区間（runs）の数に基づき、2つの母集団分布の同一性を検討する検定を扱う。rStats.jsのrunsTestは、二値系列の順序におけるruns数からランダム性を検討する1標本型の用途であり、1940年論文の設計そのものとは異なるが、条件付きruns数分布を共有する。両者の適用設定を区別して引用する。",
+        "en": "Wald and Wolfowitz's 1940 paper concerns a two-sample test based on the number of runs of sample labels after pooling and sorting the observations. rStats.js's runsTest instead assesses randomness in the order of a single binary sequence. The two settings are distinct, although they share the conditional distribution of the run count; citations should make this difference in application explicit."
+      }
+    },
+    "walker1977": {
+      "note": {
+        "ja": "任意の離散分布から乱数を効率よく生成するalias法を提示した論文。確率に応じた表を事前構築した後は、各標本を定数時間で生成できる。rStats.jsでは、復元抽出の候補が多く、重みの大きい候補が十分にある場合に用いるalias法の方法論的出典である。",
+        "en": "This paper presents the alias method for efficiently generating random variates from an arbitrary discrete distribution. After preprocessing a probability table, each draw can be generated in constant time. It is the methodological source for the alias method used by rStats.js for weighted sampling with replacement when the candidate set is sufficiently large and contains enough substantial weights."
+      }
     }
   }
 }
