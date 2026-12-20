@@ -26690,18 +26690,33 @@
     },
     "velleman_hoaglin1981_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher",
+          "ISBN",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cornell University Library eCommons (archival record)",
+            "url": "https://hdl.handle.net/1813/78",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, both authors, 1981 issue date, Duxbury Press, ISBN 0-87150-409-X, book type, and scope (nine Tukey EDA methods, derivations, examples, Fortran/BASIC programs).",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26712,18 +26727,36 @@
     },
     "venables_ripley2002_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher",
+          "edition",
+          "series",
+          "DOI",
+          "ISBN",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer (official publisher book record)",
+            "url": "https://link.springer.com/book/10.1007/978-0-387-21706-2",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, 2002 copyright/publication, fourth edition, publisher, series, DOI, hardcover ISBN and book scope/contents.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26734,18 +26767,35 @@
     },
     "venzon_moolgavkar1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Royal Statistical Society (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/37/1/87/6985461",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, both authors, journal, volume 37, issue 1, March 1988, pages 87–94, DOI, and modified Newton–Raphson endpoint algorithm.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26756,18 +26806,43 @@
     },
     "veroniki_jackson_viechtbauer2016_tau_review": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "publication year (online and print)",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1164",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, full author list and order, journal, volume 7, issue 1, pages 55–79, DOI, first online publication 2 September 2015; PubMed confirms print publication March 2016.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26332144/",
+            "checkedOn": "2026-12-21",
+            "supports": "Print publication date March 2016, complete author list, journal volume/issue/pages, DOI and PMID.",
+            "notes": "Separates the 2015 online-first date from the 2016 issue publication."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26778,18 +26853,35 @@
     },
     "viechtbauer2005_tau_estimators": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Journal of Educational and Behavioral Statistics (official publisher)",
+            "url": "https://journals.sagepub.com/doi/10.3102/10769986030003261",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 30, issue 3, Fall 2005 publication, DOI and abstract describing five heterogeneity estimators compared analytically and by Monte Carlo simulation.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26800,18 +26892,43 @@
     },
     "viechtbauer2007_tau_ci": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year (online and print)",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher); PubMed/MEDLINE",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2514",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 26, issue 1, pages 37–52, first online publication 6 February 2006, print publication 15 January 2007, DOI and PMID 16463355; abstract confirms Q-profile confidence interval method.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16463355/",
+            "checkedOn": "2026-12-21",
+            "supports": "Print publication date 15 January 2007, volume/issue/pages, DOI, PMID and abstract.",
+            "notes": "Wiley identifies the earlier online-first date as 6 February 2006."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26822,18 +26939,35 @@
     },
     "viechtbauer2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal article)",
+            "url": "https://www.jstatsoft.org/article/view/v036i03",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 36, issue 3, pages 1–48, publication date 5 August 2010, DOI and package capabilities described in the abstract.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26844,18 +26978,39 @@
     },
     "viechtbauer2021_median_unbiased_tau": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "presentation date",
+          "conference/venue",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Author's original presentation slides; Universitat de València 9th EAM Book of Abstracts",
+            "url": "https://www.wvbauer.com/lib/exe/fetch.php/talks:2021_viechtbauer_eam_median_tau2.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Presentation title, author, congress, presentation date 21 July 2021, PMM and DLM median-unbiased estimators, and distinction from peer-reviewed journal publication; proceedings abstract appears in the official congress book of abstracts (2022), p. 172.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          },
+          {
+            "source": "Universitat de València (official congress Book of Abstracts)",
+            "url": "https://roderic.uv.es/rest/api/core/bitstreams/636a52e7-605e-4e47-a81f-021570216d05/content",
+            "checkedOn": "2026-12-21",
+            "supports": "Congress proceedings metadata (EAM 2020–2021 Book of Abstracts, 2022) and the abstract of Viechtbauer's talk on median-unbiased heterogeneity estimators.",
+            "notes": "The 2021 date belongs to the presentation; the proceedings volume itself is dated 2022."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26866,18 +27021,42 @@
     },
     "wald_wolfowitz1940": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid DOI record",
+            "url": "https://doi.org/10.1214/aoms/1177731909",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, both authors, Annals of Mathematical Statistics, volume 11, issue 2, pages 147–162, 1940, DOI and two-sample runs-test formulation.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / API scope",
+            "existingValue": "The existing note identifies the 1940 paper without distinguishing its two-sample pooled-order test from the one-sample binary-sequence randomness test implemented by runsTest.",
+            "proposedValue": "Clarify that the 1940 paper treats a two-sample test based on pooled, ordered sample labels, whereas runsTest evaluates runs in a single binary sequence; explain that the conditional run-count distribution is shared but the application differs.",
+            "explanation": "The cited article's title and original formulation concern whether two samples come from the same population. The implementation instead counts transitions in the given sequence. The revised locale annotation preserves the citation while stating this scope distinction."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -26888,18 +27067,42 @@
     },
     "walker1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM (official publisher DOI record); GNU Scientific Library Reference Manual",
+            "url": "https://doi.org/10.1145/355744.355749",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, ACM Transactions on Mathematical Software, volume 3, issue 3, September 1977, pages 253–256, DOI; paper describes arbitrary discrete distributions and constant-time draws after preprocessing.",
+            "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+          },
+          {
+            "source": "GNU Scientific Library Reference Manual",
+            "url": "https://www.math.utah.edu/software/gsl/gsl-ref_293.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Walker alias method uses two lookup tables and provides O(1) random variate generation after preprocessing.",
+            "notes": "Secondary technical documentation corroborates the algorithmic interpretation; bibliographic metadata is taken from the ACM DOI record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
