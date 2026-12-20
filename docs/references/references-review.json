@@ -17593,10 +17593,32 @@
     },
     "maechler2012_log1mexp": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "document type",
+          "publisher/package",
+          "official PDF URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN (official Rmpfr package vignette)",
+            "url": "https://cran.r-project.org/web/packages/Rmpfr/vignettes/log1mexp-note.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author Martin Mächler, 2012, Rmpfr/CRAN context, and full technical note.",
+            "notes": "The linked PDF is the version-specific note used by the Rmpfr package and is dated 2012."
+          },
+          {
+            "source": "CRAN (official Rmpfr package page)",
+            "url": "https://cran.r-project.org/package=Rmpfr",
+            "checkedOn": "2026-12-21",
+            "supports": "Package author, package identity, and vignette listing.",
+            "notes": "The package page links to the note as part of the Rmpfr documentation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17615,10 +17637,34 @@
     },
     "magis2010_difR": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official journal publisher)",
+            "url": "https://link.springer.com/article/10.3758/BRM.42.3.847",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 42, issue 3, pages 847–862, DOI, publication date, and abstract.",
+            "notes": "The abstract confirms the general framework and difR R package for dichotomous differential item functioning."
+          },
+          {
+            "source": "University of Liège institutional repository",
+            "url": "https://orbi.uliege.be/handle/2268/25346",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, journal, year, volume, pages, publisher, and publication date.",
+            "notes": "The institutional record independently confirms the complete citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17637,10 +17683,48 @@
     },
     "mahalanobis1936": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "publisher"
+        ],
+        "issues": [
+          {
+            "field": "issue",
+            "existingValue": null,
+            "proposedValue": "1",
+            "explanation": "The original article is in volume 2, issue 1, pages 49–55; the protected index omits the issue number."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Indian Statistical Institute (official institutional repository; original article)",
+            "url": "https://dspace.isical.ac.in/items/dabb573e-3ce2-4bef-add0-04efa29d0317/full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author P. C. Mahalanobis, publication date April 1936, National Institute of Science of India publisher, and original PDF.",
+            "notes": "The repository provides the original article and identifies the issuing institution and date."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1570854174938309126",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1936, Proceedings of the National Institute of Sciences of India, volume 2, issue 1, pages 49–55.",
+            "notes": "The NDL/CiNii record confirms issue 1 and the page range."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1570854176374874752",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, volume 2, issue 1, pages 49–55, and 1936 publication.",
+            "notes": "An independent record confirms the issue number."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17659,10 +17743,35 @@
     },
     "makuch_simon1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/688245/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 62, issue 7, pages 1037–1040, publication date, and PMID.",
+            "notes": "The PubMed record matches the protected citation."
+          },
+          {
+            "source": "POPline / original full text",
+            "url": "https://popline.org/node/528.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title, authors, journal, issue, and article text.",
+            "notes": "The archived full text is the primary source for the sample-size formulas for conservative-therapy comparisons."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17727,10 +17836,42 @@
     },
     "mantel_haenszel1959": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jnci/article-abstract/22/4/719/887772",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 22, issue 4, pages 719–748, DOI, and abstract.",
+            "notes": "The publisher page confirms the original retrospective-disease-study paper and the full issue citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/13655060/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1571417126010913152",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, 1959, journal, volume 22, pages 719–748.",
+            "notes": "The national library record independently confirms the page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17749,10 +17890,34 @@
     },
     "mantel1963": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "EPA HERO bibliographic database",
+            "url": "https://hero.epa.gov/reference/737508/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume 58, issue 303, pages 690–700, abstract, and JSTOR DOI.",
+            "notes": "The record gives the full issue and page range and a detailed abstract."
+          },
+          {
+            "source": "JSTOR original article scan",
+            "url": "https://biecek.pl/statystykaMedyczna/2282717.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title page, author, journal, volume, issue, pages, and article text.",
+            "notes": "The scanned first page identifies the published article and original citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17771,10 +17936,42 @@
     },
     "mantel1966": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/5910392/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 50, issue 3, pages 163–170, publication date, and PMID.",
+            "notes": "The PubMed record confirms the exact 1966 Cancer Chemotherapy Reports citation."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1570009751119855232",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1966, journal, volume, issue, and pages 163–170.",
+            "notes": "The national library record independently confirms the issue and page range."
+          },
+          {
+            "source": "Original article full-text scan",
+            "url": "https://jhanley.biostat.mcgill.ca/bios601/SurvivalAnalysis/Mantel1966CancerChemotherapyReportsLogrankTest.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title, author, and article text.",
+            "notes": "The scan is the original article and confirms the two rank-order statistics discussed."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17793,10 +17990,33 @@
     },
     "mardia_kent_bibby1979_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "series",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier / Academic Press (official book publisher)",
+            "url": "https://shop.elsevier.com/books/multivariate-analysis/mardia/978-0-08-057047-1",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first edition, publication date 14 December 1979, Academic Press imprint, paperback ISBN 9780124712522, and description.",
+            "notes": "The publisher confirms the protected ISBN and original 1979 edition."
+          },
+          {
+            "source": "Bibliotheca Alexandrina library catalogue",
+            "url": "https://balis.bibalex.org/EN/OPAC/RecordDetails/RecordDetails?bibid=834459",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, London Academic Press, 1979, ISBN 0-12-471252-5, and xv + 521 pages.",
+            "notes": "The library catalogue independently confirms the original print ISBN and extent."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17815,10 +18035,34 @@
     },
     "marsaglia_tsang_wang2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v008i18",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 8, issue 18, pages 1–4, DOI, publication date 10 November 2003, and abstract.",
+            "notes": "The publisher page matches the protected citation and describes the computation of the Kolmogorov distribution."
+          },
+          {
+            "source": "RePEc / JSS citation record",
+            "url": "https://ideas.repec.org/a/jss/jstsof/v008i18.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Full author order, journal, volume, issue, pages, year, DOI, and publisher PDF link.",
+            "notes": "The citation independently confirms the JSS record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17837,10 +18081,34 @@
     },
     "matsumoto_nishimura1998": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM (official journal publisher)",
+            "url": "https://dl.acm.org/doi/10.1145/272991.272995",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 8, issue 1, pages 3–30, DOI, and abstract.",
+            "notes": "The publisher record confirms the original Mersenne Twister article and its 1998 publication."
+          },
+          {
+            "source": "University of Bologna publication record",
+            "url": "https://apice.unibo.it/bin/view/Publication/MersennetwisterTomacs8",
+            "checkedOn": "2026-12-21",
+            "supports": "Full citation, publication date January 1998, volume, issue, pages, DOI, and abstract.",
+            "notes": "The institutional record independently confirms the citation and DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
