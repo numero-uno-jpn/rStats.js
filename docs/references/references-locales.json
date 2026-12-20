@@ -1828,6 +1828,66 @@
         "ja": "距離行列から点をユークリッド空間に配置し、主軸に関する座標を固有値・固有ベクトルから再構成する方法を導いた論文。距離行列が実ユークリッド空間で表現可能となる条件も示す。Gowerの古典的主座標分析（classical MDS）とrStats.jsの`cmdscale`の方法論的出典である。",
         "en": "This paper derives a method for representing a distance matrix as points in Euclidean space and reconstructing their coordinates on principal axes using eigenvalues and eigenvectors. It also gives necessary and sufficient conditions for such a real Euclidean representation. It is a methodological source for Gower's classical principal coordinates analysis (classical MDS) and rStats.js's `cmdscale`."
       }
+    },
+    "gower1971": {
+      "note": {
+        "ja": "数値・名義・順序・二値など異なる尺度の変数を組み合わせて比較する一般化類似度係数を提案した論文。変数ごとに適切な類似度を計算し、観測値の欠測や重みを考慮して統合するGower距離の方法論的出典であり、rStats.jsの`dist(method=\"gower\")`に対応する。",
+        "en": "This paper proposes a general coefficient of similarity for comparing observations described by variables on different scales, including quantitative, nominal, ordinal, and binary variables. It provides the methodological source for Gower similarity/distance, which combines variable-specific similarities while accounting for missing values and weights, and is directly relevant to rStats.js's `dist(method=\"gower\")`."
+      }
+    },
+    "graham_pinto_egel2012": {
+      "note": {
+        "ja": "欠測を含むモーメント条件モデルに対して、逆確率重み付け（IPW）の新しい推定量としてinverse probability tilting（IPT）を提案した論文。既存のIPWやaugmented IPWと、効率性・頑健性・高次バイアスの観点から比較している。rStats.jsの`weightit(method=\"ipt\")`の方法論的出典である。",
+        "en": "This paper proposes inverse probability tilting (IPT) as a new inverse-probability-weighting estimator for moment-condition models with missing data. It compares IPT with existing IPW and augmented-IPW estimators in terms of efficiency, robustness, and higher-order bias. It is the methodological source for rStats.js's `weightit(method=\"ipt\")`."
+      }
+    },
+    "grambsch_therneau1994": {
+      "note": {
+        "ja": "Cox比例ハザードモデルの重み付きSchoenfeld残差を用いて、比例ハザード仮定を検定・診断する方法を提示した原著論文。時間変化係数を残差プロットの平滑化で可視化し、多くの比例ハザード検定を時間重み付きスコア検定として統一的に説明する。rStats.jsの`coxZph`の理論的出典である。",
+        "en": "This paper develops tests and diagnostics for the proportional-hazards assumption in Cox models using weighted Schoenfeld residuals. It visualizes time-varying coefficients by smoothing residual plots and relates many proportional-hazards tests to time-weighted score tests. It is the methodological source for rStats.js's `coxZph`."
+      }
+    },
+    "gray1988": {
+      "note": {
+        "ja": "競合リスク下で、複数群の特定イベントに関する累積発生関数（CIF）を比較するGray検定を提案した原著論文。原因別ハザードを比較する通常のlog-rank検定とは異なり、他のイベントを競合事象として扱ったCIFの群間差を検定する。rStats.jsの`cuminc`におけるGray検定の方法論的出典である。",
+        "en": "This paper introduces Gray's test for comparing the cumulative incidence function (CIF) of a particular event across groups in the presence of competing risks. Unlike the ordinary log-rank test, which compares cause-specific hazards, Gray's test compares CIFs while treating other event types as competing events. It is the methodological source for the Gray test used by rStats.js's `cuminc`."
+      }
+    },
+    "green_silverman1994_book": {
+      "note": {
+        "ja": "粗さペナルティを用いる非パラメトリック回帰と一般化線形モデルを体系的に解説する教科書。平滑化スプラインを変分問題として導き、三次スプラインと曲率ペナルティ、平滑化パラメータの選択、計算手法を扱う。rStats.jsの`smoothSpline`やスプライン基底関数の理論的出典である。",
+        "en": "This textbook develops nonparametric regression and generalized linear models using roughness penalties. It derives smoothing splines as solutions to variational problems and covers cubic splines, curvature penalties, smoothing-parameter selection, and computational methods. It provides theoretical background for rStats.js's `smoothSpline` and spline-basis functions."
+      }
+    },
+    "greenacre1984_book": {
+      "note": {
+        "ja": "対応分析の幾何学的基礎、慣性分解、行・列プロファイルと座標解釈を体系化した教科書。単純対応分析に加えて多重対応分析、評価データ、分類・回帰への応用も扱う。rStats.jsの`ca`および`mjca`の理論的背景となる。",
+        "en": "This textbook develops the geometric foundations of correspondence analysis, including inertia decomposition, row and column profiles, and the interpretation of coordinates. It covers simple and multiple correspondence analysis, rating data, and applications to classification and regression. It provides theoretical background for rStats.js's `ca` and `mjca`."
+      }
+    },
+    "greenhouse1959": {
+      "note": {
+        "ja": "反復測定・プロファイルデータの分散分析で、球面性の仮定が満たされない場合に自由度を補正するGreenhouse–Geisserのεを導入した論文。εを用いてF検定の分子・分母自由度を縮小し、球面性違反による第一種過誤率の過大化を抑える。rStats.jsの`aovEz`におけるGreenhouse–Geisser補正の方法論的出典である。",
+        "en": "This paper introduces the Greenhouse–Geisser epsilon correction for analysis of variance with repeated-measures or profile data when sphericity does not hold. The epsilon factor reduces the numerator and denominator degrees of freedom of the F test to limit inflated type I error under violations of sphericity. It is the methodological source for the Greenhouse–Geisser correction in rStats.js's `aovEz`."
+      }
+    },
+    "greenland_robins1985": {
+      "note": {
+        "ja": "疎な層別追跡データにおける共通効果の推定を扱い、Mantel–Haenszelリスク比・リスク差・率比推定量の整合性と分散を検討した論文。特に二項・Poissonの疎データ条件で、単純な最尤法や重み付き最小二乗法が偏る一方、Mantel–Haenszel型推定量が整合的となる条件を示す。オッズ比の原著ではなく、リスク比・リスク差・率比の方法論的出典として参照する。",
+        "en": "This paper studies estimation of common effects from sparse stratified follow-up data, establishing consistency and variance results for Mantel–Haenszel risk-ratio, risk-difference, and rate-ratio estimators. It shows conditions under which Mantel–Haenszel estimators remain consistent in sparse binomial and Poisson settings while ordinary maximum-likelihood or weighted least-squares estimators can be biased. It is a source for risk ratios, risk differences, and rate ratios, not the original source for the odds ratio estimator."
+      }
+    },
+    "greenwood1926_report": {
+      "note": {
+        "ja": "がん患者の自然経過に関する公的報告で、生命表による生存率推定とその標本誤差を扱い、Greenwood分散公式の初期の出典となった。Kaplan–Meier生存関数の分散推定に用いるGreenwood公式の歴史的・方法論的根拠として、rStats.jsの`survfit`に対応する。",
+        "en": "This public-health report on the natural duration of cancer discusses life-table estimation of survival and its sampling error and is an early source for Greenwood's variance formula. It provides historical and methodological support for the Greenwood variance estimator used with the Kaplan–Meier survival function in rStats.js's `survfit`."
+      }
+    },
+    "griffin1995": {
+      "note": {
+        "ja": "同じ種類の2者からなる交換可能なダイアド（例：同じ属性の成人2人）について、個人がダイアド内にネストされることによる依存を考慮した相関分析法を提案した論文。2変数間の相関検定と、全体相関を個人レベル・ダイアドレベルの関係に分解する方法を示す。Griffin–Gonzalez（1995）の交換可能ケースは、Gonzalez–Griffin（1999）の区別可能ケースと対になる。",
+        "en": "This paper develops correlational methods for exchangeable dyads whose two members belong to the same class (for example, two adults of the same category), accounting for the dependence created by individuals nested within dyads. It provides tests of correlations between two variables and a method for decomposing an overall correlation into individual-level and dyad-level relationships. The exchangeable case in Griffin and Gonzalez (1995) complements the distinguishable case in Gonzalez and Griffin (1999)."
+      }
     }
   }
 }
