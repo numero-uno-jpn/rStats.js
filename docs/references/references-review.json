@@ -22443,10 +22443,34 @@
     },
     "rosseel2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v048i02",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Yves Rosseel, journal, volume 48, issue 2, pages 1–36, DOI, publication date 16 June 2012, and abstract.",
+            "notes": "The publisher's citation export and article page confirm the title and complete citation."
+          },
+          {
+            "source": "Ghent University research portal",
+            "url": "https://biblio.ugent.be/publication/3099674",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume, issue, pages, and 2012 publication year.",
+            "notes": "The institutional record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22465,10 +22489,47 @@
     },
     "rothman_greenland_lash2008_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "editor list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book extent"
+        ],
+        "issues": [
+          {
+            "field": "creator role",
+            "existingValue": "Rothman KJ; Greenland S; Lash TL in authors field",
+            "proposedValue": "Editors, not authors",
+            "explanation": "The original third-edition book title page and publisher/library records identify Kenneth J. Rothman, Sander Greenland, and Timothy L. Lash as editors. The protected record stores them in the authors field."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Google Books (publisher-derived book record)",
+            "url": "https://books.google.com/books/about/Modern_Epidemiology.html?id=Z3vjT9ALxHUC",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, editors and order, third edition, Lippincott Williams & Wilkins, 2008, ISBN 9780781755641, and 758 pages.",
+            "notes": "The record explicitly labels Rothman, Greenland, and Lash as editors."
+          },
+          {
+            "source": "Shiga University of Medical Science Library catalogue",
+            "url": "https://amethyst.shiga-med.ac.jp/webopac/catdbl.do?hidden_return_link=true&locale=ja&pkey=BB00080633",
+            "checkedOn": "2026-12-21",
+            "supports": "Third edition, 2008, publisher, ISBN, physical extent, and contributor roles.",
+            "notes": "The catalogue lists Rothman as main author and Greenland/Lash as contributors, reflecting the editor role."
+          },
+          {
+            "source": "Original title-page record",
+            "url": "https://books.google.com/books?id=Z3vjT9ALxHUC&pg=PA1",
+            "checkedOn": "2026-12-21",
+            "supports": "The title page's editor statement and original edition information.",
+            "notes": "The title page identifies the three named epidemiologists as editors."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22487,10 +22548,34 @@
     },
     "rousseeuw_croux1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1993.10476408",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 88, issue 424, pages 1273–1283, DOI, and abstract.",
+            "notes": "The publisher page confirms the article introducing Qn and Sn robust scale estimators."
+          },
+          {
+            "source": "Ghent University research portal",
+            "url": "https://biblio.ugent.be/publication/853916",
+            "checkedOn": "2026-12-21",
+            "supports": "Full citation, authors, journal, volume, issue, pages, and DOI.",
+            "notes": "The institutional record independently confirms the article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22509,10 +22594,34 @@
     },
     "rousseeuw1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier / Journal of Computational and Applied Mathematics (official publisher record)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0377042787901257",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 20, pages 53–65, DOI, publication year, and abstract.",
+            "notes": "The abstract describes the silhouette width as a graphical measure of cluster cohesion and separation."
+          },
+          {
+            "source": "KU Leuven institutional repository (original article PDF)",
+            "url": "https://lirias.kuleuven.be/356347",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Peter J. Rousseeuw, journal, volume, pages 53–65, DOI, and abstract.",
+            "notes": "The original article PDF confirms the printed citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22531,10 +22640,27 @@
     },
     "roy1953": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-24/issue-2/On-a-Heuristic-Method-of-Test-Construction-and-Its-Use-in/10.1214/aoms/1177729029.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author S. N. Roy, journal, volume 24, issue 2, pages 220–238, DOI, and abstract.",
+            "notes": "The publisher record confirms the multivariate test-construction paper and its largest-root criterion."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22553,10 +22679,35 @@
     },
     "royston1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.4780120209",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author Patrick Royston, journal, volume 12, issue 2, pages 181–184, DOI, first publication date 30 January 1993, and abstract.",
+            "notes": "The publisher abstract describes a pocket-calculator approximation to the Shapiro–Francia W′ statistic and its p-value."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8446812/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22575,10 +22726,34 @@
     },
     "royston1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher; issue table of contents)",
+            "url": "https://academic.oup.com/jrsssc/issue/44/4",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title 'Remark AS R94: A Remark on Algorithm AS 181: The W-Test for Normality', author, journal, volume 44, issue 4, pages 547–551, and JSTOR DOI 10.2307/2986146.",
+            "notes": "The issue table of contents identifies this as Remark AS R94 and confirms the article's full citation."
+          },
+          {
+            "source": "JSTOR (official archive)",
+            "url": "https://www.jstor.org/stable/2986146",
+            "checkedOn": "2026-12-21",
+            "supports": "Article title, author, volume, issue, pages, and persistent DOI.",
+            "notes": "The protected DOI resolves to the same 1995 article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22597,10 +22772,27 @@
     },
     "ruben1962": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-33/issue-2/Probability-Content-of-Regions-Under-Spherical-Normal-Distributions-IV/10.1214/aoms/1177704580.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title and subtitle, author, journal, volume 33, issue 2, pages 542–570, DOI, and abstract.",
+            "notes": "The publisher record confirms the original quadratic-form distribution paper."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22619,10 +22811,35 @@
     },
     "rucker2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1058",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Gerta Rücker, journal, volume 3, issue 4, pages 312–324, DOI, first publication date 25 September 2012, and abstract.",
+            "notes": "The publisher page confirms the electrical-network and graph-theoretic formulation of network meta-analysis."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26053424/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author with umlaut, publication date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22641,10 +22858,35 @@
     },
     "ruecker_petropoulou_schwarzer2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/bimj.201800167",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 62, issue 3, pages 808–821, DOI, and abstract.",
+            "notes": "The publisher confirms the 2020 issue citation and the component network meta-analysis model."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31021449/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
