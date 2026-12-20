@@ -27113,18 +27113,56 @@
     },
     "wand_jones1995_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher",
+          "series title",
+          "series volume",
+          "ISBN",
+          "publication type"
+        ],
+        "issues": [
+          {
+            "field": "issue",
+            "existingValue": "60",
+            "proposedValue": "Series volume 60 (not an issue number)",
+            "explanation": "The publisher and author records identify 60 as the volume number in the Monographs on Statistics and Applied Probability series. The protected bibliography stores it under `issue`, which misclassifies a book-series volume as an issue number."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Chapman & Hall (official publisher)",
+            "url": "https://www.routledge.com/Kernel-Smoothing/Wand-Jones-Cox-Reid-Isham-Tibshirani-Louis-Tong-Keiding/p/book/9780412552700",
+            "supports": "Title, both authors, 1995 copyright, publisher, ISBN and book scope.",
+            "notes": "The publisher identifies the first edition and describes density estimation, nonparametric regression, and bandwidth selection.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "M. P. Wand (author's book page)",
+            "url": "https://matt-p-wand.net/webWJbook/",
+            "supports": "Title, authors, January 1995, ix+212 pages, ISBN 0-412-55270-1 and series/book scope.",
+            "notes": "Confirms this is a book, not a journal issue.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Open British National Bibliography",
+            "url": "https://obnb.uk/p11961774-kernel-smoothing",
+            "supports": "Chapman & Hall, 1995, ISBN and Monographs on Statistics and Applied Probability series context.",
+            "notes": "Catalog record identifies the book and publisher.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27135,18 +27173,35 @@
     },
     "wand1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / The American Statistician (official publisher)",
+            "url": "https://doi.org/10.1080/00031305.1997.10473591",
+            "supports": "Title, author, journal, volume 51, issue 1, pages 59–64, 1997 issue publication and DOI; abstract describes the L²-optimal bin-width rules.",
+            "notes": "The page also records a later online publication date for digitization; the issue year remains 1997.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27157,18 +27212,49 @@
     },
     "wang_smith_hyndman2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Monash University (official institutional research record)",
+            "url": "https://research.monash.edu/en/publications/characteristic-based-clustering-for-time-series-data/",
+            "supports": "Title, all three authors and order, peer-reviewed article status, journal, volume 13, issue 3, pages 335–364, 2006 publication and DOI.",
+            "notes": "Institutional record provides complete publication metadata and a description of the feature-based clustering contribution.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Rob J. Hyndman (author's publication page)",
+            "url": "https://robjhyndman.com/publications/ts-clustering/",
+            "supports": "Title, authors, publication date, DOI and paper's global-feature clustering scope.",
+            "notes": "Author-maintained publication page and abstract.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / API-reference relevance",
+            "existingValue": "The existing annotation attributes a spectral-threshold choice in `findfrequency` to this paper.",
+            "proposedValue": "Describe the paper's feature-based time-series clustering and its trend/seasonal-strength measures; scope the reference to the seasonal-strength concept used by `tsoutliers`, not to `findfrequency`'s AR-spectrum peak rule.",
+            "explanation": "The paper defines global time-series features including trend and seasonality strength. The implementation's `findfrequency` routine uses the maximum of an autoregressive spectrum and does not implement this paper's feature-based clustering rule. The source comment in `outlierPass` explicitly uses the seasonal-strength concept from Wang et al. for `tsoutliers`. The protected API crosswalk currently lists `findfrequency`; this is a suspected API-reference mismatch and must remain unchanged pending a separate authorized correction."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27179,18 +27265,42 @@
     },
     "wang_tsiatis1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3567304/",
+            "supports": "Title, authors, Biometrics, volume 43, issue 1, pages 193–199, March 1987 publication and PMID 3567304; abstract confirms a one-parameter family of group-sequential tests.",
+            "notes": "The abstract describes the one-parameter class and tables of key values for trial design.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "JSTOR (journal archive)",
+            "url": "https://www.jstor.org/stable/2531952",
+            "supports": "Original journal issue and article pagination.",
+            "notes": "Archive record cross-checks the article in the 1987 Biometrics issue.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27201,18 +27311,35 @@
     },
     "ward1963": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of the American Statistical Association (official publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1963.10500845",
+            "supports": "Title, author, journal, volume 58, issue 301, pages 236–244, 1963 and DOI; abstract describes hierarchical grouping by an objective function.",
+            "notes": "Publisher record and abstract inspected.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27223,18 +27350,41 @@
     },
     "watson1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (journal archive)",
+            "url": "https://www.jstor.org/stable/25049340",
+            "supports": "Title, author, Sankhyā: Series A, volume 26, issue 4, pages 359–372, December 1964 and abstract.",
+            "notes": "The article is catalogued as a journal article; no DOI is listed in the archive record.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Original-method context (Nadaraya–Watson estimator)",
+            "url": "https://teaching.deryauysal.com/chapters/04-nonparametric.html",
+            "supports": "Watson (1964) is identified alongside Nadaraya (1964) as an original source for the Nadaraya–Watson estimator.",
+            "notes": "Used only to corroborate methodological attribution, not bibliographic metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27245,18 +27395,44 @@
     },
     "weber_knapp_ickstadt_kundt_glass2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1460",
+            "supports": "Title, all five authors and order, Research Synthesis Methods, volume 11, issue 6, pages 913–919, first publication 29 September 2020, DOI, brief-method-note type, and full methods/results/discussion.",
+            "notes": "The full text confirms the two corrections compared and the specific ordinary random-effects log-odds-ratio setting.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32991790/",
+            "supports": "Print publication November 2020, authors, journal, volume/issue/pages, DOI and PMID 32991790.",
+            "notes": "Cross-checks issue publication metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27267,18 +27443,49 @@
     },
     "wei1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.4780111409",
+            "supports": "Title, author, journal, volume 11, issues 14–15, pages 1871–1879, 1992 and DOI; abstract describes a review of linear-regression methods for censored failure-time data.",
+            "notes": "Publisher abstract characterizes the article as a review of recently developed methods.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1480879/",
+            "supports": "Authors, publication date October–November 1992, volume/issue/pages, DOI, PMID 1480879 and article abstract.",
+            "notes": "Confirms the paper's review scope and its framing of AFT as an alternative to Cox regression.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation",
+            "existingValue": "The current note says the paper introduces the AFT model as an alternative to Cox regression.",
+            "proposedValue": "Describe it as a review of linear-regression methods for censored survival data that presents AFT as a useful alternative to Cox regression, not as the original proposal of the AFT model.",
+            "explanation": "The publisher abstract explicitly says the article reviews newly developed linear-regression methods for failure-time observations. It does not claim to originate the AFT model."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27289,18 +27496,43 @@
     },
     "welch1947": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika (official publisher DOI record)",
+            "url": "https://doi.org/10.1093/biomet/34.1-2.28",
+            "supports": "Title, author, Biometrika, volume 34, issues 1–2, pages 28–35, 1947 and DOI.",
+            "notes": "DOI resolves to the original article.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20287819/",
+            "supports": "Title, author, year, journal, volume/issue/pages, DOI and PMID 20287819.",
+            "notes": "Cross-checks the bibliographic metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27311,18 +27543,35 @@
     },
     "welch1951": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika (official publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/38/3-4/330/257875",
+            "supports": "Title, author, Biometrika, volume 38, issues 3–4, pages 330–336, publication date 1 December 1951 and DOI.",
+            "notes": "Publisher page confirms issue metadata and article title.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
