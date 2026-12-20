@@ -16197,10 +16197,35 @@
     },
     "latouche2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1915",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 23, issue 21, pages 3263–3274, DOI, and publication history.",
+            "notes": "The publisher page distinguishes online publication on 18 October 2004 from the 15 November 2004 issue date."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15490425/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, publication date, journal, volume, issue, pages, DOI, PMID, and abstract.",
+            "notes": "The abstract confirms sample-size formulas for proportional hazards modelling of the competing-risk subdistribution hazard."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16219,10 +16244,27 @@
     },
     "lawless1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.2307/3314912",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 15, issue 3, pages 209–225, DOI, first publication date, and abstract.",
+            "notes": "The abstract confirms that the article studies negative-binomial and mixed-Poisson regression for overdispersed count data."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16241,10 +16283,27 @@
     },
     "lawley1938": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/30/1-2/180/176616",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 30, combined issue 1–2, pages 180–187, DOI, and 1 June 1938 publication date.",
+            "notes": "The publisher page confirms the protected article title and full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16263,10 +16322,34 @@
     },
     "lawley1940": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/vi-the-estimation-of-factor-loadings-by-the-method-of-maximum-likelihood/AE3C2C387CCBB03AD47DFFA88B1EF7E2",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 60, issue 1, pages 64–82, DOI, and abstract.",
+            "notes": "The publisher record confirms the 1940 article and its maximum-likelihood factor-loading method."
+          },
+          {
+            "source": "University of Edinburgh Research Explorer (original article PDF)",
+            "url": "https://era.ed.ac.uk/server/api/core/bitstreams/329ff026-355d-4018-92db-efd5cfacd978/content",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article first page, title, author, volume, issue, pages, and year.",
+            "notes": "The repository PDF is a copy of the original published article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16285,10 +16368,41 @@
     },
     "le2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "title",
+            "existingValue": "FactoMineR: A Package for Multivariate Analysis",
+            "proposedValue": "FactoMineR: An R Package for Multivariate Analysis",
+            "explanation": "The official Journal of Statistical Software article title includes 'An R'; the protected index omits those words."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v025i01",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, authors and order, journal, volume 25, issue 1, pages 1–18, DOI, publication date, and abstract.",
+            "notes": "The publisher's title is 'FactoMineR: An R Package for Multivariate Analysis'; this corrects the shortened title in the protected record."
+          },
+          {
+            "source": "RePEc / publisher metadata",
+            "url": "https://ideas.repec.org/a/jss/jstsof/v025i01.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact article title, author order, journal, volume, issue, page range, year, and DOI.",
+            "notes": "The suggested citation independently confirms the complete title."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16307,10 +16421,27 @@
     },
     "lecuyer1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "INFORMS (official journal publisher)",
+            "url": "https://pubsonline.informs.org/doi/10.1287/opre.47.1.159",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 47, issue 1, January–February 1999, pages 159–164, DOI, and abstract.",
+            "notes": "The publisher record confirms the combined multiple-recursive generator and parameter-selection paper."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16329,10 +16460,27 @@
     },
     "leisch1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "series title",
+          "series number",
+          "issue/date",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "WU Vienna University of Economics and Business (official institutional repository)",
+            "url": "https://research.wu.ac.at/en/publications/bagged-clustering-3/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Friedrich Leisch, publication date August 1999, Working Paper series, number 51, publisher/institution, and DOI.",
+            "notes": "The repository provides the complete citation and abstract; the protected issue number 51 is confirmed."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16351,10 +16499,27 @@
     },
     "leisch2004_flexmix": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v011i08",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author, publication date 18 October 2004, journal, volume 11, issue 8, pages 1–18, DOI, and abstract.",
+            "notes": "The abstract describes the FlexMix framework, EM variants, and modular driver interface."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16373,10 +16538,34 @@
     },
     "lenth1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/38/1/185/6985721",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 38, issue 1, March 1989, pages 185–189, DOI, and article record.",
+            "notes": "The publisher record confirms the article citation and the protected JSTOR DOI 10.2307/2347693."
+          },
+          {
+            "source": "JSTOR (official archive)",
+            "url": "https://www.jstor.org/stable/2347693",
+            "checkedOn": "2026-12-21",
+            "supports": "Original Applied Statistics article and JSTOR DOI.",
+            "notes": "The JSTOR record is the persistent identifier used in the protected index."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -16395,10 +16584,34 @@
     },
     "lenth2016_lsmeans": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v069i01",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 69, issue 1, pages 1–33, DOI, publication date 29 January 2016, and abstract.",
+            "notes": "The abstract confirms least-squares means as predictions or averages from linear models and their use for linear contrasts."
+          },
+          {
+            "source": "CRAN (official R package repository citation record)",
+            "url": "https://cran.r-project.org/web/packages/lsmeans/citation.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, year, volume, issue, pages, and DOI.",
+            "notes": "The package citation matches the publisher's official article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
