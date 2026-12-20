@@ -618,14 +618,45 @@
     },
     "anderson_darling1954": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs anderson_darling1954 and anderson1954 contain the same 1954 Anderson–Darling article",
+            "proposedValue": "Retain both records pending explicit deduplication decision",
+            "explanation": "The title, authors, year, journal, volume, issue, pages, and DOI are identical. Record as a suspected duplicate; do not merge or delete."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://doi.org/10.1080/01621459.1954.10501232",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, authors, journal, volume/issue/pages and DOI; article is a 1954 goodness-of-fit paper, not the 1952 foundational asymptotic theory.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "historical attribution",
+            "existingValue": "Described as the original proposal of the Anderson–Darling test",
+            "proposedValue": "Describe as the 1954 paper on the test/critical values; distinguish the 1952 foundational paper",
+            "explanation": "Anderson and Darling's foundational asymptotic theory appeared in 1952, Annals of Mathematical Statistics 23(2):193–212, DOI 10.1214/aoms/1177729437."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -645,7 +676,14 @@
           "publication identity",
           "selected bibliographic fields"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Same 1954 article as anderson_darling1954",
+            "proposedValue": "Retain pending explicit deduplication decision",
+            "explanation": "Exact bibliographic identity with anderson_darling1954; do not merge or delete."
+          }
+        ],
         "evidence": [
           {
             "source": "Publisher, journal, or bibliographic record",
@@ -680,13 +718,30 @@
     },
     "anderson1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ASCO publisher / PubMed",
+            "url": "https://ascopubs.org/doi/10.1200/JCO.1983.1.11.710",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, authors, publication date, journal, volume/issue/pages and DOI; abstract identifies bias in comparing responder and non-responder survival.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -702,13 +757,30 @@
     },
     "ansari_bradley1960": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR / Annals of Mathematical Statistics issue",
+            "url": "https://www.jstor.org/stable/2237814",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, authors, journal, volume/issue and pages 1174–1189; DOI resolves to the article.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -724,13 +796,30 @@
     },
     "anscombe1948": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article-abstract/35/3-4/246/280278",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, author, journal, volume/issue, December 1948, pages 246–254 and DOI.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -746,13 +835,37 @@
     },
     "apa2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "publication date",
+            "existingValue": "year 2020",
+            "proposedValue": "Keep 2020 as the APA-recommended citation year; note the print release in October 2019",
+            "explanation": "APA's official product page gives October 2019 as the release date, while APA Style's recommended citation uses American Psychological Association (2020)."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "American Psychological Association",
+            "url": "https://apastyle.apa.org/products/publication-manual-7th-edition",
+            "checkedOn": "2026-12-20",
+            "supports": "Official title, seventh edition, DOI and recommended citation year 2020; APA's product page lists October 2019 print release.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -768,13 +881,30 @@
     },
     "armitage_mcpherson_rowe1969": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series A",
+            "url": "https://academic.oup.com/jrsssa/article/132/2/235/7104382",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume/issue/pages, 1969 and DOI; publisher summary confirms repeated fixed-level testing inflates nominal type-I error.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -812,13 +942,30 @@
     },
     "assimakopoulos_nikolopoulos2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier / International Journal of Forecasting",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0169207000000662",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue, pages 521–530, publication period and DOI; abstract describes Theta-line curvature modification.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -834,13 +981,30 @@
     },
     "austin2009": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3697",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume/issue/pages, online publication date and DOI; abstract discusses standardized differences and balance diagnostics.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -940,13 +1104,30 @@
     },
     "ayer_brunk_ewing_reid_silverman1955": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Institute of Mathematical Statistics",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-26/issue-4/An-Empirical-Distribution-Function-for-Sampling-with-Incomplete-Information/10.1214/aoms/1177728423.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Five authors, title, journal, volume/issue/pages, December 1955 and DOI; abstract describes monotone maximum-likelihood estimates via pooling adjacent blocks.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -962,13 +1143,30 @@
     },
     "bakeman2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Springer",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16405133/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume/issue/pages, DOI and abstract recommendation of generalized eta-squared for repeated-measures designs.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -984,14 +1182,38 @@
     },
     "balduzzi2019": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "BMJ / PubMed full text",
+            "url": "https://mentalhealth.bmj.com/content/22/4/153",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume/issue/pages, DOI and full text; tutorial uses meta/metasens and discusses Harbord, trim-and-fill and limit meta.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "methods listed",
+            "existingValue": "Claims the paper covers Egger and Begg tests",
+            "proposedValue": "Describe the methods actually used: Harbord test, trim-and-fill, and limit meta-analysis",
+            "explanation": "Full text search finds no Begg procedure; the example reports the Harbord test, trim-and-fill, and limit meta-analysis. Egger's test is cited as motivation for limit meta, not as the paper's direct test in the example."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -1006,13 +1228,30 @@
     },
     "balduzzi2023": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software",
+            "url": "https://www.jstatsoft.org/article/view/v106i02",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume/issue/pages and DOI; paper documents the netmeta package and frequentist network meta-analysis.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -1028,13 +1267,37 @@
     },
     "bandara_hyndman_bergmeir2021": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "related published version",
+            "existingValue": "2021 arXiv preprint arXiv:2107.13462",
+            "proposedValue": "Keep the preprint record but link the 2025 journal version",
+            "explanation": "The work was later published in International Journal of Operational Research 52(1), 79–98 (2025), DOI 10.1504/IJOR.2025.143957. This is a version relationship, not a reason to silently rewrite the preprint's date."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "arXiv and authors' publication pages",
+            "url": "https://arxiv.org/abs/2107.13462",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title and 2021 preprint date confirmed. A journal version was later published in 2025 in International Journal of Operational Research 52(1), pp. 79–98, DOI 10.1504/IJOR.2025.143957.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -1050,13 +1313,30 @@
     },
     "barlow_bartholomew_bremner_brunk1972_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii Books / library catalogue",
+            "url": "https://cir.nii.ac.jp/crid/1971149384765036553",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, four authors, Wiley publisher, 1972, series, extent and ISBN 0471049700.",
+            "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
