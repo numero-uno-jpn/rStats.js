@@ -808,6 +808,90 @@
         "ja": "二項比率の正確な信頼区間（Clopper–Pearson区間）を提示した原著論文。二項分布に基づく信頼限界を構成し、名目被覆率を下回らない保守的な区間として知られる。",
         "en": "The original paper presenting exact confidence limits for a binomial proportion, now known as the Clopper–Pearson interval. It constructs confidence limits based on the binomial distribution and is known for producing conservative intervals whose coverage does not fall below the nominal level."
       }
+    },
+    "cochran_estimates1954": {
+      "note": {
+        "ja": "異なる研究・実験から得られた推定値を重み付きで統合する方法を扱う論文。研究間のばらつきを評価するCochranのQ統計量の基礎となり、メタ解析における固定効果統合と異質性評価の歴史的な方法論資料である。",
+        "en": "This paper develops methods for combining estimates from different studies or experiments using weights. It is a foundational source for Cochran's Q statistic for assessing between-study variability and for fixed-effect pooling and heterogeneity assessment in meta-analysis."
+      }
+    },
+    "cohen1960": {
+      "note": {
+        "ja": "名義尺度で2人の評価者が行った分類の一致度を、偶然一致を考慮して評価するCohenのκ係数を提示した原著論文。観測一致率と周辺分布から期待される偶然一致率を用いて一致度を補正する。",
+        "en": "The original paper introducing Cohen's kappa for assessing agreement between two raters classifying nominal-scale data while accounting for chance agreement. It adjusts observed agreement using the chance agreement expected from the marginal distributions."
+      }
+    },
+    "cohen1968": {
+      "note": {
+        "ja": "カテゴリ間の不一致の程度に応じた重みを導入し、部分点を許容するweighted kappaを提示した論文。順序カテゴリで、隣接カテゴリの不一致と大きく離れたカテゴリの不一致を異なる重みで扱う。",
+        "en": "This paper introduces weighted kappa, assigning weights to disagreements according to their severity and allowing partial credit. For ordinal categories, it distinguishes disagreements between adjacent categories from disagreements between categories farther apart."
+      }
+    },
+    "cohen1988": {
+      "note": {
+        "ja": "行動科学における検出力解析と標本数設計を体系的に扱う第2版の教科書。t検定、比率、相関、カイ二乗検定、分散分析、回帰などの検出力計算と、効果量の慣例的な小・中・大の目安を整理する。効果量の目安は分野・研究文脈に応じて解釈する必要がある。",
+        "en": "The second edition of a comprehensive textbook on power analysis and sample-size planning in the behavioral sciences. It covers power calculations for t tests, proportions, correlations, chi-square tests, ANOVA, and regression, along with conventional small, medium, and large effect-size benchmarks. These benchmarks should be interpreted in the context of the field and study."
+      }
+    },
+    "cole_hernan2008": {
+      "note": {
+        "ja": "周辺構造モデルで用いる逆確率重みの構成方法を解説した論文。測定された交絡と選択バイアスを調整するための重みを説明し、consistency、exchangeability、positivity、重みモデルの適切な指定という仮定を明示する。極端な重みの切り詰めはバイアスと精度のトレードオフを伴う。",
+        "en": "This paper explains construction of inverse-probability weights for marginal structural models. It describes weights for adjusting measured confounding and selection bias and states the assumptions of consistency, exchangeability, positivity, and correct specification of the weight models. Truncating extreme weights involves a bias–precision trade-off."
+      }
+    },
+    "collett2003_book": {
+      "note": {
+        "ja": "二値・二項データのモデリングを扱う第2版の教科書。ロジスティック回帰、リンク関数、過分散、混合モデル、正確法など、医学研究における二値アウトカム解析を体系的に解説する。",
+        "en": "The second edition of a textbook on modeling binary and binomial data. It systematically covers logistic regression, link functions, overdispersion, mixed models, and exact methods for binary-outcome analysis in medical research."
+      }
+    },
+    "collett2015_book": {
+      "note": {
+        "ja": "医学研究における生存時間データのモデリングを扱う第3版の教科書。Kaplan–Meier法、Cox回帰、パラメトリック生存モデル、時間依存共変量、モデル診断などを解説する。",
+        "en": "The third edition of a textbook on modeling survival data in medical research. It covers Kaplan–Meier estimation, Cox regression, parametric survival models, time-dependent covariates, and model diagnostics."
+      }
+    },
+    "conger1980": {
+      "note": {
+        "ja": "複数評価者に対するκ係数を一般化し、評価者ペア間の一致から複数評価者の一致を統合する方法を論じた論文。rStats.jsの`exact`オプションはConger型の係数を返す選択肢であり、正確検定を実行する意味ではない。",
+        "en": "This paper generalizes kappa coefficients to multiple raters, integrating agreement across rater pairs. In rStats.js, the `exact` option selects Conger's coefficient formulation; it does not mean that an exact hypothesis test is performed."
+      }
+    },
+    "connor1987": {
+      "note": {
+        "ja": "対応のある二値データで比率差を検定する研究の標本数設計を扱う論文。Miettinenの近似が検出力を過大評価し得ること、Duffyが正確な検出力を与えたことを踏まえ、より保守的な代替近似を提示する。正確検出力の原著と混同しない。",
+        "en": "This paper addresses sample-size planning for studies testing differences in paired binary proportions. In light of possible power overestimation by Miettinen's approximation and Duffy's exact power calculation, it presents a more conservative alternative approximation. It should not be confused with the original exact-power method."
+      }
+    },
+    "conover1999_book": {
+      "note": {
+        "ja": "ノンパラメトリック統計の実務的手法をまとめた第3版の教科書。二項分布、分割表、順位検定、Kolmogorov–Smirnov型検定などを扱い、Fisher正確検定、Mantel–Haenszel法、Kaplan–Meier推定、Jonckheere–Terpstra検定、ブートストラップも含む。",
+        "en": "The third edition of a practical textbook on nonparametric statistics. It covers binomial procedures, contingency tables, rank tests, and Kolmogorov–Smirnov-type tests, including Fisher's exact test, the Mantel–Haenszel method, Kaplan–Meier estimation, the Jonckheere–Terpstra test, and bootstrap methods."
+      }
+    },
+    "cook_weisberg1982_book": {
+      "note": {
+        "ja": "線形回帰における残差、レバレッジ、影響度の診断を体系的に扱う専門書。Cook's distance、ケース削除診断、影響関数など、個々の観測値が回帰推定に及ぼす影響を評価する方法を解説する。",
+        "en": "A specialized textbook on residual, leverage, and influence diagnostics in linear regression. It explains Cook's distance, case-deletion diagnostics, influence functions, and methods for assessing how individual observations affect regression estimates."
+      }
+    },
+    "cook2005": {
+      "note": {
+        "ja": "行為者とパートナーの相互依存を考慮するActor–Partner Interdependence Model（APIM）を、縦断的な二者関係の一般モデルとして説明した論文。行為者効果とパートナー効果を同時に評価し、相互作用が双方向となる状況を扱う。",
+        "en": "This paper presents the Actor–Partner Interdependence Model (APIM) as a general longitudinal model for dyadic relationships with interdependence. It estimates actor and partner effects simultaneously and addresses settings in which interpersonal influence is bidirectional."
+      }
+    },
+    "cooley_tukey1965": {
+      "note": {
+        "ja": "離散Fourier変換を高速に計算するCooley–Tukeyアルゴリズムを提示した原著論文。複素Fourier級数の計算を分割統治によって効率化し、FFTの普及につながった。",
+        "en": "The original paper presenting the Cooley–Tukey algorithm for efficient computation of the discrete Fourier transform. It accelerates complex Fourier-series calculations using a divide-and-conquer strategy and helped establish the FFT."
+      }
+    },
+    "copenhaver_holland1988": {
+      "note": {
+        "ja": "多重比較に用いる最大studentized range統計量の分布を数値計算する方法を提示した論文。Gaussian quadratureとsecant法を組み合わせ、単純効果の多重検定や同時信頼限界に応用する。",
+        "en": "This paper presents a numerical method for computing the distribution of the maximum studentized-range statistic used in multiple comparisons. It combines Gaussian quadrature with the secant method and applies the distribution to multiple tests and simultaneous confidence limits for simple effects."
+      }
     }
   }
 }
