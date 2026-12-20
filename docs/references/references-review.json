@@ -25189,10 +25189,36 @@
     },
     "sullivan2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed Central / Journal of Graduate Medical Education (official full-text archive)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3444174/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors Gail M. Sullivan and Richard Feinn, journal, volume 4, issue 3, pages 279–282, DOI, publication date September 2012, PMID, and PMCID.",
+            "notes": "The original article full text confirms the complete citation and the effect-size focus."
+          },
+          {
+            "source": "Journal of Graduate Medical Education (official journal publisher)",
+            "url": "https://meridian.allenpress.com/jgme/article/4/3/279/33843/Using-Effect-Size-or-Why-the-P-Value-Is-Not",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, journal, volume, issue, pages, and DOI.",
+            "notes": "The publisher page independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25211,10 +25237,27 @@
     },
     "sun_xu2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "IEEE Xplore (official journal publisher)",
+            "url": "https://ieeexplore.ieee.org/document/6856352/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 21, issue 11, pages 1389–1393, DOI, and publication date November 2014.",
+            "notes": "The publisher record confirms the fast implementation of DeLong's correlated-ROC AUC comparison algorithm."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25233,10 +25276,33 @@
     },
     "survival_survreg_manual2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "manual title",
+          "package",
+          "version",
+          "date",
+          "author/maintainer",
+          "function names",
+          "official manual URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN (official survival package page)",
+            "url": "https://cran.r-project.org/web/packages/survival/",
+            "checkedOn": "2026-12-21",
+            "supports": "Package version 3.8-13, publication date 23 November 2026, authors and maintainer, official reference manual, and source archive.",
+            "notes": "The package page confirms the version and links to the matching manual."
+          },
+          {
+            "source": "CRAN (official survival 3.8-13 reference manual)",
+            "url": "https://cran.r-project.org/web/packages/survival/refman/survival.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Manual title, package version 3.8-13, date 23 November 2026, author and maintainer metadata, and the survreg/survreg.distributions entries.",
+            "notes": "The manual itself confirms the exact version and date."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25255,10 +25321,35 @@
     },
     "sweeting_sutton_lambert2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1761",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 23, issue 9, pages 1351–1375, DOI, first publication date 6 April 2004, and abstract.",
+            "notes": "The publisher abstract compares continuity-correction strategies for sparse binary meta-analysis and explains the influence of corrections when event counts are zero."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15116347/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25277,10 +25368,34 @@
     },
     "syntetos_boylan2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/S0169207004000792",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 21, issue 2, pages 303–314, DOI, and April–June 2005 issue date.",
+            "notes": "The publisher confirms the intermittent-demand forecast-accuracy comparison and the new bias-adjusted method."
+          },
+          {
+            "source": "University of Salford institutional repository",
+            "url": "https://salford-repository.worktribe.com/output/1474808",
+            "checkedOn": "2026-12-21",
+            "supports": "Full citation, authors, issue date, DOI, and abstract.",
+            "notes": "The institutional record independently confirms the citation and page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25299,10 +25414,34 @@
     },
     "tamhane1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1979.10482541",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 74, issue 366a, pages 471–480, DOI, and publication history.",
+            "notes": "The publisher record confirms the comparison of multiple-comparison procedures under unequal variances."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i314263",
+            "checkedOn": "2026-12-21",
+            "supports": "The 1979 JASA issue and article page range.",
+            "notes": "The issue contents independently confirm the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25321,10 +25460,27 @@
     },
     "tarone1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/72/1/91/242544",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Robert E. Tarone, journal, volume 72, issue 1, pages 91–95, DOI, and publication date 1 April 1985.",
+            "notes": "The abstract confirms the efficient-score heterogeneity test and its application to a common odds ratio across 2×2 tables."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25343,10 +25499,34 @@
     },
     "temme1975_bessel": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher DOI record)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0021999175900820",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Nico M. Temme, journal, volume 19, issue 3, November 1975, pages 324–337, DOI, and abstract.",
+            "notes": "The article gives an algorithm for computing the modified Bessel K function using Taylor series and Miller/Olver recurrence methods."
+          },
+          {
+            "source": "NIST DLMF bibliography",
+            "url": "https://dlmf.nist.gov/bib/T",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, volume, issue, pages, and references to the paper from Bessel-function sections.",
+            "notes": "The NIST bibliography independently confirms the citation and its relevance to Bessel functions."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25365,10 +25545,34 @@
     },
     "temme1976_bessel": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/0021999176900322",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 21, issue 3, July 1976, pages 343–350, DOI, and abstract.",
+            "notes": "The publisher confirms the numerical evaluation paper for the ordinary Bessel function of the second kind."
+          },
+          {
+            "source": "NIST DLMF bibliography",
+            "url": "https://dlmf.nist.gov/bib/T",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume, issue, and pages.",
+            "notes": "The DLMF bibliography independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25387,10 +25591,34 @@
     },
     "temme1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/abs/10.1137/0518118",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 18, issue 6, November 1987, pages 1638–1663, DOI, and abstract.",
+            "notes": "The publisher abstract confirms the uniform asymptotic expansion of incomplete Laplace integrals and its application to the incomplete beta function."
+          },
+          {
+            "source": "Original article PDF (Centrum Wiskunde & Informatica repository)",
+            "url": "https://ir.cwi.nl/pub/2440/2440D.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title page, author, journal, volume, issue, year, pages, and article text.",
+            "notes": "The original article scan confirms the published citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
