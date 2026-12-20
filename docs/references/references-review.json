@@ -18173,10 +18173,34 @@
     },
     "maxwell_delaney2004_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Psychology Press / Taylor & Francis (original book front matter)",
+            "url": "https://api.pageplace.de/preview/DT0400.9781135653477_A23806531/preview-9781135653477_A23806531.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, authors and order, second edition, 2004 copyright, Psychology Press, and ISBN 0-8058-3718-3 / 9780805837186.",
+            "notes": "The front matter directly confirms the edition and original ISBN."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1971149384869489302",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, 2004, second edition, Psychology Press, and ISBN 9780805837186.",
+            "notes": "The national library record independently confirms the edition and year."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18195,10 +18219,35 @@
     },
     "maxwell1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/abs/comparing-the-classification-of-subjects-by-two-independent-judges/B2F3A3380DDFCBA7B98C157F93FD1A0E",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 116, issue 535, June 1970, pages 651–655, DOI, and abstract.",
+            "notes": "The publisher page confirms the article and its discussion of agreement for two independent judges."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/5452368/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18217,10 +18266,35 @@
     },
     "mcclish1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE (official journal publisher)",
+            "url": "https://journals.sagepub.com/doi/10.1177/0272989X8900900307",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Donna Katzman McClish, journal, volume 9, issue 3, pages 190–195, DOI, first publication date August 1989, and abstract.",
+            "notes": "The publisher page confirms the issue citation and partial-area ROC methodology."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2668680/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18239,10 +18313,34 @@
     },
     "mccullagh1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Royal Statistical Society (official journal publisher)",
+            "url": "https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/j.2517-6161.1980.tb01109.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 42, issue 2, pages 109–127, DOI, first publication date January 1980, and abstract.",
+            "notes": "The publisher confirms the proportional-odds and proportional-hazards ordinal regression models."
+          },
+          {
+            "source": "Oxford Academic (issue table of contents)",
+            "url": "https://academic.oup.com/jrsssb/issue/42/2",
+            "checkedOn": "2026-12-21",
+            "supports": "Issue citation and pages 109–127.",
+            "notes": "The issue table of contents confirms that the discussion paper starts at page 127 and is a separate item."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18261,10 +18359,33 @@
     },
     "mccullagh1989_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "series"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1971430859849399203",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, second edition, Chapman & Hall, original 1989 publication, ISBN 0-412-31760-5, and Monographs on Statistics and Applied Probability series.",
+            "notes": "The NDL record explicitly states 'Previously published: 1989' and identifies the second edition and publisher."
+          },
+          {
+            "source": "Google Books / original edition record",
+            "url": "https://books.google.com/books/about/Generalized_Linear_Models.html?id=F0z6AAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, 1989, Chapman & Hall, and second edition.",
+            "notes": "The original edition record independently confirms the 1989 publication."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18283,10 +18404,33 @@
     },
     "mcdonald1999_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge (official publisher)",
+            "url": "https://www.routledge.com/Test-Theory-A-Unified-Treatment-1st-Edition/McDonald/p/book/9781410601087",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first edition, Lawrence Erlbaum Associates imprint, 1999 copyright, eBook ISBN, and book description.",
+            "notes": "The publisher page identifies the original work and later digital ISBN."
+          },
+          {
+            "source": "Google Books / library catalogue",
+            "url": "https://books.google.com/books?id=BF-ymAEACAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1999, Lawrence Erlbaum Associates, ISBN 0-8058-3075-8, and page extent.",
+            "notes": "The book catalogue confirms the protected original print ISBN."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18305,10 +18449,34 @@
     },
     "mcfadden1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "chapter title",
+          "author",
+          "publication year",
+          "book title",
+          "editor",
+          "publisher",
+          "page range",
+          "ISBN"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books / original book record",
+            "url": "https://books.google.com/books?id=8QkLAQAAIAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Chapter title, author Daniel McFadden, 1974, book Frontiers in Econometrics, editor Paul Zarembka, Academic Press, and page range 105–142.",
+            "notes": "The book's contents and chapter citation match the protected record."
+          },
+          {
+            "source": "PubMed Central (independent scholarly citation)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798976/",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact chapter title, author, book title, editor, publisher, year, and pages 105–142.",
+            "notes": "The reference list independently confirms the chapter citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18327,10 +18495,34 @@
     },
     "mcgraw_wong1996": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "American Psychological Association (official journal publisher)",
+            "url": "https://psycnet.apa.org/doi/10.1037/1082-989X.1.1.30",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 1, issue 1, pages 30–46, DOI, and abstract.",
+            "notes": "The publisher record confirms the article and its inference procedures for intraclass correlation coefficients."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1364233270249604480",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, 1996, journal, volume, issue, pages, and DOI.",
+            "notes": "The national library record independently confirms the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18349,10 +18541,34 @@
     },
     "mchugh2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Biochemia Medica (official journal publisher)",
+            "url": "https://www.biochemia-medica.com/en/journal/22/3/10.11613/BM.2012.031",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 22, issue 3, pages 276–282, DOI, and full text.",
+            "notes": "The publisher page confirms the review article and DOI."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23092060/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, year, journal, volume, issue, pages, and PMID.",
+            "notes": "PubMed metadata does not expose the DOI in the current result; the publisher page supplies it."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18371,10 +18587,35 @@
     },
     "mcnemar1947": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/note-on-the-sampling-error-of-the-difference-between-correlated-proportions-or-percentages/698C2461BE63F5848763502D54E534FD",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Quinn McNemar, journal, volume 12, issue 2, June 1947, pages 153–157, DOI, and abstract.",
+            "notes": "The publisher page confirms the original publication; its current platform date 2025 is not the original issue year."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20254758/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
