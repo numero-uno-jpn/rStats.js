@@ -892,6 +892,90 @@
         "ja": "多重比較に用いる最大studentized range統計量の分布を数値計算する方法を提示した論文。Gaussian quadratureとsecant法を組み合わせ、単純効果の多重検定や同時信頼限界に応用する。",
         "en": "This paper presents a numerical method for computing the distribution of the maximum studentized-range statistic used in multiple comparisons. It combines Gaussian quadrature with the secant method and applies the distribution to multiple tests and simultaneous confidence limits for simple effects."
       }
+    },
+    "cox_snell1989_book": {
+      "note": {
+        "ja": "二値データ解析の第2版の教科書。ロジスティック回帰、尤度に基づくモデル適合、モデル比較、適合度評価などを体系的に扱う。Cox–Snell型擬似決定係数は、尤度比に基づくモデル適合の尺度の一つとして位置づける。",
+        "en": "The second edition of a textbook on binary-data analysis. It systematically covers logistic regression, likelihood-based model fitting, model comparison, and goodness-of-fit assessment. The Cox–Snell pseudo-R² is one likelihood-based measure of model fit discussed in this methodological context."
+      }
+    },
+    "cox1974_polyserial": {
+      "note": {
+        "ja": "観測された連続変数と、潜在連続正規変数を閾値で分類した離散変数との相関を最尤法で推定するpolyserial相関の原著論文。離散変数のカテゴリ境界と潜在変数の二変量正規性を仮定する。",
+        "en": "The original paper on maximum-likelihood estimation of the correlation between an observed continuous variable and a discrete variable formed by thresholding an underlying continuous normal variable. It assumes category thresholds for the discrete variable and a bivariate-normal latent structure."
+      }
+    },
+    "coxme_manual_2_2_22_2024": {
+      "note": {
+        "ja": "CRAN版coxme 2.2-22の公式マニュアル。混合効果Coxモデルの式、Gaussian random effects、初期値・固定分散・ties・controlなど、特定バージョンの関数引数と動作を確認するソフトウェア資料である。フレイルティモデルやpenalized partial likelihoodの理論的根拠とは区別する。",
+        "en": "The official manual for CRAN coxme 2.2-22. It documents version-specific arguments and behavior for mixed-effects Cox models, including formulas, Gaussian random effects, initial values, fixed variances, ties, and control settings. It should be distinguished from methodological sources on frailty models and penalized partial likelihood."
+      }
+    },
+    "cramer_von_mises1928": {
+      "note": {
+        "ja": "確率積分変換を頻度統計に利用する方法を論じたvon Misesの論文。経験分布関数と理論分布の差を二乗積分で評価するCramér–von Mises型適合度検定の初期の理論的出典である。",
+        "en": "A paper by von Mises on the use of the probability integral in frequency statistics. It is an early theoretical source for Cramér–von Mises-type goodness-of-fit tests based on the integrated squared difference between an empirical distribution function and a theoretical distribution."
+      }
+    },
+    "cribari_neto_zeileis2010": {
+      "note": {
+        "ja": "Rのbetaregパッケージによるベータ回帰の推定、診断、残差解析を解説した論文。0と1の間にある連続比率データの平均を、平均・精度パラメータに分けて回帰モデル化する。",
+        "en": "This paper describes estimation, diagnostics, and residual analysis for beta regression using the betareg package for R. It models the mean of continuous proportion data in (0,1), separating the mean and precision parameters."
+      }
+    },
+    "critchlow_fligner1991": {
+      "note": {
+        "ja": "一元配置における分布自由な多重比較を扱う論文。Steel–Dwass法の性質を検討し、Dunn型Bonferroni近似より保守性の低い大標本近似と、位置差に対する同時信頼区間を提示する。",
+        "en": "This paper studies distribution-free multiple comparisons in one-way designs. It investigates properties of the Steel–Dwass method, provides large-sample approximations that are less conservative than Dunn-type Bonferroni procedures, and derives simultaneous confidence intervals for pairwise location differences."
+      }
+    },
+    "cronbach1951": {
+      "note": {
+        "ja": "内的一貫性を評価する係数alphaを定式化した原著論文。alphaが、テスト項目を異なる方法で二分した場合に得られる全ての折半係数の平均として表されることを示し、テストの内部構造との関係を論じる。",
+        "en": "The original paper formulating coefficient alpha as an index of internal consistency. It shows that alpha is the mean of all split-half coefficients obtained from different ways of splitting a test and discusses its relationship to the internal structure of a test."
+      }
+    },
+    "croston1972": {
+      "note": {
+        "ja": "断続需要の予測と在庫管理を扱う原著論文。需要量と需要発生間隔を別々に指数平滑し、両者の推定値を組み合わせて予測する方法を提示する。",
+        "en": "The original paper on forecasting and stock control for intermittent demand. It proposes separately smoothing demand size and the interval between demand occurrences, then combining the two estimates to produce forecasts."
+      }
+    },
+    "davison_hinkley1997_bootstrap_book": {
+      "note": {
+        "ja": "ブートストラップ法の理論と応用を体系的に扱う教科書。ノンパラメトリック、パラメトリック、セミパラメトリックな再標本化、標準誤差、バイアス、信頼区間、検定を扱う。個々のパッケージの実装仕様ではなく、ブートストラップ推論の一般的背景資料である。",
+        "en": "A comprehensive textbook on the theory and application of bootstrap methods. It covers nonparametric, parametric, and semiparametric resampling, standard errors, bias, confidence intervals, and tests. It is a general methodological reference for bootstrap inference, not a source for the implementation details of a particular package."
+      }
+    },
+    "de_boor1978_book": {
+      "note": {
+        "ja": "B-splineの基底、再帰関係、節点、補間、近似などを体系的に解説するスプライン理論の標準的教科書。実用的な計算アルゴリズムを重視し、スプライン基底の構成や数値計算の理論的背景となる。",
+        "en": "A standard textbook on spline theory covering B-spline bases, recurrence relations, knots, interpolation, and approximation. It emphasizes practical computational algorithms and provides theoretical background for constructing spline bases and numerical calculations."
+      }
+    },
+    "deming_stephan1940": {
+      "note": {
+        "ja": "既知の周辺度数を持つ標本分割表を最小二乗基準で調整する方法を提示した論文。周辺度数の制約を満たすよう行・列の度数を反復的に調整するraking/IPFの初期の方法論的出典である。",
+        "en": "This paper presents a least-squares adjustment of a sampled frequency table when expected marginal totals are known. It is an early methodological source for raking and iterative proportional fitting, which repeatedly adjusts row and column totals to satisfy marginal constraints."
+      }
+    },
+    "deming1943": {
+      "note": {
+        "ja": "測定誤差を含むデータの統計的調整を扱う古典的教科書。観測値と未知の真値の関係、誤差を含む変数の扱い、回帰や測定法比較に関係する推定問題を論じる。",
+        "en": "A classic textbook on statistical adjustment of data containing measurement error. It discusses relationships between observations and unknown true values, variables measured with error, and estimation problems relevant to regression and method comparison."
+      }
+    },
+    "dennis_schnabel1983_book": {
+      "note": {
+        "ja": "非制約最適化と非線形方程式の数値解法を扱う教科書。Newton法、準Newton法、信頼領域法、線探索、非線形方程式の解法などを理論とアルゴリズムの両面から解説する。1996年のSIAM版は1983年初版の再刊である。",
+        "en": "A textbook on numerical methods for unconstrained optimization and nonlinear equations. It covers Newton and quasi-Newton methods, trust-region methods, line searches, and algorithms for nonlinear systems. The 1996 SIAM edition is a republication of the 1983 first edition."
+      }
+    },
+    "dersimonian_kacker2007": {
+      "note": {
+        "ja": "ランダム効果メタ解析における研究間分散の推定法を比較・整理した論文。既存の主要な推定量を一般的なモーメント法の枠組みで位置づけ、反復法と非反復法、および二段階推定法を提示する。",
+        "en": "This paper compares and organizes estimators of between-study variance in random-effects meta-analysis. It places leading existing estimators within a general method-of-moments framework and presents iterative, non-iterative, and two-step estimators."
+      }
     }
   }
 }
