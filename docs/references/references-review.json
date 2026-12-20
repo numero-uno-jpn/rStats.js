@@ -17766,12 +17766,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -17805,12 +17805,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -17850,12 +17850,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -17894,12 +17894,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -17940,12 +17940,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / dependency claim",
+            "existingValue": "The current note says the `difR` package is used by the application for binary DIF detection with logistic regression.",
+            "proposedValue": "Describe the article as a software reference for the `difR` package and binary-DIF methods; do not imply that rStats.js depends on or invokes the R package.",
+            "explanation": "The paper describes the R package `difR`. The rStats.js repository does not invoke that R package at runtime, and the record has no mapped rStats.js API or source file."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -18000,12 +18007,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -18047,12 +18054,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -18147,12 +18154,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -18193,12 +18200,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -18247,12 +18254,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
