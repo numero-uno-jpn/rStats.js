@@ -55,8 +55,8 @@
     },
     "cox1972": {
       "note": {
-        "ja": "Cox比例ハザードモデルを提示した原著論文。ベースラインハザードを特定のパラメトリック分布に仮定せず、回帰係数を条件付き尤度に基づいて推定する枠組みを示した。後に部分尤度と呼ばれる方法の基礎となった。",
-        "en": "The original paper introducing the Cox proportional-hazards model. It presents a framework for estimating regression coefficients without specifying a parametric form for the baseline hazard, using a conditional likelihood. This became the basis of the method later known as partial likelihood."
+        "ja": "打ち切りを含む生存時間データについて、ハザード関数を共変量に依存する部分と未知のベースライン関数に分け、ベースラインハザードに特定のパラメトリック分布を仮定せずに回帰係数を推論する条件付き尤度の枠組みを提示した原著論文。Cox比例ハザードモデルの基礎をなす。",
+        "en": "The original paper presenting a regression framework for censored survival data in which the hazard depends on covariates through regression coefficients and an otherwise unspecified baseline function. It derives conditional-likelihood inference for the coefficients without imposing a parametric form on the baseline hazard, and forms the foundation of the Cox proportional-hazards model."
       }
     },
     "kaplan1958": {
@@ -1395,6 +1395,18 @@
       "note": {
         "ja": "浮動小数点演算の表現、丸め誤差、桁落ち、例外、IEEE 754規格などを解説した計算機科学向けの総説。数値アルゴリズムの精度・安定性を検討する際の基本資料である。",
         "en": "A tutorial for computer scientists on floating-point representation, rounding error, cancellation, exceptions, and the IEEE 754 standard. It is a foundational reference when assessing the precision and stability of numerical algorithms."
+      }
+    },
+    "delong1988": {
+      "note": {
+        "ja": "同一対象者に実施した複数の診断検査などから得られる、相関したROC曲線のAUCを比較するノンパラメトリック法を提案した論文。一般化U統計量の理論を用いてAUCの推定共分散行列を求め、曲線間の相関を考慮した比較を可能にする。",
+        "en": "This paper proposes a nonparametric method for comparing the areas under correlated ROC curves, such as curves obtained from multiple diagnostic tests performed on the same individuals. Using the theory of generalized U-statistics, it estimates the covariance matrix of the AUCs so that comparisons account for the correlation between curves."
+      }
+    },
+    "golub_pereyra1973": {
+      "note": {
+        "ja": "変数分離可能な非線形最小二乗問題を扱い、線形パラメータをMoore–Penrose一般化逆行列によって消去してから非線形パラメータを最適化する方法を示した論文。一定ランクの条件下で、一般化逆行列と関連する直交射影の微分公式も導いている。変数射影法（variable projection）の基礎文献の一つである。",
+        "en": "This paper studies separable nonlinear least-squares problems and shows how to eliminate linear parameters using the Moore–Penrose generalized inverse before optimizing the nonlinear parameters. Under a constant-rank condition, it also derives differentiation formulas for the generalized inverse and the associated orthogonal projectors. It is a foundational reference for variable projection."
       }
     }
   }
