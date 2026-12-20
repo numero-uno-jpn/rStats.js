@@ -388,6 +388,90 @@
         "ja": "線形回帰における影響点、レバレッジ、残差、共線性などの診断方法を体系化した専門書。回帰モデルの適合結果を評価し、個々の観測値や説明変数が推定に与える影響を調べるための標準的資料である。",
         "en": "A specialized textbook systematizing diagnostic methods for influential observations, leverage, residuals, and collinearity in linear regression. It is a standard reference for assessing regression fits and examining how individual observations or predictors affect estimates."
       }
+    },
+    "benjamini_hochberg1995": {
+      "note": {
+        "ja": "独立な検定統計量の下でfalse discovery rate（FDR）を制御するBenjamini–Hochberg法を提案した原著論文。FWER制御と比べ、FDRを基準とすることで検出力を高め得る逐次手順を示す。依存する検定への保証を本論文だけから一般化しない。",
+        "en": "The original paper introducing the Benjamini–Hochberg procedure for controlling the false discovery rate (FDR) under independence of test statistics. It presents a step-up procedure that can increase power relative to familywise-error-rate control when FDR is the target. Its guarantees should not be generalized to dependent tests based on this paper alone."
+      }
+    },
+    "benjamini_yekutieli2001": {
+      "note": {
+        "ja": "依存関係のある複数検定におけるFDR制御を扱う論文。正の回帰依存条件下ではBenjamini–Hochberg法の制御を示し、より一般的な依存構造に対しては保守的な修正手順を提示する。",
+        "en": "This paper addresses FDR control under dependence among multiple tests. It establishes control of the Benjamini–Hochberg procedure under positive regression dependence and provides a more conservative modified procedure for more general dependence structures."
+      }
+    },
+    "benshachar2020": {
+      "note": {
+        "ja": "Rのeffectsizeパッケージを紹介する論文。効果量指標や標準化パラメータの推定を支援するソフトウェアの機能と利用目的を説明する。個々の統計量の定義や推定法の原著は、必要に応じて別途参照する。",
+        "en": "This paper introduces the effectsize package for R, describing software that supports estimation of effect-size indices and standardized parameters. For the original definition or derivation of a particular statistic, consult the relevant methodological source separately."
+      }
+    },
+    "benton_krishnamoorthy2003": {
+      "note": {
+        "ja": "非心カイ二乗、非心t、非心ベータ、非心F分布など、連続分布の離散混合表現を数値計算する方法を扱う論文。Poisson混合を用いる分布関数の評価で、計算上の困難や既存アルゴリズムの問題を検討する。",
+        "en": "This paper studies numerical computation for discrete mixtures of continuous distributions, including noncentral chi-square, t, beta, and F distributions. It examines computational difficulties in evaluating distribution functions represented as Poisson mixtures and limitations of existing algorithms."
+      }
+    },
+    "bernaards2005": {
+      "note": {
+        "ja": "因子分析の直交・斜交回転において、任意の回転基準を最適化する勾配射影アルゴリズムを説明した論文。基準関数と勾配を与えることで、複数の回転基準を統一的な枠組みで扱う。",
+        "en": "This paper describes gradient-projection algorithms for optimizing arbitrary rotation criteria in orthogonal and oblique factor rotation. By specifying a criterion function and its gradient, a range of rotation criteria can be handled within a common framework."
+      }
+    },
+    "berrut_trefethen2004": {
+      "note": {
+        "ja": "Lagrange補間をbarycentric形式で表す数値計算法を解説した論文。補間多項式を評価するための安定で効率的な公式を示し、数値補間アルゴリズムの標準的な参考資料となる。",
+        "en": "This paper explains the barycentric formulation of Lagrange interpolation. It presents stable and efficient formulas for evaluating the interpolation polynomial and is a standard reference for numerical interpolation algorithms."
+      }
+    },
+    "biggerstaff_jackson2008": {
+      "note": {
+        "ja": "一元配置ランダム効果メタ解析モデルにおけるCochranのQ統計量の厳密分布を導き、モーメント法や鞍点法による近似も提案した論文。異質性統計量の分布に基づく推論や区間推定の方法論的資料である。",
+        "en": "This paper derives the exact distribution of Cochran's Q statistic under a one-way random-effects meta-analysis model and proposes moment-based and saddlepoint approximations. It provides methodological support for inference and interval estimation based on the heterogeneity statistic."
+      }
+    },
+    "birch1964": {
+      "note": {
+        "ja": "層別化された2×2分割表における部分関連を検出する方法を扱う論文。条件付き独立性の帰無仮説を検定し、層を通じた関連が一定であるという対立仮説の下での性質を導く。",
+        "en": "This paper develops a method for detecting partial association in stratified 2×2 tables. It tests conditional independence and derives properties under an alternative in which the association is constant across strata."
+      }
+    },
+    "bishop_fienberg_holland1975": {
+      "note": {
+        "ja": "多次元分割表の理論と実践を体系的に扱う教科書。対数線形モデル、カテゴリカルデータの関連、モデル適合と推論などを解説し、多変量カテゴリカルデータ解析の基礎資料となる。",
+        "en": "A comprehensive textbook on the theory and practice of discrete multivariate analysis. It covers loglinear models, associations in categorical data, model fit, and inference, and is a foundational reference for multivariate categorical-data analysis."
+      }
+    },
+    "bissell1990": {
+      "note": {
+        "ja": "工程能力指数の標本変動を検討し、代表的な指数の標準誤差と信頼区間を近似する方法を示した論文。工程能力指数を点推定だけでなく不確実性とともに評価するための資料である。",
+        "en": "This paper examines sampling variability in process capability indices and presents approximations for standard errors and confidence intervals for commonly used indices. It supports evaluating capability estimates together with their uncertainty rather than as point estimates alone."
+      }
+    },
+    "blanche2013": {
+      "note": {
+        "ja": "打ち切りと競合リスクを伴う生存データに対する時点依存ROC曲線のAUCを推定・比較する方法を提案した論文。特異度の定義が競合イベントの扱いによって異なる点を整理し、逆確率打ち切り重み付けによる推定量、信頼区間、同一対象者で測定したマーカー間の比較を扱う。",
+        "en": "This paper proposes methods for estimating and comparing time-dependent ROC AUCs with censored survival outcomes and competing risks. It distinguishes definitions of specificity based on how competing events are handled and develops inverse-probability-of-censoring-weighted estimators, confidence intervals, and comparisons of markers measured on the same subjects."
+      }
+    },
+    "bland_altman2007": {
+      "note": {
+        "ja": "同一個人から複数回得られた測定値を含む測定法比較で、一致限界を解析する方法を扱う論文。真の測定対象が時間とともに変化する場合と一定の場合を区別し、クラスター化・反復測定データへの拡張を示す。",
+        "en": "This paper addresses limits-of-agreement analysis when method-comparison data include multiple observations per individual. It distinguishes settings in which the underlying true value changes over time from those in which it remains constant and develops methods for clustered and repeated measurements."
+      }
+    },
+    "bland1986": {
+      "note": {
+        "ja": "臨床測定における2つの測定法の一致を評価する方法を提示した原著論文。相関係数だけでは一致を評価できないことを指摘し、差のプロットと一致限界を用いる方法を説明する。",
+        "en": "The original paper presenting methods for assessing agreement between two clinical measurement methods. It explains why correlation alone is inadequate for assessing agreement and describes the use of plots of differences and limits of agreement."
+      }
+    },
+    "bland1999": {
+      "note": {
+        "ja": "測定法比較研究における一致限界の方法を整理した総説。差と測定値の大きさの関係、対数変換や回帰による比例誤差への対応、信頼区間、反復測定データへの拡張を扱う。",
+        "en": "A review of limits-of-agreement methods in method-comparison studies. It discusses relationships between differences and measurement magnitude, proportional bias addressed through logarithmic transformations or regression, confidence intervals, and extensions to repeated-measures data."
+      }
     }
   }
 }
