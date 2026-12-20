@@ -13828,14 +13828,58 @@
     },
     "jis_z9021_1998": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "standard number",
+          "title (Japanese and English)",
+          "publication date",
+          "publisher",
+          "deliberating body",
+          "withdrawal date",
+          "replacement standard"
+        ],
+        "issues": [
+          {
+            "field": "corporate author role",
+            "existingValue": "Japanese Industrial Standards Committee in the authors field",
+            "proposedValue": "Retain only as the deliberating body; identify Japanese Standards Association as publisher and do not imply that JISC is the commercial publisher.",
+            "explanation": "The JSA catalogue identifies JSA as the drafting body and publisher, while the original title page says the standard was deliberated by the Japanese Industrial Standards Committee and issued by JSA. The current author-field representation conflates these roles."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Japanese Standards Association (official standard catalogue)",
+            "url": "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+9021%3A1998",
+            "checkedOn": "2026-12-21",
+            "supports": "Standard number, Japanese and English titles, publication date 31 October 1998, withdrawal date 20 December 2016, publisher, and migration destination JIS Z 9020-2:2016.",
+            "notes": "The official catalogue says the standard was abolished and migrated to JIS Z 9020-2:2016; it identifies JSA as the drafting body."
+          },
+          {
+            "source": "Original JIS title page (JSA preview PDF)",
+            "url": "https://webdesk.jsa.or.jp/preview/pre_jis_z_09021_000_000_1998_j_pr10_i4.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title and number, 1998 revision, 2008 confirmation, deliberating body Japanese Industrial Standards Committee, and JSA as publisher.",
+            "notes": "The title page explicitly distinguishes the committee's deliberation from JSA's publication role."
+          },
+          {
+            "source": "Japanese Standards Association (official JIS Z 9020-2:2016 preview)",
+            "url": "https://webdesk.jsa.or.jp/preview/pre_jis_z_09020_002_000_2016_j_ed10_ch.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "The 2016 replacement standard's foreword explicitly states that JIS Z 9021:1998 is abolished and replaced by JIS Z 9020-2:2016.",
+            "notes": "The 2016 foreword confirms the transition. A separate current-standard check is needed before describing 2016 as the current version."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "replacement-standard status",
+            "existingValue": "The note says the successor is the JIS Z 9020-2 series and implies the catalogue confirms the current standard.",
+            "proposedValue": "Specify that JIS Z 9020-2:2016 replaced JIS Z 9021:1998, then note that the 2016 edition was itself withdrawn/replaced by later 2023/2025 editions.",
+            "explanation": "The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -13850,10 +13894,27 @@
     },
     "joanes_gill1998": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Royal Statistical Society (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssd/article-abstract/47/1/183/7123309",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 47, issue 1, April 1998, pages 183–189, DOI, and abstract.",
+            "notes": "The publisher distinguishes the April 1998 issue year from the platform's 2002 online-publication metadata; the protected 1998 year is correct."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13872,10 +13933,27 @@
     },
     "johnson_kotz_balakrishnan1994_v1": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://www.wiley.com/en-us/shop/general-introductory-statistics/continuous-univariate-distributions-volume-1-2nd-edition-p-9780471584957",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, second edition, October 1994, publisher, ISBN 978-0-471-58495-7, and 784 pages.",
+            "notes": "The official publisher page matches the protected title, author list, edition, year, and ISBN."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13894,10 +13972,27 @@
     },
     "johnson_kotz_balakrishnan1995_v2": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://www.wiley.com/en-us/shop/general-introductory-statistics/continuous-univariate-distributions-volume-2-2nd-edition-p-9780471584940",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, second edition, May 1995, publisher, ISBN 978-0-471-58494-0, and 752 pages.",
+            "notes": "The official publisher page matches the protected record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13916,10 +14011,34 @@
     },
     "johnson_kotz_kemp1992_discrete": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Indiana University Libraries (IUCAT catalogue)",
+            "url": "https://iucat.iu.edu/iuc/4202687",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order including Adrienne W. Kemp, second edition, 1992, Wiley, ISBN 0-471-54897-9, and xx + 565 pages.",
+            "notes": "The library catalogue confirms the original second edition and exact ISBN."
+          },
+          {
+            "source": "Google Books bibliographic record",
+            "url": "https://books.google.com/books/about/Univariate_Discrete_Distributions.html?id=nttQAAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, 1992, Wiley, second edition, ISBN, and 565-page extent.",
+            "notes": "The record independently confirms the edition and book extent."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13938,10 +14057,29 @@
     },
     "jolliffe2002_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/b98835",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, second edition, 2002 copyright and publication date, Springer, series, DOI, hardcover ISBN, eBook ISBN, and 488-page extent.",
+            "notes": "The publisher page exactly matches the protected DOI, hardcover ISBN 978-0-387-95442-4, and edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13960,10 +14098,34 @@
     },
     "jonckheere1954": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/41/1-2/133/456667",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 41, combined issue 1–2, June 1954, pages 133–145, DOI, and abstract.",
+            "notes": "The publisher page matches the protected citation exactly."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i315422",
+            "checkedOn": "2026-12-21",
+            "supports": "Article title, author, pages 133–145, and archive DOI.",
+            "notes": "The issue contents independently confirm the article's page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13982,10 +14144,27 @@
     },
     "jones1980_arma": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1980.10486171",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 22, issue 3, pages 389–395, DOI, and abstract.",
+            "notes": "The publisher record identifies maximum-likelihood fitting of ARMA models with missing observations."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14004,10 +14183,32 @@
     },
     "jpa_manual": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "webpage title",
+          "corporate author",
+          "official URL",
+          "current edition date",
+          "document scope",
+          "APA edition"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Japanese Psychological Association (official manual page)",
+            "url": "https://psych.or.jp/manual/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, corporate author, official URL, 2022 edition, and current web-magazine availability.",
+            "notes": "The page identifies the 2022 edition and its Japanese/English versions; the webpage itself has no publication year, so the YAML null year is appropriate."
+          },
+          {
+            "source": "Japanese Psychological Association (official 2022 manual PDF)",
+            "url": "https://psych.or.jp/wp-content/uploads/2019/02/The-JPA-Publication-Manual.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "The 2022 revised edition, intended journals, scope, and APA Publication Manual 7th edition as a source for changes.",
+            "notes": "The preface explicitly states that the 2022 revision incorporated necessary changes in line with APA 7th edition; the manual also sets Japanese-specific journal rules."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14026,10 +14227,41 @@
     },
     "juran1951_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "creator name",
+          "creator role",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "page count"
+        ],
+        "issues": [
+          {
+            "field": "creator role",
+            "existingValue": "Joseph M. Juran is represented only as author",
+            "proposedValue": "Represent Joseph M. Juran as editor (or explicitly as editor/author according to the chosen bibliography schema)",
+            "explanation": "The National Diet Library catalogue describes Juran as the author, while the original Google Books metadata and book record identify him as editor. The title-page role should be used consistently."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000006236427",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, first edition, author name, McGraw-Hill, 1951, series, and 800-page extent.",
+            "notes": "The NDL catalogue lists Joseph M. Juran as author."
+          },
+          {
+            "source": "Google Books / University of Michigan digitized copy metadata",
+            "url": "https://books.google.com/books/about/Quality_control_Handbook.html?id=3eFTAAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, Joseph M. Juran, McGraw-Hill, 1951, 800 pages, and role 'Editor'.",
+            "notes": "The digitized copy metadata labels Juran as editor; this role difference should be resolved from the original title page."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
