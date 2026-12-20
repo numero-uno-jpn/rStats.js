@@ -8773,10 +8773,34 @@
     },
     "friedman1937": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1937.10503522",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 32, issue 200, pages 675–701, and DOI.",
+            "notes": "The publisher page identifies the article and matches the protected DOI and page range."
+          },
+          {
+            "source": "Hoover Institution (Milton Friedman Papers)",
+            "url": "https://miltonfriedman.hoover.org/objects/57342/the-use-of-ranks-to-avoid-the-assumption-of-normality-implic?ctx=833ee093df611730776d3ec8562c5b90d7b8c7f6&idx=15",
+            "checkedOn": "2026-12-21",
+            "supports": "Author, title, and publication year.",
+            "notes": "The archival record independently identifies the 1937 JASA article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9388,10 +9412,47 @@
     },
     "golub_reinsch1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": "10.1007/BF02163327",
+            "proposedValue": "10.1007/BF02163027",
+            "explanation": "The protected DOI does not identify this article. Springer-linked bibliographic records and Crossref-derived catalogues identify 10.1007/BF02163027 for the Golub–Reinsch paper."
+          },
+          {
+            "field": "issue",
+            "existingValue": null,
+            "proposedValue": "5",
+            "explanation": "The article is in volume 14, issue 5; the protected record omits the issue number."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Springer-linked article DOI and bibliographic records",
+            "url": "https://doi.org/10.1007/BF02163027",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 14, issue 5, pages 403–420, and corrected DOI.",
+            "notes": "ScienceOpen and CiNii/Crossref records identify the same Springer article with DOI 10.1007/BF02163027; multiple independent records agree on issue 5."
+          },
+          {
+            "source": "Springer Nature (publisher citation in a journal article)",
+            "url": "https://link.springer.com/article/10.1007/s11075-022-01459-9",
+            "checkedOn": "2026-12-21",
+            "supports": "Independent publisher citation of Golub and Reinsch (1970), Numerische Mathematik 14, pages 403–420.",
+            "notes": "The Springer article's reference list independently confirms the title, authors, journal, volume, pages, and year."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9410,10 +9471,26 @@
     },
     "golub_van_loan2013_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Johns Hopkins University Press (official publisher)",
+            "url": "https://www.press.jhu.edu/books/title/10678/matrix-computations",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, fourth edition, publication date, page count, ISBN, DOI, and publisher.",
+            "notes": "The publisher record identifies the fourth edition published 15 February 2013 and gives matching ISBN 9781421407944 and DOI 10.56021/9781421407944."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9432,10 +9509,27 @@
     },
     "gonzalez1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1475-6811.1999.tb00203.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 6, issue 4, pages 449–469, DOI, and abstract.",
+            "notes": "The publisher record's issue citation and abstract identify distinguishable dyads and methods for separating dyad-level and individual-level components."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9454,10 +9548,34 @@
     },
     "goodman1954": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1954.10501231",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 49, issue 268, pages 732–764, DOI, and abstract.",
+            "notes": "The publisher record confirms the article's bibliographic details and describes measures of association for cross-classified populations."
+          },
+          {
+            "source": "JSTOR (official archive)",
+            "url": "https://www.jstor.org/pss/2281536",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, journal, volume, issue, pages, and JSTOR DOI.",
+            "notes": "The JSTOR record independently confirms the article identity; the publisher DOI in the protected record also resolves to this article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9476,10 +9594,27 @@
     },
     "goulet_pelletier_cousineau2018": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The Quantitative Methods for Psychology (official journal site)",
+            "url": "https://www.tqmp.org/RegularArticles/vol14-4/p242/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, pages 242–265, DOI, abstract, and notice of an erratum in volume 15(1), page 54.",
+            "notes": "The journal page confirms the protected bibliographic metadata and explicitly reports a subsequent erratum; annotation review should inspect that erratum before approving formula-specific claims."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9498,10 +9633,27 @@
     },
     "gower_ross1969": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/18/1/54/6882518",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 18, issue 1, pages 54–64, DOI, and abstract.",
+            "notes": "The publisher abstract describes the relationship between minimum spanning trees and single-linkage clustering."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9520,10 +9672,27 @@
     },
     "gower1966": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/53/3-4/325/246598",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 53, issue 3–4, pages 325–338, DOI, and abstract.",
+            "notes": "The publisher abstract describes Euclidean representation of multivariate samples from inter-point distances and coordinate reconstruction using principal axes."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -9542,10 +9711,27 @@
     },
     "gower1971": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i323021",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 27, issue 4, pages 857–871, and DOI.",
+            "notes": "The December 1971 Biometrics issue contents list the Gower article and matching page range and DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
