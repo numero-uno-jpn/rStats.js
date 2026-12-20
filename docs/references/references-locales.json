@@ -3040,6 +3040,66 @@
         "ja": "線形代数と関数最小化の数値アルゴリズムをまとめた第2版教科書（1990年）。Nelder–Mead法（Algorithm 19）、BFGS系準Newton法（Algorithm 21）、共役勾配法（Algorithm 22）など、実装手順と数値安定性を説明する。rStats.jsの`optim`におけるこれらの最適化法の実装参照資料であり、L-BFGS-Bなど別の出典を持つ手法とは区別する。",
         "en": "The second edition (1990) is a compact textbook of numerical algorithms for linear algebra and function minimization. It documents implementation steps and numerical considerations for Nelder–Mead (Algorithm 19), a BFGS-type quasi-Newton method (Algorithm 21), and conjugate gradients (Algorithm 22). It is an implementation reference for these methods in rStats.js's `optim` and should be distinguished from methods such as L-BFGS-B, which have separate sources."
       }
+    },
+    "nelson1984": {
+      "note": {
+        "ja": "Shewhart管理図で特殊原因を検出する8つの補助的判定規則を提案した論文。rStats.jsの`shewhartRules`は、管理限界外の点と、設定可能な連続点数が中心線の同じ側に並ぶrun-length条件を検出するが、Nelsonの8規則すべてを実装しているわけではない。既定runLength=7もNelsonの標準的な9点ルールとは異なるため、APIの適用範囲を区別する。",
+        "en": "This paper proposes eight supplementary decision rules for detecting special causes on Shewhart control charts. rStats.js's `shewhartRules` detects points beyond the control limits and a configurable run-length condition for consecutive points on the same side of the centre line, but it does not implement all eight Nelson rules. Its default `runLength=7` also differs from the canonical nine-point rule, so the API's scope must be distinguished from the full Nelson rule set."
+      }
+    },
+    "nemenyi1963": {
+      "note": {
+        "ja": "順位に基づく分布自由な多重比較法を体系化したPrinceton大学博士論文。Kruskal–Wallis後の全ペア比較では平均順位差をstudentized-range分布で評価し、Friedman型ブロック計画ではブロック内順位差を用いる。rStats.jsの`kwAllPairsNemenyiTest`・`frdAllPairsNemenyiTest`・`frdManyOneNemenyiTest`の主要な方法論的出典であり、tie補正や多対1の同時推論にはSachs（1997）、Wilcoxon–Wilcox（1964）など関連資料も用いる。",
+        "en": "This Princeton doctoral dissertation develops distribution-free multiple-comparison procedures based on ranks. For all-pairs comparisons after Kruskal–Wallis, mean-rank differences are evaluated using the studentized-range distribution; for Friedman-type block designs, within-block rank differences are used. It is a principal methodological source for rStats.js's `kwAllPairsNemenyiTest`, `frdAllPairsNemenyiTest`, and `frdManyOneNemenyiTest`; tie corrections and simultaneous many-to-one inference also rely on related sources such as Sachs (1997) and Wilcoxon and Wilcox (1964)."
+      }
+    },
+    "nenadic2007": {
+      "note": {
+        "ja": "Rの`ca`パッケージによる対応分析の実装を解説したソフトウェア論文。単純対応分析と多重対応分析、座標・寄与・慣性の要約、二次元・三次元の可視化を紹介する。対応分析そのものの原著ではなく、Greenacreらの理論・教科書をRで利用するためのソフトウェア資料であり、rStats.jsの`ca`・`mjca`実装の比較対象である。",
+        "en": "This software paper describes the implementation of correspondence analysis in R's `ca` package. It introduces simple and multiple correspondence analysis, summaries of coordinates, contributions and inertia, and two- and three-dimensional visualization. It is not the original source of correspondence-analysis theory; it is a software reference for using the theory and textbooks of Greenacre and others in R, and a software comparator for rStats.js's `ca` and `mjca`."
+      }
+    },
+    "newcombe1998": {
+      "note": {
+        "ja": "独立した2群の二項比率の差に対する信頼区間11方式を比較し、Wilson score区間を組み合わせるNewcombeのhybrid score intervalなど2方式を提案・評価した論文。rStats.jsの`binomDiffCI`・`propTest`などの比率差推論の直接の出典である。1999年のErratumがPubMedに記録されているが、その訂正内容は未確認のため、数式の最終的な正当性確認には訂正記事の本文確認が残る。オッズ比・比率比の区間を直接導く論文ではない。",
+        "en": "This paper compares eleven confidence-interval methods for the difference between two independent binomial proportions and develops and evaluates two new approaches, including Newcombe's hybrid score interval combining Wilson score intervals. It is a direct source for proportion-difference inference in rStats.js's `binomDiffCI` and `propTest`. PubMed records a 1999 erratum, but its content has not yet been checked; verification of the final formulas therefore requires review of the erratum itself. The paper is not a direct source for odds-ratio or proportion-ratio intervals."
+      }
+    },
+    "newcombe1998_independent_proportions": {
+      "note": {
+        "ja": "`newcombe1998`と同一のNewcombe（1998）論文を指す重複レコード。題名、著者、年、巻号、頁、DOI、PMIDが一致する。こちらのAPI対応は`metabin`のstudy-level risk differenceに関する理論的背景に限られ、メタ解析の統合推定量やMantel–Haenszel法の原著ではない。書誌上は`newcombe1998`を正規IDとして扱う。",
+        "en": "This is a duplicate record for the same Newcombe (1998) article as `newcombe1998`; title, author, year, volume, issue, pages, DOI, and PMID all match. Its API association is limited to theoretical background for the study-level risk difference in `metabin`; it is not an original source for meta-analytic pooling estimators or the Mantel–Haenszel method. Use `newcombe1998` as the canonical bibliographic ID."
+      }
+    },
+    "nist_dlmf2010": {
+      "note": {
+        "ja": "Olverら編のNIST Handbook of Mathematical Functions（2010）と、そのオンライン版であるDigital Library of Mathematical Functions（DLMF）の基礎資料。Gamma・Beta・Bessel・誤差関数、漸化式、級数、漸近展開、逆関数などの定義と数値的性質を参照する。印刷版の2010年刊行と、継続更新されるオンラインDLMFの版・更新日を区別して引用する。",
+        "en": "This record covers the NIST Handbook of Mathematical Functions edited by Olver and colleagues (2010) and its online counterpart, the Digital Library of Mathematical Functions (DLMF). It provides definitions and numerical properties for gamma, beta, Bessel, and error functions, including recurrences, series, asymptotic expansions, and inverse functions. Citations should distinguish the 2010 print handbook from the continuously updated online DLMF and identify the online version and release date."
+      }
+    },
+    "nocedal_wright2006_book": {
+      "note": {
+        "ja": "制約なし・制約付き非線形最適化の理論と実装を扱う第2版教科書。線探索、Newton・準Newton法、BFGS、信頼領域、内点・barrier法などを体系化し、rStats.jsの`optim`・`constrOptim`の理論的背景となる。L-BFGS-Bの具体的な実装出典はByrd–Lu–Nocedal–Zhu（1995）およびZhuら（1997）であり、本書と区別する。",
+        "en": "The second edition is a comprehensive textbook on theory and implementation of unconstrained and constrained nonlinear optimization. It covers line searches, Newton and quasi-Newton methods, BFGS, trust regions, and interior-point/barrier methods, providing theoretical background for rStats.js's `optim` and `constrOptim`. The specific implementation sources for L-BFGS-B are Byrd, Lu, Nocedal, and Zhu (1995) and Zhu et al. (1997), which should be distinguished from this textbook."
+      }
+    },
+    "obuchowski_lieber_wians2004": {
+      "note": {
+        "ja": "臨床化学・診断検査におけるROC曲線の利用、誤用、解析上の問題を整理したレビュー論文。ROC解析の研究設計、比較、臨床的解釈に関する背景資料であり、特定の分散推定式や検出力式の原著ではない。rStats.jsの`powerRocTest`における設計上の考慮事項の参考資料で、数値式の出典はObuchowski（1997）など個別の方法論文と区別する。",
+        "en": "This review discusses uses, misuses, and analytical problems of ROC curves in clinical chemistry and diagnostic testing. It provides background on study design, comparison, and clinical interpretation in ROC analysis, but is not the original source of a particular variance or power formula. It is a design-considerations reference for rStats.js's `powerRocTest`; numerical formulas should be attributed to specific methodological papers such as Obuchowski (1997)."
+      }
+    },
+    "obuchowski1997": {
+      "note": {
+        "ja": "二項正規（binormal）ROCモデルに基づく診断精度研究の標本サイズ決定法を導いた論文。AUCなどのROC指標の分散を標本サイズ計算に組み込み、検出力・精度に応じた設計表を示す。rStats.jsの`varRoc`のbinormal分散計算と`powerRocTest`の標本サイズ設計の主要な方法論的出典であり、部分AUCの共分散推定には他の資料も併用する。",
+        "en": "This paper develops sample-size determination for diagnostic-accuracy studies under a binormal ROC model. It incorporates variances of ROC indices such as AUC into sample-size calculations and provides design tables for specified power and precision. It is a principal methodological source for binormal variance calculations in rStats.js's `varRoc` and sample-size design in `powerRocTest`; covariance estimation for partial AUCs also relies on other references."
+      }
+    },
+    "oehlert1992_delta": {
+      "note": {
+        "ja": "関数の推定量に対する一次Taylor展開から、変換後の分散・共分散を近似するdelta methodを簡潔に解説した論文。ヤコビアンを用いて元の推定量の共分散行列を変換する基本式を示す。rStats.jsの`regrid`の尺度変換、対数比・対数率などの近似分散計算の理論的背景であり、二次近似や特定モデルの全推論を扱うものではない。",
+        "en": "This paper gives a concise account of the delta method, approximating the variance and covariance of a transformed estimator through a first-order Taylor expansion. It presents the basic Jacobian transformation of the covariance matrix of the original estimator. It provides theoretical background for scale transformations in rStats.js's `regrid` and approximate variances of log ratios and log rates; it does not cover second-order approximations or all inference for specific models."
+      }
     }
   }
 }
