@@ -304,6 +304,90 @@
         "ja": "単調性などの順序制約下における推定・検定とisotonic regressionを体系的に扱う教科書。pool-adjacent-violators algorithmを含む順序制約付き推論の理論的基礎として参照される。",
         "en": "A textbook providing a systematic treatment of estimation and testing under order restrictions, including monotonicity constraints and isotonic regression. It is a foundational reference for inference under order restrictions, including the pool-adjacent-violators algorithm."
       }
+    },
+    "barnard1947": {
+      "note": {
+        "ja": "2×2分割表に対するBarnardの無条件検定を提示した原著論文。独立した二項標本の成功確率の等しさを検定し、共通の nuisance parameter に関する扱いを含む。Fisherの条件付き検定とは異なり、両方の周辺度数を条件付けて固定しない。",
+        "en": "The original paper introducing Barnard's unconditional test for 2×2 tables. It tests equality of success probabilities in two independent binomial samples and addresses the nuisance parameter. Unlike Fisher's conditional test, it does not condition on and fix both margins."
+      }
+    },
+    "bartlett_mental_factors1937": {
+      "note": {
+        "ja": "因子分析における因子得点の推定法の基礎となった論文。独自性（uniqueness）を考慮した重み付き推定に基づくBartlett法の歴史的出典である。",
+        "en": "A foundational paper for estimating factor scores in factor analysis. It is the historical source of Bartlett's method, which uses weighted estimation accounting for uniquenesses."
+      }
+    },
+    "bartlett1937": {
+      "note": {
+        "ja": "十分統計量の性質と小標本検定を論じた論文で、等分散性を検定するBartlett検定の出典として引用される。検定は母集団の正規性を前提とし、正規性からの逸脱に敏感である。",
+        "en": "This paper discusses properties of sufficiency and small-sample tests and is cited as the source of Bartlett's test for homogeneity of variances. The test assumes normally distributed populations and is sensitive to departures from normality."
+      }
+    },
+    "bates_chambers1992": {
+      "note": {
+        "ja": "Statistical Models in Sの第10章「Nonlinear Models」。非線形モデルの統計的方法、S関数、モデル適合、目的関数のプロファイリング、最適化、非線形最小二乗アルゴリズムを扱う。rStats.jsの非線形回帰実装を理解するための方法論的・歴史的背景として参照する。",
+        "en": "Chapter 10, “Nonlinear Models,” in Statistical Models in S. It covers statistical methods for nonlinear models, S functions, model fitting, profiling the objective function, optimization, and nonlinear least-squares algorithms. It is a methodological and historical reference for understanding nonlinear regression implementations in rStats.js."
+      }
+    },
+    "bates_watts1988_book": {
+      "note": {
+        "ja": "非線形回帰分析の理論と実践を体系的に扱う教科書。反復推定、局所線形化、初期値、収束、モデル評価、推論などを解説し、非線形最小二乗法の方法論的背景となる。",
+        "en": "A comprehensive textbook on the theory and practice of nonlinear regression. It discusses iterative estimation, local linearization, starting values, convergence, model assessment, and inference, providing methodological background for nonlinear least squares."
+      }
+    },
+    "bates2015": {
+      "note": {
+        "ja": "Rのlme4パッケージにおける線形混合効果モデルの適合方法を解説した論文。lmerによるML/REML推定、プロファイル化された逸脱度・REML基準、モデル表現と数値最適化を扱う。本文は線形混合モデルを対象としており、glmerやnAGQの根拠として引用しない。",
+        "en": "This paper describes fitting linear mixed-effects models with the lme4 package for R. It covers ML/REML estimation with lmer, profiled deviance and REML criteria, model representation, and numerical optimization. It concerns linear mixed models and should not be cited as the source for glmer or nAGQ behavior."
+      }
+    },
+    "bauer_curran2005": {
+      "note": {
+        "ja": "固定効果・マルチレベル回帰における交互作用の解釈方法を整理した論文。単純傾斜検定とJohnson–Neyman法を説明し、条件付き効果が有意となる予測変数の範囲を評価する方法を扱う。",
+        "en": "This paper reviews methods for interpreting interactions in fixed-effects and multilevel regression. It explains simple-slope tests and the Johnson–Neyman technique for identifying ranges of a predictor over which conditional effects are statistically significant."
+      }
+    },
+    "baujat2002": {
+      "note": {
+        "ja": "メタ解析の異質性に寄与する研究を探索するBaujatプロットを提案した論文。横軸にCochranのQ統計量への各研究の寄与、縦軸に当該研究を除いた場合の統合効果への影響をとり、異質性の原因候補を視覚的に調べる。",
+        "en": "This paper introduces the Baujat plot for exploring studies that contribute to meta-analysis heterogeneity. The horizontal axis represents each study's contribution to Cochran's Q statistic, and the vertical axis represents its influence on the pooled effect when the study is omitted."
+      }
+    },
+    "beaton_tukey1974": {
+      "note": {
+        "ja": "多項式回帰における頑健・抵抗性のある適合方法を検討した論文。バンドスペクトルのデータを例に、モデル化、座標選択、最小二乗法の性質、頑健な適合手順を論じる。具体的な重み関数の出典として用いる場合は原文の式を照合する。",
+        "en": "This paper examines robust and resistant fitting methods for polynomial regression, using band-spectroscopic data as an example. It discusses model formulation, coordinate choice, properties of least squares, and robust fitting procedures. The original equations should be checked before citing it as the source of a specific weight function."
+      }
+    },
+    "begg_mazumdar1994": {
+      "note": {
+        "ja": "メタ解析の出版バイアスを評価するため、効果量とその分散の関係を順位相関で検定する方法を提案した論文。検定の検出力は研究数、選択機構、効果量推定値の分散範囲、真の効果量などに依存する。",
+        "en": "This paper proposes a rank-correlation method for assessing publication bias in meta-analysis by examining the relationship between effect estimates and their variances. Its power depends on factors including the number of studies, the selection mechanism, the range of variances, and the true effect size."
+      }
+    },
+    "begg1994": {
+      "note": {
+        "ja": "メタ解析の出版バイアスを評価するため、効果量とその分散の関係を順位相関で検定する方法を提案した論文。検定の検出力は研究数、選択機構、効果量推定値の分散範囲、真の効果量などに依存する。このIDはbegg_mazumdar1994と同一論文を指す重複候補として管理する。",
+        "en": "This paper proposes a rank-correlation method for assessing publication bias in meta-analysis by examining the relationship between effect estimates and their variances. Its power depends on factors including the number of studies, the selection mechanism, the range of variances, and the true effect size. This ID is tracked as a duplicate candidate for the same publication represented by begg_mazumdar1994."
+      }
+    },
+    "belisle1992": {
+      "note": {
+        "ja": "適応的な冷却スケジュールを含むシミュレーテッド・アニーリング法の収束定理を示した論文。一定の条件の下で、生成される状態列が目的関数の大域的最小値へ収束する性質を論じる。",
+        "en": "This paper establishes convergence theorems for simulated annealing algorithms, including algorithms with adaptive cooling schedules. Under specified conditions, it studies convergence of the generated states toward a global minimum of the objective function."
+      }
+    },
+    "bell_mccaffrey2002_report": {
+      "note": {
+        "ja": "多段抽出データの線形回帰で、通常の線形化による分散推定が小標本や影響の大きいPSUで下方に偏り得る問題を扱う。残差を調整するbias-reduced linearization（BRL）と、検定・信頼区間の自由度に用いるSatterthwaite近似を提案する。",
+        "en": "This paper addresses downward bias in conventional linearization variance estimators for linear regression with multistage samples, particularly with few or influential primary sampling units. It proposes bias-reduced linearization (BRL), based on adjusted residuals, and a Satterthwaite approximation for degrees of freedom in tests and confidence intervals."
+      }
+    },
+    "belsley_kuh_welsch1980_book": {
+      "note": {
+        "ja": "線形回帰における影響点、レバレッジ、残差、共線性などの診断方法を体系化した専門書。回帰モデルの適合結果を評価し、個々の観測値や説明変数が推定に与える影響を調べるための標準的資料である。",
+        "en": "A specialized textbook systematizing diagnostic methods for influential observations, leverage, residuals, and collinearity in linear regression. It is a standard reference for assessing regression fits and examining how individual observations or predictors affect estimates."
+      }
     }
   }
 }
