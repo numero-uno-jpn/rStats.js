@@ -1714,6 +1714,66 @@
         "ja": "ROC曲線を診断検査の精度評価に用いる理論と実務を概説したレビュー論文。ROC曲線による識別能の評価、検査間比較、尤度比による事後確率の更新、判定閾値の選択などを整理する。Youden指数そのものの原著ではなく、rStats.jsのROC解析や有病率・費用を考慮した閾値選択の背景資料である。",
         "en": "This review explains the theory and practice of using ROC plots to evaluate diagnostic-test accuracy. It covers discrimination, comparisons between tests, updating disease probabilities with likelihood ratios, and selecting decision thresholds. It is not the original source of the Youden index; it provides background for ROC analysis and threshold selection that may account for prevalence and costs in rStats.js."
       }
+    },
+    "agresti2002": {
+      "note": {
+        "ja": "カテゴリカルデータ解析の体系的な教科書（第2版）。分割表、ロジスティック回帰、対数線形モデルに加え、順序カテゴリ応答の累積リンクモデルや名義応答モデルを扱う。rStats.jsの`clm`および`polr`の理論的背景となる。第3版は2012年刊行であり、新しい研究では別レコード`agresti2012`も参照する。",
+        "en": "A comprehensive textbook on categorical data analysis (second edition). It covers contingency tables, logistic regression, log-linear models, and models for ordinal and nominal responses, including cumulative-link models. It provides theoretical background for rStats.js's `clm` and `polr`. A third edition appeared in 2012; for newer work, see the separate `agresti2012` record."
+      }
+    },
+    "armitage1955": {
+      "note": {
+        "ja": "自然な順序を持つ群において、比率や度数が増加・減少する線形傾向を検定する方法を提案した原著論文。群の順序スコアを利用するCochran–Armitage傾向検定の一方の基礎文献であり、rStats.jsの`propTrendTest`に直接関係する。",
+        "en": "This paper proposes a test for an increasing or decreasing linear trend in proportions or frequencies across naturally ordered groups. It is one of the foundational sources for the Cochran–Armitage trend test, which uses scores assigned to the group order, and is directly relevant to rStats.js's `propTrendTest`."
+      }
+    },
+    "austin2011": {
+      "note": {
+        "ja": "傾向スコアによるペアマッチング後の二値アウトカムについて、独立標本として扱う方法と対応のある方法をモンテカルロ・シミュレーションで比較した研究。McNemar検定と対応データ用の分散推定は、Pearsonカイ二乗検定や独立標本用の標準誤差に比べ、検討した条件で第一種過誤率・95%信頼区間の被覆率が名目値に近く、区間も狭かった。結論はペアマッチング後のリスク差（絶対リスク減少）に関するもので、すべての傾向スコア解析やアウトカムに一般化しない。",
+        "en": "This Monte Carlo study compares independent-sample and paired-sample inference for binary outcomes after propensity-score pair matching. In the scenarios studied, McNemar's test and paired-data variance estimates produced type I error rates and 95% confidence-interval coverage closer to their nominal values, with narrower intervals, than Pearson's chi-square test and independent-sample standard errors. The conclusions concern risk differences (absolute risk reductions) after pair matching and should not be generalized to every propensity-score analysis or outcome type."
+      }
+    },
+    "austin2011caliper": {
+      "note": {
+        "ja": "傾向スコア・マッチングで平均差（連続アウトカム）およびリスク差（二値アウトカム）を推定する場合のcaliper幅を、シミュレーションで比較した論文。ロジット変換した傾向スコアの標準偏差の0.2倍を推奨するが、これは検討した条件に基づく実用的な推奨値であり、すべての共変量構成・推定対象に対する普遍的な最適値ではない。",
+        "en": "This paper uses simulations to compare caliper widths for propensity-score matching when estimating differences in means (continuous outcomes) and risk differences (binary outcomes). It recommends a caliper equal to 0.2 times the standard deviation of the logit of the propensity score. This is a practical recommendation based on the scenarios studied, not a universally optimal value for every covariate structure or estimand."
+      }
+    },
+    "boschloo1970": {
+      "note": {
+        "ja": "Fisherの条件付き正確検定のp値を検定統計量として用い、帰無仮説下のヌイサンスパラメータについて棄却確率を最大化する非条件付き正確検定を提案した原著論文。Fisher検定の保守性を緩和し、片側Fisher–Boschloo検定は片側Fisher正確検定より一様に高い検出力を持つ。Lydersen et al.（2009）は2×2表の関連検定における非条件付き正確検定を有力な選択肢として推奨している。",
+        "en": "This paper proposes an unconditional exact test that uses Fisher's conditional exact p-value as its test statistic and maximizes the rejection probability over the nuisance parameter under the null hypothesis. It reduces the conservatism of Fisher's test; the one-sided Fisher–Boschloo test is uniformly more powerful than the one-sided Fisher exact test. Lydersen et al. (2009) recommend unconditional exact tests as a strong choice for testing association in 2×2 tables."
+      }
+    },
+    "cochran1950": {
+      "note": {
+        "ja": "対応のある標本で複数条件の比率を比較するCochranのQ検定を提示した原著論文。各対象を条件間で対応づけた二値データを扱い、2条件の場合のMcNemar検定を複数条件へ拡張する。反復測定やブロックデザインの二値アウトカムを比較する際の方法論的出典である。",
+        "en": "This paper presents Cochran's Q test for comparing proportions across multiple conditions in matched samples. It applies to binary outcomes measured under several conditions on the same subjects and extends the two-condition McNemar test to multiple conditions. It is a methodological source for comparing binary outcomes in repeated-measures and block designs."
+      }
+    },
+    "cochran1954": {
+      "note": {
+        "ja": "一般的なカイ二乗検定の近似精度を高める方法と適用条件を論じた論文。よく引用される期待度数の目安は、期待度数5未満のセルが全体の20%以下で、期待度数1未満のセルがないこと。順序群の比率傾向を検定する方法にも関係し、Armitage（1955）とともにCochran–Armitage検定の基礎文献となる。",
+        "en": "This paper discusses ways to strengthen common chi-square tests and the conditions under which their approximations are reliable. The frequently cited expected-frequency guideline is that no more than 20% of cells should have expected counts below 5 and no cell should have an expected count below 1. The paper also contributes to testing trends in proportions across ordered groups and, together with Armitage (1955), is a foundational source for the Cochran–Armitage test."
+      }
+    },
+    "cochran1977_book": {
+      "note": {
+        "ja": "標本調査の設計と推定を体系的に扱う第3版の教科書。単純無作為抽出、層化抽出、クラスター抽出、二段抽出、比推定・回帰推定などを説明し、調査ウェイトや標本設計を考慮した推定量の背景資料となる。一般の重み付き統計量すべての定義を与える文献ではない。",
+        "en": "The third edition is a comprehensive textbook on survey-sampling design and estimation. It covers simple random sampling, stratified sampling, cluster sampling, multistage sampling, and ratio and regression estimators, providing background for survey weights and design-based estimation. It is not a source for the definition of every kind of weighted statistic."
+      }
+    },
+    "cochrane_handbook_v6": {
+      "note": {
+        "ja": "Cochrane共同計画による介入研究の系統的レビューを実施・維持するための方法論的ハンドブック。Version 6.4（2023年8月版）の第10章は、データ解析とメタ解析、効果指標、固定効果・ランダム効果モデル、異質性評価などを扱う。これは特定の推定量の原著ではなく、レビュー実務の指針である。引用時には使用した版を明記すること。現在のオンライン版は後続版へ更新されている。",
+        "en": "The Cochrane Handbook is methodological guidance for conducting and maintaining systematic reviews of healthcare interventions. Chapter 10 of Version 6.4 (August 2023) covers data analysis and meta-analysis, including effect measures, fixed- and random-effects models, and assessment of heterogeneity. It is guidance for review practice, not the original source of a particular estimator. The version used should be stated when citing it; the online Handbook has since been updated."
+      }
+    },
+    "dersimonian1986": {
+      "note": {
+        "ja": "ランダム効果メタ解析の枠組みと、研究間の効果の異質性を取り込む非反復型の推定手順を提案した原著論文。DerSimonian–Laird（DL）法は、研究間分散τ²をモーメント法で推定し、その後に統合効果を求める代表的な方法の一つである。広く使われてきた方法だが、他のτ²推定量と同一視したり、常に最良とみなしたりしない。",
+        "en": "This paper introduces a random-effects framework for meta-analysis and a non-iterative procedure that incorporates heterogeneity in treatment effects across studies. The DerSimonian–Laird (DL) method estimates the between-study variance τ² by a method-of-moments procedure and then computes the pooled effect. It is a widely used approach, but should not be conflated with other τ² estimators or treated as universally optimal."
+      }
     }
   }
 }
