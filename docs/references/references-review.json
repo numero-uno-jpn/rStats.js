@@ -17095,10 +17095,27 @@
     },
     "linzer2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v042i10",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 42, issue 10, pages 1–29, DOI, publication date 14 June 2011, and abstract.",
+            "notes": "The abstract confirms poLCA's latent-class and latent-class regression models for polytomous outcomes."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17117,10 +17134,27 @@
     },
     "ljung_box1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/65/2/297/236869",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 65, issue 2, August 1978, pages 297–303, DOI, and abstract.",
+            "notes": "The abstract describes the modified portmanteau lack-of-fit test for ARMA models and its robustness/power considerations."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17139,10 +17173,27 @@
     },
     "lloyd1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "IEEE Xplore (official journal publisher)",
+            "url": "https://ieeexplore.ieee.org/abstract/document/1056489/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 28, issue 2, March 1982, pages 129–137, DOI, and abstract.",
+            "notes": "The abstract describes least-squares quantization for pulse-code modulation and finite-level optimal quantizers."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17161,10 +17212,48 @@
     },
     "lme4_manual_2_0_6_2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "software title",
+          "version",
+          "release date",
+          "authors/maintainers",
+          "publisher/repository",
+          "versioned source archive",
+          "manual URL",
+          "package DOI"
+        ],
+        "issues": [
+          {
+            "field": "package DOI / version specificity",
+            "existingValue": "10.32614/CRAN.package.lme4 is presented beside version 2.0-6",
+            "proposedValue": "Keep the DOI as the package-level identifier, but identify 2.0-6 using the archived versioned source/manual URL and its release date; do not imply the DOI resolves specifically to 2.0-6.",
+            "explanation": "The CRAN DOI resolves to the current lme4 package record, now version 2.1-0, whereas 2.0-6 is an archived release from 16 July 2026. The exact version is unambiguously identified by its archived source tarball and news entry."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "CRAN (official version archive)",
+            "url": "https://cran.r-project.org/src/contrib/Archive/lme4/",
+            "checkedOn": "2026-12-21",
+            "supports": "The archived source file lme4_2.0-6.tar.gz and its upload timestamp 16 July 2026.",
+            "notes": "The archive confirms version 2.0-6 and the exact release date."
+          },
+          {
+            "source": "CRAN (official lme4 news)",
+            "url": "https://cran.r-project.org/web/packages/lme4/news.html",
+            "checkedOn": "2026-12-21",
+            "supports": "The 2.0-6 release heading dated 2026-07-16 and its version-specific changes.",
+            "notes": "The news page identifies the version and date."
+          },
+          {
+            "source": "CRAN (current package page)",
+            "url": "https://cran.r-project.org/web/packages/lme4/index.html",
+            "checkedOn": "2026-12-21",
+            "supports": "The current CRAN package is now version 2.1-0, not 2.0-6.",
+            "notes": "The DOI is package-level/current and must not be presented as a version-specific DOI for the archived 2.0-6 release."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17183,10 +17272,38 @@
     },
     "loader2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "initial manuscript date",
+          "linked PDF revision date",
+          "publisher/institution"
+        ],
+        "issues": [
+          {
+            "field": "year / linked manuscript version",
+            "existingValue": "2000",
+            "proposedValue": "Distinguish the July 9, 2000 initial manuscript from the February 5, 2002 revised PDF currently linked.",
+            "explanation": "The 2000 manuscript and 2002 PDF are distinct dated versions of the same technical note. The record's year 2000 is supported for the initial manuscript, but the linked file is dated 2002."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Original 2000 manuscript copy",
+            "url": "https://lists.gnu.org/archive/html/octave-maintainers/2011-09/pdfK0uKOST642.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Catherine Loader, and manuscript date July 9, 2000.",
+            "notes": "The first page explicitly dates the original note 9 July 2000."
+          },
+          {
+            "source": "Revised Bell Labs/Lucent report PDF",
+            "url": "https://people.math.ethz.ch/~maechler/doc/CLoader-dbinom-2002.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Same title and author, Lucent Technologies affiliation, revised report date February 5, 2002, and abstract.",
+            "notes": "The linked PDF is explicitly dated 5 February 2002, explaining the filename suffix and the date mismatch."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17205,10 +17322,27 @@
     },
     "lumley2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v009i08",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 9, issue 1, pages 1–19, DOI, publication date 15 April 2004, and abstract.",
+            "notes": "The abstract confirms software for complex survey analysis using explicit sampling schemes or replication weights and variance estimation by replication or linearization."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17227,10 +17361,34 @@
     },
     "lumley2010_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470580066",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Thomas Lumley, first publication date 15 February 2010, publisher, print ISBN 9780470284308, online ISBN 9780470580066, DOI, and copyright year.",
+            "notes": "The publisher record confirms both print and e-book identifiers and the 2010 edition."
+          },
+          {
+            "source": "Wiley print-book page",
+            "url": "https://www.wiley.com/en-us/Complex%2BSurveys%3A%2BA%2BGuide%2Bto%2BAnalysis%2BUsing%2BR-p-9780470284308",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, March 2010 print publication, ISBN, and 296-page extent.",
+            "notes": "The print page confirms the protected ISBN and physical edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17303,10 +17461,36 @@
     },
     "mackinnon_lockwood_williams2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/full/10.1207/s15327906mbr3901_4",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 39, issue 1, pages 99–128, DOI, and abstract.",
+            "notes": "The publisher abstract compares the product-of-coefficients distribution and resampling approaches for indirect-effect confidence limits."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20157642/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication date, title, authors and order, journal, volume, issue, first page, DOI, PMID, and PMCID.",
+            "notes": "PubMed's abbreviated page field gives only the first page; the publisher supplies the full page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17325,10 +17509,27 @@
     },
     "mackinnon_white1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0304407685901587",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 29, issue 3, September 1985, pages 305–325, DOI, and abstract.",
+            "notes": "The abstract describes HC covariance estimators and small-sample comparisons, including the jackknife-based estimator."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -17347,10 +17548,33 @@
     },
     "macqueen1967": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "chapter title",
+          "author",
+          "publication year",
+          "book title",
+          "volume",
+          "publisher",
+          "page range"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of California, Berkeley Digital Collections (original proceedings scan)",
+            "url": "https://digicoll.lib.berkeley.edu/record/113015?v=pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author J. MacQueen, original proceedings volume I, Statistics, and pages 281–297.",
+            "notes": "The Berkeley archive is the source institution for the original proceedings and confirms the full chapter pagination."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1570854174938309120",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1967, Proceedings of the Fifth Berkeley Symposium, volume 1, University of California Press, pages 281–297.",
+            "notes": "The national library catalogue independently confirms the chapter citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
