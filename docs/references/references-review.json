@@ -277,7 +277,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The claim that a fourth edition was published in 2024 was not substantiated by the publisher evidence reviewed."
+            "explanation": "The claim that a fourth edition was published in 2024 was not substantiated by the publisher evidence reviewed.",
+            "evidence": [
+              {
+                "source": "Wiley (official book publisher)",
+                "url": "https://www.wiley.com/en-us/Categorical%2BData%2BAnalysis%2C%2B3rd%2BEdition-p-9780470463635",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The claim that a fourth edition was published in 2024 was not substantiated by the publisher evidence reviewed.",
+                "notes": "The publisher distinguishes the hardcover ISBN and the later e-book ISBN/publication date."
+              }
+            ]
           }
         ]
       },
@@ -688,7 +697,16 @@
             "field": "historical attribution",
             "existingValue": "Described as the original proposal of the Anderson–Darling test",
             "proposedValue": "Describe as the 1954 paper on the test/critical values; distinguish the 1952 foundational paper",
-            "explanation": "Anderson and Darling's foundational asymptotic theory appeared in 1952, Annals of Mathematical Statistics 23(2):193–212, DOI 10.1214/aoms/1177729437."
+            "explanation": "Anderson and Darling's foundational asymptotic theory appeared in 1952, Annals of Mathematical Statistics 23(2):193–212, DOI 10.1214/aoms/1177729437.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis / JASA",
+                "url": "https://doi.org/10.1080/01621459.1954.10501232",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning historical attribution: Anderson and Darling's foundational asymptotic theory appeared in 1952, Annals of Mathematical Statistics 23(2):193–212, DOI 10.1214/aoms/1177729437.",
+                "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+              }
+            ]
           }
         ]
       },
@@ -748,7 +766,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "This paper is not the original proposal of the Anderson–Darling test; it presents large-sample critical values. The foundational paper is Anderson and Darling (1952)."
+            "explanation": "This paper is not the original proposal of the Anderson–Darling test; it presents large-sample critical values. The foundational paper is Anderson and Darling (1952).",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1954.10501232",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: This paper is not the original proposal of the Anderson–Darling test; it presents large-sample critical values. The foundational paper is Anderson and Darling (1952).",
+                "notes": "The publisher abstract describes tabulated large-sample significance points for the previously introduced Anderson–Darling goodness-of-fit test."
+              },
+              {
+                "source": "JSTOR (official archive; issue table of contents)",
+                "url": "https://www.jstor.org/stable/i314147",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: This paper is not the original proposal of the Anderson–Darling test; it presents large-sample critical values. The foundational paper is Anderson and Darling (1952).",
+                "notes": "The December 1954 issue lists this as pages 765–769; the DOI resolves to the same article."
+              }
+            ]
           }
         ]
       },
@@ -1128,7 +1162,23 @@
             "field": "Japanese annotation / scope",
             "existingValue": "The current note includes broad claims about rapidly increasing citations and describes the author as a leading authority; it also risks generalizing the recommendation beyond the study's binary risk-difference setting.",
             "proposedValue": "Limit the annotation to the Monte Carlo comparison of paired versus independent methods for binary outcomes and risk differences in propensity-score matched pairs; remove unsupported biographical and citation-trend claims.",
-            "explanation": "The article's abstract and methods specify propensity-score matched pairs, dichotomous outcomes, risk differences, McNemar's test, and paired versus independent variance estimates. The broad biographical and citation claims are not needed to describe the study."
+            "explanation": "The article's abstract and methods specify propensity-score matched pairs, dichotomous outcomes, risk differences, McNemar's test, and paired versus independent variance estimates. The broad biographical and citation claims are not needed to describe the study.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/21337595/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / scope: The article's abstract and methods specify propensity-score matched pairs, dichotomous outcomes, risk differences, McNemar's test, and paired versus independent variance estimates. The broad biographical and citation claims are not needed to describe the study.",
+                "notes": "The record identifies the 2011 paper and its focus on inference for absolute risk reductions in propensity-score-matched samples."
+              },
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/sim.4200",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / scope: The article's abstract and methods specify propensity-score matched pairs, dichotomous outcomes, risk differences, McNemar's test, and paired versus independent variance estimates. The broad biographical and citation claims are not needed to describe the study.",
+                "notes": "The publisher record matches the DOI and bibliographic details; the full text describes one-to-one propensity-score matching and paired versus unpaired inference."
+              }
+            ]
           }
         ]
       },
@@ -1182,7 +1232,23 @@
             "field": "Japanese annotation / caliper scale",
             "existingValue": "The current note specifies 0.2 times the pooled standard deviation of the logit propensity score.",
             "proposedValue": "Specify 0.2 times the standard deviation of the logit of the propensity score; do not describe it as a pooled standard deviation.",
-            "explanation": "The publisher abstract states 0.2 of the standard deviation of the logit of the propensity score. The paper's simulation setup defines the caliper relative to the variance of the logit propensity score; it does not characterize the recommended quantity as a pooled standard deviation. The recommendation is also conditional on the study scenarios."
+            "explanation": "The publisher abstract states 0.2 of the standard deviation of the logit of the propensity score. The paper's simulation setup defines the caliper relative to the variance of the logit propensity score; it does not characterize the recommended quantity as a pooled standard deviation. The recommendation is also conditional on the study scenarios.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/pst.433",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / caliper scale: The publisher abstract states 0.2 of the standard deviation of the logit of the propensity score. The paper's simulation setup defines the caliper relative to the variance of the logit propensity score; it does not characterize the recommended quantity as a pooled standard deviation. The recommendation is also conditional on the study scenarios.",
+                "notes": "The abstract describes Monte Carlo simulations to estimate caliper widths for mean differences and risk differences; the work is specifically about propensity-score matching."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/20925139/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / caliper scale: The publisher abstract states 0.2 of the standard deviation of the logit of the propensity score. The paper's simulation setup defines the caliper relative to the variance of the logit propensity score; it does not characterize the recommended quantity as a pooled standard deviation. The recommendation is also conditional on the study scenarios.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
@@ -1243,7 +1309,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The reviewed paper is a practical methods article; the claim that it demonstrated extreme-weight effects in simulation is unsupported."
+            "explanation": "The reviewed paper is a practical methods article; the claim that it demonstrated extreme-weight effects in simulation is unsupported.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26238958/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The reviewed paper is a practical methods article; the claim that it demonstrated extreme-weight effects in simulation is unsupported.",
+                "notes": "Publication record checked during the reference audit."
+              },
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.6607",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The reviewed paper is a practical methods article; the claim that it demonstrated extreme-weight effects in simulation is unsupported.",
+                "notes": "The publisher confirms the DOI and publication details; first online publication and issue publication dates are distinguished."
+              }
+            ]
           }
         ]
       },
@@ -1367,7 +1449,16 @@
             "field": "methods listed",
             "existingValue": "Claims the paper covers Egger and Begg tests",
             "proposedValue": "Describe the methods actually used: Harbord test, trim-and-fill, and limit meta-analysis",
-            "explanation": "Full text search finds no Begg procedure; the example reports the Harbord test, trim-and-fill, and limit meta-analysis. Egger's test is cited as motivation for limit meta, not as the paper's direct test in the example."
+            "explanation": "Full text search finds no Begg procedure; the example reports the Harbord test, trim-and-fill, and limit meta-analysis. Egger's test is cited as motivation for limit meta, not as the paper's direct test in the example.",
+            "evidence": [
+              {
+                "source": "BMJ / PubMed full text",
+                "url": "https://mentalhealth.bmj.com/content/22/4/153",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning methods listed: Full text search finds no Begg procedure; the example reports the Harbord test, trim-and-fill, and limit meta-analysis. Egger's test is cited as motivation for limit meta, not as the paper's direct test in the example.",
+                "notes": "Third screening batch; official publisher, journal, institutional, or authoritative library evidence."
+              }
+            ]
           }
         ]
       },
@@ -1746,7 +1837,30 @@
             "field": "API scope and methods described",
             "existingValue": "Claims that the paper supports glmer, nAGQ options, and profile/Wald/bootstrap mixed-model interval APIs",
             "proposedValue": "Limit this citation to lmer and linear mixed-effects model fitting; cite separate official documentation or methodological sources for glmer and nAGQ",
-            "explanation": "The JSS paper's abstract and article describe lmer and linear mixed-effects models; the article page has no glmer or nAGQ discussion. Those claims exceed the cited work's scope."
+            "explanation": "The JSS paper's abstract and article describe lmer and linear mixed-effects models; the article page has no glmer or nAGQ discussion. Those claims exceed the cited work's scope.",
+            "evidence": [
+              {
+                "source": "Journal of Statistical Software",
+                "url": "https://www.jstatsoft.org/article/view/v067i01",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API scope and methods described: The JSS paper's abstract and article describe lmer and linear mixed-effects models; the article page has no glmer or nAGQ discussion. Those claims exceed the cited work's scope.",
+                "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/iccPsych.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/iccPsych.ts establishes the actual code path relevant to the issue: The JSS paper's abstract and article describe lmer and linear mixed-effects models; the article page has no glmer or nAGQ discussion. Those claims exceed the cited work's scope.",
+                "notes": "Implementation evidence for field: API scope and methods described."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/glmer.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/glmer.ts establishes the actual code path relevant to the issue: The JSS paper's abstract and article describe lmer and linear mixed-effects models; the article page has no glmer or nAGQ discussion. Those claims exceed the cited work's scope.",
+                "notes": "Implementation evidence for field: API scope and methods described."
+              }
+            ]
           }
         ]
       },
@@ -2802,7 +2916,16 @@
             "field": "software provenance",
             "existingValue": "Described as the direct source snapshot for Bessel J/Y and I/K implementations",
             "proposedValue": "Do not attribute Bessel code to this commit until the correct upstream source revision is identified",
-            "explanation": "The cited commit is unrelated to Bessel functions."
+            "explanation": "The cited commit is unrelated to Bessel functions.",
+            "evidence": [
+              {
+                "source": "GitHub / Boost.Math commit",
+                "url": "https://github.com/boostorg/math/commit/0a0fb4ecb4f9a241f2d361bf5eda5b401f5c8c9b",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning software provenance: The cited commit is unrelated to Bessel functions.",
+                "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+              }
+            ]
           }
         ]
       },
@@ -2894,7 +3017,16 @@
             "field": "software provenance",
             "existingValue": "Described as the source of noncentral t integration and noncentral chi-square Poisson-mixture algorithms",
             "proposedValue": "Do not attribute these algorithms to this commit until the correct upstream source revision is identified",
-            "explanation": "The cited commit is unrelated to noncentral distributions."
+            "explanation": "The cited commit is unrelated to noncentral distributions.",
+            "evidence": [
+              {
+                "source": "GitHub / Boost.Math commit",
+                "url": "https://github.com/boostorg/math/commit/4a6ce7851dc3e54ca7a6e3db3181e86e39d6d9ce",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning software provenance: The cited commit is unrelated to noncentral distributions.",
+                "notes": "Sixth screening batch; official publisher, journal, institutional, or exact source-commit record."
+              }
+            ]
           }
         ]
       },
@@ -2979,7 +3111,23 @@
             "field": "Japanese annotation / comparative claim",
             "existingValue": "The current note calls Boschloo the only 2×2 exact test mathematically proven to always have higher power than Fisher's test.",
             "proposedValue": "State the precise result: the one-sided Fisher–Boschloo test is uniformly more powerful than the one-sided Fisher exact test; omit the unsupported exclusivity claim.",
-            "explanation": "Lydersen, Fagerland, and Laake (2009) explicitly state the one-sided uniform-power result. Their recommendation concerns unconditional exact tests more broadly; it does not establish the annotation's claim that Boschloo is the only exact test with a power advantage."
+            "explanation": "Lydersen, Fagerland, and Laake (2009) explicitly state the one-sided uniform-power result. Their recommendation concerns unconditional exact tests more broadly; it does not establish the annotation's claim that Boschloo is the only exact test with a power advantage.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-9574.1970.tb00104.x",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / comparative claim: Lydersen, Fagerland, and Laake (2009) explicitly state the one-sided uniform-power result. Their recommendation concerns unconditional exact tests more broadly; it does not establish the annotation's claim that Boschloo is the only exact test with a power advantage.",
+                "notes": "The abstract describes the conversion of Fisher's conditional exact test into an unconditional procedure by raising the conditional significance level."
+              },
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3531",
+                "checkedOn": "2026-12-21",
+                "supports": "Related primary or corrective reference used to resolve the issue: Lydersen, Fagerland, and Laake (2009) explicitly state the one-sided uniform-power result. Their recommendation concerns unconditional exact tests more broadly; it does not establish the annotation's claim that Boschloo is the only exact test with a power advantage.",
+                "notes": "The publisher abstract compares asymptotic, exact conditional, unconditional, and mid-p approaches to association testing in 2×2 tables."
+              }
+            ]
           }
         ]
       },
@@ -3754,7 +3902,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The paper addresses the nonparametric Behrens–Fisher problem and stochastic superiority, not simply equality of two distributions."
+            "explanation": "The paper addresses the nonparametric Behrens–Fisher problem and stochastic superiority, not simply equality of two distributions.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291521-4036%28200001%2942%3A1%3C17%3A%3AAID-BIMJ17%3E3.0.CO%3B2-U",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The paper addresses the nonparametric Behrens–Fisher problem and stochastic superiority, not simply equality of two distributions.",
+                "notes": "The publisher abstract confirms the nonparametric Behrens–Fisher topic and the proposed small-sample t approximation."
+              }
+            ]
           }
         ]
       },
@@ -4081,7 +4238,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The annotation overstates the conclusions about Fisher's exact test and Cochran's expected-count rule. Verify the exact decision rule and qualify the interpretation against the full paper."
+            "explanation": "The annotation overstates the conclusions about Fisher's exact test and Cochran's expected-count rule. Verify the exact decision rule and qualify the interpretation against the full paper.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2832/full",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The annotation overstates the conclusions about Fisher's exact test and Cochran's expected-count rule. Verify the exact decision rule and qualify the interpretation against the full paper.",
+                "notes": "The publisher abstract describes a comparison of seven two-sided tests for 2×2 tables and clarifies that the paper studies type-I error and test policy."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/17315184/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The annotation overstates the conclusions about Fisher's exact test and Cochran's expected-count rule. Verify the exact decision rule and qualify the interpretation against the full paper.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
@@ -4166,7 +4339,23 @@
             "field": "percentile interval implementation",
             "existingValue": "Claims that type-7 percentile intervals are grounded in this article",
             "proposedValue": "Describe the article as a review of bootstrap confidence-interval methods; cite R quantile documentation or a dedicated source for type-7 interpolation",
-            "explanation": "The article reviews bootstrap CI procedures but does not establish R's type-7 quantile interpolation convention. That implementation detail is not supported by the paper."
+            "explanation": "The article reviews bootstrap CI procedures but does not establish R's type-7 quantile interpolation convention. That implementation detail is not supported by the paper.",
+            "evidence": [
+              {
+                "source": "PubMed / Statistics in Medicine",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/10797513/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning percentile interval implementation: The article reviews bootstrap CI procedures but does not establish R's type-7 quantile interpolation convention. That implementation detail is not supported by the paper.",
+                "notes": "Eighth screening batch; official publisher, journal, or institutional evidence."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/ciCoords.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/ciCoords.ts establishes the actual code path relevant to the issue: The article reviews bootstrap CI procedures but does not establish R's type-7 quantile interpolation convention. That implementation detail is not supported by the paper.",
+                "notes": "Implementation evidence for field: percentile interval implementation."
+              }
+            ]
           }
         ]
       },
@@ -5154,7 +5343,16 @@
             "field": "Japanese annotation / expected-count guideline",
             "existingValue": "The current note simplifies Cochran's guideline to avoiding the chi-square approximation whenever a cell has an expected count below 5.",
             "proposedValue": "State the actual guideline: at most 20% of cells may have expected counts below 5, and none may be below 1.",
-            "explanation": "Cochran's 1954 guideline is commonly quoted with both conditions. The current note omits the 20% allowance and the separate minimum expected count of 1, making it too strict and incomplete."
+            "explanation": "Cochran's 1954 guideline is commonly quoted with both conditions. The current note omits the 20% allowance and the separate minimum expected count of 1, making it too strict and incomplete.",
+            "evidence": [
+              {
+                "source": "JSTOR (official archive; issue table of contents)",
+                "url": "https://www.jstor.org/stable/i353435",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / expected-count guideline: Cochran's 1954 guideline is commonly quoted with both conditions. The current note omits the 20% allowance and the separate minimum expected count of 1, making it too strict and incomplete.",
+                "notes": "The December 1954 Biometrics issue lists the article and its DOI in the protected page range."
+              }
+            ]
           }
         ]
       },
@@ -5238,7 +5436,16 @@
             "field": "Japanese annotation / publication role and scope",
             "existingValue": "The current note calls the Handbook a standard textbook and says it is almost mandatory for medical meta-analysis references.",
             "proposedValue": "Describe it as Cochrane's official methodological guidance for systematic reviews, distinguish it from a primary methods source, and identify Version 6.4 as an archived version rather than the current online edition.",
-            "explanation": "Cochrane's own description calls it the official guide for preparing and maintaining Cochrane systematic reviews. Its current site lists Version 6.5 (August 2024) and archives Version 6.4 (August 2023). The original note overstates its universal status and does not make the historical version distinction explicit."
+            "explanation": "Cochrane's own description calls it the official guide for preparing and maintaining Cochrane systematic reviews. Its current site lists Version 6.5 (August 2024) and archives Version 6.4 (August 2023). The original note overstates its universal status and does not make the historical version distinction explicit.",
+            "evidence": [
+              {
+                "source": "Publisher, journal, or bibliographic record",
+                "url": "https://training.cochrane.org/handbook/current",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / publication role and scope: Cochrane's own description calls it the official guide for preparing and maintaining Cochrane systematic reviews. Its current site lists Version 6.5 (August 2024) and archives Version 6.4 (August 2023). The original note overstates its universal status and does not make the historical version distinction explicit.",
+                "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+              }
+            ]
           }
         ]
       },
@@ -5356,7 +5563,16 @@
             "field": "historical attribution of Cohen's d",
             "existingValue": "States that this book is the origin of the name 'Cohen's d'",
             "proposedValue": "Describe the book as a major systematic treatment of effect sizes and power; omit the naming-origin claim",
-            "explanation": "The book is a major source for conventional effect-size benchmarks, but the claim that the term/name originated in this 1988 edition is not established by the publisher record."
+            "explanation": "The book is a major source for conventional effect-size benchmarks, but the claim that the term/name originated in this 1988 edition is not established by the publisher record.",
+            "evidence": [
+              {
+                "source": "Routledge",
+                "url": "https://www.routledge.com/Statistical-Power-Analysisfor-the-Behavioral-Sciences/Cohen/p/book/9780805802832",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning historical attribution of Cohen's d: The book is a major source for conventional effect-size benchmarks, but the claim that the term/name originated in this 1988 edition is not established by the publisher record.",
+                "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+              }
+            ]
           }
         ]
       },
@@ -5511,7 +5727,23 @@
             "field": "meaning of exact variant",
             "existingValue": "Calls the Conger multiple-rater kappa an 'exact variant' without explanation",
             "proposedValue": "Explain that 'exact' refers to Conger's coefficient formula/variant, not an exact hypothesis test; the coefficient itself does not supply a test in this API",
-            "explanation": "The original article generalizes kappa coefficients to multiple raters; the API's exact option returns a coefficient without the z test."
+            "explanation": "The original article generalizes kappa coefficients to multiple raters; the API's exact option returns a coefficient without the z test.",
+            "evidence": [
+              {
+                "source": "APA PsycNet / Psychological Bulletin",
+                "url": "https://psycnet.apa.org/record/1980-29309-001",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning meaning of exact variant: The original article generalizes kappa coefficients to multiple raters; the API's exact option returns a coefficient without the z test.",
+                "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/agreement.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/agreement.ts establishes the actual code path relevant to the issue: The original article generalizes kappa coefficients to multiple raters; the API's exact option returns a coefficient without the z test.",
+                "notes": "Implementation evidence for field: meaning of exact variant."
+              }
+            ]
           }
         ]
       },
@@ -5555,7 +5787,16 @@
             "field": "sample-size/power interpretation",
             "existingValue": "Describes the paper as the direct formula for McNemar sample size and power and implies a generic chi-square normal approximation",
             "proposedValue": "State that Connor presents a conservative alternative approximation for matched-pair sample size/power; distinguish it from Miettinen's approximation and Duffy's exact power",
-            "explanation": "The PubMed abstract explicitly says Miettinen's approximation may overestimate power, Duffy gives exact power, and Connor proposes a more conservative alternative approximation."
+            "explanation": "The PubMed abstract explicitly says Miettinen's approximation may overestimate power, Duffy gives exact power, and Connor proposes a more conservative alternative approximation.",
+            "evidence": [
+              {
+                "source": "PubMed / Biometrics",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/3567305/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning sample-size/power interpretation: The PubMed abstract explicitly says Miettinen's approximation may overestimate power, Duffy gives exact power, and Connor proposes a more conservative alternative approximation.",
+                "notes": "Tenth screening batch; official publisher, journal, or institutional evidence."
+              }
+            ]
           }
         ]
       },
@@ -6412,7 +6653,23 @@
             "field": "Japanese annotation / comparative characterization",
             "existingValue": "The current note describes the DL estimator as the most widely used method-of-moments estimator.",
             "proposedValue": "Describe it as a widely used method-of-moments estimator without ranking it as the most widely used.",
-            "explanation": "The original paper establishes a simple non-iterative random-effects procedure. A superlative claim about its current prevalence is not established by the article and is unnecessary for the method description."
+            "explanation": "The original paper establishes a simple non-iterative random-effects procedure. A superlative claim about its current prevalence is not established by the article and is unnecessary for the method description.",
+            "evidence": [
+              {
+                "source": "Elsevier (official journal publisher)",
+                "url": "https://www.sciencedirect.com/science/article/pii/0197245686900462",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / comparative characterization: The original paper establishes a simple non-iterative random-effects procedure. A superlative claim about its current prevalence is not established by the article and is unnecessary for the method description.",
+                "notes": "The abstract describes a random-effects approach for combining results across trials and a simple noniterative procedure."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/3802833/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / comparative characterization: The original paper establishes a simple non-iterative random-effects procedure. A superlative claim about its current prevalence is not established by the article and is unnecessary for the method description.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
@@ -6493,7 +6750,16 @@
             "field": "test attribution",
             "existingValue": "Cited as the theoretical basis of the ADF test",
             "proposedValue": "Describe this as the original Dickey–Fuller unit-root test; cite Said and Dickey (1984) for the augmented Dickey–Fuller extension",
-            "explanation": "This 1979 paper derives the unit-root test for an AR(1) process. The augmented test adds lagged differences and was developed later; the two procedures should not be conflated."
+            "explanation": "This 1979 paper derives the unit-root test for an AR(1) process. The augmented test adds lagged differences and was developed later; the two procedures should not be conflated.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis / JASA",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1979.10482531",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning test attribution: This 1979 paper derives the unit-root test for an AR(1) process. The augmented test adds lagged differences and was developed later; the two procedures should not be conflated.",
+                "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+              }
+            ]
           }
         ]
       },
@@ -6944,7 +7210,16 @@
             "field": "method comparison",
             "existingValue": "Claims the paper's recommended continuity-corrected chi-square is identical to the implementation's normal approximation",
             "proposedValue": "State that the paper recommends continuity-corrected chi-square as a practical approximation to Gart's method; do not equate it with a normal approximation",
-            "explanation": "The abstract explicitly says continuity-corrected chi-square agrees best overall with Gart's test and is recommended when exact computation is unavailable."
+            "explanation": "The abstract explicitly says continuity-corrected chi-square agrees best overall with Gart's test and is recommended when exact computation is unavailable.",
+            "evidence": [
+              {
+                "source": "PubMed / Biometrics",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/588654/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning method comparison: The abstract explicitly says continuity-corrected chi-square agrees best overall with Gart's test and is recommended when exact computation is unavailable.",
+                "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+              }
+            ]
           }
         ]
       },
@@ -7450,7 +7725,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Claims that mid-p is first choice for every sample size and exact testing is always non-significant when b+c<6 are stronger than abstract evidence. Recheck and qualify."
+            "explanation": "Claims that mid-p is first choice for every sample size and exact testing is always non-significant when b+c<6 are stronger than abstract evidence. Recheck and qualify.",
+            "evidence": [
+              {
+                "source": "Springer Nature / BMC Medical Research Methodology (official publisher)",
+                "url": "https://link.springer.com/article/10.1186/1471-2288-13-91",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Claims that mid-p is first choice for every sample size and exact testing is always non-significant when b+c<6 are stronger than abstract evidence. Recheck and qualify.",
+                "notes": "The abstract describes comparison of mid-p, asymptotic, continuity-corrected, exact conditional, and exact unconditional McNemar procedures; it does not support universal recommendations for all sample sizes."
+              }
+            ]
           }
         ]
       },
@@ -7496,7 +7780,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Add the limitation that minimum-likelihood ordering for two-sided discrete p-values can produce counterintuitive results for some distributions."
+            "explanation": "Add the limitation that minimum-likelihood ordering for two-sided discrete p-values can produce counterintuitive results for some distributions.",
+            "evidence": [
+              {
+                "source": "JSTOR (official archive; issue table of contents)",
+                "url": "https://www.jstor.org/stable/i326385",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Add the limitation that minimum-likelihood ordering for two-sided discrete p-values can produce counterintuitive results for some distributions.",
+                "notes": "The issue contents list the article and its DOI in the stated page range."
+              }
+            ]
           }
         ]
       },
@@ -7587,7 +7880,23 @@
             "field": "Japanese annotation / scope",
             "existingValue": "The current note says the paper focuses comprehensively on confidence-interval construction, in contrast to a separate paper on tests.",
             "proposedValue": "State that this paper evaluates and recommends both tests and confidence intervals (24 methods total), with recommendations for differences, ratios, and odds ratios.",
-            "explanation": "The publisher abstract explicitly states that 24 methods are considered and gives recommendations for tests of association and confidence intervals for differences, ratios, and odds ratios. The current note understates the paper's test-comparison content."
+            "explanation": "The publisher abstract explicitly states that 24 methods are considered and gives recommendations for tests of association and confidence intervals for differences, ratios, and odds ratios. The current note understates the paper's test-comparison content.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.6148",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / scope: The publisher abstract explicitly states that 24 methods are considered and gives recommendations for tests of association and confidence intervals for differences, ratios, and odds ratios. The current note understates the paper's test-comparison content.",
+                "notes": "The abstract reports evaluation of 24 methods for paired binomial proportions and gives recommendations by estimand (association, difference, ratio, and odds ratio)."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/24648355/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / scope: The publisher abstract explicitly states that 24 methods are considered and gives recommendations for tests of association and confidence intervals for differences, ratios, and odds ratios. The current note understates the paper's test-comparison content.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
@@ -7645,7 +7954,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Replace advocacy language with a neutral description of the book's scope and methods."
+            "explanation": "Replace advocacy language with a neutral description of the book's scope and methods.",
+            "evidence": [
+              {
+                "source": "Routledge / CRC Press (official publisher)",
+                "url": "https://www.routledge.com/Statistical-Analysis-of-Contingency-Tables/Fagerland-Laake-Lydersen/p/book/9781466588172",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Replace advocacy language with a neutral description of the book's scope and methods.",
+                "notes": "The official publisher page confirms the first edition and describes its coverage of contingency-table methods."
+              },
+              {
+                "source": "Publisher's cataloging-in-publication data",
+                "url": "https://api.pageplace.de/preview/DT0400.9781466588189_A30457814/preview-9781466588189_A30457814.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Replace advocacy language with a neutral description of the book's scope and methods.",
+                "notes": "The front matter identifies CRC Press, Boca Raton, and the 2017 cataloguing record."
+              }
+            ]
           }
         ]
       },
@@ -7800,7 +8125,16 @@
             "field": "scope of citation",
             "existingValue": "Uses Filliben (1975) as the source for ppoints, qqnorm, qqline and general probability-plot construction",
             "proposedValue": "Limit the citation to the probability-plot correlation coefficient normality test; cite plotting-position sources separately",
-            "explanation": "The article proposes a correlation-coefficient test statistic for complete samples. It is not a source for the general R plotting functions or their plotting-position conventions."
+            "explanation": "The article proposes a correlation-coefficient test statistic for complete samples. It is not a source for the general R plotting functions or their plotting-position conventions.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis / Technometrics",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1975.10489279",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning scope of citation: The article proposes a correlation-coefficient test statistic for complete samples. It is not a source for the general R plotting functions or their plotting-position conventions.",
+                "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+              }
+            ]
           }
         ]
       },
@@ -8126,7 +8460,16 @@
             "field": "annotation attribution",
             "existingValue": "The note describes this paper as discussing the fixed-margin exact probability for a 2×2 table and as an origin of the Fisher–Irwin test.",
             "proposedValue": null,
-            "explanation": "The publisher record establishes the paper's title and bibliographic identity but does not substantiate the note's specific Fisher exact-test attribution. The claim must not be retained as verified without checking the full article text and the historical source for the test."
+            "explanation": "The publisher record establishes the paper's title and bibliographic identity but does not substantiate the note's specific Fisher exact-test attribution. The claim must not be retained as verified without checking the full article text and the historical source for the test.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/jrsssa/article/98/1/39/7096012",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning annotation attribution: The publisher record establishes the paper's title and bibliographic identity but does not substantiate the note's specific Fisher exact-test attribution. The claim must not be retained as verified without checking the full article text and the historical source for the test.",
+                "notes": "The publisher's record identifies the article as The Logic of Inductive Inference, not by the metadata currently recorded."
+              }
+            ]
           }
         ]
       },
@@ -8399,13 +8742,45 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The reviewed publisher contents do not support the mention of survival analysis. Remove or verify this topic."
+            "explanation": "The reviewed publisher contents do not support the mention of survival analysis. Remove or verify this topic.",
+            "evidence": [
+              {
+                "source": "Publisher, journal, or bibliographic record",
+                "url": "https://www.wiley.com/en-us/Statistical+Methods+for+Rates+and+Proportions%2C+3rd+Edition-p-9780471526292",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The reviewed publisher contents do not support the mention of survival analysis. Remove or verify this topic.",
+                "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+              },
+              {
+                "source": "Wiley official publisher page",
+                "url": "https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/statistics-16st/biostatistics-16st3/statistical-methods-for-rates-and-proportions-978-0-471-52629-2",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The reviewed publisher contents do not support the mention of survival analysis. Remove or verify this topic.",
+                "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+              }
+            ]
           },
           {
             "field": "scope of book contents",
             "existingValue": "Says the third edition covers survival analysis",
             "proposedValue": "Remove the survival-analysis claim; describe the documented contents such as proportions, matched samples, interrater agreement, rates, and regression",
-            "explanation": "Wiley's complete table of contents lists 19 chapters and does not include a survival-analysis chapter."
+            "explanation": "Wiley's complete table of contents lists 19 chapters and does not include a survival-analysis chapter.",
+            "evidence": [
+              {
+                "source": "Publisher, journal, or bibliographic record",
+                "url": "https://www.wiley.com/en-us/Statistical+Methods+for+Rates+and+Proportions%2C+3rd+Edition-p-9780471526292",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning scope of book contents: Wiley's complete table of contents lists 19 chapters and does not include a survival-analysis chapter.",
+                "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+              },
+              {
+                "source": "Wiley official publisher page",
+                "url": "https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/statistics-16st/biostatistics-16st3/statistical-methods-for-rates-and-proportions-978-0-471-52629-2",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning scope of book contents: Wiley's complete table of contents lists 19 chapters and does not include a survival-analysis chapter.",
+                "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+              }
+            ]
           }
         ]
       },
@@ -8946,7 +9321,16 @@
             "field": "model families covered by the paper",
             "existingValue": "States the 2010 article covers Poisson regression as well as Gaussian, logistic and multinomial models",
             "proposedValue": "Limit the article-specific description to linear, two-class logistic and multinomial models; cite current glmnet documentation separately for Poisson family support",
-            "explanation": "The JSS abstract explicitly lists linear, two-class logistic and multinomial regression; it does not list Poisson regression. Package capability should not be attributed to the paper without full-text support."
+            "explanation": "The JSS abstract explicitly lists linear, two-class logistic and multinomial regression; it does not list Poisson regression. Package capability should not be attributed to the paper without full-text support.",
+            "evidence": [
+              {
+                "source": "Journal of Statistical Software",
+                "url": "https://www.jstatsoft.org/article/view/v033i01",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning model families covered by the paper: The JSS abstract explicitly lists linear, two-class logistic and multinomial regression; it does not list Poisson regression. Package capability should not be attributed to the paper without full-text support.",
+                "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+              }
+            ]
           }
         ]
       },
@@ -9064,7 +9448,23 @@
             "field": "chronological attribution",
             "existingValue": "Cites Fuller (1976) as the source of ADF and Phillips–Perron critical values",
             "proposedValue": "Limit this book to pre-ADF unit-root/time-series theory; cite Said and Dickey (1984) for ADF and Phillips and Perron (1988) for PP",
-            "explanation": "The 1976 book predates the augmented Dickey–Fuller extension (1984) and Phillips–Perron test (1988), so it cannot be the source of those procedures' critical values."
+            "explanation": "The 1976 book predates the augmented Dickey–Fuller extension (1984) and Phillips–Perron test (1988), so it cannot be the source of those procedures' critical values.",
+            "evidence": [
+              {
+                "source": "Wiley",
+                "url": "https://www.wiley.com/en-us/Introduction+to+Statistical+Time+Series%2C+2nd+Edition-p-9780471210842",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning chronological attribution: The 1976 book predates the augmented Dickey–Fuller extension (1984) and Phillips–Perron test (1988), so it cannot be the source of those procedures' critical values.",
+                "notes": "Sixteenth screening batch; official publisher, journal, or institutional source."
+              },
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/biomet/article/75/2/335/292919",
+                "checkedOn": "2026-12-21",
+                "supports": "Related primary or corrective reference used to resolve the issue: The 1976 book predates the augmented Dickey–Fuller extension (1984) and Phillips–Perron test (1988), so it cannot be the source of those procedures' critical values.",
+                "notes": "The abstract describes nonparametric unit-root tests robust to nuisance-parameter assumptions, with deterministic drift and trend."
+              }
+            ]
           }
         ]
       },
@@ -9451,7 +9851,23 @@
             "field": "Japanese annotation / attribution",
             "existingValue": "The current note presents Goldfarb (1970) as the theoretical source of the BFGS update without distinguishing the broader variable-metric family or the other BFGS contributors.",
             "proposedValue": "Describe the paper as one rank-two variable-metric contribution derived by variational means and identify it as related background for the BFGS family, not the sole source of BFGS.",
-            "explanation": "The paper's abstract describes a new rank-two variable-metric method and a one-parameter family equivalent to Broyden's family. BFGS is jointly associated with Broyden, Fletcher, Goldfarb, and Shanno."
+            "explanation": "The paper's abstract describes a new rank-two variable-metric method and a one-parameter family equivalent to Broyden's family. BFGS is jointly associated with Broyden, Fletcher, Goldfarb, and Shanno.",
+            "evidence": [
+              {
+                "source": "CiNii / Crossref bibliographic record",
+                "url": "https://cir.nii.ac.jp/crid/1360011146279512832",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / attribution: The paper's abstract describes a new rank-two variable-metric method and a one-parameter family equivalent to Broyden's family. BFGS is jointly associated with Broyden, Fletcher, Goldfarb, and Shanno.",
+                "notes": "The Crossref-derived record identifies the AMS DOI 10.1090/S0025-5718-1970-0258249-6."
+              },
+              {
+                "source": "JSTOR (archive record)",
+                "url": "https://www.jstor.org/stable/2004873",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / attribution: The paper's abstract describes a new rank-two variable-metric method and a one-parameter family equivalent to Broyden's family. BFGS is jointly associated with Broyden, Fletcher, Goldfarb, and Shanno.",
+                "notes": "The protected DOI is a valid JSTOR identifier for this article; the AMS DOI is an additional publisher DOI, not a replacement."
+              }
+            ]
           }
         ]
       },
@@ -9633,7 +10049,16 @@
             "field": "Japanese annotation / method description",
             "existingValue": "The current note describes the article as an extension of pairwise partial correlation using role-adjusted dyadic correlations.",
             "proposedValue": "Describe the article's method for overall correlation in distinguishable dyads and its decomposition into dyad-level and individual-level components.",
-            "explanation": "The publisher abstract explicitly describes distinguishable dyads and a method for computing an overall correlation while separating dyad-level and individual-level components. It does not describe ordinary pairwise partial correlation."
+            "explanation": "The publisher abstract explicitly describes distinguishable dyads and a method for computing an overall correlation while separating dyad-level and individual-level components. It does not describe ordinary pairwise partial correlation.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1475-6811.1999.tb00203.x",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / method description: The publisher abstract explicitly describes distinguishable dyads and a method for computing an overall correlation while separating dyad-level and individual-level components. It does not describe ordinary pairwise partial correlation.",
+                "notes": "The publisher record's issue citation and abstract identify distinguishable dyads and methods for separating dyad-level and individual-level components."
+              }
+            ]
           }
         ]
       },
@@ -9725,7 +10150,16 @@
             "field": "Japanese annotation / corrigenda",
             "existingValue": "The current note describes the 2018 review as the sole source for the Goulet interval without mentioning subsequent corrections.",
             "proposedValue": "Link the 2018 review to its 2019 corrigendum and 2020 Appendix C erratum, and require the corrected repeated-measures formulas and figure to be consulted.",
-            "explanation": "The journal's official article page lists a 2019 corrigendum. That corrigendum corrects the d_DC formula in Table 1 and equations 12a/12b. A separate 2020 erratum corrects Figure 7 in Appendix C; the authors state that the simulations themselves were error-free. The rStats.js implementation includes a paired-sample `goulet` interval, so the corrected formulas are relevant to validation."
+            "explanation": "The journal's official article page lists a 2019 corrigendum. That corrigendum corrects the d_DC formula in Table 1 and equations 12a/12b. A separate 2020 erratum corrects Figure 7 in Appendix C; the authors state that the simulations themselves were error-free. The rStats.js implementation includes a paired-sample `goulet` interval, so the corrected formulas are relevant to validation.",
+            "evidence": [
+              {
+                "source": "The Quantitative Methods for Psychology (official journal site)",
+                "url": "https://www.tqmp.org/RegularArticles/vol14-4/p242/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / corrigenda: The journal's official article page lists a 2019 corrigendum. That corrigendum corrects the d_DC formula in Table 1 and equations 12a/12b. A separate 2020 erratum corrects Figure 7 in Appendix C; the authors state that the simulations themselves were error-free. The rStats.js implementation includes a paired-sample `goulet` interval, so the corrected formulas are relevant to validation.",
+                "notes": "The journal page confirms the protected bibliographic metadata and explicitly reports a subsequent erratum; annotation review should inspect that erratum before approving formula-specific claims."
+              }
+            ]
           }
         ]
       },
@@ -9771,7 +10205,30 @@
             "field": "API reference relevance",
             "existingValue": "The protected API reference map associates this paper with `classIntervals`, `cutree`, and `hclust`.",
             "proposedValue": "Associate the paper with single-linkage clustering in `hclust`; do not use it as the methodological source for generic `cutree` or `classIntervals`.",
-            "explanation": "The paper's title, abstract, and method concern the equivalence of minimum spanning trees and single-linkage cluster analysis. It does not propose generic dendrogram cutting or class-interval construction. The protected API crosswalk should be corrected separately."
+            "explanation": "The paper's title, abstract, and method concern the equivalence of minimum spanning trees and single-linkage cluster analysis. It does not propose generic dendrogram cutting or class-interval construction. The protected API crosswalk should be corrected separately.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/jrsssc/article/18/1/54/6882518",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API reference relevance: The paper's title, abstract, and method concern the equivalence of minimum spanning trees and single-linkage cluster analysis. It does not propose generic dendrogram cutting or class-interval construction. The protected API crosswalk should be corrected separately.",
+                "notes": "The publisher abstract describes the relationship between minimum spanning trees and single-linkage clustering."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/classIntervals.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/classIntervals.ts establishes the actual code path relevant to the issue: The paper's title, abstract, and method concern the equivalence of minimum spanning trees and single-linkage cluster analysis. It does not propose generic dendrogram cutting or class-interval construction. The protected API crosswalk should be corrected separately.",
+                "notes": "Implementation evidence for field: API reference relevance."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/hclust.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/hclust.ts establishes the actual code path relevant to the issue: The paper's title, abstract, and method concern the equivalence of minimum spanning trees and single-linkage cluster analysis. It does not propose generic dendrogram cutting or class-interval construction. The protected API crosswalk should be corrected separately.",
+                "notes": "Implementation evidence for field: API reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -10147,7 +10604,37 @@
             "field": "Japanese annotation / API reference scope",
             "existingValue": "The current note groups Mantel–Haenszel odds-ratio, risk-ratio, risk-difference, and rate-ratio estimators together under this reference.",
             "proposedValue": "Limit the direct methodological attribution to risk-ratio, risk-difference, and rate-ratio estimators in sparse strata; cite Breslow (1981) or the appropriate original source for the Mantel–Haenszel odds ratio.",
-            "explanation": "The article's abstract explicitly establishes sparse-data properties for the Mantel–Haenszel risk ratio, risk difference, and rate ratio. It cites Breslow (1981) for the odds ratio result rather than presenting the odds-ratio estimator as its own contribution. The protected API map includes `metabin`, which also supports odds ratios, so its mapping should be scoped carefully."
+            "explanation": "The article's abstract explicitly establishes sparse-data properties for the Mantel–Haenszel risk ratio, risk difference, and rate ratio. It cites Breslow (1981) for the odds ratio result rather than presenting the odds-ratio estimator as its own contribution. The protected API map includes `metabin`, which also supports odds ratios, so its mapping should be scoped carefully.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/4005387/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / API reference scope: The article's abstract explicitly establishes sparse-data properties for the Mantel–Haenszel risk ratio, risk difference, and rate ratio. It cites Breslow (1981) for the odds ratio result rather than presenting the odds-ratio estimator as its own contribution. The protected API map includes `metabin`, which also supports odds ratios, so its mapping should be scoped carefully.",
+                "notes": "The abstract concerns common risk/rate ratio and risk/rate difference estimation from sparse follow-up data."
+              },
+              {
+                "source": "CiNii / Crossref bibliographic record",
+                "url": "https://cir.nii.ac.jp/crid/1360574095544035456",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / API reference scope: The article's abstract explicitly establishes sparse-data properties for the Mantel–Haenszel risk ratio, risk difference, and rate ratio. It cites Breslow (1981) for the odds ratio result rather than presenting the odds-ratio estimator as its own contribution. The protected API map includes `metabin`, which also supports odds ratios, so its mapping should be scoped carefully.",
+                "notes": "The Crossref-derived record confirms the JSTOR DOI present in the protected record."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/mantelhaenTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/mantelhaenTest.ts establishes the actual code path relevant to the issue: The article's abstract explicitly establishes sparse-data properties for the Mantel–Haenszel risk ratio, risk difference, and rate ratio. It cites Breslow (1981) for the odds ratio result rather than presenting the odds-ratio estimator as its own contribution. The protected API map includes `metabin`, which also supports odds ratios, so its mapping should be scoped carefully.",
+                "notes": "Implementation evidence for field: Japanese annotation / API reference scope."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/meta/genq.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/meta/genq.ts establishes the actual code path relevant to the issue: The article's abstract explicitly establishes sparse-data properties for the Mantel–Haenszel risk ratio, risk difference, and rate ratio. It cites Breslow (1981) for the odds ratio result rather than presenting the odds-ratio estimator as its own contribution. The protected API map includes `metabin`, which also supports odds ratios, so its mapping should be scoped carefully.",
+                "notes": "Implementation evidence for field: Japanese annotation / API reference scope."
+              }
+            ]
           }
         ]
       },
@@ -10376,7 +10863,30 @@
             "field": "API attribution",
             "existingValue": "The annotation attributes rank-inversion confidence intervals in rqSummary to this 1993 paper.",
             "proposedValue": null,
-            "explanation": "The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure."
+            "explanation": "The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/10485259308832561",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API attribution: The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure.",
+                "notes": "The abstract describes asymptotically distribution-free tests of linear hypotheses based on regression rank scores."
+              },
+              {
+                "source": "University of Illinois faculty repository",
+                "url": "https://experts.illinois.edu/en/publications/tests-of-linear-hypotheses-based-on-regression-rank-scores/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API attribution: The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure.",
+                "notes": "The repository citation matches the publisher's bibliographic details."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rq.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/rq.ts establishes the actual code path relevant to the issue: The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure.",
+                "notes": "Implementation evidence for field: API attribution."
+              }
+            ]
           }
         ]
       },
@@ -10610,7 +11120,23 @@
             "field": "version-specific annotation claims",
             "existingValue": "Pairwise correlation was added in HAD 5.0; APIM in HAD 10.40; current reference to HAD 18.020.",
             "proposedValue": null,
-            "explanation": "The official developer pages retrieved establish HAD's general scope and Excel VBA implementation but do not substantiate these version numbers, feature introduction versions, or the exact comparison build. Keep these claims unapproved until archived release notes or the relevant software versions are examined."
+            "explanation": "The official developer pages retrieved establish HAD's general scope and Excel VBA implementation but do not substantiate these version numbers, feature introduction versions, or the exact comparison build. Keep these claims unapproved until archived release notes or the relevant software versions are examined.",
+            "evidence": [
+              {
+                "source": "Developer's official HAD page",
+                "url": "https://norimune.net/had",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning version-specific annotation claims: The official developer pages retrieved establish HAD's general scope and Excel VBA implementation but do not substantiate these version numbers, feature introduction versions, or the exact comparison build. Keep these claims unapproved until archived release notes or the relevant software versions are examined.",
+                "notes": "The page identifies the work as a software webpage; it does not provide a formal publication year or version history sufficient to substantiate the version-specific claims in the annotation."
+              },
+              {
+                "source": "Developer's HAD overview",
+                "url": "https://norimune.net/696",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning version-specific annotation claims: The official developer pages retrieved establish HAD's general scope and Excel VBA implementation but do not substantiate these version numbers, feature introduction versions, or the exact comparison build. Keep these claims unapproved until archived release notes or the relevant software versions are examined.",
+                "notes": "The author identifies HAD as free software developed for psychological statistical analysis."
+              }
+            ]
           }
         ]
       },
@@ -10832,7 +11358,30 @@
             "field": "API attribution",
             "existingValue": "The annotation calls the paper the theoretical basis for Hall–Sheather bandwidth selection in rqBandwidth and nid sandwich covariance.",
             "proposedValue": null,
-            "explanation": "The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval."
+            "explanation": "The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/jrsssb/article/50/3/381/7027843",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API attribution: The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
+                "notes": "The abstract discusses the asymptotic variance of sample quantiles and the smoothing parameter used in studentization."
+              },
+              {
+                "source": "Oxford Academic (issue table of contents)",
+                "url": "https://academic.oup.com/jrsssb/issue/50/3",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API attribution: The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
+                "notes": "Publication record checked during the reference audit."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rq.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/rq.ts establishes the actual code path relevant to the issue: The article studies studentization of sample quantiles and the smoothing parameter m; the exact connection to the implementation's bandwidth formula and nid covariance requires formula-level verification before approval.",
+                "notes": "Implementation evidence for field: API attribution."
+              }
+            ]
           }
         ]
       },
@@ -11703,7 +12252,23 @@
             "field": "erratum relevance",
             "existingValue": "The annotation describes robust variance estimation without noting the published correction.",
             "proposedValue": "Add an explicit warning that the 2010 erratum corrects the τ² and ω² estimators and Appendix B code.",
-            "explanation": "The official erratum states that estimators on pages 47–48 are incorrect and that Appendix B R functions contain typesetting errors. Any formula-level or code-level attribution must use the corrected erratum, not the original printed expressions."
+            "explanation": "The official erratum states that estimators on pages 47–48 are incorrect and that Appendix B R functions contain typesetting errors. Any formula-level or code-level attribution must use the corrected erratum, not the original printed expressions.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/jrsm.5",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning erratum relevance: The official erratum states that estimators on pages 47–48 are incorrect and that Appendix B R functions contain typesetting errors. Any formula-level or code-level attribution must use the corrected erratum, not the original printed expressions.",
+                "notes": "The abstract describes covariance estimation for meta-regression with clustered/dependent effect sizes."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26056092/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning erratum relevance: The official erratum states that estimators on pages 47–48 are incorrect and that Appendix B R functions contain typesetting errors. Any formula-level or code-level attribution must use the corrected erratum, not the original printed expressions.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
@@ -12397,7 +12962,30 @@
             "field": "Japanese annotation / scope",
             "existingValue": "The current note restricts Hotelling (1931) to the one-sample T² and excludes its role in the two-sample multivariate test.",
             "proposedValue": "Describe the paper as the multivariate generalization of Student's ratio, primarily associated with the two-sample mean-vector comparison, while noting the related one-sample form; continue to distinguish it from the Hotelling–Lawley trace.",
-            "explanation": "The paper is widely cited as the original source for Hotelling's multivariate generalization of Student's t, and statistical software references it for both one-sample and two-sample T² procedures. The current note's 'one-sample only' limitation is too narrow."
+            "explanation": "The paper is widely cited as the original source for Hotelling's multivariate generalization of Student's t, and statistical software references it for both one-sample and two-sample T² procedures. The current note's 'one-sample only' limitation is too narrow.",
+            "evidence": [
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid bibliographic record",
+                "url": "https://cir.nii.ac.jp/crid/1360011144703680000",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / scope: The paper is widely cited as the original source for Hotelling's multivariate generalization of Student's t, and statistical software references it for both one-sample and two-sample T² procedures. The current note's 'one-sample only' limitation is too narrow.",
+                "notes": "The Crossref-derived record confirms the protected DOI and full article citation."
+              },
+              {
+                "source": "Project Euclid reference record",
+                "url": "https://projecteuclid.org/euclid.aoms/1177732979",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / scope: The paper is widely cited as the original source for Hotelling's multivariate generalization of Student's t, and statistical software references it for both one-sample and two-sample T² procedures. The current note's 'one-sample only' limitation is too narrow.",
+                "notes": "The DOI is the Institute of Mathematical Statistics' persistent identifier."
+              },
+              {
+                "source": "CiNii / Crossref bibliographic record",
+                "url": "https://cir.nii.ac.jp/crid/1363107369528780160",
+                "checkedOn": "2026-12-21",
+                "supports": "Related primary or corrective reference used to resolve the issue: The paper is widely cited as the original source for Hotelling's multivariate generalization of Student's t, and statistical software references it for both one-sample and two-sample T² procedures. The current note's 'one-sample only' limitation is too narrow.",
+                "notes": "The record confirms the protected citation. The article's abstract notes that the paper is to be concluded in a subsequent issue; the protected record identifies the first installment only."
+              }
+            ]
           }
         ]
       },
@@ -13299,7 +13887,23 @@
             "field": "published erratum",
             "existingValue": "The note refers to analytical prediction-interval formulas without mentioning the article's erratum.",
             "proposedValue": "Add a warning that the page 26 equation and two subscripts must follow the published erratum.",
-            "explanation": "The authors' official publication page lists corrections to the first equation on page 26 and two subscripts. Formula-specific descriptions or implementations must use the corrected expressions."
+            "explanation": "The authors' official publication page lists corrections to the first equation on page 26 and two subscripts. Formula-specific descriptions or implementations must use the corrected expressions.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/for.938",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning published erratum: The authors' official publication page lists corrections to the first equation on page 26 and two subscripts. Formula-specific descriptions or implementations must use the corrected expressions.",
+                "notes": "The publisher's official article record gives DOI 10.1002/for.938. The protected DOI .963 belongs to a different article in the same journal volume."
+              },
+              {
+                "source": "Rob J. Hyndman's official publication page",
+                "url": "https://robjhyndman.com/publications/predint/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning published erratum: The authors' official publication page lists corrections to the first equation on page 26 and two subscripts. Formula-specific descriptions or implementations must use the corrected expressions.",
+                "notes": "The author page also lists an erratum for page 26, replacing an equation and correcting two subscripts."
+              }
+            ]
           }
         ]
       },
@@ -14285,7 +14889,23 @@
             "field": "replacement-standard status",
             "existingValue": "The note says the successor is the JIS Z 9020-2 series and implies the catalogue confirms the current standard.",
             "proposedValue": "Specify that JIS Z 9020-2:2016 replaced JIS Z 9021:1998, then note that the 2016 edition was itself withdrawn/replaced by later 2023/2025 editions.",
-            "explanation": "The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current."
+            "explanation": "The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current.",
+            "evidence": [
+              {
+                "source": "Japanese Standards Association (official standard catalogue)",
+                "url": "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+9021%3A1998",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning replacement-standard status: The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current.",
+                "notes": "The official catalogue says the standard was abolished and migrated to JIS Z 9020-2:2016; it identifies JSA as the drafting body."
+              },
+              {
+                "source": "Original JIS title page (JSA preview PDF)",
+                "url": "https://webdesk.jsa.or.jp/preview/pre_jis_z_09021_000_000_1998_j_pr10_i4.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning replacement-standard status: The official 2016 JSA foreword confirms the immediate transition; current standards catalogues indicate the 2016 edition is no longer the latest. Do not describe the 2016 edition as current.",
+                "notes": "The title page explicitly distinguishes the committee's deliberation from JSA's publication role."
+              }
+            ]
           }
         ]
       },
@@ -14978,7 +15598,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "State the independent-censoring assumption; remove the broad claim about small samples or heavy censoring."
+            "explanation": "State the independent-censoring assumption; remove the broad claim about small samples or heavy censoring.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1958.10501452",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: State the independent-censoring assumption; remove the broad claim about small samples or heavy censoring.",
+                "notes": "The publisher page confirms the article and its subject, estimation from incomplete/censored observations."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/14801052/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: State the independent-censoring assumption; remove the broad claim about small samples or heavy censoring.",
+                "notes": "PubMed confirms the indexed record. The protected record's DOI 10.2307/2281868 also resolves to this article."
+              }
+            ]
           }
         ]
       },
@@ -18140,7 +18776,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The Boschloo-specific universal power claim is not supported by the abstract-level evidence reviewed. Avoid saying it is uniquely or invariably most powerful."
+            "explanation": "The Boschloo-specific universal power claim is not supported by the abstract-level evidence reviewed. Avoid saying it is uniquely or invariably most powerful.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3531",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The Boschloo-specific universal power claim is not supported by the abstract-level evidence reviewed. Avoid saying it is uniquely or invariably most powerful.",
+                "notes": "The publisher abstract compares asymptotic, exact conditional, unconditional, and mid-p approaches to association testing in 2×2 tables."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/19170020/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The Boschloo-specific universal power claim is not supported by the abstract-level evidence reviewed. Avoid saying it is uniquely or invariably most powerful.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
@@ -18582,7 +19234,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Do not describe Mann–Whitney unconditionally as a median-difference test; its null concerns equality of distributions, with median interpretation requiring extra assumptions."
+            "explanation": "Do not describe Mann–Whitney unconditionally as a median-difference test; its null concerns equality of distributions, with median interpretation requiring extra assumptions.",
+            "evidence": [
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid DOI record",
+                "url": "https://doi.org/10.1214/aoms/1177730491",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Do not describe Mann–Whitney unconditionally as a median-difference test; its null concerns equality of distributions, with median interpretation requiring extra assumptions.",
+                "notes": "The abstract states the null hypothesis as equality of the two distributions and describes a rank-based test; it does not define the method simply as a median test."
+              }
+            ]
           }
         ]
       },
@@ -18919,7 +19580,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The existing definition confuses sphericity with compound symmetry. Sphericity concerns equality of variances of pairwise differences among repeated measures."
+            "explanation": "The existing definition confuses sphericity with compound symmetry. Sphericity concerns equality of variances of pairwise differences among repeated measures.",
+            "evidence": [
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid DOI record",
+                "url": "https://doi.org/10.1214/aoms/1177731915",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The existing definition confuses sphericity with compound symmetry. Sphericity concerns equality of variances of pairwise differences among repeated measures.",
+                "notes": "The DOI record and journal issue contents agree on the bibliographic metadata."
+              }
+            ]
           }
         ]
       },
@@ -20210,7 +20880,23 @@
             "field": "published correction",
             "existingValue": "The note describes the original Nelder–Mead algorithm without citing the published correction.",
             "proposedValue": "Add a brief correction notice and ensure any implementation-specific claims are checked against the 1965 correction.",
-            "explanation": "The official Oxford Academic article page links a correction in Computer Journal 8(1), page 27. The correction is relevant to exact historical/formula attribution."
+            "explanation": "The official Oxford Academic article page links a correction in Computer Journal 8(1), page 27. The correction is relevant to exact historical/formula attribution.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/comjnl/article-abstract/7/4/308/354237",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning published correction: The official Oxford Academic article page links a correction in Computer Journal 8(1), page 27. The correction is relevant to exact historical/formula attribution.",
+                "notes": "The publisher page confirms the original simplex-method article and explicitly links a correction published in volume 8, issue 1, April 1965, page 27, DOI 10.1093/comjnl/8.1.27."
+              },
+              {
+                "source": "Oxford Academic (correction notice)",
+                "url": "https://academic.oup.com/comjnl/article/8/1/27/340012",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning published correction: The official Oxford Academic article page links a correction in Computer Journal 8(1), page 27. The correction is relevant to exact historical/formula attribution.",
+                "notes": "The correction notice should be consulted for exact algorithm details."
+              }
+            ]
           }
         ]
       },
@@ -20256,7 +20942,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Remove the unsupported claim that Nelson–Aalen is especially useful as a Kaplan–Meier alternative in small samples; distinguish cumulative-hazard from survival estimation."
+            "explanation": "Remove the unsupported claim that Nelson–Aalen is especially useful as a Kaplan–Meier alternative in small samples; distinguish cumulative-hazard from survival estimation.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1972.10488991",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Remove the unsupported claim that Nelson–Aalen is especially useful as a Kaplan–Meier alternative in small samples; distinguish cumulative-hazard from survival estimation.",
+                "notes": "The abstract describes hazard plotting for multiply censored failure-time data and its order-statistic basis."
+              }
+            ]
           }
         ]
       },
@@ -20546,7 +21241,23 @@
             "field": "version citation",
             "existingValue": "The annotation identifies the resource as the 2010 handbook sections without recording the current online DLMF version.",
             "proposedValue": "Identify §§10.40–10.41 as live DLMF sections and cite version 1.2.7 (released 2026-06-15) in addition to the original handbook lineage.",
-            "explanation": "The official DLMF project page gives the current version and release date; the section content is maintained online and can change after the 2010 book publication."
+            "explanation": "The official DLMF project page gives the current version and release date; the section content is maintained online and can change after the 2010 book publication.",
+            "evidence": [
+              {
+                "source": "NIST Digital Library of Mathematical Functions, §10.40",
+                "url": "https://dlmf.nist.gov/10.40",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning version citation: The official DLMF project page gives the current version and release date; the section content is maintained online and can change after the 2010 book publication.",
+                "notes": "The official section contains large-argument expansions and error bounds for Bessel functions."
+              },
+              {
+                "source": "NIST Digital Library of Mathematical Functions, §10.41",
+                "url": "https://dlmf.nist.gov/10.41",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning version citation: The official DLMF project page gives the current version and release date; the section content is maintained online and can change after the 2010 book publication.",
+                "notes": "The official section contains large-order asymptotic expansions."
+              }
+            ]
           }
         ]
       },
@@ -22116,7 +22827,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The note incorrectly blames group-mean centering for mixing within- and between-cluster effects. The paper addresses conflation of level-specific indirect effects in conventional multilevel mediation."
+            "explanation": "The note incorrectly blames group-mean centering for mixing within- and between-cluster effects. The paper addresses conflation of level-specific indirect effects in conventional multilevel mediation.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/20822249/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The note incorrectly blames group-mean centering for mixing within- and between-cluster effects. The paper addresses conflation of level-specific indirect effects in conventional multilevel mediation.",
+                "notes": "The abstract describes a two-level MSEM framework that distinguishes within- and between-level indirect effects and can accommodate Level-2 outcomes."
+              }
+            ]
           }
         ]
       },
@@ -23945,7 +24665,23 @@
             "field": "published correction",
             "existingValue": "The note describes Scheffé's all-contrasts procedure without noting the 1969 correction.",
             "proposedValue": "Add a brief reference to the published correction and ensure exact formulas are checked against it.",
-            "explanation": "The official publisher page for the 1953 paper links a correction in Biometrika 56(1), page 229 (1969)."
+            "explanation": "The official publisher page for the 1953 paper links a correction in Biometrika 56(1), page 229 (1969).",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/biomet/article-abstract/40/1-2/87/338564",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning published correction: The official publisher page for the 1953 paper links a correction in Biometrika 56(1), page 229 (1969).",
+                "notes": "The publisher explicitly links a correction in Biometrika 56(1), page 229, March 1969, DOI 10.1093/biomet/56.1.229."
+              },
+              {
+                "source": "Oxford Academic (official correction notice)",
+                "url": "https://academic.oup.com/biomet/article/56/1/229/227983",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning published correction: The official publisher page for the 1953 paper links a correction in Biometrika 56(1), page 229 (1969).",
+                "notes": "The correction notice should be considered when checking the exact method."
+              }
+            ]
           }
         ]
       },
@@ -26690,7 +27426,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The book is about extending the Cox model, not primarily the design and implementation of the R survival package."
+            "explanation": "The book is about extending the Cox model, not primarily the design and implementation of the R survival package.",
+            "evidence": [
+              {
+                "source": "Springer Nature (official book publisher)",
+                "url": "https://link.springer.com/book/10.1007/978-1-4757-3294-8",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The book is about extending the Cox model, not primarily the design and implementation of the R survival package.",
+                "notes": "The official record lists the book's scope and distinguishes the original hardcover ISBN from later e-book/softcover identifiers."
+              }
+            ]
           }
         ]
       },
@@ -27436,7 +28181,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Distinguish MAR (missingness may depend on observed data) from MNAR (may depend on unobserved values); MICE does not automatically make MNAR inference valid."
+            "explanation": "Distinguish MAR (missingness may depend on observed data) from MNAR (may depend on unobserved values); MICE does not automatically make MNAR inference valid.",
+            "evidence": [
+              {
+                "source": "Journal of Statistical Software (official journal publisher)",
+                "url": "https://www.jstatsoft.org/article/view/v045i03",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Distinguish MAR (missingness may depend on observed data) from MNAR (may depend on unobserved values); MICE does not automatically make MNAR inference valid.",
+                "notes": "The abstract identifies this as documentation of the R mice software and its chained-equations imputation functionality."
+              }
+            ]
           }
         ]
       },
@@ -27813,7 +28567,23 @@
             "field": "Japanese annotation / API scope",
             "existingValue": "The existing note identifies the 1940 paper without distinguishing its two-sample pooled-order test from the one-sample binary-sequence randomness test implemented by runsTest.",
             "proposedValue": "Clarify that the 1940 paper treats a two-sample test based on pooled, ordered sample labels, whereas runsTest evaluates runs in a single binary sequence; explain that the conditional run-count distribution is shared but the application differs.",
-            "explanation": "The cited article's title and original formulation concern whether two samples come from the same population. The implementation instead counts transitions in the given sequence. The revised locale annotation preserves the citation while stating this scope distinction."
+            "explanation": "The cited article's title and original formulation concern whether two samples come from the same population. The implementation instead counts transitions in the given sequence. The revised locale annotation preserves the citation while stating this scope distinction.",
+            "evidence": [
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid DOI record",
+                "url": "https://doi.org/10.1214/aoms/1177731909",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / API scope: The cited article's title and original formulation concern whether two samples come from the same population. The implementation instead counts transitions in the given sequence. The revised locale annotation preserves the citation while stating this scope distinction.",
+                "notes": "Primary publisher, official archive, or original presentation inspected for this screening batch."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/timeseries/tseries.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/timeseries/tseries.ts establishes the actual code path relevant to the issue: The cited article's title and original formulation concern whether two samples come from the same population. The implementation instead counts transitions in the given sequence. The revised locale annotation preserves the citation while stating this scope distinction.",
+                "notes": "Implementation evidence for field: Japanese annotation / API scope."
+              }
+            ]
           }
         ]
       },
@@ -28011,7 +28781,30 @@
             "field": "Japanese annotation / API-reference relevance",
             "existingValue": "The existing annotation attributes a spectral-threshold choice in `findfrequency` to this paper.",
             "proposedValue": "Describe the paper's feature-based time-series clustering and its trend/seasonal-strength measures; scope the reference to the seasonal-strength concept used by `tsoutliers`, not to `findfrequency`'s AR-spectrum peak rule.",
-            "explanation": "The paper defines global time-series features including trend and seasonality strength. The implementation's `findfrequency` routine uses the maximum of an autoregressive spectrum and does not implement this paper's feature-based clustering rule. The source comment in `outlierPass` explicitly uses the seasonal-strength concept from Wang et al. for `tsoutliers`. The protected API crosswalk currently lists `findfrequency`; this is a suspected API-reference mismatch and must remain unchanged pending a separate authorized correction."
+            "explanation": "The paper defines global time-series features including trend and seasonality strength. The implementation's `findfrequency` routine uses the maximum of an autoregressive spectrum and does not implement this paper's feature-based clustering rule. The source comment in `outlierPass` explicitly uses the seasonal-strength concept from Wang et al. for `tsoutliers`. The protected API crosswalk currently lists `findfrequency`; this is a suspected API-reference mismatch and must remain unchanged pending a separate authorized correction.",
+            "evidence": [
+              {
+                "source": "Monash University (official institutional research record)",
+                "url": "https://research.monash.edu/en/publications/characteristic-based-clustering-for-time-series-data/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / API-reference relevance: The paper defines global time-series features including trend and seasonality strength. The implementation's `findfrequency` routine uses the maximum of an autoregressive spectrum and does not implement this paper's feature-based clustering rule. The source comment in `outlierPass` explicitly uses the seasonal-strength concept from Wang et al. for `tsoutliers`. The protected API crosswalk currently lists `findfrequency`; this is a suspected API-reference mismatch and must remain unchanged pending a separate authorized correction.",
+                "notes": "Institutional record provides complete publication metadata and a description of the feature-based clustering contribution."
+              },
+              {
+                "source": "Rob J. Hyndman (author's publication page)",
+                "url": "https://robjhyndman.com/publications/ts-clustering/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / API-reference relevance: The paper defines global time-series features including trend and seasonality strength. The implementation's `findfrequency` routine uses the maximum of an autoregressive spectrum and does not implement this paper's feature-based clustering rule. The source comment in `outlierPass` explicitly uses the seasonal-strength concept from Wang et al. for `tsoutliers`. The protected API crosswalk currently lists `findfrequency`; this is a suspected API-reference mismatch and must remain unchanged pending a separate authorized correction.",
+                "notes": "Author-maintained publication page and abstract."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/timeseries/forecastUtils.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/timeseries/forecastUtils.ts establishes the actual code path relevant to the issue: The paper defines global time-series features including trend and seasonality strength. The implementation's `findfrequency` routine uses the maximum of an autoregressive spectrum and does not implement this paper's feature-based clustering rule. The source comment in `outlierPass` explicitly uses the seasonal-strength concept from Wang et al. for `tsoutliers`. The protected API crosswalk currently lists `findfrequency`; this is a suspected API-reference mismatch and must remain unchanged pending a separate authorized correction.",
+                "notes": "Implementation evidence for field: Japanese annotation / API-reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -28242,7 +29035,23 @@
             "field": "Japanese annotation",
             "existingValue": "The current note says the paper introduces the AFT model as an alternative to Cox regression.",
             "proposedValue": "Describe it as a review of linear-regression methods for censored survival data that presents AFT as a useful alternative to Cox regression, not as the original proposal of the AFT model.",
-            "explanation": "The publisher abstract explicitly says the article reviews newly developed linear-regression methods for failure-time observations. It does not claim to originate the AFT model."
+            "explanation": "The publisher abstract explicitly says the article reviews newly developed linear-regression methods for failure-time observations. It does not claim to originate the AFT model.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.4780111409",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The publisher abstract explicitly says the article reviews newly developed linear-regression methods for failure-time observations. It does not claim to originate the AFT model.",
+                "notes": "Publisher abstract characterizes the article as a review of recently developed methods."
+              },
+              {
+                "source": "PubMed/MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/1480879/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: The publisher abstract explicitly says the article reviews newly developed linear-regression methods for failure-time observations. It does not claim to originate the AFT model.",
+                "notes": "Confirms the paper's review scope and its framing of AFT as an alternative to Cox regression."
+              }
+            ]
           }
         ]
       },
@@ -28612,7 +29421,16 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Avoid a generic median-difference interpretation without stating the relevant assumptions, including symmetry for signed-rank inference."
+            "explanation": "Avoid a generic median-difference interpretation without stating the relevant assumptions, including symmetry for signed-rank inference.",
+            "evidence": [
+              {
+                "source": "JSTOR (official archive; issue table of contents)",
+                "url": "https://www.jstor.org/stable/i350470",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Avoid a generic median-difference interpretation without stating the relevant assumptions, including symmetry for signed-rank inference.",
+                "notes": "The issue contents list Wilcoxon's article and DOI at pages 80–83."
+              }
+            ]
           }
         ]
       },
@@ -29159,13 +29977,52 @@
             "field": "Japanese annotation / methodological attribution",
             "existingValue": "The existing note describes Yang and Dalton (2012) as the direct origin of the multi-level categorical SMD.",
             "proposedValue": "State that the paper presents an implementation of the Mahalanobis-distance approach for K-level categorical variables and explicitly attributes that approach to Dalton (2008), an unpublished work.",
-            "explanation": "The paper's page 2 states that Dalton (2008) proposed the K-level generalization and lists it as unpublished work in its references. The 2012 conference paper is therefore an implementation exposition, not the original proposal."
+            "explanation": "The paper's page 2 states that Dalton (2008) proposed the K-level generalization and lists it as unpublished work in its references. The 2012 conference paper is therefore an implementation exposition, not the original proposal.",
+            "evidence": [
+              {
+                "source": "SAS Global Forum 2012 (original conference paper PDF)",
+                "url": "https://support.sas.com/resources/papers/proceedings12/335-2012.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / methodological attribution: The paper's page 2 states that Dalton (2008) proposed the K-level generalization and lists it as unpublished work in its references. The 2012 conference paper is therefore an implementation exposition, not the original proposal.",
+                "notes": "Original six-page paper inspected. It cites Dalton (2008) unpublished work for the K-level method and prints a positive off-diagonal covariance expression in Equation (2)."
+              },
+              {
+                "source": "SAS Global Forum proceedings metadata",
+                "url": "https://support.sas.com/resources/papers/proceedings12/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / methodological attribution: The paper's page 2 states that Dalton (2008) proposed the K-level generalization and lists it as unpublished work in its references. The 2012 conference paper is therefore an implementation exposition, not the original proposal.",
+                "notes": "The paper number is used as its proceedings identifier."
+              }
+            ]
           },
           {
             "field": "Source equation / covariance definition",
             "existingValue": "The source note treats the displayed S matrix as an unproblematic multinomial covariance matrix.",
             "proposedValue": "Flag the positive off-diagonal signs in the paper's displayed S matrix as inconsistent with the standard multinomial covariance p_k(δ_kl − p_l); retain an independent mathematically defined covariance matrix in the implementation.",
-            "explanation": "The original PDF page 3 prints a positive off-diagonal term (p̂1k p̂1l + p̂2k p̂2l)/2. The standard covariance of distinct multinomial indicators is −p_k p_l. The rStats.js implementation comment specifies the standard covariance form p_k(δ_kl − p_l). This is a source-formula discrepancy, not a bibliographic metadata error."
+            "explanation": "The original PDF page 3 prints a positive off-diagonal term (p̂1k p̂1l + p̂2k p̂2l)/2. The standard covariance of distinct multinomial indicators is −p_k p_l. The rStats.js implementation comment specifies the standard covariance form p_k(δ_kl − p_l). This is a source-formula discrepancy, not a bibliographic metadata error.",
+            "evidence": [
+              {
+                "source": "SAS Global Forum 2012 (original conference paper PDF)",
+                "url": "https://support.sas.com/resources/papers/proceedings12/335-2012.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Source equation / covariance definition: The original PDF page 3 prints a positive off-diagonal term (p̂1k p̂1l + p̂2k p̂2l)/2. The standard covariance of distinct multinomial indicators is −p_k p_l. The rStats.js implementation comment specifies the standard covariance form p_k(δ_kl − p_l). This is a source-formula discrepancy, not a bibliographic metadata error.",
+                "notes": "Original six-page paper inspected. It cites Dalton (2008) unpublished work for the K-level method and prints a positive off-diagonal covariance expression in Equation (2)."
+              },
+              {
+                "source": "SAS Global Forum proceedings metadata",
+                "url": "https://support.sas.com/resources/papers/proceedings12/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Source equation / covariance definition: The original PDF page 3 prints a positive off-diagonal term (p̂1k p̂1l + p̂2k p̂2l)/2. The standard covariance of distinct multinomial indicators is −p_k p_l. The rStats.js implementation comment specifies the standard covariance form p_k(δ_kl − p_l). This is a source-formula discrepancy, not a bibliographic metadata error.",
+                "notes": "The paper number is used as its proceedings identifier."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/causal/balance.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/causal/balance.ts establishes the actual code path relevant to the issue: The original PDF page 3 prints a positive off-diagonal term (p̂1k p̂1l + p̂2k p̂2l)/2. The standard covariance of distinct multinomial indicators is −p_k p_l. The rStats.js implementation comment specifies the standard covariance form p_k(δ_kl − p_l). This is a source-formula discrepancy, not a bibliographic metadata error.",
+                "notes": "Implementation evidence for field: Source equation / covariance definition."
+              }
+            ]
           }
         ]
       },
@@ -29484,7 +30341,30 @@
             "field": "API reference relevance",
             "existingValue": "The protected API reference map associates this 2004 HC/HAC paper with `vcovCL`.",
             "proposedValue": "Retain the 2004 paper for HC/HAC and `vcovHC`; associate `vcovCL` with Zeileis, Köll, and Graham (2020).",
-            "explanation": "The 2004 paper's abstract and contents concern HC and HAC covariance estimators. The `vcovCL` function for clustered covariances is described in the 2020 JSS paper. The protected API map must be corrected in a separately authorized change."
+            "explanation": "The 2004 paper's abstract and contents concern HC and HAC covariance estimators. The `vcovCL` function for clustered covariances is described in the 2020 JSS paper. The protected API map must be corrected in a separately authorized change.",
+            "evidence": [
+              {
+                "source": "Journal of Statistical Software (official journal article)",
+                "url": "https://www.jstatsoft.org/article/view/v011i10",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API reference relevance: The 2004 paper's abstract and contents concern HC and HAC covariance estimators. The `vcovCL` function for clustered covariances is described in the 2020 JSS paper. The protected API map must be corrected in a separately authorized change.",
+                "notes": "Official article page and abstract inspected."
+              },
+              {
+                "source": "Journal of Statistical Software (official journal article)",
+                "url": "https://www.jstatsoft.org/article/view/v095i01",
+                "checkedOn": "2026-12-21",
+                "supports": "Related primary or corrective reference used to resolve the issue: The 2004 paper's abstract and contents concern HC and HAC covariance estimators. The `vcovCL` function for clustered covariances is described in the 2020 JSS paper. The protected API map must be corrected in a separately authorized change.",
+                "notes": "Official article page and abstract inspected."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/sandwich.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/sandwich.ts establishes the actual code path relevant to the issue: The 2004 paper's abstract and contents concern HC and HAC covariance estimators. The `vcovCL` function for clustered covariances is described in the 2020 JSS paper. The protected API map must be corrected in a separately authorized change.",
+                "notes": "Implementation evidence for field: API reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -29538,7 +30418,30 @@
             "field": "API reference map coverage",
             "existingValue": "The protected API reference map does not associate this article with an API function.",
             "proposedValue": "Associate `vcovCL` with this 2020 paper (and only map additional functions if they are implemented in rStats.js).",
-            "explanation": "The paper's abstract explicitly identifies `vcovCL()` as one of the clustered covariance functions introduced in sandwich 2.4.0. The current rStats.js API includes `vcovCL`, but the protected crosswalk omits this direct source."
+            "explanation": "The paper's abstract explicitly identifies `vcovCL()` as one of the clustered covariance functions introduced in sandwich 2.4.0. The current rStats.js API includes `vcovCL`, but the protected crosswalk omits this direct source.",
+            "evidence": [
+              {
+                "source": "Journal of Statistical Software (official journal article)",
+                "url": "https://www.jstatsoft.org/article/view/v095i01",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API reference map coverage: The paper's abstract explicitly identifies `vcovCL()` as one of the clustered covariance functions introduced in sandwich 2.4.0. The current rStats.js API includes `vcovCL`, but the protected crosswalk omits this direct source.",
+                "notes": "Official article page and abstract inspected."
+              },
+              {
+                "source": "The R sandwich package (authors' article companion)",
+                "url": "https://sandwich.r-forge.r-project.org/articles/jss_2020.html",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning API reference map coverage: The paper's abstract explicitly identifies `vcovCL()` as one of the clustered covariance functions introduced in sandwich 2.4.0. The current rStats.js API includes `vcovCL`, but the protected crosswalk omits this direct source.",
+                "notes": "Companion page links the implementation to the 2020 article."
+              },
+              {
+                "source": "Journal of Statistical Software (official journal article)",
+                "url": "https://www.jstatsoft.org/article/view/v011i10",
+                "checkedOn": "2026-12-21",
+                "supports": "Related primary or corrective reference used to resolve the issue: The paper's abstract explicitly identifies `vcovCL()` as one of the clustered covariance functions introduced in sandwich 2.4.0. The current rStats.js API includes `vcovCL`, but the protected crosswalk omits this direct source.",
+                "notes": "Official article page and abstract inspected."
+              }
+            ]
           }
         ]
       },
@@ -29650,7 +30553,23 @@
             "field": "Japanese annotation / bibliographic role",
             "existingValue": "The current note calls the book an official explanatory book for the WebPower package but does not identify the editors.",
             "proposedValue": "Retain the scope description and identify Zhang and Yuan as editors in the bibliographic citation.",
-            "explanation": "The official WebPower project citation labels the two names as editors. The content description itself is supported by the book's table of contents."
+            "explanation": "The official WebPower project citation labels the two names as editors. The content description itself is supported by the book's table of contents.",
+            "evidence": [
+              {
+                "source": "WebPower official project website",
+                "url": "https://webpower.psychstat.org/wiki/start",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / bibliographic role: The official WebPower project citation labels the two names as editors. The content description itself is supported by the book's table of contents.",
+                "notes": "Author-maintained project website and citation guidance."
+              },
+              {
+                "source": "Book title page / official online manual",
+                "url": "https://webpower.psychstat.org/wiki/_media/webpower_manual_book.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation / bibliographic role: The official WebPower project citation labels the two names as editors. The content description itself is supported by the book's table of contents.",
+                "notes": "Title page identifies publication details."
+              }
+            ]
           }
         ]
       },
@@ -29798,7 +30717,23 @@
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "Avoid claiming that modified Poisson regression universally yields a correct risk ratio and confidence interval; describe the method and evidence without a guarantee."
+            "explanation": "Avoid claiming that modified Poisson regression universally yields a correct risk ratio and confidence interval; describe the method and evidence without a guarantee.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/15033648/",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Avoid claiming that modified Poisson regression universally yields a correct risk ratio and confidence interval; describe the method and evidence without a guarantee.",
+                "notes": "The abstract identifies modified Poisson regression with robust error variance as a direct estimator of relative risk."
+              },
+              {
+                "source": "Oxford Academic / American Journal of Epidemiology",
+                "url": "https://doi.org/10.1093/aje/kwh090",
+                "checkedOn": "2026-12-21",
+                "supports": "This authoritative source supports the issue concerning Japanese annotation: Avoid claiming that modified Poisson regression universally yields a correct risk ratio and confidence interval; describe the method and evidence without a guarantee.",
+                "notes": "Publication record checked during the reference audit."
+              }
+            ]
           }
         ]
       },
