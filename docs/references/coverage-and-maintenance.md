@@ -277,7 +277,7 @@ The new `references-review.json` file contains one review entry for every canoni
 
 The new `references-locales.json` file contains annotation text only. It is keyed by existing reference IDs and supports `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. It must not duplicate bibliographic metadata or API/source-file lists. Only fact-checked annotations should be treated as approved; provisional drafts must remain marked `needs_review` in the ledger.
 
-The current ledger has 667 entries, 45 records with documented screening issues, and 147 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
+The current ledger has 667 entries, 45 records with documented screening issues, and 161 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
 
@@ -292,3 +292,5 @@ The `chatfield_yar1991` DOI in the protected bibliography is incorrect: the publ
 The two 2003 first-edition `Sample Size Calculations in Clinical Research` entries (`chow_shao_wang2003_book` and `chow_wang_shao2003_book`) are the same book. The title-page/catalog author order is Chow, Wang, Shao; the former record reverses the final two authors. Both IDs remain pending deduplication.
 
 The `conger1980` note distinguishes Conger's coefficient variant from an exact hypothesis test. The `connor1987` note distinguishes Connor's conservative matched-pair sample-size approximation from Duffy's exact-power method. These are annotation corrections, not changes to the protected bibliography.
+
+The `breslow1974` entry has two separately recorded bibliography omissions: issue number 1 and DOI 10.2307/2529620. Its DOI is distinct from the polyserial-correlation article by Cox (1974), DOI 10.2307/2529626.
