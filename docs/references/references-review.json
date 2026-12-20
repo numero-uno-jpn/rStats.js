@@ -25637,10 +25637,36 @@
     },
     "temme1996_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "print ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118032572",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, author Nico M. Temme, first publication date 8 February 1996, publisher, print ISBN 9780471113133, online ISBN 9781118032572, DOI, and book description.",
+            "notes": "The publisher confirms the protected ISBN and DOI."
+          },
+          {
+            "source": "Wiley-VCH (official publisher catalogue)",
+            "url": "https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/special-functions-978-0-471-11313-3",
+            "checkedOn": "2026-12-21",
+            "supports": "First edition March 1996, 392 pages, hardcover, publisher, and print ISBN.",
+            "notes": "The catalogue confirms the original print edition and page count."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25659,10 +25685,34 @@
     },
     "terasvirta_lin_granger1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-9892.1993.tb00139.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 14, issue 2, pages 209–220, DOI, and first publication date March 1993.",
+            "notes": "The abstract confirms the neural-network-based linearity test and its power properties."
+          },
+          {
+            "source": "Wiley (official journal publisher PDF)",
+            "url": "https://onlinelibrary.wiley.com/doi/pdf/10.1111/j.1467-9892.1993.tb00139.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article title page, author order, volume, issue, pages, and DOI.",
+            "notes": "The publisher PDF confirms the printed citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25681,10 +25731,48 @@
     },
     "terpstra1952": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "parallel proceedings publication"
+        ],
+        "issues": [
+          {
+            "field": "issue",
+            "existingValue": null,
+            "proposedValue": 3,
+            "explanation": "The original Indagationes Mathematicae article is volume 14, issue 3, pages 327–333. The same paper was also reprinted in KNAW Proceedings Series A, volume 55, issue 3, pages 327–333. The protected record omits issue 3."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Centrum Wiskunde & Informatica (authoritative institutional repository)",
+            "url": "https://ir.cwi.nl/pub/18471",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author T. J. Terpstra, Indagationes Mathematicae volume 14, issue 3, pages 327–333, 1952, and full text.",
+            "notes": "The repository record confirms the exact Indagationes citation."
+          },
+          {
+            "source": "Original proceedings scan",
+            "url": "https://ir.cwi.nl/pub/8258/8258D.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original paper heading, author, 1952 reprint statement, Proceedings KNAW Series A volume 55 issue 3, and Indagationes Mathematicae volume 14 issue 3.",
+            "notes": "The scan explicitly identifies both parallel publications."
+          },
+          {
+            "source": "Crossref/Elsevier DOI record",
+            "url": "https://doi.org/10.1016/S1385-7258(52)50043-X",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the 1952 Indagationes Mathematicae article.",
+            "notes": "The DOI identifies the same paper."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25703,10 +25791,37 @@
     },
     "therneau_grambsch2000_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "print ISBN",
+          "softcover ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/978-1-4757-3294-8",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, copyright 2000, publisher, first edition, Statistics for Biology and Health series, hardcover ISBN 9780387987842, eBook ISBN 9781475732948, DOI, and XIV + 350 pages.",
+            "notes": "The publisher record confirms the protected ISBN and DOI and distinguishes the 2010 paperback reissue."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1971712334741855545",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, Springer, 2000, print ISBN 0-387-98784-3, and series.",
+            "notes": "The national library record independently confirms the original print edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25725,10 +25840,34 @@
     },
     "therneau_gramsch_pankratz2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1198/1061860031365",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 12, issue 1, pages 156–175, DOI, and publication history.",
+            "notes": "The publisher confirms the March 2003 issue citation; the platform's 2012 online date is a later migration date."
+          },
+          {
+            "source": "Mayo Clinic research portal",
+            "url": "https://mayoclinic.elsevierpure.com/en/publications/penalized-survival-models-and-frailty/",
+            "checkedOn": "2026-12-21",
+            "supports": "Full author list, issue citation, pages, DOI, abstract, and publication date March 2003.",
+            "notes": "The institutional record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25805,10 +25944,34 @@
     },
     "thompson_barnett1987_bessel": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0010465587901111",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 47, combined issues 2–3, pages 245–257, DOI, and abstract.",
+            "notes": "The publisher record confirms the BESSCC program article for modified Bessel functions of real order and complex argument."
+          },
+          {
+            "source": "Original article PDF",
+            "url": "https://www.ianthompson.org/papers/Besscc-CPC.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original first page, title, author order, journal, volume, pages, and program summary.",
+            "notes": "The original article PDF confirms the full citation and program name."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25827,10 +25990,35 @@
     },
     "thompson_higgins2002": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1187",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 21, issue 11, pages 1559–1573, DOI, first publication date 21 May 2002, and abstract.",
+            "notes": "The publisher abstract discusses appropriate meta-regression practice, interpretation, within-study variance, and residual between-study heterogeneity."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12111920/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25849,10 +26037,35 @@
     },
     "thompson_sharp1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819991030%2918%3A20%3C2693%3A%3AAID-SIM235%3E3.0.CO%3B2-V",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 18, issue 20, pages 2693–2708, DOI, and first publication date 14 October 1999.",
+            "notes": "The abstract compares methods for explaining between-study heterogeneity, including weighted normal-error and random-effects logistic regression."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10521860/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25871,10 +26084,34 @@
     },
     "thomson1938": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Nature (official journal publisher)",
+            "url": "https://www.nature.com/articles/141246a0",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author Godfrey H. Thomson, Nature volume 141, page 246, DOI, issue date 5 February 1938, and publication date 1 March 1938.",
+            "notes": "The publisher distinguishes the issue date from the online record's publication date and confirms the single-page correspondence."
+          },
+          {
+            "source": "Original Nature issue scan",
+            "url": "https://www.nature.com/articles/141246b0.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Printed issue date, volume 141, page 246, and the original correspondence text.",
+            "notes": "The original issue scan confirms the article's page and issue date."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -25893,10 +26130,36 @@
     },
     "tian_zhao_wei2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biostatistics/article-abstract/15/2/222/226606",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 15, issue 2, pages 222–233, DOI, and publication history.",
+            "notes": "The publisher distinguishes online publication 29 November 2013 from the April 2014 issue citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24292992/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
