@@ -2740,6 +2740,66 @@
         "ja": "2つの測定法の誤差標準偏差が測定値に比例する場合の、重み付きerrors-in-variables回帰を導いた論文。通常のDeming回帰の等分散誤差仮定を緩和し、比例誤差モデルで傾き・切片を推定する。rStats.jsの`mcreg`におけるproportional errorモデルの直接の方法論的出典である。",
         "en": "This paper develops weighted errors-in-variables regression for comparing two measurement methods when the error standard deviations are proportional to the measurement values. It relaxes the equal-variance error assumption of ordinary Deming regression and estimates slope and intercept under a proportional-error model. It is the direct methodological source for the proportional-error model in rStats.js's `mcreg`."
       }
+    },
+    "linnet1993": {
+      "note": {
+        "ja": "測定法比較研究において、OLS、重み付き最小二乗、Deming、重み付きDeming、rank回帰などの回帰手順をシミュレーションで比較した論文。誤差構造や測定範囲に応じて推定量のバイアス・分散・信頼区間被覆率が異なることを示す。rStats.jsの`mcreg`で回帰法を選択・評価する際の比較研究として参照する。",
+        "en": "This paper compares regression procedures used in method-comparison studies, including OLS, weighted least squares, Deming, weighted Deming, and rank regression, using simulation. It shows that bias, variance, and confidence-interval coverage differ according to the error structure and measurement range. It is a comparative reference for selecting and evaluating regression methods in rStats.js's `mcreg`."
+      }
+    },
+    "linpack1979_book": {
+      "note": {
+        "ja": "LINPACKの公式ユーザーズガイド。Householder変換と列ピボットを用いるQR分解、直交変換による最小二乗解、条件数推定などのルーチンと計算手順を説明する。rStats.jsの`qr`のデフォルトLINPACK型経路と関連する`qrCoef`・`qrSolve`などの実装参照資料であり、コードは独立に記述され、RやLINPACKのソースをそのまま移植したものではない。",
+        "en": "The official LINPACK users' guide documents routines and procedures for QR factorization using Householder transformations and column pivoting, least-squares solutions using orthogonal transformations, and condition estimation. It is an implementation reference for the default LINPACK-style path in rStats.js's `qr` and related functions such as `qrCoef` and `qrSolve`; the code was written independently rather than copied from R or LINPACK source."
+      }
+    },
+    "linwei1989": {
+      "note": {
+        "ja": "Cox比例ハザードモデルが誤指定されている場合にも有効なロバスト分散推定量と推論を導いた原著論文。モデルベース分散に代えて、個体またはクラスター単位のスコア残差からサンドイッチ型共分散を構成する。rStats.jsの`coxph`における`cluster`・`robust`分散とロバスト残差診断の直接の方法論的出典である。",
+        "en": "This is the original paper deriving robust variance estimation and inference for Cox proportional-hazards models under possible model misspecification. It replaces the model-based variance with a sandwich covariance constructed from subject- or cluster-level score residuals. It is the direct methodological source for `cluster` and `robust` variance in rStats.js's `coxph` and related robust residual diagnostics."
+      }
+    },
+    "linzer2011": {
+      "note": {
+        "ja": "Rの`poLCA`パッケージによる多値カテゴリ変数の潜在クラス分析を解説したソフトウェア論文。局所独立を仮定する潜在クラスモデル、EMアルゴリズムによるパラメータ推定、BICによるクラス数選択、事後確率に基づくクラス割当を紹介する。潜在クラス分析の一般理論の原著ではなく、Rでの実装と分析ワークフローの参照資料である。",
+        "en": "This software paper describes latent-class analysis of polytomous categorical variables using R's `poLCA` package. It presents latent-class models under local independence, parameter estimation by the EM algorithm, class-number selection using BIC, and posterior-probability-based class assignment. It is a reference for the R implementation and workflow, not the original source of general latent-class theory."
+      }
+    },
+    "ljung_box1978": {
+      "note": {
+        "ja": "時系列モデルの残差に残る自己相関をまとめて検定するLjung–Box portmanteau統計量を提案した原著論文。Box–PierceのQ統計量を有限標本で補正し、複数ラグの残差自己相関が同時に0であるかを検定する。rStats.jsの`boxTest`・`checkresiduals`・`tsdiag`における残差診断の直接の出典であり、ARMAモデルでは推定パラメータ数に応じた自由度調整が必要である。",
+        "en": "This is the original paper for the Ljung–Box portmanteau statistic, which jointly tests for residual autocorrelation remaining in a time-series model. It applies a finite-sample correction to the Box–Pierce Q statistic and tests whether residual autocorrelations across multiple lags are jointly zero. It is the direct source for residual diagnostics in rStats.js's `boxTest`, `checkresiduals`, and `tsdiag`; for ARMA models, degrees of freedom should be adjusted for the number of fitted parameters."
+      }
+    },
+    "lloyd1982": {
+      "note": {
+        "ja": "最近傍割当と重心更新を交互に繰り返し、二乗誤差を局所的に減らすleast-squares quantization（Lloyd）アルゴリズムの公刊原著。1957年に技術報告として書かれた内容が1982年に公刊された。rStats.jsの`kmeans(algorithm=\"Lloyd\")`と、k-means型階級区分の`classIntervals`の直接のアルゴリズム出典である。",
+        "en": "This is the published original for the least-squares quantization (Lloyd) algorithm, which alternates nearest-centroid assignment and centroid updates to reduce squared error locally. The work was written as a technical report in 1957 and published in 1982. It is the direct algorithmic source for rStats.js's `kmeans(algorithm=\"Lloyd\")` and k-means-based class intervals in `classIntervals`."
+      }
+    },
+    "lme4_manual_2_0_6_2026": {
+      "note": {
+        "ja": "CRAN版`lme4` 2.0-6（2026年7月公開）の公式リファレンスマニュアル。`lmer`・`glmer`の式、引数、制御オプション、REML、nAGQ、ランダム効果構造、`confint`・`bootMer`のAPI仕様を確認するソフトウェア資料である。rStats.jsの対応機能の挙動比較に用いるが、upstreamの全機能を実装しているという意味ではない。",
+        "en": "The official reference manual for CRAN's `lme4` version 2.0-6, released in July 2026. It documents the formulas, arguments, control options, REML, nAGQ, random-effects structures, and API specifications for `lmer`, `glmer`, `confint`, and `bootMer`. It is a software reference for comparing the behaviour of corresponding rStats.js features; it does not imply that rStats.js implements every upstream feature."
+      }
+    },
+    "loader2000": {
+      "note": {
+        "ja": "二項確率をsaddle-point expansionで高精度に計算する方法を示した技術論文。Stirling誤差`stirlerr`、偏差関数`bd0`、二項・Poisson密度の安定計算カーネルを提供する。rStats.jsでは`dbinomRaw`・`dpoisRaw`などの数値カーネルに直接対応し、Beta・F・Gamma・中心t・非心tの密度や前置因子の評価にも利用される。ただし分布自体の理論やCDF・分位点アルゴリズム全体を本論文に帰属させない。",
+        "en": "This technical paper develops accurate computation of binomial probabilities using saddle-point expansions. It provides stable numerical kernels for Stirling errors (`stirlerr`), deviance (`bd0`), and binomial and Poisson densities. In rStats.js it directly supports kernels such as `dbinomRaw` and `dpoisRaw`, which are also used in density and prefactor calculations for beta, F, gamma, central-t, and noncentral-t distributions. The theory of those distributions and their full CDF or quantile algorithms should not be attributed to this paper."
+      }
+    },
+    "lumley2004": {
+      "note": {
+        "ja": "Rの`survey`パッケージによる複雑標本データの解析を解説したソフトウェア論文。標本設計、重み、層化・クラスター化を反映した分散推定と、`svyglm`による設計ベースの一般化線形モデルを扱う。rStats.jsの`svyglm`における重み付きGLMとサンドイッチ分散のソフトウェア上の出典であり、複雑標本推論の一般理論の原著とは区別する。",
+        "en": "This software paper describes analysis of complex survey samples using R's `survey` package. It covers survey designs, weights, variance estimation accounting for stratification and clustering, and design-based generalized linear models via `svyglm`. It is a software reference for weighted GLMs and sandwich variance in rStats.js's `svyglm`, distinct from the original theory of complex-survey inference."
+      }
+    },
+    "lumley2010_book": {
+      "note": {
+        "ja": "Rによる複雑標本解析の設計ベース推論を体系化した教科書。標本設計、重み、層化・クラスター化、線形化分散、replicate weights、回帰分析を扱う。第5章の回帰分析は、rStats.jsの`svyglm`における設計重み付きGLMとサンドイッチ型分散推定の理論・実装背景となる。",
+        "en": "This textbook develops design-based inference for complex surveys using R. It covers sampling designs, weights, stratification and clustering, linearization-based variance estimation, replicate weights, and regression analysis. Chapter 5 provides theoretical and implementation background for the design-weighted GLMs and sandwich variance estimation in rStats.js's `svyglm`."
+      }
     }
   }
 }
