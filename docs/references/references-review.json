@@ -20450,9 +20450,9 @@
         "issues": [
           {
             "field": "Japanese annotation / test identity and tie-score attribution",
-            "existingValue": "The current note refers ambiguously to a 'Mood median/scale test', while the mapped API and implementation are specifically Mood's two-sample test of scale. The source comment separately attributes averaging of tied-position scores to Mielke (1967), which is not an existing bibliography record.",
-            "proposedValue": "Identify `moodTest` solely as Mood's two-sample test of scale; do not describe it as a median test. Record the Mielke (1967) tie-score reference as an unresolved citation gap without creating a new bibliography record.",
-            "explanation": "The implementation's TSDoc names the function as a two-sample test of scale, and the source comment says the squared rank scores are averaged over tied positions following Mielke (1967). The index has no Mielke 1967 record, so the tie-handling source is not represented in the bibliography.",
+            "existingValue": "The implementation is specifically Mood's two-sample test of scale, but the protected API map describes the `moodTest` mapping as a 'Mood median/scale rank test'. The source comment separately attributes averaging tied-position scores to Mielke (1967), which has no bibliography record.",
+            "proposedValue": "Narrow the `moodTest` description to Mood's two-sample scale test; record the tie-score reference to Mielke (1967) as an unresolved citation gap. Correct the protected API-map label only in a separately authorized crosswalk update.",
+            "explanation": "The function's TSDoc and calculation implement the scale test, not the median test. The API map's combined 'median/scale' wording is overbroad. The source comment attributes averaging tied-position scores to Mielke (1967), but no matching reference ID exists in the index. The API map remains unchanged in this audit.",
             "evidence": [
               {
                 "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
@@ -20466,6 +20466,13 @@
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/rankTests.ts",
                 "checkedOn": "2026-12-21",
                 "supports": "The API TSDoc and implementation identify `moodTest` as Mood's two-sample test of scale; the source comment attributes tied-position score averaging to Mielke (1967).",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The protected crosswalk labels the `moodTest` method as 'Mood median/scale rank test', showing the wording that needs narrowing.",
                 "notes": ""
               }
             ]
@@ -20508,12 +20515,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20554,12 +20561,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20600,12 +20607,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20641,12 +20648,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20687,12 +20694,49 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference-map scope / cutree",
+            "existingValue": "The protected API map associates Murtagh and Legendre (2014) with `cutree` as an algorithm-or-method source, even though `cutree` only partitions an existing dendrogram.",
+            "proposedValue": "Limit the method-source association to Ward.D2 tree construction in `hclust` and `classIntervals`; remove the direct Ward-criterion source association from `cutree` in a separately authorized API-map update.",
+            "explanation": "The paper compares algorithms that construct Ward hierarchical clusters and establishes that Ward.D2, not Ward.D, preserves the minimum-variance criterion. Cutting a previously built tree does not perform that clustering algorithm. The API map is protected in this audit and is not modified.",
+            "evidence": [
+              {
+                "source": "Springer Nature / Journal of Classification",
+                "url": "https://doi.org/10.1007/s00357-014-9161-z",
+                "checkedOn": "2026-12-21",
+                "supports": "The paper compares two Ward implementations and identifies which one preserves Ward's minimum-variance criterion.",
+                "notes": ""
+              },
+              {
+                "source": "R stats manual (hclust reference)",
+                "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html",
+                "checkedOn": "2026-12-21",
+                "supports": "The manual explicitly states that ward.D does not implement Ward's criterion, whereas ward.D2 does; `cutree` is documented separately as a dendrogram-cut operation.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The protected crosswalk currently includes `cutree` in the Murtagh–Legendre mapping; this is the scope mismatch recorded here.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/hclust.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "This file constructs the hierarchical tree and implements the Ward.D/Ward.D2 distinction.",
+                "notes": ""
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20726,12 +20770,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20765,12 +20809,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20804,12 +20848,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20851,12 +20895,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -20897,12 +20941,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
