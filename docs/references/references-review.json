@@ -12901,14 +12901,59 @@
     },
     "hyndman_koehler_snyder_grose2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": "10.1002/for.963",
+            "proposedValue": "10.1002/for.938",
+            "explanation": "The protected DOI 10.1002/for.963 belongs to a different 2005 Journal of Forecasting article (Shenstone and Hyndman, on Croston's method). Wiley's official article record and the authors' publication page identify 10.1002/for.938 as the DOI for this prediction-interval paper."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/for.938",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 24, issue 1, pages 17–37, correct DOI, first publication date, and abstract.",
+            "notes": "The publisher's official article record gives DOI 10.1002/for.938. The protected DOI .963 belongs to a different article in the same journal volume."
+          },
+          {
+            "source": "Rob J. Hyndman's official publication page",
+            "url": "https://robjhyndman.com/publications/predint/",
+            "checkedOn": "2026-12-21",
+            "supports": "Correct DOI 10.1002/for.938, title, authors, publication date, and pages.",
+            "notes": "The author page also lists an erratum for page 26, replacing an equation and correcting two subscripts."
+          },
+          {
+            "source": "Wiley (the different article registered under the protected DOI)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/for.963",
+            "checkedOn": "2026-12-21",
+            "supports": "Title and citation of the distinct Shenstone–Hyndman article, volume 24, issue 6, pages 389–402.",
+            "notes": "This confirms that the protected DOI does not identify the indexed paper."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "published erratum",
+            "existingValue": "The note refers to analytical prediction-interval formulas without mentioning the article's erratum.",
+            "proposedValue": "Add a warning that the page 26 equation and two subscripts must follow the published erratum.",
+            "explanation": "The authors' official publication page lists corrections to the first equation on page 26 and two subscripts. Formula-specific descriptions or implementations must use the corrected expressions."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -12923,10 +12968,34 @@
     },
     "hyndman_koehler2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0169207006000239",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 22, issue 4, pages 679–688, DOI, and abstract.",
+            "notes": "The publisher abstract explains that many common forecast-accuracy measures can be degenerate and proposes mean absolute scaled error (MASE)."
+          },
+          {
+            "source": "Rob J. Hyndman's official publication page",
+            "url": "https://otext.robjhyndman.com/publications/another-look-at-measures-of-forecast-accuracy/",
+            "checkedOn": "2026-12-21",
+            "supports": "Full citation, author names, date, DOI, and abstract.",
+            "notes": "The author's page independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12945,10 +13014,34 @@
     },
     "hyndman2002_ets": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0169207001001108",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all authors and order, journal, volume 18, issue 3, July–September 2002, pages 439–454, DOI, and abstract.",
+            "notes": "The abstract confirms the state-space representation of exponential-smoothing methods and its use for likelihood, AIC, prediction intervals, and simulation."
+          },
+          {
+            "source": "Rob J. Hyndman's official publication page",
+            "url": "https://fpp.robjhyndman.com/publications/hksg/",
+            "checkedOn": "2026-12-21",
+            "supports": "Full citation, authors, publication date, and abstract.",
+            "notes": "The author's page independently confirms the paper's bibliographic details."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12967,10 +13060,30 @@
     },
     "hyndman2008_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book length"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/978-3-540-71918-2",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, four authors and order, 2008 copyright, publisher, first edition, Springer Series in Statistics, hardcover and eBook ISBNs, DOI, and 362-page extent.",
+            "notes": "The official record lists the softcover ISBN 978-3-540-71916-8 and eBook ISBN 978-3-540-71918-2, with the latter matching the protected DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12989,10 +13102,24 @@
     },
     "icmje": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "webpage title",
+          "corporate author",
+          "official URL",
+          "undated status",
+          "current page content"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "International Committee of Medical Journal Editors (official recommendations)",
+            "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Current page title, corporate author, official URL, and current recommendations on manuscript preparation, reporting, statistical methods, and references.",
+            "notes": "The page contains no publication year for this specific section; the YAML null year is appropriate. Checked against the live official page on 2026-12-21."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13011,10 +13138,35 @@
     },
     "imai_keele_tingley2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20954780/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 15, issue 4, pages 309–334, DOI, PMID, and abstract.",
+            "notes": "The abstract describes a general causal-mediation framework linking definition, identification, estimation, and sensitivity analysis, applicable to linear and nonlinear models."
+          },
+          {
+            "source": "American Psychological Association (author-hosted publisher PDF)",
+            "url": "https://dtingley.scholars.harvard.edu/sites/g/files/omnuum8551/files/dtingley/files/pm-mediation.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original published article title page, authors, journal, year, pages, and DOI.",
+            "notes": "The first page confirms the original 2010 APA publication."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13033,10 +13185,34 @@
     },
     "imai_ratkovic2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssb/article-abstract/76/1/243/7075938",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 76, issue 1, January 2014, pages 243–263, DOI, and publication history.",
+            "notes": "The publisher lists online publication on 3 July 2013 and issue publication in January 2014; the protected 2014 volume year is correct."
+          },
+          {
+            "source": "Wiley (official journal platform)",
+            "url": "https://rss.onlinelibrary.wiley.com/doi/10.1111/rssb.12027",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching issue citation, pages, DOI, and article title.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13055,10 +13231,27 @@
     },
     "imhof1961": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/48/3-4/419/315926",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 48, combined issue 3–4, pages 419–426, DOI, and 1 December 1961 publication date.",
+            "notes": "The publisher record exactly matches the protected citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13077,10 +13270,35 @@
     },
     "ioannidis2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
+        "issues": [
+          {
+            "source": "PLOS Medicine (official journal publisher)",
+            "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 2, issue 8, article e124, DOI, publication date, and full text.",
+            "notes": "The publisher page confirms the August 2005 publication and article number e124."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16060722/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, e124 article number, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -13099,10 +13317,47 @@
     },
     "irwin1935": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range"
+        ],
+        "issues": [
+          {
+            "field": "issue / first page",
+            "existingValue": "No issue; pages 83–94",
+            "proposedValue": "Issue 2; pages 83–94 (retain provisionally)",
+            "explanation": "The 1935 Metron issue is identified as volume 12, number 2, but source records disagree on whether the article begins at page 83 or 84. Historical bibliographies and the original-volume contents cite 83–94, while some MEDLINE/XML citations say 84–94. The issue scan must be checked before treating the first page as settled."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher, cited bibliography)",
+            "url": "https://academic.oup.com/jrsssc/article/40/3/435/6985582",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author, Metron volume 12, and pages 83–94.",
+            "notes": "An Oxford Academic reference list cites the Irwin paper as Metron 12, 83–94."
+          },
+          {
+            "source": "Encyclopedia of Mathematics (historical biographical reference)",
+            "url": "https://encyclopediaofmath.org/wiki/Irwin%2C_Joseph_Oscar",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author, year, Metron volume 12, and pages 83–94; identifies the 1935 paper as Irwin's independent exact test for 2×2 tables.",
+            "notes": "The biographical source supports the page range and historical relevance."
+          },
+          {
+            "source": "PubMed Central citation metadata",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10483394/",
+            "checkedOn": "2026-12-21",
+            "supports": "Metron volume 12, issue 2, pages 84–94.",
+            "notes": "This conflicting citation explains why the start page remains provisional."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
