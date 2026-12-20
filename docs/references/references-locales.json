@@ -1060,6 +1060,90 @@
         "ja": "二つの治療の等価性を検定するため、差が0ではなく指定したδに等しいという帰無仮説を扱う論文。2×2表の二項データを詳述し、Gart法と連続性補正付きカイ二乗・正規近似を比較する。論文の推奨はGart法に最もよく一致する連続性補正付きカイ二乗であり、単純な正規近似と同一ではない。",
         "en": "This paper tests equivalence between two treatments using a null hypothesis that the true difference equals a specified δ rather than zero. It focuses on binomial data in 2×2 tables and compares Gart's method with continuity-corrected chi-square and normal approximations. It recommends the continuity-corrected chi-square because it agrees best overall with Gart's method; it is not identical to a simple normal approximation."
       }
+    },
+    "dunnett1955": {
+      "note": {
+        "ja": "複数の処理群を一つの対照群と比較するDunnett検定の原著論文。全ペア比較ではなく各処理群対対照群の比較に対して家族内第一種過誤率を制御し、対照群との比較に適した多重比較法を提示する。",
+        "en": "The original paper on Dunnett's test for comparing several treatment groups with a single control. Rather than comparing all pairs, it controls the familywise type-I error rate for treatment-versus-control comparisons and provides a multiple-comparison procedure tailored to that setting."
+      }
+    },
+    "durbin_koopman2001_book": {
+      "note": {
+        "ja": "状態空間時系列モデルを体系的に扱う初版の教科書。カルマンフィルタ、平滑化、尤度計算、欠測観測、非ガウス状態空間モデルなどを説明する。2001年初版と2012年の第2版を区別して引用する。",
+        "en": "The first edition of a comprehensive textbook on state-space time-series models. It covers the Kalman filter, smoothing, likelihood evaluation, missing observations, and non-Gaussian state-space models. Cite the 2001 first edition distinctly from the second edition published in 2012."
+      }
+    },
+    "duval_tweedie2000": {
+      "note": {
+        "ja": "メタ解析のファンネルプロット非対称性に基づき、欠落した可能性のある研究数を推定し、統合効果を補正するtrim-and-fill法を提示した論文。出版バイアスの存在を証明する検定ではなく、非対称性の原因と仮定を踏まえて解釈する。",
+        "en": "This paper introduces trim-and-fill, which estimates potentially missing studies from funnel-plot asymmetry and adjusts the pooled effect. It is not a definitive test proving publication bias; results should be interpreted in light of alternative causes of asymmetry and the method's assumptions."
+      }
+    },
+    "dwass1960": {
+      "note": {
+        "ja": "k標本の順位に基づく多重比較法を扱う論文集所収章。順位統計量を用いて複数群間の差を評価する方法の初期の出典であり、後のSteel–Dwass型手法の歴史的背景となる。",
+        "en": "A collected-volume chapter on rank-order multiple-comparison procedures for k samples. It is an early source for using rank statistics to assess differences among multiple groups and provides historical background for later Steel–Dwass-type methods."
+      }
+    },
+    "efron_tibshirani1993_book": {
+      "note": {
+        "ja": "ブートストラップ法の理論と応用を体系的に扱う教科書。再標本化、標準誤差、バイアス補正、信頼区間、BCa法、仮説検定などを説明し、実データ解析での利用例を示す。",
+        "en": "A comprehensive textbook on the theory and practice of bootstrap methods. It covers resampling, standard errors, bias correction, confidence intervals, the BCa method, and hypothesis testing, with examples of practical data analysis."
+      }
+    },
+    "efron1977": {
+      "note": {
+        "ja": "打ち切り生存データに対するCox部分尤度の効率と推定を扱う論文。Coxの尤度に関する理論的性質を検討し、同時刻イベントがある場合の近似的な部分尤度計算（Efron法）の方法論的背景として参照される。",
+        "en": "This paper studies the efficiency and estimation properties of Cox's likelihood for censored survival data. It examines theoretical properties of the Cox likelihood and is cited as methodological background for Efron's approximation to partial-likelihood calculations when event times are tied."
+      }
+    },
+    "egger_smith_schneider_minder1997": {
+      "note": {
+        "ja": "効果量をその標準誤差に関連づける回帰により、メタ解析のファンネルプロット非対称性を評価するEgger検定の原著論文。小規模研究効果の評価に用いるが、非対称性は出版バイアス以外の要因でも生じ得る。",
+        "en": "The original paper on Egger's test, which assesses funnel-plot asymmetry in meta-analysis by regressing effect estimates on their standard errors. It is used to assess small-study effects, but asymmetry can arise for reasons other than publication bias."
+      }
+    },
+    "egger1997": {
+      "note": {
+        "ja": "効果量をその標準誤差に関連づける回帰により、メタ解析のファンネルプロット非対称性を評価するEgger検定の原著論文。小規模研究効果の評価に用いるが、非対称性は出版バイアス以外の要因でも生じ得る。このIDはegger_smith_schneider_minder1997と同一論文の重複候補である。",
+        "en": "The original paper on Egger's test, which assesses funnel-plot asymmetry in meta-analysis by regressing effect estimates on their standard errors. It is used to assess small-study effects, but asymmetry can arise for reasons other than publication bias. This ID is a duplicate candidate for the same article represented by egger_smith_schneider_minder1997."
+      }
+    },
+    "eilers_marx1996": {
+      "note": {
+        "ja": "B-spline基底に差分ペナルティを課すP-spline平滑化を提案した論文。基底関数の数を多く取り、係数の隣接差分に罰則を加えることで、柔軟性と平滑性を両立させる。",
+        "en": "This paper introduces P-spline smoothing by applying difference penalties to B-spline bases. It uses a relatively large number of basis functions and penalizes differences between adjacent coefficients to balance flexibility and smoothness."
+      }
+    },
+    "eispack1976_book": {
+      "note": {
+        "ja": "実対称・非対称行列の固有値と固有ベクトルを計算するEISPACKルーチン群の公式ガイド。三重対角化、QL法、Hessenberg化、QR法、特異値分解などの数値アルゴリズムとソフトウェア構成を説明する。",
+        "en": "The official guide to EISPACK routines for computing eigenvalues and eigenvectors of real symmetric and nonsymmetric matrices. It documents numerical algorithms and software organization for tridiagonalization, QL, Hessenberg reduction, QR, and singular-value decomposition."
+      }
+    },
+    "escobar_meeker1992": {
+      "note": {
+        "ja": "打ち切りデータを含む回帰分析において、個々の観測値やモデル要素の影響を評価する診断法を扱う論文。case-deletionとlocal influenceの両方を検討し、生存・信頼性データの回帰モデル診断に適用する。",
+        "en": "This paper studies diagnostic methods for assessing the influence of individual observations and model components in regression with censored data. It considers both case-deletion and local-influence approaches and applies them to survival and reliability regression models."
+      }
+    },
+    "espinheira_ferrari_cribari_neto2008": {
+      "note": {
+        "ja": "ベータ回帰モデルにおける重み付き残差を提案し、その性質と診断への利用を比較した論文。ベータ回帰の残差診断の方法論的根拠であり、分位点残差はDunn and Smyth (1996)の別手法として区別する。",
+        "en": "This paper proposes weighted residuals for beta regression and compares their properties and diagnostic uses. It is a methodological source for residual diagnostics in beta regression; quantile residuals are a separate method from Dunn and Smyth (1996)."
+      }
+    },
+    "blaker2000": {
+      "note": {
+        "ja": "離散分布に対する信頼曲線と、従来の正確信頼区間を改善する方法を提示した論文。二項比率などで、両側確率の構成を工夫し、Clopper–Pearson区間より短い区間を得ながら被覆率を保つ方法を扱う。",
+        "en": "This paper introduces confidence curves and improved exact confidence intervals for discrete distributions. For binomial proportions and related settings, it constructs two-sided probabilities to obtain shorter intervals than Clopper–Pearson while retaining coverage."
+      }
+    },
+    "fay2010": {
+      "note": {
+        "ja": "離散データの両側正確検定と、それに整合する信頼区間を整理した論文。両側p値の定義、正確検定とmid-p検定、信頼区間の対応関係を示し、Rのexact2x2パッケージの利用を説明する。",
+        "en": "This paper describes two-sided exact tests and matching confidence intervals for discrete data. It discusses definitions of two-sided p-values, exact and mid-p tests, and the correspondence between tests and confidence intervals, and introduces the exact2x2 package for R."
+      }
     }
   }
 }
