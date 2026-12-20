@@ -220,6 +220,90 @@
         "ja": "計数過程の理論を用いてCox回帰モデルの大標本性質を研究した論文。時変共変量や複数イベント過程を含む生存データ解析における計数過程表現と漸近理論の基礎資料である。",
         "en": "This paper studies large-sample properties of the Cox regression model using counting-process theory. It provides foundational material on counting-process representations and asymptotic theory for survival analysis involving time-dependent covariates and multiple event processes."
       }
+    },
+    "anderson_darling1954": {
+      "note": {
+        "ja": "Anderson–Darling適合度検定に関する1954年の論文。検定の基礎となる漸近理論はAnderson and Darling (1952) に発表されており、本論文を検定の最初の提案と位置づけない。なお、同一書誌情報を持つ別ID `anderson1954` が存在するため、重複候補として管理する。",
+        "en": "A 1954 paper on the Anderson–Darling goodness-of-fit test. The foundational asymptotic theory was published by Anderson and Darling in 1952, so this paper should not be described as the test's original proposal. A second record, `anderson1954`, has identical bibliographic metadata and is being tracked as a possible duplicate."
+      }
+    },
+    "anderson1983": {
+      "note": {
+        "ja": "奏効例と非奏効例の生存を単純に比較すると、奏効例に有利な偏りが生じ、治療効果の根拠と誤解される可能性を論じた論文。奏効後の生存比較と治療効果の推論を区別し、妥当な解析方法を検討する。",
+        "en": "This paper discusses how a simple comparison of survival between responders and non-responders can be biased in favor of responders and misinterpreted as evidence of treatment efficacy. It distinguishes descriptive comparisons of survival by response from inference about treatment effects and considers valid analytical approaches."
+      }
+    },
+    "ansari_bradley1960": {
+      "note": {
+        "ja": "独立2標本の尺度（ばらつき）の違いを順位に基づいて検定するAnsari–Bradley法の原著論文。位置の差を検定する順位和検定とは異なり、分布の広がりの違いを対象とする。",
+        "en": "The original paper on the Ansari–Bradley procedure, a rank-based test for differences in scale or dispersion between two independent samples. Unlike rank-sum tests for location differences, it targets differences in spread."
+      }
+    },
+    "anscombe1948": {
+      "note": {
+        "ja": "Poisson、二項、負の二項データに対する変換を扱った論文。分散安定化変換の理論的背景として参照できる。二項データの逆正弦平方根変換と、Poisson率に対する補正付き平方根変換などは区別して扱う。",
+        "en": "This paper studies transformations for Poisson, binomial, and negative-binomial data. It is a methodological source for variance-stabilizing transformations. The arcsine square-root transformation for binomial data should be distinguished from corrected square-root transformations for Poisson rates."
+      }
+    },
+    "apa2020": {
+      "note": {
+        "ja": "APA第7版の公式論文執筆・引用ガイド。効果量や不確実性の報告を含む論文作成上の指針を提供する。APAの印刷版は2019年10月に発売されたが、APA Styleが示す標準的な書誌引用年は2020年であるため、刊行日と引用年を区別する。",
+        "en": "The official seventh-edition guide to scholarly writing and citation from the American Psychological Association. It provides guidance on manuscript preparation, including reporting statistical results. The print edition was released in October 2019, while APA Style's recommended bibliographic citation year is 2020; distinguish the release date from the citation year."
+      }
+    },
+    "armitage_mcpherson_rowe1969": {
+      "note": {
+        "ja": "データの蓄積に伴って同じ有意水準の検定を繰り返すと、帰無仮説が正しい場合でも有意な結果を得る確率が名目水準を超えることを示した論文。逐次解析や群逐次試験における第一種過誤率の制御を考える基礎資料である。",
+        "en": "This paper shows that repeatedly applying tests at a fixed significance level as data accumulate raises the probability of a significant result under the null above the nominal level. It is foundational for controlling type-I error in sequential analyses and group-sequential trials."
+      }
+    },
+    "assimakopoulos_nikolopoulos2000": {
+      "note": {
+        "ja": "Theta予測法を提案した論文。時系列の二階差分に係数Thetaを適用して局所曲率を変え、元系列の平均と傾きを保つTheta-lineを構成する。",
+        "en": "This paper introduces the Theta forecasting method. It modifies local curvature by applying a coefficient, Theta, to the second differences of a time series, producing Theta-lines that retain the original series' mean and slope."
+      }
+    },
+    "austin2009": {
+      "note": {
+        "ja": "傾向スコアマッチング後の共変量バランスを評価する方法を論じた論文。標準化差、分散比、分布の比較などを扱い、標本サイズに強く依存する有意差検定だけに頼らないバランス診断を推奨する。",
+        "en": "This paper discusses methods for assessing covariate balance after propensity-score matching. It covers standardized differences, variance ratios, and distributional comparisons, recommending diagnostics that do not rely solely on significance tests that are strongly affected by sample size."
+      }
+    },
+    "ayer_brunk_ewing_reid_silverman1955": {
+      "note": {
+        "ja": "順序制約のある二項確率の最尤推定を扱った論文。隣接する推定値が制約に反する場合に観測数をプールして推定値を更新する手順を示し、isotonic regressionとpool-adjacent-violators algorithmの基礎となった。",
+        "en": "This paper studies maximum-likelihood estimation of binomial probabilities under order restrictions. It describes pooling adjacent observations when estimated proportions violate the required order, providing a foundation for isotonic regression and the pool-adjacent-violators algorithm."
+      }
+    },
+    "bakeman2005": {
+      "note": {
+        "ja": "反復測定を含む分散分析の効果量としてgeneralized eta squaredを推奨した論文。partial eta squaredよりも被験者間・被験者内デザインをまたいだ比較可能性が高い点を説明する。",
+        "en": "This paper recommends generalized eta squared as an effect-size statistic for ANOVA designs with repeated measures. It explains its advantage over partial eta squared in supporting comparisons across between-subjects and within-subjects designs."
+      }
+    },
+    "balduzzi2019": {
+      "note": {
+        "ja": "Rのmetaおよびmetasensパッケージを用いて二値アウトカムのメタ解析を行う実践的チュートリアル。固定効果・ランダム効果モデル、サブグループ解析、欠測アウトカムの感度分析、小規模研究効果の評価を例示する。掲載例ではHarbord検定、trim-and-fill法、limit meta-analysisを扱う。",
+        "en": "A practical tutorial on conducting meta-analysis of binary outcomes in R using the meta and metasens packages. It demonstrates fixed- and random-effects models, subgroup analysis, sensitivity analyses for missing outcomes, and assessment of small-study effects. The worked example uses the Harbord test, trim-and-fill, and limit meta-analysis."
+      }
+    },
+    "balduzzi2023": {
+      "note": {
+        "ja": "頻度論的ネットワークメタ解析を行うRパッケージnetmetaの方法と実装を解説した論文。直接比較と間接比較を統合するネットワークメタ解析のモデル、推定、検定、結果の可視化を扱う。",
+        "en": "This paper describes the methods and implementation of the R package netmeta for frequentist network meta-analysis. It covers models, estimation, testing, and visualization for network meta-analysis combining direct and indirect evidence."
+      }
+    },
+    "bandara_hyndman_bergmeir2021": {
+      "note": {
+        "ja": "複数の季節周期を持つ時系列を分解するMSTL法の2021年arXivプレプリント。STLを拡張し、複数季節性を持つ高頻度系列に対応する。後に2025年、International Journal of Operational Research 52(1), 79–98として刊行されている（DOI: 10.1504/IJOR.2025.143957）。最終刊行版を引用する場合は出版版の書誌情報を用いる。",
+        "en": "The 2021 arXiv preprint introducing MSTL, a method for decomposing time series with multiple seasonal patterns. It extends STL to handle high-frequency series with multiple seasonalities. A journal version was later published in 2025 in International Journal of Operational Research, 52(1), 79–98 (DOI: 10.1504/IJOR.2025.143957). Cite the journal-version metadata when referring to the final publication."
+      }
+    },
+    "barlow_bartholomew_bremner_brunk1972_book": {
+      "note": {
+        "ja": "単調性などの順序制約下における推定・検定とisotonic regressionを体系的に扱う教科書。pool-adjacent-violators algorithmを含む順序制約付き推論の理論的基礎として参照される。",
+        "en": "A textbook providing a systematic treatment of estimation and testing under order restrictions, including monotonicity constraints and isotonic regression. It is a foundational reference for inference under order restrictions, including the pool-adjacent-violators algorithm."
+      }
     }
   }
 }
