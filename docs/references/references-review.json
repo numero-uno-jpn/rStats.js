@@ -7581,12 +7581,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / scope",
+            "existingValue": "The current note says the paper focuses comprehensively on confidence-interval construction, in contrast to a separate paper on tests.",
+            "proposedValue": "State that this paper evaluates and recommends both tests and confidence intervals (24 methods total), with recommendations for differences, ratios, and odds ratios.",
+            "explanation": "The publisher abstract explicitly states that 24 methods are considered and gives recommendations for tests of association and confidence intervals for differences, ratios, and odds ratios. The current note understates the paper's test-comparison content."
+          }
+        ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -8859,12 +8866,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9438,12 +9445,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / attribution",
+            "existingValue": "The current note presents Goldfarb (1970) as the theoretical source of the BFGS update without distinguishing the broader variable-metric family or the other BFGS contributors.",
+            "proposedValue": "Describe the paper as one rank-two variable-metric contribution derived by variational means and identify it as related background for the BFGS family, not the sole source of BFGS.",
+            "explanation": "The paper's abstract describes a new rank-two variable-metric method and a one-parameter family equivalent to Broyden's family. BFGS is jointly associated with Broyden, Fletcher, Goldfarb, and Shanno."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9536,12 +9550,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9574,12 +9588,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9613,12 +9627,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / method description",
+            "existingValue": "The current note describes the article as an extension of pairwise partial correlation using role-adjusted dyadic correlations.",
+            "proposedValue": "Describe the article's method for overall correlation in distinguishable dyads and its decomposition into dyad-level and individual-level components.",
+            "explanation": "The publisher abstract explicitly describes distinguishable dyads and a method for computing an overall correlation while separating dyad-level and individual-level components. It does not describe ordinary pairwise partial correlation."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9659,12 +9680,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9698,12 +9719,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / corrigenda",
+            "existingValue": "The current note describes the 2018 review as the sole source for the Goulet interval without mentioning subsequent corrections.",
+            "proposedValue": "Link the 2018 review to its 2019 corrigendum and 2020 Appendix C erratum, and require the corrected repeated-measures formulas and figure to be consulted.",
+            "explanation": "The journal's official article page lists a 2019 corrigendum. That corrigendum corrects the d_DC formula in Table 1 and equations 12a/12b. A separate 2020 erratum corrects Figure 7 in Appendix C; the authors state that the simulations themselves were error-free. The rStats.js implementation includes a paired-sample `goulet` interval, so the corrected formulas are relevant to validation."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9737,12 +9765,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API reference map associates this paper with `classIntervals`, `cutree`, and `hclust`.",
+            "proposedValue": "Associate the paper with single-linkage clustering in `hclust`; do not use it as the methodological source for generic `cutree` or `classIntervals`.",
+            "explanation": "The paper's title, abstract, and method concern the equivalence of minimum spanning trees and single-linkage cluster analysis. It does not propose generic dendrogram cutting or class-interval construction. The protected API crosswalk should be corrected separately."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -9776,12 +9811,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
