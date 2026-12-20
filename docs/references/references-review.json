@@ -1926,13 +1926,30 @@
     },
     "benjamini_hochberg1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series B",
+            "url": "https://academic.oup.com/jrsssb/article/57/1/289/7035855",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 57, issue 1, pages 289–300, 1995 and DOI; abstract specifies FDR control for independent test statistics.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1948,13 +1965,30 @@
     },
     "benjamini_yekutieli2001": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Annals of Statistics",
+            "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-29/issue-4/The-control-of-the-false-discovery-rate-in-multiple-testing-under/10.1214/aos/1013699998.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 29, issue 4, pages 1165–1188, August 2001 and DOI; abstract distinguishes positive regression dependency from arbitrary dependency.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -1970,13 +2004,30 @@
     },
     "benshachar2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Open Source Software",
+            "url": "https://joss.theoj.org/papers/10.21105/joss.02815",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 5, issue 56, article 2815, publication date and DOI.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -1992,13 +2043,30 @@
     },
     "benton_krishnamoorthy2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier / Computational Statistics & Data Analysis",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167947302002839",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 43, issue 2, pages 249–267, publication date and DOI; abstract describes discrete mixtures of continuous distributions.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2014,13 +2082,30 @@
     },
     "bernaards2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Educational and Psychological Measurement",
+            "url": "https://journals.sagepub.com/doi/10.1177/0013164404272507",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 65, issue 5, DOI and abstract on gradient-projection algorithms for factor-rotation criteria.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2036,13 +2121,30 @@
     },
     "berrut_trefethen2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM / SIAM Review",
+            "url": "https://epubs.siam.org/doi/10.1137/S0036144502417715",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 46, issue 3, pages 501–517, 2004 and DOI.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2058,13 +2160,30 @@
     },
     "biggerstaff_jackson2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3428",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 27, issue 29, pages 6093–6110, DOI and abstract on exact distribution/approximations of Cochran's Q.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2080,13 +2199,30 @@
     },
     "birch1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series B",
+            "url": "https://academic.oup.com/jrsssb/article/26/2/313/7028070",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 26, issue 2, pages 313–324, July 1964 and DOI; abstract describes conditional independence in the 2×2 case.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2102,13 +2238,30 @@
     },
     "bishop_fienberg_holland1975": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "MIT Press / CiNii Books",
+            "url": "https://mitpress.mit.edu/9780262021135/discrete-multivariate-analysis/",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, three authors, MIT Press, original publication year 1975 and book scope; library record corroborates ISBN and extent.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2124,13 +2277,30 @@
     },
     "bissell1990": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series C",
+            "url": "https://academic.oup.com/jrsssc/article/39/3/331/6985473",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 39, issue 3, pages 331–340, November 1990 and DOI; summary describes standard errors and confidence intervals for capability indices.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2146,13 +2316,30 @@
     },
     "blanche2013": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.5958",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 32, issue 30, pages 5381–5397, DOI and abstract on time-dependent AUC with censoring/competing risks.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -2168,13 +2355,30 @@
     },
     "bland_altman2007": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Taylor & Francis",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17613642/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 17, issue 4, pages 571–582, 2007 and DOI; abstract distinguishes repeated-pair and changing/unchanging true values.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2190,13 +2394,37 @@
     },
     "bland1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": "No DOI recorded in protected references.yaml",
+            "proposedValue": "10.1016/S0140-6736(86)90837-8",
+            "explanation": "The publisher's Lancet record identifies this DOI for the same 1986 article; record as a missing-identifier issue without editing the protected bibliography."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Elsevier / The Lancet",
+            "url": "https://www.sciencedirect.com/science/article/pii/S0140673686908378",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 1, issue 8476, pages 307–310, 8 February 1986; publisher provides DOI 10.1016/S0140-6736(86)90837-8 omitted from current record.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -2212,13 +2440,30 @@
     },
     "bland1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Statistical Methods in Medical Research",
+            "url": "https://journals.sagepub.com/doi/10.1177/096228029900800204",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 8, issue 2, pages 135–160, first publication date and DOI; abstract describes limits of agreement, confidence intervals, regression and repeated measures.",
+            "notes": "Fifth screening batch; official publisher or authoritative bibliographic record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
