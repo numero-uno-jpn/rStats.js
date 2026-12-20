@@ -724,6 +724,90 @@
         "ja": "正規工程からの標本に基づき、Cp、CPL、CPU、Cpkなどの工程能力指数の下側信頼限界を導いた論文。工程能力を点推定だけで判断せず、推定の不確実性を考慮するための方法論資料である。",
         "en": "This paper derives lower confidence limits for process capability indices such as Cp, CPL, CPU, and Cpk based on samples from a normally distributed process. It provides methods for accounting for estimation uncertainty rather than relying only on point estimates."
       }
+    },
+    "chow_shao_wang2003_book": {
+      "note": {
+        "ja": "臨床研究の標本数計算を体系的に扱う初版の教科書。平均値、比率、生存時間、群逐次法、同等性・非劣性試験などの設計を扱う。このレコードは同じ初版を指す別IDと重複し、著者順も誤っている可能性がある。書名・版の同定と著者順の確認が必要。",
+        "en": "The first edition of a textbook on sample-size calculations in clinical research. It covers designs for means, proportions, survival outcomes, group-sequential methods, and equivalence/non-inferiority trials. This record duplicates another ID for the same first edition and may have the author order wrong; the record identity and author order need reconciliation."
+      }
+    },
+    "chow_wang_shao2003_book": {
+      "note": {
+        "ja": "臨床研究の標本数計算を体系的に扱う初版の教科書。平均値、比率、生存時間、群逐次法、同等性・非劣性試験などの設計を扱う。Google Booksの書誌情報では著者順はShein-Chung Chow、Hansheng Wang、Jun Shaoである。同じ初版を指す別IDがあるため、重複候補として管理する。",
+        "en": "The first edition of a textbook on sample-size calculations in clinical research. It covers designs for means, proportions, survival outcomes, group-sequential methods, and equivalence/non-inferiority trials. Google Books lists the author order as Shein-Chung Chow, Hansheng Wang, and Jun Shao. Another ID refers to the same first edition, so this record is tracked as a duplicate candidate."
+      }
+    },
+    "chow2008_book": {
+      "note": {
+        "ja": "臨床研究における標本数計算の第2版。平均値、比率、生存時間、群逐次法、同等性、用量反応、マイクロアレイ、ベイズ的設計などを扱う。初版（2003年）と区別して引用する。",
+        "en": "The second edition of a textbook on sample-size calculations in clinical research. It covers means, proportions, survival outcomes, group-sequential methods, equivalence, dose-response, microarrays, and Bayesian designs. Cite it distinctly from the first edition (2003)."
+      }
+    },
+    "christensen2019_ordinal": {
+      "note": {
+        "ja": "Rのordinalパッケージversion 2019.12-10に付属する累積リンクモデルの公式vignette。clmの閾値構造、名義効果、scale効果、リンク関数、プロファイル尤度、検定、予測など、パッケージ固有のモデル仕様を説明する。累積リンクモデルの理論原著とは区別する。",
+        "en": "The official cumulative-link-model vignette distributed with version 2019.12-10 of the ordinal package for R. It documents package-specific model features, including threshold structures, nominal and scale effects, link functions, profile likelihood, tests, and prediction. It should be distinguished from original theoretical papers on cumulative link models."
+      }
+    },
+    "ckmeans_manual_2026": {
+      "note": {
+        "ja": "CRANが公開するCkmeans.1d.dp version 4.3.6の公式リファレンスマニュアル。関数の引数・返却値、重み付き一次元クラスタリング、BICなど、特定バージョンのAPI仕様を確認する資料。基礎アルゴリズムの原著Wang & Song (2011)や高速化手法の論文を置き換えるものではない。",
+        "en": "The official CRAN reference manual for Ckmeans.1d.dp version 4.3.6. It documents version-specific API behavior, including function arguments and return values, weighted univariate clustering, and BIC. It does not replace the original algorithm paper by Wang and Song (2011) or later papers on acceleration."
+      }
+    },
+    "ckmeans2011": {
+      "note": {
+        "ja": "一次元k-meansクラスタリングの最適解を動的計画法で求めるアルゴリズムを提示した論文。反復型k-meansのように局所解に依存せず、クラスタ内平方和を最小化する連続区間への分割を保証する。",
+        "en": "This paper presents a dynamic-programming algorithm for optimal one-dimensional k-means clustering. Unlike iterative k-means, it does not depend on a local solution and guarantees a partition into contiguous clusters that minimizes within-cluster sum of squares."
+      }
+    },
+    "classint_manual_2025": {
+      "note": {
+        "ja": "RのclassInt version 0.4-11の公式リファレンスマニュアル。地図やグラフのための一変量階級区分について、style名、引数、区間の境界処理、各方式の出力を説明するソフトウェア資料。各階級化アルゴリズムの原著とは区別する。",
+        "en": "The official reference manual for classInt version 0.4-11 for R. It documents software behavior for univariate class intervals used in maps and graphics, including style names, arguments, boundary handling, and output rules. It should be distinguished from original papers on the individual classification algorithms."
+      }
+    },
+    "cleveland_devlin1988": {
+      "note": {
+        "ja": "多変量の局所重み付き回帰（loess）を回帰分析に適用する方法を提示した論文。局所適合によるデータ探索、パラメトリックモデルの診断、ノンパラメトリックな回帰曲面の推定を扱う。",
+        "en": "This paper develops locally weighted regression (loess) for multivariate regression analysis. It discusses local fitting for data exploration, diagnostics of parametric models, and estimation of nonparametric regression surfaces."
+      }
+    },
+    "cleveland_grosse_shyu1992": {
+      "note": {
+        "ja": "Statistical Models in Sの「Local Regression Models」章。loessのS実装、モデル適合、計算、推論、診断などをまとめ、局所回帰のソフトウェア仕様と計算方法を確認する資料となる。",
+        "en": "The “Local Regression Models” chapter in Statistical Models in S. It describes the S implementation of loess, model fitting, computation, inference, and diagnostics, and serves as a reference for software specifications and computational methods in local regression."
+      }
+    },
+    "cleveland_grosse1991": {
+      "note": {
+        "ja": "局所回帰の計算を効率化するためのアルゴリズムを扱う論文。kd-tree、局所適合の補間、自由度近似などの計算方法を整理する。",
+        "en": "This paper addresses computational methods for efficient local regression, including kd-trees, interpolation of local fits, and approximations to degrees of freedom."
+      }
+    },
+    "cleveland1979": {
+      "note": {
+        "ja": "散布図の平滑化に用いるロバスト局所重み付き回帰を提示した原著論文。近傍点に大きな重みを与える局所多項式適合と、外れ値の影響を抑えるロバスト再重み付けを説明する。",
+        "en": "The original paper presenting robust locally weighted regression for scatterplot smoothing. It describes local polynomial fitting that gives greater weight to nearby points and robust reweighting that limits the influence of outliers."
+      }
+    },
+    "cleveland1981": {
+      "note": {
+        "ja": "ロバスト局所重み付き回帰LOWESSのプログラムと計算手順を示した短い論文。1979年の方法論論文と区別し、実装手順やプログラムの出典として参照する。",
+        "en": "A short paper presenting the LOWESS program and its computational procedure. It should be distinguished from the 1979 methodological paper and cited as a source for the program and implementation procedure."
+      }
+    },
+    "cleveland1990_stl": {
+      "note": {
+        "ja": "LOESSの反復適用によって時系列を季節成分、トレンド成分、残差に分解するSTL手法の原著論文。ロバスト推定、季節周期、平滑化幅、欠測値への対応などの特徴を説明する。",
+        "en": "The original paper on STL, which decomposes a time series into seasonal, trend, and remainder components through repeated applications of LOESS. It describes robust estimation, seasonal periods, smoothing parameters, and handling of missing values."
+      }
+    },
+    "clopper_pearson1934": {
+      "note": {
+        "ja": "二項比率の正確な信頼区間（Clopper–Pearson区間）を提示した原著論文。二項分布に基づく信頼限界を構成し、名目被覆率を下回らない保守的な区間として知られる。",
+        "en": "The original paper presenting exact confidence limits for a binomial proportion, now known as the Clopper–Pearson interval. It constructs confidence limits based on the binomial distribution and is known for producing conservative intervals whose coverage does not fall below the nominal level."
+      }
     }
   }
 }
