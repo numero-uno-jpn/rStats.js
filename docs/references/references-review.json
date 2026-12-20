@@ -27582,18 +27582,48 @@
     },
     "wetherill_brown1991_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books (publisher-supplied book metadata)",
+            "url": "https://books.google.com/books?id=EeVTAAAAMAAJ",
+            "supports": "Full title including subtitle, G. B. Wetherill and D. W. Brown, third edition, 1991 publication, publisher imprint and book length.",
+            "notes": "Confirms the third edition and publication year.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "Open Library / Library of Congress-derived catalog record",
+            "url": "https://openlibrary.org/books/OL1851028M/Statistical_process_control",
+            "supports": "1991 publication, Chapman and Hall, ISBN 0-412-35700-3 and physical description.",
+            "notes": "Catalog metadata cross-check.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "CRAN qcc package reference manual",
+            "url": "https://cran.r-project.org/web/packages/qcc/qcc.pdf",
+            "supports": "The qcc overdispersion-test documentation explicitly cites Wetherill and Brown (1991), pages 216–218, and describes the variance-ratio chi-square test.",
+            "notes": "Confirms the specific pages and method-to-API relationship.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27604,18 +27634,50 @@
     },
     "white_barrett_jackson_higgins2012": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1045",
+            "supports": "Title, all four authors and order, Research Synthesis Methods, volume 3, issue 2, pages 111–125, first publication 20 July 2012, DOI and abstract describing two frequentist consistency/inconsistency models.",
+            "notes": "Full publisher record and article inspected.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed Central (full-text archive)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4433771/",
+            "supports": "Full article and its multivariate random-effects meta-regression formulation for network consistency/inconsistency.",
+            "notes": "Open full-text copy cross-checks the methodological scope.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26062085/",
+            "supports": "Authors, title, print publication June 2012, journal, volume/issue/pages, DOI and PMID.",
+            "notes": "Cross-checks bibliographic metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27626,18 +27688,42 @@
     },
     "white1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Original article (authoritative full-text copy)",
+            "url": "https://crooker.faculty.unlv.edu/econ441/econ_papers/A%20Heteroskedasticity-Consistent%20Covariance%20Matrix%20Estimator%20and%20a%20Direct%20Test%20for%20Heteroskedasticity.pdf",
+            "supports": "Title, author, Econometrica volume 48, May 1980, issue 4, pages 817–838, and the estimator/test described in the paper.",
+            "notes": "The first page and abstract were checked against the bibliographic record.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "JSTOR DOI record",
+            "url": "https://doi.org/10.2307/1912934",
+            "supports": "Journal issue, pages, year and DOI.",
+            "notes": "Cross-checks the publication metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27648,18 +27734,43 @@
     },
     "white1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "conference proceedings",
+          "publisher",
+          "volume",
+          "pages",
+          "DOI",
+          "publication type"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "IEEE DOI record",
+            "url": "https://doi.org/10.1109/IJCNN.1989.118281",
+            "supports": "Proceedings article title, Halbert White as author, International Joint Conference on Neural Networks, 1989 proceedings, volume 2, pages 451–455 and DOI.",
+            "notes": "The DOI is the primary persistent identifier for the proceedings paper.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "ScienceOpen proceedings metadata",
+            "url": "https://www.scienceopen.com/document?vid=7f29d977-3d03-4e25-bdbf-ed9009c34f9b",
+            "supports": "Conference-proceedings type, author, 1989 publication, pages 451–455, volume 2 and DOI.",
+            "notes": "Secondary metadata used to corroborate the proceedings record.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27670,18 +27781,35 @@
     },
     "wichura1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Journal of the Royal Statistical Society: Series C (official publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/37/3/477/6985522",
+            "supports": "Title, author, journal, volume 37, issue 3, November 1988, pages 477–484 and DOI.",
+            "notes": "Publisher page identifies the paper and its normal-percentage-point topic.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27738,18 +27866,35 @@
     },
     "wilks1932": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika (official publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/24/3-4/471/378918",
+            "supports": "Title, author, Biometrika, volume 24, issues 3–4, November 1932, pages 471–494 and DOI.",
+            "notes": "Publisher record confirms the original publication metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27760,18 +27905,42 @@
     },
     "wilks1938": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics DOI record (via DOI resolver)",
+            "url": "https://doi.org/10.1214/aoms/1177732360",
+            "supports": "Title, author, Annals of Mathematical Statistics, volume 9, issue 1, pages 60–62, March 1938 and DOI.",
+            "notes": "Persistent DOI identifies the original article.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "CiNii Research",
+            "url": "https://cir.nii.ac.jp/crid/1362262943742806656",
+            "supports": "Publication date, author, journal, volume/issue/pages and DOI.",
+            "notes": "Independent bibliographic metadata cross-check.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27782,18 +27951,43 @@
     },
     "williams1971": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed/MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/5547548/",
+            "supports": "Title, author, Biometrics, volume 27, issue 1, pages 103–117, March 1971 and PMID 5547548.",
+            "notes": "The abstract describes a test for a sequence of dose levels against a zero-dose control.",
+            "checkedOn": "2026-12-21"
+          },
+          {
+            "source": "JSTOR (journal archive)",
+            "url": "https://www.jstor.org/stable/2528930",
+            "supports": "Original issue and pages 103–117; stable DOI 10.2307/2528930.",
+            "notes": "Cross-checks the original journal issue.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27804,18 +27998,35 @@
     },
     "williams1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Journal of the Royal Statistical Society: Series C (official publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/31/2/144/6985105",
+            "supports": "Title, author, journal, volume 31, issue 2, June 1982, pages 144–148, DOI and summary.",
+            "notes": "Publisher summary describes the extra-binomial component and iteratively reweighted least-squares modification.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -27826,18 +28037,35 @@
     },
     "williams1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "year",
+          "journal",
+          "volume",
+          "issue",
+          "pages",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Journal of the Royal Statistical Society: Series C (official publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/36/2/181/6985610",
+            "supports": "Title, author, journal, volume 36, issue 2, June 1987, pages 181–191, DOI and summary of one-step case-deletion deviance diagnostics.",
+            "notes": "Publisher page confirms the paper's method and bibliographic metadata.",
+            "checkedOn": "2026-12-21"
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "needs_review",
+        "en": "needs_review",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
