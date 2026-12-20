@@ -3082,13 +3082,30 @@
     },
     "brent1973_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Mathematical Association of America / publisher-history review",
+            "url": "https://old.maa.org/press/maa-reviews/algorithms-for-minimization-without-derivatives",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, author, 1973 Prentice-Hall first edition and description of derivative-free minimization and root-finding algorithms.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3104,13 +3121,30 @@
     },
     "breslow_clayton1993": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/full/10.1080/01621459.1993.10594284",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 88, issue 421, pages 9–25, 1993 and DOI; abstract confirms approximate inference for GLMMs.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3126,13 +3160,30 @@
     },
     "breslow_day1980_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "IARC official publication record",
+            "url": "https://publications.iarc.who.int/Book-And-Report-Series/Iarc-Scientific-Publications/Statistical-Methods-In-Cancer-Research-Volume-I-The-Analysis-Of-Case-Control-Studies-1980",
+            "checkedOn": "2026-12-20",
+            "supports": "Title, authors, year, IARC Scientific Publication No. 32, ISBN and scope of case-control methods.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3148,13 +3199,37 @@
     },
     "breslow1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "issue number",
+            "existingValue": "Not recorded",
+            "proposedValue": "1",
+            "explanation": "PubMed identifies the article as Biometrics, volume 30, issue 1, pages 89–99 (March 1974). Record the omitted issue number for later bibliography maintenance."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/4813387/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 30, issue 1, pages 89–99, March 1974; current record omits issue 1.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -3170,13 +3245,30 @@
     },
     "brockwell_davis1991_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer",
+            "url": "https://link.springer.com/book/10.1007/978-1-4419-0320-4",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, publisher, series, second edition, 1991 and DOI.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3192,13 +3284,30 @@
     },
     "brockwell_davis1996_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer",
+            "url": "https://link.springer.com/book/10.1007/978-1-4757-2526-1",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, publisher, series, first edition, 1996 and DOI.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3214,13 +3323,30 @@
     },
     "brookmeyer_crowley1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 38, issue 1, pages 29–41, March 1982 and DOI 10.2307/2530286.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3236,13 +3362,30 @@
     },
     "brown_cai_dasgupta2001": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Statistical Science",
+            "url": "https://projecteuclid.org/journals/statistical-science/volume-16/issue-2/Interval-Estimation-for-a-Binomial-Proportion/10.1214/ss/1009213286.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 16, issue 2, pages 101–133, 2001 and DOI; full text reviews interval coverage and length.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3258,13 +3401,30 @@
     },
     "brown_forsythe1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10482955",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 69, issue 346, pages 364–367 and DOI; abstract describes robust alternatives to Levene's test.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3280,13 +3440,30 @@
     },
     "broyden1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / IMA Journal of Applied Mathematics",
+            "url": "https://academic.oup.com/imamat/article-abstract/6/3/222/654010",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 6, issue 3, pages 222–231, September 1970 and DOI; abstract identifies a new double-rank minimization algorithm.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -3302,13 +3479,30 @@
     },
     "brunner_puri2001": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Statistical Papers",
+            "url": "https://link.springer.com/article/10.1007/s003620000039",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 42, issue 1, pages 1–52, 2001 and DOI; abstract describes nonparametric factorial-design methods.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3364,13 +3558,30 @@
     },
     "burnham_anderson2002_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer",
+            "url": "https://link.springer.com/book/10.1007/b97636",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, second edition, 2002, publisher, DOI and book scope.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3386,13 +3597,30 @@
     },
     "butcher2008_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470753767",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, second edition, first publication date 7 March 2008, publisher, ISBNs and DOI.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -3408,13 +3636,30 @@
     },
     "byrd_lu_nocedal_zhu1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publication venue",
+          "volume",
+          "issue",
+          "pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM / SIAM Journal on Scientific Computing",
+            "url": "https://epubs.siam.org/doi/10.1137/0916069",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 16, issue 5, pages 1190–1208, September 1995 and DOI; abstract describes limited-memory BFGS for bound-constrained optimization.",
+            "notes": "Seventh screening batch; official publisher, journal, or institutional evidence."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
