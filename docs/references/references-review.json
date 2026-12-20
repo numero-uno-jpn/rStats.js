@@ -11556,10 +11556,27 @@
     },
     "hendrickson_white1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/abs/10.1111/j.2044-8317.1964.tb00244.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 17, issue 1, pages 65–70, DOI, and abstract.",
+            "notes": "The abstract describes PROMAX as an analytical rotation method that transforms an orthogonal simple-structure solution into an oblique solution."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11578,10 +11595,34 @@
     },
     "higgins2002": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1186/full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 21, issue 11, pages 1539–1558, DOI, and abstract.",
+            "notes": "The abstract defines H, R, and I² measures of heterogeneity impact."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12111919/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, issue citation, DOI, PMID, and abstract.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11600,10 +11641,35 @@
     },
     "higgins2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
+        "issues": [
+          {
+            "source": "BMJ (official journal publisher)",
+            "url": "https://www.bmj.com/content/327/7414/557",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 327, issue 7414, pages 557–560, DOI, and publication date.",
+            "notes": "The publisher page confirms the 4 September 2003 publication and explains the interpretation of I² for inconsistency in meta-analysis."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12958120/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11622,10 +11688,34 @@
     },
     "higham2002_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official book publisher)",
+            "url": "https://epubs.siam.org/doi/book/10.1137/1.9780898718027",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, second edition, publication year 2002, publisher, print ISBN, eBook ISBN, book DOI, and book extent.",
+            "notes": "The publisher's front matter and chapter pages identify the second edition and distinguish the print ISBN 9780898715217 from the eBook ISBN."
+          },
+          {
+            "source": "Author's official book page",
+            "url": "https://nhigham.com/accuracy-and-stability-of-numerical-algorithms/",
+            "checkedOn": "2026-12-21",
+            "supports": "Author, second edition, SIAM, 2002, and print ISBN 0-89871-521-0.",
+            "notes": "The author's page confirms the second edition's original print details."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11644,10 +11734,27 @@
     },
     "higham2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/10.1137/04061101X",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 26, issue 4, January 2005, pages 1179–1193, DOI, and abstract.",
+            "notes": "The abstract describes the scaling-and-squaring method, Padé approximation, and backward/rounding error analysis."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11666,10 +11773,27 @@
     },
     "hochberg1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/75/4/800/423177",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 75, issue 4, December 1988, pages 800–802, DOI, and abstract.",
+            "notes": "The abstract states that Hochberg's procedure is sharper than Holm's sequentially rejective procedure and uses the same ordered critical values."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11688,10 +11812,34 @@
     },
     "hoenig1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "National Library of Germany catalogue",
+            "url": "https://www.pivi.de/refbase-0.9.5/search.php?citeOrder=&citeStyle=APA&client=&formType=sqlSearch&headerMsg=&orderBy=volume_numeric&rowOffset=1960&showLinks=0&showQuery=0&showRows=10&sqlQuery=SELECT+author%2C+title%2C+type%2C+year%2C+publication%2C+abbrev_journal%2C+volume%2C+issue%2C+pages%2C+keywords%2C+abstract%2C+address%2C+corporate_author%2C+thesis%2C+publisher%2C+place%2C+editor%2C+language%2C+summary_language%2C+orig_title%2C+series_editor%2C+series_title%2C+abbrev_series_title%2C+series_volume%2C+series_issue%2C+edition%2C+issn%2C+isbn%2C+medium%2C+area%2C+expedition%2C+conference%2C+notes%2C+approved%2C+call_number%2C+serial+FROM+refs+WHERE+area+IS+NULL+ORDER+BY+volume_numeric",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 52, issue 2, pages 364–368, year 1995, and abstract.",
+            "notes": "The catalogue describes a symmetry test for comparing age-determination methods applied to the same animals."
+          },
+          {
+            "source": "DOI resolver",
+            "url": "https://doi.org/10.1139/f95-038",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution for the Hoenig, Morgan, and Brown article.",
+            "notes": "The protected DOI resolves to the article identified in the catalogue record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11710,10 +11858,27 @@
     },
     "hoerl_kennard1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1970.10488634",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 12, issue 1, pages 55–67, DOI, and abstract.",
+            "notes": "The abstract describes ridge regression by adding positive quantities to the diagonal of X′X to address nonorthogonality and reduce mean squared error."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11732,10 +11897,34 @@
     },
     "hojsgaard2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v015i02",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 15, issue 2, pages 1–11, DOI, and abstract.",
+            "notes": "The publisher page reports an online publication date of 22 December 2005; the conventional volume citation is 2006, which matches the protected record."
+          },
+          {
+            "source": "Aarhus University research portal",
+            "url": "https://pure.au.dk/portal/en/publications/the-package-geepack-for-generalized-estimating-equations/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication year 2006, authors and order, volume, issue, page range, and DOI.",
+            "notes": "The institutional record confirms the issue-year citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -11754,10 +11943,41 @@
     },
     "holm1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "JSTOR DOI"
+        ],
+        "issues": [
+          {
+            "field": "issue",
+            "existingValue": null,
+            "proposedValue": "2",
+            "explanation": "The original article and JSTOR issue record identify volume 6, number 2; the protected record omits the issue number."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Original article full text",
+            "url": "https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 6, issue 2, pages 65–70, year, and abstract.",
+            "notes": "The first page reproduces the original Wiley/JSTOR article and identifies issue 2."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1572543024862166272",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, year, volume, and pages.",
+            "notes": "The NDL record independently confirms the bibliographic identity; the protected JSTOR DOI resolves to the same article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
