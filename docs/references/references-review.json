@@ -19820,10 +19820,10 @@
           },
           {
             "source": "Cambridge University Press (official book publisher)",
-            "url": "https://www.cambridge.org/core/books/nist-handbook-of-mathematical-functions/8F1E2D9F9C2F6A5A2D2A2B6B2E2F7D7A",
+            "url": "https://assets.cambridge.org/97805211/40638/copyright/9780521140638_copyright_info.pdf",
             "checkedOn": "2026-12-21",
-            "supports": "Book title, editors, 2010, publisher, and ISBN 978-0-521-14063-8.",
-            "notes": "The publisher record confirms the ISBN and original edition."
+            "supports": "Title, editors and order, Cambridge University Press, and ISBN 978-0-521-14063-8.",
+            "notes": "The publisher's copyright-information PDF identifies the original handbook and its editorial roles; the NIST publication record independently confirms 2010 publication."
           }
         ]
       },
