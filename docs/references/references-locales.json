@@ -556,6 +556,90 @@
         "ja": "順序ロジスティック回帰の比例オッズ仮定を評価するBrant検定を提示した論文。累積二値ロジスティックモデルを個別に適合した結果を比較し、比例性を評価する適合度検定を構成する。",
         "en": "This paper presents the Brant test for assessing the proportional-odds assumption in ordinal logistic regression. It compares separately fitted cumulative binary logistic models and constructs goodness-of-fit tests for evaluating proportionality."
       }
+    },
+    "brent1973_book": {
+      "note": {
+        "ja": "導関数を使わずに関数の最小値や零点を求める数値アルゴリズムを体系的に扱う古典的教科書。Brent法による一次元最小化や求根アルゴリズムの理論的背景となる。",
+        "en": "A classic textbook on numerical algorithms for finding function minima and zeros without derivatives. It provides theoretical background for one-dimensional minimization and root-finding algorithms associated with Brent's methods."
+      }
+    },
+    "breslow_clayton1993": {
+      "note": {
+        "ja": "一般化線形混合モデルにおける近似推論を扱った論文。過分散、相関誤差、縮小推定、平滑化などをGLMMの枠組みで扱い、penalized quasi-likelihood（PQL）による近似推定を論じる。",
+        "en": "This paper addresses approximate inference in generalized linear mixed models. It treats overdispersion, correlated errors, shrinkage estimation, and smoothing within the GLMM framework and discusses penalized quasi-likelihood (PQL) estimation."
+      }
+    },
+    "breslow_day1980_book": {
+      "note": {
+        "ja": "症例対照研究の設計と解析を体系的に扱うIARCの専門書。層別分割表、マッチドデータ、Mantel–Haenszel法、条件付き・無条件ロジスティック回帰などを解説する。",
+        "en": "An IARC monograph on the design and analysis of case-control studies. It covers stratified contingency tables, matched data, the Mantel–Haenszel method, and conditional and unconditional logistic regression."
+      }
+    },
+    "breslow1974": {
+      "note": {
+        "ja": "打ち切り生存データの共分散解析を扱う論文。Cox比例ハザードモデルにおける推定と分散の方法論的背景として参照され、同時刻イベントの近似的な部分尤度処理（Breslow法）に関連する。書誌レコードでは掲載号1の追記が必要。",
+        "en": "This paper studies covariance analysis of censored survival data. It is a methodological reference for estimation and variance in Cox proportional-hazards models and is associated with the Breslow approximation for handling tied event times. The bibliographic record needs the missing issue number, 1."
+      }
+    },
+    "brockwell_davis1991_book": {
+      "note": {
+        "ja": "定常時系列の理論と方法を体系的に扱う第2版の教科書。自己回帰予測、線形フィルタ、スペクトル解析、状態空間表現など、時系列モデルの理論と推測を解説する。",
+        "en": "The second edition of a comprehensive textbook on the theory and methods of stationary time series. It covers autoregressive prediction, linear filters, spectral analysis, state-space representations, and inference for time-series models."
+      }
+    },
+    "brockwell_davis1996_book": {
+      "note": {
+        "ja": "時系列解析と予測の入門書。定常・非定常系列、ARMA/ARIMAモデル、モデル構築、診断、予測を例題とともに解説する。",
+        "en": "An introductory textbook on time-series analysis and forecasting. It explains stationary and nonstationary series, ARMA/ARIMA models, model building, diagnostics, and forecasting with worked examples."
+      }
+    },
+    "brookmeyer_crowley1982": {
+      "note": {
+        "ja": "Kaplan–Meier生存曲線に基づいて中央値生存時間の信頼区間を構成する方法を提示した論文。生存曲線が0.5を横切る時点の推定と、その不確実性の評価を扱う。",
+        "en": "This paper presents a method for constructing a confidence interval for median survival time based on the Kaplan–Meier survival curve. It addresses estimation of the time at which the survival curve crosses 0.5 and quantification of its uncertainty."
+      }
+    },
+    "brown_cai_dasgupta2001": {
+      "note": {
+        "ja": "二項比率の信頼区間について、被覆確率と区間長を体系的に比較した論文。Wald区間の被覆率が不安定であることを示し、小標本ではWilson区間やJeffreys等尾区間などを推奨する。Clopper–Pearson区間の原著ではなく、既存手法の比較・評価資料である。",
+        "en": "This paper systematically compares coverage probabilities and lengths of confidence intervals for a binomial proportion. It demonstrates the erratic coverage of the Wald interval and recommends alternatives such as Wilson and equal-tailed Jeffreys intervals for small samples. It is a comparative evaluation, not the original source of the Clopper–Pearson interval."
+      }
+    },
+    "brown_forsythe1974": {
+      "note": {
+        "ja": "分散の等質性を検定するLevene型手法の頑健性を評価した論文。平均の代わりに中央値など、より頑健な中心位置の推定量を用いる統計量を比較し、非正規分布に対する頑健性を検討する。",
+        "en": "This paper evaluates robust Levene-type tests for equality of variances. It compares statistics using more robust measures of central location, such as the median, instead of the mean and examines their robustness to nonnormality."
+      }
+    },
+    "broyden1970": {
+      "note": {
+        "ja": "二重階数の最小化アルゴリズム群に属する新しい更新法を提示し、二次関数での安定性や非二次関数での数値性能を検討した論文。BFGS実装との具体的な対応関係は、更新式を照合した上で記述する。",
+        "en": "This paper presents a new update within a class of double-rank minimization algorithms and studies its stability for quadratic functions and numerical performance on nonquadratic functions. Any specific connection to a BFGS implementation should be stated only after comparing the update formulas."
+      }
+    },
+    "brunner_puri2001": {
+      "note": {
+        "ja": "要因計画におけるノンパラメトリック推測を整理した論文。正規性を仮定しない独立群・反復測定・不均衡デザインの解析を、相対効果や順位に基づく方法を含めて統一的に論じる。",
+        "en": "A review of nonparametric inference for factorial designs. It discusses analyses of independent groups, repeated measures, and unbalanced designs without normality assumptions, including relative effects and rank-based methods."
+      }
+    },
+    "burnham_anderson2002_book": {
+      "note": {
+        "ja": "情報量規準に基づくモデル選択とマルチモデル推論を体系的に扱う第2版の教科書。AIC、候補モデル集合、モデル選択の不確実性、モデル平均化などを説明する。",
+        "en": "The second edition of a textbook on information-theoretic model selection and multimodel inference. It discusses AIC, candidate model sets, model-selection uncertainty, and model averaging."
+      }
+    },
+    "butcher2008_book": {
+      "note": {
+        "ja": "常微分方程式の数値解法を扱う第2版の教科書。Euler法からRunge–Kutta法、線形多段法、一般線形法までを体系的に解説し、次数・安定性・誤差解析を扱う。",
+        "en": "The second edition of a textbook on numerical methods for ordinary differential equations. It systematically covers methods from Euler and Runge–Kutta schemes to linear multistep and general linear methods, including order, stability, and error analysis."
+      }
+    },
+    "byrd_lu_nocedal_zhu1995": {
+      "note": {
+        "ja": "単純な上下限制約を持つ大規模非線形最適化のためのL-BFGS-B法を提示した原著論文。勾配射影とlimited-memory BFGS近似を組み合わせ、制約付き問題を効率的に解く方法を示す。",
+        "en": "The original paper presenting L-BFGS-B for large-scale nonlinear optimization with simple bound constraints. It combines gradient projection with a limited-memory BFGS approximation to solve constrained problems efficiently."
+      }
     }
   }
 }
