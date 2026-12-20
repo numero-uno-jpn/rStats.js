@@ -24741,10 +24741,34 @@
     },
     "spearman1904": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive)",
+            "url": "https://www.jstor.org/stable/1412159",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author C. Spearman, journal, volume 15, issue 1, pages 72–101, DOI, and January 1904 publication.",
+            "notes": "The original issue record confirms the article's title and complete pagination."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1361137045476016000",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication date, journal, volume, issue, pages, and DOI.",
+            "notes": "The national bibliographic record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24763,10 +24787,36 @@
     },
     "spittal_pirkis_gurrin2015": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature / BMC Medical Research Methodology (official publisher)",
+            "url": "https://link.springer.com/article/10.1186/s12874-015-0031-0",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 15, article number 42, DOI, publication date 30 April 2015, and abstract.",
+            "notes": "The publisher confirms the article-number citation and its comparison of incidence-rate meta-analysis methods in the presence of zero events."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25925169/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, volume, article number, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24785,10 +24835,34 @@
     },
     "steel1959": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive)",
+            "url": "https://www.jstor.org/stable/2527654",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author R. G. D. Steel, journal, volume 15, issue 4, pages 560–572, DOI, and December 1959 publication.",
+            "notes": "The original issue contents confirm the multiple-comparison rank-sum test for treatments versus a control."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1570854174985637760",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume, issue, pages, and DOI.",
+            "notes": "The national library record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24807,10 +24881,34 @@
     },
     "steel1960": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1960.10489894",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Robert G. D. Steel, journal, volume 2, issue 2, pages 197–207, DOI, and abstract.",
+            "notes": "The publisher abstract confirms simultaneous rank-sum comparisons of all treatment pairs in a one-way classification."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1364233270556891136",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1960, Technometrics 2(2), pages 197–207, and DOI.",
+            "notes": "The national bibliographic record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24829,10 +24927,34 @@
     },
     "steiger_fouladi1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "chapter title",
+          "author list and order",
+          "publication year",
+          "book title",
+          "editor list and order",
+          "publisher",
+          "page range",
+          "ISBN"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / Taylor & Francis (official book publisher)",
+            "url": "https://www.routledge.com/What-If-There-Were-No-Significance-Tests/Harlow-Mulaik-Steiger/p/book/9780805826340",
+            "checkedOn": "2026-12-21",
+            "supports": "Book title, editors, 1997 publication, publisher, ISBN 9780805826340, and book contents.",
+            "notes": "The publisher page confirms the containing book and its editors."
+          },
+          {
+            "source": "Original book chapter citation",
+            "url": "https://books.google.com/books?id=Zg9HAAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Chapter title, authors James H. Steiger and Robert T. Fouladi, book title, editors, 1997, and pages 221–257.",
+            "notes": "The book's table of contents and chapter citation confirm the exact chapter placement."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24851,10 +24973,35 @@
     },
     "stijnen_hamza_ozdemir2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.4040",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 29, issue 29, pages 3046–3067, DOI, first publication date 8 September 2010, and abstract.",
+            "notes": "The publisher confirms the GLMM random-effects meta-analysis for binary events and person-time data."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20827667/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24873,10 +25020,33 @@
     },
     "strike1991_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "edition",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official book publisher)",
+            "url": "https://shop.elsevier.com/books/statistical-methods-in-laboratory-medicine/strike/978-0-7506-1345-3",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author P. W. Strike, first edition, publication date 16 September 1991, Butterworth-Heinemann, and ISBN 9780750613453.",
+            "notes": "The publisher page confirms the original edition and publication date."
+          },
+          {
+            "source": "Original book front matter",
+            "url": "https://api.pageplace.de/preview/DT0400.9781483161921_A23874868/preview-9781483161921_A23874868.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, original publication statement, 1991 edition, Butterworth-Heinemann, and ISBN 0-7506-1345-9.",
+            "notes": "The copyright/cataloguing pages distinguish the 1981 earlier title Medical Laboratory Statistics from the 1991 first publication of Statistical Methods in Laboratory Medicine."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24895,10 +25065,34 @@
     },
     "stuart1955": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/42/3-4/412/296304",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Alan Stuart, journal, volume 42, combined issue 3–4, pages 412–416, DOI, and publication date 1 December 1955.",
+            "notes": "The publisher page confirms the marginal-homogeneity test paper."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i315425",
+            "checkedOn": "2026-12-21",
+            "supports": "Article title, author, volume, issue, pages 412–416, and JSTOR DOI.",
+            "notes": "The issue contents independently confirm the article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24917,10 +25111,27 @@
     },
     "student1908": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/6/1/1/237173",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author pseudonym Student, journal, volume 6, issue 1, pages 1–25, DOI, and March 1908 publication date.",
+            "notes": "The publisher record confirms the original t-test paper and its full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24939,10 +25150,27 @@
     },
     "sturges1926": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1926.10502161",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Herbert A. Sturges, journal, volume 21, issue 153, pages 65–66, DOI, and abstract.",
+            "notes": "The publisher page confirms the original class-interval rule and complete citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
