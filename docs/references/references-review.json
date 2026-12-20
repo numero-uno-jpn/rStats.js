@@ -18634,10 +18634,35 @@
     },
     "edwards1948": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press (official journal publisher)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/note-on-the-correction-for-continuity-in-testing-the-significance-of-the-difference-between-correlated-proportions/5F8BA38CADBC817114D30BFEC7895826",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 13, issue 3, September 1948, pages 185–187, DOI, and abstract.",
+            "notes": "The publisher page confirms the original issue year; the platform's current online-publication date 2025 is not the article's publication year."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18885738/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18656,10 +18681,40 @@
     },
     "meta_manual_9_0_0_2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "software title",
+          "version",
+          "release date",
+          "author/maintainer",
+          "publisher/repository",
+          "versioned source archive",
+          "reference manual URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN (official meta package NEWS)",
+            "url": "https://cran.r-project.org/web/packages/meta/news/news.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Version 9.0-0, release date 13 November 2026, and version-specific changes.",
+            "notes": "The official NEWS file labels the release 'The Voorhees Release' and dates it Friday 13 November 2026."
+          },
+          {
+            "source": "CRAN (official package page)",
+            "url": "https://cran.r-project.org/web/packages/meta/",
+            "checkedOn": "2026-12-21",
+            "supports": "Current version 9.0-0, publication date, author/maintainer, official reference manual, and source archive.",
+            "notes": "The package page confirms the version and links to the matching reference manual and source tarball."
+          },
+          {
+            "source": "CRAN (versioned source archive)",
+            "url": "https://cran.r-project.org/src/contrib/meta_9.0-0.tar.gz",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact source archive filename for version 9.0-0.",
+            "notes": "The archive URL is version-specific and avoids ambiguity with later package versions."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18678,10 +18733,40 @@
     },
     "metafor_manual_5_2_1_2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "software title",
+          "version",
+          "release date",
+          "author/maintainer",
+          "publisher/repository",
+          "versioned source archive",
+          "reference manual URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN (official metafor package page)",
+            "url": "https://cran.r-project.org/web/packages/metafor/",
+            "checkedOn": "2026-12-21",
+            "supports": "Version 5.2-1, publication date 15 September 2026, author and maintainer Wolfgang Viechtbauer, official manual, and source archive.",
+            "notes": "The package page explicitly identifies version 5.2-1 and the matching manual/source downloads."
+          },
+          {
+            "source": "CRAN (official reference manual)",
+            "url": "https://cran.r-project.org/web/packages/metafor/refman/metafor.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Manual version 5.2-1, date 15 September 2026, package title, and package description.",
+            "notes": "The manual itself identifies its version and date."
+          },
+          {
+            "source": "CRAN (versioned source archive)",
+            "url": "https://cran.r-project.org/src/contrib/metafor_5.2-1.tar.gz",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact source archive filename for version 5.2-1.",
+            "notes": "The archive URL is version-specific."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18700,10 +18785,42 @@
     },
     "miettinen_nurminen1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.4780040211",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, both authors and order, journal, volume 4, issue 2, pages 213–226, DOI, and first publication date April/June 1985.",
+            "notes": "The publisher abstract describes constrained chi-square methods for comparing rate differences, rate ratios, and odds ratios."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/4023479/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, publication date, journal, volume, issue, pages, DOI, PMID, and abstract.",
+            "notes": "PubMed lists only O. Miettinen in its author field, while the publisher and Helsinki institutional record identify both Miettinen and Nurminen."
+          },
+          {
+            "source": "University of Helsinki research portal",
+            "url": "https://researchportal.helsinki.fi/en/publications/comparative-analysis-of-two-rates/",
+            "checkedOn": "2026-12-21",
+            "supports": "Both authors, 1985 publication, journal, volume, and pages.",
+            "notes": "The institutional record confirms the two-author citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18722,10 +18839,34 @@
     },
     "mizumoto2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title (Japanese)",
+          "title (English)",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "page range",
+          "publication date"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Kansai University institutional repository / CiNii Research",
+            "url": "https://cir.nii.ac.jp/crid/1050282677889014272",
+            "checkedOn": "2026-12-21",
+            "supports": "Japanese and English titles, both authors and order, 21 March 2008 publication date, journal, volume 31, pages 57–66, and publisher.",
+            "notes": "The repository record confirms the exact title and bibliographic details."
+          },
+          {
+            "source": "Author's original PDF",
+            "url": "https://www.mizumot.com/files/EffectSize_KELES31.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original Japanese title, English title, author affiliations, journal, year, and printed pages 57–66.",
+            "notes": "The first page of the original PDF confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18744,10 +18885,40 @@
     },
     "montgomery2019_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book extent"
+        ],
+        "issues": [
+          {
+            "field": "ISBN",
+            "existingValue": null,
+            "proposedValue": "978-1-119-39930-8 (eBook); 978-1-119-72309-7 (paperback)",
+            "explanation": "Wiley's official publisher page identifies both ISBNs for the eighth edition; the protected record omits them."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://www.wiley.com/en-us/shop/general-introductory-industrial-engineering/introduction-to-statistical-quality-control-8th-edition-p-9781119399308",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Douglas C. Montgomery, eighth edition, August 2019, ISBN 9781119399308, and 768-page extent.",
+            "notes": "The publisher page confirms the 2019 edition and identifies the paperback ISBN separately."
+          },
+          {
+            "source": "Wiley (official paperback listing)",
+            "url": "https://www.wiley.com/en-us/shop/general-introductory-industrial-engineering/introduction-to-statistical-quality-control-8th-edition-p-9781119723097",
+            "checkedOn": "2026-12-21",
+            "supports": "Paperback ISBN 9781119723097 and 2020 paperback release.",
+            "notes": "The second publisher listing distinguishes the later paperback ISBN from the 2019 eBook/hardcover identifier."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18766,10 +18937,34 @@
     },
     "mood1954": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-25/issue-3/On-the-Asymptotic-Efficiency-of-Certain-Nonparametric-Two-Sample-Tests/10.1214/aoms/1177728719.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 25, issue 3, pages 514–522, DOI, and abstract.",
+            "notes": "The official archive confirms the protected citation."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1363951793302267776",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1954, volume, issue, pages, DOI, and journal publisher.",
+            "notes": "The national library record independently confirms the issue and pages."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18788,10 +18983,27 @@
     },
     "more_sorensen1983_trust_region": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/10.1137/0904038",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 4, issue 3, September 1983, pages 553–572, DOI, and abstract.",
+            "notes": "The publisher abstract confirms the trust-region subproblem algorithm and its finite-iteration near-optimality property."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18810,10 +19022,34 @@
     },
     "moritz2017": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal (official journal publisher)",
+            "url": "https://journal.r-project.org/articles/RJ-2017-009/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 9, issue 1, pages 207–218, DOI, publication date, and abstract.",
+            "notes": "The publisher-generated BibTeX gives the complete title and citation."
+          },
+          {
+            "source": "University of Nebraska Digital Commons",
+            "url": "https://digitalcommons.unl.edu/r-journal/453/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, June 2017 issue, volume, issue, pages, and abstract.",
+            "notes": "The institutional repository independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -18832,10 +19068,34 @@
     },
     "morris1983_empirical_bayes": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1983.10477920",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Carl N. Morris, journal, volume 78, issue 381, pages 47–55, DOI, and abstract.",
+            "notes": "The publisher abstract describes parametric empirical Bayes methods for multiparameter shrinkage estimation, error estimation, and confidence intervals."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i314265",
+            "checkedOn": "2026-12-21",
+            "supports": "March 1983 JASA issue, article title, author, and pages 47–55.",
+            "notes": "The issue contents independently confirm the article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
