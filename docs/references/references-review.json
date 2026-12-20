@@ -24282,10 +24282,27 @@
     },
     "sidik_jonkman2005": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssc/article-abstract/54/2/367/7112945",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, both authors and order, journal, volume 54, issue 2, pages 367–384, DOI, and publication date 20 January 2005.",
+            "notes": "The publisher page confirms the Sidik–Jonkman heterogeneity variance estimator and the 2005 issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24304,10 +24321,34 @@
     },
     "silverman1986_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1971430859828031027",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author B. W. Silverman, 1986, Chapman and Hall, ISBN 0-412-24620-1 / 9780412246203, Monographs on Statistics and Applied Probability series, and ix + 175 pages.",
+            "notes": "The national library record confirms the protected ISBN and original edition."
+          },
+          {
+            "source": "Oxford Academic contemporary book review",
+            "url": "https://academic.oup.com/jrsssa/article/150/4/403/7106249",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publisher, 1986, ISBN, and 175-page extent.",
+            "notes": "The 1987 review independently confirms the original book details."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24326,10 +24367,35 @@
     },
     "simel_samsa_matchar1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/089543569190128V",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 44, issue 8, pages 763–770, DOI, and abstract.",
+            "notes": "The publisher page confirms likelihood-ratio confidence intervals and sample-size planning for diagnostic-test studies."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1941027/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, year, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24348,10 +24414,36 @@
     },
     "simon_friedman_hastie_tibshirani2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v039i05",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 39, issue 5, pages 1–13, DOI, publication date 9 March 2011, and abstract.",
+            "notes": "The abstract confirms the elastic-net Cox model regularization path computed by cyclical coordinate descent."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27065756/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24370,10 +24462,35 @@
     },
     "simon1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/4075313/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all three authors and order, journal, volume 69, issue 12, pages 1375–1381, publication date December 1985, and PMID.",
+            "notes": "The PubMed record confirms the full author list: Richard Simon, Robert E. Wittes, and Susan S. Ellenberg; it describes randomized phase II designs and ranking/selection."
+          },
+          {
+            "source": "Original journal article scan",
+            "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC?report=reader",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article identity and content.",
+            "notes": "PubMed is the authoritative indexed record; no DOI is registered for this 1985 article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24392,10 +24509,35 @@
     },
     "simon1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/0197245689900159",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Richard Simon, journal, volume 10, issue 1, pages 1–10, DOI, publication date March 1989, and abstract.",
+            "notes": "The publisher confirms the optimal and minimax two-stage phase II designs."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2702835/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24414,10 +24556,48 @@
     },
     "sobel1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "chapter title",
+          "author",
+          "publication year",
+          "book/annual-volume title",
+          "editor",
+          "publisher",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "editor",
+            "existingValue": null,
+            "proposedValue": "Samuel Leinhardt",
+            "explanation": "The chapter is in Sociological Methodology 1982, edited by Samuel Leinhardt. The protected record omits the volume editor."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1362544418601982976",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Michael E. Sobel, year 1982, volume 13, pages 290–312, and JSTOR DOI.",
+            "notes": "The record confirms the protected chapter citation."
+          },
+          {
+            "source": "Original scholarly citation with editor",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12959796/",
+            "checkedOn": "2026-12-21",
+            "supports": "Chapter title, author, Samuel Leinhardt as editor, Sociological Methodology 1982, pages 290–312, and American Sociological Association publisher.",
+            "notes": "The reference list explicitly identifies Leinhardt as editor."
+          },
+          {
+            "source": "University of Pennsylvania scholarly reference",
+            "url": "https://cpb-us-w2.wpmucdn.com/web.sas.upenn.edu/dist/9/244/files/2016/10/audience_costs_jop-qdukkt.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, editor Samuel Leinhardt, 1982 volume, and page range.",
+            "notes": "An independent academic bibliography confirms the editor and chapter pagination."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24436,10 +24616,27 @@
     },
     "sokal_braumann1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/sysbio/article-abstract/29/1/50/1655230",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 29, issue 1, pages 50–66, DOI, and 1 March 1980 publication date.",
+            "notes": "The publisher abstract confirms derivations for the expectation and standard error of the coefficient of variation and tests of variability profiles."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24458,10 +24655,33 @@
     },
     "sokal_rohlf1995_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books (publisher-derived book record)",
+            "url": "https://books.google.com/books?id=_yZmmgEACAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, third edition, W. H. Freeman, 1995, ISBN 0-7167-2411-1, and book extent.",
+            "notes": "The record confirms the protected print ISBN and third edition."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000002422372",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, third edition, 1995, W. H. Freeman, ISBN, and 887-page extent.",
+            "notes": "The national library catalogue independently confirms the original edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -24480,10 +24700,36 @@
     },
     "song_zhong2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/bioinformatics/article/36/20/5027/5866975",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 36, issue 20, pages 5027–5036, DOI, publication date 3 July 2020, and abstract.",
+            "notes": "The publisher confirms the weighted univariate clustering method and full issue citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32619008/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, journal, volume, issue, pages, DOI, PMID, and PMCID.",
+            "notes": "PubMed's electronic publication date is later than the publisher's online-first date; the 2020 issue citation is correct."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
