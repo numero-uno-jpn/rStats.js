@@ -472,6 +472,90 @@
         "ja": "測定法比較研究における一致限界の方法を整理した総説。差と測定値の大きさの関係、対数変換や回帰による比例誤差への対応、信頼区間、反復測定データへの拡張を扱う。",
         "en": "A review of limits-of-agreement methods in method-comparison studies. It discusses relationships between differences and measurement magnitude, proportional bias addressed through logarithmic transformations or regression, confidence intervals, and extensions to repeated-measures data."
       }
+    },
+    "blom1958_book": {
+      "note": {
+        "ja": "順序統計量の推定や変換ベータ変数を扱う統計学の専門書。正規確率プロットなどで用いる plotting positions の理論的背景を確認する資料となる。",
+        "en": "A statistical monograph on order-statistic estimation and transformed beta variables. It provides theoretical background for plotting positions used in normal probability plots and related procedures."
+      }
+    },
+    "bloomfield1976_book": {
+      "note": {
+        "ja": "時系列の周波数領域解析を扱う入門書。調和解析、周期図、スペクトル平滑化などを説明し、スペクトル推定の理論的背景となる。ここでは1976年の初版を指し、後年の改訂版と区別する。",
+        "en": "An introductory textbook on frequency-domain analysis of time series. It discusses harmonic analysis, periodograms, and spectral smoothing, providing theoretical background for spectral estimation. This record refers to the 1976 first edition and should be distinguished from later revised editions."
+      }
+    },
+    "bonett2008": {
+      "note": {
+        "ja": "標準化された平均の線形コントラストに対する信頼区間を導出した論文。被験者間・被験者内・混合デザインを扱い、母分散が等しくない場合にも適用できる区間推定法を提示する。",
+        "en": "This paper derives confidence intervals for standardized linear contrasts of means. It covers between-subjects, within-subjects, and mixed designs and presents interval procedures that do not require equal population variances."
+      }
+    },
+    "boost_math_bessel_0a0fb4e": {
+      "note": {
+        "ja": "Boost.MathのBessel関数実装に関するソフトウェア出典として登録されているが、現在記載されたコミットSHAはTuRBO最適化法の追加であり、Bessel関数とは無関係である。正しい上流ソースのコミットまたはファイル履歴が特定されるまで、このレコードをBessel実装の由来として使用しない。",
+        "en": "This record is intended as a software-provenance reference for Boost.Math Bessel-function implementations, but the cited commit SHA adds the TuRBO optimization method and is unrelated to Bessel functions. Do not use it as Bessel implementation provenance until the correct upstream commit or file history is identified."
+      }
+    },
+    "boost_math_digamma_2006": {
+      "note": {
+        "ja": "Boost.Math公式文書に記載されたdigamma関数の実装説明。負の引数に対する反射公式、[0,1]と[2,∞)から[1,2]への漸化式による移動、[1,2]での有理近似、大きな引数での漸近展開を説明する。",
+        "en": "Official Boost.Math documentation describing the digamma implementation. It covers the reflection formula for negative arguments, recurrence shifts from [0,1] and [2,∞) into [1,2], a rational approximation on [1,2], and an asymptotic expansion for large arguments."
+      }
+    },
+    "boost_math_noncentral2026": {
+      "note": {
+        "ja": "非心分布アルゴリズムのソフトウェア出典として登録されているが、記載されたBoost.Mathコミットはpolicy<>の再定義を修正するもので、非心tや非心カイ二乗のアルゴリズムとは無関係である。正しい上流ソースのコミットを特定するまで、アルゴリズムの由来として引用しない。",
+        "en": "This record is intended as software provenance for noncentral-distribution algorithms, but the cited Boost.Math commit fixes a policy<> redefinition and is unrelated to noncentral t or noncentral chi-square algorithms. Do not cite it as algorithm provenance until the correct upstream commit is identified."
+      }
+    },
+    "borenstein_hedges_higgins_rothstein2009_corr": {
+      "note": {
+        "ja": "相関係数をメタ解析の効果量として統合する方法を扱う『Introduction to Meta-Analysis』第6章。相関係数の計算、Fisherのz尺度への変換、研究間で相関を統合する際の考え方を説明する。",
+        "en": "Chapter 6 of Introduction to Meta-Analysis on synthesizing correlation coefficients as effect sizes. It discusses computing correlations, transforming them to Fisher's z scale, and the rationale for pooling correlations across studies."
+      }
+    },
+    "bowker1948": {
+      "note": {
+        "ja": "正方分割表において、対称な位置にあるセル確率が等しいという対称性を検定するBowker検定の原著論文。McNemar検定を多カテゴリの対応データへ拡張した方法として用いられる。",
+        "en": "The original paper on Bowker's test for symmetry in square contingency tables, testing whether probabilities in symmetrically placed cells are equal. It extends the McNemar approach to paired data with multiple categories."
+      }
+    },
+    "box_cox1964": {
+      "note": {
+        "ja": "Box–Coxべき変換を尤度に基づいて検討した原著論文。適切な変換の選択と変換後のモデル推論を扱う。論文本文の掲載ページは211–243であり、同じ号の244–252ページは論文に対するDiscussionである。",
+        "en": "The original paper on likelihood-based analysis of the Box–Cox power transformation. It addresses selecting an appropriate transformation and inference under the transformed model. The article itself occupies pages 211–243; pages 244–252 in the same issue contain the separate discussion."
+      }
+    },
+    "box_pierce1970": {
+      "note": {
+        "ja": "ARIMAモデルの残差自己相関の分布を導き、残差診断のためのBox–Pierce portmanteau検定を提示した原著論文。適合モデルの残差が白色雑音に近いかを複数ラグの自己相関から評価する。",
+        "en": "The original paper deriving the distribution of residual autocorrelations in ARIMA models and presenting the Box–Pierce portmanteau test for residual diagnostics. It assesses whether model residuals are consistent with white noise using autocorrelations across multiple lags."
+      }
+    },
+    "boyles1991": {
+      "note": {
+        "ja": "Taguchiの損失関数に基づく工程能力指数Cpmの統計的性質を扱う論文。従来のCp・Cpkが工程目標値からのずれを十分に表さない問題を論じ、工程平均が目標値に一致するとの仮定を置かない推定手順を提示する。",
+        "en": "This paper studies statistical properties of the Taguchi process capability index Cpm based on the loss function. It discusses limitations of Cp and Cpk in representing deviation from the target and presents procedures that do not assume the process mean equals the target."
+      }
+    },
+    "bradley_terry1952": {
+      "note": {
+        "ja": "不完全ブロック計画のペア比較データからBradley–Terryモデルを導入した原著論文。対象間の勝敗確率を、能力パラメータの差に基づくロジスティック関数で表す。",
+        "en": "The original paper introducing the Bradley–Terry model for paired-comparison data from incomplete block designs. It represents the probability that one item defeats another by a logistic function of the difference in their ability parameters."
+      }
+    },
+    "brannick_potter_benitez_morris2019_hsk": {
+      "note": {
+        "ja": "メタ解析における異質性推定量のバイアスと精度を比較した研究。Schmidt–Hunter法、研究数kの補正を加えた方法、Hedgesのランダム効果推定量、Bonettの等重み推定量を比較し、新しいMorris推定量を提案する。Morris推定量と既存のHSk推定量を混同しない。",
+        "en": "This study compares bias and precision of heterogeneity estimators in meta-analysis. It compares Schmidt–Hunter, its k-corrected version, Hedges' random-effects estimator, and Bonett's unit-weights estimator, and proposes a new Morris estimator. The Morris estimator should not be confused with the existing HSk estimator."
+      }
+    },
+    "brant1990": {
+      "note": {
+        "ja": "順序ロジスティック回帰の比例オッズ仮定を評価するBrant検定を提示した論文。累積二値ロジスティックモデルを個別に適合した結果を比較し、比例性を評価する適合度検定を構成する。",
+        "en": "This paper presents the Brant test for assessing the proportional-odds assumption in ordinal logistic regression. It compares separately fitted cumulative binary logistic models and constructs goodness-of-fit tests for evaluating proportionality."
+      }
     }
   }
 }
