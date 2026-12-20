@@ -1648,6 +1648,72 @@
         "ja": "高い破綻点と正規誤差下での高い効率を両立させるロバスト回帰のMM推定量を導入した原著。高破綻点の初期推定、残差に基づくロバスト尺度推定、redescending ψ関数を用いた最終M推定の3段階で構成される。rStats.jsの`rlm`における`method=\"MM\"`の方法論的出典である。",
         "en": "This paper introduces MM-estimators for robust regression, combining a high breakdown point with high efficiency under normally distributed errors. The procedure has three stages: a high-breakdown initial regression estimate, a robust scale estimate based on its residuals, and a final M-estimate using a redescending ψ-function. It is the methodological source for `method=\"MM\"` in rStats.js's `rlm`."
       }
+    },
+    "youden1950": {
+      "note": {
+        "ja": "診断検査の感度と特異度を単一の指標で要約するYouden指数 J（感度＋特異度−1）を提案した原著論文。rStats.jsの`coords(bestMethod=\"youden\")`がROC曲線上の閾値を選ぶ基準の出典である。費用や有病率を考慮する重み付き閾値選択とは区別する。",
+        "en": "This paper proposes the Youden index, J (sensitivity + specificity − 1), as a single summary of a diagnostic test's sensitivity and specificity. It is the original source for the criterion used by rStats.js's `coords(bestMethod=\"youden\")` to select a threshold on an ROC curve. It should be distinguished from weighted threshold-selection criteria that incorporate costs or prevalence."
+      }
+    },
+    "yusuf_peto_lewis_collins_sleight1985": {
+      "note": {
+        "ja": "心筋梗塞後のβ遮断薬に関する無作為化試験を統合した臨床試験の概要解析で、Petoの1段階オッズ比法が広く引用される契機となった論文。各試験の観測値−期待値（O−E）とその分散を用いて共通効果の対数オッズ比を統合する。等効果を仮定する固定効果法であり、群サイズの不均衡や大きな効果がある場合には偏り得る。",
+        "en": "This overview combines randomized trials of beta-blockade during and after myocardial infarction and became a widely cited application of Peto's one-step odds-ratio method. The method combines study-specific observed-minus-expected (O−E) statistics and their variances to estimate a common log odds ratio. It is a fixed-effect, equal-effects method and can be biased when group sizes are unbalanced or treatment effects are large."
+      }
+    },
+    "zeileis2002": {
+      "note": {
+        "ja": "Rの`lmtest`パッケージによる回帰診断検定を解説する論文。回帰係数の検定・信頼区間など、モデル推論のための検定関数を紹介し、rStats.jsの`coeftest`・`coefci`に関連するソフトウェア上の出典となる。個々の検定統計量の原著とは区別する。",
+        "en": "This paper describes regression diagnostic tests implemented in R's `lmtest` package. It covers testing and confidence intervals for regression coefficients and provides a software reference relevant to rStats.js's `coeftest` and `coefci`. It should be distinguished from the original methodological papers for the individual test statistics."
+      }
+    },
+    "zeileis2004": {
+      "note": {
+        "ja": "Rの`sandwich`パッケージにおける異分散頑健（HC）および自己相関・異分散頑健（HAC）共分散行列推定量の実装設計を解説するソフトウェア論文。rStats.jsの`vcovHC`や、頑健共分散を用いる推論関数の実装背景となる。クラスタ頑健共分散`vcovCL`は本論文の対象ではなく、Zeileis・Köll・Graham（2020）を参照する。",
+        "en": "This software paper describes the implementation design of heteroskedasticity-consistent (HC) and heteroskedasticity-and-autocorrelation-consistent (HAC) covariance estimators in R's `sandwich` package. It provides implementation background for rStats.js's `vcovHC` and inference functions that use robust covariance estimates. Cluster-robust covariance via `vcovCL` is outside this paper's scope and should instead be referenced to Zeileis, Köll, and Graham (2020)."
+      }
+    },
+    "zeileis2020": {
+      "note": {
+        "ja": "Rの`sandwich`パッケージにクラスタ・パネルデータ向けの共分散推定量を追加する、オブジェクト指向の実装を解説した論文。`vcovCL`、`vcovPL`、`vcovPC`およびクラスタ・ブートストラップ`vcovBS`を紹介し、`lm`・`glm`以外のモデルにも拡張できる設計を示す。rStats.jsでは`vcovCL`の実装に直接関係する。",
+        "en": "This paper describes an object-oriented implementation of clustered and panel covariance estimators added to R's `sandwich` package. It introduces `vcovCL`, `vcovPL`, `vcovPC`, and the clustered-bootstrap estimator `vcovBS`, with an architecture that extends beyond `lm` and `glm` models. It is directly relevant to rStats.js's `vcovCL` implementation."
+      }
+    },
+    "zhang2004_naive_bayes": {
+      "note": {
+        "ja": "ナイーブベイズ分類器が、属性間の条件付き独立性が厳密には成立しない場合でも高い分類性能を示し得る理由を、クラス内の依存構造と依存の相殺から説明する会議論文。Gaussian分布の場合の最適性条件も導出し、rStats.jsのGaussian naive Bayesの理論的背景となる。",
+        "en": "This conference paper explains why naive Bayes can classify effectively even when conditional independence among attributes does not strictly hold, focusing on how dependence is distributed within classes and how dependencies can cancel. It also derives an optimality condition under Gaussian distributions and provides theoretical background for rStats.js's Gaussian naive Bayes implementation."
+      }
+    },
+    "zhang2018_book": {
+      "note": {
+        "ja": "WebPowerオンラインツールとRパッケージを用いた統計的検出力分析の解説書。相関、比率、t検定、分散分析、回帰、媒介分析、構造方程式モデリング、マルチレベルモデルなどの検出力・サンプルサイズ計算を扱う。書誌上は著者ではなく編者としてZhangとYuanを記載する必要がある。",
+        "en": "A practical guide to statistical power analysis using the WebPower online tools and R package. It covers power and sample-size calculations for correlation, proportions, t-tests, ANOVA, regression, mediation, structural equation models, and multilevel models. In the bibliographic record, Zhang and Yuan should be identified as editors rather than authors."
+      }
+    },
+    "zhu_byrd_lu_nocedal1997": {
+      "note": {
+        "ja": "単純な上下限制約を持つ大規模非線形最適化問題を解く、limited-memory BFGS-B法のFortran 77実装を説明したアルゴリズム論文。ヘッセ行列を直接保持せず、変数境界を扱うL-BFGS-Bの計算手順を示す。rStats.jsの`lbfgsb`実装および`nlminb`・`optim`の制約付き最適化機能の方法論的・実装上の出典である。",
+        "en": "This algorithm paper describes a Fortran 77 implementation of the limited-memory BFGS-B method for large nonlinear optimization problems with simple bound constraints. It presents a procedure that handles variable bounds without storing the full Hessian matrix. It is a methodological and implementation reference for rStats.js's `lbfgsb` implementation and the bound-constrained optimization capabilities of `nlminb` and `optim`."
+      }
+    },
+    "zou_hall_shapiro1997": {
+      "note": {
+        "ja": "連続診断検査のROC曲線を、カーネル密度推定に基づいて平滑化するノンパラメトリック法を提案した原著論文。閾値ごとの真陽性率・偽陽性率の推定に加え、ROC曲線下面積とその標準誤差も扱う。rStats.jsの`smoothRoc`におけるカーネル平滑化の方法論的出典である。",
+        "en": "This paper proposes a nonparametric method for smoothing ROC curves for continuous diagnostic tests using kernel-density estimation. In addition to estimating the true- and false-positive rates across thresholds, it addresses the area under the ROC curve and its standard error. It is the methodological source for kernel smoothing in rStats.js's `smoothRoc`."
+      }
+    },
+    "zou2013": {
+      "note": {
+        "ja": "同一個人を複数回測定する方法比較研究に対し、Bland–Altman一致限界の信頼区間を構成する方法を提案した論文。真の測定値が個人内で変動する場合と安定している場合を分け、反復数が個人間で不均衡でも使える。分散成分とMOVER型の区間構成に関する方法論的出典である。",
+        "en": "This paper proposes confidence intervals for Bland–Altman limits of agreement when each individual has multiple measurements. It distinguishes settings in which the underlying true value changes within individuals from those in which it is stable, and does not require the same number of replicates for every individual. It is a methodological source for variance-component and MOVER-style interval construction."
+      }
+    },
+    "zweig_campbell1993": {
+      "note": {
+        "ja": "ROC曲線を診断検査の精度評価に用いる理論と実務を概説したレビュー論文。ROC曲線による識別能の評価、検査間比較、尤度比による事後確率の更新、判定閾値の選択などを整理する。Youden指数そのものの原著ではなく、rStats.jsのROC解析や有病率・費用を考慮した閾値選択の背景資料である。",
+        "en": "This review explains the theory and practice of using ROC plots to evaluate diagnostic-test accuracy. It covers discrimination, comparisons between tests, updating disease probabilities with likelihood ratios, and selecting decision thresholds. It is not the original source of the Youden index; it provides background for ROC analysis and threshold selection that may account for prevalence and costs in rStats.js."
+      }
     }
   }
 }
