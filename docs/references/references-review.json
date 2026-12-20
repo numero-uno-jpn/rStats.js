@@ -6588,13 +6588,28 @@
     },
     "dunnett1955": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1955.10501294",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 50, issue 272, pages 1096–1121, 1955 and publisher DOI; JSTOR identifier is also valid.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6610,13 +6625,28 @@
     },
     "durbin_koopman2001_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford University Press",
+            "url": "https://global.oup.com/academic/product/time-series-analysis-by-state-space-methods-9780199641178",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, first edition 2001, publisher and book scope; distinguish from the substantially revised second edition (2012).",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6632,13 +6662,28 @@
     },
     "duval_tweedie2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Biometrics",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.0006-341X.2000.00455.x",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 56, issue 2, pages 455–463, June 2000 and DOI; abstract describes trim-and-fill for publication-bias assessment and adjustment.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6654,13 +6699,28 @@
     },
     "dwass1960": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Stanford University Press / Google Books",
+            "url": "https://books.google.com/books?id=ZUSsAAAAIAAJ",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, chapter title, book title, 1960, publisher and pages 198–202; book record confirms the collected volume.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6676,13 +6736,28 @@
     },
     "efron_tibshirani1993_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / Chapman & Hall",
+            "url": "https://www.routledge.com/An-Introduction-to-the-Bootstrap/Efron-Tibshirani/p/book/9780429246593",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, first publication 1993, publisher, series, ISBN and scope; DOI points to a later electronic edition.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6698,13 +6773,28 @@
     },
     "efron1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1977.10480613",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 72, issue 359, pages 557–565, September 1977 and DOI; article addresses efficiency of Cox's likelihood with censored data.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -6720,13 +6810,35 @@
     },
     "egger_smith_schneider_minder1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs egger_smith_schneider_minder1997 and egger1997 identify the same BMJ article",
+            "proposedValue": "Retain both pending explicit deduplication decision",
+            "explanation": "The two IDs share title, authors, journal, volume, issue, pages, year and DOI. Do not merge or delete either record."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "BMJ / PubMed",
+            "url": "https://www.bmj.com/content/315/7109/629",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 315, issue 7109, pages 629–634, 1997 and DOI; exact publication identity verified.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified_with_issues",
         "issues": []
       },
       "translations": {
@@ -6742,13 +6854,35 @@
     },
     "egger1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs egger_smith_schneider_minder1997 and egger1997 identify the same BMJ article",
+            "proposedValue": "Retain both pending explicit deduplication decision",
+            "explanation": "The two IDs share title, authors, journal, volume, issue, pages, year and DOI. Do not merge or delete either record."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "PubMed / BMJ",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9310563/",
+            "checkedOn": "2026-12-20",
+            "supports": "Same title, authors, journal, volume/issue/pages, year and DOI as egger_smith_schneider_minder1997.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified_with_issues",
         "issues": []
       },
       "translations": {
@@ -6764,13 +6898,28 @@
     },
     "eilers_marx1996": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Statistical Science",
+            "url": "https://projecteuclid.org/journals/statistical-science/volume-11/issue-2/Flexible-Smoothing-with-B-Splines-and-Penalties/10.1214/ss/1038425655.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 11, issue 2, pages 89–121, 1996 and DOI; article develops penalized B-spline smoothing.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6786,13 +6935,28 @@
     },
     "eispack1976_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Lecture Notes in Computer Science",
+            "url": "https://link.springer.com/book/10.1007/3-540-07546-1",
+            "checkedOn": "2026-12-20",
+            "supports": "Seven authors, title, second edition, 1976, LNCS volume 6, publisher and DOI; guide documents EISPACK matrix eigensystem routines.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6808,13 +6972,28 @@
     },
     "escobar_meeker1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1637975/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 48, issue 2, pages 507–528, June 1992 and DOI; abstract concerns influence in regression with censored data.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6830,13 +7009,28 @@
     },
     "espinheira_ferrari_cribari_neto2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Applied Statistics",
+            "url": "https://www.tandfonline.com/doi/full/10.1080/02664760701834931",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 35, issue 4, pages 407–419, 2008 and DOI; article proposes and compares beta-regression residuals.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6932,13 +7126,28 @@
     },
     "blaker2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR / Canadian Journal of Statistics",
+            "url": "https://www.jstor.org/stable/3315916",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 28, issue 4, pages 783–798, December 2000 and DOI; article develops confidence curves and improved exact intervals for discrete distributions.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7016,13 +7225,28 @@
     },
     "fay2010": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal",
+            "url": "https://journal.r-project.org/articles/RJ-2010-008/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 2, issue 1, pages 53–58, 2010 and DOI; article describes two-sided exact tests and matching confidence intervals for discrete data.",
+            "notes": "Thirteenth screening batch; official publisher, journal, or authoritative book record."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
