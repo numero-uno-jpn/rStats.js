@@ -19114,10 +19114,29 @@
     },
     "muirhead1982_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316559",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date 25 March 1982, publisher, Wiley Series in Probability and Statistics, print ISBN 9780471094425, eBook ISBN, book DOI, and book extent.",
+            "notes": "The publisher record confirms the original 1982 edition and both format identifiers."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19136,10 +19155,34 @@
     },
     "murtagh_legendre2014": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official journal publisher)",
+            "url": "https://link.springer.com/article/10.1007/s00357-014-9161-z",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 31, issue 3, pages 274–295, DOI, and publication date 18 October 2014.",
+            "notes": "The abstract compares algorithms advertised as Ward clustering and identifies which one preserves Ward's minimum-variance criterion."
+          },
+          {
+            "source": "University of Huddersfield research portal",
+            "url": "https://pure.hud.ac.uk/en/publications/wards-hierarchical-agglomerative-clustering-method-which-algorith/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, journal, volume, issue, pages, DOI, and publication date.",
+            "notes": "The institutional record independently confirms the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19158,10 +19201,27 @@
     },
     "muthen1994": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE (official journal publisher)",
+            "url": "https://journals.sagepub.com/doi/10.1177/0049124194022003006",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 22, issue 3, pages 376–398, DOI, first publication date February 1994, and abstract.",
+            "notes": "The publisher page confirms the original issue citation and multilevel covariance-structure method."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19180,10 +19240,27 @@
     },
     "nadaraya1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/abs/10.1137/1109020",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 9, issue 1, January 1964, pages 141–142, DOI, and abstract.",
+            "notes": "The publisher record confirms the original English translation and the 1964 issue pagination."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19202,10 +19279,27 @@
     },
     "nagelkerke1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/78/3/691/256225",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 78, issue 3, September 1991, pages 691–692, DOI, and abstract.",
+            "notes": "The abstract describes a generalization of R-squared to general regression models, including discrete models."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19224,10 +19318,35 @@
     },
     "nakagawa2007": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-185X.2007.00027.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 82, issue 4, November 2007, pages 591–605, DOI, and abstract.",
+            "notes": "The publisher page confirms the practical guide to effect size, confidence intervals, and significance."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17980060/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author order, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19246,10 +19365,34 @@
     },
     "nash1990_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Routledge / Taylor & Francis (official publisher)",
+            "url": "https://www.routledge.com/Compact-Numerical-Methods-for-Computers-Linear-Algebra-and-Function-Minimisation/Nash/p/book/9781138413108",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, author John C. Nash, second edition, copyright 1990, publisher imprint, and 278-page extent.",
+            "notes": "The publisher page identifies the second edition and 1990 copyright."
+          },
+          {
+            "source": "Bibliothèque nationale de France",
+            "url": "https://catalogue.bnf.fr/ark:/12148/cb373805017",
+            "checkedOn": "2026-12-21",
+            "supports": "Second edition, Bristol/New York, Adam Hilger, 1990, xii + 278 pages, ISBN 0-85274-318-1.",
+            "notes": "The national library catalogue confirms the protected edition, ISBN, and physical extent."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19268,14 +19411,45 @@
     },
     "nelder_mead1965": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/comjnl/article-abstract/7/4/308/354237",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 7, issue 4, January 1965, pages 308–313, DOI, publication date, and abstract.",
+            "notes": "The publisher page confirms the original simplex-method article and explicitly links a correction published in volume 8, issue 1, April 1965, page 27, DOI 10.1093/comjnl/8.1.27."
+          },
+          {
+            "source": "Oxford Academic (correction notice)",
+            "url": "https://academic.oup.com/comjnl/article/8/1/27/340012",
+            "checkedOn": "2026-12-21",
+            "supports": "Correction citation, volume 8, issue 1, page 27, April 1965, and DOI.",
+            "notes": "The correction notice should be consulted for exact algorithm details."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "published correction",
+            "existingValue": "The note describes the original Nelder–Mead algorithm without citing the published correction.",
+            "proposedValue": "Add a brief correction notice and ensure any implementation-specific claims are checked against the 1965 correction.",
+            "explanation": "The official Oxford Academic article page links a correction in Computer Journal 8(1), page 27. The correction is relevant to exact historical/formula attribution."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -19336,10 +19510,27 @@
     },
     "nelson1984": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00224065.1984.11978921",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Lloyd S. Nelson, journal, volume 16, issue 4, pages 237–239, DOI, and publication details.",
+            "notes": "The publisher record confirms the exact article title and issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -19358,10 +19549,32 @@
     },
     "nemenyi1963": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "institution",
+          "document type",
+          "page count"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books / University of California digitized thesis record",
+            "url": "https://books.google.com/books/about/Distribution_free_Multiple_Comparisons.html?id=mK7VguPKk-kC",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Peter Nemenyi, Princeton University, 1963, dissertation, and 254-page extent.",
+            "notes": "The digitized original thesis record confirms the protected citation."
+          },
+          {
+            "source": "Princeton University library/dissertation catalogue",
+            "url": "https://catalog.princeton.edu/catalog/994673",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1963 doctoral dissertation, and institution.",
+            "notes": "The university catalogue independently confirms the dissertation identity."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
