@@ -45,7 +45,7 @@ The review workflow keeps the existing bibliography, normalized index, and API c
 
 `references-locales.json` stores annotation text only, keyed by the canonical reference ID. It does not duplicate authors, titles, dates, publication venues, identifiers, or API/source-file metadata. The supported locale codes are `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. Unreviewed translations are omitted rather than represented by empty strings or placeholders.
 
-The initial review-ledger setup covers all 667 IDs. The screening passes to date recorded 49 references with bibliographic or annotation issues for follow-up and saved 189 Japanese/English annotation drafts. Those drafts are marked `needs_review`; they are not presented as approved translations. The evidence and issue descriptions are provisional screening records, not a claim that all applicable fields or all 667 annotations have been fully verified. Continue in small batches, update the ledger with exact authoritative evidence, and validate cross-file ID coverage after each batch.
+The initial review-ledger setup covers all 667 IDs. The screening passes to date recorded 52 references with bibliographic or annotation issues for follow-up and saved 203 Japanese/English annotation drafts. Those drafts are marked `needs_review`; they are not presented as approved translations. The evidence and issue descriptions are provisional screening records, not a claim that all applicable fields or all 667 annotations have been fully verified. Continue in small batches, update the ledger with exact authoritative evidence, and validate cross-file ID coverage after each batch.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
 
@@ -66,3 +66,5 @@ The `breslow1974` entry has two separately recorded bibliography omissions: issu
 The `dickey_fuller1979` annotation distinguishes the original AR(1) Dickey–Fuller unit-root test from the later augmented Dickey–Fuller extension. The `dunnett_gent1977` annotation records that the paper recommends a continuity-corrected chi-square approximation to Gart's method, not a generic normal approximation.
 
 The ledger records another duplicate pair: `egger_smith_schneider_minder1997` and `egger1997` identify the same 1997 BMJ Egger-test paper. Both IDs remain intact pending an explicit deduplication decision.
+
+The `fine_gray1999` and `fine1999` entries are duplicate records for the same Fine–Gray competing-risks article. Both IDs remain intact pending explicit deduplication. The `filliben1975` annotation is limited to the probability-plot correlation coefficient normality test and is not treated as the source for general plotting functions.
