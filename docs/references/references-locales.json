@@ -2320,6 +2320,66 @@
         "ja": "回帰残差の正規性・等分散性・系列独立性を検定する効率的なLagrange multiplier検定群を導いた論文。正規性検定は残差の歪度と尖度に基づくJarque–Bera統計量として知られる。rStats.jsの`jarqueBeraTest`が実装するのはこのうち正規性の検定であり、等分散性・系列独立性の同時検定全体ではない。",
         "en": "This paper derives efficient Lagrange-multiplier tests for residual normality, homoskedasticity, and serial independence in regression models. The normality component is known as the Jarque–Bera statistic and is based on residual skewness and kurtosis. rStats.js's `jarqueBeraTest` implements this normality test, not the full joint set of tests for homoskedasticity and serial independence."
       }
+    },
+    "jenkins_traub1970": {
+      "note": {
+        "ja": "実係数多項式の全根を、実数演算による3段階の線形・二次因子反復で求めるJenkins–Traub法の原著論文。アルゴリズムの収束性と計算効率を示す。rStats.jsの`polyroot`の歴史的な根探索資料だが、現在の実装はcompanion matrixの固有値を用いるため、実装アルゴリズムそのものの出典とは区別する。",
+        "en": "This is the original paper for the Jenkins–Traub method, which finds all roots of a real-coefficient polynomial through a three-stage sequence of real-arithmetic linear- and quadratic-factor iterations. It establishes convergence and computational efficiency. It is a historical reference for root finding in rStats.js's `polyroot`, but the current implementation uses companion-matrix eigenvalues and should not be described as implementing this algorithm."
+      }
+    },
+    "jenks1977": {
+      "note": {
+        "ja": "コロプレス地図の階級区分について、群内のばらつきを小さく、群間のばらつきを大きくする最適分類を論じた研究報告。Jenks natural breaksは、階級内平方和を最小化するデータ依存の分類法である。rStats.jsの`classIntervals(style=\"jenks\")`の方法論的出典となる。",
+        "en": "This report studies optimal class partitioning for choropleth maps, seeking to minimize within-class variation and maximize between-class variation. Jenks natural breaks is a data-dependent classification method that minimizes the within-class sum of squares. It is the methodological source for `classIntervals(style=\"jenks\")` in rStats.js."
+      }
+    },
+    "jennison_turnbull2000_book": {
+      "note": {
+        "ja": "臨床試験の群逐次デザインを体系化した専門書。独立増分スコア過程、O’Brien–Fleming型・Pocock型などの効力境界、境界通過確率、情報時点、標本サイズ再計算を扱う。rStats.jsの`gsdesignNormal`・`gsdesignSurvival`における境界とcrossing probability計算の理論的根拠である。",
+        "en": "This monograph develops group-sequential designs for clinical trials. It covers independent-increment score processes, efficacy boundaries such as O'Brien–Fleming and Pocock, boundary-crossing probabilities, information times, and sample-size recalculation. It provides the theoretical basis for the boundaries and crossing-probability calculations in rStats.js's `gsdesignNormal` and `gsdesignSurvival`."
+      }
+    },
+    "jiang2013": {
+      "note": {
+        "ja": "裾の重い分布を持つデータを、平均より大きい少数のheadと平均以下の多数のtailに反復分割して階層分類するhead/tail breaksを提案した論文。べき分布に限らず、右に強く歪んだ分布の階層構造を表現する。rStats.jsの`classIntervals(style=\"headtails\")`の原著であり、掲載号は2013年、オンライン先行公開は2012年である。",
+        "en": "This paper introduces head/tail breaks, a hierarchical classification scheme that repeatedly divides heavy-tailed data into a small head above the mean and a larger tail at or below the mean. It is intended for strongly right-skewed distributions, not only power laws. It is the original source for `classIntervals(style=\"headtails\")` in rStats.js; the issue year is 2013, while online-first publication was in 2012."
+      }
+    },
+    "joanes_gill1998": {
+      "note": {
+        "ja": "統計ソフトウェアで採用されている標本歪度・尖度の複数の定義を比較し、正規標本でのバイアスと平均二乗誤差、非正規標本での挙動をシミュレーションで検討した論文。標本モーメント型と小標本補正版の違いを整理し、rStats.jsの`skewness`・`kurtosis`で定義を選択する際の根拠となる。掲載号は1998年、オンライン公開は2002年である。",
+        "en": "This paper compares definitions of sample skewness and kurtosis used by statistical software, examining bias and mean squared error for normal samples and behaviour under non-normal samples by simulation. It clarifies differences between moment-based and small-sample-adjusted estimators and provides a basis for selecting definitions in rStats.js's `skewness` and `kurtosis`. The issue year is 1998, although online publication occurred in 2002."
+      }
+    },
+    "johnson_kotz_balakrishnan1994_v1": {
+      "note": {
+        "ja": "正規、対数正規、逆ガウス、Pareto、Cauchy、ガンマ、カイ二乗、指数、Weibullなどの連続一変量分布について、定義、密度、分布関数、分位点、推定、応用を詳述した第2版第1巻。rStats.jsの該当分布APIのパラメータ化と理論的性質を確認する標準的な参照資料である。",
+        "en": "The second edition, Volume 1, provides detailed treatments of continuous univariate distributions including normal, lognormal, inverse Gaussian, Pareto, Cauchy, gamma, chi-square, exponential, and Weibull distributions, covering definitions, densities, distribution functions, quantiles, estimation, and applications. It is a standard reference for checking parameterizations and theoretical properties of the corresponding rStats.js distribution APIs."
+      }
+    },
+    "johnson_kotz_balakrishnan1995_v2": {
+      "note": {
+        "ja": "極値、ロジスティック、Laplace、ベータ、一様、F、t、非心カイ二乗・F・t分布、相関係数の分布などを詳述した第2版第2巻。rStats.jsの該当連続分布APIの定義、パラメータ化、分布関数・分位点の理論的性質を確認する標準資料である。",
+        "en": "The second edition, Volume 2, provides detailed treatments of extreme-value, logistic, Laplace, beta, uniform, F, t, noncentral chi-square, noncentral F, noncentral t, and correlation-coefficient distributions. It is a standard reference for checking definitions, parameterizations, and the theoretical properties of the corresponding continuous-distribution APIs in rStats.js."
+      }
+    },
+    "johnson_kotz_kemp1992_discrete": {
+      "note": {
+        "ja": "二項、Poisson、幾何、負の二項、超幾何、多項などの離散一変量分布を体系的に扱う第2版の教科書。確率質量関数、累積分布、分位点、モーメント、推定、応用を詳述し、rStats.jsの離散分布APIの定義とパラメータ化を確認する標準資料である。",
+        "en": "The second edition is a systematic reference on discrete univariate distributions, including binomial, Poisson, geometric, negative-binomial, hypergeometric, and multinomial distributions. It covers probability mass functions, cumulative distributions, quantiles, moments, estimation, and applications and is a standard reference for definitions and parameterizations of rStats.js's discrete-distribution APIs."
+      }
+    },
+    "jolliffe2002_book": {
+      "note": {
+        "ja": "主成分分析（PCA）の理論、幾何学的解釈、共分散行列・相関行列の固有値分解、標準化、成分数の選択、欠測や高次元データへの応用を体系化した第2版の教科書。rStats.jsの`princomp`・`princompPredict`・`princompSummary`の理論的背景と結果解釈の参照資料である。",
+        "en": "The second edition is a comprehensive textbook on principal component analysis (PCA), covering its theory and geometry, eigen-decomposition of covariance and correlation matrices, standardization, component selection, and applications to missing or high-dimensional data. It provides theoretical background and interpretive guidance for rStats.js's `princomp`, `princompPredict`, and `princompSummary`."
+      }
+    },
+    "jonckheere1954": {
+      "note": {
+        "ja": "独立したk群の標本について、群の順序に沿った単調な対立仮説を検定する分布自由なJonckheere検定を提案した原著論文。用量反応など、群の順序を事前に定めた場合に、Kruskal–Wallis検定よりも単調傾向に焦点を当てる。Terpstra（1952）も独立に同様の検定を提案しており、両者を合わせてJonckheere–Terpstra検定と呼ぶ。",
+        "en": "This is the original paper for Jonckheere's distribution-free test of ordered alternatives across independent samples from k groups. It targets monotone trends when the group order is specified in advance, as in dose–response settings, whereas the Kruskal–Wallis test targets arbitrary group differences. Terpstra (1952) independently proposed a similar test; the combined procedure is known as the Jonckheere–Terpstra test."
+      }
     }
   }
 }
