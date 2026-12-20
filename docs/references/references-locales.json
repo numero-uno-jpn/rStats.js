@@ -1228,6 +1228,90 @@
         "ja": "Cohenのκ係数と重み付きκ係数の大標本分散・標準誤差を正しく計算する式を提示した論文。従来文献にあった過大評価方向の誤りを指摘し、信頼区間や検定で用いる近似分散を導く。",
         "en": "This paper provides correct large-sample variance and standard-error formulas for Cohen's kappa and weighted kappa. It identifies overestimation errors in earlier formulas and derives approximate variances for confidence intervals and tests."
       }
+    },
+    "fleiss1971": {
+      "note": {
+        "ja": "同じ数の評価者が各対象を評価する場合に、名義尺度の一致度κを複数評価者へ一般化した論文。対象ごとに評価者の顔ぶれが異なっていても適用できる一致度係数を提示する。",
+        "en": "This paper generalizes nominal-scale kappa agreement to multiple raters when the same number of raters evaluate each subject. It provides an agreement coefficient that can be applied even when the particular raters differ across subjects."
+      }
+    },
+    "fleiss1973": {
+      "note": {
+        "ja": "二乗重みを用いる重み付きκ係数と級内相関係数（ICC）が、特定の信頼性評価の設定で等価となることを示した論文。順序カテゴリの重み付き一致度と連続的な信頼性指標の関係を説明する。",
+        "en": "This paper shows that weighted kappa with quadratic weights is equivalent to the intraclass correlation coefficient (ICC) under the specified reliability setting. It explains the relationship between weighted agreement for ordinal categories and a continuous reliability measure."
+      }
+    },
+    "fleiss2003": {
+      "note": {
+        "ja": "率・比率およびカテゴリカルデータの設計と解析を扱う第3版の教科書。二項比率、4分割表、対応データ、ロジスティック・Poisson回帰、欠測、誤分類、評価者間一致、標準化率などを扱う。出版社の目次には生存分析の章はない。",
+        "en": "The third edition of a textbook on the design and analysis of rates, proportions, and categorical data. It covers binomial proportions, fourfold tables, matched data, logistic and Poisson regression, missing data, misclassification, interrater agreement, and standardized rates. The publisher's table of contents does not include a survival-analysis chapter."
+      }
+    },
+    "fleming1982": {
+      "note": {
+        "ja": "単群第II相臨床試験において、最終段階の単群検定のサイズと検出力を概ね保ちながら、途中の極端な結果に基づいて早期中止できる多段階検定手順を提示した論文。",
+        "en": "This paper presents a multiple-testing procedure for single-arm phase II clinical trials that permits early termination for extreme interim results while essentially preserving the size and power of the standard single-stage test at the final analysis."
+      }
+    },
+    "fletcher_reeves1964": {
+      "note": {
+        "ja": "非制約最小化問題に対するFletcher–Reeves共役勾配法を提示した原著論文。勾配情報を用いて共役方向を構成し、少ない記憶領域で多変数関数の局所最小値を求める方法を示す。",
+        "en": "The original paper presenting the Fletcher–Reeves conjugate-gradient method for unconstrained minimization. It constructs conjugate search directions from gradient information and finds local minima of multivariable functions with modest storage requirements."
+      }
+    },
+    "fletcher1970": {
+      "note": {
+        "ja": "変数計量法における更新公式の凸クラスを提示し、近似逆Hessian行列の固有値を単調に改善する性質を論じた論文。BFGSを含む準Newton更新の理論的背景となる。",
+        "en": "This paper presents a convex class of update formulas for variable-metric methods and studies monotonic improvement of the eigenvalues of the approximate inverse-Hessian matrix. It provides theoretical background for quasi-Newton updates, including BFGS."
+      }
+    },
+    "fligner_killeen1976": {
+      "note": {
+        "ja": "2標本の尺度差を順位に基づいて検定するFligner–Killeen法を提示した論文。分布形や正規性に強い仮定を置かず、中央値からの絶対偏差を変換した順位を用いて尺度の違いを評価する。",
+        "en": "This paper presents the Fligner–Killeen procedure for testing scale differences between two samples using ranks. It avoids strong assumptions about distribution shape or normality and assesses scale differences using ranks of transformed absolute deviations from the median."
+      }
+    },
+    "forgy1965": {
+      "note": {
+        "ja": "多変量データのクラスタリングにおいて、初期中心への割当てとクラスタ重心の再計算を反復するForgy型手順を記述した短報。k-meansの初期化・更新方式の一つとして参照し、k-means全体の唯一の原著とは位置づけない。",
+        "en": "A short report describing the Forgy procedure for clustering multivariate data, which alternates assignment to initial centers and recomputation of cluster centroids. It is cited as one initialization/update variant of k-means, not as the sole original source for k-means as a whole."
+      }
+    },
+    "forsythe_malcolm_moler1977_book": {
+      "note": {
+        "ja": "数値計算の実用的アルゴリズムをまとめた教科書。補間、数値積分、線形方程式、固有値問題、スプラインなどを扱い、FMM三次スプライン係数の計算と境界条件に関する方法論的背景となる。",
+        "en": "A textbook of practical numerical algorithms. It covers interpolation, numerical integration, linear systems, eigenvalue problems, and splines, and provides methodological background for computing FMM cubic-spline coefficients and boundary conditions."
+      }
+    },
+    "fox2019_book": {
+      "note": {
+        "ja": "Rを用いた応用回帰分析の第3版ガイド。car・effectsパッケージを含む回帰モデルの推定、診断、可視化、モデル比較を実例で説明する。出版社ページは発売を2018年9月、著者サイトや一部図書館書誌は2019年としているため、発売年と著作権・引用年の区別を確認する。",
+        "en": "The third-edition guide to applied regression analysis using R. It explains estimation, diagnostics, visualization, and model comparison with examples, including the car and effects packages. The publisher lists a September 2018 release, while the authors' site and some library catalogues use 2019; distinguish release date from copyright or citation year."
+      }
+    },
+    "freedman_diaconis1981": {
+      "note": {
+        "ja": "ヒストグラムを密度推定量としてL2誤差で評価し、ビン幅の選択と漸近的性質を論じた論文。Freedman–Diaconisのビン幅規則は、四分位範囲と標本サイズに基づく選択法として知られる。",
+        "en": "This paper evaluates histograms as density estimators using L2 error and studies bin-width selection and asymptotic properties. The Freedman–Diaconis rule is a bin-width selection method based on the interquartile range and sample size."
+      }
+    },
+    "freedman1982": {
+      "note": {
+        "ja": "ログランク検定を用いる臨床試験の必要患者数を計算する表と使用方法を示した論文。イベント発生率や追跡期間に基づく生存試験の標本数設計を扱う。",
+        "en": "This paper provides tables and instructions for calculating the number of patients required in clinical trials using the logrank test. It addresses sample-size planning for survival trials based on event rates and follow-up duration."
+      }
+    },
+    "freeman_tukey1950": {
+      "note": {
+        "ja": "二項・Poissonデータに対する角度変換と平方根変換に関連する分散安定化変換を提示した論文。メタ解析のPFTやIRFTで用いるFreeman–Tukey変換の原著であり、実装上の尺度（和か平均か）は変換式と標準誤差を併せて確認する必要がある。",
+        "en": "This paper presents variance-stabilizing transformations related to angular and square-root transformations for binomial and Poisson data. It is the original source for the Freeman–Tukey transformation used in PFT and IRFT meta-analysis; implementation scale (sum versus average) should be checked together with the standard error formula."
+      }
+    },
+    "friedman_stuetzle1981": {
+      "note": {
+        "ja": "複数の一変量ridge functionの和として回帰関数を表現するProjection Pursuit Regression（PPR）を提示した原著論文。射影方向とridge関数を反復的に推定し、高次元の非線形回帰曲面を構成する。",
+        "en": "The original paper presenting Projection Pursuit Regression (PPR), which represents a regression function as a sum of univariate ridge functions. It iteratively estimates projection directions and ridge functions to construct nonlinear regression surfaces in high dimensions."
+      }
     }
   }
 }
