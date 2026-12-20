@@ -2800,6 +2800,66 @@
         "ja": "Rによる複雑標本解析の設計ベース推論を体系化した教科書。標本設計、重み、層化・クラスター化、線形化分散、replicate weights、回帰分析を扱う。第5章の回帰分析は、rStats.jsの`svyglm`における設計重み付きGLMとサンドイッチ型分散推定の理論・実装背景となる。",
         "en": "This textbook develops design-based inference for complex surveys using R. It covers sampling designs, weights, stratification and clustering, linearization-based variance estimation, replicate weights, and regression analysis. Chapter 5 provides theoretical and implementation background for the design-weighted GLMs and sandwich variance estimation in rStats.js's `svyglm`."
       }
+    },
+    "mackinnon_lockwood_williams2004": {
+      "note": {
+        "ja": "間接効果a×bの標本分布が正規分布に従わない問題を扱い、積の分布に基づく区間と再標本化法を比較した論文。係数a・bの推定分布からMonte Carlo標本を生成して積を計算する方法を評価し、正規近似区間の限界を示す。rStats.jsの`mediationMonteCarlo`におけるa×bの生成・区間推定の方法論的出典であり、区間端点に使うtype-7分位点規則は別の実装上の選択である。",
+        "en": "This paper addresses the non-normal sampling distribution of the indirect effect a×b and compares intervals based on the distribution of the product with resampling methods. It evaluates Monte Carlo generation of coefficient estimates a and b followed by calculation of their product, and demonstrates limitations of normal-approximation intervals. It is the methodological source for generating a×b and estimating its interval in rStats.js's `mediationMonteCarlo`; the type-7 quantile rule used for interval endpoints is a separate implementation choice."
+      }
+    },
+    "mackinnon_white1985": {
+      "note": {
+        "ja": "異分散頑健な共分散行列推定量HC0〜HC3の有限標本特性を比較し、残差やレバレッジを用いた補正を提案した論文。特にHC1の自由度補正、HC2のレバレッジ補正、HC3のより強いレバレッジ補正の理論的出典である。rStats.jsの`vcovHC`におけるHC1・HC2・HC3の補正係数の直接の方法論的出典である。",
+        "en": "This paper compares the finite-sample properties of heteroskedasticity-consistent covariance estimators HC0–HC3 and proposes corrections based on residuals and leverage. It is a source for the degrees-of-freedom correction in HC1, the leverage adjustment in HC2, and the stronger leverage adjustment in HC3. It is the direct methodological source for the HC1, HC2, and HC3 correction factors in rStats.js's `vcovHC`."
+      }
+    },
+    "macqueen1967": {
+      "note": {
+        "ja": "逐次的な最近傍割当と重心更新によってクラスタ中心を更新するMacQueen型k-means法を提示した原著論文。観測値を順に処理し、各割当後にクラスタ平均を更新するオンラインアルゴリズムである。rStats.jsの`kmeans(algorithm=\"MacQueen\")`および`classIntervals(style=\"kmeans\", algorithm=\"MacQueen\")`の直接のアルゴリズム出典である。",
+        "en": "This is the original paper for MacQueen-style k-means, which updates cluster centres through sequential nearest-centre assignment and centroid updates. It processes observations one by one and updates each cluster mean after an assignment, forming an online algorithm. It is the direct algorithmic source for rStats.js's `kmeans(algorithm=\"MacQueen\")` and `classIntervals(style=\"kmeans\", algorithm=\"MacQueen\")`."
+      }
+    },
+    "maechler2012_log1mexp": {
+      "note": {
+        "ja": "log(1−exp(−|a|))を桁落ちなく計算するため、`log(-expm1(-x))`と`log1p(-exp(-x))`を切り替える最適なしきい値を高精度演算で導いた技術ノート。`log1pexp`の安定な切替点も扱い、rStats.jsの`log1mexp`・`log1pexp`と二重倍精度補助計算の分岐の直接の出典である。",
+        "en": "This technical note derives, using high-precision arithmetic, the optimal threshold for switching between `log(-expm1(-x))` and `log1p(-exp(-x))` to evaluate log(1−exp(−|a|)) without catastrophic cancellation. It also treats stable switching points for `log1pexp` and is the direct source for the branches in rStats.js's `log1mexp`, `log1pexp`, and double-double precision helpers."
+      }
+    },
+    "magis2010_difR": {
+      "note": {
+        "ja": "Rの`difR`パッケージによる二値項目のDIF（項目機能差）検出を統一的に扱うソフトウェア論文。ロジスティック回帰、Mantel–Haenszel法、項目反応理論など複数のDIF検出法と実装ワークフローを紹介する。rStats.jsの実行時依存ではなく、二値DIF検出法の選択・比較に関する関連ソフトウェア資料として位置づける。",
+        "en": "This software paper describes a unified framework for detecting differential item functioning (DIF) in dichotomous items with R's `difR` package. It introduces several DIF-detection methods and workflows, including logistic regression, Mantel–Haenszel procedures, and item-response-theory methods. It is a related software reference for selecting and comparing binary-DIF methods, not a runtime dependency of rStats.js."
+      }
+    },
+    "mahalanobis1936": {
+      "note": {
+        "ja": "共分散行列の逆行列で尺度と相関を補正した一般化距離、Mahalanobis距離を導入した原著論文。平均ベクトルからの偏差を共分散構造で標準化し、多変量外れ値検出や判別分析に用いる。rStats.jsの`dist(method=\"mahalanobis\")`・`mahalanobis`の直接の方法論的出典である。",
+        "en": "This is the original paper introducing the generalized distance now known as Mahalanobis distance, which adjusts for scale and correlation using the inverse covariance matrix. It standardizes deviations from a mean vector by the covariance structure and is used in multivariate outlier detection and discriminant analysis. It is the direct methodological source for rStats.js's `dist(method=\"mahalanobis\")` and `mahalanobis`."
+      }
+    },
+    "makuch_simon1978": {
+      "note": {
+        "ja": "二値アウトカムの保守的治療を標準治療と比較し、許容した非劣性マージンを超えて劣らないことを示すための標本サイズ式を導いた論文。群ごとの成功率の分散、割付比、片側信頼限界に基づく設計を示す。rStats.jsの`epiSsninfb`における二値アウトカムの非劣性標本サイズ計算の理論的背景となる。",
+        "en": "This paper derives sample-size formulas for comparing a conservative treatment with standard treatment on a binary outcome, to demonstrate that the conservative treatment is not worse by more than a prespecified noninferiority margin. It develops designs based on group-specific success-rate variances, allocation ratios, and one-sided confidence limits. It provides theoretical background for binary-outcome noninferiority sample-size calculations in rStats.js's `epiSsninfb`."
+      }
+    },
+    "mantel_haenszel1959": {
+      "note": {
+        "ja": "後ろ向き研究の層別2×2表から共通オッズ比を推定するMantel–Haenszel法を導入した原著論文。層ごとの交絡を調整した共通効果推定量と検定を示し、rStats.jsの`mantelhaenTest`の2×2×K統計量、および`rmaMh`のMantel–Haenszel共通効果推定・分散・Tarone異質性検定の方法論的出典である。",
+        "en": "This is the original paper introducing the Mantel–Haenszel method for estimating a common odds ratio from stratified 2×2 tables in retrospective studies. It develops a common-effect estimator and test adjusted for stratum-specific confounding and is the methodological source for the 2×2×K statistic in rStats.js's `mantelhaenTest` and the Mantel–Haenszel common-effect estimate, variance, and Tarone heterogeneity test in `rmaMh`."
+      }
+    },
+    "mantel1963": {
+      "note": {
+        "ja": "行・列に順序スコアを割り当て、線形関連を1自由度のカイ二乗統計量で検定するMantelのlinear-by-linear association testを導いた論文。順序カテゴリ間の傾向を検出し、通常の独立性検定よりも事前に定めた線形構造に焦点を当てる。rStats.jsの`lblTest`の直接の方法論的出典である。",
+        "en": "This paper develops Mantel's linear-by-linear association test, assigning scores to rows and columns and testing linear association with a one-degree-of-freedom chi-square statistic. It detects trends across ordered categories and focuses on a prespecified linear structure rather than arbitrary independence departures. It is the direct methodological source for rStats.js's `lblTest`."
+      }
+    },
+    "mantel1966": {
+      "note": {
+        "ja": "打ち切りを含む2群の生存時間データを比較するlog-rank検定と関連する順位統計量を提示した原著論文。各イベント時点の観測数と期待数の差を集計し、群間の生存経験を比較する。rStats.jsの`survdiff`における`rho=0`のlog-rank統計量の直接の出典であり、Peto–PetoやHarrington–Flemingの重み付き検定はそれぞれ後続・関連文献と区別する。",
+        "en": "This is the original paper presenting the log-rank test and related rank statistics for comparing two groups' survival times with censoring. It aggregates observed-minus-expected event counts at each event time to compare survival experience between groups. It is the direct source for the `rho=0` log-rank statistic in rStats.js's `survdiff`; weighted Peto–Peto and Harrington–Fleming tests should be attributed to their respective later or related sources."
+      }
     }
   }
 }
