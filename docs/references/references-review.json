@@ -15817,12 +15817,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / interpretation thresholds",
+            "existingValue": "The current note lists the 0.20/0.10/0.05/0.025 values as conventional criteria without warning that they are heuristic.",
+            "proposedValue": "Label the stress values as rough empirical guides, not universal quality thresholds or strict acceptance criteria.",
+            "explanation": "Kruskal presents the values as interpretive guidelines for stress, not as mathematically justified cutoffs that apply to every dataset, distance measure, or dimensionality."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -15856,12 +15863,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -15902,12 +15909,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -15949,12 +15956,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -15997,12 +16004,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -16043,12 +16050,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / exactness caveat",
+            "existingValue": "The current note says that mid-p reduces the conservatism of exact tests but does not state that strict exact type-I-error control is no longer guaranteed.",
+            "proposedValue": "Explicitly state that mid-p is a compromise and is not an exact test with guaranteed type-I-error rate at or below the nominal level.",
+            "explanation": "Mid-p values reduce conservatism by allocating half the probability mass at the observed statistic, but this can make the test slightly liberal. The distinction is important when describing a method as 'exact'."
+          }
+        ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -16089,12 +16103,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API reference map associates the Lance–Williams recurrence with `cutree` as an algorithm source.",
+            "proposedValue": "Retain the association with `hclust` and `classIntervals(style=\"hclust\")`; remove the direct method-source association with `cutree`.",
+            "explanation": "The article defines distance-update recurrences used while constructing a hierarchical clustering tree. `cutree` partitions an already constructed tree and does not use the Lance–Williams update recurrence."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -16135,12 +16156,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / historical attribution",
+            "existingValue": "The current note describes the 1978 review as the origin of the generalized Cochran–Mantel–Haenszel statistic.",
+            "proposedValue": "Describe it as a review and comparison of alternative tests for average partial association, including generalized CMH statistics; cite Mantel (1963) and Cochran (1954) for the original CMH method.",
+            "explanation": "The article's title and scope explicitly identify it as a review and discussion of alternative tests. It is relevant to the three-way generalization but is not the original source of the standard CMH test."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -16182,12 +16210,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / interpretation categories",
+            "existingValue": "The current note lists the Landis–Koch categories without noting their arbitrary and non-universal nature.",
+            "proposedValue": "Explicitly describe the categories as rough, arbitrary interpretive labels rather than validated universal cutoffs.",
+            "explanation": "The article itself cautions that the proposed categories are arbitrary and should not be regarded as a universal standard. Their frequent use does not make them statistically validated thresholds."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -16221,12 +16256,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / API attribution",
+            "existingValue": "The current note associates Laney's p′ chart paper with both the attribute control chart and the standalone `qccOverdispersionTest`.",
+            "proposedValue": "Associate the paper with the p′ attribute control chart only; do not cite it as the source of a separate formal overdispersion test.",
+            "explanation": "The paper introduces a p′ chart for attribute control, not a standalone hypothesis test named `qccOverdispersionTest`. The abstract and full text describe the chart and its control limits."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
