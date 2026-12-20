@@ -1611,25 +1611,39 @@
     },
     "bates_chambers1992": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "title",
-          "authors",
-          "year",
-          "publication venue",
-          "volume",
-          "issue",
-          "pages",
-          "DOI/ISBN where applicable"
+          "chapter title",
+          "chapter author list and order",
+          "book title",
+          "editors",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "page range"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "chapter page range",
+            "existingValue": null,
+            "proposedValue": "421–454",
+            "explanation": "The chapter's page range is independently recorded as 421–454 in statistical references and the R documentation bibliography; the protected reference record omits the page range."
+          }
+        ],
         "evidence": [
           {
-            "source": "Routledge / publisher table of contents",
-            "url": "https://www.routledge.com/Statistical-Models-in-S/Cham-bers-Hastie/p/book/9780203738535",
-            "checkedOn": "2026-12-20",
-            "supports": "Book title, editors, publisher and chapter 10 title/authors; page range is not shown in the publisher content reviewed.",
-            "notes": "Fourth screening batch; official publisher, journal, or national statistical agency record."
+            "source": "Routledge / Taylor & Francis (official book publisher)",
+            "url": "https://www.routledge.com/Statistical-Models-in-S/Chambers-Hastie/p/book/9780203738535",
+            "checkedOn": "2026-12-21",
+            "supports": "Book title, editors, copyright year 1992, publisher, and chapter 10 title and author names.",
+            "notes": "The publisher's table of contents identifies chapter 10, Nonlinear Models, by Douglas M. Bates and John M. Chambers."
+          },
+          {
+            "source": "R Core / CRAN documentation bibliography",
+            "url": "https://stat.ethz.ch/CRAN/doc/manuals/R-intro.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Chapter citation and page range 421–454.",
+            "notes": "The R documentation bibliography cites Bates and Chambers (1992), Nonlinear models, in Statistical Models in S, pages 421–454."
           }
         ]
       },
