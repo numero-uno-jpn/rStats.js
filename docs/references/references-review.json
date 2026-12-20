@@ -7262,13 +7262,28 @@
     },
     "feller1968_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley",
+            "url": "https://www.wiley.com/en-gb/shop/general-introductory-statistics/an-introduction-to-probability-theory-and-its-applications-volume-1-3rd-edition-p-9780471257080",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 1, third edition, January 1968, publisher, ISBN and 528-page extent; contents include combinatorics, binomial/Poisson distributions, Markov chains and stochastic processes.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7284,13 +7299,28 @@
     },
     "ferrari_cribari_neto2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Applied Statistics",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/0266476042000214501",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 31, issue 7, pages 799–815, 2004 and DOI; abstract specifies beta regression indexed by mean and dispersion parameters.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7306,14 +7336,36 @@
     },
     "filliben1975": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Technometrics",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1975.10489279",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 17, issue 1, pages 111–117, 1975 and DOI; abstract defines the probability-plot correlation coefficient as a normality test statistic.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "scope of citation",
+            "existingValue": "Uses Filliben (1975) as the source for ppoints, qqnorm, qqline and general probability-plot construction",
+            "proposedValue": "Limit the citation to the probability-plot correlation coefficient normality test; cite plotting-position sources separately",
+            "explanation": "The article proposes a correlation-coefficient test statistic for complete samples. It is not a source for the general R plotting functions or their plotting-position conventions."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -7328,13 +7380,35 @@
     },
     "fine_gray1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs fine_gray1999 and fine1999 identify the same JASA article",
+            "proposedValue": "Retain both pending explicit deduplication decision",
+            "explanation": "The title, authors, year, journal, volume, issue, pages and DOI are identical. Do not merge or delete either record."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10474144",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 94, issue 446, pages 496–509, 1999 and DOI; publication identity confirmed.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified_with_issues",
         "issues": []
       },
       "translations": {
@@ -7350,13 +7424,35 @@
     },
     "fine1999": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate reference ID",
+            "existingValue": "Separate IDs fine_gray1999 and fine1999 identify the same JASA article",
+            "proposedValue": "Retain both pending explicit deduplication decision",
+            "explanation": "The title, authors, year, journal, volume, issue, pages and DOI are identical. Do not merge or delete either record."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10474144",
+            "checkedOn": "2026-12-20",
+            "supports": "Same authors, title, volume, issue, pages, year and DOI as fine_gray1999.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified_with_issues",
         "issues": []
       },
       "translations": {
@@ -7372,13 +7468,28 @@
     },
     "firth_menezes2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article-abstract/91/1/65/218766",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 91, issue 1, pages 65–80, March 2004 and DOI; abstract covers quasi-variances and relative-error bounds.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7394,13 +7505,28 @@
     },
     "firth2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Sociological Methodology",
+            "url": "https://journals.sagepub.com/doi/10.1111/j.0081-1750.2003.t01-1-00125.x",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 33, issue 1, pages 1–18, first published August 2003 and DOI; abstract describes quasi-standard errors to overcome reference-category dependence.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7416,13 +7542,28 @@
     },
     "fisher1921": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of Adelaide digital archive",
+            "url": "https://digital.library.adelaide.edu.au/items/002ad8fb-c23c-407b-8a89-f036d8da6030",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, Metron volume 1, 1921, pages 3–32 and archival full-text record.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7438,13 +7579,28 @@
     },
     "fisher1922": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / JRSS Series A",
+            "url": "https://academic.oup.com/jrsssa/article/85/1/87/7014601",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 85, issue 1, pages 87–94, January 1922 and DOI.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7460,13 +7616,28 @@
     },
     "fisher1924_fdistribution": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "University of Adelaide digital archive",
+            "url": "https://digital.library.adelaide.edu.au/items/40fa0ae6-b451-4f9a-b63d-531001bc8d0d",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, proceedings, volume 2, 1924, pages 805–813 and archival full text.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7522,13 +7693,28 @@
     },
     "fisher1936": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Annals of Eugenics",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-1809.1936.tb02137.x",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 7, issue 2, pages 179–188, September 1936 and DOI.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7544,13 +7730,28 @@
     },
     "fisher1958": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1958.10501479",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 53, issue 284, pages 789–798, 1958 and DOI; abstract describes grouping numbers to minimize within-group variance.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7566,13 +7767,28 @@
     },
     "fleiss_tytun_ury1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26625475/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 36, issue 2, pages 343–346, June 1980; abstract confirms generalization of the Casagrande–Pike–Smith equal-size formula to unequal sample sizes.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7588,13 +7804,28 @@
     },
     "fleiss1969": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages or edition",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "APA PsycNet / Psychological Bulletin",
+            "url": "https://psycnet.apa.org/record/1969-16621-001",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 72, issue 5, pages 323–327, November 1969 and DOI; full text gives corrected large-sample variance formulas for kappa and weighted kappa.",
+            "notes": "Fourteenth screening batch; official publisher, journal, or institutional archive."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
