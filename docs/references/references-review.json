@@ -10321,7 +10321,8 @@
           "DOI",
           "PMID"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Cambridge University Press (official journal platform)",
             "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/basis-for-analyzing-testretest-reliability/CABF202660B244C302C4684A788E1C1C",
@@ -10366,7 +10367,8 @@
           "page range",
           "DOI"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Oxford Academic (official journal publisher)",
             "url": "https://academic.oup.com/jrsssc/article/21/2/218/6882644",
@@ -10404,7 +10406,8 @@
           "page range",
           "DOI"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "JSTOR (official archive; issue table of contents)",
             "url": "https://www.jstor.org/stable/i323025",
@@ -10505,7 +10508,8 @@
           "page range",
           "DOI"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Cambridge University Press (official journal publisher)",
             "url": "https://www.cambridge.org/core/journals/political-analysis/article/abs/entropy-balancing-for-causal-effects-a-multivariate-reweighting-method-to-produce-balanced-samples-in-observational-studies/220E4FC838066552B53128E647E4FAA7",
@@ -10551,7 +10555,8 @@
           "ISBN",
           "book DOI"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Springer Nature (official book publisher)",
             "url": "https://link.springer.com/book/10.1007/978-3-540-78862-1",
@@ -10596,7 +10601,8 @@
           "page range",
           "DOI"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Journal of Statistical Software (official journal publisher)",
             "url": "https://www.jstatsoft.org/article/view/v059i09",
@@ -10641,7 +10647,8 @@
           "page range",
           "DOI"
         ],
-        "issues": [
+        "issues": [],
+        "evidence": [
           {
             "source": "Oxford Academic (official journal publisher)",
             "url": "https://academic.oup.com/jrsssb/article/50/3/381/7027843",
