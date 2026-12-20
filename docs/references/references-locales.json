@@ -2440,6 +2440,66 @@
         "ja": "外れ値や非球状クラスタに頑健なクラスタ分析法を体系化した教科書。PAM（medoidによる分割）、CLARA、階層的凝集法、silhouette幅によるクラスタ妥当性評価などを扱う。rStats.jsの`pam`・`silhouette`および関連クラスタ関数の理論的・アルゴリズム上の出典である。",
         "en": "This textbook develops clustering methods that are robust to outliers and non-spherical clusters. It covers PAM (partitioning around medoids), CLARA, hierarchical agglomerative methods, and cluster validation using silhouette widths. It is a theoretical and algorithmic source for rStats.js's `pam`, `silhouette`, and related clustering functions."
       }
+    },
+    "kelley1935": {
+      "note": {
+        "ja": "相関比η²の小標本バイアスを補正する不偏推定量を導いた原著論文。単純な固定効果一元配置ANOVAにおけるepsilon-squaredの式の原典であり、rStats.jsの`epsilonSquared(partial=false)`または単一効果の場合に対応する。partialおよび反復測定デザインへの拡張は、この原著に帰属させない。",
+        "en": "This is the original paper deriving an unbiased estimator that corrects the small-sample bias of the correlation ratio η². It is the source of the epsilon-squared formula for a simple fixed-effects one-way ANOVA and applies to rStats.js's `epsilonSquared(partial=false)` or a single effect. Partial and repeated-measures extensions should not be attributed to this original paper."
+      }
+    },
+    "kendall_babington_smith1939": {
+      "note": {
+        "ja": "複数の評価者が同じ対象を順位付けしたときの一致度を測るKendallの一致係数Wを導入した原著論文。順位和の分散を最大可能分散で規格化し、評価者間の一致度を0〜1で表す。論文中では同順位に対する補正も扱っており、rStats.jsの`kendallW`の直接の方法論的出典である。",
+        "en": "This is the original paper introducing Kendall's coefficient of concordance W for measuring agreement among multiple raters ranking the same objects. It normalizes the variance of rank sums by its maximum possible value and expresses agreement on a 0–1 scale. The paper also addresses correction for tied ranks and is the direct methodological source for rStats.js's `kendallW`."
+      }
+    },
+    "kendall1938": {
+      "note": {
+        "ja": "Kendallの順位相関係数τを導入した原著論文。順位の全ペアについて一致ペア数と不一致ペア数の差を用いるτ-a（同順位のない場合の定義）を示した。rStats.jsの`cor(method=\"kendall\")`が計算する同順位補正版τ-bの理論的基礎ではあるが、τ-bの同順位補正そのものを1938年の原著に帰属させない。",
+        "en": "This is the original paper introducing Kendall's rank-correlation coefficient τ. It defines τ-a for rankings without ties using the difference between concordant and discordant pairs over all pairs of observations. It provides the theoretical foundation for the tie-adjusted τ-b computed by rStats.js's `cor(method=\"kendall\")`, but the tie correction in τ-b should not be attributed to the 1938 original paper."
+      }
+    },
+    "kendall1939": {
+      "note": {
+        "ja": "このIDは`kendall_babington_smith1939`と同一論文を指す重複レコードである。DOI、題名、雑誌、巻号、頁は一致し、著者第2名の表記だけが「Smith B」と省略されている。独立した別文献・別手法として数えず、正しい著者表記を持つ`kendall_babington_smith1939`を正規レコードとして参照する。",
+        "en": "This ID is a duplicate record for the same paper as `kendall_babington_smith1939`. The DOI, title, journal, volume, issue, and pages are identical; only the second author's name is abbreviated incorrectly as “Smith B.” It should not be counted as a separate work or method. Use `kendall_babington_smith1939` as the canonical record with the correct author form."
+      }
+    },
+    "kendall1970_book": {
+      "note": {
+        "ja": "順位相関と同順位の扱いを体系化した第4版の教科書。KendallのS統計量の分散を、x・y双方の同順位を考慮して補正する方法を説明し、rStats.jsの`metabias(method=\"Begg\")`の順位統計量・tie correctionの背景資料となる。Begg–Mazumdar（1994）は出版バイアス検定への適用、Kendall（1970）は順位統計量と同順位補正の基礎として区別する。",
+        "en": "The fourth edition systematically treats rank correlation and tied ranks. It explains variance corrections for Kendall's S statistic that account for ties in both x and y, providing background for the rank statistic and tie correction used by rStats.js's `metabias(method=\"Begg\")`. Begg and Mazumdar (1994) is the source for the application to publication-bias testing; Kendall (1970) provides the underlying rank-statistic and tie-correction theory."
+      }
+    },
+    "kenny2006_book": {
+      "note": {
+        "ja": "二者間データ（カップル、親子、同僚など）の統計解析を体系化した教科書。ダイアド内の非独立性、区別可能・交換可能なペア、行為者効果・パートナー効果・関係効果、Actor–Partner Interdependence Model（APIM）、構造方程式・マルチレベルによる推定を扱う。二者間データの分析設計と結果解釈の総合的な方法論資料である。",
+        "en": "This textbook develops statistical methods for dyadic data, including couples, parent–child pairs, and coworkers. It covers nonindependence within dyads, distinguishable and exchangeable pairs, actor, partner, and relationship effects, the Actor–Partner Interdependence Model (APIM), and estimation using structural-equation and multilevel models. It is a comprehensive methodological reference for the design and interpretation of dyadic-data analyses."
+      }
+    },
+    "kenny2010": {
+      "note": {
+        "ja": "Actor–Partner Interdependence Model（APIM）で、行為者効果とパートナー効果の比kを用いて理論的な効果パターンを検出・測定・検定する方法を提案した論文。kが1に近いカップル型、−1に近い対比型、0に近い行為者のみ型などを区別し、区別可能・交換可能なダイアド双方の推定・検定を示す。",
+        "en": "This paper proposes methods for detecting, measuring, and testing theoretically meaningful patterns in the Actor–Partner Interdependence Model (APIM) using the ratio k of partner to actor effects. It distinguishes the couple pattern (k near 1), contrast pattern (k near −1), and actor-only pattern (k near 0), and develops estimation and testing strategies for both distinguishable and exchangeable dyads."
+      }
+    },
+    "kenward_roger1997": {
+      "note": {
+        "ja": "REMLで推定した線形混合モデルの固定効果について、小標本でのWald検定を改善するKenward–Roger補正の原著論文。固定効果共分散行列の小標本バイアスを補正し、スケーリングしたWald統計量にF分布近似を与える。rStats.jsの`kenwardRoger`および、`lmer`モデルでKenward–Roger自由度・共分散補正を選択した場合の`emmeans`・`contrast`等の推論の直接の出典である。",
+        "en": "This is the original paper for the Kenward–Roger correction, which improves small-sample Wald inference for fixed effects in linear mixed models fitted by REML. It adjusts the small-sample bias of the fixed-effect covariance matrix and uses an F approximation for a scaled Wald statistic. It is the direct source for rStats.js's `kenwardRoger` and for inference from `emmeans`, `contrast`, and related functions when Kenward–Roger covariance and degrees-of-freedom adjustments are selected for an `lmer` fit."
+      }
+    },
+    "kish1965_book": {
+      "note": {
+        "ja": "標本調査における不等確率抽出、層化・クラスター抽出、重み付けと設計効果を体系化した教科書。Kishの有効標本サイズ n_eff=(Σw)²/Σw² の出典であり、rStats.jsの`weightSummary`が重みのばらつきから有効標本サイズを計算する根拠となる。この指標は重みの不均一性を要約するもので、クラスター化や重みとアウトカムの相関を含む完全な分散推定量ではない。",
+        "en": "This textbook develops unequal-probability sampling, stratified and cluster sampling, weighting, and design effects. It is the source for Kish's effective sample size, n_eff = (Σw)²/Σw², which underlies the weight-dispersion calculation in rStats.js's `weightSummary`. This measure summarizes weight variability; it is not a complete variance estimator accounting for clustering or correlation between weights and outcomes."
+      }
+    },
+    "klein_moeschberger2003_book": {
+      "note": {
+        "ja": "打ち切り・切断を伴う生存時間データの解析を体系化した第2版の教科書。Kaplan–Meier推定、Coxモデル、競合リスク、パラメトリック生存モデルに加え、生存関数の積分に基づく制限平均生存時間（RMST）の推定・推論を扱う。rStats.jsの`rmst2`におけるRMSTと生存曲線積分の方法論的出典である。",
+        "en": "The second edition is a comprehensive textbook on survival analysis with censored and truncated data. It covers Kaplan–Meier estimation, Cox models, competing risks, parametric survival models, and estimation and inference for restricted mean survival time (RMST) based on integration of the survival function. It is the methodological source for RMST and survival-curve integration in rStats.js's `rmst2`."
+      }
     }
   }
 }
