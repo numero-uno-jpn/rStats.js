@@ -9365,10 +9365,35 @@
     },
     "goldfarb1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "JSTOR DOI",
+          "AMS DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1360011146279512832",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume 24, issue 109, pages 23–26, official AMS DOI, and abstract.",
+            "notes": "The Crossref-derived record identifies the AMS DOI 10.1090/S0025-5718-1970-0258249-6."
+          },
+          {
+            "source": "JSTOR (archive record)",
+            "url": "https://www.jstor.org/stable/2004873",
+            "checkedOn": "2026-12-21",
+            "supports": "The protected JSTOR DOI 10.2307/2004873 resolves to the same Goldfarb article.",
+            "notes": "The protected DOI is a valid JSTOR identifier for this article; the AMS DOI is an additional publisher DOI, not a replacement."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
