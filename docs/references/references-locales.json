@@ -2500,6 +2500,66 @@
         "ja": "打ち切り・切断を伴う生存時間データの解析を体系化した第2版の教科書。Kaplan–Meier推定、Coxモデル、競合リスク、パラメトリック生存モデルに加え、生存関数の積分に基づく制限平均生存時間（RMST）の推定・推論を扱う。rStats.jsの`rmst2`におけるRMSTと生存曲線積分の方法論的出典である。",
         "en": "The second edition is a comprehensive textbook on survival analysis with censored and truncated data. It covers Kaplan–Meier estimation, Cox models, competing risks, parametric survival models, and estimation and inference for restricted mean survival time (RMST) based on integration of the survival function. It is the methodological source for RMST and survival-curve integration in rStats.js's `rmst2`."
       }
+    },
+    "klein2007": {
+      "note": {
+        "ja": "生存曲線全体ではなく、事前に定めた固定時点で群間差を検定する方法を比較した論文。生存関数の変換に基づく検定と、一般化線形モデルを用いる擬似観測値の検定を評価し、第一種過誤率と検出力をシミュレーションで比較する。currentSurvivalパッケージのCLFS・CCIの固定時点群間比較は、このpointwise推論の応用例である。",
+        "en": "This paper compares methods for testing group differences at a prespecified fixed time point rather than over the entire survival curve. It evaluates tests based on transformations of the survival function and tests using pseudo-observations in generalized linear models, comparing type I error and power by simulation. Fixed-time group comparisons of CLFS and CCI in the currentSurvival package are an application of this pointwise-inference framework."
+      }
+    },
+    "knapp_hartung2003": {
+      "note": {
+        "ja": "1つの共変量を持つランダム効果メタ回帰で、回帰係数の検定に用いる分散推定量と検定統計量を改良した論文。従来の検定が名目有意水準を保ちにくい問題に対し、改善した分散推定量に基づく検定を提案し、複数共変量への拡張可能性も論じる。rStats.jsの`metareg`および`rma`のHartung–Knapp型係数推論の方法論的出典である。",
+        "en": "This paper improves variance estimators and test statistics for regression coefficients in random-effects meta-regression with a single covariate. It addresses the difficulty of maintaining the nominal significance level with conventional tests and proposes tests based on an improved variance estimator, discussing extensions to multiple covariates. It is a methodological source for Hartung–Knapp-type coefficient inference in rStats.js's `metareg` and `rma`."
+      }
+    },
+    "koenker_bassett1978": {
+      "note": {
+        "ja": "条件付き分位点を線形関数として推定する分位点回帰を導入した原著論文。絶対偏差を非対称に重み付けしたcheck lossの最小化を線形計画問題として定式化し、最小二乗法では捉えにくい分布の裾や条件付き分布の形状を推定する。rStats.jsの`rq`・`rqPredict`の推定量と最適化定式化の直接の出典である。",
+        "en": "This is the original paper introducing quantile regression for estimating conditional quantiles as linear functions of predictors. It formulates minimization of asymmetrically weighted absolute deviations (the check loss) as a linear-programming problem, allowing estimation of distributional tails and conditional-distribution features not captured by least squares. It is the direct source for the estimator and optimization formulation in rStats.js's `rq` and `rqPredict`."
+      }
+    },
+    "koenker_machado1999": {
+      "note": {
+        "ja": "分位点回帰におけるR²に相当する適合度過程と、条件付き分位点関数の広い範囲にわたる複合仮説を検定する推論過程を導いた論文。複数の分位点で共通する係数制約や説明変数の効果を評価する理論的背景となる。rStats.jsの`rqAnova`は共分散推定に基づくWald検定を実装しており、本論文の推論過程と同一の検定統計量ではない。",
+        "en": "This paper develops a goodness-of-fit process analogous to R² for quantile regression and related inference processes for testing composite hypotheses over a range of conditional quantile functions. It provides theoretical background for assessing coefficient restrictions and predictor effects across multiple quantiles. rStats.js's `rqAnova` implements covariance-based Wald tests; its test statistic is not identical to the inference processes developed in this paper."
+      }
+    },
+    "koenker2005_book": {
+      "note": {
+        "ja": "分位点回帰の推定、線形計画・内点法、漸近理論、標準誤差、順位スコア検定、予測、複数分位点にわたる推論を体系化した専門書。rStats.jsの`rq`・`rqSummary`・`rqPredict`・`rqPredictInterval`の理論的背景を総合的に与え、個々の原著論文を補完する。",
+        "en": "This monograph systematically develops quantile-regression estimation, linear programming and interior-point methods, asymptotic theory, standard errors, rank-score tests, prediction, and inference across multiple quantiles. It provides comprehensive theoretical background for rStats.js's `rq`, `rqSummary`, `rqPredict`, and `rqPredictInterval`, complementing the original research papers for individual methods."
+      }
+    },
+    "kosmidis_firth2010": {
+      "note": {
+        "ja": "正則なパラメトリックモデルで一次バイアスを低減するため、スコア関数に調整項を加える一般反復アルゴリズムを導いた論文。Fisher scoringを用いてbias-reduced推定を計算し、beta regressionを具体例として示す。rStats.jsの`betareg(type=\"BC\")`・`betareg(type=\"BR\")`の調整スコアと反復推定の方法論的出典であり、通常の最尤推定MLの原著とは区別する。",
+        "en": "This paper develops a general iterative algorithm for reducing first-order bias in regular parametric models by adding an adjustment to the score function. It computes bias-reduced estimates using Fisher scoring and illustrates the method with beta regression. It is the methodological source for the adjusted scores and iterative estimation in rStats.js's `betareg(type=\"BC\")` and `betareg(type=\"BR\")`, and should be distinguished from ordinary maximum-likelihood estimation."
+      }
+    },
+    "kosugi2026": {
+      "note": {
+        "ja": "Rの`exametrika`パッケージによるテストデータ工学・心理測定分析を解説したソフトウェア論文。潜在ランク分析など、テスト得点・項目反応データを分析するための機能とワークフローを紹介する。rStats.jsの実行時依存や計算エンジンではなく、Rにおける関連分野のソフトウェア資料として位置づける。",
+        "en": "This software paper describes test-data engineering and psychometric analysis with the R package `exametrika`. It introduces workflows and functions for analysing test scores and item-response data, including latent-rank analysis. It is a related software reference in the R ecosystem, not a runtime dependency or calculation engine used by rStats.js."
+      }
+    },
+    "kowarik2016": {
+      "note": {
+        "ja": "Rの`VIM`パッケージによる欠測データの可視化・構造探索と補完手法を解説したソフトウェア論文。hot-deck、k近傍法、回帰補完、反復ロバストモデルベース補完を紹介し、補完前後の欠測構造を可視化して検証するワークフローを示す。欠測処理の関連ソフトウェア資料であり、rStats.jsの個別補間アルゴリズムの原著ではない。",
+        "en": "This software paper describes visualization, exploration, and imputation of missing data with R's `VIM` package. It covers hot-deck, k-nearest-neighbour, regression, and iterative robust model-based imputation, and presents workflows for visualizing and checking missingness before and after imputation. It is a related software reference for missing-data handling, not the original source of any individual interpolation algorithm in rStats.js."
+      }
+    },
+    "kpss1992": {
+      "note": {
+        "ja": "定常性を帰無仮説、単位根を対立仮説とするKPSS検定を提案した原著論文。系列を決定論的トレンド、ランダムウォーク、定常誤差に分解し、ランダムウォーク成分の分散が0であるというLM検定を構成する。rStats.jsの`kpssStatistic`・`kpssPValue`・`kpssTest`および`ndiffs`の差分次数選択の直接の出典である。",
+        "en": "This is the original paper for the KPSS test, which takes stationarity as the null hypothesis and a unit root as the alternative. It decomposes the series into deterministic trend, random walk, and stationary error components and constructs an LM test of whether the random-walk variance is zero. It is the direct source for rStats.js's `kpssStatistic`, `kpssPValue`, `kpssTest`, and the differencing-order selection in `ndiffs`."
+      }
+    },
+    "kruskal1952": {
+      "note": {
+        "ja": "Kruskal–Wallis検定を導入した原著論文。独立したk群の観測値を全体で順位付けし、群ごとの順位和からH統計量を計算して、同一母集団からの標本という帰無仮説を検定する。小標本での近似や正確表も扱う。rStats.jsの`kruskalTest`の直接の方法論的出典である。",
+        "en": "This is the original paper introducing the Kruskal–Wallis test. It ranks observations from k independent groups jointly, computes the H statistic from the group rank sums, and tests the null hypothesis that the samples come from the same population. It also discusses approximations and exact tables for small samples. It is the direct methodological source for rStats.js's `kruskalTest`."
+      }
     }
   }
 }
