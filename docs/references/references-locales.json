@@ -3100,6 +3100,54 @@
         "ja": "関数の推定量に対する一次Taylor展開から、変換後の分散・共分散を近似するdelta methodを簡潔に解説した論文。ヤコビアンを用いて元の推定量の共分散行列を変換する基本式を示す。rStats.jsの`regrid`の尺度変換、対数比・対数率などの近似分散計算の理論的背景であり、二次近似や特定モデルの全推論を扱うものではない。",
         "en": "This paper gives a concise account of the delta method, approximating the variance and covariance of a transformed estimator through a first-order Taylor expansion. It presents the basic Jacobian transformation of the covariance matrix of the original estimator. It provides theoretical background for scale transformations in rStats.js's `regrid` and approximate variances of log ratios and log rates; it does not cover second-order approximations or all inference for specific models."
       }
+    },
+    "olejnik_algina2003": {
+      "note": {
+        "ja": "研究デザインに応じて一般化η²と一般化ω²を推定する式を示し、被験者間・被験者内・混合デザインで効果量の分母がどう変わるかを整理した論文。rStats.jsの`etaSquared`・`omegaSquared`における一般化効果量とデザイン依存の計算の直接の方法論的出典である。",
+        "en": "This paper develops estimators for generalized eta-squared and generalized omega-squared and explains how the denominator of an effect-size measure depends on between-subjects, within-subjects, and mixed research designs. It is the direct methodological source for generalized effect sizes and design-dependent calculations in rStats.js's `etaSquared` and `omegaSquared`."
+      }
+    },
+    "olsson1979": {
+      "note": {
+        "ja": "潜在する二変量正規変数を仮定し、観測された順序カテゴリの閾値と潜在相関を最尤法で推定するpolychoric相関係数の原著論文。閾値を先に推定してから相関を推定するtwo-step法と、同時最尤推定を扱う。rStats.jsの`polychor`の推定法と閾値・相関パラメータ化の直接の出典である。",
+        "en": "This is the original paper for the polychoric correlation coefficient, which assumes latent bivariate normal variables and estimates category thresholds and latent correlation from observed ordinal categories by maximum likelihood. It discusses both a two-step procedure that estimates thresholds first and joint maximum-likelihood estimation. It is the direct source for the estimation method and threshold/correlation parameterization in rStats.js's `polychor`."
+      }
+    },
+    "osborn_chui_smith_birchenhall1988": {
+      "note": {
+        "ja": "季節性を持つ時系列の積分次数を検討し、季節単位根の有無を判定するOCSB検定を提案した論文。季節差分の要否を検定する回帰式と臨界値を示し、rStats.jsの`ocsbTest`・`ocsbCritical`および`nsdiffs`・`autoArima`の季節差分次数選択の直接の出典である。",
+        "en": "This paper studies the order of integration in seasonal time series and proposes the OCSB test for seasonal unit roots. It gives the regression specification and critical values used to decide whether seasonal differencing is needed. It is the direct source for rStats.js's `ocsbTest`, `ocsbCritical`, and seasonal-differencing selection in `nsdiffs` and `autoArima`."
+      }
+    },
+    "page1954_cusum": {
+      "note": {
+        "ja": "連続検査の工程で小さな平均変化を逐次検出する累積和（CUSUM）管理方式を導入した原著論文。観測値と基準値との差を累積し、決定間隔（decision interval）を超えたときに工程変化を判定する。rStats.jsの`cusum`におけるtabular CUSUMとdecision intervalの直接の方法論的出典である。",
+        "en": "This is the original paper introducing cumulative-sum (CUSUM) inspection schemes for sequentially detecting small shifts in a process mean. It accumulates deviations of observations from a reference value and signals a process change when the cumulative sum crosses a decision interval. It is the direct methodological source for the tabular CUSUM and decision interval in rStats.js's `cusum`."
+      }
+    },
+    "page1963": {
+      "note": {
+        "ja": "複数処置に順序がある場合の対立仮説に対し、線形順位統計量を用いるPage検定を導いた原著論文。処置順序に沿った単調な傾向を検出するため、任意の群間差を検定するKruskal–Wallis検定とは目的が異なる。rStats.jsの`pageTest`の直接の方法論的出典である。",
+        "en": "This is the original paper for Page's test, which uses a linear-rank statistic for ordered alternatives across multiple treatments. It detects a monotone trend along a prespecified treatment order and therefore addresses a different question from the Kruskal–Wallis test of arbitrary group differences. It is the direct methodological source for rStats.js's `pageTest`."
+      }
+    },
+    "palta_amini1985": {
+      "note": {
+        "ja": "生存時間研究の標本サイズ・検出力設計において、共変量による層別化を考慮する式を導いた論文。指数生存モデルと共通比例ハザードの仮定下で、層割合・層ごとの割付比・ハザードを反映した層別log-rank検定の設計式を示す。rStats.jsの`powerStratify`・`ssizeStratify`の直接の方法論的出典である。",
+        "en": "This paper derives sample-size and power formulas for survival studies that account for stratification by covariates. Under exponential survival and common proportional-hazards assumptions, it gives design formulas for the stratified log-rank test incorporating stratum prevalence, stratum-specific allocation ratios, and hazards. It is the direct methodological source for rStats.js's `powerStratify` and `ssizeStratify`."
+      }
+    },
+    "pampallona_tsiatis1994": {
+      "note": {
+        "ja": "群逐次検定で、対立仮説を支持する早期中止だけでなく、帰無仮説を支持する早期中止（non-binding futility）も許す境界設計を導いた論文。片側・両側検定の有効性境界とfutility境界を扱い、rStats.jsの`gsdesignNormal`・`gsdesignBinomial`・`gsdesignSurvival`のnull-favoring futility boundaryの直接の出典である。",
+        "en": "This paper develops group-sequential boundaries that allow early stopping not only in favour of the alternative but also in favour of the null hypothesis (non-binding futility). It treats efficacy and futility boundaries for one- and two-sided tests and is the direct source for null-favouring futility boundaries in rStats.js's `gsdesignNormal`, `gsdesignBinomial`, and `gsdesignSurvival`."
+      }
+    },
+    "pan2001": {
+      "note": {
+        "ja": "一般化推定方程式（GEE）のモデル選択に用いる準尤度情報量規準QICを提案した原著論文。独立作業相関の下での準尤度と、独立モデルのモデルベース共分散・対象モデルのロバスト共分散の積のtrace penaltyを組み合わせる。平均モデル係数数を罰則とするQICuも示し、rStats.jsの`geeQIC`のQIC・QICuの直接の出典である。小標本補正版QICCは別文献に基づく。",
+        "en": "This is the original paper proposing the quasi-likelihood information criterion (QIC) for model selection with generalized estimating equations (GEE). It combines quasi-likelihood under an independence working correlation with a trace penalty involving the independence-model-based covariance and the robust covariance of the fitted model. It also gives QICu, which penalizes the number of mean-model parameters, and is the direct source for QIC and QICu in rStats.js's `geeQIC`. The small-sample corrected QICC comes from a separate reference."
+      }
     }
   }
 }
