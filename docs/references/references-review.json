@@ -10430,7 +10430,23 @@
             "field": "Japanese annotation / reliability coefficient",
             "existingValue": "The current note identifies Guttman λ6 as the theoretical basis for the `cronbachAlpha` API.",
             "proposedValue": "Explain that the paper presents λ1–λ6, and that Cronbach's alpha corresponds to λ3; λ6 is a distinct lower bound.",
-            "explanation": "Guttman's 1945 paper presents six lower bounds. Cronbach's alpha is equivalent to Guttman's λ3, whereas λ6 is a different reliability estimator. The API name `cronbachAlpha` must not be linked specifically to λ6."
+            "explanation": "Guttman's 1945 paper presents six lower bounds. Cronbach's alpha is equivalent to Guttman's λ3, whereas λ6 is a different reliability estimator. The API name `cronbachAlpha` must not be linked specifically to λ6.",
+            "evidence": [
+              {
+                "source": "Cambridge University Press (official journal platform)",
+                "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/basis-for-analyzing-testretest-reliability/CABF202660B244C302C4684A788E1C1C",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A Basis for Analyzing Test-Retest Reliability relevant to this issue: Guttman's 1945 paper presents six lower bounds. Cronbach's alpha is equivalent to Guttman's λ3, whereas λ6 is a different reliability estimator. The API name `cronbachAlpha` must not be linked specifically to λ6.",
+                "notes": "The abstract says six different lower bounds are established for reliability of the sum of n variables."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/agreement.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/agreement.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / reliability coefficient."
+              }
+            ]
           }
         ]
       },
@@ -10476,7 +10492,23 @@
             "field": "Japanese annotation / correction history",
             "existingValue": "The current note cites the 1972 paper as the sole source without noting its published correction.",
             "proposedValue": "Identify the 1976 correction to the 1972 article and require both records to be consulted when relying on its detailed fitting procedure.",
-            "explanation": "The official publisher record explicitly lists “Correction to as 51: Log-Linear Fit for Contingency Tables,” Applied Statistics 25(2), 193 (1976), DOI 10.2307/2346695, as a correction to the 1972 article."
+            "explanation": "The official publisher record explicitly lists “Correction to as 51: Log-Linear Fit for Contingency Tables,” Applied Statistics 25(2), 193 (1976), DOI 10.2307/2346695, as a correction to the 1972 article.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/jrsssc/article/21/2/218/6882644",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Log-Linear Fit for Contingency Tables relevant to this issue: The official publisher record explicitly lists “Correction to as 51: Log-Linear Fit for Contingency Tables,” Applied Statistics 25(2), 193 (1976), DOI 10.2307/2346695, as a correction to the 1972 article.",
+                "notes": "The publisher record identifies the 1972 article and separately lists a correction published in 1976; the correction is not a change to the original article's citation."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/loglin.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/loglin.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / correction history."
+              }
+            ]
           }
         ]
       },
@@ -10724,7 +10756,30 @@
             "field": "API reference relevance",
             "existingValue": "The protected API reference map associates this `pbkrtest` paper with general `emmeans`, `contrast`, `pairs`, `refGrid`, and related APIs.",
             "proposedValue": "Restrict the direct mapping to `kenwardRoger` and the linear-mixed-model test functions that use the pbkrtest procedures; use emmeans-specific sources for general `emmeans` APIs.",
-            "explanation": "The paper's abstract and scope concern two procedures in the `pbkrtest` package for tests of fixed-effects structure in linear mixed models. It does not document the general `emmeans` reference-grid and contrast API. The protected API crosswalk should be narrowed separately."
+            "explanation": "The paper's abstract and scope concern two procedures in the `pbkrtest` package for tests of fixed-effects structure in linear mixed models. It does not document the general `emmeans` reference-grid and contrast API. The protected API crosswalk should be narrowed separately.",
+            "evidence": [
+              {
+                "source": "Journal of Statistical Software (official journal publisher)",
+                "url": "https://www.jstatsoft.org/article/view/v059i09",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A Kenward-Roger Approximation and Parametric Bootstrap Methods for Tests in Linear Mixed Models: The R Package pbkrtest relevant to this issue: The paper's abstract and scope concern two procedures in the `pbkrtest` package for tests of fixed-effects structure in linear mixed models. It does not document the general `emmeans` reference-grid and contrast API. The protected API crosswalk should be narrowed separately.",
+                "notes": "The publisher's own citation exports give pages 1–32. The CRAN citation page gives 1–30, so the publisher's 1–32 range is retained as authoritative."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/emmeans.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/emmeans.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: API reference relevance."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/kenwardRoger.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/kenwardRoger.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: API reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -10823,7 +10878,30 @@
             "field": "Japanese annotation / ψ-function attribution",
             "existingValue": "The current note attributes the exact three-part redescending Hampel ψ-function directly to this 1974 influence-curve article.",
             "proposedValue": "Describe the 1974 article as the foundational influence-curve and local-robustness paper; cite Hampel et al. (1986) for the detailed three-part ψ-function formulation.",
-            "explanation": "The 1974 article's abstract focuses on influence curves, local robustness, and examples of robust estimators. The explicit three-part ψ-function is treated in the robust-statistics framework and should be supported by the 1986 book rather than over-attributed to the 1974 paper."
+            "explanation": "The 1974 article's abstract focuses on influence curves, local robustness, and examples of robust estimators. The explicit three-part ψ-function is treated in the robust-statistics framework and should be supported by the 1986 book rather than over-attributed to the 1974 paper.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10482962",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of The Influence Curve and Its Role in Robust Estimation relevant to this issue: The 1974 article's abstract focuses on influence curves, local robustness, and examples of robust estimators. The explicit three-part ψ-function is treated in the robust-statistics framework and should be supported by the 1986 book rather than over-attributed to the 1974 paper.",
+                "notes": "The abstract describes the influence curve as the derivative of an estimator viewed as a functional and its use in studying local robustness."
+              },
+              {
+                "source": "Wiley (official book publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118186435",
+                "checkedOn": "2026-12-21",
+                "supports": "The 1986 monograph gives the detailed robust-statistics treatment of Hampel's three-part redescending ψ-function.",
+                "notes": "The current publisher record is a later paperback/e-book reissue and explicitly preserves the 1986 copyright."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rlm.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/rlm.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / ψ-function attribution."
+              }
+            ]
           }
         ]
       },
@@ -11163,7 +11241,30 @@
             "field": "API reference relevance",
             "existingValue": "The protected API reference map associates the paper with both `kmeans` and `classIntervals`.",
             "proposedValue": "Associate this paper directly with the Hartigan–Wong algorithm in `kmeans`; do not treat it as the source of the `classIntervals` method.",
-            "explanation": "The article presents Algorithm AS 136 for k-means clustering. It does not propose the class-interval classification algorithms implemented by `classIntervals`. The protected API crosswalk should be narrowed separately."
+            "explanation": "The article presents Algorithm AS 136 for k-means clustering. It does not propose the class-interval classification algorithms implemented by `classIntervals`. The protected API crosswalk should be narrowed separately.",
+            "evidence": [
+              {
+                "source": "Wiley / Royal Statistical Society (official journal publisher)",
+                "url": "https://rss.onlinelibrary.wiley.com/doi/abs/10.2307/2346830",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A K-Means Clustering Algorithm relevant to this issue: The article presents Algorithm AS 136 for k-means clustering. It does not propose the class-interval classification algorithms implemented by `classIntervals`. The protected API crosswalk should be narrowed separately.",
+                "notes": "The publisher record identifies the article as a statistical algorithm and matches the protected DOI."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/kmeans.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/kmeans.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: API reference relevance."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/classIntervals.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/classIntervals.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: API reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -11217,7 +11318,30 @@
             "field": "Japanese annotation / scope",
             "existingValue": "The current note presents this binary-outcome paper as the general source for Hartung–Knapp inference across all effect measures.",
             "proposedValue": "Limit the direct attribution to controlled clinical trials with binary outcomes and identify it as one early source for the Hartung–Knapp approach; cite related work for continuous and general outcomes.",
-            "explanation": "The article title and abstract explicitly restrict the proposed test to controlled clinical trials with binary outcomes. The protected API map links it to generic `metagen` and `rma` functions, so the scope should be made explicit."
+            "explanation": "The article title and abstract explicitly restrict the proposed test to controlled clinical trials with binary outcomes. The protected API map links it to generic `metagen` and `rma` functions, so the scope should be made explicit.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1009",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A Refined Method for the Meta-Analysis of Controlled Clinical Trials with Binary Outcome relevant to this issue: The article title and abstract explicitly restrict the proposed test to controlled clinical trials with binary outcomes. The protected API map links it to generic `metagen` and `rma` functions, so the scope should be made explicit.",
+                "notes": "The abstract describes a refined variance estimator and a test of the overall effect for binary-outcome meta-analysis."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/meta/metagen.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/meta/metagen.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / scope."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/meta/genq.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/meta/genq.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / scope."
+              }
+            ]
           }
         ]
       },
@@ -11717,7 +11841,23 @@
             "field": "API reference relevance",
             "existingValue": "The protected API reference map associates this paper with `factanal` as a whole.",
             "proposedValue": "Scope the association to the Promax rotation option in `factanal` and to the standalone `promax` function.",
-            "explanation": "The paper introduces an oblique rotation procedure, not factor-analysis estimation generally. The `factanal` mapping is relevant only insofar as the function exposes this rotation option."
+            "explanation": "The paper introduces an oblique rotation procedure, not factor-analysis estimation generally. The `factanal` mapping is relevant only insofar as the function exposes this rotation option.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/abs/10.1111/j.2044-8317.1964.tb00244.x",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Promax: A Quick Method for Rotation to Oblique Simple Structure relevant to this issue: The paper introduces an oblique rotation procedure, not factor-analysis estimation generally. The `factanal` mapping is relevant only insofar as the function exposes this rotation option.",
+                "notes": "The abstract describes PROMAX as an analytical rotation method that transforms an orthogonal simple-structure solution into an oblique solution."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/descriptive/factanal.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/descriptive/factanal.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: API reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -12310,7 +12450,30 @@
             "field": "Annotation / publication scope",
             "existingValue": "The current note presents this record as the complete 1933 PCA paper.",
             "proposedValue": "Identify it as Part I and note the separately published Part II in volume 24, issue 7, pages 498–520, DOI 10.1037/h0070888.",
-            "explanation": "The original Part I abstract says “To be concluded in October issue.” The Part II has a separate DOI and bibliographic record. The current reference entry is accurate for Part I but does not represent the complete two-part exposition."
+            "explanation": "The original Part I abstract says “To be concluded in October issue.” The Part II has a separate DOI and bibliographic record. The current reference entry is accurate for Part I but does not represent the complete two-part exposition.",
+            "evidence": [
+              {
+                "source": "CiNii / Crossref bibliographic record",
+                "url": "https://cir.nii.ac.jp/crid/1363107369528780160",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Analysis of a Complex of Statistical Variables into Principal Components relevant to this issue: The original Part I abstract says “To be concluded in October issue.” The Part II has a separate DOI and bibliographic record. The current reference entry is accurate for Part I but does not represent the complete two-part exposition.",
+                "notes": "The record confirms the protected citation. The article's abstract notes that the paper is to be concluded in a subsequent issue; the protected record identifies the first installment only."
+              },
+              {
+                "source": "American Psychological Association / DOI resolver (Part II)",
+                "url": "https://doi.org/10.1037/h0070888",
+                "checkedOn": "2026-12-21",
+                "supports": "The separately published October 1933 continuation (Part II) of Hotelling's PCA paper; establishes that the indexed Part I record is not the complete two-part exposition.",
+                "notes": "Part I explicitly announces that the paper will be concluded in the following issue."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/princomp.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/princomp.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Annotation / publication scope."
+              }
+            ]
           }
         ]
       },
@@ -12402,7 +12565,30 @@
             "field": "Japanese annotation / historical attribution",
             "existingValue": "The current note says the 1947 chapter introduced Hotelling's T² statistic.",
             "proposedValue": "State that the chapter applies the already-established T² statistic to multivariate quality control; the original T² source is Hotelling (1931).",
-            "explanation": "Hotelling's 1931 paper is the original multivariate generalization of Student's ratio. The 1947 chapter is the classic quality-control application and should not be described as the origin of T²."
+            "explanation": "Hotelling's 1931 paper is the original multivariate generalization of Student's ratio. The 1947 chapter is the classic quality-control application and should not be described as the origin of T².",
+            "evidence": [
+              {
+                "source": "Original book table of contents / digitized volume",
+                "url": "https://www.dbraulibrary.org.in/RareBooks/Selected%20Techniques%20of%20Statistical%20Analysis.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Multivariate Quality Control, Illustrated by the Air Testing of Sample Bombsights relevant to this issue: Hotelling's 1931 paper is the original multivariate generalization of Student's ratio. The 1947 chapter is the classic quality-control application and should not be described as the origin of T².",
+                "notes": "The original volume's contents lists chapter 3 under the exact title and Harold Hotelling as author."
+              },
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid (Hotelling 1931)",
+                "url": "https://doi.org/10.1214/aoms/1177732979",
+                "checkedOn": "2026-12-21",
+                "supports": "The original 1931 multivariate generalization of Student's ratio and historical source of Hotelling's T², predating the 1947 quality-control application.",
+                "notes": "Used to correct the attribution: the 1947 chapter applies T² to quality control rather than introducing the statistic."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/descriptive/qccTools.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/descriptive/qccTools.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / historical attribution."
+              }
+            ]
           }
         ]
       },
@@ -13290,7 +13476,16 @@
             "field": "Japanese annotation / status and scope",
             "existingValue": "The current note describes the ICMJE Recommendations as an international uniform standard adopted by major journals and claims that the statistical chapter prescribes effect sizes, confidence intervals, significance levels, and multiple-comparison handling.",
             "proposedValue": "Describe them as ICMJE recommendations for manuscript preparation; state the specific statistical guidance actually present (sufficient method detail, uncertainty indicators such as confidence intervals, do not rely solely on p-values, and software/version reporting). Do not imply a universal legal standard or a specific multiple-comparison rule.",
-            "explanation": "The current ICMJE web recommendations' Statistics section contains the listed reporting guidance but does not prescribe a general multiple-comparison procedure or set a universal significance level. Journal-specific author instructions remain controlling."
+            "explanation": "The current ICMJE web recommendations' Statistics section contains the listed reporting guidance but does not prescribe a general multiple-comparison procedure or set a universal significance level. Journal-specific author instructions remain controlling.",
+            "evidence": [
+              {
+                "source": "International Committee of Medical Journal Editors (official recommendations)",
+                "url": "https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals relevant to this issue: The current ICMJE web recommendations' Statistics section contains the listed reporting guidance but does not prescribe a general multiple-comparison procedure or set a universal significance level. Journal-specific author instructions remain controlling.",
+                "notes": "The page contains no publication year for this specific section; the YAML null year is appropriate. Checked against the live official page on 2026-12-21."
+              }
+            ]
           }
         ]
       },
@@ -13477,7 +13672,16 @@
             "field": "Japanese annotation / interpretation",
             "existingValue": "The current note presents the title's claim as if the article empirically established that most published research findings are false in general.",
             "proposedValue": "Explain that the paper derives a conditional Bayesian model in which PPV can be below 50% under specified assumptions about prior odds, power, bias, and multiple testing; it is not a universal empirical estimate.",
-            "explanation": "The article's abstract and full text explicitly state that the probability depends on power, bias, the ratio of true to null relationships, and the number of studies. The conclusion is conditional on the model assumptions and parameter values."
+            "explanation": "The article's abstract and full text explicitly state that the probability depends on power, bias, the ratio of true to null relationships, and the number of studies. The conclusion is conditional on the model assumptions and parameter values.",
+            "evidence": [
+              {
+                "source": "PLOS Medicine (official journal publisher)",
+                "url": "https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Why Most Published Research Findings Are False relevant to this issue: The article's abstract and full text explicitly state that the probability depends on power, bias, the ratio of true to null relationships, and the number of studies. The conclusion is conditional on the model assumptions and parameter values.",
+                "notes": "The publisher page confirms the August 2005 publication and article number e124."
+              }
+            ]
           }
         ]
       },
@@ -13825,7 +14029,23 @@
             "field": "Japanese annotation / API scope",
             "existingValue": "The current note describes the paper's three joint residual tests and then maps the reference to `jarqueBeraTest` without clarifying which component is implemented.",
             "proposedValue": "Clarify that `jarqueBeraTest` implements the normality component based on skewness and kurtosis, not the full joint LM tests for normality, homoskedasticity, and serial independence.",
-            "explanation": "The paper's abstract explicitly derives joint LM tests for three residual properties. The rStats.js function implements the Jarque–Bera normality statistic only."
+            "explanation": "The paper's abstract explicitly derives joint LM tests for three residual properties. The rStats.js function implements the Jarque–Bera normality statistic only.",
+            "evidence": [
+              {
+                "source": "Elsevier (official journal publisher)",
+                "url": "https://www.sciencedirect.com/science/article/pii/0165176580900245",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Efficient Tests for Normality, Homoscedasticity and Serial Independence of Regression Residuals relevant to this issue: The paper's abstract explicitly derives joint LM tests for three residual properties. The rStats.js function implements the Jarque–Bera normality statistic only.",
+                "notes": "The abstract confirms joint Lagrange-multiplier tests for residual normality, homoscedasticity, and serial independence."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/timeseries/tseries.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/timeseries/tseries.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / API scope."
+              }
+            ]
           }
         ]
       },
@@ -14405,7 +14625,16 @@
             "field": "Japanese annotation / scope",
             "existingValue": "The current note describes the manual as a general standard adopted by major Japanese psychology journals.",
             "proposedValue": "Identify it as the Japanese Psychological Association's guide, primarily applicable to its own journals, and distinguish it from a universal standard or statistical-methods source.",
-            "explanation": "The Association's official page identifies the guide as the submission and writing manual for its journals. Individual journals outside the Association may have their own instructions."
+            "explanation": "The Association's official page identifies the guide as the submission and writing manual for its journals. Individual journals outside the Association may have their own instructions.",
+            "evidence": [
+              {
+                "source": "Japanese Psychological Association (official manual page)",
+                "url": "https://psych.or.jp/manual/",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of 執筆・投稿の手びき relevant to this issue: The Association's official page identifies the guide as the submission and writing manual for its journals. Individual journals outside the Association may have their own instructions.",
+                "notes": "The page identifies the 2022 edition and its Japanese/English versions; the webpage itself has no publication year, so the YAML null year is appropriate."
+              }
+            ]
           }
         ]
       },
@@ -14967,7 +15196,23 @@
             "field": "Japanese annotation / tau variant",
             "existingValue": "The current note identifies the 1938 paper as the source for Kendall's tau without distinguishing tau-a from the tie-adjusted tau-b implemented by rStats.js.",
             "proposedValue": "Identify the 1938 definition as tau-a for untied ranks; cite a later source such as Kendall (1970) for the tie correction used in tau-b.",
-            "explanation": "The original article defines the concordant-minus-discordant pair measure for rankings without ties. The protected API map associates it with `cor(method=\"kendall\")`, which computes tau-b; the later tie correction must be separately sourced."
+            "explanation": "The original article defines the concordant-minus-discordant pair measure for rankings without ties. The protected API map associates it with `cor(method=\"kendall\")`, which computes tau-b; the later tie correction must be separately sourced.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/biomet/article-abstract/30/1-2/81/220089",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A new measure of rank correlation relevant to this issue: The original article defines the concordant-minus-discordant pair measure for rankings without ties. The protected API map associates it with `cor(method=\"kendall\")`, which computes tau-b; the later tie correction must be separately sourced.",
+                "notes": "The publisher record matches the protected DOI and article citation."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/cor.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/cor.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / tau variant."
+              }
+            ]
           }
         ]
       },
@@ -15033,7 +15278,16 @@
             "field": "Duplicate identity and author attribution",
             "existingValue": "A separate annotation for Kendall and Smith (1939), with the second author listed as Smith B.",
             "proposedValue": "Treat as a duplicate of `kendall_babington_smith1939` and use the canonical author form Kendall MG and Babington Smith B.",
-            "explanation": "Both records have DOI 10.1214/aoms/1177732186, identical title and journal coordinates. The official Project Euclid record gives the second author's name as B. Babington Smith."
+            "explanation": "Both records have DOI 10.1214/aoms/1177732186, identical title and journal coordinates. The official Project Euclid record gives the second author's name as B. Babington Smith.",
+            "evidence": [
+              {
+                "source": "Institute of Mathematical Statistics / Project Euclid (official journal archive)",
+                "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-10/issue-3/The-Problem-of-m-Rankings/10.1214/aoms/1177732186.full",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of The Problem of m Rankings relevant to this issue: Both records have DOI 10.1214/aoms/1177732186, identical title and journal coordinates. The official Project Euclid record gives the second author's name as B. Babington Smith.",
+                "notes": "The protected DOI and all publication fields match the kendall_babington_smith1939 record; only the second author's name is abbreviated incorrectly."
+              }
+            ]
           }
         ]
       },
@@ -15497,7 +15751,23 @@
             "field": "Japanese annotation / test-statistic attribution",
             "existingValue": "The current note attributes the joint Wald statistic implemented by `rqAnova` directly to Koenker and Machado (1999).",
             "proposedValue": "Describe the paper as a source for goodness-of-fit and composite-hypothesis inference processes across quantiles, and distinguish those procedures from rStats.js's covariance-based Wald statistic.",
-            "explanation": "The paper's abstract describes goodness-of-fit and related inference processes based on quantile-regression ranks and Bessel-process theory. The current `rqAnova` implementation computes a Wald statistic from an estimated covariance matrix; it is related in scope but is not the same test procedure."
+            "explanation": "The paper's abstract describes goodness-of-fit and related inference processes based on quantile-regression ranks and Bessel-process theory. The current `rqAnova` implementation computes a Wald statistic from an estimated covariance matrix; it is related in scope but is not the same test procedure.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1999.10473882",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Goodness of Fit and Related Inference Processes for Quantile Regression relevant to this issue: The paper's abstract describes goodness-of-fit and related inference processes based on quantile-regression ranks and Bessel-process theory. The current `rqAnova` implementation computes a Wald statistic from an estimated covariance matrix; it is related in scope but is not the same test procedure.",
+                "notes": "The publisher abstract describes a quantile-regression goodness-of-fit process analogous to least-squares R-squared and related inference processes."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/rq.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/models/rq.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / test-statistic attribution."
+              }
+            ]
           }
         ]
       },
@@ -15639,7 +15909,16 @@
             "field": "Japanese annotation / project dependency claim",
             "existingValue": "The current note states that rStats.js uses the `exametrika` package for its calculations.",
             "proposedValue": "Describe `exametrika` as a related R package and explicitly state that it is not a runtime dependency or calculation engine of rStats.js.",
-            "explanation": "rStats.js is a JavaScript library and its source does not invoke the R `exametrika` package. The current note's dependency claim is inconsistent with the repository architecture."
+            "explanation": "rStats.js is a JavaScript library and its source does not invoke the R `exametrika` package. The current note's dependency claim is inconsistent with the repository architecture.",
+            "evidence": [
+              {
+                "source": "The R Journal (official journal publisher)",
+                "url": "https://rjournal.github.io/articles/RJ-2026-023/",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of exametrika: Test Data Engineering with R relevant to this issue: rStats.js is a JavaScript library and its source does not invoke the R `exametrika` package. The current note's dependency claim is inconsistent with the repository architecture.",
+                "notes": "The article page's H1 title is 'exametrika: Test Data Engineering with R'; 'The R Journal:' is the site/page title prefix, not part of the article title. The BibTeX citation confirms the same volume, issue, pages, and DOI."
+              }
+            ]
           }
         ]
       },
@@ -15823,7 +16102,23 @@
             "field": "Japanese annotation / interpretation thresholds",
             "existingValue": "The current note lists the 0.20/0.10/0.05/0.025 values as conventional criteria without warning that they are heuristic.",
             "proposedValue": "Label the stress values as rough empirical guides, not universal quality thresholds or strict acceptance criteria.",
-            "explanation": "Kruskal presents the values as interpretive guidelines for stress, not as mathematically justified cutoffs that apply to every dataset, distance measure, or dimensionality."
+            "explanation": "Kruskal presents the values as interpretive guidelines for stress, not as mathematically justified cutoffs that apply to every dataset, distance measure, or dimensionality.",
+            "evidence": [
+              {
+                "source": "Springer Nature (official journal publisher)",
+                "url": "https://link.springer.com/article/10.1007/BF02289565",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Multidimensional scaling by optimizing goodness of fit to a nonmetric hypothesis relevant to this issue: Kruskal presents the values as interpretive guidelines for stress, not as mathematically justified cutoffs that apply to every dataset, distance measure, or dimensionality.",
+                "notes": "The publisher record confirms the nonmetric multidimensional scaling article and full citation."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/isoMDS.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/isoMDS.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / interpretation thresholds."
+              }
+            ]
           }
         ]
       },
@@ -16056,7 +16351,23 @@
             "field": "Japanese annotation / exactness caveat",
             "existingValue": "The current note says that mid-p reduces the conservatism of exact tests but does not state that strict exact type-I-error control is no longer guaranteed.",
             "proposedValue": "Explicitly state that mid-p is a compromise and is not an exact test with guaranteed type-I-error rate at or below the nominal level.",
-            "explanation": "Mid-p values reduce conservatism by allocating half the probability mass at the observed statistic, but this can make the test slightly liberal. The distinction is important when describing a method as 'exact'."
+            "explanation": "Mid-p values reduce conservatism by allocating half the probability mass at the observed statistic, but this can make the test slightly liberal. The distinction is important when describing a method as 'exact'.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1961.10482105",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Significance tests in discrete distributions relevant to this issue: Mid-p values reduce conservatism by allocating half the probability mass at the observed statistic, but this can make the test slightly liberal. The distinction is important when describing a method as 'exact'.",
+                "notes": "The abstract discusses mid/median probability as an alternative significance criterion for discrete distributions."
+              },
+              {
+                "source": "Statistical Science (Agresti, 1992; full text)",
+                "url": "https://www.stat.cmu.edu/~brian/720/hw01/agresti-1992-exact-inference.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The later review explains mid-p as a compromise that reduces conservatism but does not guarantee the nominal coverage/type-I-error bound of a strictly exact procedure.",
+                "notes": "The discussion notes that mid-p-adjusted intervals do not guarantee the desired coverage probability."
+              }
+            ]
           }
         ]
       },
@@ -16109,7 +16420,23 @@
             "field": "API reference relevance",
             "existingValue": "The protected API reference map associates the Lance–Williams recurrence with `cutree` as an algorithm source.",
             "proposedValue": "Retain the association with `hclust` and `classIntervals(style=\"hclust\")`; remove the direct method-source association with `cutree`.",
-            "explanation": "The article defines distance-update recurrences used while constructing a hierarchical clustering tree. `cutree` partitions an already constructed tree and does not use the Lance–Williams update recurrence."
+            "explanation": "The article defines distance-update recurrences used while constructing a hierarchical clustering tree. `cutree` partitions an already constructed tree and does not use the Lance–Williams update recurrence.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/comjnl/article-abstract/9/4/373/390278",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A General Theory of Classificatory Sorting Strategies: 1. Hierarchical Systems relevant to this issue: The article defines distance-update recurrences used while constructing a hierarchical clustering tree. `cutree` partitions an already constructed tree and does not use the Lance–Williams update recurrence.",
+                "notes": "The publisher page confirms the article and its description of hierarchical classificatory sorting strategies."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/multivariate/hclust.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/multivariate/hclust.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: API reference relevance."
+              }
+            ]
           }
         ]
       },
@@ -16162,7 +16489,30 @@
             "field": "Japanese annotation / historical attribution",
             "existingValue": "The current note describes the 1978 review as the origin of the generalized Cochran–Mantel–Haenszel statistic.",
             "proposedValue": "Describe it as a review and comparison of alternative tests for average partial association, including generalized CMH statistics; cite Mantel (1963) and Cochran (1954) for the original CMH method.",
-            "explanation": "The article's title and scope explicitly identify it as a review and discussion of alternative tests. It is relevant to the three-way generalization but is not the original source of the standard CMH test."
+            "explanation": "The article's title and scope explicitly identify it as a review and discussion of alternative tests. It is relevant to the three-way generalization but is not the original source of the standard CMH test.",
+            "evidence": [
+              {
+                "source": "JSTOR (official journal publisher/issue archive)",
+                "url": "https://www.jstor.org/stable/i261097",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Average Partial Association in Three-Way Contingency Tables: A Review and Discussion of Alternative Tests relevant to this issue: The article's title and scope explicitly identify it as a review and discussion of alternative tests. It is relevant to the three-way generalization but is not the original source of the standard CMH test.",
+                "notes": "The December 1978 issue contents list the article and its full page range."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/mantelhaenTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/mantelhaenTest.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / historical attribution."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/core/mantelhaen.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/core/mantelhaen.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / historical attribution."
+              }
+            ]
           }
         ]
       },
@@ -16216,7 +16566,16 @@
             "field": "Japanese annotation / interpretation categories",
             "existingValue": "The current note lists the Landis–Koch categories without noting their arbitrary and non-universal nature.",
             "proposedValue": "Explicitly describe the categories as rough, arbitrary interpretive labels rather than validated universal cutoffs.",
-            "explanation": "The article itself cautions that the proposed categories are arbitrary and should not be regarded as a universal standard. Their frequent use does not make them statistically validated thresholds."
+            "explanation": "The article itself cautions that the proposed categories are arbitrary and should not be regarded as a universal standard. Their frequent use does not make them statistically validated thresholds.",
+            "evidence": [
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/843571/",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of The Measurement of Observer Agreement for Categorical Data relevant to this issue: The article itself cautions that the proposed categories are arbitrary and should not be regarded as a universal standard. Their frequent use does not make them statistically validated thresholds.",
+                "notes": "The abstract describes observer agreement for multivariate categorical data and generalized kappa-type measures."
+              }
+            ]
           }
         ]
       },
@@ -16262,7 +16621,16 @@
             "field": "Japanese annotation / API attribution",
             "existingValue": "The current note associates Laney's p′ chart paper with both the attribute control chart and the standalone `qccOverdispersionTest`.",
             "proposedValue": "Associate the paper with the p′ attribute control chart only; do not cite it as the source of a separate formal overdispersion test.",
-            "explanation": "The paper introduces a p′ chart for attribute control, not a standalone hypothesis test named `qccOverdispersionTest`. The abstract and full text describe the chart and its control limits."
+            "explanation": "The paper introduces a p′ chart for attribute control, not a standalone hypothesis test named `qccOverdispersionTest`. The abstract and full text describe the chart and its control limits.",
+            "evidence": [
+              {
+                "source": "Taylor & Francis (official journal publisher)",
+                "url": "https://www.tandfonline.com/doi/abs/10.1081/QEN-120003555",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Improved Control Charts for Attributes relevant to this issue: The paper introduces a p′ chart for attribute control, not a standalone hypothesis test named `qccOverdispersionTest`. The abstract and full text describe the chart and its control limits.",
+                "notes": "The publisher confirms the article and its p′-chart proposal; the online publication date 2007 is distinct from the 2002 issue year."
+              }
+            ]
           }
         ]
       },
@@ -16310,7 +16678,30 @@
             "field": "Edition and method attribution",
             "existingValue": "The current note cites the 1999 first edition as the background source for the log-barrier constrained optimization in `constrOptim`.",
             "proposedValue": "Use the 2010 second edition for the discussion of constrained optimization, penalty methods, and barrier methods; retain the 1999 edition only for general numerical-analysis background.",
-            "explanation": "Springer's official description of the second edition states that it adds material on optimization, MM algorithms, penalty and barrier methods. The 1999 first edition is not the correct edition to support the specific log-barrier method. A separate 2010 edition record is absent from the current index."
+            "explanation": "Springer's official description of the second edition states that it adds material on optimization, MM algorithms, penalty and barrier methods. The 1999 first edition is not the correct edition to support the specific log-barrier method. A separate 2010 edition record is absent from the current index.",
+            "evidence": [
+              {
+                "source": "Springer Nature (official book publisher)",
+                "url": "https://link.springer.com/book/10.1007/b98850",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Numerical Analysis for Statisticians relevant to this issue: Springer's official description of the second edition states that it adds material on optimization, MM algorithms, penalty and barrier methods. The 1999 first edition is not the correct edition to support the specific log-barrier method. A separate 2010 edition record is absent from the current index.",
+                "notes": "The publisher record confirms the protected DOI and eBook ISBN 978-0-387-22724-5; it distinguishes the original 1999 copyright from the 2006 electronic release."
+              },
+              {
+                "source": "Springer Nature (official second-edition book page)",
+                "url": "https://link.springer.com/book/10.1007/978-1-4419-5945-4",
+                "checkedOn": "2026-12-21",
+                "supports": "The 2010 second edition adds more comprehensive treatments of constrained optimization, penalty methods, and barrier methods; these topics are not the scope of the 1999 first edition.",
+                "notes": "The publisher's description explicitly identifies these additions in edition 2."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/optim/constrOptim.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/optim/constrOptim.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Edition and method attribution."
+              }
+            ]
           }
         ]
       },
@@ -16946,7 +17337,30 @@
             "field": "Japanese annotation / implementation variant",
             "existingValue": "The current note describes the Levene test as a single procedure and does not distinguish the mean-centred original from the median-centred Brown–Forsythe variant used by default.",
             "proposedValue": "State that Levene (1960) uses group means, Brown–Forsythe (1974) uses medians, and rStats.js defaults to the median form while allowing `center=\"mean\"`.",
-            "explanation": "The source implementation explicitly defaults to `center=\"median\"` and documents this as Brown–Forsythe's form; the original Levene procedure uses means. The two sources are both mapped to `leveneTest`, so the annotation must distinguish the variants."
+            "explanation": "The source implementation explicitly defaults to `center=\"median\"` and documents this as Brown–Forsythe's form; the original Levene procedure uses means. The two sources are both mapped to `leveneTest`, so the annotation must distinguish the variants.",
+            "evidence": [
+              {
+                "source": "CiNii / National Institute of Informatics",
+                "url": "https://cir.nii.ac.jp/crid/1573950400526848896",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Robust Tests for Equality of Variances relevant to this issue: The source implementation explicitly defaults to `center=\"median\"` and documents this as Brown–Forsythe's form; the original Levene procedure uses means. The two sources are both mapped to `leveneTest`, so the annotation must distinguish the variants.",
+                "notes": "The record matches the protected chapter citation."
+              },
+              {
+                "source": "Taylor & Francis (Brown and Forsythe, 1974; official journal publisher)",
+                "url": "https://doi.org/10.1080/01621459.1974.10482955",
+                "checkedOn": "2026-12-21",
+                "supports": "The median-centred robust variance-homogeneity procedure that is distinct from Levene's original mean-centred test.",
+                "notes": "Together with the Levene chapter and rStats.js implementation, this establishes the distinction between the original and default median-centred variants."
+              },
+              {
+                "source": "rStats.js source code",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/leveneTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The implementation in src/htest/leveneTest.ts establishes the actual API behaviour or algorithm relevant to the scope correction in this issue.",
+                "notes": "Checked to distinguish the cited method from the specific implementation path; issue field: Japanese annotation / implementation variant."
+              }
+            ]
           }
         ]
       },
@@ -17131,7 +17545,16 @@
             "field": "Duplicate identity",
             "existingValue": "A separate reference entry for Liang and Zeger (1986) with the same bibliographic metadata.",
             "proposedValue": "Treat this as a duplicate of `liang_zeger1986` and use that record as the canonical GEE reference.",
-            "explanation": "Both records identify the same 1986 article, DOI 10.1093/biomet/73.1.13, with identical authors and journal coordinates. The second record adds no distinct publication or method."
+            "explanation": "Both records identify the same 1986 article, DOI 10.1093/biomet/73.1.13, with identical authors and journal coordinates. The second record adds no distinct publication or method.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/biomet/article/73/1/13/246001",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of Longitudinal Data Analysis Using Generalized Linear Models relevant to this issue: Both records identify the same 1986 article, DOI 10.1093/biomet/73.1.13, with identical authors and journal coordinates. The second record adds no distinct publication or method.",
+                "notes": "The publisher record is identical to the record referenced by liang_zeger1986."
+              }
+            ]
           }
         ]
       },
@@ -17910,7 +18333,7 @@
     },
     "magis2010_difR": {
       "bibliography": {
-        "status": "verified",
+        "status": "verified_with_issues",
         "checkedFields": [
           "title",
           "author list and order",
@@ -17921,7 +18344,37 @@
           "page range",
           "DOI"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "Source-of-truth coverage",
+            "existingValue": "The normalized index and review ledger contain magis2010_difR, but references.yaml contains 666 IDs and does not contain this ID.",
+            "proposedValue": "Determine in a separately authorized bibliography-maintenance task whether this index-only record is missing from the YAML source or was added to the derived index accidentally. Do not change protected files during this audit.",
+            "explanation": "A complete key-set comparison found 666 IDs in references.yaml and 667 in references-index.json. The only set difference is magis2010_difR. The index record's bibliographic metadata is verified against the publisher, but the canonical YAML source does not contain it.",
+            "evidence": [
+              {
+                "source": "rStats.js GitHub (normalized index)",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-index.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The normalized index contains the ID magis2010_difR.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js GitHub (source bibliography)",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references.yaml",
+                "checkedOn": "2026-12-21",
+                "supports": "The YAML bibliography contains 666 IDs and lacks magis2010_difR.",
+                "notes": ""
+              },
+              {
+                "source": "Springer Nature (official journal publisher)",
+                "url": "https://link.springer.com/article/10.3758/BRM.42.3.847",
+                "checkedOn": "2026-12-21",
+                "supports": "The cited Magis et al. publication exists and its bibliographic metadata is correct; the discrepancy concerns source-dataset coverage, not publication identity.",
+                "notes": ""
+              }
+            ]
+          }
+        ],
         "evidence": [
           {
             "source": "Springer Nature (official journal publisher)",
@@ -17946,7 +18399,37 @@
             "field": "Japanese annotation / dependency claim",
             "existingValue": "The current note says the `difR` package is used by the application for binary DIF detection with logistic regression.",
             "proposedValue": "Describe the article as a software reference for the `difR` package and binary-DIF methods; do not imply that rStats.js depends on or invokes the R package.",
-            "explanation": "The paper describes the R package `difR`. The rStats.js repository does not invoke that R package at runtime, and the record has no mapped rStats.js API or source file."
+            "explanation": "The paper describes the R package `difR`. The rStats.js repository does not invoke that R package at runtime, and the record has no mapped rStats.js API or source file.",
+            "evidence": [
+              {
+                "source": "Springer Nature (official journal publisher)",
+                "url": "https://link.springer.com/article/10.3758/BRM.42.3.847",
+                "checkedOn": "2026-12-21",
+                "supports": "The authoritative publication record and abstract/full text support the scope of A general framework and an R package for the detection of dichotomous differential item functioning relevant to this issue: The paper describes the R package `difR`. The rStats.js repository does not invoke that R package at runtime, and the record has no mapped rStats.js API or source file.",
+                "notes": "The abstract confirms the general framework and difR R package for dichotomous differential item functioning."
+              },
+              {
+                "source": "rStats.js GitHub (normalized index)",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-index.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The normalized index contains the canonical ID magis2010_difR and a complete record for the Magis et al. article.",
+                "notes": "Checked against the current branch index."
+              },
+              {
+                "source": "rStats.js GitHub (source bibliography)",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references.yaml",
+                "checkedOn": "2026-12-21",
+                "supports": "The YAML source bibliography has 666 top-level reference IDs and does not contain magis2010_difR.",
+                "notes": "The only set difference between YAML IDs and normalized-index IDs is this index-only record."
+              },
+              {
+                "source": "rStats.js GitHub (JavaScript package manifest)",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/package.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The repository is a JavaScript package and does not declare the R package difR as a runtime dependency.",
+                "notes": "Supports correcting the annotation's claim that the R package is used by rStats.js."
+              }
+            ]
           }
         ]
       },
