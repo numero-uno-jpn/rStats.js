@@ -12304,12 +12304,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Annotation / publication scope",
+            "existingValue": "The current note presents this record as the complete 1933 PCA paper.",
+            "proposedValue": "Identify it as Part I and note the separately published Part II in volume 24, issue 7, pages 498–520, DOI 10.1037/h0070888.",
+            "explanation": "The original Part I abstract says “To be concluded in October issue.” The Part II has a separate DOI and bibliographic record. The current reference entry is accurate for Part I but does not represent the complete two-part exposition."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12343,12 +12350,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12389,12 +12396,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / historical attribution",
+            "existingValue": "The current note says the 1947 chapter introduced Hotelling's T² statistic.",
+            "proposedValue": "State that the chapter applies the already-established T² statistic to multivariate quality control; the original T² source is Hotelling (1931).",
+            "explanation": "Hotelling's 1931 paper is the original multivariate generalization of Student's ratio. The 1947 chapter is the classic quality-control application and should not be described as the origin of T²."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12449,12 +12463,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12488,12 +12502,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12535,12 +12549,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12581,12 +12595,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12626,12 +12640,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12665,12 +12679,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -12712,12 +12726,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
