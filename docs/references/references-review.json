@@ -23385,10 +23385,27 @@
     },
     "schroer_trenkler1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/pii/016794739400040P",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 20, issue 2, August 1995, pages 185–202, DOI, and abstract.",
+            "notes": "The publisher confirms exact and randomization distributions for two- and three-sample Kolmogorov–Smirnov tests."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23407,10 +23424,35 @@
     },
     "schuirmann1987": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official journal publisher)",
+            "url": "https://link.springer.com/article/10.1007/BF01068419",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 15, issue 6, pages 657–680, DOI, and December 1987 publication date.",
+            "notes": "The publisher record confirms the comparison of TOST and the power approach for average bioavailability equivalence."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3450848/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication date, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23429,10 +23471,34 @@
     },
     "schwarz1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-6/issue-2/Estimating-the-Dimension-of-a-Model/10.1214/aos/1176344136.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 6, issue 2, pages 461–464, DOI, and abstract.",
+            "notes": "The publisher abstract states the large-sample criterion for estimating model dimension now known as BIC."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1573668925322644608",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, year, journal, volume, issue, and pages.",
+            "notes": "The national library record independently confirms the original citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23451,10 +23517,38 @@
     },
     "schwarzer_ruecker2022": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "chapter title",
+          "author list and order",
+          "publication year",
+          "book title",
+          "editor list and order",
+          "publisher",
+          "series",
+          "volume",
+          "page range",
+          "ISBN",
+          "chapter DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book-chapter publisher)",
+            "url": "https://link.springer.com/chapter/10.1007/978-1-0716-1566-9_10",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, book title, editors, Methods in Molecular Biology volume 2345, pages 159–172, DOI, ISBN, and chapter description.",
+            "notes": "The publisher page confirms the chapter and the chapter-specific DOI."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34550590/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, publication year, series volume, pages, DOI, PMID, and abstract.",
+            "notes": "The PubMed record confirms the 2022 chapter citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23473,10 +23567,26 @@
     },
     "scipy_xsf_c6a3afe": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "software/project title",
+          "repository",
+          "commit SHA",
+          "commit author",
+          "commit date",
+          "commit message",
+          "source URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "GitHub (official SciPy XSF commit record)",
+            "url": "https://api.github.com/repos/scipy/xsf/commits/c6a3afef194c58892c67266c28d52773e7a61389",
+            "checkedOn": "2026-12-21",
+            "supports": "Full commit SHA c6a3afef194c58892c67266c28d52773e7a61389, author Florian Bourgey, commit date 18 October 2026, and message 'MAINT: add gegenbauer polynomials (#318)'.",
+            "notes": "The API commit object verifies the exact source snapshot and commit metadata; it is not a general SciPy release."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23495,10 +23605,27 @@
     },
     "scott1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/66/3/605/232642",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 66, issue 3, pages 605–610, DOI, and 1 December 1979 publication date.",
+            "notes": "The abstract describes the asymptotically optimal histogram bin width and a data-based selection procedure."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23517,10 +23644,34 @@
     },
     "scrucca2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "official article URL"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal / original R News article PDF",
+            "url": "https://journal.r-project.org/articles/RN-2004-003/RN-2004-003.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Exact title, author Luca Scrucca, R News volume 4, issue 1, June 2004, pages 11–17, and article text.",
+            "notes": "The original first page confirms the title and complete issue citation."
+          },
+          {
+            "source": "The R Journal article page",
+            "url": "https://journal.r-project.org/articles/RN-2004-003/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication date, volume, issue, and page range.",
+            "notes": "The official article page provides the citation and full text."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23539,10 +23690,42 @@
     },
     "scrucca2016": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal (official journal publisher)",
+            "url": "https://journal.r-project.org/archive/2016/RJ-2016-021/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 8, issue 1, pages 289–317, DOI, and abstract.",
+            "notes": "The official article page confirms the mclust 5 article and the full citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27818791/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication date, volume, issue, pages, and abstract.",
+            "notes": ""
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1361418519405781888",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, publisher, year, volume, issue, pages, and DOI.",
+            "notes": "The national library record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23561,10 +23744,27 @@
     },
     "searle_casella_mcculloch1992_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "series",
+          "print ISBN",
+          "eBook ISBN",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9780470316856",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date 13 March 1992, publisher, Wiley Series in Probability and Statistics, print ISBN 9780471621621, online ISBN 9780470316856, and DOI.",
+            "notes": "The publisher record confirms the original 1992 publication and both format identifiers."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -23583,10 +23783,34 @@
     },
     "searle_population_1980": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00031305.1980.10483031",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 34, issue 4, pages 216–221, DOI, and issue publication date November 1980.",
+            "notes": "The publisher abstract describes population marginal means as a more meaningful alternative to least-squares means."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1361699994653346816",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, publication date, journal, volume, issue, pages, and DOI.",
+            "notes": "The national bibliographic record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
