@@ -227,12 +227,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -997,12 +997,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -1122,12 +1122,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / scope",
+            "existingValue": "The current note includes broad claims about rapidly increasing citations and describes the author as a leading authority; it also risks generalizing the recommendation beyond the study's binary risk-difference setting.",
+            "proposedValue": "Limit the annotation to the Monte Carlo comparison of paired versus independent methods for binary outcomes and risk differences in propensity-score matched pairs; remove unsupported biographical and citation-trend claims.",
+            "explanation": "The article's abstract and methods specify propensity-score matched pairs, dichotomous outcomes, risk differences, McNemar's test, and paired versus independent variance estimates. The broad biographical and citation claims are not needed to describe the study."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -1169,12 +1176,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / caliper scale",
+            "existingValue": "The current note specifies 0.2 times the pooled standard deviation of the logit propensity score.",
+            "proposedValue": "Specify 0.2 times the standard deviation of the logit of the propensity score; do not describe it as a pooled standard deviation.",
+            "explanation": "The publisher abstract states 0.2 of the standard deviation of the logit of the propensity score. The paper's simulation setup defines the caliper relative to the variance of the logit propensity score; it does not characterize the recommended quantity as a pooled standard deviation. The recommendation is also conditional on the study scenarios."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -2959,12 +2973,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / comparative claim",
+            "existingValue": "The current note calls Boschloo the only 2×2 exact test mathematically proven to always have higher power than Fisher's test.",
+            "proposedValue": "State the precise result: the one-sided Fisher–Boschloo test is uniformly more powerful than the one-sided Fisher exact test; omit the unsupported exclusivity claim.",
+            "explanation": "Lydersen, Fagerland, and Laake (2009) explicitly state the one-sided uniform-power result. Their recommendation concerns unconditional exact tests more broadly; it does not establish the annotation's claim that Boschloo is the only exact test with a power advantage."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -5088,12 +5109,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -5127,12 +5148,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / expected-count guideline",
+            "existingValue": "The current note simplifies Cochran's guideline to avoiding the chi-square approximation whenever a cell has an expected count below 5.",
+            "proposedValue": "State the actual guideline: at most 20% of cells may have expected counts below 5, and none may be below 1.",
+            "explanation": "Cochran's 1954 guideline is commonly quoted with both conditions. The current note omits the 20% allowance and the separate minimum expected count of 1, making it too strict and incomplete."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -5164,12 +5192,12 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -5204,12 +5232,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / publication role and scope",
+            "existingValue": "The current note calls the Handbook a standard textbook and says it is almost mandatory for medical meta-analysis references.",
+            "proposedValue": "Describe it as Cochrane's official methodological guidance for systematic reviews, distinguish it from a primary methods source, and identify Version 6.4 as an archived version rather than the current online edition.",
+            "explanation": "Cochrane's own description calls it the official guide for preparing and maintaining Cochrane systematic reviews. Its current site lists Version 6.5 (August 2024) and archives Version 6.4 (August 2023). The original note overstates its universal status and does not make the historical version distinction explicit."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
@@ -6371,12 +6406,19 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation / comparative characterization",
+            "existingValue": "The current note describes the DL estimator as the most widely used method-of-moments estimator.",
+            "proposedValue": "Describe it as a widely used method-of-moments estimator without ranking it as the most widely used.",
+            "explanation": "The original paper establishes a simple non-iterative random-effects procedure. A superlative claim about its current prevalence is not established by the article and is unnecessary for the method description."
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
+        "ja": "completed",
+        "en": "completed",
         "de": "pending",
         "es": "pending",
         "fr": "pending",
