@@ -15755,10 +15755,36 @@
     },
     "lakens2017": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE (official journal publisher)",
+            "url": "https://journals.sagepub.com/doi/10.1177/1948550617697177",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 8, issue 4, pages 355–362, DOI, and abstract.",
+            "notes": "The publisher record identifies the article's practical treatment of equivalence tests, including TOST."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28736600/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication date, title, author, journal, volume, issue, pages, DOI, PMID, PMCID, and abstract.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15777,10 +15803,34 @@
     },
     "lancaster1961": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1961.10482105",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 56, issue 294, pages 223–234, DOI, and abstract.",
+            "notes": "The abstract discusses mid/median probability as an alternative significance criterion for discrete distributions."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i314175",
+            "checkedOn": "2026-12-21",
+            "supports": "June 1961 issue, article title, author, pages 223–234, and JSTOR DOI 10.2307/2282247.",
+            "notes": "The JSTOR DOI is an additional persistent identifier for the same article; the protected publisher DOI is also valid."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15799,10 +15849,34 @@
     },
     "lance_williams1967": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/comjnl/article-abstract/9/4/373/390278",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 9, issue 4, February 1967, pages 373–380, DOI, and abstract.",
+            "notes": "The publisher page confirms the article and its description of hierarchical classificatory sorting strategies."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1363388844356788352",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, journal, volume, issue, pages, date, and DOI.",
+            "notes": "The Crossref-derived record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15821,10 +15895,34 @@
     },
     "landis_heyman_koch1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal publisher/issue archive)",
+            "url": "https://www.jstor.org/stable/i261097",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 46, issue 3, pages 237–254, and DOI 10.2307/1402373.",
+            "notes": "The December 1978 issue contents list the article and its full page range."
+          },
+          {
+            "source": "StatsDirect reference list",
+            "url": "https://www.statsdirect.com/help/references/reference_list.htm",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, journal, volume, issue, pages, and DOI.",
+            "notes": "The independent statistical-methods reference list confirms the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15843,10 +15941,35 @@
     },
     "landis1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/843571/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 33, issue 1, pages 159–174, and abstract.",
+            "notes": "The abstract describes observer agreement for multivariate categorical data and generalized kappa-type measures."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1362544419587167488",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, journal, volume 33, issue 1, pages 159 onward, DOI, and 1977 publication date.",
+            "notes": "The NDL record confirms the DOI 10.2307/2529310 and publication details."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15865,10 +15988,27 @@
     },
     "laney2002": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1081/QEN-120003555",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 14, issue 4, pages 531–537, DOI, and abstract.",
+            "notes": "The publisher confirms the article and its p′-chart proposal; the online publication date 2007 is distinct from the 2002 issue year."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15887,10 +16027,29 @@
     },
     "lange1999_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/b98850",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first edition, 1999 copyright, publisher, Statistics and Computing series, DOI, eBook ISBN, and extent XV + 356 pages.",
+            "notes": "The publisher record confirms the protected DOI and eBook ISBN 978-0-387-22724-5; it distinguishes the original 1999 copyright from the 2006 electronic release."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15909,10 +16068,29 @@
     },
     "lapack1999_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official book publisher)",
+            "url": "https://epubs.siam.org/doi/book/10.1137/1.9780898719604",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, eleven authors and order, third edition, publication year 1999, Software, Environments, and Tools series, print ISBN 0-89871-447-8, eBook ISBN, DOI, and extent xxi + 404 pages.",
+            "notes": "The publisher's front matter and chapter records confirm the third edition and original print ISBN."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15931,10 +16109,32 @@
     },
     "lapack3120_source": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "software title",
+          "version",
+          "release date",
+          "maintainer/project",
+          "official release URL",
+          "source tag"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Reference-LAPACK (official GitHub release)",
+            "url": "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.0",
+            "checkedOn": "2026-12-21",
+            "supports": "LAPACK version 3.12.0, official release tag v3.12.0, release date 24 November 2023, and release notes.",
+            "notes": "The release page and official release notes identify the software release and its version-specific changes."
+          },
+          {
+            "source": "Reference-LAPACK (official release notes)",
+            "url": "https://github.com/Reference-LAPACK/lapack-www/blob/master/release_notes-3.12.1.txt",
+            "checkedOn": "2026-12-21",
+            "supports": "Release history explicitly lists version 3.12.0 on 24 November 2023 and version 3.12.1 on 8 January 2025.",
+            "notes": "The maintained release-history file confirms the 3.12.0 date."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -15953,10 +16153,32 @@
     },
     "lapack3121_source": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "software title",
+          "version",
+          "release date",
+          "maintainer/project",
+          "official release URL",
+          "source tag"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Reference-LAPACK (official GitHub release)",
+            "url": "https://github.com/Reference-LAPACK/lapack/releases/tag/v3.12.1",
+            "checkedOn": "2026-12-21",
+            "supports": "LAPACK version 3.12.1, official release tag v3.12.1, release date 8 January 2025, and release notes.",
+            "notes": "The GitHub release tag is the authoritative source for the exact software version."
+          },
+          {
+            "source": "Reference-LAPACK (official release notes)",
+            "url": "https://github.com/Reference-LAPACK/lapack-www/blob/master/release_notes-3.12.1.txt",
+            "checkedOn": "2026-12-21",
+            "supports": "Version 3.12.1 and release date January 08, 2025.",
+            "notes": "The official release notes state the version and date and list the 3.12.0 release history."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
