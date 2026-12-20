@@ -7841,13 +7841,28 @@
     },
     "fleiss1971": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "APA PsycNet / Psychological Bulletin",
+            "url": "https://psycnet.apa.org/record/1972-04691-001",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 76, issue 5, pages 378–382, November 1971 and DOI; paper generalizes nominal-scale agreement to multiple raters.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7863,13 +7878,28 @@
     },
     "fleiss1973": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE / Educational and Psychological Measurement",
+            "url": "https://journals.sagepub.com/doi/10.1177/001316447303300309",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 33, issue 3, pages 613–619, September 1973 and DOI; abstract reports equivalence of quadratic weighted kappa and ICC under the stated setup.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7885,10 +7915,14 @@
     },
     "fleiss2003": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
         ],
         "issues": [],
         "evidence": [
@@ -7898,6 +7932,13 @@
             "checkedOn": "2026-12-20",
             "supports": "Publication identity and selected metadata or abstract-level method claims",
             "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+          },
+          {
+            "source": "Wiley official publisher page",
+            "url": "https://www.wiley-vch.de/en/areas-interest/mathematics-statistics/statistics-16st/biostatistics-16st3/statistical-methods-for-rates-and-proportions-978-0-471-52629-2",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, third edition, October 2003, publisher, ISBN, 800 pages and complete table of contents; contents list matched samples, interrater agreement, rates, and proportions but no survival-analysis chapter.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
           }
         ]
       },
@@ -7909,6 +7950,12 @@
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
             "explanation": "The reviewed publisher contents do not support the mention of survival analysis. Remove or verify this topic."
+          },
+          {
+            "field": "scope of book contents",
+            "existingValue": "Says the third edition covers survival analysis",
+            "proposedValue": "Remove the survival-analysis claim; describe the documented contents such as proportions, matched samples, interrater agreement, rates, and regression",
+            "explanation": "Wiley's complete table of contents lists 19 chapters and does not include a survival-analysis chapter."
           }
         ]
       },
@@ -7925,13 +7972,28 @@
     },
     "fleming1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7082756/",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 38, issue 1, pages 143–151, March 1982; abstract confirms a one-sample multiple-testing procedure with early stopping while preserving size/power.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7947,13 +8009,28 @@
     },
     "fletcher_reeves1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / The Computer Journal",
+            "url": "https://academic.oup.com/comjnl/article-abstract/7/2/149/335311",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 7, issue 2, pages 149–154, 1964 and DOI; abstract describes quadratically convergent conjugate-gradient minimization.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7969,13 +8046,28 @@
     },
     "fletcher1970": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / The Computer Journal",
+            "url": "https://academic.oup.com/comjnl/article-abstract/13/3/317/345520",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 13, issue 3, pages 317–322, 1970 and DOI; abstract describes a convex class of variable-metric updating formulas.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -7991,13 +8083,28 @@
     },
     "fligner_killeen1976": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1976.10481517",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 71, issue 353, pages 210–213, March 1976 and DOI; abstract describes distribution-free scale tests for two samples.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8013,13 +8120,28 @@
     },
     "forgy1965": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii / Biometrics bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1571980074621944832",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 21, 1965, pages 768–769; library record confirms the short report's bibliographic identity.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "in_progress",
         "issues": []
       },
       "translations": {
@@ -8035,13 +8157,28 @@
     },
     "forsythe_malcolm_moler1977_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Open British National Bibliography / Prentice-Hall",
+            "url": "https://obnb.uk/p11296577-computer-methods-for-mathematical-computations",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, publisher, 1977, ISBN 0131653326 and extent xi+259 pages.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8057,13 +8194,35 @@
     },
     "fox2019_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "publication year",
+            "existingValue": "2019",
+            "proposedValue": "Record 2018 release date and 2019 copyright/citation-year distinction explicitly; confirm title-page imprint before changing the canonical year",
+            "explanation": "SAGE's official page lists September 2018, while the author's companion site and some library catalogues give 2019. This is a release-date versus copyright/cataloguing-year discrepancy, not yet a definitive year correction."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "SAGE official publisher page",
+            "url": "https://us.sagepub.com/en-us/nam/an-r-companion-to-applied-regression/book246125",
+            "checkedOn": "2026-12-20",
+            "supports": "Third edition, authors, ISBN, 608 pages and publisher release date September 2018; author website and some catalogues give 2019 as the copyright/citation year.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8079,13 +8238,28 @@
     },
     "freedman_diaconis1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Zeitschrift für Wahrscheinlichkeitstheorie und Verwandte Gebiete",
+            "url": "https://link.springer.com/article/10.1007/BF01025868",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 57, issue 4, pages 453–476, 1981 and DOI; full text derives L2 histogram density-estimation theory.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8101,13 +8275,28 @@
     },
     "freedman1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Statistics in Medicine",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.4780010204",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 1, issue 2, pages 121–129, 1982 and DOI; abstract confirms sample-size tables for logrank clinical trials.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8123,13 +8312,28 @@
     },
     "freeman_tukey1950": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Project Euclid / Annals of Mathematical Statistics",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-21/issue-4/Transformations-Related-to-the-Angular-and-the-Square-Root/10.1214/aoms/1177729756.full",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 21, issue 4, pages 607–611, December 1950 and DOI; paper presents angular and square-root-related transformations.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -8145,13 +8349,28 @@
     },
     "friedman_stuetzle1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1981.10477729",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 76, issue 376, pages 817–823, December 1981 and DOI; abstract introduces projection pursuit regression.",
+            "notes": "Fifteenth screening batch; official publisher, journal, or authoritative catalogue."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
