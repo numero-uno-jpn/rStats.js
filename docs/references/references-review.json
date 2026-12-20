@@ -220,19 +220,30 @@
     },
     "agresti2012": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "ISBN",
+            "existingValue": null,
+            "proposedValue": "978-0-470-46363-5 (hardcover)",
+            "explanation": "Wiley's official book record identifies this ISBN for the third edition; the protected record does not contain an ISBN."
+          }
+        ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://www.wiley.com/en-us/Categorical+Data+Analysis%2C+3rd+Edition-p-9780470463635",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Wiley (official book publisher)",
+            "url": "https://www.wiley.com/en-us/Categorical%2BData%2BAnalysis%2C%2B3rd%2BEdition-p-9780470463635",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, third edition, December 2012 publication, hardcover ISBN, and book description.",
+            "notes": "The publisher distinguishes the hardcover ISBN and the later e-book ISBN/publication date."
           }
         ]
       },
@@ -671,26 +682,39 @@
     },
     "anderson1954": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [
           {
             "field": "duplicate reference ID",
-            "existingValue": "Same 1954 article as anderson_darling1954",
-            "proposedValue": "Retain pending explicit deduplication decision",
-            "explanation": "Exact bibliographic identity with anderson_darling1954; do not merge or delete."
+            "existingValue": "Same 1954 Anderson–Darling article as anderson_darling1954",
+            "proposedValue": "Retain both canonical IDs pending explicit deduplication decision",
+            "explanation": "The publisher and JSTOR issue contents identify the same article under both existing IDs. Neither record is merged or deleted."
           }
         ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://doi.org/10.1080/01621459.1954.10501232",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1954.10501232",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 49, issue 268, pages 765–769, DOI, and abstract.",
+            "notes": "The publisher abstract describes tabulated large-sample significance points for the previously introduced Anderson–Darling goodness-of-fit test."
+          },
+          {
+            "source": "JSTOR (official archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i314147",
+            "checkedOn": "2026-12-21",
+            "supports": "The same title, authors, page range, and archive DOI.",
+            "notes": "The December 1954 issue lists this as pages 765–769; the DOI resolves to the same article."
           }
         ]
       },
@@ -3577,19 +3601,25 @@
     },
     "brunner2000": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://doi.org/10.1002/(SICI)1521-4036(200001)42:1%3C17::AID-BIMJ17%3E3.0.CO;2-U",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/%28SICI%291521-4036%28200001%2942%3A1%3C17%3A%3AAID-BIMJ17%3E3.0.CO%3B2-U",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 42, issue 1, pages 17–25, DOI, and abstract.",
+            "notes": "The publisher abstract confirms the nonparametric Behrens–Fisher topic and the proposed small-sample t approximation."
           }
         ]
       },
@@ -3890,19 +3920,33 @@
     },
     "campbell2007": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2832/full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date, journal, volume 26, issue 19, pages 3661–3675, DOI, and abstract.",
+            "notes": "The publisher abstract describes a comparison of seven two-sided tests for 2×2 tables and clarifies that the paper studies type-I error and test policy."
+          },
+          {
+            "source": "PubMed / MEDLINE",
             "url": "https://pubmed.ncbi.nlm.nih.gov/17315184/",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, publication details, DOI, and PMID.",
+            "notes": ""
           }
         ]
       },
@@ -7326,19 +7370,37 @@
     },
     "fagerland2017_book": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "ISBN",
+            "existingValue": null,
+            "proposedValue": "9781466588172 (hardback)",
+            "explanation": "The publisher and library catalogues identify the hardback ISBN for this first edition; the protected record omits it."
+          }
+        ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://www.routledge.com/Statistical-Analysis-of-Contingency-Tables/Fagerland-Lydersen-Laake/p/book/9781466588172",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Routledge / CRC Press (official publisher)",
+            "url": "https://www.routledge.com/Statistical-Analysis-of-Contingency-Tables/Fagerland-Laake-Lydersen/p/book/9781466588172",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors, first edition, publisher, and scope of the book.",
+            "notes": "The official publisher page confirms the first edition and describes its coverage of contingency-table methods."
+          },
+          {
+            "source": "Publisher's cataloging-in-publication data",
+            "url": "https://api.pageplace.de/preview/DT0400.9781466588189_A30457814/preview-9781466588189_A30457814.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Author order, 2017 publication designation, hardback ISBN 9781466588172, and other format ISBNs.",
+            "notes": "The front matter identifies CRC Press, Boca Raton, and the 2017 cataloguing record."
           }
         ]
       },
@@ -11641,19 +11703,40 @@
     },
     "kaplan1958": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "PMID",
+            "existingValue": null,
+            "proposedValue": "14801052",
+            "explanation": "PubMed indexes the same Kaplan–Meier article under PMID 14801052; the protected record contains its JSTOR DOI but omits the PMID."
+          }
+        ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://www.jstor.org/stable/2281868",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1958.10501452",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 53, pages 457–481, and publisher DOI.",
+            "notes": "The publisher page confirms the article and its subject, estimation from incomplete/censored observations."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14801052/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, publication date, volume 53, issue 282, pages 457–466, and PMID.",
+            "notes": "PubMed confirms the indexed record. The protected record's DOI 10.2307/2281868 also resolves to this article."
           }
         ]
       },
@@ -13067,19 +13150,33 @@
     },
     "lydersen2009": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.3531",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, all authors and order, first publication date, journal, volume 28, issue 7, pages 1159–1175, DOI, and abstract.",
+            "notes": "The publisher abstract compares asymptotic, exact conditional, unconditional, and mid-p approaches to association testing in 2×2 tables."
+          },
+          {
+            "source": "PubMed / MEDLINE",
             "url": "https://pubmed.ncbi.nlm.nih.gov/19170020/",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication details, DOI, and PMID.",
+            "notes": ""
           }
         ]
       },
@@ -14101,19 +14198,25 @@
     },
     "nelson1972": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
         ],
         "issues": [],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
-            "url": "https://doi.org/10.1080/00401706.1972.10488991",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1972.10488991",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 14, issue 4, pages 945–966, DOI, and abstract.",
+            "notes": "The abstract describes hazard plotting for multiply censored failure-time data and its order-statistic basis."
           }
         ]
       },
@@ -17282,19 +17385,37 @@
     },
     "therneau2000_book": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book DOI"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "ISBN",
+            "existingValue": null,
+            "proposedValue": "978-0-387-98784-2 (hardcover)",
+            "explanation": "Springer's official record identifies the first-edition hardcover ISBN; the protected record omits it."
+          },
+          {
+            "field": "book DOI",
+            "existingValue": null,
+            "proposedValue": "10.1007/978-1-4757-3294-8",
+            "explanation": "Springer's official record identifies the e-book DOI for the same 2000 first edition; the protected record omits it."
+          }
+        ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "Springer Nature (official book publisher)",
             "url": "https://link.springer.com/book/10.1007/978-1-4757-3294-8",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, 2000 copyright, publisher, first edition, series, hardcover ISBN, e-book DOI, and table of contents.",
+            "notes": "The official record lists the book's scope and distinguishes the original hardcover ISBN from later e-book/softcover identifiers."
           }
         ]
       },
@@ -18822,19 +18943,40 @@
     },
     "zou2004": {
       "bibliography": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "checkedFields": [
-          "publication identity",
-          "selected bibliographic fields"
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "DOI",
+            "existingValue": null,
+            "proposedValue": "10.1093/aje/kwh090",
+            "explanation": "PubMed identifies this DOI for the same 2004 article; the protected record currently includes the matching PMID but omits the DOI."
+          }
+        ],
         "evidence": [
           {
-            "source": "Publisher, journal, or bibliographic record",
+            "source": "PubMed / MEDLINE",
             "url": "https://pubmed.ncbi.nlm.nih.gov/15033648/",
-            "checkedOn": "2026-12-20",
-            "supports": "Publication identity and selected metadata or abstract-level method claims",
-            "notes": "Initial screening; not a full-field verification of every applicable bibliographic element."
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, publication date, journal, volume 159, issue 7, pages 702–706, DOI, PMID, and abstract.",
+            "notes": "The abstract identifies modified Poisson regression with robust error variance as a direct estimator of relative risk."
+          },
+          {
+            "source": "Oxford Academic / American Journal of Epidemiology",
+            "url": "https://doi.org/10.1093/aje/kwh090",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the same article.",
+            "notes": ""
           }
         ]
       },
