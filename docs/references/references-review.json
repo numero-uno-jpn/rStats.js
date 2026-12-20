@@ -14280,10 +14280,48 @@
     },
     "kachitvichyanukul_schmeiser1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
+        "issues": [
+          {
+            "field": "issue",
+            "existingValue": 1,
+            "proposedValue": 2,
+            "explanation": "The R documentation, ResearchGate author-upload metadata, and bibliographic databases identify this article as volume 22, issue 2, pages 127–145. The protected index lists issue 1."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "R Project documentation (official R stats manual)",
+            "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Hypergeometric.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, year, journal, volume 22, issue 2, pages 127–145, and DOI 10.1080/00949658508810839.",
+            "notes": "The R reference list identifies the correct issue and is a primary software-documentation citation to the algorithm."
+          },
+          {
+            "source": "Author-uploaded article record",
+            "url": "https://www.researchgate.net/publication/233212638_Computer_generation_of_hypergeometric_random_variates",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, journal, volume 22, issue 2, pages 127–145, DOI, and abstract.",
+            "notes": "The author-uploaded record independently confirms issue 2 and the algorithm's subject."
+          },
+          {
+            "source": "MaRDI bibliographic portal",
+            "url": "https://portal.mardi4nfdi.de/wiki/Computer_generation_of_hypergeometric_random_variates%E2%80%A0",
+            "checkedOn": "2026-12-21",
+            "supports": "Authors, 1985 publication, journal, and DOI.",
+            "notes": "The record confirms the DOI and publication identity."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14302,10 +14340,34 @@
     },
     "kachitvichyanukul_schmeiser1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "R Project documentation (official R stats manual)",
+            "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 31, issue 2, pages 216–222, DOI, and abstract-level method attribution.",
+            "notes": "The R manual explicitly cites the paper as the source for binomial random variate generation."
+          },
+          {
+            "source": "Rust statrs implementation documentation",
+            "url": "https://docs.rs/statrs/latest/src/statrs/distribution/binomial/sampling.rs.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, year, journal, volume, issue, page range, and DOI.",
+            "notes": "The source code's bibliographic citation independently confirms the DOI and article identity."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14324,10 +14386,27 @@
     },
     "kaiser1958": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Cambridge University Press / Psychometrika (official journal platform)",
+            "url": "https://www.cambridge.org/core/journals/psychometrika/article/abs/varimax-criterion-for-analytic-rotation-in-factor-analysis/88F99AA31F472BF854B01B6B92F4212B",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 23, issue 3, September 1958, pages 187–200, DOI, and abstract.",
+            "notes": "The publisher page matches the protected DOI and citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14346,10 +14425,33 @@
     },
     "kalbfleisch_prentice1980_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "series",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Google Books / University of Michigan digitized book record",
+            "url": "https://books.google.com/books/about/The_statistical_analysis_of_failure_time.html?id=rNpQAAAAMAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, Wiley, 1980, ISBN 0-471-05519-0 / 9780471055198, series, and book extent.",
+            "notes": "The digitized book record confirms the ISBN and original publication year."
+          },
+          {
+            "source": "National library and university catalogues",
+            "url": "https://www.vgls.vic.gov.au/client/en_AU/vgls/search/detailnonmodal?d=ent%3A%2F%2FSD_ILS%2F0%2FSD_ILS%3A231604~~0",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, Wiley, 1980, ISBN, and series.",
+            "notes": "The catalogue record independently confirms the protected metadata."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14368,10 +14470,28 @@
     },
     "kalbfleisch_prentice2002_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118032985",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, second edition, first publication 26 August 2002, publisher, series, print ISBN 9780471363576, online ISBN 9781118032985, and DOI.",
+            "notes": "The publisher record confirms both the 2002 print edition and the distinct online ISBN/DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14451,10 +14571,27 @@
     },
     "katz_baptista_azen_pike1978": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i323047",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, journal, volume 34, issue 3, September 1978, pages 469–474, and DOI.",
+            "notes": "The issue contents list the article and its DOI in the stated page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14473,10 +14610,34 @@
     },
     "kaufman1990_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "subtitle",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/book/10.1002/9780470316801",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, subtitle, authors and order, first publication 8 March 1990, print ISBN 9780471878766, online ISBN 9780470316801, DOI, and publisher description.",
+            "notes": "The publisher distinguishes the original 1990 print edition from the 2005 paperback reissue and confirms the protected ISBN and DOI."
+          },
+          {
+            "source": "Oxford Academic (contemporary book review)",
+            "url": "https://academic.oup.com/jrsssc/article/40/3/486/6985559",
+            "checkedOn": "2026-12-21",
+            "supports": "Original 1990 publication, authors, ISBN 0-471-87876-6, publisher, New York, and xiv + 342 pages.",
+            "notes": "The 1991 book review independently confirms the original edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14495,10 +14656,36 @@
     },
     "kelley1935": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16577689/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 21, issue 9, pages 554–559, DOI, PMID, and PMCID.",
+            "notes": "The PubMed record matches the protected citation."
+          },
+          {
+            "source": "Proceedings of the National Academy of Sciences (official journal archive)",
+            "url": "https://www.pnas.org/doi/10.1073/pnas.21.9.554",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, volume, issue, pages, and DOI.",
+            "notes": "The publisher's DOI record confirms the article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14517,10 +14704,27 @@
     },
     "kendall_babington_smith1939": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal archive)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-10/issue-3/The-Problem-of-m-Rankings/10.1214/aoms/1177732186.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 10, issue 3, pages 275–287, DOI, and publication date.",
+            "notes": "The Project Euclid page confirms the second author's full surname as Babington Smith."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14539,10 +14743,27 @@
     },
     "kendall1938": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/30/1-2/81/220089",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 30, combined issue 1–2, pages 81–93, DOI, and 1938 publication date.",
+            "notes": "The publisher record matches the protected DOI and article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -14561,10 +14782,47 @@
     },
     "kendall1939": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "duplicate identity"
+        ],
+        "issues": [
+          {
+            "field": "author list and order",
+            "existingValue": [
+              "Kendall MG",
+              "Smith B"
+            ],
+            "proposedValue": [
+              "Kendall MG",
+              "Babington Smith B"
+            ],
+            "explanation": "The original Project Euclid record identifies the second author's full surname as Babington Smith."
+          },
+          {
+            "field": "duplicate reference",
+            "existingValue": "Separate citation key kendall1939",
+            "proposedValue": "Duplicate of kendall_babington_smith1939; consolidate or designate one canonical ID",
+            "explanation": "Both records point to the same DOI, title, journal, volume, issue, and page range. They are not separate works."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal archive)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-10/issue-3/The-Problem-of-m-Rankings/10.1214/aoms/1177732186.full",
+            "checkedOn": "2026-12-21",
+            "supports": "The exact article identity and author form Kendall, M. G., and Babington Smith, B.",
+            "notes": "The protected DOI and all publication fields match the kendall_babington_smith1939 record; only the second author's name is abbreviated incorrectly."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
