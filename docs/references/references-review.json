@@ -24482,13 +24482,6 @@
             "checkedOn": "2026-12-21",
             "supports": "Title, all three authors and order, journal, volume 69, issue 12, pages 1375–1381, publication date December 1985, and PMID.",
             "notes": "The PubMed record confirms the full author list: Richard Simon, Robert E. Wittes, and Susan S. Ellenberg; it describes randomized phase II designs and ranking/selection."
-          },
-          {
-            "source": "Original journal article scan",
-            "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC?report=reader",
-            "checkedOn": "2026-12-21",
-            "supports": "Original article identity and content.",
-            "notes": "PubMed is the authoritative indexed record; no DOI is registered for this 1985 article."
           }
         ]
       },
