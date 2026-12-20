@@ -1468,6 +1468,66 @@
         "ja": "任意の離散分布から乱数を効率よく生成するalias法を提示した論文。確率に応じた表を事前構築した後は、各標本を定数時間で生成できる。rStats.jsでは、復元抽出の候補が多く、重みの大きい候補が十分にある場合に用いるalias法の方法論的出典である。",
         "en": "This paper presents the alias method for efficiently generating random variates from an arbitrary discrete distribution. After preprocessing a probability table, each draw can be generated in constant time. It is the methodological source for the alias method used by rStats.js for weighted sampling with replacement when the candidate set is sufficiently large and contains enough substantial weights."
       }
+    },
+    "wand_jones1995_book": {
+      "note": {
+        "ja": "カーネル平滑化の原理、密度推定とノンパラメトリック回帰への応用、平滑化パラメータ（帯域幅）の選択を体系的に解説する教科書。多変量のカーネル推定も扱い、rStats.jsのカーネル密度推定・平滑回帰と帯域幅選択を理解するための方法論的資料となる。",
+        "en": "A textbook on the principles and applications of kernel smoothing, covering density estimation, nonparametric regression, and the choice of smoothing parameters (bandwidths). It also treats multivariate kernel estimation and provides methodological background for rStats.js's kernel density estimation, smoothing, and bandwidth-selection functions."
+      }
+    },
+    "wand1997": {
+      "note": {
+        "ja": "ヒストグラムのビン幅を、二乗積分誤差の最適化に基づいてデータから選ぶ方法を提案した論文。Scottの規則を拡張し、L²最適ビン幅への収束率と実用的な計算法を検討する。rStats.jsの`classIntervals`における`dpih`系のビン幅選択の方法論的根拠となる。",
+        "en": "This paper proposes a data-driven method for selecting histogram bin width using an L²-optimality criterion. It extends Scott's rules, studies convergence toward the L²-optimal bin width, and presents practical procedures. It provides methodological support for the `dpih`-style bin-width choice in rStats.js's `classIntervals` function."
+      }
+    },
+    "wang_smith_hyndman2006": {
+      "note": {
+        "ja": "時系列を点ごとの距離ではなく、トレンド、季節性、周期性、自己相関、歪度、尖度などの大域的な特徴量で表し、その特徴に基づいてクラスタリングする方法を提案した論文。トレンド強度・季節強度の指標は、rStats.jsの`tsoutliers`で季節調整を行うかどうかを判定する考え方に関係する。`findfrequency`のスペクトル閾値を提案した論文ではない。",
+        "en": "This paper proposes clustering time series by global characteristics—such as trend, seasonality, periodicity, serial correlation, skewness, and kurtosis—rather than by distances between individual observations. Its measures of trend and seasonal strength are relevant to the seasonal-adjustment decision used by rStats.js's `tsoutliers`. It is not the source of a spectral threshold for `findfrequency`."
+      }
+    },
+    "wang_tsiatis1987": {
+      "note": {
+        "ja": "群逐次試験における効力境界を単一のパラメータで表す族を提案し、所定の試験特性に対して近似的に最適な境界と設計用の数表を示した論文。Wang–Tsiatis境界の方法論的出典であり、パラメータの選択により異なる境界形状を表現できる。",
+        "en": "This paper proposes a one-parameter family of efficacy boundaries for group-sequential trials and provides approximately optimal boundaries and design tables for specified operating characteristics. It is the methodological source for Wang–Tsiatis boundaries; different parameter values yield different boundary shapes."
+      }
+    },
+    "ward1963": {
+      "note": {
+        "ja": "階層的クラスタリングで、指定した目的関数に基づいてクラスターを逐次統合する方法を提示した論文。Ward法では群内平方和の増加を基準として統合するため、rStats.jsの`hclust`におけるWard法の方法論的出典となる。",
+        "en": "This paper presents a hierarchical grouping procedure that repeatedly merges clusters according to a specified objective function. In Ward's method, the criterion is the increase in within-cluster sum of squares, making the paper the methodological source for the Ward option in rStats.js's `hclust`."
+      }
+    },
+    "watson1964": {
+      "note": {
+        "ja": "ノンパラメトリック回帰における平滑化推定を扱った論文で、Nadaraya–Watson型のカーネル回帰推定量の独立な原著の一つ。局所的な重み付き平均によって回帰関数を推定する方法の歴史的・方法論的出典として参照する。",
+        "en": "This paper studies smooth estimation in nonparametric regression and is one of the independent original sources for the Nadaraya–Watson kernel regression estimator. It provides historical and methodological support for estimating a regression function through locally weighted averages."
+      }
+    },
+    "weber_knapp_ickstadt_kundt_glass2020": {
+      "note": {
+        "ja": "通常のランダム効果モデルによるオッズ比メタ解析で、全研究の全セルに0.5を加えるHaldane–Anscombe補正と、ゼロセルを含む研究だけに0.5を加える修正法をシミュレーション比較した短報。検討条件では前者の性能が劣り、後者が相対的に良好だった。これは特定の効果指標・モデル・シミュレーション条件での結果であり、ゼロセル補正自体を第一選択として推奨するものではない。",
+        "en": "This brief methods note compares, in ordinary random-effects meta-analysis of odds ratios, the Haldane–Anscombe correction (adding 0.5 to every cell in every study) with a modified correction (adding 0.5 only in studies containing a zero cell). Under the scenarios studied, the former performed worse than the latter. This is a result for a particular effect measure, model, and simulation design; it does not make zero-cell correction the preferred first-line approach."
+      }
+    },
+    "wei1992": {
+      "note": {
+        "ja": "打ち切りを含む生存時間データに対する線形回帰法を概説し、対数生存時間を共変量に回帰する加速故障時間（AFT）モデルをCox比例ハザードモデルの有用な代替として論じたレビュー論文。AFTモデルの原著ではなく、時間比による効果解釈と推定法の概観を得るための資料である。",
+        "en": "This review surveys linear-regression methods for censored survival data and discusses the accelerated failure time (AFT) model—which regresses log survival time on covariates—as a useful alternative to the Cox proportional-hazards model. It is not the original proposal of the AFT model; it provides an overview of estimation methods and the interpretation of effects as time ratios."
+      }
+    },
+    "welch1947": {
+      "note": {
+        "ja": "母分散が等しいという仮定を置かずに、2群の平均を比較する問題を扱った原著論文。標本分散と標本サイズに応じた自由度近似を用いるWelchの2標本t検定の基礎となる。",
+        "en": "This original paper addresses the comparison of two means without assuming equal population variances. It forms the basis of Welch's two-sample t procedure, which uses a degrees-of-freedom approximation that reflects the sample variances and sample sizes."
+      }
+    },
+    "welch1951": {
+      "note": {
+        "ja": "分散が等しいと仮定しない複数群の平均値比較について、近似的な検定法を提示した論文。Welchの一元配置分散分析に用いられる検定統計量と自由度近似の方法論的出典であり、通常の等分散ANOVAとは区別する。",
+        "en": "This paper presents an approximate procedure for comparing several means without assuming equal variances. It is the methodological source for the test statistic and degrees-of-freedom approximation used in Welch's one-way analysis of variance and should be distinguished from the conventional equal-variance ANOVA."
+      }
     }
   }
 }
