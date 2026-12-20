@@ -277,7 +277,7 @@ The new `references-review.json` file contains one review entry for every canoni
 
 The new `references-locales.json` file contains annotation text only. It is keyed by existing reference IDs and supports `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. It must not duplicate bibliographic metadata or API/source-file lists. Only fact-checked annotations should be treated as approved; provisional drafts must remain marked `needs_review` in the ledger.
 
-The current ledger has 667 entries, 47 records with documented screening issues, and 175 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
+The current ledger has 667 entries, 51 records with documented screening issues, and 189 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
 
@@ -296,3 +296,5 @@ The `conger1980` note distinguishes Conger's coefficient variant from an exact h
 The `breslow1974` entry has two separately recorded bibliography omissions: issue number 1 and DOI 10.2307/2529620. Its DOI is distinct from the polyserial-correlation article by Cox (1974), DOI 10.2307/2529626.
 
 The `dickey_fuller1979` annotation distinguishes the original AR(1) Dickey–Fuller unit-root test from the later augmented Dickey–Fuller extension. The `dunnett_gent1977` annotation records that the paper recommends a continuity-corrected chi-square approximation to Gart's method, not a generic normal approximation.
+
+The ledger records another duplicate pair: `egger_smith_schneider_minder1997` and `egger1997` identify the same 1997 BMJ Egger-test paper. Both IDs remain intact pending an explicit deduplication decision.
