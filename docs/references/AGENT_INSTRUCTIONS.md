@@ -256,7 +256,11 @@ At each completed step:
 
 Accuracy takes priority over speed and completion percentages. Never mark uncertain work as complete.
 
-Do not push commits, create pull requests, or change branch unless the user explicitly asks. Follow the user's commit/push instructions in the active task.
+Save all completed work in the repository. Commit each completed, validated batch to the existing `docs/statistical-references` branch, including updates to this instruction file, the locale dataset, the review ledger, schemas, and related documentation. Do not leave completed research, corrections, translations, or progress only in chat or in an uncommitted workspace.
+
+Do not create a pull request or change branch unless the user explicitly asks. Do not push to a different branch. Use clear, scoped commit messages. Before each commit, validate the affected files and confirm that the three protected source files listed in Section 3 remain unchanged. After each commit, verify the branch file contents and report the commit SHA, batch scope, validation result, and unresolved items.
+
+If a tool or environment limitation prevents a commit, preserve the exact completed work in a durable repository-compatible artifact where possible, report the limitation precisely, and resume saving as soon as the limitation is resolved. Never report work as saved or committed unless the repository confirms it.
 
 ## 10. Completion criteria
 
