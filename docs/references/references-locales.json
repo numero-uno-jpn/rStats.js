@@ -1948,6 +1948,66 @@
         "ja": "影響関数に基づくロバスト統計学を体系化した教科書。ロバスト位置・尺度推定、M推定、回帰、影響関数、Hampelの三分割redescending ψ関数などを詳述する。rStats.jsの`psiHampel`・`rlm`・`rlmVcov`の理論的背景となり、中央値絶対偏差（MAD）などのロバスト尺度についても解説する。",
         "en": "This textbook develops robust statistics based on influence functions. It covers robust location and scale estimation, M-estimation, regression, influence curves, and Hampel's three-part redescending ψ-function in detail. It provides theoretical background for rStats.js's `psiHampel`, `rlm`, and `rlmVcov`, and also discusses robust scale measures such as the median absolute deviation (MAD)."
       }
+    },
+    "hand_till2001": {
+      "note": {
+        "ja": "多クラス分類に対するAUCの一般化を提案し、クラスの全てのペアについて二値AUCを計算して平均する定義を導いた原著論文。2クラスの場合には通常のAUCに一致し、クラス間の識別性能を対称に要約する。rStats.jsの`multiclassRoc`におけるHand–Till型多クラスAUCの出典である。",
+        "en": "This paper introduces a generalization of AUC to multiclass classification by calculating the binary AUC for every pair of classes and averaging the pairwise values. The measure reduces to the ordinary AUC in the two-class case and summarizes discrimination symmetrically across classes. It is the source of the Hand–Till multiclass AUC implemented by rStats.js's `multiclassRoc`."
+      }
+    },
+    "hanley_mcneil1982": {
+      "note": {
+        "ja": "ROC曲線下面積（AUC）を、無作為に選んだ陽性例が陰性例より高いスコアを得る確率として解釈し、Mann–Whitney U統計量との関係を示した論文。AUCの標準誤差、信頼区間、検出力の計算も扱い、rStats.jsの`roc`・`auc`の定義と推測の基礎となる。",
+        "en": "This paper interprets the area under the ROC curve (AUC) as the probability that a randomly selected positive case receives a higher score than a randomly selected negative case and establishes its relationship to the Mann–Whitney U statistic. It also discusses standard errors, confidence intervals, and power for AUC, providing the basis for rStats.js's `roc` and `auc` definitions and inference."
+      }
+    },
+    "hanley1988": {
+      "note": {
+        "ja": "ROC曲線を適合する際に広く使われるbinormalモデルの仮定が、真の分布形から多少外れていても実用上どの程度頑健かを検討した論文。別の分布モデルが真であっても、binormal適合との差が標本変動や評価カテゴリ数に比べて小さい場合があることを論じる。rStats.jsのbinormal ROC平滑化の仮定と限界を説明する資料である。",
+        "en": "This paper examines the practical robustness of the binormal model commonly used to fit ROC curves when the true distributions depart from the binormal form. It argues that alternative underlying distributions can yield binormal fits that differ little in practice, especially relative to sampling variation and the limited number of rating categories. It provides context for the assumptions and limitations of binormal ROC smoothing in rStats.js."
+      }
+    },
+    "harbord2006": {
+      "note": {
+        "ja": "二値アウトカムのメタ解析でファンネルプロットの非対称性、すなわちsmall-study effectsを検定する修正回帰法を提案した論文。効率スコアとその分散（Fisher情報）に基づき、効果量の大きさやイベント数が少ない場合に従来のEgger型検定で生じる偽陽性率の問題を改善する。異質性が大きい場合には、どの検定も一様に良好ではないという限界も示す。",
+        "en": "This paper proposes a modified regression test for funnel-plot asymmetry, or small-study effects, in meta-analyses of binary outcomes. It uses an efficient score and its variance (Fisher information) to address inflated false-positive rates of conventional Egger-type tests when treatment effects are large or event counts are small. It also shows that no proposed test has uniformly good properties when between-study heterogeneity is large."
+      }
+    },
+    "harding1984": {
+      "note": {
+        "ja": "Mann–Whitney U検定およびk標本Jonckheere U統計量の帰無分布を、生成関数を利用して少ない記憶量で計算するアルゴリズムを提案した論文。必要な裾確率だけを計算する効率化も可能である。rStats.jsの`dwilcox`・`pwilcox`・`qwilcox`・`rwilcox`における正確分布計算の方法論的出典となる。",
+        "en": "This paper proposes a low-memory algorithm for calculating the null distributions of the Mann–Whitney U statistic and the k-sample Jonckheere U statistic by exploiting their generating functions. It can also restrict computation to a desired tail area for greater efficiency. It provides the methodological source for exact distribution calculations in rStats.js's `dwilcox`, `pwilcox`, `qwilcox`, and `rwilcox`."
+      }
+    },
+    "harrington_fleming1982": {
+      "note": {
+        "ja": "右打ち切り生存データに対するk標本線形順位検定の族を提案した論文。通常のlog-rank検定と、Peto–Peto型一般化Wilcoxon検定を特殊例として含み、重み付き順位統計量の漸近分布と検出力を扱う。rStats.jsの`survdiff`におけるlog-rankおよび重み付き検定の方法論的背景となる。",
+        "en": "This paper proposes a family of k-sample linear-rank tests for right-censored survival data. The family includes the ordinary log-rank test and a test essentially equivalent to the Peto–Peto generalized Wilcoxon test, and the paper studies the asymptotic distributions and power of the weighted rank statistics. It provides methodological background for log-rank and weighted tests in rStats.js's `survdiff`."
+      }
+    },
+    "hartigan_wong1979": {
+      "note": {
+        "ja": "Hartigan–Wong法によるk-meansクラスタリングのアルゴリズムAS 136を提示した論文。各観測を逐次的に移動させて群内平方和を改善する効率的な最適移動法を説明する。rStats.jsの`kmeans(algorithm=\"Hartigan-Wong\")`の直接の方法論的出典であり、`classIntervals`の階級区間生成法の原著ではない。",
+        "en": "This paper presents Algorithm AS 136, the Hartigan–Wong algorithm for k-means clustering. It describes an efficient optimal-transfer procedure that moves observations between clusters to improve the within-cluster sum of squares. It is the direct methodological source for `kmeans(algorithm=\"Hartigan-Wong\")` in rStats.js, not an original source for class-interval construction in `classIntervals`."
+      }
+    },
+    "hartung_knapp2001": {
+      "note": {
+        "ja": "二値アウトカムを持つ対照臨床試験のメタ解析で、ランダム効果モデルの統合効果検定に用いる分散推定量を改良し、検定の有意水準をより適切に保つ方法を提案した論文。Hartung–Knapp型の分散補正とt分布による推論の初期文献の一つである。ただし本論文の対象は二値アウトカムであり、連続アウトカムを含む一般的なメタ解析への拡張は関連する後続文献と併せて参照する。",
+        "en": "This paper proposes a refined variance estimator for testing the overall treatment effect in random-effects meta-analysis of controlled clinical trials with binary outcomes. The refinement improves control of the prescribed significance level and is one of the early sources for Hartung–Knapp-type variance adjustment and t-based inference. Its direct scope is binary outcomes; extensions to general meta-analysis, including continuous outcomes, should be supported by related later papers as well."
+      }
+    },
+    "harvey_leybourne_newbold1997": {
+      "note": {
+        "ja": "2つの予測系列の平均二乗予測誤差が等しいかを検定するDiebold–Mariano検定の小標本特性を検討し、検定統計量の修正法を比較・推奨した論文。Harvey–Leybourne–Newbold（HLN）補正は、有限標本でのサイズ歪みを抑えるための修正であり、rStats.jsの`dmTest`に対応する。",
+        "en": "This paper studies the small-sample behaviour of tests for equality of mean squared prediction errors between two forecast series and compares modifications to the test statistic. The Harvey–Leybourne–Newbold (HLN) correction is designed to reduce finite-sample size distortion and is implemented by rStats.js's `dmTest`."
+      }
+    },
+    "harvey1989_book": {
+      "note": {
+        "ja": "トレンド、季節、循環、不規則成分などの潜在成分から構成する構造時系列モデルと、状態空間表現・Kalmanフィルタ・Kalmanスムーザを体系化した教科書。ARIMAとは異なる成分解釈に基づく予測と平滑化を扱い、rStats.jsの`structTS`および`tsSmooth`の理論的背景となる。",
+        "en": "This textbook develops structural time-series models built from latent components such as trend, seasonality, cycles, and irregular variation, together with their state-space representation, Kalman filter, and Kalman smoother. It covers forecasting and smoothing based on interpretable components rather than the ARIMA formulation and provides theoretical background for rStats.js's `structTS` and `tsSmooth`."
+      }
     }
   }
 }
