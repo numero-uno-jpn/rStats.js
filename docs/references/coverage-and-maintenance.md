@@ -277,7 +277,7 @@ The new `references-review.json` file contains one review entry for every canoni
 
 The new `references-locales.json` file contains annotation text only. It is keyed by existing reference IDs and supports `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. It must not duplicate bibliographic metadata or API/source-file lists. Only fact-checked annotations should be treated as approved; provisional drafts must remain marked `needs_review` in the ledger.
 
-The current ledger has 667 entries, 42 records with documented screening issues, and 133 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
+The current ledger has 667 entries, 45 records with documented screening issues, and 147 bilingual Japanese/English draft annotations. These are partial screening results, not completion of the full audit. Save and commit each validated batch to the current audit branch. Before each commit, verify that the three protected source datasets are unchanged and that every locale/review ID resolves to the normalized index.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
 
@@ -290,3 +290,5 @@ The screening also found that the two Boost.Math source commits cited by `boost_
 The `chatfield_yar1991` DOI in the protected bibliography is incorrect: the publisher DOI ends in uppercase `Y` (`10.1016/0169-2070(91)90030-Y`), not the digit `2`. The `cheng1978` record also lacks the ACM DOI `10.1145/359460.359482`. Both discrepancies are recorded for later bibliography maintenance.
 
 The two 2003 first-edition `Sample Size Calculations in Clinical Research` entries (`chow_shao_wang2003_book` and `chow_wang_shao2003_book`) are the same book. The title-page/catalog author order is Chow, Wang, Shao; the former record reverses the final two authors. Both IDs remain pending deduplication.
+
+The `conger1980` note distinguishes Conger's coefficient variant from an exact hypothesis test. The `connor1987` note distinguishes Connor's conservative matched-pair sample-size approximation from Duffy's exact-power method. These are annotation corrections, not changes to the protected bibliography.
