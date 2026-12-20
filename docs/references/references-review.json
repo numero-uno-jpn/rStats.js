@@ -4282,13 +4282,35 @@
     },
     "chow_shao_wang2003_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate ID and author order",
+            "existingValue": "Authors recorded as Chow, Shao, Wang",
+            "proposedValue": "Canonical record with author order Chow, Wang, Shao; retain duplicate IDs until approved deduplication",
+            "explanation": "The two 2003 first-edition records identify the same book. The title-page/catalog author order is Shein-Chung Chow, Hansheng Wang, Jun Shao. The chow_shao_wang2003_book record has the latter two authors reversed. Preserve both IDs until the deduplication workflow is approved."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "CiNii Books / Google Books",
+            "url": "https://ci.nii.ac.jp/ncid/BA62445495?l=en",
+            "checkedOn": "2026-12-20",
+            "supports": "First-edition record: title, 2003, Marcel Dekker/CRC imprint, ISBN 0824709705, 358 pages and editors Chow, Shao, Wang; Google Books' title page/catalog shows author order Chow, Wang, Shao, exposing the mismatch in this record.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4304,13 +4326,35 @@
     },
     "chow_wang_shao2003_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
+        "issues": [
+          {
+            "field": "duplicate ID and author order",
+            "existingValue": "Separate ID for same 2003 first edition; authors Chow, Wang, Shao",
+            "proposedValue": "Canonical record with author order Chow, Wang, Shao; retain duplicate IDs until approved deduplication",
+            "explanation": "The two 2003 first-edition records identify the same book. The title-page/catalog author order is Shein-Chung Chow, Hansheng Wang, Jun Shao. The chow_shao_wang2003_book record has the latter two authors reversed. Preserve both IDs until the deduplication workflow is approved."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Google Books / CRC Press catalog metadata",
+            "url": "https://books.google.com/books?id=UlFU5cyFJvwC",
+            "checkedOn": "2026-12-20",
+            "supports": "First-edition title page/catalog: authors Shein-Chung Chow, Hansheng Wang, Jun Shao; CRC Press, 4 March 2003, 358 pages and ISBN 9780824748234.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4326,13 +4370,28 @@
     },
     "chow2008_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "NLM Catalog / Chapman & Hall–CRC",
+            "url": "https://www.ncbi.nlm.nih.gov/nlmcatalog/101301266",
+            "checkedOn": "2026-12-20",
+            "supports": "Second edition, 2008, authors Chow, Shao, Wang, Chapman & Hall/CRC Biostatistics Series 20, 465 pages and ISBN 9781584889823.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4348,13 +4407,28 @@
     },
     "christensen2019_ordinal": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN archive / ordinal package vignette",
+            "url": "https://cran.r-project.org/src/contrib/Archive/ordinal/ordinal_2019.12-10.tar.gz",
+            "checkedOn": "2026-12-20",
+            "supports": "Archived package version 2019.12-10 and its clm_article vignette; the document is versioned software documentation, not the original cumulative-link model paper.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4370,13 +4444,28 @@
     },
     "ckmeans_manual_2026": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN official reference manual",
+            "url": "https://cran.r-project.org/web/packages/Ckmeans.1d.dp/refman/Ckmeans.1d.dp.html",
+            "checkedOn": "2026-12-20",
+            "supports": "Version 4.3.6 manual; package Date 2026-07-25 and Date/Publication 2026-07-26; confirms year 2026.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4392,13 +4481,28 @@
     },
     "ckmeans2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "The R Journal",
+            "url": "https://journal.r-project.org/articles/RJ-2011-015/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 3, issue 2, pages 29–33, 2011 and DOI; article describes exact one-dimensional k-means via dynamic programming.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4414,13 +4518,28 @@
     },
     "classint_manual_2025": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CRAN official package page",
+            "url": "https://cran.r-project.org/web/packages/classInt/index.html",
+            "checkedOn": "2026-12-20",
+            "supports": "Version 0.4-11, published 2025-01-08, authors/contributors, DOI and official manual availability.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4436,13 +4555,28 @@
     },
     "cleveland_devlin1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1988.10478639",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 83, issue 403, pages 596–610 and DOI; abstract describes multivariate locally weighted regression.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4458,13 +4592,28 @@
     },
     "cleveland_grosse_shyu1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Statistical Models in S chapter text / publisher catalog",
+            "url": "https://mathematics.foi.hr/Rprojekti/knjige/statistical-models-in-s.pdf#page=160",
+            "checkedOn": "2026-12-20",
+            "supports": "Chapter title, authors, book, 1992, chapter 5 and pages 309–376; chapter begins on page 145 and contents give the section range.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4480,13 +4629,28 @@
     },
     "cleveland_grosse1991": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Statistics and Computing",
+            "url": "https://doi.org/10.1007/BF01890836",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 1, issue 1, pages 47–62, 1991 and DOI.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4502,13 +4666,28 @@
     },
     "cleveland1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1979.10481038",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, journal, volume 74, issue 368, pages 829–836, 1979 and DOI; abstract describes robust locally weighted regression.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4524,13 +4703,28 @@
     },
     "cleveland1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR / The American Statistician",
+            "url": "https://www.jstor.org/stable/2683591",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 35, issue 1, page 54, 1981 and DOI; issue contents identify the LOWESS program paper.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4546,13 +4740,28 @@
     },
     "cleveland1990_stl": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Official Statistics article full text",
+            "url": "https://math.unm.edu/~lil/Stat581/STL.pdf",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, journal, volume 6, issue 1, pages 3–73, 1990 and abstract on STL decomposition.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -4568,13 +4777,28 @@
     },
     "clopper_pearson1934": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher or journal",
+          "edition/volume/issue/pages",
+          "DOI/ISBN where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic / Biometrika",
+            "url": "https://academic.oup.com/biomet/article-abstract/26/4/404/291538",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 26, issue 4, pages 404–413, December 1934 and DOI.",
+            "notes": "Ninth screening batch; publisher, journal, CRAN, or authoritative library sources."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
