@@ -45,7 +45,7 @@ The review workflow keeps the existing bibliography, normalized index, and API c
 
 `references-locales.json` stores annotation text only, keyed by the canonical reference ID. It does not duplicate authors, titles, dates, publication venues, identifiers, or API/source-file metadata. The supported locale codes are `ja`, `en`, `de`, `es`, `fr`, `ko`, `pt`, and `zh`. Unreviewed translations are omitted rather than represented by empty strings or placeholders.
 
-The initial review-ledger setup covers all 667 IDs. The screening passes to date recorded 42 references with bibliographic or annotation issues for follow-up and saved 133 Japanese/English annotation drafts. Those drafts are marked `needs_review`; they are not presented as approved translations. The evidence and issue descriptions are provisional screening records, not a claim that all applicable fields or all 667 annotations have been fully verified. Continue in small batches, update the ledger with exact authoritative evidence, and validate cross-file ID coverage after each batch.
+The initial review-ledger setup covers all 667 IDs. The screening passes to date recorded 45 references with bibliographic or annotation issues for follow-up and saved 147 Japanese/English annotation drafts. Those drafts are marked `needs_review`; they are not presented as approved translations. The evidence and issue descriptions are provisional screening records, not a claim that all applicable fields or all 667 annotations have been fully verified. Continue in small batches, update the ledger with exact authoritative evidence, and validate cross-file ID coverage after each batch.
 
 The review ledger also records a suspected duplicate pair: `anderson_darling1954` and `anderson1954` contain identical bibliographic metadata. Both records remain intact pending an explicit deduplication decision.
 
@@ -58,3 +58,5 @@ The screening also found that the two Boost.Math source commits cited by `boost_
 The `chatfield_yar1991` DOI in the protected bibliography is incorrect: the publisher DOI ends in uppercase `Y` (`10.1016/0169-2070(91)90030-Y`), not the digit `2`. The `cheng1978` record also lacks the ACM DOI `10.1145/359460.359482`. Both discrepancies are recorded for later bibliography maintenance.
 
 The two 2003 first-edition `Sample Size Calculations in Clinical Research` entries (`chow_shao_wang2003_book` and `chow_wang_shao2003_book`) are the same book. The title-page/catalog author order is Chow, Wang, Shao; the former record reverses the final two authors. Both IDs remain pending deduplication.
+
+The `conger1980` note distinguishes Conger's coefficient variant from an exact hypothesis test. The `connor1987` note distinguishes Connor's conservative matched-pair sample-size approximation from Duffy's exact-power method. These are annotation corrections, not changes to the protected bibliography.
