@@ -31,8 +31,8 @@
     },
     "lancaster1961": {
       "note": {
-        "ja": "離散分布に基づく検定で mid-p 値を論じた論文。観測結果と同じ確率を持つ部分の確率質量を半分だけ加えることで、通常の正確検定に生じる保守性を緩和する考え方を示す。",
-        "en": "This paper discusses the mid-p value for tests based on discrete distributions. The approach adds half the probability mass associated with the observed outcome, reducing the conservatism that can arise with conventional exact tests."
+        "ja": "離散分布に基づく検定でmid-p値を用いる方法を提案した論文。観測値と同じ確率を持つ部分を半分だけ数えることで、Fisherの正確確率検定などの保守性を緩和する。mid-pは離散性による過度の保守性との折衷案であり、通常の意味での厳密な正確検定のサイズ保証（第一種過誤率が常に名目水準以下）を維持するものではない。",
+        "en": "This paper proposes the use of mid-p values in tests based on discrete distributions. By counting only half of the probability mass tied with the observed outcome, it reduces the conservatism of procedures such as Fisher's exact test. Mid-p is a compromise against excessive conservatism caused by discreteness; it does not retain the strict size guarantee of an exact test in the usual sense that the type I error rate is always bounded by the nominal level."
       }
     },
     "fagerland2013": {
@@ -2559,6 +2559,60 @@
       "note": {
         "ja": "Kruskal–Wallis検定を導入した原著論文。独立したk群の観測値を全体で順位付けし、群ごとの順位和からH統計量を計算して、同一母集団からの標本という帰無仮説を検定する。小標本での近似や正確表も扱う。rStats.jsの`kruskalTest`の直接の方法論的出典である。",
         "en": "This is the original paper introducing the Kruskal–Wallis test. It ranks observations from k independent groups jointly, computes the H statistic from the group rank sums, and tests the null hypothesis that the samples come from the same population. It also discusses approximations and exact tables for small samples. It is the direct methodological source for rStats.js's `kruskalTest`."
+      }
+    },
+    "kruskal1964": {
+      "note": {
+        "ja": "非計量多次元尺度法（nonmetric MDS）を、順位関係への適合度を最小化するストレス関数として定式化した原著論文。Stress-1を導入し、0.20・0.10・0.05・0.025などの値を適合度の目安として示したが、これらは経験的なrough guideであり、普遍的な合否基準ではない。rStats.jsの`isoMDS`の方法論的出典である。",
+        "en": "This is the original paper formalizing nonmetric multidimensional scaling (MDS) as minimization of a stress function measuring fit to rank relationships. It introduces Stress-1 and gives values such as 0.20, 0.10, 0.05, and 0.025 as rough guides to fit quality; these are empirical heuristics, not universal pass/fail thresholds. It is the methodological source for rStats.js's `isoMDS`."
+      }
+    },
+    "kumaraswamy1980": {
+      "note": {
+        "ja": "下限・上限を持つ確率過程に対する一般化二重有界確率密度（DB-PDF）を提案した論文。1976年のsine-power分布を拡張し、内部にモードがある場合に限らない二重有界分布を構成し、推定と乱数生成の例を示す。rStats.jsの`dKumaraswamy`・`pKumaraswamy`・`qKumaraswamy`・`rKumaraswamy`の分布形と生成法の原著である。",
+        "en": "This paper proposes a generalized double-bounded probability density function (DB-PDF) for processes bounded below and above. It extends the 1976 sine-power distribution to cases not restricted to an interior mode and illustrates estimation and random-variate generation. It is the original source for the distribution form and generation method in rStats.js's `dKumaraswamy`, `pKumaraswamy`, `qKumaraswamy`, and `rKumaraswamy`."
+      }
+    },
+    "kuznetsova2017": {
+      "note": {
+        "ja": "Rの`lmerTest`パッケージによる線形混合効果モデルの固定効果検定と推定を解説したソフトウェア論文。Satterthwaite近似による分母自由度、Kenward–Roger法との連携、Type I/II/III ANOVA、線形コントラスト検定などを実装する。rStats.jsの`lmerTest`・`lmerAnova`・`lmerContrast`におけるSatterthwaite推論のソフトウェア上の出典である。",
+        "en": "This software paper describes tests and inference for fixed effects in linear mixed-effects models implemented by R's `lmerTest` package. It covers denominator degrees of freedom using the Satterthwaite approximation, integration with the Kenward–Roger method, Type I/II/III ANOVA, and tests of linear contrasts. It is the software source for Satterthwaite inference in rStats.js's `lmerTest`, `lmerAnova`, and `lmerContrast`."
+      }
+    },
+    "lakens2013": {
+      "note": {
+        "ja": "t検定・一元配置ANOVAの効果量を計算し、研究間で比較可能な形で報告するための実践的レビュー。Cohenのd、Hedgesのg、η²、ω²、信頼区間の計算例を示し、効果量の選択と報告を説明する。rStats.jsの`hedgesG`・`etaSquared`・`omegaSquared`の実務的な計算・報告の背景資料であり、各効果量の原著ではない。",
+        "en": "This practical review explains how to calculate and report effect sizes for t-tests and one-way ANOVA in ways that facilitate comparisons across studies. It gives examples for Cohen's d, Hedges' g, η², ω², and confidence intervals, and discusses effect-size selection and reporting. It provides practical background for `hedgesG`, `etaSquared`, and `omegaSquared` in rStats.js, not the original source of each effect-size measure."
+      }
+    },
+    "lakens2017": {
+      "note": {
+        "ja": "意味のある最小効果量を事前に定め、その範囲内に効果があるかを検定する等価性検定の実践的解説。TOSTの考え方、等価限界の設定、t検定・相関・メタ解析への応用を示し、非有意結果だけから「効果がない」と結論する誤りを説明する。rStats.jsの`tsumTOST`におけるTOSTと最小効果検定の理論・実務資料である。",
+        "en": "This practical guide explains equivalence testing by prespecifying the smallest effect size of interest and testing whether the effect lies within those bounds. It covers TOST, setting equivalence bounds, and applications to t-tests, correlations, and meta-analysis, explaining why a nonsignificant result alone does not establish the absence of an effect. It is a theoretical and practical reference for TOST and minimal-effect testing in rStats.js's `tsumTOST`."
+      }
+    },
+    "lance_williams1967": {
+      "note": {
+        "ja": "階層的クラスタリングにおけるクラスタ間距離の更新を、4つの係数によるLance–Williams再帰式に統一した原著論文。single、complete、average、McQuitty、centroid、medianなどのlinkage法を共通形式で表す。rStats.jsの`hclust`および`classIntervals(style=\"hclust\")`の距離更新の出典であり、既成の樹形図を切る`cutree`自体の方法論的出典ではない。",
+        "en": "This is the original paper expressing updates of between-cluster distances in hierarchical clustering through the Lance–Williams recurrence with four coefficients. It represents single, complete, average, McQuitty, centroid, and median linkage methods in a common form. It is the source for distance updates in rStats.js's `hclust` and `classIntervals(style=\"hclust\")`, not for the separate operation of cutting an existing dendrogram in `cutree`."
+      }
+    },
+    "landis_heyman_koch1978": {
+      "note": {
+        "ja": "三元分割表における平均部分関連を評価する検定を比較・検討したレビュー論文。層別変数を調整した条件付き関連について、一般化Cochran–Mantel–Haenszel統計量を含む複数の検定の性質と適用条件を整理する。rStats.jsの`mantelhaenTest`のI×J×K表への一般化の根拠となるが、通常の2×2×K CMH検定そのものの原著ではない。",
+        "en": "This review compares tests for average partial association in three-way contingency tables. For conditional association adjusted for a stratifying variable, it discusses the properties and conditions of several tests, including generalized Cochran–Mantel–Haenszel statistics. It supports the generalization of rStats.js's `mantelhaenTest` to I×J×K tables, but is not the original source of the ordinary 2×2×K CMH test."
+      }
+    },
+    "landis1977": {
+      "note": {
+        "ja": "カテゴリデータにおける観察者間一致を評価する一般的な統計手法と、κ型一致係数を提示した論文。Landis–Kochの解釈区分（slight、fair、moderate、substantial、almost perfect）は広く引用されるが、著者ら自身も任意の目安として提示しており、普遍的な判定基準ではない。rStats.jsの`kappa2`・`kappaMulti`の一致度解釈の参考資料である。",
+        "en": "This paper presents general statistical methods for assessing inter-observer agreement for categorical data and develops kappa-type agreement measures. The Landis–Koch labels (slight, fair, moderate, substantial, almost perfect) are widely quoted, but the authors present them as arbitrary guidelines, not universal decision thresholds. It is an interpretive reference for agreement measures in rStats.js's `kappa2` and `kappaMulti`."
+      }
+    },
+    "laney2002": {
+      "note": {
+        "ja": "二項・Poisson型の属性管理図で、時間変動や過分散により従来のp管理図の管理限界が不適切になる問題に対し、p′管理図を提案した論文。標準化した観測値のばらつきを用いて管理限界を調整し、サブグループサイズが異なる場合にも対応する。rStats.jsの属性管理図の背景資料であり、独立した過分散検定`qccOverdispersionTest`の原著ではない。",
+        "en": "This paper proposes the p′ chart for attribute data when time variation or overdispersion makes the conventional p-chart control limits inappropriate under binomial or Poisson assumptions. It adjusts control limits using the variability of standardized observations and accommodates varying subgroup sizes. It provides background for attribute control charts in rStats.js, but is not the original source of the separate overdispersion test `qccOverdispersionTest`."
       }
     }
   }
