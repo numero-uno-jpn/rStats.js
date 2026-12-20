@@ -21966,10 +21966,35 @@
     },
     "ripatti_palmgren2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.0006-341x.2000.01016.x",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 56, issue 4, pages 1016–1022, DOI, and publication history.",
+            "notes": "The publisher record confirms the multivariate log-normal frailty model and penalized partial-likelihood estimation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11129456/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, DOI, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21988,10 +22013,34 @@
     },
     "roberts1959": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1959.10489860",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 1, issue 3, pages 239–250, DOI, and abstract.",
+            "notes": "The publisher abstract describes geometric moving averages and their use in control-chart tests."
+          },
+          {
+            "source": "Original article PDF",
+            "url": "https://www.stat.cmu.edu/technometrics/59-69/VOL-01-03/v0103239.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original title page, author, issue date August 1959, and pages 239–250.",
+            "notes": "The original article copy confirms the printed issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22010,10 +22059,33 @@
     },
     "robertson_wright_dykstra1988_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "series",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Tokyo Metropolitan University Library catalogue",
+            "url": "https://opactmu.lib.tmu.ac.jp/iwjs0013opc/ctlsrh.do?locale=ja&ncid=BA03873521&search_mode=detail&tab_num=0",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, Wiley, 1988, ISBN 0-471-91787-7, series, and xix + 521 pages.",
+            "notes": "The library record confirms the protected ISBN and complete book extent."
+          },
+          {
+            "source": "Google Books",
+            "url": "https://books.google.com/books?id=sqZfQgAACAAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, 1988, Wiley, ISBN 9780471917878, and 521-page extent.",
+            "notes": "The book-level record independently confirms the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22032,10 +22104,36 @@
     },
     "robin2011": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID",
+          "PMCID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature / BMC Bioinformatics (official publisher)",
+            "url": "https://link.springer.com/article/10.1186/1471-2105-12-77",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, seven authors and order, journal, volume 12, article number 77, DOI, publication date 17 March 2011, and abstract.",
+            "notes": "The publisher page confirms the software article and its article-number citation."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21414208/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors and order, publication date, journal, volume, article number, DOI, PMID, and PMCID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22054,10 +22152,35 @@
     },
     "robins_breslow_greenland1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR (official journal archive; issue table of contents)",
+            "url": "https://www.jstor.org/stable/i323078",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, three authors and order, journal, volume 42, issue 2, pages 311–323, and DOI 10.2307/2531052.",
+            "notes": "The June 1986 issue contents list the article and confirm the protected DOI."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3741973/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, date, journal, volume, issue, pages, and PMID.",
+            "notes": "PubMed independently confirms the original article and its Mantel–Haenszel variance estimator."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22076,10 +22199,35 @@
     },
     "robins2000": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10955408/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 11, issue 5, pages 550–560, DOI, PMID, and abstract.",
+            "notes": "The abstract introduces marginal structural models and inverse-probability-of-treatment weighting for time-varying confounding."
+          },
+          {
+            "source": "Lippincott Williams & Wilkins (official journal publisher DOI)",
+            "url": "https://doi.org/10.1097/00001648-200009000-00011",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the 2000 Epidemiology article.",
+            "notes": "The DOI is confirmed by PubMed and resolves to the original article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22098,10 +22246,34 @@
     },
     "rosenbaum_rubin1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/70/1/41/240879",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 70, issue 1, pages 41–55, DOI, and publication history.",
+            "notes": "The publisher confirms the original propensity-score paper and the 1983 issue date."
+          },
+          {
+            "source": "Oxford Academic (issue table of contents)",
+            "url": "https://academic.oup.com/biomet/issue/70/1",
+            "checkedOn": "2026-12-21",
+            "supports": "Article title, authors, volume, issue, page range, and DOI.",
+            "notes": "The issue contents independently confirm the citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22120,10 +22292,41 @@
     },
     "rosenbaum_rubin1985": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00031305.1985.10479383",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 39, issue 1, pages 33–38, publisher DOI, and abstract.",
+            "notes": "The publisher page confirms the article and its multivariate matched-sampling method."
+          },
+          {
+            "source": "JSTOR (official journal archive)",
+            "url": "https://www.jstor.org/stable/2683903",
+            "checkedOn": "2026-12-21",
+            "supports": "Same title, authors, issue citation, pages 33–38, and JSTOR DOI 10.2307/2683903.",
+            "notes": "The JSTOR identifier is an additional DOI for the same article; the publisher DOI in the protected record also resolves correctly."
+          },
+          {
+            "source": "Harvard DASH institutional repository",
+            "url": "https://dash.harvard.edu/entities/publication/73120378-8487-6bd4-e053-0100007fdf3b",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, year, publisher, volume, issue, pages, and DOI.",
+            "notes": "The institutional record independently confirms the 1985 issue citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22142,10 +22345,41 @@
     },
     "rosner1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1983.10487848",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author Bernard Rosner, journal, volume 25, issue 2, pages 165–172, publisher DOI, and abstract.",
+            "notes": "The publisher record confirms the generalized ESD many-outlier procedure."
+          },
+          {
+            "source": "Carnegie Mellon University (original article PDF)",
+            "url": "https://www.stat.cmu.edu/technometrics/80-89/VOL-25-02/v2502165.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Original article first page, title, author, issue, pages, and date May 1983.",
+            "notes": "The original article copy confirms the printed citation."
+          },
+          {
+            "source": "National Diet Library Search",
+            "url": "https://ndlsearch.ndl.go.jp/books/R100000136-I1360292620436198912",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, issue, pages, and JSTOR DOI 10.2307/1268549.",
+            "notes": "The JSTOR DOI is an additional identifier for the same article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -22164,10 +22398,33 @@
     },
     "rosner2006_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "edition",
+          "ISBN",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "WorldCat / library catalogue",
+            "url": "https://search.worldcat.org/title/58918467",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, sixth edition, Thomson Brooks/Cole, 2006, ISBN 0-534-41820-1, and book extent.",
+            "notes": "The catalogue confirms the protected ISBN and sixth edition."
+          },
+          {
+            "source": "Tokyo Metropolitan University Library catalogue",
+            "url": "https://ci.nii.ac.jp/ncid/BA80534010",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, sixth edition, 2006, publisher, and ISBN.",
+            "notes": "The national library record independently confirms the edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
