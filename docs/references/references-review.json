@@ -16653,7 +16653,7 @@
               "Madow WG",
               "Mann HB"
             ],
-            "explanation": "The full book title page and library catalogues identify five editors. The protected index records only Ingram Olkin."
+            "explanation": "The book's full editor list contains five names. The protected record lists only Ingram Olkin."
           }
         ],
         "evidence": [
@@ -16661,22 +16661,22 @@
             "source": "CiNii / National Institute of Informatics",
             "url": "https://cir.nii.ac.jp/crid/1573950400526848896",
             "checkedOn": "2026-12-21",
-            "supports": "Chapter title, author H. Levene, 1960, Stanford University Press, container title, and pages 278–292.",
+            "supports": "Chapter title, author H. Levene, 1960, Stanford University Press, containing book, and pages 278–292.",
             "notes": "The record matches the protected chapter citation."
+          },
+          {
+            "source": "Oxford Academic contemporary book review",
+            "url": "https://academic.oup.com/jrsssa/article/124/2/250/7102026",
+            "checkedOn": "2026-12-21",
+            "supports": "The book's full title, five editors, Stanford University Press, 1960, and 517-page extent.",
+            "notes": "The review explicitly lists I. Olkin, S. G. Ghurye, W. Hoeffding, W. G. Madow, and H. B. Mann as editors."
           },
           {
             "source": "Google Books (digitized original volume)",
             "url": "https://books.google.com/books/about/Contributions_to_Probability_and_Statist.html?id=hHpEAAAAIAAJ",
             "checkedOn": "2026-12-21",
-            "supports": "Book title, Stanford University Press, 1960, 517-page extent, and table of contents.",
-            "notes": "The digitized volume confirms the containing book; its full title page and catalogues identify the editors as Ingram Olkin, S. G. Ghurye, Wassily Hoeffding, William G. Madow, and Herbert B. Mann."
-          },
-          {
-            "source": "KAIST Library catalogue",
-            "url": "https://library.kaist.ac.kr/search/detail/view.do?bibCtrlNo=7587",
-            "checkedOn": "2026-12-21",
-            "supports": "Full editor statement 'Edited by Ingram Olkin' and the Stanford University Press 1960 book record.",
-            "notes": "The catalogue lists Olkin as lead editor and confirms the 1960 volume; the complete editor list is available from the title page/canonical book records."
+            "supports": "Book title, Stanford University Press, 1960, 517-page extent, and table of contents containing Levene's chapter.",
+            "notes": "The digitized volume confirms the chapter's location in the book."
           }
         ]
       },
@@ -16711,18 +16711,18 @@
         "issues": [],
         "evidence": [
           {
-            "source": "Wiley / Google Books book record",
+            "source": "Google Books / Wiley book record",
             "url": "https://books.google.com/books/about/Sampling_of_Populations.html?id=7vcYAQAAIAAJ",
             "checkedOn": "2026-12-21",
             "supports": "Title, authors and order, third edition, 1999, Wiley, Wiley Series in Survey Methodology, ISBN 0-471-15575-6 / 9780471155751, and 568-page extent.",
-            "notes": "The publisher-derived book record confirms the protected ISBN, edition, and year."
+            "notes": "The book-level record confirms the protected ISBN, edition, and year."
           },
           {
             "source": "Open British National Bibliography",
             "url": "https://obnb.uk/p8064052-sampling-of-populations-methods-and-applications",
             "checkedOn": "2026-12-21",
             "supports": "Title, author and contributor, 1999, Wiley, third edition, ISBN, and xxxi + 525 pages.",
-            "notes": "The national bibliography independently confirms the ISBN and edition; pagination differs by catalogue treatment of preliminary matter."
+            "notes": "The national bibliography independently confirms the ISBN and edition; page extents differ by treatment of preliminary matter."
           }
         ]
       },
@@ -16768,7 +16768,7 @@
             "url": "https://pure.psu.edu/en/publications/balancing-covariates-via-propensity-score-weighting/",
             "checkedOn": "2026-12-21",
             "supports": "Authors and order, issue year 2018, journal, volume, issue, pages, and DOI.",
-            "notes": "The institutional record confirms the full 2018 issue citation."
+            "notes": "The institutional record confirms the 2018 issue citation."
           }
         ]
       },
