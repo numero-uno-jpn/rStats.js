@@ -21058,10 +21058,27 @@
     },
     "pillai1955": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/annals-of-mathematical-statistics/volume-26/issue-1/Some-New-Test-Criteria-in-Multivariate-Analysis/10.1214/aoms/1177728599.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 26, issue 1, pages 117–121, DOI, and abstract.",
+            "notes": "The official archive confirms the article citation and multivariate test criteria."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21080,10 +21097,34 @@
     },
     "pinheiro_bates1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/10618600.1995.10474663",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 4, issue 1, pages 12–35, DOI, and abstract.",
+            "notes": "The publisher page confirms the article and its approximations to the nonlinear mixed-effects log-likelihood."
+          },
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1360292618668994816",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, year, journal, volume, issue, pages, and DOI.",
+            "notes": "The Crossref-derived record independently confirms the full citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21102,10 +21143,36 @@
     },
     "pinheiro2000_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "publisher",
+          "edition",
+          "series",
+          "ISBN",
+          "eBook ISBN",
+          "book DOI",
+          "book extent"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer Nature (official book publisher)",
+            "url": "https://link.springer.com/book/10.1007/b98882",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, copyright year 2000, publisher, first edition, Statistics and Computing series, DOI, hardcover ISBN 9780387989570, eBook ISBN 9780387227474, and XVI + 528 pages.",
+            "notes": "The publisher record confirms the protected DOI and original hardcover ISBN."
+          },
+          {
+            "source": "Google Books / original book record",
+            "url": "https://books.google.com/books/about/Mixed_Effects_Models_in_S_and_S_PLUS.html?id=N3WeyHFbHLQC",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author order, 2000, Springer, ISBN 0-387-98957-9, and 528-page extent.",
+            "notes": "The library-derived record independently confirms the print ISBN and extent."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21124,10 +21191,28 @@
     },
     "polak_ribiere1969": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "publisher",
+          "language"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "NUMDAM (official digitized journal archive)",
+            "url": "https://www.numdam.org/item/M2AN_1969__3_1_35_0/",
+            "checkedOn": "2026-12-21",
+            "supports": "French title, authors and order, journal, volume 3, issue R1, pages 35–43, year 1969, publisher Dunod, Paris, and language French.",
+            "notes": "The archive provides the full original citation and the original French article PDF."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21146,10 +21231,34 @@
     },
     "portnoy_koenker1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/statistical-science/volume-12/issue-4/The-Gaussian-Hare-and-the-Laplacian-Tortoise-Computability-of-Squared-Error/10.1214/ss/1030037960.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 12, issue 4, pages 279–296, DOI, and abstract.",
+            "notes": "The publisher abstract describes computational complexity of squared-error and absolute-error estimators."
+          },
+          {
+            "source": "University of Illinois research portal",
+            "url": "https://experts.illinois.edu/en/publications/the-gaussian-hare-and-the-laplacian-tortoise-computability-of-squ/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, publication year, journal, volume, issue, pages, and DOI.",
+            "notes": "The institutional record independently confirms the article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21168,10 +21277,34 @@
     },
     "pratt1959": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1959.10501526",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 54, issue 287, pages 655–667, DOI, and abstract.",
+            "notes": "The abstract describes treatment of zeros and ties in Wilcoxon signed-rank procedures and explains the resulting null-distribution changes."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i314168",
+            "checkedOn": "2026-12-21",
+            "supports": "September 1959 JASA issue, title, author, pages 655–667, and JSTOR DOI 10.2307/2282543.",
+            "notes": "The issue contents independently confirm the article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21237,10 +21370,27 @@
     },
     "pregibon1981": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Institute of Mathematical Statistics / Project Euclid (official journal publisher)",
+            "url": "https://projecteuclid.org/journals/annals-of-statistics/volume-9/issue-4/Logistic-Regression-Diagnostics/10.1214/aos/1176345513.full",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 9, issue 4, pages 705–724, DOI, and abstract.",
+            "notes": "The publisher archive confirms the original logistic-regression diagnostic article."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21259,10 +21409,35 @@
     },
     "prentice1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biometrics/article-abstract/44/4/1033/2578290",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 44, issue 4, pages 1033–1048, DOI, and December 1988 publication date.",
+            "notes": "The publisher page confirms the complete citation and the generalized estimating-equation approach for correlated binary responses."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3233244/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, author, date, journal, volume, issue, pages, and PMID.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21281,10 +21456,34 @@
     },
     "przyborowski_wilenski1940": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/31/3-4/313/197497",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 31, combined issue 3–4, March 1940, pages 313–323, DOI, and publication date.",
+            "notes": "The publisher record confirms the full title, including the clover-seed application."
+          },
+          {
+            "source": "JSTOR (official issue table of contents)",
+            "url": "https://www.jstor.org/stable/i315410",
+            "checkedOn": "2026-12-21",
+            "supports": "March 1940 issue, article title, authors, pages 313–323, and JSTOR DOI.",
+            "notes": "The issue contents independently confirm the article citation."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -21303,10 +21502,34 @@
     },
     "pustejovsky_tipton2018": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/full/10.1080/07350015.2016.1247004",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 36, issue 4, pages 672–683, DOI, and publication history.",
+            "notes": "The publisher distinguishes online publication 12 June 2017 from the 2018 issue citation."
+          },
+          {
+            "source": "RePEc / publisher citation record",
+            "url": "https://ideas.repec.org/a/taf/jnlbes/v36y2018i4p672-683.html",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, journal, volume, issue, pages, year, and DOI.",
+            "notes": "The suggested citation confirms the 2018 issue year."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
