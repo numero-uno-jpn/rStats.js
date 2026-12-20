@@ -1144,6 +1144,90 @@
         "ja": "離散データの両側正確検定と、それに整合する信頼区間を整理した論文。両側p値の定義、正確検定とmid-p検定、信頼区間の対応関係を示し、Rのexact2x2パッケージの利用を説明する。",
         "en": "This paper describes two-sided exact tests and matching confidence intervals for discrete data. It discusses definitions of two-sided p-values, exact and mid-p tests, and the correspondence between tests and confidence intervals, and introduces the exact2x2 package for R."
       }
+    },
+    "feller1968_book": {
+      "note": {
+        "ja": "確率論の古典的な教科書の第3版。組合せ論、独立事象、二項・Poisson分布、確率過程、Markov連鎖、ランダムウォークなどを体系的に扱い、誕生日問題を含む確率計算の理論的背景となる。",
+        "en": "The third edition of a classic probability textbook. It systematically covers combinatorics, independent events, binomial and Poisson distributions, stochastic processes, Markov chains, and random walks, providing theoretical background for probability calculations including the birthday problem."
+      }
+    },
+    "ferrari_cribari_neto2004": {
+      "note": {
+        "ja": "平均と精度（分散）パラメータによるベータ回帰モデルを導入した原著論文。0と1の間にある連続比率データを、平均と説明変数の関係として最尤法でモデル化する。",
+        "en": "The original paper introducing beta regression parameterized by mean and precision (dispersion). It models continuous proportion outcomes in (0,1) using maximum likelihood, relating the mean to explanatory variables."
+      }
+    },
+    "filliben1975": {
+      "note": {
+        "ja": "正規確率プロットにおける標本順序統計量と理論正規分位点の相関を、正規性の検定統計量として用いる方法を提示した論文。一般的な確率プロット作成関数やRのplotting positionsの原著ではなく、確率プロット相関係数検定の出典である。",
+        "en": "This paper introduces the correlation between sample order statistics and theoretical normal quantiles in a normal probability plot as a test statistic for normality. It is the source for the probability-plot correlation coefficient test, not for general probability-plot functions or R plotting-position conventions."
+      }
+    },
+    "fine_gray1999": {
+      "note": {
+        "ja": "競合リスクの部分分布ハザードに対する比例ハザードモデルを提示した原著論文。Fine–Grayモデルは共変量と累積発生率の関係を評価するために用いられ、原因別ハザードモデルとは推定対象が異なる。",
+        "en": "The original paper introducing a proportional-hazards model for the subdistribution hazard of a competing risk. The Fine–Gray model assesses covariate relationships with cumulative incidence and has a different estimand from a cause-specific hazard model."
+      }
+    },
+    "fine1999": {
+      "note": {
+        "ja": "競合リスクの部分分布ハザードに対する比例ハザードモデルを提示した原著論文。Fine–Grayモデルは共変量と累積発生率の関係を評価するために用いられ、原因別ハザードモデルとは推定対象が異なる。このIDはfine_gray1999と同一論文の重複候補である。",
+        "en": "The original paper introducing a proportional-hazards model for the subdistribution hazard of a competing risk. The Fine–Gray model assesses covariate relationships with cumulative incidence and has a different estimand from a cause-specific hazard model. This ID is a duplicate candidate for the same article represented by fine_gray1999."
+      }
+    },
+    "firth_menezes2004": {
+      "note": {
+        "ja": "カテゴリカル説明変数の効果を参照カテゴリに依存せず表示する準分散（quasi-variances）を一般化し、推定法と近似誤差の評価を提示した論文。少数の準分散から任意のカテゴリ間コントラストの分散を近似できる。",
+        "en": "This paper develops quasi-variances for presenting effects of categorical predictors without dependence on a reference category. It provides estimation methods and approximation-error assessment, allowing variances of arbitrary contrasts to be approximated from a small set of quasi-variances."
+      }
+    },
+    "firth2003": {
+      "note": {
+        "ja": "参照カテゴリの選択に依存するカテゴリ効果の報告上の問題を解決するため、quasi-standard errorsを提案した論文。参照水準が異なる研究間でもカテゴリ効果を比較・統合しやすい表現方法を示す。",
+        "en": "This paper introduces quasi-standard errors to address problems in reporting categorical effects that depend on the chosen reference category. It provides a representation that makes categorical effects easier to compare and combine across studies using different reference levels."
+      }
+    },
+    "fisher1921": {
+      "note": {
+        "ja": "小標本から推定した相関係数の確率誤差と標本分布を扱う論文。相関係数の分布の歪みとFisherのz変換の基礎となる理論的結果を示し、相関係数の推測やメタ解析の背景資料となる。",
+        "en": "This paper studies the probable error and sampling distribution of a correlation coefficient estimated from a small sample. It develops theoretical results on the skewness of the correlation distribution and the basis for Fisher's z transformation, providing background for inference and meta-analysis of correlations."
+      }
+    },
+    "fisher1922": {
+      "note": {
+        "ja": "分割表のカイ二乗統計量の解釈と確率Pの計算を論じた論文。観測度数に基づく確率計算と、分割表における有意性の評価の歴史的背景を示す。",
+        "en": "This paper discusses interpretation of the chi-square statistic from contingency tables and calculation of the probability P. It provides historical background for probability calculations from observed counts and significance assessment in contingency tables."
+      }
+    },
+    "fisher1924_fdistribution": {
+      "note": {
+        "ja": "よく知られた複数の統計量の誤差関数を与える分布を扱った会議録論文。F分布を含む統計量の分布論的背景を示し、分散比に基づく推測の歴史的資料となる。",
+        "en": "A conference-proceedings paper on a distribution yielding the error functions of several well-known statistics. It provides historical distributional background for statistics including the F distribution and inference based on variance ratios."
+      }
+    },
+    "fisher1936": {
+      "note": {
+        "ja": "分類学的問題において複数の測定値を組み合わせる方法を提示した論文。群間分離を最大化する線形判別関数を導入し、Fisherの線形判別分析の原著として引用される。",
+        "en": "This paper presents methods for combining multiple measurements in taxonomic problems. It introduces a linear discriminant function that maximizes separation between groups and is cited as the original source for Fisher's linear discriminant analysis."
+      }
+    },
+    "fisher1958": {
+      "note": {
+        "ja": "与えられた数値を、群内分散が最小となるように複数群へ分割する実用的な方法と自動計算手順を提示した論文。Fisher–Jenks自然分類や一次元の最適区間分割の歴史的背景となる。",
+        "en": "This paper presents a practical method and automatic computational procedure for grouping a set of numbers so that within-group variance is minimized. It is historical background for Fisher–Jenks natural breaks and optimal one-dimensional interval partitioning."
+      }
+    },
+    "fleiss_tytun_ury1980": {
+      "note": {
+        "ja": "独立2群の二項比率を比較する標本数の近似式を、不均等割付にも適用できるよう拡張した論文。Casagrande–Pike–Smithの等標本数の式を一般化し、指定した有意水準と検出力に必要な標本数を近似する。",
+        "en": "This paper extends an approximate sample-size formula for comparing two independent binomial proportions to unequal allocation. It generalizes the equal-sample-size formula of Casagrande, Pike, and Smith and approximates the sample sizes required for a specified significance level and power."
+      }
+    },
+    "fleiss1969": {
+      "note": {
+        "ja": "Cohenのκ係数と重み付きκ係数の大標本分散・標準誤差を正しく計算する式を提示した論文。従来文献にあった過大評価方向の誤りを指摘し、信頼区間や検定で用いる近似分散を導く。",
+        "en": "This paper provides correct large-sample variance and standard-error formulas for Cohen's kappa and weighted kappa. It identifies overestimation errors in earlier formulas and derives approximate variances for confidence intervals and tests."
+      }
     }
   }
 }
