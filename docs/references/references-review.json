@@ -12449,10 +12449,33 @@
     },
     "huber1981_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "publisher",
+          "ISBN",
+          "series",
+          "book DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/0471725250",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, first publication date 19 February 1981, publisher, print ISBN, online ISBN, DOI, series, and book description.",
+            "notes": "The publisher record confirms the original 1981 book; the ISBN-10 0-471-41805-6 is the print ISBN-13 978-0-471-41805-4."
+          },
+          {
+            "source": "CiNii Books / National Institute of Informatics",
+            "url": "https://ci.nii.ac.jp/ncid/BA00816758",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, 1981, Wiley, ISBN-10, place of publication, series, and physical extent.",
+            "notes": "The library catalogue independently confirms the protected ISBN and original edition."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12471,10 +12494,27 @@
     },
     "hui2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v028i03",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, publication date, journal, volume 28, issue 3, pages 1–26, DOI, and abstract.",
+            "notes": "The abstract confirms the article describes the lawstat R package and its statistical methods for law, public policy, and biostatistics."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12493,10 +12533,35 @@
     },
     "humphry_cameron_gunn2004": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167587704001412",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 65, combined issues 3–4, pages 173–188, DOI, and abstract.",
+            "notes": "The publisher record matches the protected DOI and issue pagination."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15488269/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication date, title, authors, journal, volume, issue, pages, DOI, PMID, and abstract.",
+            "notes": "The abstract confirms the sample-size method accounts for imperfect diagnostic-test sensitivity and specificity."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12515,10 +12580,54 @@
     },
     "hunter_schmidt2015_meta_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified_with_issues",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "edition",
+          "publisher",
+          "publication year",
+          "ISBN",
+          "book DOI"
+        ],
+        "issues": [
+          {
+            "field": "publication year / format",
+            "existingValue": "2015",
+            "proposedValue": "2014 print publication; SAGE electronic catalogue also records a 2015 bibliographic edition and a 2017 online DOI publication",
+            "explanation": "SAGE's print catalogue and Google Books identify the third edition as published in February 2014, while SAGE's DOI record and some library catalogues carry 2015 and the DOI's online publication date is 2017. The protected year cannot be treated as unambiguously wrong without resolving the exact format/ISBN edition."
+          }
+        ],
+        "evidence": [
+          {
+            "source": "SAGE (official print-book publisher page)",
+            "url": "https://www.sagepub.com/shop/buy-a-book/methods-of-meta-analysis-3-240589",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, third edition, February 2014, 672 pages, and print-book description.",
+            "notes": "The official catalogue identifies the print third edition as February 2014."
+          },
+          {
+            "source": "SAGE (official electronic book DOI record)",
+            "url": "https://doi.org/10.4135/9781483398105",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors, third edition, publisher, bibliographic year 2015, and online publication date 31 January 2017.",
+            "notes": "The DOI record distinguishes the bibliographic year 2015 from the later online publication date."
+          },
+          {
+            "source": "National Agricultural Library / AGRIS",
+            "url": "https://agris.fao.org/search/en/providers/122535/records/65ddc76d7c7033e84be7ed15",
+            "checkedOn": "2026-12-21",
+            "supports": "2015 catalogue date, authors, third edition, ISBNs 9781483313085 and 9781483398105, and DOI.",
+            "notes": "The library record confirms the protected ISBN as one of the e-book identifiers but retains 2015 as a catalogue year."
+          },
+          {
+            "source": "Google Books",
+            "url": "https://books.google.com/books?id=GtF1AwAAQBAJ",
+            "checkedOn": "2026-12-21",
+            "supports": "Third edition, authors, SAGE, February 2014, 672 pages, and ISBN 9781483313085.",
+            "notes": "The book-level catalogue supports the 2014 print publication while showing the ISBN used in the protected record."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12537,10 +12646,27 @@
     },
     "hurvich_tsai1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/76/2/297/265326",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 76, issue 2, pages 297–307, DOI, and 1 June 1989 publication date.",
+            "notes": "The abstract identifies the small-sample correction to AIC for regression and autoregressive time-series models."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12559,10 +12685,27 @@
     },
     "huynh1976": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SAGE (official journal publisher)",
+            "url": "https://journals.sagepub.com/doi/10.3102/10769986001001069",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 1, issue 1, pages 69–82, DOI, and March 1976 publication date.",
+            "notes": "The abstract describes a less biased estimator of the Box epsilon correction for randomized-block and split-plot designs."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12581,10 +12724,27 @@
     },
     "hyman1983": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "SIAM (official journal publisher)",
+            "url": "https://epubs.siam.org/doi/abs/10.1137/0904045",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 4, issue 4, December 1983, pages 645–654, DOI, and abstract.",
+            "notes": "The abstract describes a monotonicity-preserving cubic Hermite interpolation algorithm."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12603,10 +12763,34 @@
     },
     "hyndman_billah2003": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Elsevier (official journal publisher)",
+            "url": "https://www.sciencedirect.com/science/article/abs/pii/S0169207001001431",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 19, issue 2, April–June 2003, pages 287–290, DOI, and abstract.",
+            "notes": "The abstract shows that the Theta-method forecasts are equivalent to simple exponential smoothing with drift."
+          },
+          {
+            "source": "Author's publication record",
+            "url": "https://talks.robjhyndman.com/publications/unmasking-the-theta-method/",
+            "checkedOn": "2026-12-21",
+            "supports": "Publication date, author names, volume, issue, pages, DOI, and citation.",
+            "notes": "The author's page independently confirms the citation and gives the full author name Md Baki Billah."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12625,10 +12809,34 @@
     },
     "hyndman_fan1996": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Monash University research portal",
+            "url": "https://research.monash.edu/en/publications/sample-quantiles-in-statistical-packages/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 50, issue 4, pages 361–365, DOI, and publication date 1 January 1996.",
+            "notes": "The abstract confirms the article compares quantile definitions used by statistical packages and recommends a median-unbiased estimator."
+          },
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://doi.org/10.1080/00031305.1996.10473566",
+            "checkedOn": "2026-12-21",
+            "supports": "DOI resolution to the article in The American Statistician.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -12647,10 +12855,34 @@
     },
     "hyndman_khandakar2008": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Journal of Statistical Software (official journal publisher)",
+            "url": "https://www.jstatsoft.org/article/view/v027i03",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 27, issue 3, pages 1–22, DOI, publication date, and abstract.",
+            "notes": "The abstract identifies the two automatic forecasting algorithms in the forecast R package: innovations state-space exponential smoothing and stepwise ARIMA."
+          },
+          {
+            "source": "Author's publication record",
+            "url": "https://1www.robjhyndman.com/publications/automatic-forecasting/",
+            "checkedOn": "2026-12-21",
+            "supports": "Authors, publication date, journal, volume, issue, pages, and article summary.",
+            "notes": "The author's page independently confirms the citation and page range."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
