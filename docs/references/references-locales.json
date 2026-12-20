@@ -976,6 +976,90 @@
         "ja": "ランダム効果メタ解析における研究間分散の推定法を比較・整理した論文。既存の主要な推定量を一般的なモーメント法の枠組みで位置づけ、反復法と非反復法、および二段階推定法を提示する。",
         "en": "This paper compares and organizes estimators of between-study variance in random-effects meta-analysis. It places leading existing estimators within a general method-of-moments framework and presents iterative, non-iterative, and two-step estimators."
       }
+    },
+    "diaconis_mosteller1989": {
+      "note": {
+        "ja": "偶然の一致（coincidence）が生じる確率を研究するためのモデルと方法を整理した論文。誕生日問題、複数の一致機会、選択バイアスなどを扱い、偶然の一致を定量的に評価する枠組みを提供する。",
+        "en": "A review of models and methods for studying the probability of coincidences. It discusses the birthday problem, multiple opportunities for coincidence, and selection bias, providing a framework for quantifying chance coincidences."
+      }
+    },
+    "dickey_fuller1979": {
+      "note": {
+        "ja": "AR(1)過程に単位根がある場合の回帰係数推定量と検定統計量の漸近分布を導いたDickey–Fuller検定の原著論文。ADF検定は後にラグ付き差分項を加えて拡張された別の手法であり、本論文のAR(1)検定と区別する。",
+        "en": "The original paper deriving the asymptotic distributions of the regression estimator and test statistic for an AR(1) process with a unit root. The augmented Dickey–Fuller (ADF) test is a later extension that adds lagged differences and should be distinguished from the AR(1) test in this paper."
+      }
+    },
+    "didonato_morris1986": {
+      "note": {
+        "ja": "正規化不完全ガンマ関数比P(a,x)、Q(a,x)とその逆関数を有効桁数を保って計算するアルゴリズムを提示した論文。級数・連分数などの領域別計算法と、逆関数計算の手順を扱う。",
+        "en": "This paper presents algorithms for computing the normalized incomplete gamma ratios P(a,x) and Q(a,x), and their inverse functions, while preserving significant digits. It covers region-specific methods such as series and continued fractions and procedures for inverse computation."
+      }
+    },
+    "didonato_morris1992": {
+      "note": {
+        "ja": "正規化不完全ベータ関数比とその補数を有効桁数で計算するACM Algorithm 708の原著論文。パラメータ領域に応じた計算方法を使い分け、数値的な安定性と精度を確保する。",
+        "en": "The original paper for ACM Algorithm 708, which computes normalized incomplete beta-function ratios and their complements to significant-digit accuracy. It uses different computational methods across parameter regions to maintain numerical stability and precision."
+      }
+    },
+    "diebold_mariano1995": {
+      "note": {
+        "ja": "二つの予測の精度が等しいという帰無仮説を検定するDiebold–Mariano検定の原著論文。損失関数を広く選択でき、予測誤差が非正規、系列相関、同時相関を持つ場合も扱う。",
+        "en": "The original paper on the Diebold–Mariano test of equal predictive accuracy. It allows a wide range of loss functions and addresses forecast errors that may be nonnormal, serially correlated, or contemporaneously correlated."
+      }
+    },
+    "dieter_ahrens1974": {
+      "note": {
+        "ja": "ガンマ、ベータ、ポアソン、二項、負の二項分布からの乱数生成法を比較・提示した論文。パラメータが大きい場合にも効率よく生成できるアルゴリズムを扱い、正規乱数を中間的に用いる方法も説明する。",
+        "en": "This paper evaluates and presents random-variate generation methods for gamma, beta, Poisson, binomial, and negative-binomial distributions. It covers algorithms designed to remain efficient for large parameter values, including methods that use normal variates as an intermediate step."
+      }
+    },
+    "domingos_pazzani1997": {
+      "note": {
+        "ja": "単純ベイズ分類器が属性のクラス条件付き独立性を満たさない場合でも、0–1損失に基づく分類規則として最適になり得る条件を示した論文。確率推定の二乗損失最適性と、誤分類率に関する分類最適性を区別する。",
+        "en": "This paper identifies conditions under which the naive Bayes classifier can be optimal as a zero-one-loss classification rule even when attributes are not conditionally independent given the class. It distinguishes optimality of probability estimates under quadratic loss from optimality of classification under misclassification loss."
+      }
+    },
+    "donsker1952": {
+      "note": {
+        "ja": "経験分布関数と母集団分布関数の差に関するDoobの発見的導出を正当化し、Kolmogorov–Smirnov型極限定理への拡張を示した論文。経験過程の弱収束、後のDonskerの不変原理につながる漸近理論の基礎資料である。",
+        "en": "This paper justifies Doob's heuristic derivation for the difference between empirical and population distribution functions and extends it to Kolmogorov–Smirnov-type limit theorems. It is foundational for weak convergence of empirical processes and the later Donsker invariance principle."
+      }
+    },
+    "drasgow1986": {
+      "note": {
+        "ja": "polychoric相関とpolyserial相関について、潜在連続変数モデル、定義、推定、利用を整理した百科事典の概説章。観測された順序カテゴリや二値変数を潜在正規変数の閾値化として扱う理論的背景を提供する。",
+        "en": "An encyclopedia overview of polychoric and polyserial correlations, covering latent-continuous-variable models, definitions, estimation, and applications. It provides theoretical background for treating observed ordinal or binary variables as thresholded latent normal variables."
+      }
+    },
+    "drezner_wesolowsky1990": {
+      "note": {
+        "ja": "二変量正規確率を計算する数値アルゴリズムを提示した論文。相関係数に関する二変量確率の偏微分公式を利用し、確率積分を効率的に評価する。",
+        "en": "This paper presents a numerical algorithm for computing bivariate normal probabilities. It uses a formula for the partial derivative of the bivariate probability with respect to the correlation coefficient to evaluate the probability integral efficiently."
+      }
+    },
+    "dufey2020": {
+      "note": {
+        "ja": "Passing–Bablok回帰を、データのスケーリングと回転後にKendallのτが0となる条件から導出した論文。傾き・切片・臨床判断点でのバイアスの分散を解析的に推定する方法を示し、Kendallのτ計算を高速化するKnightアルゴリズムにも触れる。",
+        "en": "This paper derives Passing–Bablok regression from the condition that Kendall's tau is zero after scaling and rotating the data. It provides analytical variance estimates for the slope, intercept, and bias at a medical decision point, and discusses the Knight algorithm for faster computation of Kendall's tau."
+      }
+    },
+    "dunn_smyth1996": {
+      "note": {
+        "ja": "離散応答を含む独立応答モデルに対して、適合分布関数を反転して標準正規分位へ変換するrandomized quantile residualを提示した原著論文。離散応答では乱数化により連続な残差を構成し、正規性に基づく残差診断を可能にする。",
+        "en": "The original paper introducing randomized quantile residuals for models with independent responses, including discrete outcomes. It inverts the fitted distribution function and transforms it to standard-normal quantiles; randomization produces continuous residuals for discrete responses and enables normality-based diagnostics."
+      }
+    },
+    "dunn1964": {
+      "note": {
+        "ja": "複数の独立標本をまとめて順位付けし、その順位和からどの母集団間に差があるかを評価するDunnの多重比較法を提示した論文。順位の同順位処理と大標本正規近似を扱う。",
+        "en": "This paper introduces Dunn's multiple-comparison procedure, which ranks observations jointly across independent samples and uses rank sums to assess which populations differ. It discusses ties and large-sample normal approximations."
+      }
+    },
+    "dunnett_gent1977": {
+      "note": {
+        "ja": "二つの治療の等価性を検定するため、差が0ではなく指定したδに等しいという帰無仮説を扱う論文。2×2表の二項データを詳述し、Gart法と連続性補正付きカイ二乗・正規近似を比較する。論文の推奨はGart法に最もよく一致する連続性補正付きカイ二乗であり、単純な正規近似と同一ではない。",
+        "en": "This paper tests equivalence between two treatments using a null hypothesis that the true difference equals a specified δ rather than zero. It focuses on binomial data in 2×2 tables and compares Gart's method with continuity-corrected chi-square and normal approximations. It recommends the continuity-corrected chi-square because it agrees best overall with Gart's method; it is not identical to a simple normal approximation."
+      }
     }
   }
 }
