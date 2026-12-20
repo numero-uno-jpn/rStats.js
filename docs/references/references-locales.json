@@ -1312,6 +1312,90 @@
         "ja": "複数の一変量ridge functionの和として回帰関数を表現するProjection Pursuit Regression（PPR）を提示した原著論文。射影方向とridge関数を反復的に推定し、高次元の非線形回帰曲面を構成する。",
         "en": "The original paper presenting Projection Pursuit Regression (PPR), which represents a regression function as a sum of univariate ridge functions. It iteratively estimates projection directions and ridge functions to construct nonlinear regression surfaces in high dimensions."
       }
+    },
+    "friedman1984_report": {
+      "note": {
+        "ja": "局所線形適合に基づく可変スパン平滑化法を提示したSLAC技術報告。局所交差検証で位置ごとの最適スパンを推定し、更新式を用いて計算を効率化する。後のSUPSMU実装の方法論的出典である。",
+        "en": "A SLAC technical report presenting a variable-span smoother based on local linear fits. It estimates the optimal span at each location using local cross-validation and uses updating formulas for computational efficiency. It is a methodological source for the later SUPSMU implementation."
+      }
+    },
+    "friedman2010": {
+      "note": {
+        "ja": "glmnetの正則化パスを座標降下法で計算するアルゴリズムを解説した論文。論文本文が対象とするモデルは線形回帰、二値ロジスティック回帰、多項ロジスティック回帰であり、Poisson回帰の説明はこの論文に帰属させず、現行パッケージの機能として別途記述する。",
+        "en": "This paper describes coordinate-descent algorithms for computing regularization paths in glmnet. The models explicitly covered in the article are linear regression, two-class logistic regression, and multinomial regression; Poisson regression support should be described separately as a current package capability, not attributed to this paper."
+      }
+    },
+    "friedrich_adhikari_beyene2008": {
+      "note": {
+        "ja": "連続アウトカムのメタ解析で、平均差や標準化平均差に代わる効果量として平均比（ratio of means）を検討した論文。シミュレーションにより、平均比を用いる条件と平均差を用いる場合との性能を比較する。",
+        "en": "This paper evaluates the ratio of means as an effect measure for meta-analysis of continuous outcomes, as an alternative to the mean difference or standardized mean difference. It uses simulations to compare performance and identify settings in which the ratio of means is useful."
+      }
+    },
+    "fritsch_carlson1980": {
+      "note": {
+        "ja": "単調なデータに対して単調性を保つ区分三次補間を構成するFritsch–Carlson法の原著論文。各区間で三次多項式が単調となる必要十分条件を導き、視覚的に滑らかな補間アルゴリズムを示す。",
+        "en": "The original paper on the Fritsch–Carlson method for constructing monotone piecewise-cubic interpolants to monotone data. It derives necessary and sufficient conditions for a cubic to be monotone on each interval and presents a visually smooth interpolation algorithm."
+      }
+    },
+    "fuller1976_book": {
+      "note": {
+        "ja": "時系列解析と確率過程を扱う古典的教科書。定常・非定常時系列、自己回帰モデル、単位根を持つ系列、推定と検定の理論を説明する。1976年刊のため、1984年以降のADF拡張や1988年のPhillips–Perron検定の原著・臨界値表の出典ではない。",
+        "en": "A classic textbook on time-series analysis and stochastic processes. It covers stationary and nonstationary time series, autoregressive models, unit-root processes, and theory of estimation and testing. Published in 1976, it is not the original source or critical-value source for the ADF extension (1984) or Phillips–Perron test (1988)."
+      }
+    },
+    "gail_lubin_rubinstein1981": {
+      "note": {
+        "ja": "マッチド症例対照研究と同時刻死亡を含む生存研究で生じる条件付き尤度を、再帰計算によって効率的に評価する方法を提示した論文。層内の症例数・対照数が大きい場合にも条件付き最尤推定を実行可能にする。",
+        "en": "This paper presents recursive methods for efficiently evaluating conditional likelihoods in matched case-control studies and survival studies with tied death times. It makes conditional maximum-likelihood estimation feasible even when strata contain many cases and controls."
+      }
+    },
+    "games_howell1976": {
+      "note": {
+        "ja": "標本数が不均等、または分散が等しくない場合の一元配置多重比較法をモンテカルロで比較した論文。等分散を仮定するTukey型手順が不適切となる状況を検討し、Behrens–Fisher統計量の性質を評価する。",
+        "en": "This paper compares one-way multiple-comparison procedures by Monte Carlo simulation when sample sizes are unequal and/or variances differ. It examines settings in which equal-variance Tukey-type procedures are unsuitable and evaluates the Behrens–Fisher statistic."
+      }
+    },
+    "gardner_harvey_phillips1980": {
+      "note": {
+        "ja": "Kalmanフィルタを用いてARMAモデルの厳密な最尤推定を行うアルゴリズムを提示した論文。状態空間表現に基づいて尤度を計算し、ARMAパラメータの推定に用いる。",
+        "en": "This paper presents an algorithm for exact maximum-likelihood estimation of ARMA models using the Kalman filter. It computes the likelihood through a state-space representation for estimating ARMA parameters."
+      }
+    },
+    "gardner1985": {
+      "note": {
+        "ja": "指数平滑法の理論と実務を整理した総説。Holt–Winters季節調整、一般化指数平滑、初期値・平滑化パラメータの選択、予測システムの保守などを概観する。",
+        "en": "A review of the theory and practice of exponential smoothing. It surveys Holt–Winters seasonal adjustment, generalized exponential smoothing, selection of initial values and smoothing parameters, and maintenance of forecasting systems."
+      }
+    },
+    "garwood1936": {
+      "note": {
+        "ja": "Poisson分布の平均に対するfiducial limitsを導いた論文。観測カウントから正確な区間を構成し、Poisson率の信頼区間の古典的な方法としてGarwood区間の出典となる。",
+        "en": "This paper derives fiducial limits for the mean of a Poisson distribution. It constructs exact intervals from observed counts and is the classical source for the Garwood confidence interval for a Poisson rate."
+      }
+    },
+    "gay1983": {
+      "note": {
+        "ja": "制約のない関数最小化に対するPORTライブラリのモデル信頼領域法を実装したAlgorithm 611の論文。信頼領域モデル、ステップ選択、収束判定など、数値最適化ルーチンの実装背景を示す。",
+        "en": "This paper describes ACM Algorithm 611, implementing a model trust-region approach from the PORT library for unconstrained function minimization. It documents the trust-region model, step selection, and convergence criteria underlying the numerical optimization routines."
+      }
+    },
+    "genz_bretz2009_book": {
+      "note": {
+        "ja": "多変量正規分布および多変量t分布の確率を数値計算する方法を体系的に扱う専門書。長方形領域確率、条件付き変換、準モンテカルロ法、数値積分のアルゴリズムを解説する。",
+        "en": "A specialized textbook on numerical computation of probabilities for multivariate normal and multivariate t distributions. It covers rectangular probabilities, conditional transformations, quasi-Monte Carlo methods, and numerical integration algorithms."
+      }
+    },
+    "genz2004": {
+      "note": {
+        "ja": "二変量・三変量の長方形領域における正規分布およびt分布の確率を計算する数値手法を提示した論文。相関構造を利用した変数変換と数値積分により、累積確率を効率的に評価する。",
+        "en": "This paper presents numerical methods for computing rectangular probabilities of bivariate and trivariate normal and t distributions. It uses transformations exploiting correlation structure and numerical integration to evaluate cumulative probabilities efficiently."
+      }
+    },
+    "goldberg1991": {
+      "note": {
+        "ja": "浮動小数点演算の表現、丸め誤差、桁落ち、例外、IEEE 754規格などを解説した計算機科学向けの総説。数値アルゴリズムの精度・安定性を検討する際の基本資料である。",
+        "en": "A tutorial for computer scientists on floating-point representation, rounding error, cancellation, exceptions, and the IEEE 754 standard. It is a foundational reference when assessing the precision and stability of numerical algorithms."
+      }
     }
   }
 }
