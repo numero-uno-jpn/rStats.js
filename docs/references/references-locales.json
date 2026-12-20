@@ -1588,6 +1588,66 @@
         "ja": "一般化線形モデルで1観測を削除したときのdeviance変化を近似し、外れ値・モデル仮定・個々の観測の影響を評価する診断量を提示した論文。rStats.jsのGLM deviance診断とケース削除型の影響度評価の方法論的出典である。",
         "en": "This paper uses a one-step approximation to the change in deviance when a single observation is deleted from a generalized linear model. It develops diagnostic residuals and influence measures for identifying outliers, examining model assumptions, and assessing the impact of individual cases. It is a methodological source for rStats.js's GLM deviance diagnostics and case-deletion influence measures."
       }
+    },
+    "wilson_hilferty1931": {
+      "note": {
+        "ja": "カイ二乗分布の立方根変換による正規近似を導いた原著論文。Wilson–Hilferty変換は、ガンマ分布とカイ二乗分布の関係を通じて、rStats.jsの`qgamma`が初期値を構成する際にも用いられる。近似式は反復計算の初期値であり、最終的な分位点そのものではない。",
+        "en": "This paper derives a normal approximation to the chi-square distribution using a cube-root transformation. Through the relationship between gamma and chi-square distributions, the Wilson–Hilferty transformation is also used to construct starting values in rStats.js's `qgamma`. The approximation supplies an initial value for iteration, not the final quantile itself."
+      }
+    },
+    "wilson1927": {
+      "note": {
+        "ja": "二項比率の推定と確率的推論を扱い、スコア検定を反転して得られるWilsonスコア信頼区間の原著となった論文。rStats.jsの二項比率検定・信頼区間APIにおけるWilson法の歴史的・方法論的出典である。",
+        "en": "This paper addresses estimation and probabilistic inference for a binomial proportion and is the original source of the Wilson score confidence interval obtained by inverting the score test. It is the historical and methodological source for the Wilson method in rStats.js's binomial-proportion tests and confidence-interval APIs."
+      }
+    },
+    "winters1960": {
+      "note": {
+        "ja": "販売量予測のための指数加重移動平均法を提示し、季節成分を含むHolt–Winters（三重指数平滑）法の原著となった論文。季節指数の更新と将来予測の構成を示し、rStats.jsの季節指数平滑法の方法論的出典である。",
+        "en": "This paper presents exponentially weighted moving-average methods for sales forecasting and is the original source of the seasonal Holt–Winters (triple exponential-smoothing) procedure. It describes the updating of seasonal indices and the construction of forecasts, providing the methodological source for seasonal exponential smoothing in rStats.js."
+      }
+    },
+    "wishart1928": {
+      "note": {
+        "ja": "多変量正規母集団からの標本における一般化積率行列の分布を導いた原著論文。標本共分散行列に関するWishart分布の基礎となり、rStats.jsの`rWishart`によるWishart行列標本生成の理論的出典である。",
+        "en": "This paper derives the generalized product-moment distribution for samples from a multivariate normal population. It is the foundational source for the Wishart distribution of sample covariance matrices and provides the theoretical basis for Wishart-matrix sampling by rStats.js's `rWishart`."
+      }
+    },
+    "woolf1955": {
+      "note": {
+        "ja": "血液型と疾患の関連を2×2分割表で評価した論文で、オッズ比を対数尺度で扱い、その標準誤差をセル度数から求めるWoolf法の古典的出典である。層別表の統合や逆分散重み付けで用いられるlog(OR)と分散の方法論的背景となる。",
+        "en": "This paper evaluates the association between blood groups and disease using 2×2 contingency tables and is a classic source for Woolf's method, which works with the log odds ratio and estimates its standard error from the cell counts. It provides methodological background for log(OR) and its variance in stratified-table analyses and inverse-variance weighting."
+      }
+    },
+    "wright1992": {
+      "note": {
+        "ja": "多重検定で各仮説に対応するadjusted p-valueを定義し、同時推論の結果を解釈する考え方を解説した論文。調整済みp値は、その仮説を棄却できる最小の全体有意水準として解釈できる。rStats.jsの`pAdjust`における調整済みp値の提示・解釈の背景資料であり、Holm、Hochberg、Benjamini–Hochberg等の個別手順の原著ではない。",
+        "en": "This paper defines adjusted p-values for multiple testing and explains their interpretation in simultaneous inference. An adjusted p-value can be understood as the smallest overall significance level at which the corresponding hypothesis would be rejected. It provides background for presenting and interpreting adjusted p-values in rStats.js's `pAdjust`, but is not the original source of individual procedures such as Holm, Hochberg, or Benjamini–Hochberg."
+      }
+    },
+    "yang_dalton2012": {
+      "note": {
+        "ja": "SAS Global Forum 2012の会議論文で、連続変数・二値変数・多水準カテゴリ変数の標準化差を計算する実装方法を示す。多水準カテゴリ変数のMahalanobis距離型指標は、本文ではDalton（2008）の未公刊研究に由来すると説明されている。なお、論文に印刷された共分散行列の非対角要素は正符号で記載されており、多項分布の共分散の通常の負符号と整合しないため、式を無批判に転記せず、rStats.jsでは独立に定義した共分散行列を用いていることを明示する。",
+        "en": "This SAS Global Forum 2012 conference paper describes implementation of standardized differences for continuous, binary, and multi-level categorical variables. It attributes the Mahalanobis-distance measure for multi-level categorical variables to Dalton's unpublished 2008 work. The paper prints positive signs for the off-diagonal elements of its covariance matrix, which is inconsistent with the usual negative off-diagonal covariances of a multinomial distribution; the equation should therefore not be copied uncritically. rStats.js uses an independently specified multinomial covariance matrix."
+      }
+    },
+    "yar_chatfield1990": {
+      "note": {
+        "ja": "加法型季節効果を持つHolt–Winters予測法について、予測誤差分散と予測区間の式を導いた論文。真の生成モデルを特定する仮定を置かずに区間を構成する方法を示し、非季節型の1・2パラメータ指数平滑法や累積予測も扱う。rStats.jsの加法型Holt–Winters予測区間の分散式の出典である。",
+        "en": "This paper derives forecast-error variances and prediction intervals for the Holt–Winters procedure with additive seasonality. It develops interval formulae without assuming a particular true data-generating model and also discusses one- and two-parameter exponential smoothing and cumulative forecasts. It is the source for the variance formula used by rStats.js for additive Holt–Winters prediction intervals."
+      }
+    },
+    "yates1934": {
+      "note": {
+        "ja": "小標本の分割表に対するカイ二乗近似を扱い、観測度数と期待度数の差に0.5の連続性補正を加えるYates補正を提案した論文。2×2表のPearsonカイ二乗検定に関する歴史的出典である。補正は保守的になりやすく、適用の妥当性は標本規模や検定目的に応じて検討する必要がある。",
+        "en": "This paper studies chi-square approximations for contingency tables with small counts and proposes the Yates continuity correction, which adjusts the difference between observed and expected frequencies by 0.5. It is the historical source for the Yates correction to Pearson's chi-square test for 2×2 tables. Because the correction can be conservative, its appropriateness should be assessed in light of sample size and the testing objective."
+      }
+    },
+    "yohai1987": {
+      "note": {
+        "ja": "高い破綻点と正規誤差下での高い効率を両立させるロバスト回帰のMM推定量を導入した原著。高破綻点の初期推定、残差に基づくロバスト尺度推定、redescending ψ関数を用いた最終M推定の3段階で構成される。rStats.jsの`rlm`における`method=\"MM\"`の方法論的出典である。",
+        "en": "This paper introduces MM-estimators for robust regression, combining a high breakdown point with high efficiency under normally distributed errors. The procedure has three stages: a high-breakdown initial regression estimate, a robust scale estimate based on its residuals, and a final M-estimate using a redescending ψ-function. It is the methodological source for `method=\"MM\"` in rStats.js's `rlm`."
+      }
     }
   }
 }
