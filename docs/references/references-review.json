@@ -10689,10 +10689,27 @@
     },
     "hampel1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis (official journal publisher)",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1974.10482962",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 69, issue 346, pages 383–393, DOI, and abstract.",
+            "notes": "The abstract describes the influence curve as the derivative of an estimator viewed as a functional and its use in studying local robustness."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10711,10 +10728,31 @@
     },
     "hampel1986_book": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "original publication year",
+          "publisher",
+          "ISBN"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley (official book publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781118186435",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, four authors and order, original copyright year 1986, publisher, and book DOI.",
+            "notes": "The current publisher record is a later paperback/e-book reissue and explicitly preserves the 1986 copyright."
+          },
+          {
+            "source": "Oxford Academic (contemporary book review)",
+            "url": "https://academic.oup.com/jrsssd/article-abstract/35/5/565/7121541",
+            "checkedOn": "2026-12-21",
+            "supports": "1986 publication, authors, publisher, original ISBN 0-471-82921-8, and page extent.",
+            "notes": "The 1986 book review independently confirms the original edition and ISBN recorded in the protected index."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10733,10 +10771,34 @@
     },
     "hand_till2001": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "CiNii / Crossref bibliographic record",
+            "url": "https://cir.nii.ac.jp/crid/1362262945835525632",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, year, journal, volume 45, issue 2, pages 171–186, DOI, and abstract.",
+            "notes": "The record identifies the Springer article and matches the protected DOI."
+          },
+          {
+            "source": "Springer Nature (article full-text PDF)",
+            "url": "https://link.springer.com/content/pdf/10.1023/A%3A1010920819831.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Article identity and text; the paper's pairwise-comparison definition of multiclass AUC.",
+            "notes": "The PDF confirms the method's pairwise class comparison and its relation to the binary AUC."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10755,10 +10817,27 @@
     },
     "hanley_mcneil1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/7063747/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 143, issue 1, pages 29–36, DOI, PMID, and abstract.",
+            "notes": "The abstract states that AUC is the probability that a randomly selected diseased subject is ranked above a randomly selected nondiseased subject and relates it to the Wilcoxon statistic."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10777,10 +10856,27 @@
     },
     "hanley1988": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/3398748/",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 8, issue 3, pages 197–203, DOI, PMID, and abstract.",
+            "notes": "The abstract discusses the binormal ROC model's rationale and the practical effect of deviations from the binormal form."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10799,10 +10895,34 @@
     },
     "harbord2006": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.2380",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 25, issue 20, pages 3443–3457, DOI, and abstract.",
+            "notes": "The publisher distinguishes online-first publication in December 2005 from the 2006 issue publication."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/16345038/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, issue pages, DOI, PMID, and abstract.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10821,10 +10941,27 @@
     },
     "harding1984": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/jrsssc/article/33/1/1/6985103",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume 33, issue 1, March 1984, pages 1–6, DOI, and abstract.",
+            "notes": "The publisher abstract describes a minimal-storage procedure for null distributions of the two-sample Mann–Whitney and k-sample Jonckheere U statistics."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10843,10 +10980,27 @@
     },
     "harrington_fleming1982": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/69/3/553/221086",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 69, issue 3, pages 553–566, DOI, and abstract.",
+            "notes": "The abstract describes a class of linear rank statistics for right-censored survival data, including log-rank and a Peto–Peto-equivalent procedure as special cases."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10865,10 +11019,27 @@
     },
     "hartigan_wong1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Royal Statistical Society (official journal publisher)",
+            "url": "https://rss.onlinelibrary.wiley.com/doi/abs/10.2307/2346830",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, journal, volume 28, issue 1, pages 100–108, DOI, and publication year.",
+            "notes": "The publisher record identifies the article as a statistical algorithm and matches the protected DOI."
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
@@ -10887,10 +11058,34 @@
     },
     "hartung_knapp2001": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
-        "issues": [],
-        "evidence": []
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "author list and order",
+          "publication year",
+          "journal",
+          "volume",
+          "issue",
+          "page range",
+          "DOI",
+          "PMID"
+        ],
+        "issues": [
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1009",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, authors and order, first publication date, journal, volume 20, issue 24, pages 3875–3889, DOI, and abstract.",
+            "notes": "The abstract describes a refined variance estimator and a test of the overall effect for binary-outcome meta-analysis."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11782040/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching title, authors, publication details, DOI, PMID, and abstract.",
+            "notes": ""
+          }
+        ]
       },
       "annotation": {
         "status": "pending",
