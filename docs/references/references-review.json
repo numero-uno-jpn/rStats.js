@@ -6056,13 +6056,28 @@
     },
     "diaconis_mosteller1989": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1989.10478847",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 84, issue 408, pages 853–861, 1989 and DOI; abstract covers coincidence probabilities and models.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6078,14 +6093,36 @@
     },
     "dickey_fuller1979": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / JASA",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1979.10482531",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 74, issue 366, pages 427–431, 1979 and DOI; abstract derives unit-root estimator and test distributions for AR(1).",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "test attribution",
+            "existingValue": "Cited as the theoretical basis of the ADF test",
+            "proposedValue": "Describe this as the original Dickey–Fuller unit-root test; cite Said and Dickey (1984) for the augmented Dickey–Fuller extension",
+            "explanation": "This 1979 paper derives the unit-root test for an AR(1) process. The augmented test adds lagged differences and was developed later; the two procedures should not be conflated."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
@@ -6100,13 +6137,28 @@
     },
     "didonato_morris1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM / ACM Transactions on Mathematical Software",
+            "url": "https://dl.acm.org/doi/10.1145/22721.23109",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 12, issue 4, pages 377–393, December 1986 and DOI; paper covers incomplete gamma ratios and inverse functions.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6122,13 +6174,28 @@
     },
     "didonato_morris1992": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ACM / ACM Transactions on Mathematical Software",
+            "url": "https://dl.acm.org/doi/10.1145/131766.131776",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 18, issue 3, pages 360–373, September 1992 and DOI; Algorithm 708 computes incomplete beta ratios with significant digits.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6144,13 +6211,28 @@
     },
     "diebold_mariano1995": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Business & Economic Statistics",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/07350015.1995.10524599",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 13, issue 3, pages 253–263, July 1995 and DOI; abstract describes asymptotic and exact finite-sample tests of equal predictive accuracy.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6166,13 +6248,28 @@
     },
     "dieter_ahrens1974": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Graz University of Technology repository / Computing",
+            "url": "https://tugraz.elsevierpure.com/en/publications/computer-methods-for-sampling-from-gamma-beta-poisson-and-binomia/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 12, issue 3, pages 223–246, 1974 and DOI; abstract describes gamma, beta, Poisson, binomial and negative-binomial sampling algorithms.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6188,13 +6285,28 @@
     },
     "domingos_pazzani1997": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Springer / Machine Learning",
+            "url": "https://link.springer.com/article/10.1023/A:1007413511361",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 29, issues 2–3, pages 103–130, 1997 and DOI; abstract distinguishes probability-estimation optimality from zero-one classification optimality.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6210,13 +6322,28 @@
     },
     "donsker1952": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "JSTOR / Annals of Mathematical Statistics",
+            "url": "https://www.jstor.org/stable/2236454",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 23, issue 2, pages 277–281, June 1952 and DOI; abstract justifies and extends Doob's approach to the Kolmogorov–Smirnov theorems.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6232,13 +6359,28 @@
     },
     "drasgow1986": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Wiley / Encyclopedia of Statistical Sciences",
+            "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/0471667196",
+            "checkedOn": "2026-12-20",
+            "supports": "Chapter title, author, encyclopedia volume 7, pages 68–74 and editor/publisher metadata; chapter surveys polychoric and polyserial correlations.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6254,13 +6396,28 @@
     },
     "drezner_wesolowsky1990": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Statistical Computation and Simulation",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00949659008811236",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 35, issues 1–2, pages 101–107, 1990 and DOI; abstract says the algorithm uses a partial derivative with respect to correlation.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6276,13 +6433,28 @@
     },
     "dufey2020": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "De Gruyter / The International Journal of Biostatistics",
+            "url": "https://www.degruyterbrill.com/document/doi/10.1515/ijb-2019-0157/html",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 16, issue 2, article number 20190157, publication date and DOI; abstract derives Passing–Bablok from Kendall's tau and analytical variance estimates.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6298,13 +6470,28 @@
     },
     "dunn_smyth1996": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Journal of Computational and Graphical Statistics",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/10618600.1996.10474708",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 5, issue 3, pages 236–244, 1996 and DOI; abstract defines randomized quantile residuals for independent responses.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6320,13 +6507,28 @@
     },
     "dunn1964": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "Taylor & Francis / Technometrics",
+            "url": "https://www.tandfonline.com/doi/abs/10.1080/00401706.1964.10490181",
+            "checkedOn": "2026-12-20",
+            "supports": "Author, title, volume 6, issue 3, pages 241–252, 1964 and DOI; abstract describes multiple comparisons using pooled rank sums.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
@@ -6342,14 +6544,36 @@
     },
     "dunnett_gent1977": {
       "bibliography": {
-        "status": "pending",
-        "checkedFields": [],
+        "status": "verified",
+        "checkedFields": [
+          "title",
+          "authors",
+          "year",
+          "publisher/journal",
+          "volume/issue/pages",
+          "DOI where applicable"
+        ],
         "issues": [],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "PubMed / Biometrics",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/588654/",
+            "checkedOn": "2026-12-20",
+            "supports": "Authors, title, volume 33, issue 4, pages 593–602, December 1977 and DOI; abstract compares Gart's method with continuity-corrected chi-square and normal approximations.",
+            "notes": "Twelfth screening batch; publisher, journal, ACM, or institutional records."
+          }
+        ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "method comparison",
+            "existingValue": "Claims the paper's recommended continuity-corrected chi-square is identical to the implementation's normal approximation",
+            "proposedValue": "State that the paper recommends continuity-corrected chi-square as a practical approximation to Gart's method; do not equate it with a normal approximation",
+            "explanation": "The abstract explicitly says continuity-corrected chi-square agrees best overall with Gart's test and is recommended when exact computation is unavailable."
+          }
+        ]
       },
       "translations": {
         "ja": "pending",
