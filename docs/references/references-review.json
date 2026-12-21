@@ -22743,18 +22743,41 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API crosswalk describes Peto and Peto (1972) as a source for log-rank, Peto–Peto, and the broader Harrington–Fleming weighted rank-test family.",
+            "proposedValue": "Limit this article's direct scope to rank-invariant procedures for censored data, including the log-rank test and the Peto–Peto generalization of the Wilcoxon test. Use Harrington and Fleming (1982) as the source for the broader class of weighted rank tests with weights S(t−)^rho.",
+            "explanation": "The 1972 article develops rank-invariant procedures and identifies the log-rank test. Harrington and Fleming (1982) explicitly describe their broader class as containing the log-rank test and a test essentially equivalent to Peto and Peto's 1972 generalization of Wilcoxon. The protected crosswalk is not modified.",
+            "evidence": [
+              {
+                "source": "Peto and Peto (1972), official Royal Statistical Society publisher record",
+                "url": "https://rss.onlinelibrary.wiley.com/doi/10.2307/2344317",
+                "checkedOn": "2026-12-21",
+                "supports": "The article develops rank-invariant procedures for independent and censored observations and identifies the log-rank test.",
+                "notes": "This supports the direct scope of the 1972 source."
+              },
+              {
+                "source": "Harrington and Fleming (1982), official Oxford Academic publisher record",
+                "url": "https://academic.oup.com/biomet/article-abstract/69/3/553/221086",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract states that the proposed class of linear rank statistics includes the log-rank test and a test essentially equivalent to Peto and Peto's 1972 generalization of the Wilcoxon test.",
+                "notes": "This identifies the 1982 paper as the source for the broader class, distinct from the original 1972 method."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "phillips_ouliaris1990": {
@@ -22789,18 +22812,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "phillips_perron1988": {
@@ -22835,18 +22858,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "pillai1955": {
@@ -22874,18 +22897,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "pinheiro_bates1995": {
@@ -22920,18 +22943,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "pinheiro2000_book": {
@@ -22968,18 +22991,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "polak_ribiere1969": {
@@ -23008,18 +23031,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "portnoy_koenker1997": {
@@ -23054,18 +23077,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "pratt1959": {
@@ -23100,18 +23123,34 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API crosswalk describes Pratt (1959) as a source for both Wilcoxon signed-rank and Mann–Whitney rank-sum tests.",
+            "proposedValue": "Limit Pratt (1959) to zero and tie handling in the one-sample/paired Wilcoxon signed-rank procedure. Do not cite it as a source for the two-sample Mann–Whitney rank-sum test.",
+            "explanation": "The article's abstract explicitly concerns the one-sample signed-rank test with zero observations and tied absolute values. It does not develop the independent two-sample rank-sum test. The protected crosswalk is not modified.",
+            "evidence": [
+              {
+                "source": "Pratt (1959), official Taylor & Francis publisher record and abstract",
+                "url": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1959.10501526",
+                "checkedOn": "2026-12-21",
+                "supports": "The article proposes ranking observations including zeros, omitting zero ranks from the signed-rank sum, and accounting for ties in absolute values for the one-sample Wilcoxon signed-rank procedure.",
+                "notes": "The abstract specifies a one-sample signed-rank procedure, not the two-sample Mann–Whitney rank-sum test."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "preacher2010": {
@@ -23195,18 +23234,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "prentice1988": {
