@@ -6,7 +6,11 @@ Each line: where it was found, the case, what R does, the block that takes it.
   lagMethod "AIC" and maxlag 3 on 10 to 12 values, rStats.js compares the lags on the common sample of maxlag lags,
   which is empty or too small, and fails ("0 (non-NA) cases"), so nsdiffs gives 0 with a warning; forecast fits the
   lags it can (on 10 and 11 values lags 2 and 3 fail, it uses lag 0; on 12 lag 3 fails, it uses lag 1) and nsdiffs
-  gives 1. experiments/w148/a0/02-ocsb-short.R; test/nsdiffsOcsbWarning148.test.ts has the three cases as it.fails.
+  gives 1. experiments/w148/a0/02-ocsb-short.R; test/nsdiffsOcsbWarning148.test.ts has the cases as it.fails.
+  **On forecast 9.1.0** (the fixtures' version since A1; it fixed the lag off-by-one of D0804): lag 0 on 10 values,
+  lag 1 on 11, lag 2 on 12 (02-ocsb-short-9.1.0.txt), and on 13 values with maxD 2 the first test stops with "Model
+  did not reach a solution. Consider using a longer series or a different test." (nsdiffs 0 with the warning naming
+  ocsb.test(): 01-nsdiffs-ocsb-fail-9.1.0.txt). Find forecast's rule for the candidates that cannot be fitted.
 - **B3 (mixed): lmer under ML with one residual degree of freedom.** Found in A0 (D1551). On y 1.2, 0.4, 2.9, 2.1;
   x1 0, 1, 0, 1; x2 0.3, 0.1, 0.9, 0.2; g a, a, b, b, `lmer("y ~ x1 + x2 + (1 | g)", data, { REML: false })` stops
   with "lmer: the minimisation of the criterion over theta did not converge". Compare with lme4.

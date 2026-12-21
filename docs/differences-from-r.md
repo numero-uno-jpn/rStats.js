@@ -22,7 +22,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is in error](#r-bug) (136)
 - [Where R fails and rStats.js returns a value](#r-fails) (407)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
-- [Deliberate differences](#design-choice) (649)
+- [Deliberate differences](#design-choice) (650)
 - [Behaviour matched to R](#matched) (64)
 - [Not supported](#unsupported) (34)
 - [Notes](#note) (36)
@@ -2007,6 +2007,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1257 | 1.35.1 | Unit-root tests of constant or exactly fitted series | (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning "essentially perfect fit". dm.test's long-run variance of two differences with h = 2 agrees with forecast 9.1.0 (1.48.0), which uses the observed differences. | R: forecast |
 | D1258 | 1.35.1 | ndiffs and nsdiffs where the test fails | : rStats.js stops the differencing silently on a series too short for the test; forecast warns with the test's own error ("The chosen unit root test encountered an error ... From embed(): wrong embedding dimension"). | R: forecast |
 | D1259 | 1.35.1 | dmTest's parameter | (`dmTest`, 1.35.1): rStats.js reports the t's degrees of freedom; forecast 9.0.2's parameter is c(h, power). | R: forecast |
+| D1563 | 1.48.0 | nsdiffs' warning when the test fails | (`nsdiffs`; 1.48.0): as forecast, a test that fails ends the differencing with the warning "The chosen seasonal unit root test encountered an error when testing for the first difference. From ...(): ... 0 seasonal differences will be used. Consider using a different unit root test." (the difference being tested and the differences kept). For a series too short for the OCSB test (at most m + 5 values), forecast's middle line names an error inside R that depends on the length ("<-(): invalid time series parameters specified (1)" at m + 5 values, "if(): missing value where TRUE/FALSE needed" at 8 values with m = 4, "ts(): 'ts' object must have one or more observations" at 5 in forecast 9.1.0); rStats.js's says what is wrong ("ocsbTest(): 9 values are too few for the test with up to 3 lags (more than m + 5 = 9 are needed)"). For an internal missing value ("na.omit.ts(): time series contains internal NAs") and the seasonal-strength test below two periods ("stl(): series is not periodic or has less than two periods") the warning is R's. experiments/w148/a0/01-nsdiffs-ocsb-fail.R (forecast 9.0.2 and 9.1.0). | R: forecast |
 
 <a id="design-choice-smoothing"></a>
 

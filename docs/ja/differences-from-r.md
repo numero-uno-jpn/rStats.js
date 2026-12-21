@@ -23,7 +23,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R の誤り](#r-bug) (136)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (649)
+- [意図的な違い](#design-choice) (650)
 - [R に合わせた挙動](#matched) (64)
 - [対応していないもの](#unsupported) (34)
 - [補足](#note) (36)
@@ -2008,6 +2008,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1257 | 1.35.1 | 定数または厳密に当てはまる系列の単位根検定 | (`kpssTest`、`poTest`、検定の長期分散; 1.35.1): 定数の系列の KPSS 検定は NaN (水準のまわりの分散がない) で、厳密に当てはまる列の poTest はエラーで、丸めを除いて 0 の長期分散は rStats.js では 0 です。R の値は丸めの残りから出ており (1e8 の 3 つの値で 0.833、統計量が −1.02e8)、summary.lm の警告 "essentially perfect fit" が出る場合も出ない場合もあります。 h = 2 の 2 つの差の dm.test の長期分散は forecast 9.1.0 (1.48.0) と一致します (観測された差を使います)。 | R: forecast |
 | D1258 | 1.35.1 | 検定が失敗する場合の ndiffs と nsdiffs | : rStats.js は検定には短すぎる系列で黙って差分を止めます。forecast は検定自身のエラーとともに警告します ("The chosen unit root test encountered an error ... From embed(): wrong embedding dimension")。 | R: forecast |
 | D1259 | 1.35.1 | dmTest のパラメータ | (`dmTest`, 1.35.1): rStats.js は t の自由度を報告します。forecast 9.0.2 のパラメータは c(h, power) です。 | R: forecast |
+| D1563 | 1.48.0 | 検定が失敗したときの nsdiffs の警告 | (`nsdiffs`; 1.48.0): forecast と同じく、検定が失敗すると差分をそこで止め、警告 "The chosen seasonal unit root test encountered an error when testing for the first difference. From ...(): ... 0 seasonal differences will be used. Consider using a different unit root test." (調べていた差分と、残す差分の数) を出します。OCSB 検定には短すぎる系列 (m + 5 個以下) では、forecast の中の行は長さによって変わる R の内部のエラーを示します (m + 5 個で "<-(): invalid time series parameters specified (1)"、m = 4 の 8 個で "if(): missing value where TRUE/FALSE needed"、forecast 9.1.0 の 5 個で "ts(): 'ts' object must have one or more observations")。rStats.js の行は何が足りないかを示します("ocsbTest(): 9 values are too few for the test with up to 3 lags (more than m + 5 = 9 are needed)")。内側の欠測("na.omit.ts(): time series contains internal NAs") と、2 周期に満たない季節の強さの検定 ("stl(): series is not periodic or has less than two periods") では R と同じ警告です。experiments/w148/a0/01-nsdiffs-ocsb-fail.R (forecast 9.0.2 と 9.1.0)。 | R: forecast |
 
 <a id="design-choice-smoothing"></a>
 

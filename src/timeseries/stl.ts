@@ -611,7 +611,7 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
     // series has at most m + 5 values. The lag is chosen correctly here, unlike R's off-by-one (ocsbTest, log 89-90).
     // R's warning names an error inside R that depends on the length ("invalid time series parameters specified (1)"
     // at m + 5 values, "missing value where TRUE/FALSE needed" at 8 with m = 4, ...); rStats.js says what is wrong
-    // (D-A0-1, numbered after A1 is merged)
+    // (D1563)
     if (w.length <= m + 5) throw new TestFailure("ocsbTest", `${w.length} values are too few for the test with up to 3 lags (more than m + 5 = ${m + 5} are needed)`);
     const r = ocsbTest(w, { frequency: m, lagMethod: "AIC", maxlag: 3 });
     return r.statistic > r.critical;

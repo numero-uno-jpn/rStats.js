@@ -1,0 +1,38 @@
+forecast 9.1.0 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From <-(): invalid time series parameters specified (1)
+0 seasonal differences will be used. Consider using a different unit root test.]
+n=9 m=4 -> 0 
+n=10 m=4 -> 1 
+n=12 m=4 -> 1 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From <-(): invalid time series parameters specified (1)
+0 seasonal differences will be used. Consider using a different unit root test.]
+n=17 m=12 -> 0 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From na.omit.ts(): time series contains internal NAs
+0 seasonal differences will be used. Consider using a different unit root test.]
+NA m=4 -> 0 
+n=14 m=4 maxD2 -> 1 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From ocsb.test(): Model did not reach a solution. Consider using a longer series or a different test.
+0 seasonal differences will be used. Consider using a different unit root test.]
+n=13 m=4 maxD2 -> 0 
+n=48 m=4 maxD2 -> 1 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From na.omit.ts(): time series contains internal NAs
+0 seasonal differences will be used. Consider using a different unit root test.]
+n=48 m=4 maxD2 NA -> 0 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From if(): missing value where TRUE/FALSE needed
+0 seasonal differences will be used. Consider using a different unit root test.]
+n=8 m=4 -> 0 
+  warning: [The chosen seasonal unit root test encountered an error when testing for the first difference.
+From ts(): 'ts' object must have one or more observations
+0 seasonal differences will be used. Consider using a different unit root test.]
+n=5 m=4 -> 0 
+seas n=8: 0 
+Warning message:
+The chosen seasonal unit root test encountered an error when testing for the first difference.
+From stl(): series is not periodic or has less than two periods
+0 seasonal differences will be used. Consider using a different unit root test. 

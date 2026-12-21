@@ -1,0 +1,15 @@
+n 10 AIC 3: stat -0.212706207640288 lag 0 
+n 10 fixed 0 : stat -0.212706207640288 lag 0 
+n 10 fixed 1 : stat -1.20716795552015 lag 1 
+n 10 fixed 2 : ERROR subscript out of bounds 
+n 10 fixed 3 : ERROR subscript out of bounds 
+n 11 AIC 3: stat -1.10228177151963 lag 1 
+n 11 fixed 0 : stat -0.575623805784438 lag 0 
+n 11 fixed 1 : stat -1.10228177151963 lag 1 
+n 11 fixed 2 : ERROR Model did not reach a solution. Consider using a longer series or a different test. 
+n 11 fixed 3 : ERROR subscript out of bounds 
+n 12 AIC 3: stat -0.0263157894736809 lag 2 
+n 12 fixed 0 : stat -0.153117866820505 lag 0 
+n 12 fixed 1 : stat -0.867897835355218 lag 1 
+n 12 fixed 2 : stat -0.0263157894736809 lag 2 
+n 12 fixed 3 : ERROR Model did not reach a solution. Consider using a longer series or a different test. 
