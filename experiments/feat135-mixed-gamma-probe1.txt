@@ -1,2 +1,0 @@
-Error: PIRLS loop resulted in NaN value
-Execution halted
