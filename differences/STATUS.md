@@ -2,13 +2,13 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1561 entries (1119 list items, 442 table rows) and 79 reports.
+1562 entries (1120 list items, 442 table rows) and 79 reports.
 
 ## By class
 
 | Class | Entries | Meaning |
 |---|---|---|
-| `r-inaccurate` | 235 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
+| `r-inaccurate` | 236 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 407 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
 | `r-bug` | 137 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 648 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
@@ -20,7 +20,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1409 | not a question of a bug in R |
+| `n/a` | 1410 | not a question of a bug in R |
 | `suspected` | 91 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
@@ -28,13 +28,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1561 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1562 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
 | Section | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Where R is inaccurate and rStats.js is closer to the truth | 214 | 160 | 32 | 19 | 2 |  |  | 1 |
+| Where R is inaccurate and rStats.js is closer to the truth | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
 | Deliberate differences | 309 | 13 | 28 | 16 | 236 | 6 |  | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
@@ -78,9 +78,9 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 
 | Area | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| Distributions (`distributions`) | 205 | 85 | 63 | 7 | 41 | 7 | 1 | 1 |
+| Distributions (`distributions`) | 206 | 86 | 63 | 7 | 41 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
-| Special functions (`special-functions`) | 32 | 10 | 16 |  | 2 | 4 |  |  |
+| Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
 | Descriptive statistics (`descriptive-statistics`) | 66 | 8 | 21 | 3 | 28 | 5 |  | 1 |
 | Data frames (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 455 | 59 | 112 | 39 | 218 | 13 | 6 | 8 |
+| `base-r` | 456 | 60 | 112 | 39 | 218 | 13 | 6 | 8 |
 | `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
 | `emmeans` | 42 | 7 | 10 | 4 | 16 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
@@ -199,7 +199,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 
 | Topic | Entries | Meaning | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|---|
-| `tail` | 105 | extreme tails and tiny probabilities | 54 | 26 | 6 | 19 |  |  |  |
+| `tail` | 106 | extreme tails and tiny probabilities | 55 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 87 | digits lost by subtraction or near-equal values | 39 | 16 | 3 | 20 | 3 |  | 6 |
 | `overflow` | 326 | overflow and underflow beyond the double range | 52 | 196 | 6 | 66 | 2 |  | 4 |
 | `scale` | 174 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 101 | 1 | 47 |  |  | 2 |
@@ -271,7 +271,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 68 | 9 | 13 | 14 | 18 | 9 | 1 | 4 |
-| 1.48.0 | 7 | 1 | 1 | 3 |  | 1 |  | 1 |
+| 1.48.0 | 8 | 2 | 1 | 3 |  | 1 |  | 1 |
 
 ## Reports to R and package authors
 

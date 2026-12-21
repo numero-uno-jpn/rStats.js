@@ -22,7 +22,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 
 - [R の誤り](#r-bug) (137)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
-- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (235)
+- [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
 - [意図的な違い](#design-choice) (648)
 - [R に合わせた挙動](#matched) (64)
 - [対応していないもの](#unsupported) (34)
@@ -1007,6 +1007,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0231 |  | `besselY(1e6, -2.75)` | **R:** -2.80307539972648e-5 (相対 1.7e-11。2026-11-30 まではこのページに -4.1e-4 とあったが、R 4.6.2 では再現しない)<br>**rStats.js:** -2.8030753997749413e-5 | R の誤り: 誤りではない; 報告: R029 |
 | D1145 | 1.35.1 | R の gamma と beta は相対で最大 1e-13 を失います | (`gamma`, `beta`; 1.35.1): gamma は x = 10 超と負の非整数で (Stirling と反射の段階のため。`gamma(-29.03)` は相対で 1.4e-14、`gamma(163.2)` は相対で 5e-14 ずれます)、beta は a または b が約 10 を超えるか負のときです。rStats.js は 3e-16 以内です (D0052 と同じ)。 | R: R 本体 |
 | D1146 | 1.35.1 | z / 2 が非正規化数のときの pracma の erfcinv | (`erfcinv`, 1.35.1): pracma は qnorm(z / 2) 経由で計算するため、そこで桁を失います。rStats.js は桁を保ちます。 | R: pracma |
+| D1562 | 1.48.0 | 難しい点での R の gamma・lgamma・pgamma・qgamma | (`gamma`、`lgamma`、`pgamma`、`qgamma`; 1.48.0、special1b1 の深い点検):設計した 694 点で rStats.js と R は 1e-13 (相対) まで一致し、違う 16 点では mpmath の値 (60 桁) が rStats.js と約 1 ulp で一致します: R の gamma は -171 より先の極の近くで値が正規の倍精度の数なのに 0 (gamma(-171 + 1e-10) = 8.06e-300)、171 と -170 の近くで548〜658 ulp ずれます。R の lgamma は 1 と 2 の近くで相対の桁を失います (lgamma(1 + 1e-10) は相対 6e-7、lgamma(1 - 1e-15) は 13%)。形 1e10 の pgamma の遠い上側 (5.37e-198、523 ulp)、形 1e-10 の qgamma の p = 1 の近く (600 ulp)。experiments/w148/a1/11-special1b1-deep.txt、c15-special1b1.mts、c15-judge.py と .txt、test/special1b1deep.test.ts。 | 確率分布; R: R 本体 |
 
 <a id="r-inaccurate-descriptive-statistics"></a>
 

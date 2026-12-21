@@ -137,3 +137,14 @@
 - 推定値で双対実行可能な制約つきの基底が見つからないとき、推定値ですべての行が厳密に当てはまっていれば (定数の応答など)、
   端点を推定値にする (quantreg と同じ。T が臨界値に届かない向きは前の判定で有界でないとされる)。src/models/rq.ts。
   網羅の配列の #160 は R と一致し、D1553 の KNOWN を消した。D1553 は matched に書き直した。R の実験なし。
+
+## 項目 4 special1b1 の深い点検 (gamma・lgamma・pgamma・qgamma) (記録した: rStats.js の誤りなし)
+
+- 11-special1b1-deep.R: 極の近く (-k ± 1e-15〜0.5、k = 1〜180)、溢れ・下溢れの端 (171.62、-177.5 など)、大きな引数 (lgamma 1e305・1e308)、
+  1 と 2 の近く (lgamma の桁落ち)、不完全ガンマの両側 (x = a(1 + k/sqrt(a))、a = 1e-10〜1e10) と極端な x、両方の裾と log、qgamma の
+  裾の確率。694 点。
+- c15-special1b1.mts: 1e-13 (相対) を超えて違うのは 18 点 (重複を除き 16)。c15-judge.py (mpmath 60 桁、`uv run --with mpmath`、引数は
+  倍精度そのもの): どの点も rStats.js が約 1 ulp 以内、R が数百 ulp 以上ずれる (R の gamma は -171 の近くで 0、lgamma は 1 と 2 の近くで
+  桁落ち、pgamma の形 1e10 の遠い裾 523 ulp、qgamma の形 1e-10 の p→1 で 600 ulp)。mpmath の下側の級数は a = 1e10 で収束しないので、
+  上側から求めた。
+- D1562 (r-inaccurate)。test/special1b1deep.test.ts (4 件、mpmath の値)。R の実験 1 回。

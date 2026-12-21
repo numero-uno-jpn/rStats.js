@@ -21,7 +21,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 
 - [Where R is in error](#r-bug) (137)
 - [Where R fails and rStats.js returns a value](#r-fails) (407)
-- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (235)
+- [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
 - [Deliberate differences](#design-choice) (648)
 - [Behaviour matched to R](#matched) (64)
 - [Not supported](#unsupported) (34)
@@ -1006,6 +1006,7 @@ Both give a value; R's loses digits (rounding, approximations, early stopping), 
 | D0231 |  | `besselY(1e6, -2.75)` | **R:** -2.80307539972648e-5 (1.7e-11 relative; this page had -4.1e-4 before 2026-11-30, not reproduced on R 4.6.2)<br>**rStats.js:** -2.8030753997749413e-5 | error of R: not a bug; reports: R029 |
 | D1145 | 1.35.1 | R's gamma and beta lose up to 1e-13 relative | (`gamma`, `beta`; 1.35.1): gamma above x = 10 and for negative non-integers (its Stirling and reflection steps: `gamma(-29.03)` 1.4e-14, `gamma(163.2)` 5e-14 relative off), beta where a or b is above about 10 or negative; rStats.js is within 3e-16 (as D0052). | R: base R |
 | D1146 | 1.35.1 | pracma's erfcinv where z / 2 is subnormal | (`erfcinv`, 1.35.1): pracma computes it through qnorm(z / 2) and loses digits there; rStats.js keeps them. | R: pracma |
+| D1562 | 1.48.0 | R's gamma, lgamma, pgamma and qgamma at hard points | (`gamma`, `lgamma`, `pgamma`, `qgamma`; 1.48.0, the deep check of special1b1): at 694 designed points rStats.js and R agree to 1e-13 relative but at 16, where mpmath's values (60 digits) are rStats.js's to about 1 ulp: R's gamma is 0 near the poles beyond -171 where the value is a normal double (gamma(-171 + 1e-10) = 8.06e-300) and 548 to 658 ulps off at 171 and near -170; R's lgamma loses its relative digits near 1 and 2 (lgamma(1 + 1e-10) 6e-7 relative off, lgamma(1 - 1e-15) 13%); pgamma's far upper tail of a shape of 1e10 (5.37e-198, 523 ulps) and qgamma of a shape of 1e-10 near p = 1 (600 ulps). experiments/w148/a1/11-special1b1-deep.txt, c15-special1b1.mts, c15-judge.py and .txt; test/special1b1deep.test.ts. | Distributions; R: base R |
 
 <a id="r-inaccurate-descriptive-statistics"></a>
 

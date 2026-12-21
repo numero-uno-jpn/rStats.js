@@ -4890,6 +4890,61 @@
       ]
     },
     {
+      "id": "D1562",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Where R is inaccurate and rStats.js is closer to the truth",
+          "Special functions"
+        ],
+        "ja": [
+          "R が不正確で、rStats.js のほうが真値に近い場合",
+          "特殊関数"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **R's gamma, lgamma, pgamma and qgamma at hard points** (`gamma`, `lgamma`, `pgamma`, `qgamma`; 1.48.0, the deep check\n  of special1b1): at 694 designed points rStats.js and R agree to 1e-13 relative but at 16, where mpmath's values (60\n  digits) are rStats.js's to about 1 ulp: R's gamma is 0 near the poles beyond -171 where the value is a normal double\n  (gamma(-171 + 1e-10) = 8.06e-300) and 548 to 658 ulps off at 171 and near -170; R's lgamma loses its relative digits\n  near 1 and 2 (lgamma(1 + 1e-10) 6e-7 relative off, lgamma(1 - 1e-15) 13%); pgamma's far upper tail of a shape of 1e10\n  (5.37e-198, 523 ulps) and qgamma of a shape of 1e-10 near p = 1 (600 ulps). experiments/w148/a1/11-special1b1-deep.txt,\n  c15-special1b1.mts, c15-judge.py and .txt; test/special1b1deep.test.ts.",
+        "ja": "- **難しい点での R の gamma・lgamma・pgamma・qgamma** (`gamma`、`lgamma`、`pgamma`、`qgamma`; 1.48.0、special1b1 の深い点検):\n  設計した 694 点で rStats.js と R は 1e-13 (相対) まで一致し、違う 16 点では mpmath の値 (60 桁) が rStats.js と約 1 ulp で一致します:\n  R の gamma は -171 より先の極の近くで値が正規の倍精度の数なのに 0 (gamma(-171 + 1e-10) = 8.06e-300)、171 と -170 の近くで\n  548〜658 ulp ずれます。R の lgamma は 1 と 2 の近くで相対の桁を失います (lgamma(1 + 1e-10) は相対 6e-7、lgamma(1 - 1e-15) は 13%)。\n  形 1e10 の pgamma の遠い上側 (5.37e-198、523 ulp)、形 1e-10 の qgamma の p = 1 の近く (600 ulp)。\n  experiments/w148/a1/11-special1b1-deep.txt、c15-special1b1.mts、c15-judge.py と .txt、test/special1b1deep.test.ts。"
+      },
+      "functions": [
+        "gamma",
+        "lgamma",
+        "pgamma",
+        "qgamma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/11-special1b1-deep.txt",
+        "experiments/w148/a1/c15-judge.txt",
+        "test/special1b1deep.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "area:special-functions",
+        "pkg:base-r",
+        "topic:tail"
+      ]
+    },
+    {
       "id": "D1146",
       "kind": "item",
       "section": {
