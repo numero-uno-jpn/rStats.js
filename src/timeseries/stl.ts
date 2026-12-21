@@ -562,7 +562,9 @@ function nearlyConstant(x: readonly number[]): boolean {
  * var(seasonal + remainder)), exceeds 0.64 (test "seas"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.
  * As forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to
  * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
- * below 1 gives 0 with forecast's warning, and one of 0 or below is an error.
+ * below 1 gives 0 with forecast's warning, and one of 0 or below is an error. A test that fails (a series too short
+ * for it, an internal missing value for "ocsb") ends the differencing with forecast's warning "The chosen seasonal unit
+ * root test encountered an error when testing for the first difference. ..." (1.48.0).
  *
  * @param x Numeric seasonal time series.
  * @param options See {@link NsdiffsOptions}.
@@ -590,8 +592,8 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
   if (y.every((v) => v === y[0])) return 0;
   let D = 0;
   const dodiff = (v: readonly number[]): boolean => {
-    if (v.length < 2 * m + 1) return false;
     if (test === "seas") {
+      if (v.length < 2 * m + 1) throw new TestFailure("stl", "series is not periodic or has less than two periods");
       const dec = mstlFit(v, { frequency: m });
       if (!dec.seasonal) return false;
       // (the remainder is NaN where the series is missing: those positions left out of both variances)
@@ -599,16 +601,40 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
       const sr = dec.seasonal.map((s, i) => s + dec.remainder[i]!).filter((r) => !Number.isNaN(r));
       return Math.max(0, 1 - variance(rem) / variance(sr)) > 0.64;
     }
+    // R's ocsb.test drops leading and trailing missing values and fails on internal ones (na.omit.ts)
+    let lo = 0; let hi = v.length;
+    while (lo < hi && Number.isNaN(v[lo]!)) lo++;
+    while (hi > lo && Number.isNaN(v[hi - 1]!)) hi--;
+    const w = v.slice(lo, hi);
+    if (w.some(Number.isNaN)) throw new TestFailure("na.omit.ts", "time series contains internal NAs");
     // R's nsdiffs calls ocsb.test with lag.method "AIC" and maxlag 3, which fails (and nsdiffs returns 0) when the
-    // series has at most m + 5 values. The lag is chosen correctly here, unlike R's off-by-one (ocsbTest, log 89-90)
-    if (v.length <= m + 5) return false;
-    const r = ocsbTest(v, { frequency: m, lagMethod: "AIC", maxlag: 3 });
+    // series has at most m + 5 values. The lag is chosen correctly here, unlike R's off-by-one (ocsbTest, log 89-90).
+    // R's warning names an error inside R that depends on the length ("invalid time series parameters specified (1)"
+    // at m + 5 values, "missing value where TRUE/FALSE needed" at 8 with m = 4, ...); rStats.js says what is wrong
+    // (D-A0-1, numbered after A1 is merged)
+    if (w.length <= m + 5) throw new TestFailure("ocsbTest", `${w.length} values are too few for the test with up to 3 lags (more than m + 5 = ${m + 5} are needed)`);
+    const r = ocsbTest(w, { frequency: m, lagMethod: "AIC", maxlag: 3 });
     return r.statistic > r.critical;
   };
-  // a test that fails (a degenerate regression) stops the differencing, as R's (which warns; log 107)
-  const tryDiff = (v: readonly number[]): boolean => { try { return dodiff(v); } catch { return false; } };
+  // a test that fails stops the differencing with forecast's warning, which names the difference being tested, R's
+  // function and message, and the differences kept (1.48.0; rStats.js was silent from log 107: experiments/w148/a0/
+  // 01-nsdiffs-ocsb-fail.R). R's function and message where they say what is wrong (an internal missing value for
+  // "ocsb", fewer than two periods for "seas"); otherwise rStats.js's.
+  const tryDiff = (v: readonly number[]): boolean => {
+    try { return dodiff(v); } catch (e) {
+      const [fn, message] = e instanceof TestFailure ? [e.fn, e.message] : [test === "seas" ? "mstl" : "ocsbTest", e instanceof Error ? e.message : String(e)];
+      const nth = ["first", "second", "third"][D] ?? `${D + 1}th`;
+      reportWarnings("nsdiffs", [`The chosen seasonal unit root test encountered an error when testing for the ${nth} difference.\nFrom ${fn}(): ${message}\n${D} seasonal differences will be used. Consider using a different unit root test.`]);
+      return false;
+    }
+  };
   while (D < maxD && tryDiff(y)) { D++; y = y.slice(m).map((v, i) => v - y[i]!); if (y.every((v) => v === y[0])) break; }
   return D;
+}
+
+/** A failure of nsdiffs' test, named in forecast's warning by a function and its message. */
+class TestFailure extends Error {
+  constructor(readonly fn: string, message: string) { super(message); }
 }
 
 /** The limit of the OCSB critical value for large m */
