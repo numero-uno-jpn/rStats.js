@@ -6319,11 +6319,13 @@
         "experiments/r018-144/compare-out.txt",
         "experiments/r018-144/reply-check.txt"
       ],
-      "followUp": [],
+      "followUp": [
+        "1.48.0 A1 (2026-12-21): R-devel r91121 (after r91087) on the 126 designed cases of experiments/r018-144 (experiments/w148/a1/12-r018-rdevel.txt, c18-r018-rdevel.mts, c19-r018-compare.mts): its intervals differ from R 4.6.2 and rStats.js in 24 cases and its reported levels in 99, not by the end rule alone (one-sample levels and ends inside the interval move too, also without a zero); its NEWS names only the new digits.rank default (7) and digits.zap. The new rule is not identified (2 R experiments); rStats.js keeps its rule until R releases the change"
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
