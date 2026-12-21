@@ -23,7 +23,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   Studio への補足 (netleague は netleague(fit, { exponentiate }) で) experiments/w148/studio/note-netleague.ja.md はユーザーが渡す。
 - **次にやること: B3 (混合) を起動する。** `git -C .claude/worktrees/w148a switch -c dev/w148-b3 dev/1.48`、依頼文は request-agent-template.ja.md の本文 +
   request-agent-b3.ja.md (ブランチ・土台のコミット・差異の ID の始まり D1567 を書き込む)。エージェントは同時に 1 体。続けて B4 → B7 → B5 → B2 → B6 → B1 → B8 → A2。
-  手元の dev/w148-b9 は取り込み済み (消すのはユーザーに聞いてから)。
+  dev/w148-b9 は消した (ユーザーの指示 2026-12-22)。worktree w148a は dev/1.48 の先端で detached。
 - **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
   (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
 - **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
