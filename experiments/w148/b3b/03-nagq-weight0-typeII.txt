@@ -1,0 +1,80 @@
+== binomial nAGQ 0 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+    1.5630111451541     0.9536080064549     0.0542275778554    53.1407332832508 
+(3!=1)
+== binomial nAGQ 0.5 
+ERROR: theta size mismatch 
+== binomial nAGQ 1 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+    1.5573646048249     1.1218466802195     0.0710610542629    53.0869401884266 
+WARNING: Model failed to converge with max|grad| = 0.0226162 (tol = 0.002, component 1)
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+== binomial nAGQ 1.5 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+    1.5573646048249     1.1218466802195     0.0710610542629    53.0869401884266 
+WARNING: Model failed to converge with max|grad| = 0.0226162 (tol = 0.002, component 1)
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+== binomial nAGQ 2 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+    1.5518156688562     1.1047202602754     0.0734464860296    53.0831194526627 
+== binomial nAGQ 2.5 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+    1.5518156688562     1.1047202602754     0.0734464860296    53.0831194526627 
+== gaussian log, weights > 0 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+     0.337249384268      1.249446652344      0.285783255181    147.912212678560 
+== gaussian log, weight 0 at row 5 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+     1.000000000000      1.243137723151      0.285657970779                 Inf 
+== gaussian log, row 5 left out 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+      0.33696780416       1.24972168675       0.28580273939     146.38779993587 
+== gaussian log, weight 0 at row 5, start theta 0.5 
+theta.g.(Intercept)         (Intercept)                   x                m2LL 
+     0.500000000000      1.248475359945      0.285682373075                 Inf 
+theta.S.(Intercept)                crit 
+  4.99569507455e-04   2.46503081156e+01 
+== D395 x times 1 REML TRUE 
+Type II Analysis of Variance Table with Satterthwaite's method
+            Sum Sq       Mean Sq NumDF         DenDF F value  Pr(>F)
+x     14.344528983  14.344528983     1 9.99995617701 0.01924 0.89244
+A   1134.849323862 567.424661931     2 9.99926855699 0.76106 0.49242
+x:A  472.080735243 236.040367622     2 9.99976741254 0.31659 0.73567
+WARNING: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+WARNING: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+theta.S.(Intercept)                crit 
+  4.99569435752e-04   1.07827969783e+02 
+== D395 x times 1048576 REML TRUE 
+Type II Analysis of Variance Table with Satterthwaite's method
+            Sum Sq       Mean Sq NumDF         DenDF F value  Pr(>F)
+x     45.741821645  45.741821645     1 9.99832726769 0.06135 0.80938
+A   1134.849323862 567.424661931     2 9.99920519471 0.76106 0.49242
+x:A  472.080735243 236.040367622     2 9.99974700063 0.31659 0.73567
+theta.S.(Intercept)                crit 
+        0.000000000       197.041183981 
+== D415 x times 1 REML FALSE 
+Type II Analysis of Variance Table with Satterthwaite's method
+           Sum Sq        Mean Sq NumDF         DenDF F value    Pr(>F)   
+x      0.00646287    0.006462871     1 24.0000000001 0.00003 0.9956741   
+A   3476.42046157 1738.210230787     2 24.0000000001 8.07230 0.0020845 **
+x:A 2273.09247104 1136.546235518     2 24.0000000001 5.27816 0.0125952 * 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+MESSAGE: boundary (singular) fit: see help('isSingular')
+WARNING: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+WARNING: Some predictor variables are on very different scales: consider rescaling. 
+You may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability. 
+theta.S.(Intercept)                crit 
+        0.000000000       197.041183981 
+== D415 x times 1048576 REML FALSE 
+Type II Analysis of Variance Table with Satterthwaite's method
+           Sum Sq       Mean Sq NumDF         DenDF F value    Pr(>F)   
+x   1601.26010581 1601.26010582     1 23.9999999999 7.43630 0.0117558 * 
+A   3476.42046157 1738.21023079     2 24.0000000001 8.07230 0.0020845 **
+x:A 2273.09247104 1136.54623552     2 24.0000000001 5.27816 0.0125952 * 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+MESSAGE: boundary (singular) fit: see help('isSingular')

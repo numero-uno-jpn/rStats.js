@@ -1,6 +1,6 @@
 // The options of the mixed models that 1.48.0 B3 added, on covering arrays (fuzz1351-mixed-w148; the calls and known
 // differences in test/helpers/fuzzMixedW148.ts): this file checks the split into parts and compares lmer's cases;
-// test/fuzz1351-mixed-w148-glmer-*.test.ts compare glmer's (by array seed, and those outside the arrays), -post and
+// test/fuzz1351-mixed-w148-glmer.test.ts compares glmer's, -post and
 // -post-large what follows the fits (lmerTest's tests, predict, bootMer, ranova, ls_means, step).
 import { describe, expect, it } from "vitest";
 import { checkFuzzParts } from "./helpers/fuzz.js";

@@ -835,14 +835,14 @@ runm <- function(expr) {
 # (2 levels), crossed items I, a covariate x and x2 = 2 x (the axis singular: a fixed part of rank one less); responses
 # y (normal), yb (0/1), sc and fc (successes, failures), cnt (counts), yg (positive); prior weights w and an offset o.
 # The axes: ties, constant on x; outlier on the responses; na one row's responses missing; separation (yb and cnt 0 at
-# A = a1); then the scales and the location of x; the weights' axes on w. largeN's numbers are multiples of 1/16, so
+# A = a1); then the scales and the location of x; the weights' axes on w. largeN's numbers are multiples of 1/4, so
 # that R's 17 digits of each are short. single is the first row of the data of the other axes.
 mixdata <- function(row, mode = "normal") {
   small <- fz_has(row, "smallN")
   large <- mode == "large"
   k <- if (small) 3 else if (large) 50 else pick(c(4, 6, 8, 12))
   m <- if (small) rep(2, k) else if (large) rep(200, k) else sample(2:8, k, TRUE)
-  q <- if (large) function(v) round(v * 16) / 16 else function(v) round(v, 3)
+  q <- if (large) function(v) round(v * 4) / 4 else function(v) round(v, 3)
   S <- rep(sprintf("s%02d", 1:k), m); n <- length(S)
   A <- sample(paste0("a", 1:pick(2:3)), n, TRUE); A[1:2] <- c("a1", "a2")
   B <- sample(c("b1", "b2"), n, TRUE)
@@ -864,7 +864,7 @@ mixdata <- function(row, mode = "normal") {
   D$yg <- q(rgamma(n, shape = pick(c(2, 5)), rate = pick(c(2, 5)) / exp(1 + geta)))
   D$yg[D$yg <= 0] <- 1 / 16
   w <- sample(1:5, n, TRUE)
-  if (fz_has(row, "weightsFrac")) w <- round(runif(n, 0.1, 3) * 16) / 16
+  if (fz_has(row, "weightsFrac")) w <- round(runif(n, 0.1, 3) * 4) / 4 + 0.25
   wi <- sample(n, min(n, 2))
   if (fz_has(row, "weights0")) w[wi[1]] <- 0
   if (fz_has(row, "weightsExtreme") && n >= 2) w[wi[2]] <- 1e8
@@ -943,9 +943,14 @@ rec_subset <- function(s) if (is.logical(s)) I(s) else num(s)
 # ---- lmer: weights, offset, subset, start, control; REML, contrasts, levels, na.action ----
 LFORM <- list(default = "y ~ x + A + (1 | S)", slope = "y ~ x + A + (x | S)")
 with_singular <- function(f, row) if (fz_has(row, "singular")) sub(" \\+ A", " + x2 + A", f) else f
-lmer_rec <- function(fit) list(names = I(names(fixef(fit))), fixef = num(fixef(fit)), se = num(sqrt(diag(as.matrix(vcov(fit))))),
-  theta = num(getME(fit, "theta")), sigma = num(sigma(fit)), crit = num(if (isREML(fit)) REMLcrit(fit) else deviance(fit)),
-  logLik = num(as.numeric(logLik(fit))), nobs = num(nobs(fit)), fitted = num(fitted(fit)), residuals = num(residuals(fit)))
+# (n = 10000: the first `head` fitted values and residuals only, so that the record stays small)
+lmer_rec <- function(fit, head = NULL) {
+  cut <- function(v) if (is.null(head)) v else v[seq_len(head)]
+  list(names = I(names(fixef(fit))), fixef = num(fixef(fit)), se = num(sqrt(diag(as.matrix(vcov(fit))))),
+    theta = num(getME(fit, "theta")), sigma = num(sigma(fit)), crit = num(if (isREML(fit)) REMLcrit(fit) else deviance(fit)),
+    logLik = num(as.numeric(logLik(fit))), nobs = num(nobs(fit)), fitted = num(cut(fitted(fit))), residuals = num(cut(residuals(fit))))
+}
+HEAD <- function(mode) if (mode == "large") 20 else NULL
 levels_of <- function(A) { lv <- sort(unique(A)); pick(list(rev(lv), lv[-1], c(lv, "a9"))) }
 fz_lmer <- function(row, mode = "normal") {
   f <- with_singular(LFORM[[row[["form"]]]], row)
@@ -972,9 +977,11 @@ fz_lmer <- function(row, mode = "normal") {
     if (!is.null(sub)) a$subset <- sub
     if (!is.null(o$na.action)) a$na.action <- paste0("na.", o$na.action)
     if (!is.null(st)) a$start <- st
-    lmer_rec(do.call(function(...) lme4::lmer(...), a))
+    lmer_rec(do.call(function(...) lme4::lmer(...), a), HEAD(mode))
   })
-  add_case("lmer.w148", list(formula = f, data = cols(D, usedVars(paste(f, "w o")))), o, val, fz_axes(row, o, mode_axes(mode)))
+  input <- list(formula = f, data = cols(D, usedVars(paste(f, "w o"))))
+  if (mode == "large") input$head <- HEAD(mode)
+  add_case("lmer.w148", input, o, val, fz_axes(row, o, mode_axes(mode)))
 }
 
 # ---- glmer: subset, mustart, etastart, control; family, link, nAGQ, weights, offset, contrasts, levels, start ----
@@ -986,7 +993,8 @@ famobj <- function(fam, link) {
     inverse.gaussian = inverse.gaussian(link = link), gaussian = gaussian(link = link))
 }
 # starting means in the family's range (binomial (0, 1), the others the response itself, the counts plus 1/2) and
-# their linear predictors by the family's link (log where the family and link do not go together: R refuses those)
+# their linear predictors by the family's link (log where the family and link do not go together, R refusing those, or
+# where the link does not take the starting means)
 start_means <- function(fam, y) switch(if (fam == "default") "gaussian" else fam, binomial = (y + 0.5) / 2, poisson = y + 0.5, y)
 fz_glmer <- function(row, mode = "normal") {
   fam <- row[["family"]]
@@ -997,7 +1005,7 @@ fz_glmer <- function(row, mode = "normal") {
   n <- nrow(D)
   D$mu0 <- start_means(fam, D[[resp]])
   F <- tryCatch(famobj(fam, link), error = function(e) NULL)
-  D$eta0 <- if (is.null(F)) log(D$mu0) else F$linkfun(D$mu0)
+  D$eta0 <- tryCatch(suppressWarnings(F$linkfun(D$mu0)), error = function(e) log(D$mu0))
   o <- take_control(fz_opts("glmer.w148", row))
   if (row[["contrasts"]] == "given") o$contrasts <- list(A = pick(c("contr.sum", "contr.helmert")))
   DD <- D
@@ -1032,12 +1040,16 @@ fz_glmer <- function(row, mode = "normal") {
     if (!is.null(ets)) a$etastart <- ets
     if (!is.null(o$na.action)) a$na.action <- paste0("na.", o$na.action)
     if (length(st) > 0) a$start <- st
-    fit <- do.call(function(...) lme4::glmer(...), a)
+    # (lme4 prints a line such as "(5!=1)" on the standard output for some of these calls: kept out of the record's
+    # stream, which must be one JSON document)
+    printed <- capture.output(fit <- do.call(function(...) lme4::glmer(...), a))
     if (isGLMM(fit)) list(names = I(names(fixef(fit))), fixef = num(fixef(fit)), se = num(sqrt(diag(as.matrix(vcov(fit))))),
       theta = num(getME(fit, "theta")), crit = num(-2 * as.numeric(logLik(fit))), nobs = num(nobs(fit)))
-    else c(lmer_rec(fit), list(lmm = TRUE))
+    else c(lmer_rec(fit, HEAD(mode)), list(lmm = TRUE))
   })
-  add_case("glmer.w148", list(formula = f, data = cols(D, usedVars(paste(f, "w o mu0 eta0")))), o, val, fz_axes(row, o, mode_axes(mode)))
+  input <- list(formula = f, data = cols(D, usedVars(paste(f, "w o mu0 eta0"))))
+  if (mode == "large") input$head <- HEAD(mode)
+  add_case("glmer.w148", input, o, val, fz_axes(row, o, mode_axes(mode)))
 }
 
 # ---- lmerTest's summary with ddf (Kenward-Roger added) ----
@@ -1116,7 +1128,8 @@ fz_pred <- function(row, mode = "normal") {
   o <- fz_opts("predict.lmer.w148", row)
   rf <- REFORM(row[["reForm"]]); if (!is.null(rf)) o$re.form <- rf
   D <- data_of(row, mode)
-  nd <- if (row[["newdata"]] == "given" || row[["newoffset"]] == "given") newrows(D) else NULL
+  # (newdata always with n = 10000: the fit's own 10000 predictions would make the record large)
+  nd <- if (row[["newdata"]] == "given" || row[["newoffset"]] == "given" || mode == "large") newrows(D) else NULL
   no <- if (row[["newoffset"]] == "given") round(runif(nrow(nd), -0.5, 0.5), 3) else NULL
   val <- run({
     GD <<- D

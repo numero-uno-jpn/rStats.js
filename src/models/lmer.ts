@@ -774,15 +774,21 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   };
   const thetaLarge = s.theta.map((_, j) => (s.lower[j] === 0 ? 1e8 : 0));
   let large = Infinity;
+  let mid = Infinity;
+  const below = (v: number): boolean => large < v - 1e-6 * Math.max(1, Math.abs(v)) && mid < v - 1e-6 * Math.max(1, Math.abs(v));
   try {
-    large = criterionAt(thetaLarge);
-    // (and the criterion falls from θ 1e4 to 1e8 by 1 or more: towards an exact fit it falls by about 2 (n − q) log 1e4,
-    // 18 and more. A criterion that does not depend on θ (REML with n − p = 1, D1551; the columns of Z within those of
-    // X) carries the rounding of θ 1e8, which came out 0.25 below the one found on 6 rows of y ~ A + B + x + (1 | S) and
-    // 2e-4 below on 5 rows of y ~ A * B + (1 | S): the fits were this error where lme4 fits; 1.48.0 B3b,
-    // experiments/w148/b3b/log.md)
-    const mid = criterionAt(s.theta.map((_, j) => (s.lower[j] === 0 ? 1e4 : 0)));
-    if (!(large < mid - 1)) large = Infinity;
+    // (at θ 1e6 where the factorisation at 1e8 fails in double: ML on 5 rows of y ~ A + x + (1 | S), whose deviance falls
+    // from 8.2 at 1e4 to -10.2 at 1e6; 1.48.0 B3b)
+    try {
+      large = criterionAt(thetaLarge);
+    } catch {
+      large = criterionAt(s.theta.map((_, j) => (s.lower[j] === 0 ? 1e6 : 0)));
+    }
+    // (and at θ 1e4 below it too: a criterion that does not depend on θ (REML with n − p = 1, D1551; the columns of Z
+    // within those of X) carries the rounding of θ 1e8, which came out 0.25 below the one found on 6 rows of
+    // y ~ A + B + x + (1 | S) and 2e-4 below on 5 rows of y ~ A * B + (1 | S), while at θ 1e4 it is the one found to
+    // 1e-9: the fits were this error where lme4 fits; 1.48.0 B3b, experiments/w148/b3b/log.md)
+    mid = criterionAt(s.theta.map((_, j) => (s.lower[j] === 0 ? 1e4 : 0)));
   } catch {
     // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
   }
@@ -800,7 +806,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
       } catch {
         // (no evidence)
       }
-      if (large < atStart - 1e-6 * Math.max(1, Math.abs(atStart))) throw new Error(UNBOUNDED_ERROR);
+      if (below(atStart)) throw new Error(UNBOUNDED_ERROR);
     }
     throw err;
   }
@@ -816,7 +822,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     if (thetaColumnExponents(sScaled).z.some((e) => Math.abs(e) > 500)) throw new RangeError(Z_SCALE_ERROR);
     throw err;
   }
-  if (large < found - 1e-6 * Math.max(1, Math.abs(found))) throw new Error(UNBOUNDED_ERROR);
+  if (below(found)) throw new Error(UNBOUNDED_ERROR);
 
   // With a column of Z beyond 2^±500 (whose θ was minimised on Z rescaled) the solution at θ̂ on Z rescaled too, the
   // random effects scaled back (b = b' / 2^e; the criterion, β and (R_X'R_X)⁻¹ are the same): in the units of the data
