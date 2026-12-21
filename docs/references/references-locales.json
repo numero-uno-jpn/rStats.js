@@ -1850,37 +1850,73 @@
     "escobar_meeker1992": {
       "note": {
         "ja": "打ち切りデータを含む回帰分析において、個々の観測値やモデル要素の影響を評価する診断法を扱う論文。case-deletionとlocal influenceの両方を検討し、生存・信頼性データの回帰モデル診断に適用する。",
-        "en": "This paper studies diagnostic methods for assessing the influence of individual observations and model components in regression with censored data. It considers both case-deletion and local-influence approaches and applies them to survival and reliability regression models."
+        "en": "This paper studies diagnostic methods for assessing the influence of individual observations and model components in regression with censored data. It considers both case-deletion and local-influence approaches and applies them to survival and reliability regression models.",
+        "de": "Die Arbeit untersucht Diagnoseverfahren zur Beurteilung des Einflusses einzelner Beobachtungen und Modellkomponenten in Regressionsanalysen mit zensierten Daten. Sie behandelt sowohl Falllöschungs- als auch Local-Influence-Ansätze und wendet sie auf Regressionsmodelle für Überlebens- und Zuverlässigkeitsdaten an.",
+        "es": "El artículo estudia métodos de diagnóstico para evaluar la influencia de observaciones individuales y componentes del modelo en regresiones con datos censurados. Considera tanto la eliminación de casos como los enfoques de influencia local y los aplica a modelos de regresión para datos de supervivencia y fiabilidad.",
+        "fr": "L’article étudie des méthodes diagnostiques permettant d’évaluer l’influence d’observations individuelles et de composantes du modèle dans les analyses de régression avec données censurées. Il examine les approches par suppression de cas et par influence locale, appliquées aux modèles de régression en survie et en fiabilité.",
+        "ko": "중도절단 자료를 포함한 회귀분석에서 개별 관측값과 모형 구성요소의 영향력을 평가하는 진단법을 연구한 논문이다. 관측값 제거(case-deletion)와 국소 영향(local influence) 접근법을 모두 검토하고 생존 및 신뢰성 회귀모형에 적용한다.",
+        "pt": "O artigo estuda métodos de diagnóstico para avaliar a influência de observações individuais e de componentes do modelo em análises de regressão com dados censurados. Considera abordagens de exclusão de casos e de influência local, aplicando-as a modelos de regressão para dados de sobrevivência e confiabilidade.",
+        "zh": "本文研究含删失数据的回归分析中，用于评估单个观测值和模型组成部分影响力的诊断方法。文章考察了个案删除和局部影响两种方法，并将其应用于生存数据和可靠性数据的回归模型。"
       }
     },
     "espinheira_ferrari_cribari_neto2008": {
       "note": {
         "ja": "ベータ回帰モデルにおける重み付き残差を提案し、その性質と診断への利用を比較した論文。ベータ回帰の残差診断の方法論的根拠であり、分位点残差はDunn and Smyth (1996)の別手法として区別する。",
-        "en": "This paper proposes weighted residuals for beta regression and compares their properties and diagnostic uses. It is a methodological source for residual diagnostics in beta regression; quantile residuals are a separate method from Dunn and Smyth (1996)."
+        "en": "This paper proposes weighted residuals for beta regression and compares their properties and diagnostic uses. It is a methodological source for residual diagnostics in beta regression; quantile residuals are a separate method from Dunn and Smyth (1996).",
+        "de": "Die Arbeit schlägt gewichtete Residuen für die Betaregression vor und vergleicht deren Eigenschaften und diagnostische Verwendung. Sie ist eine methodische Quelle für die Residualdiagnostik in der Betaregression; Quantilresiduen sind ein davon getrenntes Verfahren von Dunn und Smyth (1996).",
+        "es": "El artículo propone residuos ponderados para la regresión beta y compara sus propiedades y usos diagnósticos. Es una fuente metodológica para el diagnóstico de residuos en la regresión beta; los residuos cuantílicos constituyen un método distinto, presentado por Dunn y Smyth (1996).",
+        "fr": "L’article propose des résidus pondérés pour la régression bêta et compare leurs propriétés ainsi que leur utilisation diagnostique. Il constitue une source méthodologique pour le diagnostic des résidus en régression bêta ; les résidus quantiles relèvent d’une méthode distincte proposée par Dunn et Smyth (1996).",
+        "ko": "베타 회귀에서 가중 잔차를 제안하고 그 특성과 진단 활용을 비교한 논문이다. 베타 회귀 잔차 진단의 방법론적 근거이며, 분위수 잔차는 Dunn과 Smyth(1996)가 제시한 별개의 방법으로 구분한다.",
+        "pt": "O artigo propõe resíduos ponderados para a regressão beta e compara suas propriedades e aplicações diagnósticas. É uma fonte metodológica para o diagnóstico de resíduos na regressão beta; os resíduos quantílicos constituem um método distinto, apresentado por Dunn e Smyth (1996).",
+        "zh": "本文提出用于 Beta 回归的加权残差，并比较其性质及诊断用途。该文为 Beta 回归的残差诊断提供方法学依据；分位数残差则是 Dunn 和 Smyth（1996）提出的另一种独立方法。"
       }
     },
     "blaker2000": {
       "note": {
         "ja": "離散分布に対する信頼曲線と、従来の正確信頼区間を改善する方法を提示した論文。二項比率などで、両側確率の構成を工夫し、Clopper–Pearson区間より短い区間を得ながら被覆率を保つ方法を扱う。",
-        "en": "This paper introduces confidence curves and improved exact confidence intervals for discrete distributions. For binomial proportions and related settings, it constructs two-sided probabilities to obtain shorter intervals than Clopper–Pearson while retaining coverage."
+        "en": "This paper introduces confidence curves and improved exact confidence intervals for discrete distributions. For binomial proportions and related settings, it constructs two-sided probabilities to obtain shorter intervals than Clopper–Pearson while retaining coverage.",
+        "de": "Die Arbeit führt Konfidenzkurven und verbesserte exakte Konfidenzintervalle für diskrete Verteilungen ein. Für Binomialanteile und verwandte Situationen werden zweiseitige Wahrscheinlichkeiten so konstruiert, dass kürzere Intervalle als bei Clopper-Pearson erzielt werden können, während die Überdeckungswahrscheinlichkeit erhalten bleibt.",
+        "es": "El artículo introduce curvas de confianza e intervalos de confianza exactos mejorados para distribuciones discretas. En proporciones binomiales y situaciones afines, construye probabilidades bilaterales que permiten obtener intervalos más cortos que los de Clopper–Pearson sin perder la cobertura.",
+        "fr": "L’article introduit les courbes de confiance et des intervalles de confiance exacts améliorés pour les distributions discrètes. Pour les proportions binomiales et les situations apparentées, il construit des probabilités bilatérales permettant d’obtenir des intervalles plus courts que ceux de Clopper–Pearson tout en conservant la couverture.",
+        "ko": "이산분포에 대한 신뢰곡선과 개선된 정확 신뢰구간을 제시한 논문이다. 이항 비율 등의 상황에서 양측 확률을 구성하는 방식을 개선하여 피복률을 유지하면서 Clopper–Pearson 구간보다 짧은 구간을 얻는 방법을 다룬다.",
+        "pt": "O artigo introduz curvas de confiança e intervalos de confiança exatos aprimorados para distribuições discretas. Para proporções binomiais e situações relacionadas, constrói probabilidades bilaterais que permitem obter intervalos mais curtos que os de Clopper–Pearson, mantendo a cobertura.",
+        "zh": "本文提出适用于离散分布的置信曲线和改进的精确置信区间。对于二项比例等情形，文章通过改进双侧概率的构造，在保持覆盖率的同时获得比 Clopper–Pearson 区间更短的区间。"
       }
     },
     "fay2010": {
       "note": {
         "ja": "離散データの両側正確検定と、それに整合する信頼区間を整理した論文。両側p値の定義、正確検定とmid-p検定、信頼区間の対応関係を示し、Rのexact2x2パッケージの利用を説明する。",
-        "en": "This paper describes two-sided exact tests and matching confidence intervals for discrete data. It discusses definitions of two-sided p-values, exact and mid-p tests, and the correspondence between tests and confidence intervals, and introduces the exact2x2 package for R."
+        "en": "This paper describes two-sided exact tests and matching confidence intervals for discrete data. It discusses definitions of two-sided p-values, exact and mid-p tests, and the correspondence between tests and confidence intervals, and introduces the exact2x2 package for R.",
+        "de": "Die Arbeit behandelt zweiseitige exakte Tests und dazu passende Konfidenzintervalle für diskrete Daten. Sie erörtert Definitionen zweiseitiger p-Werte, exakte Tests und Mid-p-Tests sowie die Entsprechung zwischen Tests und Konfidenzintervallen und stellt das R-Paket exact2x2 vor.",
+        "es": "El artículo describe pruebas exactas bilaterales e intervalos de confianza compatibles para datos discretos. Examina las definiciones de los valores p bilaterales, las pruebas exactas y mid-p, así como la correspondencia entre pruebas e intervalos de confianza, e introduce el paquete exact2x2 para R.",
+        "fr": "L’article présente les tests exacts bilatéraux et les intervalles de confiance correspondants pour les données discrètes. Il examine les définitions des valeurs p bilatérales, les tests exacts et mid-p, ainsi que la correspondance entre tests et intervalles de confiance, et présente le package R exact2x2.",
+        "ko": "이산 자료에 대한 양측 정확검정과 이에 대응하는 신뢰구간을 정리한 논문이다. 양측 p값의 정의, 정확검정과 mid-p 검정, 검정과 신뢰구간의 대응 관계를 논의하고 R의 exact2x2 패키지를 소개한다.",
+        "pt": "O artigo descreve testes exatos bilaterais e intervalos de confiança correspondentes para dados discretos. Discute definições de valores de p bilaterais, testes exatos e mid-p, e a correspondência entre testes e intervalos de confiança; também apresenta o pacote exact2x2 para R.",
+        "zh": "本文介绍离散数据的双侧精确检验及其匹配的置信区间。文章讨论双侧 p 值的定义、精确检验与 mid-p 检验，以及检验和置信区间之间的对应关系，并介绍 R 的 exact2x2 软件包。"
       }
     },
     "feller1968_book": {
       "note": {
         "ja": "確率論の古典的な教科書の第3版。組合せ論、独立事象、二項・Poisson分布、確率過程、Markov連鎖、ランダムウォークなどを体系的に扱い、誕生日問題を含む確率計算の理論的背景となる。",
-        "en": "The third edition of a classic probability textbook. It systematically covers combinatorics, independent events, binomial and Poisson distributions, stochastic processes, Markov chains, and random walks, providing theoretical background for probability calculations including the birthday problem."
+        "en": "The third edition of a classic probability textbook. It systematically covers combinatorics, independent events, binomial and Poisson distributions, stochastic processes, Markov chains, and random walks, providing theoretical background for probability calculations including the birthday problem.",
+        "de": "Die dritte Auflage eines klassischen Lehrbuchs der Wahrscheinlichkeitstheorie. Es behandelt systematisch Kombinatorik, unabhängige Ereignisse, Binomial- und Poisson-Verteilungen, stochastische Prozesse, Markov-Ketten und Random Walks und bietet theoretischen Hintergrund für Wahrscheinlichkeitsberechnungen wie das Geburtstagsproblem.",
+        "es": "Tercera edición de un manual clásico de teoría de la probabilidad. Trata sistemáticamente la combinatoria, los sucesos independientes, las distribuciones binomial y de Poisson, los procesos estocásticos, las cadenas de Markov y los paseos aleatorios, y aporta fundamentos teóricos para cálculos probabilísticos como el problema del cumpleaños.",
+        "fr": "Troisième édition d’un ouvrage classique de théorie des probabilités. Il traite systématiquement de combinatoire, d’événements indépendants, des lois binomiale et de Poisson, des processus stochastiques, des chaînes de Markov et des marches aléatoires, et fournit un fondement théorique à des calculs de probabilité tels que le problème des anniversaires.",
+        "ko": "고전 확률론 교과서의 제3판이다. 조합론, 독립사건, 이항분포와 포아송분포, 확률과정, 마르코프 연쇄 및 무작위 보행을 체계적으로 다루며 생일 문제를 비롯한 확률 계산의 이론적 배경을 제공한다.",
+        "pt": "Terceira edição de um livro clássico de teoria das probabilidades. Aborda sistematicamente combinatória, eventos independentes, distribuições binomial e de Poisson, processos estocásticos, cadeias de Markov e caminhadas aleatórias, fornecendo fundamentos teóricos para cálculos de probabilidade como o problema dos aniversários.",
+        "zh": "经典概率论教材的第三版。系统涵盖组合学、独立事件、二项分布和泊松分布、随机过程、马尔可夫链及随机游走，并为生日问题等概率计算提供理论背景。"
       }
     },
     "ferrari_cribari_neto2004": {
       "note": {
         "ja": "平均と精度（分散）パラメータによるベータ回帰モデルを導入した原著論文。0と1の間にある連続比率データを、平均と説明変数の関係として最尤法でモデル化する。",
-        "en": "The original paper introducing beta regression parameterized by mean and precision (dispersion). It models continuous proportion outcomes in (0,1) using maximum likelihood, relating the mean to explanatory variables."
+        "en": "The original paper introducing beta regression parameterized by mean and precision (dispersion). It models continuous proportion outcomes in (0,1) using maximum likelihood, relating the mean to explanatory variables.",
+        "de": "Der Originalartikel führt die Betaregression mit einer Parametrisierung durch Mittelwert und Präzision (Dispersion) ein. Stetige Anteilsdaten im offenen Intervall (0,1) werden mit Maximum-Likelihood-Verfahren modelliert, wobei der Mittelwert mit erklärenden Variablen in Beziehung gesetzt wird.",
+        "es": "Artículo original que introduce la regresión beta parametrizada mediante la media y la precisión (dispersión). Modela por máxima verosimilitud resultados proporcionales continuos en el intervalo abierto (0,1), relacionando la media con variables explicativas.",
+        "fr": "Article original introduisant la régression bêta paramétrée par la moyenne et la précision (dispersion). Il modélise par maximum de vraisemblance des proportions continues dans l’intervalle ouvert (0,1), en reliant la moyenne aux variables explicatives.",
+        "ko": "평균과 정밀도(산포) 모수로 매개화한 베타 회귀 모형을 도입한 원저 논문이다. (0,1) 구간의 연속 비율 자료를 최대우도법으로 모형화하고 평균과 설명변수의 관계를 다룬다.",
+        "pt": "Artigo original que introduz a regressão beta parametrizada pela média e pela precisão (dispersão). Modela por máxima verossimilhança proporções contínuas no intervalo aberto (0,1), relacionando a média às variáveis explicativas.",
+        "zh": "本文首次提出以均值和精度（离散程度）参数化的 Beta 回归模型。该模型使用最大似然法分析取值于开区间 (0,1) 的连续比例数据，并建立均值与解释变量之间的关系。"
       }
     },
     "filliben1975": {
@@ -1904,25 +1940,49 @@
     "firth_menezes2004": {
       "note": {
         "ja": "カテゴリカル説明変数の効果を参照カテゴリに依存せず表示する準分散（quasi-variances）を一般化し、推定法と近似誤差の評価を提示した論文。少数の準分散から任意のカテゴリ間コントラストの分散を近似できる。",
-        "en": "This paper develops quasi-variances for presenting effects of categorical predictors without dependence on a reference category. It provides estimation methods and approximation-error assessment, allowing variances of arbitrary contrasts to be approximated from a small set of quasi-variances."
+        "en": "This paper develops quasi-variances for presenting effects of categorical predictors without dependence on a reference category. It provides estimation methods and approximation-error assessment, allowing variances of arbitrary contrasts to be approximated from a small set of quasi-variances.",
+        "de": "Die Arbeit entwickelt Quasi-Varianzen zur Darstellung der Effekte kategorialer Prädiktoren ohne Abhängigkeit von einer Referenzkategorie. Sie beschreibt Schätzverfahren und die Bewertung von Approximationsfehlern; anhand weniger Quasi-Varianzen lassen sich die Varianzen beliebiger Kontraste näherungsweise bestimmen.",
+        "es": "El artículo desarrolla cuasivarianzas para presentar los efectos de predictores categóricos sin depender de una categoría de referencia. Propone métodos de estimación y evalúa el error de aproximación; un conjunto reducido de cuasivarianzas permite aproximar las varianzas de contrastes arbitrarios.",
+        "fr": "L’article développe les quasi-variances pour présenter les effets de prédicteurs catégoriels sans dépendre d’une catégorie de référence. Il propose des méthodes d’estimation et évalue l’erreur d’approximation ; un petit ensemble de quasi-variances permet d’approcher les variances de contrastes arbitraires.",
+        "ko": "참조 범주에 의존하지 않고 범주형 예측변수의 효과를 나타내기 위한 준분산(quasi-variance)을 발전시킨 논문이다. 추정법과 근사 오차 평가를 제시하며, 소수의 준분산으로 임의의 대비 분산을 근사할 수 있다.",
+        "pt": "O artigo desenvolve quase-variâncias para apresentar os efeitos de preditores categóricos sem depender de uma categoria de referência. Propõe métodos de estimação e avalia o erro de aproximação; um pequeno conjunto de quase-variâncias permite aproximar as variâncias de contrastes arbitrários.",
+        "zh": "本文发展了准方差方法，用于在不依赖参照类别的情况下呈现分类预测变量的效应。文章提出估计方法并评估近似误差；利用少量准方差即可近似任意类别对比的方差。"
       }
     },
     "firth2003": {
       "note": {
         "ja": "参照カテゴリの選択に依存するカテゴリ効果の報告上の問題を解決するため、quasi-standard errorsを提案した論文。参照水準が異なる研究間でもカテゴリ効果を比較・統合しやすい表現方法を示す。",
-        "en": "This paper introduces quasi-standard errors to address problems in reporting categorical effects that depend on the chosen reference category. It provides a representation that makes categorical effects easier to compare and combine across studies using different reference levels."
+        "en": "This paper introduces quasi-standard errors to address problems in reporting categorical effects that depend on the chosen reference category. It provides a representation that makes categorical effects easier to compare and combine across studies using different reference levels.",
+        "de": "Die Arbeit führt Quasi-Standardfehler ein, um Probleme bei der Darstellung kategorialer Effekte zu lösen, die von der gewählten Referenzkategorie abhängen. Sie bietet eine Darstellung, mit der sich kategoriale Effekte aus Studien mit unterschiedlichen Referenzstufen leichter vergleichen und zusammenführen lassen.",
+        "es": "El artículo introduce errores estándar cuasi para resolver problemas de presentación de efectos categóricos que dependen de la categoría de referencia elegida. Propone una representación que facilita la comparación y combinación de efectos categóricos entre estudios que utilizan distintos niveles de referencia.",
+        "fr": "L’article introduit les quasi-erreurs-types afin de résoudre les problèmes de présentation des effets catégoriels dépendant de la catégorie de référence choisie. Il propose une représentation facilitant la comparaison et la combinaison des effets catégoriels entre études utilisant des niveaux de référence différents.",
+        "ko": "선택한 참조 범주에 따라 달라지는 범주형 효과의 보고 문제를 해결하기 위해 준표준오차(quasi-standard errors)를 제안한 논문이다. 참조 수준이 서로 다른 연구 간에도 범주형 효과를 쉽게 비교하고 통합할 수 있는 표현법을 제시한다.",
+        "pt": "O artigo introduz erros-padrão quase para resolver problemas na apresentação de efeitos categóricos que dependem da categoria de referência escolhida. Propõe uma representação que facilita a comparação e a combinação de efeitos categóricos entre estudos que usam níveis de referência diferentes.",
+        "zh": "本文提出准标准误（quasi-standard errors），以解决分类效应的报告依赖于所选参照类别的问题。该表示方法便于比较和合并采用不同参照水平的研究中的分类效应。"
       }
     },
     "fisher1921": {
       "note": {
         "ja": "小標本から推定した相関係数の確率誤差と標本分布を扱う論文。相関係数の分布の歪みとFisherのz変換の基礎となる理論的結果を示し、相関係数の推測やメタ解析の背景資料となる。",
-        "en": "This paper studies the probable error and sampling distribution of a correlation coefficient estimated from a small sample. It develops theoretical results on the skewness of the correlation distribution and the basis for Fisher's z transformation, providing background for inference and meta-analysis of correlations."
+        "en": "This paper studies the probable error and sampling distribution of a correlation coefficient estimated from a small sample. It develops theoretical results on the skewness of the correlation distribution and the basis for Fisher's z transformation, providing background for inference and meta-analysis of correlations.",
+        "de": "Die Arbeit untersucht den wahrscheinlichen Fehler und die Stichprobenverteilung eines aus einer kleinen Stichprobe geschätzten Korrelationskoeffizienten. Sie entwickelt theoretische Ergebnisse zur Schiefe der Korrelationsverteilung und zu den Grundlagen von Fishers z-Transformation und bietet Hintergrund für die Inferenz und Metaanalyse von Korrelationen.",
+        "es": "El artículo estudia el error probable y la distribución muestral de un coeficiente de correlación estimado a partir de una muestra pequeña. Desarrolla resultados teóricos sobre la asimetría de la distribución de la correlación y los fundamentos de la transformación z de Fisher, como base para la inferencia y el metaanálisis de correlaciones.",
+        "fr": "L’article étudie l’erreur probable et la distribution d’échantillonnage d’un coefficient de corrélation estimé à partir d’un petit échantillon. Il établit des résultats théoriques sur l’asymétrie de la distribution de corrélation et les fondements de la transformation z de Fisher, utiles pour l’inférence et la méta-analyse des corrélations.",
+        "ko": "소표본에서 추정한 상관계수의 확률오차와 표본분포를 연구한 논문이다. 상관분포의 비대칭성과 Fisher의 z 변환의 기초에 관한 이론적 결과를 제시하며, 상관계수의 추론과 메타분석을 위한 배경을 제공한다.",
+        "pt": "O artigo estuda o erro provável e a distribuição amostral de um coeficiente de correlação estimado a partir de uma pequena amostra. Desenvolve resultados teóricos sobre a assimetria da distribuição da correlação e os fundamentos da transformação z de Fisher, oferecendo base para inferência e metanálise de correlações.",
+        "zh": "本文研究小样本估计的相关系数的概率误差及其抽样分布。文章给出有关相关系数分布偏斜性和 Fisher z 变换基础的理论结果，为相关系数的推断与荟萃分析提供背景。"
       }
     },
     "fisher1922": {
       "note": {
         "ja": "分割表のカイ二乗統計量の解釈と確率Pの計算を論じた論文。観測度数に基づく確率計算と、分割表における有意性の評価の歴史的背景を示す。",
-        "en": "This paper discusses interpretation of the chi-square statistic from contingency tables and calculation of the probability P. It provides historical background for probability calculations from observed counts and significance assessment in contingency tables."
+        "en": "This paper discusses interpretation of the chi-square statistic from contingency tables and calculation of the probability P. It provides historical background for probability calculations from observed counts and significance assessment in contingency tables.",
+        "de": "Die Arbeit erörtert die Interpretation der Chi-Quadrat-Statistik aus Kontingenztafeln und die Berechnung der Wahrscheinlichkeit P. Sie bietet historischen Hintergrund für Wahrscheinlichkeitsberechnungen anhand beobachteter Häufigkeiten und für die Signifikanzbeurteilung in Kontingenztafeln.",
+        "es": "El artículo analiza la interpretación del estadístico chi-cuadrado de tablas de contingencia y el cálculo de la probabilidad P. Aporta contexto histórico para los cálculos de probabilidad a partir de frecuencias observadas y para la evaluación de la significación en tablas de contingencia.",
+        "fr": "L’article examine l’interprétation de la statistique du chi carré issue des tableaux de contingence et le calcul de la probabilité P. Il apporte un éclairage historique sur les calculs de probabilité à partir des effectifs observés et sur l’évaluation de la significativité dans les tableaux de contingence.",
+        "ko": "분할표에서 얻은 카이제곱 통계량의 해석과 확률 P의 계산을 논의한 논문이다. 관측도수에 기반한 확률 계산과 분할표의 유의성 평가에 관한 역사적 배경을 제공한다.",
+        "pt": "O artigo discute a interpretação da estatística qui-quadrado de tabelas de contingência e o cálculo da probabilidade P. Oferece contexto histórico para cálculos de probabilidade a partir de frequências observadas e para a avaliação da significância em tabelas de contingência.",
+        "zh": "本文讨论列联表中卡方统计量的解释以及概率 P 的计算，为基于观测频数进行概率计算和列联表显著性评估提供历史背景。"
       }
     },
     "fisher1924_fdistribution": {
