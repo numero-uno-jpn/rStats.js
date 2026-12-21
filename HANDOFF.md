@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.48.0 の作業中 (2026-12-21、セッション 91。次のセッションはここから)
+## 今の状態: 1.48.0 の作業中 (2026-12-22、セッション 91 の終わり。次のセッションはここから)
 
 **ユーザーの決定 (2026-12-21):** 1.47.0 の後の残りを全部 1 回で **1.48.0** に (機能の追加を再開)。実装は Claude の独立エージェントが分野ごとに
 1 体ずつ。rstats-ui 0.4.0 を同じ日に公開。emmeans の報告 D1548・D1549・D1554 の裏取りは ChatGPT (送るのはユーザー)。
@@ -18,7 +18,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   ID の始まりは起動のときに書く)。順序 A1 → B9 (Studio の 1.47.0 への意見、12-21 に追加) → B3 → B4 → B7 → B5 → B2 → B6 → B1 → B8、同時に 1 体。
 - **A0 (Claude) は済み** (experiments/w148/a0/): c1 の TSDoc、api-ja-extract (移った鍵の訳を保つ・使われないファイルを消す・重複で止まる)、
   D1551 の警告、nsdiffs の警告 (forecast と同じ)、デモの 30 秒のタイムアウトで一つ前の版へ、report の Error 層 (RB2)。W5 の残りは P9 へ。
-  A0 の差異 1 件は A1 の取り込みの後に番号を付ける (experiments/w148/a0/pending-differences.md の D-A0-1、コードと試験のコメントも)。
+  A0 の差異は D1563 (nsdiffs の警告の中の行)。
 - **B9 (Studio の 1.47.0 への意見) は取り込み済み** (merge a5cab283f、D1564〜D1566、報告 R084 は下書き)。判断待ち 7 件は推奨どおり (ユーザー)。
   Studio への補足 (netleague は netleague(fit, { exponentiate }) で) experiments/w148/studio/note-netleague.ja.md はユーザーが渡す。
 - **次にやること: B3 (混合) を起動する。** `git -C .claude/worktrees/w148a switch -c dev/w148-b3 dev/1.48`、依頼文は request-agent-template.ja.md の本文 +
