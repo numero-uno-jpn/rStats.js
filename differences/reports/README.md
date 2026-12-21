@@ -57,13 +57,17 @@ a draft exists; not sent
 | [R077](R077.md) | R (stats) | smooth (kind "3", endrule "Tukey", three values) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1219 |
 | [R078](R078.md) | R (stats) | cpgram (the frequencies plotted and the band) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses |  | D1472 |
 
-## candidate (1)
+## candidate (5)
 
 worth reporting; nothing drafted or decided yet
 
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R067](R067.md) | TOSTER | boot_t_TOST (the studentized resampled statistic) |  |  | D1082 |
+| [R080](R080.md) | emmeans | emtrends with mode "latent" or "linear.predictor" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
+| [R081](R081.md) | emmeans | emtrends with mode "mean.class" on a clm with scale = ~ ... | https://github.com/rvlenth/emmeans/issues |  | D1548 |
+| [R082](R082.md) | emmeans | emmeans with mode "prob", "cum.prob", "exc.prob" or "mean.class" on a clm grid without estimable rows | https://github.com/rvlenth/emmeans/issues |  | D1554 |
+| [R083](R083.md) | emmeans | the help of emmeans()'s offset argument | https://github.com/rvlenth/emmeans/issues |  | D1549 |
 
 ## sent (10)
 

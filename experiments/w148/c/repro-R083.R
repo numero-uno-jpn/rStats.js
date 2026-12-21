@@ -1,0 +1,8 @@
+library(emmeans)
+d <- data.frame(A = factor(rep(c("a1", "a2", "a3"), 4)), x = (1:12) / 2, cnt = c(2, 5, 3, 4, 7, 2, 6, 8, 5, 3, 9, 4))
+fit <- glm(cnt ~ A + x, poisson, d)
+summary(emmeans(fit, ~ A), type = "response")
+summary(emmeans(fit, ~ A, offset = 0.5, regrid = "response"))
+summary(emmeans(fit, ~ A, offset = 0.5), type = "response")
+summary(ref_grid(fit, offset = 0.5, regrid = "response"))
+summary(emmeans(ref_grid(fit, offset = 0.5), ~ A, regrid = "response"))

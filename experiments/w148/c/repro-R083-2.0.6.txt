@@ -1,0 +1,35 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 3.90 1.010 Inf      2.35      6.47
+ a2 7.13 1.330 Inf      4.94     10.29
+ a3 3.25 0.894 Inf      1.90      5.58
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 4.40 1.010 Inf      2.42      6.37
+ a2 7.63 1.330 Inf      5.01     10.24
+ a3 3.75 0.894 Inf      2.00      5.51
+
+Confidence level used: 0.95 
+ A   rate   SE  df asymp.LCL asymp.UCL
+ a1  6.42 1.66 Inf      3.87     10.66
+ a2 11.75 2.20 Inf      8.14     16.96
+ a3  5.36 1.47 Inf      3.13      9.19
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+ A     x  rate   SE  df
+ a1 3.25  6.42 1.66 Inf
+ a2 3.25 11.75 2.20 Inf
+ a3 3.25  5.36 1.47 Inf
+
+ A  emmean    SE  df asymp.LCL asymp.UCL
+ a1   1.86 0.259 Inf      1.35      2.37
+ a2   2.46 0.187 Inf      2.10      2.83
+ a3   1.68 0.275 Inf      1.14      2.22
+
+Results are given on the log (not the response) scale. 
+Confidence level used: 0.95 

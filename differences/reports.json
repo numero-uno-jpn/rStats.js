@@ -4256,5 +4256,224 @@
         "url": "https://github.com/therneau/survival/issues/353#issuecomment-7724002530"
       }
     ]
+  },
+  {
+    "id": "R080",
+    "title": "emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale",
+    "package": "emmeans",
+    "component": "emtrends with mode \"latent\" or \"linear.predictor\" on a clm with scale = ~ ...",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-21",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1548"
+    ],
+    "summary": "The trends of a clm with a scale model in the latent and linear.predictor modes are the location slope at every level of the scale model, not the derivative of emmeans' own estimates in the same mode, which divide by the scale.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "title": "emtrends() of a clm with a scale model: the latent and linear.predictor trends leave out the scale",
+      "body": "For a clm() fit with a scale model, emtrends() in mode \"linear.predictor\" or \"latent\" gives the slope of the location part (the coefficient of x, with the sign of the mode) at every level of the scale factor. emmeans() in the same mode divides the location's linear predictor by the scale, so its estimates change with x at another rate: the trends are not the derivative of the estimates. In the example (scale coefficient Bb2 = 0.711), linear.predictor: the trend at b2 is -0.616, the difference quotient of emmeans() -0.3025 (= -0.616 / exp(0.711)); latent: the trends are 0.616 at b1 and b2, the quotients 0.4317 at both (= 0.616 / exp(0.711 / 2)). Without a scale model the trends and quotients agree.",
+      "reproduction": {
+        "code": "library(ordinal)\nlibrary(emmeans)\nset.seed(1)\nd <- data.frame(x = runif(80, 0, 10), B = factor(rep(c(\"b1\", \"b2\"), 40)))\nlat <- 0.4 * d$x + rlogis(80) * ifelse(d$B == \"b2\", 2, 1)\nd$y <- cut(lat, c(-Inf, 1, 2.5, 4, Inf), labels = c(\"c1\", \"c2\", \"c3\", \"c4\"), ordered_result = TRUE)\nfit <- clm(y ~ x, scale = ~ B, data = d)\ncoef(fit)\nh <- 1e-4\nlp <- summary(emtrends(fit, ~ B, var = \"x\", mode = \"linear.predictor\"))\nlp0 <- summary(emmeans(fit, ~ B, mode = \"linear.predictor\", at = list(x = 5)))\nlp1 <- summary(emmeans(fit, ~ B, mode = \"linear.predictor\", at = list(x = 5 + h)))\ndata.frame(B = lp$B, trend = lp$x.trend, quotient = (lp1$emmean - lp0$emmean) / h)\nlt <- summary(emtrends(fit, ~ B, var = \"x\", mode = \"latent\"))\nlt0 <- summary(emmeans(fit, ~ B, mode = \"latent\", at = list(x = 5)))\nlt1 <- summary(emmeans(fit, ~ B, mode = \"latent\", at = list(x = 5 + h)))\ndata.frame(B = lt$B, trend = lt$x.trend, quotient = (lt1$emmean - lt0$emmean) / h)",
+        "expected": "The trends equal the difference quotients (the estimates are linear in x here, so the quotients are their derivative): linear.predictor -0.616 at b1 and -0.3025 at b2; latent 0.4317 at both.",
+        "script": "experiments/repro/R080.R",
+        "observed": "> library(ordinal)\n> library(emmeans)\n> set.seed(1)\n> d <- data.frame(x = runif(80, 0, 10), B = factor(rep(c(\"b1\", \"b2\"), 40)))\n> lat <- 0.4 * d$x + rlogis(80) * ifelse(d$B == \"b2\", 2, 1)\n> d$y <- cut(lat, c(-Inf, 1, 2.5, 4, Inf), labels = c(\"c1\", \"c2\", \"c3\", \"c4\"), ordered_result = TRUE)\n> fit <- clm(y ~ x, scale = ~ B, data = d)\n> coef(fit)\n    c1|c2     c2|c3     c3|c4         x       Bb2 \n1.7512032 3.8429910 5.5993773 0.6160908 0.7112865 \n> h <- 1e-4\n> lp <- summary(emtrends(fit, ~ B, var = \"x\", mode = \"linear.predictor\"))\n> lp0 <- summary(emmeans(fit, ~ B, mode = \"linear.predictor\", at = list(x = 5)))\n> lp1 <- summary(emmeans(fit, ~ B, mode = \"linear.predictor\", at = list(x = 5 + h)))\n> data.frame(B = lp$B, trend = lp$x.trend, quotient = (lp1$emmean - lp0$emmean) / h)\n   B      trend   quotient\n1 b1 -0.6160908 -0.6160908\n2 b2 -0.6160908 -0.3025080\n> lt <- summary(emtrends(fit, ~ B, var = \"x\", mode = \"latent\"))\n> lt0 <- summary(emmeans(fit, ~ B, mode = \"latent\", at = list(x = 5)))\n> lt1 <- summary(emmeans(fit, ~ B, mode = \"latent\", at = list(x = 5 + h)))\n> data.frame(B = lt$B, trend = lt$x.trend, quotient = (lt1$emmean - lt0$emmean) / h)\n   B     trend  quotient\n1 b1 0.6160908 0.4317087\n2 b2 0.6160908 0.4317087",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "From the outputs only. In both modes the trend is the location slope (0.616) at every level of B, while the estimates divide the location's linear predictor by a scale: in linear.predictor mode by each grid row's scale exp(z'zeta) (b1: 1, b2: exp(0.711)), in latent mode by the scale at the averaged scale design of the grid (here exp(0.711 / 2) for both levels: the estimates by B are equal in their slope). The quotients are those ratios exactly (-0.616 / 2.0366 = -0.3025, 0.616 / 1.4271 = 0.4317), so the trend leaves out the scale that the estimates have. With a factor A in the location model and its interaction with x the same holds for every level (a 24-row data set we can send).",
+      "suggestion": "Divide the trend by the same scale as the estimates (in these modes the estimates are linear in x for a given scale), or compute it as the difference quotient of the estimates in the mode.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/w148/c/03-repro-min.R",
+        "experiments/w148/c/03-repro-min.txt",
+        "experiments/w148/c/01-verify-a.R",
+        "experiments/w148/c/01-verify-a.txt",
+        "experiments/w147/w4/13-emtrends-clm-scale.R",
+        "experiments/w147/w4/13-emtrends-clm-scale.txt"
+      ],
+      "to": "https://github.com/rvlenth/emmeans/issues",
+      "environment": [
+        "x86_64 Linux (Docker image, R 4.6.2): emmeans 2.0.4 (CRAN) and the GitHub version 2.0.6 (commit b141220a, 2026-12-01) give the same output; ordinal 2026.7-26"
+      ],
+      "versions": {
+        "emmeans": "2.0.4"
+      }
+    }
+  },
+  {
+    "id": "R081",
+    "title": "emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged",
+    "package": "emmeans",
+    "component": "emtrends with mode \"mean.class\" on a clm with scale = ~ ...",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-21",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1548"
+    ],
+    "summary": "With a scale model, emtrends() in mode mean.class gives one row instead of one per level, a trend 30 to 40 times the difference quotients of emmeans(), and the note that the results are averaged over the trend variable x.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "title": "emtrends() of a clm with a scale model in mode \"mean.class\": a wrong trend, one row, and x named as averaged over",
+      "body": "For a clm() fit with a scale model, emtrends(fit, ~ B, var = \"x\", mode = \"mean.class\") prints one row (b1) instead of one per level of B, with x.trend 8.62 (SE 5.15) and the note \"Results are averaged over the levels of: x\". The difference quotients of emmeans() in mode mean.class at the mean of x are 0.282 (b1) and 0.195 (b2). Without the scale model the trend is the quotient (0.213 and 0.2128).",
+      "reproduction": {
+        "code": "library(ordinal)\nlibrary(emmeans)\nset.seed(1)\nd <- data.frame(x = runif(80, 0, 10), B = factor(rep(c(\"b1\", \"b2\"), 40)))\nlat <- 0.4 * d$x + rlogis(80) * ifelse(d$B == \"b2\", 2, 1)\nd$y <- cut(lat, c(-Inf, 1, 2.5, 4, Inf), labels = c(\"c1\", \"c2\", \"c3\", \"c4\"), ordered_result = TRUE)\nfit <- clm(y ~ x, scale = ~ B, data = d)\ncoef(fit)\nh <- 1e-4\nx0 <- mean(d$x)\nemtrends(fit, ~ B, var = \"x\", mode = \"mean.class\")\nm0 <- summary(emmeans(fit, ~ B, mode = \"mean.class\", at = list(x = x0)))\nm1 <- summary(emmeans(fit, ~ B, mode = \"mean.class\", at = list(x = x0 + h)))\n(m1$mean.class - m0$mean.class) / h\nfit0 <- clm(y ~ x, data = d)\nemtrends(fit0, ~ 1, var = \"x\", mode = \"mean.class\")\nn0 <- summary(emmeans(fit0, ~ 1, mode = \"mean.class\", at = list(x = x0)))\nn1 <- summary(emmeans(fit0, ~ 1, mode = \"mean.class\", at = list(x = x0 + h)))\n(n1$mean.class - n0$mean.class) / h",
+        "expected": "Two rows (b1, b2) with trends near 0.282 and 0.195, the derivative of the mean class at the mean of x, and no note about averaging over x.",
+        "script": "experiments/repro/R081.R",
+        "observed": "> library(ordinal)\n> library(emmeans)\n> set.seed(1)\n> d <- data.frame(x = runif(80, 0, 10), B = factor(rep(c(\"b1\", \"b2\"), 40)))\n> lat <- 0.4 * d$x + rlogis(80) * ifelse(d$B == \"b2\", 2, 1)\n> d$y <- cut(lat, c(-Inf, 1, 2.5, 4, Inf), labels = c(\"c1\", \"c2\", \"c3\", \"c4\"), ordered_result = TRUE)\n> fit <- clm(y ~ x, scale = ~ B, data = d)\n> coef(fit)\n    c1|c2     c2|c3     c3|c4         x       Bb2 \n1.7512032 3.8429910 5.5993773 0.6160908 0.7112865 \n> h <- 1e-4\n> x0 <- mean(d$x)\n> emtrends(fit, ~ B, var = \"x\", mode = \"mean.class\")\n B  x.trend   SE  df asymp.LCL asymp.UCL\n b1    8.62 5.15 Inf     -1.48      18.7\n\nResults are averaged over the levels of: x \nConfidence level used: 0.95 \n> m0 <- summary(emmeans(fit, ~ B, mode = \"mean.class\", at = list(x = x0)))\n> m1 <- summary(emmeans(fit, ~ B, mode = \"mean.class\", at = list(x = x0 + h)))\n> (m1$mean.class - m0$mean.class) / h\n[1] 0.2819365 0.1953548\n> fit0 <- clm(y ~ x, data = d)\n> emtrends(fit0, ~ 1, var = \"x\", mode = \"mean.class\")\n 1       x.trend     SE  df asymp.LCL asymp.UCL\n overall   0.213 0.0468 Inf     0.121     0.305\n\nConfidence level used: 0.95 \n> n0 <- summary(emmeans(fit0, ~ 1, mode = \"mean.class\", at = list(x = x0)))\n> n1 <- summary(emmeans(fit0, ~ 1, mode = \"mean.class\", at = list(x = x0 + h)))\n> (n1$mean.class - n0$mean.class) / h\n[1] 0.2128362",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "From the outputs only. The fit without a scale model gives the quotient, so the mean-class trend works there; with the scale model the result has one row instead of two, a value 30 to 40 times the quotients, and names the trend variable as averaged over, which suggests (a guess from the note) that the grid built for the trend treats x as a factor to average over. In another data set (location A * x, scale ~ B) the trends were -22.7, 32.4 and -28.2 against quotients -0.0033, 0.34 and 0.23.",
+      "suggestion": "Keep x as the trend variable (not averaged over) when the mean class is formed from a fit with a scale model, so that the trend is the derivative of the mean class.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/w148/c/03-repro-min.R",
+        "experiments/w148/c/03-repro-min.txt",
+        "experiments/w147/w4/13-emtrends-clm-scale.R",
+        "experiments/w147/w4/13-emtrends-clm-scale.txt"
+      ],
+      "to": "https://github.com/rvlenth/emmeans/issues",
+      "environment": [
+        "x86_64 Linux (Docker image, R 4.6.2): emmeans 2.0.4 (CRAN) and the GitHub version 2.0.6 (commit b141220a, 2026-12-01) give the same output; ordinal 2026.7-26"
+      ],
+      "versions": {
+        "emmeans": "2.0.4"
+      }
+    }
+  },
+  {
+    "id": "R082",
+    "title": "ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable",
+    "package": "emmeans",
+    "component": "emmeans with mode \"prob\", \"cum.prob\", \"exc.prob\" or \"mean.class\" on a clm grid without estimable rows",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-21",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1554"
+    ],
+    "summary": "When no row of a clm grid is estimable (an aliased covariate set to other values), the probability modes stop with \"Argument eta must be a nonempty numeric vector\" instead of giving nonEst rows.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "title": "emmeans() of a clm: the probability modes stop with \"Argument eta must be a nonempty numeric vector\" when no row of the grid is estimable",
+      "body": "For a clm() fit with an aliased covariate (here a constant z, whose coefficient is NA), a grid that sets it to another value has no estimable row. emmeans() without a mode, and in modes \"linear.predictor\" and \"latent\", gives the rows as nonEst; in modes \"prob\", \"cum.prob\", \"exc.prob\" and \"mean.class\" it stops with \"Argument eta must be a nonempty numeric vector\". The same happens through emmip() and for other aliased covariates (x of 1e8 plus small differences, x near 1e-300) at values of at or cov.reduce; with a scale model the linear.predictor mode stops too.",
+      "reproduction": {
+        "code": "library(ordinal)\nlibrary(emmeans)\nset.seed(1)\nd <- data.frame(y = factor(sample(c(\"c1\", \"c2\", \"c3\", \"c4\"), 80, replace = TRUE), ordered = TRUE), A = factor(rep(c(\"a1\", \"a2\"), each = 40)), z = 1)\nfit <- clm(y ~ A + z, data = d)\ncoef(fit)\nemmeans(fit, ~ A, at = list(z = 3))\nemmeans(fit, ~ A, mode = \"linear.predictor\", at = list(z = 3))\nemmeans(fit, ~ A, mode = \"prob\", at = list(z = 3))\nemmeans(fit, ~ A, mode = \"mean.class\", at = list(z = 3))",
+        "expected": "nonEst rows in every mode, as without a mode and in modes linear.predictor and latent.",
+        "script": "experiments/repro/R082.R",
+        "observed": "> library(ordinal)\n> library(emmeans)\n> set.seed(1)\n> d <- data.frame(y = factor(sample(c(\"c1\", \"c2\", \"c3\", \"c4\"), 80, replace = TRUE), ordered = TRUE), A = factor(rep(c(\"a1\", \"a2\"), each = 40)), z = 1)\n> fit <- clm(y ~ A + z, data = d)\n> coef(fit)\n     c1|c2      c2|c3      c3|c4        Aa2          z \n-0.5870969  1.0193121  2.2244800  1.1597118         NA \n> emmeans(fit, ~ A, at = list(z = 3))\n A  emmean SE df asymp.LCL asymp.UCL\n a1 nonEst NA NA        NA        NA\n a2 nonEst NA NA        NA        NA\n\nConfidence level used: 0.95 \n> emmeans(fit, ~ A, mode = \"linear.predictor\", at = list(z = 3))\n A  emmean SE df asymp.LCL asymp.UCL\n a1 nonEst NA NA        NA        NA\n a2 nonEst NA NA        NA        NA\n\nResults are averaged over the levels of: cut \nResults are given on the logit (not the response) scale. \nConfidence level used: 0.95 \n> emmeans(fit, ~ A, mode = \"prob\", at = list(z = 3))\nError: Argument eta must be a nonempty numeric vector\n> emmeans(fit, ~ A, mode = \"mean.class\", at = list(z = 3))\nError: Argument eta must be a nonempty numeric vector",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "From the outputs only. The error comes only from the modes that transform the estimates to probabilities or the mean class; it seems that the non-estimable rows are removed before the transformation and the transformation is then called with no values.",
+      "suggestion": "Give nonEst rows (NA estimates) in the probability modes when no row is estimable, as in the other modes.",
+      "severity": "low",
+      "evidence": [
+        "experiments/w148/c/03-repro-min.R",
+        "experiments/w148/c/03-repro-min.txt",
+        "experiments/w147/w3/47-clm-emmip-shrink.R",
+        "experiments/w147/w3/47-clm-emmip-shrink.txt"
+      ],
+      "to": "https://github.com/rvlenth/emmeans/issues",
+      "environment": [
+        "x86_64 Linux (Docker image, R 4.6.2): emmeans 2.0.4 (CRAN) and the GitHub version 2.0.6 (commit b141220a, 2026-12-01) give the same output; ordinal 2026.7-26"
+      ],
+      "versions": {
+        "emmeans": "2.0.4"
+      }
+    }
+  },
+  {
+    "id": "R083",
+    "title": "Documentation: the scale on which emmeans()'s offset is added when regrid is given",
+    "package": "emmeans",
+    "component": "the help of emmeans()'s offset argument",
+    "channel": "github",
+    "url": null,
+    "status": "candidate",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-21",
+      "drafted": null,
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1549"
+    ],
+    "summary": "emmeans()'s offset is added to the predictions on the grid's current scale (after regrid), while ref_grid()'s offset and a model offset() are on the linear predictor; the help does not say on which scale.",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "",
+    "bugReport": {
+      "title": "Documentation: on which scale emmeans()'s offset is added when regrid is given",
+      "body": "emmeans(fit, ~ A, offset = 0.5, regrid = \"response\") on a Poisson fit adds 0.5 to the regridded rates (4.40 for a rate of 3.90), whereas emmeans(fit, ~ A, offset = 0.5) with type = \"response\", ref_grid(fit, offset = 0.5, regrid = \"response\") and an offset() term in the model put the offset on the linear predictor (exp(eta + 0.5) = 6.42). The help says that the argument \"adds an offset to the predictions, or overrides any offset in the model or its reference grid\", without the scale; since the model's and the reference grid's offsets are on the linear predictor, a reader expects the same for this one. Is the order intended? If so, a sentence in the help (the offset is added to the predictions on the grid's current scale, after any regrid) would prevent the misreading. (Also seen: regrid given to emmeans() for an emmGrid object, as in emmeans(ref_grid(fit, offset = 0.5), ~ A, regrid = \"response\"), is ignored without a message.)",
+      "reproduction": {
+        "code": "library(emmeans)\nd <- data.frame(A = factor(rep(c(\"a1\", \"a2\", \"a3\"), 4)), x = (1:12) / 2, cnt = c(2, 5, 3, 4, 7, 2, 6, 8, 5, 3, 9, 4))\nfit <- glm(cnt ~ A + x, poisson, d)\nsummary(emmeans(fit, ~ A), type = \"response\")\nsummary(emmeans(fit, ~ A, offset = 0.5, regrid = \"response\"))\nsummary(emmeans(fit, ~ A, offset = 0.5), type = \"response\")\nsummary(ref_grid(fit, offset = 0.5, regrid = \"response\"))\nsummary(emmeans(ref_grid(fit, offset = 0.5), ~ A, regrid = \"response\"))",
+        "expected": "The help naming the scale on which the offset is added when regrid is given (or, if the linear predictor is intended, the rates 6.42, 11.75 and 5.36 in the second line).",
+        "script": "experiments/repro/R083.R",
+        "observed": "> library(emmeans)\n> d <- data.frame(A = factor(rep(c(\"a1\", \"a2\", \"a3\"), 4)), x = (1:12) / 2, cnt = c(2, 5, 3, 4, 7, 2, 6, 8, 5, 3, 9, 4))\n> fit <- glm(cnt ~ A + x, poisson, d)\n> summary(emmeans(fit, ~ A), type = \"response\")\n A  rate    SE  df asymp.LCL asymp.UCL\n a1 3.90 1.010 Inf      2.35      6.47\n a2 7.13 1.330 Inf      4.94     10.29\n a3 3.25 0.894 Inf      1.90      5.58\n\nConfidence level used: 0.95 \nIntervals are back-transformed from the log scale \n> summary(emmeans(fit, ~ A, offset = 0.5, regrid = \"response\"))\n A  rate    SE  df asymp.LCL asymp.UCL\n a1 4.40 1.010 Inf      2.42      6.37\n a2 7.63 1.330 Inf      5.01     10.24\n a3 3.75 0.894 Inf      2.00      5.51\n\nConfidence level used: 0.95 \n> summary(emmeans(fit, ~ A, offset = 0.5), type = \"response\")\n A   rate   SE  df asymp.LCL asymp.UCL\n a1  6.42 1.66 Inf      3.87     10.66\n a2 11.75 2.20 Inf      8.14     16.96\n a3  5.36 1.47 Inf      3.13      9.19\n\nConfidence level used: 0.95 \nIntervals are back-transformed from the log scale \n> summary(ref_grid(fit, offset = 0.5, regrid = \"response\"))\n A     x  rate   SE  df\n a1 3.25  6.42 1.66 Inf\n a2 3.25 11.75 2.20 Inf\n a3 3.25  5.36 1.47 Inf\n\n> summary(emmeans(ref_grid(fit, offset = 0.5), ~ A, regrid = \"response\"))\n A  emmean    SE  df asymp.LCL asymp.UCL\n a1   1.86 0.259 Inf      1.35      2.37\n a2   2.46 0.187 Inf      2.10      2.83\n a3   1.68 0.275 Inf      1.14      2.22\n\nResults are given on the log (not the response) scale. \nConfidence level used: 0.95 ",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "analysis": "From the outputs and the help page only: the offset of emmeans() is added after regrid on the new scale (the second line: the rates of the first plus 0.5, with the same standard errors), the others before.",
+      "suggestion": "Say in the help of emmeans() that its offset is added to the predictions on the grid's current scale (after regrid), unlike ref_grid()'s offset; or add it to the linear predictor before regrid.",
+      "severity": "low",
+      "evidence": [
+        "experiments/w148/c/01-verify-a.R",
+        "experiments/w148/c/01-verify-a.txt",
+        "experiments/w148/c/02-help-offset.R",
+        "experiments/w148/c/02-help-offset.txt",
+        "experiments/w147/w3/38-emm-offset-regrid.R"
+      ],
+      "to": "https://github.com/rvlenth/emmeans/issues",
+      "environment": [
+        "x86_64 Linux (Docker image, R 4.6.2): emmeans 2.0.4 (CRAN) and the GitHub version 2.0.6 (commit b141220a, 2026-12-01) give the same output; ordinal 2026.7-26"
+      ],
+      "versions": {
+        "emmeans": "2.0.4"
+      }
+    }
   }
 ]

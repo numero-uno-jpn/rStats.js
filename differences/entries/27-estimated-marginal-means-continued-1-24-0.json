@@ -483,8 +483,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmipData` with `offset` and `regrid`;\n  1.47.0): emmeans regrids the grid's estimates without the offset and then adds the offset on the new scale, with the\n  standard errors of offset 0: for a Poisson fit with offset 0.5 and regrid \"response\" its rates are the rates without\n  the offset plus 0.5 (4.40 for 3.90, where exp(eta + 0.5) is 6.42); for a logit fit with offset 2 and regrid \"log\"\n  (type \"response\") e^2 times the probability without it (3.97, a probability above 1); with regrid \"sqrt\"\n  (sqrt(mu) + 0.5)^2. `regrid()` applied afterwards to the same grid puts the offset on the linear predictor (6.42),\n  and so does a model offset (an `offset()` term) in the same call; the help page describes the offset as one added to\n  the predictions on the link scale. rStats.js applies the offset to the linear predictor before regrid in every case\n  (R's regrid() afterwards). experiments/w147/w3/38-emm-offset-regrid.R.",
-        "ja": "- **同じ呼び出しで regrid を伴う emmeans の offset** (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`;\n  1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差は\n  offset 0 のもの)。offset 0.5・regrid \"response\" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの\n  (exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid \"log\" (type \"response\") の logit の当てはめでは\n  offset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid \"sqrt\" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から\n  `regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそう\n  なります。ヘルプは offset をリンクの尺度の予測に足すものとして説明しています。rStats.js はどの場合も offset を regrid\n  の前に線形予測子へ入れます (R の後からの regrid() と同じ)。experiments/w147/w3/38-emm-offset-regrid.R。"
+        "en": "- **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmipData` with `offset` and `regrid`;\n  1.47.0): emmeans regrids the grid's estimates without the offset and then adds the offset on the new scale, with the\n  standard errors of offset 0: for a Poisson fit with offset 0.5 and regrid \"response\" its rates are the rates without\n  the offset plus 0.5 (4.40 for 3.90, where exp(eta + 0.5) is 6.42); for a logit fit with offset 2 and regrid \"log\"\n  (type \"response\") e^2 times the probability without it (3.97, a probability above 1); with regrid \"sqrt\"\n  (sqrt(mu) + 0.5)^2. `regrid()` applied afterwards to the same grid puts the offset on the linear predictor (6.42),\n  and so does a model offset (an `offset()` term) in the same call; so does `ref_grid()`'s offset with regrid (6.42). The\n  help says only that emmeans' offset \"adds an offset to the predictions, or overrides any offset in the model or its\n  reference grid\", without the scale; an outside reader's account (experiments/w148/c/answer-a.md, A2) and R's outputs\n  agree that emmeans' offset is added to the grid's predictions on their current scale, after regrid: an order of the\n  steps, not clearly a bug (since 1.48.0 recorded as a difference of design, R083 asks for the help to name the scale).\n  rStats.js applies the offset to the linear predictor before regrid in every case (R's regrid() afterwards, R's\n  ref_grid()). experiments/w147/w3/38-emm-offset-regrid.R, experiments/w148/c/01-verify-a.R.",
+        "ja": "- **同じ呼び出しで regrid を伴う emmeans の offset** (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`;\n  1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差は\n  offset 0 のもの)。offset 0.5・regrid \"response\" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの\n  (exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid \"log\" (type \"response\") の logit の当てはめでは\n  offset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid \"sqrt\" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から\n  `regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそう\n  なります。regrid を与えた `ref_grid()` の offset も同じです (6.42)。ヘルプは emmeans の offset を「予測に offset を足す。\n  またはモデルや参照格子の offset を置き換える」とだけ書き、尺度を書いていません。外部の読み手の説明\n  (experiments/w148/c/answer-a.md の A2) と R の出力は、emmeans の offset が regrid の後の今の尺度で格子の予測に足されると\n  いう点で一致し、手順の順序であって誤りとは言い切れません (1.48.0 から設計の違いとして記録し、R083 でヘルプに尺度を書く\n  ことを提案)。rStats.js はどの場合も offset を regrid の前に線形予測子へ入れます (R の後からの regrid()・R の ref_grid()\n  と同じ)。experiments/w147/w3/38-emm-offset-regrid.R、experiments/w148/c/01-verify-a.R。"
       },
       "functions": [
         "emmeans",
@@ -499,16 +499,20 @@
         "paths": [],
         "urls": []
       },
-      "classification": "r-bug",
+      "classification": "design-choice",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "emmeans' own regrid() afterwards and a model offset put the offset on the link scale; within the call the regridded values are those of offset 0 shifted on the new scale (experiments/w147/w3/38-emm-offset-regrid.R)"
+        "verdict": "n/a",
+        "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R083"
+      ],
       "evidence": [
         "experiments/w147/w3/38-emm-offset-regrid.txt",
-        "test/fuzz1351-plot-emmip.test.ts"
+        "test/fuzz1351-plot-emmip.test.ts",
+        "experiments/w148/c/01-verify-a.txt",
+        "experiments/w148/c/02-help-offset.txt"
       ],
       "followUp": [],
       "review": {
@@ -626,7 +630,9 @@
         "verdict": "n/a",
         "basis": ""
       },
-      "reports": [],
+      "reports": [
+        "R082"
+      ],
       "evidence": [
         "experiments/w147/w3/47-clm-emmip-shrink.txt",
         "test/fuzz1351-plot-emmip.test.ts"

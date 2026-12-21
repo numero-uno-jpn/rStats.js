@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1554 entries (1112 list items, 442 table rows) and 79 reports.
+1554 entries (1112 list items, 442 table rows) and 83 reports.
 
 ## By class
 
@@ -10,8 +10,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 234 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 406 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 134 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
-| `design-choice` | 648 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
+| `r-bug` | 133 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `design-choice` | 649 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 62 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 35 | background or context, not a difference by itself |
@@ -20,8 +20,8 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1407 | not a question of a bug in R |
-| `suspected` | 86 | an error in R is suspected (from the output; not yet confirmed) |
+| `n/a` | 1408 | not a question of a bug in R |
+| `suspected` | 85 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 1 | under investigation |
@@ -60,7 +60,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | Plot data (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | Model formulas (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | Estimated marginal means (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
-| Estimated marginal means, continued (1.24.0) | 14 |  | 4 | 2 | 7 |  | 1 |  |
+| Estimated marginal means, continued (1.24.0) | 14 |  | 4 | 1 | 8 |  | 1 |  |
 | Ordinal models (1.25.0) | 24 | 1 | 5 | 1 | 16 |  | 1 |  |
 | Survival, continued (1.26.0) | 32 | 2 | 7 | 4 | 17 |  | 1 | 1 |
 | Meta-analysis, continued (1.27.0) | 50 | 10 | 10 | 2 | 21 | 3 | 2 | 2 |
@@ -95,12 +95,12 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Mixed models (`mixed-models`) | 79 | 7 | 19 | 5 | 44 |  | 2 | 2 |
 | Survival analysis (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | Meta-analysis (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
-| Estimated marginal means (`estimated-marginal-means`) | 49 | 6 | 11 | 4 | 22 |  | 5 | 1 |
+| Estimated marginal means (`estimated-marginal-means`) | 49 | 6 | 11 | 3 | 23 |  | 5 | 1 |
 | Causal inference (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | Multivariate analysis (`multivariate-analysis`) | 65 | 4 | 12 | 11 | 29 | 3 | 1 | 5 |
 | Time series (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
 | Smoothing (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
-| Plot data (`plot-data`) | 19 |  | 2 | 1 | 14 |  | 2 |  |
+| Plot data (`plot-data`) | 19 |  | 2 |  | 15 |  | 2 |  |
 | Linear algebra (`linear-algebra`) | 58 | 2 | 22 | 1 | 21 | 8 | 2 | 2 |
 | Numerical methods (`numerical-methods`) | 75 | 3 | 34 | 14 | 13 | 8 | 2 | 1 |
 | Model formulas (`formulas`) | 6 |  | 1 |  | 3 | 1 | 1 |  |
@@ -115,7 +115,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `base-r` | 459 | 59 | 112 | 40 | 221 | 13 | 6 | 8 |
 | `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
-| `emmeans` | 40 | 7 | 10 | 3 | 16 |  | 3 | 1 |
+| `emmeans` | 40 | 7 | 10 | 2 | 17 |  | 3 | 1 |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
@@ -212,7 +212,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `random` | 120 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 49 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 71 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  |  |
-| `interface` | 111 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 73 | 4 | 4 |  |
+| `interface` | 111 | the interface: names, arguments, options, the shape of results | 1 | 21 | 7 | 74 | 4 | 4 |  |
 | `output` | 218 | messages, warnings, printing and labels | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
 | `intervals` | 148 | confidence and prediction intervals | 17 | 36 | 18 | 61 | 8 | 6 | 2 |
 | `p-values` | 100 | p-values and test statistics | 20 | 15 | 12 | 47 | 6 |  |  |
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 68 | 9 | 13 | 14 | 18 | 8 | 2 | 4 |
+| 1.47.0 | 68 | 9 | 13 | 13 | 19 | 8 | 2 | 4 |
 
 ## Reports to R and package authors
 
@@ -355,6 +355,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | R077 | R (stats) | smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data | draft |  |  | D1219 |
 | R078 | R (stats) | cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows | draft |  |  | D1472 |
 | [R079](https://github.com/therneau/survival/issues/353) | survival | coxph: Wald test silently drops a covariate measured in large units, but still reports df = k | acknowledged | 2026-11-15 | 2026-12-15 | D0274 |
+| R080 | emmeans | emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale | candidate |  |  | D1548 |
+| R081 | emmeans | emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged | candidate |  |  | D1548 |
+| R082 | emmeans | ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable | candidate |  |  | D1554 |
+| R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | candidate |  |  | D1549 |
 
 ## Entries with a suspected or confirmed bug in R
 
@@ -453,10 +457,9 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1252 | suspected |  |  | invBoxCox's bias adjustment where lambda·z + 1 < 0 (invBoxCox, 1.35.1): rStats.js's b (1 + fvar (1 − lambda) … |
 | D0962 | confirmed | meta | R064 | metacont with sm: "ROM" and metamean with sm: "MLN" at a mean of 0: meta gives the study TE -Inf and no … |
 | D1538 | suspected | emmeans |  | emtrends with emmeans' offset argument (emtrends; 1.47.0): emmeans adds the value of offset to the trends … |
-| D1548 | suspected | emmeans, ordinal |  | emtrends of a clm with a scale model (emtrends; 1.47.0): emmeans' trends in the latent, linear.predictor and … |
+| D1548 | suspected | emmeans, ordinal | R080, R081 | emtrends of a clm with a scale model (emtrends; 1.47.0): emmeans' trends in the latent, linear.predictor and … |
 | D0845 | confirmed | equivalence | R003 | mvt for equivalence tests uses the correlation of the statistics (R's error not imitated). With delta and … |
 | D1515 | suspected | emmeans |  | emmip with a nesting argument (emmipData; 1.47.0): emmeans' emmip stops ("invalid argument type") whenever … |
-| D1549 | suspected | emmeans |  | emmeans' offset with regrid in the same call (refGrid, emmeans, emmipData with offset and regrid; 1.47.0) … |
 | D1096 | suspected | ordinal |  | ordinal's clmm with one scalar random term swaps the loglog and cloglog links (clmm, 1.35.1): at a standard … |
 | D0866 | confirmed | coxme | R004 | coxme's sparse approximation is R's by default (sparse: [50, 0.02]): in the first random term with at least … |
 | D1357 | suspected | base-r |  | survSplit's event of a row with a missing time (survSplit, 1.35.1): R's event there is 0 or the row's status … |
@@ -569,6 +572,10 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - R077 draft: decide whether to send (R (stats): smooth(x, kind = "3") on three values: the left end does not follow Tukey's end-point rule and does not shift with the data)
 - R078 draft: decide whether to send (R (stats): cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows)
 - R079 acknowledged: check whether it is fixed (survival: coxph: Wald test silently drops a covariate measured in large units, but still reports df = k)
+- R080 candidate: decide whether to send (emmeans: emtrends of a clm with a scale model: latent and linear.predictor trends leave out the scale)
+- R081 candidate: decide whether to send (emmeans: emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged)
+- R082 candidate: decide whether to send (emmeans: ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable)
+- R083 candidate: decide whether to send (emmeans: Documentation: the scale on which emmeans()'s offset is added when regrid is given)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v
@@ -614,8 +621,6 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1251 r-bug (suspected) without a report: - **fourier with h below 1** (`fourier`, 1.35.1): an error in rStats.js; R's row
 - D1252 r-bug (suspected) without a report: - **invBoxCox's bias adjustment where lambda·z + 1 < 0** (`invBoxCox`, 1.35.1): 
 - D1538 r-bug (suspected) without a report: - **emtrends with emmeans' offset argument** (`emtrends`; 1.47.0): emmeans adds 
-- D1548 r-bug (suspected) without a report: - **emtrends of a clm with a scale model** (`emtrends`; 1.47.0): emmeans' trends
-- D1549 r-bug (suspected) without a report: - **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmip
 - D1096 r-bug (suspected) without a report: - **ordinal's clmm with one scalar random term swaps the loglog and cloglog link
 - D1357 r-bug (suspected) without a report: - **survSplit's event of a row with a missing time** (`survSplit`, 1.35.1): R's 
 - D1482 r-bug (suspected) without a report: - **rmst2's default tau with a 1/2-coded status** (`rmst2`, 1.45.1): survRM2 rea

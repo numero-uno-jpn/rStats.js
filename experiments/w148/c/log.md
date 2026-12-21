@@ -26,3 +26,12 @@ CRAN has 2.0.5 (2026-11-23).
 - 02-help-offset.R: emmeans' help says the offset "adds an offset to the predictions, or overrides any offset in the
   model or its reference grid": no scale named. D1549's text ("the help page describes the offset as one added to the
   predictions on the link scale") overstated it; the answer is right.
+- 03-repro-min.R: minimal reproductions on 2.0.6 (80 rows, clm(y ~ x, scale = ~ B); a constant covariate for D1554).
+- The user's decision on D1549 (2026-12-21): rStats.js unchanged (the offset on the linear predictor before regrid);
+  the entry reclassified r-bug → design-choice, its wording of the help corrected; emmeans asked for the help to name
+  the scale (R083), not as a bug.
+- Reports drafted (status draft, to https://github.com/rvlenth/emmeans/issues; the user sends them): R080 (D1548:
+  latent and linear.predictor trends leave out the scale), R081 (D1548: mean.class trend, one row, x named as averaged
+  over; the answer's advice to keep it apart from R080), R082 (D1554), R083 (D1549, the help). `report repro`
+  recorded the transcripts on R 4.6.2 with emmeans 2.0.4; the same code on 2.0.6 (repro-R08*-2.0.6.txt) gives the same
+  output (R082 with only the error messages printed: the same errors).

@@ -1,0 +1,62 @@
+emmeans 2.0.6 ordinal 2026.7.26 
+    c1|c2     c2|c3     c3|c4         x       Bb2 
+1.7512032 3.8429910 5.5993773 0.6160908 0.7112865 
+== mode linear.predictor 
+   B      trend   quotient
+1 b1 -0.6160908 -0.6160908
+2 b2 -0.6160908 -0.3025080
+== mode latent 
+   B     trend  quotient
+1 b1 0.6160908 0.4317087
+2 b2 0.6160908 0.4317087
+== mode mean.class
+ B  x.trend   SE  df asymp.LCL asymp.UCL
+ b1    8.62 5.15 Inf     -1.48      18.7
+
+Results are averaged over the levels of: x 
+Confidence level used: 0.95 
+   B    trend  quotient
+1 b1 8.620315 0.2819365
+2 b2 8.620315 0.1953548
+ 1       x.trend     SE  df asymp.LCL asymp.UCL
+ overall   0.213 0.0468 Inf     0.121     0.305
+
+Confidence level used: 0.95 
+without the scale model: quotient 0.2128362 
+== D1554: a covariate that is constant (aliased), the grid at other values
+     c1|c2      c2|c3      c3|c4        Aa2          z 
+-0.9541586  0.1898081  1.2628633 -0.4184221         NA 
+ A  emmean SE df asymp.LCL asymp.UCL
+ a1 nonEst NA NA        NA        NA
+ a2 nonEst NA NA        NA        NA
+
+Confidence level used: 0.95 
+-- mode prob 
+ERROR: Argument eta must be a nonempty numeric vector 
+-- mode cum.prob 
+ERROR: Argument eta must be a nonempty numeric vector 
+-- mode exc.prob 
+ERROR: Argument eta must be a nonempty numeric vector 
+-- mode mean.class 
+ERROR: Argument eta must be a nonempty numeric vector 
+-- mode linear.predictor 
+ A  emmean SE df asymp.LCL asymp.UCL
+ a1 nonEst NA NA        NA        NA
+ a2 nonEst NA NA        NA        NA
+
+Results are averaged over the levels of: cut 
+Results are given on the logit (not the response) scale. 
+Confidence level used: 0.95 
+-- mode latent 
+ A  emmean SE df asymp.LCL asymp.UCL
+ a1 nonEst NA NA        NA        NA
+ a2 nonEst NA NA        NA        NA
+
+Confidence level used: 0.95 
+-- mode prob at z = 1 (the data's value)
+ A  prob SE  df asymp.LCL asymp.UCL
+ a1 0.25  0 Inf      0.25      0.25
+ a2 0.25  0 Inf      0.25      0.25
+
+Results are averaged over the levels of: y 
+Confidence level used: 0.95 

@@ -1,0 +1,11 @@
+Welcome to emmeans.
+Caution: You lose important information if you filter this package's results.
+See '? untidy'
+    c1|c2     c2|c3     c3|c4         x       Bb2 
+1.7512032 3.8429910 5.5993773 0.6160908 0.7112865 
+   B      trend   quotient
+1 b1 -0.6160908 -0.6160908
+2 b2 -0.6160908 -0.3025080
+   B     trend  quotient
+1 b1 0.6160908 0.4317087
+2 b2 0.6160908 0.4317087
