@@ -5,6 +5,19 @@
 
 ## 判断待ち
 
+- forecast 9.1.0 の文言の書き直し: rStats.js が写していた forecast の警告 10 種・エラー 18 種を 9.1.0 の文に変えた (推奨: 照合の
+  基準を 9.1.0 にしたので文も合わせる)。ほかの案: 9.0.2 の文のまま KNOWN と差異の DB に書く。カタログの英語の文と正規表現と
+  警告の台帳 3 つは同じ文に直した。7 言語の訳は ID のまま (P9 で見直す: changelog-lines.md の Warnings)。
+- fixture のタグ: forecast を読む oracle と網羅の配列の 2 分野 (na・timeseries) を rstats-oracle-amd64:4.6.2-w147b にした。
+  helpers134 だけは arm64 の fixture のまま (forecast の部分は 9.1.0 でも同じ、x86_64 にすると別の部分の最後の桁が変わり
+  minRootModulus の試験が通らない)。推奨: このまま。scripts/oracle.sh に `# oracle-image:` を足した (道具の変更)。
+- ets の欠測値と乗法誤差 (D1557): R と同じく欠測の時点の log|mu| を数える形にした (推奨: 平方和の項の n に欠測を数える R の形を
+  1.20.0 から写しているので、そろえると尺度によらず R と同じ選択になる)。ほかの案: 両方とも観測だけで数える正しい尤度 (欠測の
+  ある加法の模型の対数尤度も R と違ってしまう)。
+- arima0: 系列の最大が 2^±30 の外のときだけ標準化した (推奨: ふつうの系列をビットまで変えない)。ほかの案: いつも 2 の冪で
+  標準化する (arima と同じ。ふつうの系列の結果が Nelder-Mead の止まり方の分 1e-8 ほど動く)。
+- emmeans の regrid と biasAdjust (D1560): R は emmeans(regrid =) で 2 回調整する。rStats.js は 1 回 (推奨: R 自身の regrid() と
+  同じ)。ほかの案: R に合わせて 2 回。
 - 項目 5 の「本物の残り 2 件」の読み方: 102 関数の調査の本物 4 関数 (直したのは 2 件) と、セッション 71 の候補 2 件 (glmConfint・dnbinom)
   のどちらも直っていた。推奨: 項目 5 は閉じる。ほかの案: 別の 2 件を指していたなら、その名前を教えてもらって調べる。
 - R018: R-devel r91121 の wilcox の正確な区間は R 4.6.2・rStats.js と広く違い、規則が分からない。推奨: R の公開 (4.7.0) を待つ。
@@ -14,7 +27,22 @@
 
 ## 残り
 
-(下の各節の「残り」をここにまとめる: 最後に更新)
+- 項目 3: UNRESOLVED-W4-1〜6 は手をつけていない (それぞれ設計した probe が要る、見込み 1 件 半日): W4-1 glmer の gaussian 逆リンクで
+  offset が 0 をまたぐと PIRLS が収束しない、W4-2 clm の joint tests ("(confounded)" と R の "cut")、W4-3 尺度の模型の clm の
+  emmeans を尺度の因子で平均 (3%)、W4-4 counterfactuals・cov.keep の jointTests、W4-5 offset 引数の当てはめの jointTests、W4-6
+  因子として残した共変量の emtrends。
+- 項目 3: 網羅の配列の 1e±150 と多数の水準の軸を全分野に: 119 の配列の仕様に軸を足して作り直し、全分野の R の実験を流し直して
+  仕分ける。見込み数日 (regression だけで R 約 1.5 時間、全体で十数時間と仕分け)。着手していない。
+- 項目 2: UNRESOLVED-mv-2 (adjusted の部分集合の sv、R の実験 3 回)、UNRESOLVED-plot-2 (#289・#294、R の実験 3 回)。
+- 項目 7: R018 (R-devel の新しい規則が分からない、判断待ち)。
+- 気づいた差 (着手していない):
+  - ets の AAN で alpha を固定したとき rStats.js の最適化が R の推定値より悪い点で止まる (欠測なしでも: -53.74 対 -52.81。
+    experiments/w148/a1/c04b-ets-na-at.mts、test/etsMissing.test.ts の注)。rStats.js の誤りの可能性が高い。
+  - stlm に季節の etsModel ("AAA"・"ZZZ") を渡すと、R は警告して季節を外すが rStats.js は "AAA" でエラー、"ZZZ" で黙って外す
+    (c08-stlm-seasonal-model.mts)。
+  - ca の mjca(lambda = "adjusted") は 09 の 3 変数の表で全体の分析でも "non-conformable arguments" で止まる (rStats.js は返す)。
+  - autoArima は 1 つの値で "Not enough data to proceed." を出すが、R の auto.arima(5) は当てはめる (04-forecast-messages.txt)。
+  - differences.mjs の set で r-bug から別の分類に変え verdict を n/a にするのは 1 回ではできない (検査が古い分類で走る)。2 回に分けた。
 
 ## 2026-12-21 開始
 - 決まりの変更 (コーディネーターから、作業中に): 新しい警告は英語の文を src に書くだけ。8 言語のカタログ・when・契約は
