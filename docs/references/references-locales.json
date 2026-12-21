@@ -1274,19 +1274,37 @@
     "cochran_estimates1954": {
       "note": {
         "ja": "異なる研究・実験から得られた推定値を重み付きで統合する方法を扱う論文。研究間のばらつきを評価するCochranのQ統計量の基礎となり、メタ解析における固定効果統合と異質性評価の歴史的な方法論資料である。",
-        "en": "This paper develops methods for combining estimates from different studies or experiments using weights. It is a foundational source for Cochran's Q statistic for assessing between-study variability and for fixed-effect pooling and heterogeneity assessment in meta-analysis."
+        "en": "This paper develops methods for combining estimates from different studies or experiments using weights. It is a foundational source for Cochran's Q statistic for assessing between-study variability and for fixed-effect pooling and heterogeneity assessment in meta-analysis.",
+        "de": "Diese Arbeit entwickelt gewichtete Verfahren zur Kombination von Schätzungen aus verschiedenen Studien oder Experimenten. Sie ist eine grundlegende Quelle für Cochrans Q-Statistik zur Beurteilung der Variabilität zwischen Studien sowie für Fixed-Effect-Pooling und Heterogenitätsbewertung in Metaanalysen.",
+        "es": "Este artículo desarrolla métodos ponderados para combinar estimaciones procedentes de distintos estudios o experimentos. Es una fuente fundamental del estadístico Q de Cochran para evaluar la variabilidad entre estudios y para la combinación de efectos fijos y la evaluación de la heterogeneidad en metanálisis.",
+        "fr": "Cet article développe des méthodes pondérées pour combiner des estimations provenant de différentes études ou expériences. Il constitue une source fondamentale de la statistique Q de Cochran, utilisée pour évaluer la variabilité interétudes, ainsi que de la combinaison à effets fixes et de l'évaluation de l'hétérogénéité en méta-analyse.",
+        "ko": "이 논문은 서로 다른 연구나 실험에서 얻은 추정치를 가중하여 통합하는 방법을 개발한다. 연구 간 변동성을 평가하는 Cochran Q 통계량의 기초 문헌이며 메타분석의 고정효과 통합과 이질성 평가를 위한 역사적 방법론 자료이다.",
+        "pt": "Este artigo desenvolve métodos ponderados para combinar estimativas provenientes de diferentes estudos ou experimentos. É uma fonte fundamental da estatística Q de Cochran para avaliar a variabilidade entre estudos, bem como da combinação por efeitos fixos e da avaliação da heterogeneidade em metanálises.",
+        "zh": "本文提出了对不同研究或实验所得估计值进行加权合并的方法，是用于评估研究间变异的 Cochran Q 统计量的基础文献，也为荟萃分析中的固定效应合并和异质性评估提供了历史方法学依据。"
       }
     },
     "cohen1960": {
       "note": {
         "ja": "名義尺度で2人の評価者が行った分類の一致度を、偶然一致を考慮して評価するCohenのκ係数を提示した原著論文。観測一致率と周辺分布から期待される偶然一致率を用いて一致度を補正する。",
-        "en": "The original paper introducing Cohen's kappa for assessing agreement between two raters classifying nominal-scale data while accounting for chance agreement. It adjusts observed agreement using the chance agreement expected from the marginal distributions."
+        "en": "The original paper introducing Cohen's kappa for assessing agreement between two raters classifying nominal-scale data while accounting for chance agreement. It adjusts observed agreement using the chance agreement expected from the marginal distributions.",
+        "de": "Der Originalartikel führt Cohens Kappa zur Beurteilung der Übereinstimmung zweier Beurteiler bei nominalskalierten Klassifikationen unter Berücksichtigung zufälliger Übereinstimmung ein. Das beobachtete Maß an Übereinstimmung wird anhand der aus den Randverteilungen erwarteten Zufallsübereinstimmung korrigiert.",
+        "es": "Artículo original que introduce el coeficiente kappa de Cohen para evaluar la concordancia entre dos evaluadores que clasifican datos nominales, teniendo en cuenta la concordancia debida al azar. Ajusta la concordancia observada mediante la concordancia esperada por azar a partir de las distribuciones marginales.",
+        "fr": "Article original introduisant le coefficient kappa de Cohen pour évaluer l'accord entre deux évaluateurs classant des données nominales, en tenant compte de l'accord dû au hasard. Il corrige l'accord observé à l'aide de l'accord attendu par hasard à partir des distributions marginales.",
+        "ko": "명목척도 자료를 분류한 두 평가자 간의 일치도를 우연 일치를 고려해 평가하는 Cohen 카파 계수의 원논문이다. 관측 일치율을 주변분포에서 기대되는 우연 일치율을 이용해 보정한다.",
+        "pt": "Artigo original que introduz o coeficiente kappa de Cohen para avaliar a concordância entre dois avaliadores que classificam dados nominais, levando em conta a concordância ao acaso. Ajusta a concordância observada pela concordância esperada ao acaso a partir das distribuições marginais.",
+        "zh": "本文首次提出 Cohen κ 系数，用于在考虑偶然一致的情况下评估两名评价者对名义尺度数据分类的一致性。该方法利用边际分布所决定的偶然一致期望值对观察一致率进行校正。"
       }
     },
     "cohen1968": {
       "note": {
         "ja": "カテゴリ間の不一致の程度に応じた重みを導入し、部分点を許容するweighted kappaを提示した論文。順序カテゴリで、隣接カテゴリの不一致と大きく離れたカテゴリの不一致を異なる重みで扱う。",
-        "en": "This paper introduces weighted kappa, assigning weights to disagreements according to their severity and allowing partial credit. For ordinal categories, it distinguishes disagreements between adjacent categories from disagreements between categories farther apart."
+        "en": "This paper introduces weighted kappa, assigning weights to disagreements according to their severity and allowing partial credit. For ordinal categories, it distinguishes disagreements between adjacent categories from disagreements between categories farther apart.",
+        "de": "Diese Arbeit führt gewichtetes Kappa ein, bei dem Abweichungen je nach Schweregrad gewichtet werden und Teilübereinstimmung berücksichtigt werden kann. Bei ordinalen Kategorien werden Abweichungen zwischen benachbarten Kategorien anders gewichtet als solche zwischen weiter auseinanderliegenden Kategorien.",
+        "es": "Este artículo introduce la kappa ponderada, que asigna pesos a los desacuerdos según su gravedad y permite reconocer concordancias parciales. En categorías ordinales, diferencia los desacuerdos entre categorías adyacentes de los que se producen entre categorías más alejadas.",
+        "fr": "Cet article introduit le kappa pondéré, qui attribue des poids aux désaccords selon leur importance et permet de tenir compte d'un accord partiel. Pour les catégories ordinales, il distingue les désaccords entre catégories adjacentes de ceux entre catégories plus éloignées.",
+        "ko": "이 논문은 불일치의 정도에 따라 가중치를 부여하고 부분 점수를 허용하는 가중 카파를 제안한다. 순서형 범주에서는 인접 범주 간 불일치와 더 멀리 떨어진 범주 간 불일치를 서로 다른 가중치로 처리한다.",
+        "pt": "Este artigo introduz o kappa ponderado, que atribui pesos às discordâncias conforme sua gravidade e permite considerar concordância parcial. Para categorias ordinais, distingue discordâncias entre categorias adjacentes daquelas entre categorias mais distantes.",
+        "zh": "本文提出了加权 κ 系数，根据不一致的严重程度赋予不同权重，并允许部分一致得分。对于有序类别，该方法对相邻类别之间的不一致与相距较远类别之间的不一致采用不同权重。"
       }
     },
     "cohen1988": {
@@ -1298,19 +1316,37 @@
     "cole_hernan2008": {
       "note": {
         "ja": "周辺構造モデルで用いる逆確率重みの構成方法を解説した論文。測定された交絡と選択バイアスを調整するための重みを説明し、consistency、exchangeability、positivity、重みモデルの適切な指定という仮定を明示する。極端な重みの切り詰めはバイアスと精度のトレードオフを伴う。",
-        "en": "This paper explains construction of inverse-probability weights for marginal structural models. It describes weights for adjusting measured confounding and selection bias and states the assumptions of consistency, exchangeability, positivity, and correct specification of the weight models. Truncating extreme weights involves a bias–precision trade-off."
+        "en": "This paper explains construction of inverse-probability weights for marginal structural models. It describes weights for adjusting measured confounding and selection bias and states the assumptions of consistency, exchangeability, positivity, and correct specification of the weight models. Truncating extreme weights involves a bias–precision trade-off.",
+        "de": "Diese Arbeit erläutert die Konstruktion inverser Wahrscheinlichkeitsgewichte für marginale Strukturmodelle. Sie beschreibt Gewichte zur Adjustierung für gemessene Confounder und Selektionsbias und nennt die Annahmen Konsistenz, Austauschbarkeit, Positivität und korrekte Spezifikation der Gewichtsmodelle. Das Trunkieren extremer Gewichte bringt einen Zielkonflikt zwischen Bias und Präzision mit sich.",
+        "es": "Este artículo explica cómo construir ponderaciones por probabilidad inversa para modelos estructurales marginales. Describe ponderaciones para ajustar la confusión medida y el sesgo de selección, y explicita los supuestos de consistencia, intercambiabilidad, positividad y especificación correcta de los modelos de ponderación. La truncación de pesos extremos implica un compromiso entre sesgo y precisión.",
+        "fr": "Cet article explique la construction de poids par probabilité inverse pour les modèles structurels marginaux. Il décrit les poids permettant d'ajuster la confusion mesurée et le biais de sélection, et énonce les hypothèses de cohérence, d'échangeabilité, de positivité et de spécification correcte des modèles de pondération. La troncature des poids extrêmes implique un compromis entre biais et précision.",
+        "ko": "이 논문은 주변 구조 모형에 사용하는 역확률 가중치의 구성 방법을 설명한다. 측정된 교란과 선택 편향을 조정하기 위한 가중치를 다루며 일관성, 교환가능성, 양성성 및 가중치 모형의 올바른 지정이라는 가정을 명시한다. 극단적 가중치의 절단에는 편향과 정밀도 사이의 상충관계가 따른다.",
+        "pt": "Este artigo explica a construção de pesos por probabilidade inversa para modelos estruturais marginais. Descreve pesos para ajustar confundimento medido e viés de seleção e explicita as hipóteses de consistência, permutabilidade, positividade e especificação correta dos modelos de ponderação. A truncagem de pesos extremos envolve um compromisso entre viés e precisão.",
+        "zh": "本文介绍了边际结构模型中逆概率权重的构造方法，说明用于调整已测量混杂和选择偏倚的权重，并明确一致性、可交换性、正值性以及权重模型正确设定等假设。截断极端权重会带来偏倚与精度之间的权衡。"
       }
     },
     "collett2003_book": {
       "note": {
         "ja": "二値・二項データのモデリングを扱う第2版の教科書。ロジスティック回帰、リンク関数、過分散、混合モデル、正確法など、医学研究における二値アウトカム解析を体系的に解説する。",
-        "en": "The second edition of a textbook on modeling binary and binomial data. It systematically covers logistic regression, link functions, overdispersion, mixed models, and exact methods for binary-outcome analysis in medical research."
+        "en": "The second edition of a textbook on modeling binary and binomial data. It systematically covers logistic regression, link functions, overdispersion, mixed models, and exact methods for binary-outcome analysis in medical research.",
+        "de": "Die zweite Auflage eines Lehrbuchs zur Modellierung binärer und binomialer Daten. Systematisch behandelt werden logistische Regression, Linkfunktionen, Überdispersion, gemischte Modelle und exakte Verfahren zur Analyse binärer Endpunkte in der medizinischen Forschung.",
+        "es": "Segunda edición de un libro sobre la modelización de datos binarios y binomiales. Trata sistemáticamente la regresión logística, las funciones de enlace, la sobredispersión, los modelos mixtos y los métodos exactos para analizar resultados binarios en investigación médica.",
+        "fr": "Deuxième édition d'un ouvrage consacré à la modélisation des données binaires et binomiales. Il traite systématiquement de la régression logistique, des fonctions de lien, de la surdispersion, des modèles mixtes et des méthodes exactes pour l'analyse des critères binaires en recherche médicale.",
+        "ko": "이 교재는 이진 및 이항 자료의 모형화를 다룬 제2판이다. 의학 연구의 이진 결과 분석을 위해 로지스틱 회귀, 링크 함수, 과산포, 혼합모형 및 정확 방법을 체계적으로 설명한다.",
+        "pt": "Segunda edição de um livro sobre modelagem de dados binários e binomiais. Trata sistematicamente de regressão logística, funções de ligação, sobredispersão, modelos mistos e métodos exatos para análise de desfechos binários em pesquisa médica.",
+        "zh": "这是一本关于二元和二项数据建模的教材的第二版，系统介绍医学研究中二元结局分析所涉及的 logistic 回归、链接函数、过度离散、混合模型和精确方法。"
       }
     },
     "collett2015_book": {
       "note": {
         "ja": "医学研究における生存時間データのモデリングを扱う第3版の教科書。Kaplan–Meier法、Cox回帰、パラメトリック生存モデル、時間依存共変量、モデル診断などを解説する。",
-        "en": "The third edition of a textbook on modeling survival data in medical research. It covers Kaplan–Meier estimation, Cox regression, parametric survival models, time-dependent covariates, and model diagnostics."
+        "en": "The third edition of a textbook on modeling survival data in medical research. It covers Kaplan–Meier estimation, Cox regression, parametric survival models, time-dependent covariates, and model diagnostics.",
+        "de": "Die dritte Auflage eines Lehrbuchs zur Modellierung von Überlebenszeitdaten in der medizinischen Forschung. Behandelt werden Kaplan-Meier-Schätzung, Cox-Regression, parametrische Überlebensmodelle, zeitabhängige Kovariaten und Modelldiagnostik.",
+        "es": "Tercera edición de un libro sobre la modelización de datos de supervivencia en investigación médica. Abarca la estimación de Kaplan–Meier, la regresión de Cox, los modelos paramétricos de supervivencia, las covariables dependientes del tiempo y el diagnóstico de modelos.",
+        "fr": "Troisième édition d'un ouvrage sur la modélisation des données de survie en recherche médicale. Il traite de l'estimation de Kaplan-Meier, de la régression de Cox, des modèles paramétriques de survie, des covariables dépendantes du temps et du diagnostic des modèles.",
+        "ko": "의학 연구에서 생존자료 모형화를 다룬 교재의 제3판이다. Kaplan–Meier 추정, Cox 회귀, 모수적 생존모형, 시간의존 공변량 및 모형 진단을 설명한다.",
+        "pt": "Terceira edição de um livro sobre modelagem de dados de sobrevivência em pesquisa médica. Abrange estimação de Kaplan–Meier, regressão de Cox, modelos paramétricos de sobrevivência, covariáveis dependentes do tempo e diagnóstico de modelos.",
+        "zh": "这是一本关于医学研究中生存数据建模的教材的第三版，涵盖 Kaplan–Meier 估计、Cox 回归、参数生存模型、时变协变量和模型诊断。"
       }
     },
     "conger1980": {
@@ -1328,13 +1364,25 @@
     "conover1999_book": {
       "note": {
         "ja": "ノンパラメトリック統計の実務的手法をまとめた第3版の教科書。二項分布、分割表、順位検定、Kolmogorov–Smirnov型検定などを扱い、Fisher正確検定、Mantel–Haenszel法、Kaplan–Meier推定、Jonckheere–Terpstra検定、ブートストラップも含む。",
-        "en": "The third edition of a practical textbook on nonparametric statistics. It covers binomial procedures, contingency tables, rank tests, and Kolmogorov–Smirnov-type tests, including Fisher's exact test, the Mantel–Haenszel method, Kaplan–Meier estimation, the Jonckheere–Terpstra test, and bootstrap methods."
+        "en": "The third edition of a practical textbook on nonparametric statistics. It covers binomial procedures, contingency tables, rank tests, and Kolmogorov–Smirnov-type tests, including Fisher's exact test, the Mantel–Haenszel method, Kaplan–Meier estimation, the Jonckheere–Terpstra test, and bootstrap methods.",
+        "de": "Die dritte Auflage eines praxisorientierten Lehrbuchs zur nichtparametrischen Statistik. Behandelt werden Binomialverfahren, Kontingenztafeln, Rangtests und Tests vom Kolmogorov-Smirnov-Typ, darunter Fishers exakter Test, das Mantel-Haenszel-Verfahren, Kaplan-Meier-Schätzung, der Jonckheere-Terpstra-Test und Bootstrap-Verfahren.",
+        "es": "Tercera edición de un libro práctico sobre estadística no paramétrica. Abarca procedimientos binomiales, tablas de contingencia, pruebas de rangos y pruebas del tipo Kolmogorov–Smirnov, incluidas la prueba exacta de Fisher, el método de Mantel–Haenszel, la estimación de Kaplan–Meier, la prueba de Jonckheere–Terpstra y métodos bootstrap.",
+        "fr": "Troisième édition d'un ouvrage pratique sur les statistiques non paramétriques. Il traite des procédures binomiales, des tableaux de contingence, des tests de rangs et des tests de type Kolmogorov-Smirnov, notamment le test exact de Fisher, la méthode de Mantel-Haenszel, l'estimation de Kaplan-Meier, le test de Jonckheere-Terpstra et les méthodes bootstrap.",
+        "ko": "비모수 통계의 실무적 방법을 정리한 교재의 제3판이다. 이항 절차, 분할표, 순위 검정 및 Kolmogorov–Smirnov형 검정을 다루며 Fisher 정확검정, Mantel–Haenszel 방법, Kaplan–Meier 추정, Jonckheere–Terpstra 검정 및 부트스트랩 방법도 포함한다.",
+        "pt": "Terceira edição de um livro prático sobre estatística não paramétrica. Abrange procedimentos binomiais, tabelas de contingência, testes de postos e testes do tipo Kolmogorov–Smirnov, incluindo o teste exato de Fisher, o método de Mantel–Haenszel, a estimação de Kaplan–Meier, o teste de Jonckheere–Terpstra e métodos bootstrap.",
+        "zh": "这是一本实用非参数统计教材的第三版，涵盖二项方法、列联表、秩检验和 Kolmogorov–Smirnov 类检验，包括 Fisher 精确检验、Mantel–Haenszel 方法、Kaplan–Meier 估计、Jonckheere–Terpstra 检验和 bootstrap 方法。"
       }
     },
     "cook_weisberg1982_book": {
       "note": {
         "ja": "線形回帰における残差、レバレッジ、影響度の診断を体系的に扱う専門書。Cook's distance、ケース削除診断、影響関数など、個々の観測値が回帰推定に及ぼす影響を評価する方法を解説する。",
-        "en": "A specialized textbook on residual, leverage, and influence diagnostics in linear regression. It explains Cook's distance, case-deletion diagnostics, influence functions, and methods for assessing how individual observations affect regression estimates."
+        "en": "A specialized textbook on residual, leverage, and influence diagnostics in linear regression. It explains Cook's distance, case-deletion diagnostics, influence functions, and methods for assessing how individual observations affect regression estimates.",
+        "de": "Ein Fachbuch zu Residuen-, Leverage- und Einflussdiagnostik in der linearen Regression. Es erläutert Cook's Distance, Falllöschungsdiagnostik, Einflussfunktionen und Verfahren zur Beurteilung, wie einzelne Beobachtungen die Regressionsschätzungen beeinflussen.",
+        "es": "Libro especializado sobre diagnóstico de residuos, apalancamiento e influencia en la regresión lineal. Explica la distancia de Cook, los diagnósticos por eliminación de casos, las funciones de influencia y métodos para evaluar cómo afectan las observaciones individuales a las estimaciones de regresión.",
+        "fr": "Ouvrage spécialisé sur le diagnostic des résidus, du levier et de l'influence en régression linéaire. Il explique la distance de Cook, les diagnostics par suppression d'observations, les fonctions d'influence et les méthodes permettant d'évaluer l'effet des observations individuelles sur les estimations de régression.",
+        "ko": "선형회귀의 잔차, 레버리지 및 영향 진단을 체계적으로 다루는 전문서이다. Cook 거리, 사례 삭제 진단, 영향 함수 및 개별 관측값이 회귀 추정치에 미치는 영향을 평가하는 방법을 설명한다.",
+        "pt": "Livro especializado sobre diagnóstico de resíduos, alavancagem e influência na regressão linear. Explica a distância de Cook, diagnósticos por exclusão de casos, funções de influência e métodos para avaliar como observações individuais afetam as estimativas de regressão.",
+        "zh": "本专业著作系统介绍线性回归中的残差、杠杆值和影响诊断，讲解 Cook 距离、删例诊断、影响函数，以及评估单个观测值对回归估计影响的方法。"
       }
     },
     "cook2005": {
