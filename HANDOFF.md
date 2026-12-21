@@ -32,6 +32,9 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
 - **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
   区切り B の 5 件と R018 は各塊へ (found.md)。
+- **token の節約 (ユーザー、2026-12-22): 比較的単純で外注できるものは OpenRouter の haiku 5.5 へ。** B4 から、エージェントは日本語の文を書かず印
+  `[ja-todo]` つきの英語を入れる (差異の DB の ja、docs/ja/r-functions.json。雛形に書いた)。取り込みの後に Claude が haiku でまとめて訳す
+  (道具は B4 の取り込みのときに作る: translate-api-ja.mjs と同じ作り、印のある項目だけ)。P9 で印 0 を確かめる。
 - 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
 - 途中で見つけた他の塊の項目: experiments/w148/found.md。
 - **ブランチの片づけ (2026-12-22、ユーザーの決定):** archive/* のブランチ 29 本を同じ名前のタグに移した (SHA は確かめた、`git show archive/<名前>` はそのまま使える)。
