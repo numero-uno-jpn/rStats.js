@@ -33,6 +33,13 @@ function mine(c: Any): { table?: string[]; error?: string } {
 const farFromOne = (c: Any): boolean =>
   nums(c.input.seTE).some((t) => Number.isFinite(t) && (t < 1e-5 || t > 1e5)) || nums(c.input.TE).some((t) => Number.isFinite(t) && Math.abs(t) > 1e6);
 const zeroSign = (t: string): string => t.replace(/-(0\.?0*)(?![0-9])/g, "$1");
+/** The same text once each number is compared to 1e-12 relative */
+const sameNumbers = (a: string, b: string): boolean => {
+  const re = /-?\d+(?:\.\d+)?(?:e[+-]\d+)?/g;
+  const na = a.match(re) ?? [], nb = b.match(re) ?? [];
+  return a.replace(re, "#") === b.replace(re, "#") && na.length === nb.length &&
+    na.every((x, i) => Math.abs(Number(x) - Number(nb[i])) <= 1e-12 * Math.abs(Number(nb[i])));
+};
 
 describe("netleague with exponentiate on the covering array (1.48.0)", () => {
   it("matches netmeta's backtransf except the known differences", () => {
@@ -59,6 +66,9 @@ describe("netleague with exponentiate on the covering array (1.48.0)", () => {
       if (got.length === want.length && got.every((t, i) => zeroSign(t) === zeroSign(want[i]!))) return kind("D1349 sign of 0");
       // D0809: data far from 1, R's fit depends on the scale
       if (farFromOne(c)) return kind("D0809 far from 1");
+      // D1566: a large exp printed with digits beyond a double's (778012582900832896.0000 for 778012582900816384.0000,
+      // case 68: the estimates' last bits, 1e-15 apart on the log scale, magnified by exp); the numbers agree to 1e-12
+      if (got.length === want.length && got.every((t, i) => sameNumbers(t, want[i]!))) return kind("D1566 last digits of a large exp");
       bad.push(`${k}: ${JSON.stringify(got.slice(0, 4))} vs ${JSON.stringify(want.slice(0, 4))}`);
     });
     expect(bad).toEqual([]);

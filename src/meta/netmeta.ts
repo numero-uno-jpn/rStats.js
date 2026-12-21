@@ -849,6 +849,8 @@ function formatRVector(xs: readonly number[]): string[] {
   const sci = fin.length > 0 && fixedWidth > sciWidth;
   const one = (x: number): string => {
     if (Number.isNaN(x)) return "NA";
+    // (an infinite bound, as exp of a large one with exponentiate, is R's "Inf": experiments/w148/b9/05-netleague-inf.txt)
+    if (!Number.isFinite(x)) return x > 0 ? "Inf" : "-Inf";
     if (x === 0) return sci ? (0).toExponential(mF).replace(/e\+0$/, `e+${"0".repeat(eW)}`) : (0).toFixed(rgt);
     if (!sci) return x.toFixed(rgt);
     const [mant, exp] = x.toExponential(mF).split("e") as [string, string];
@@ -919,7 +921,12 @@ export function netleague(fit: NetmetaResult, options: NetleagueOptions = {}): s
   const pairs = fit.trts.flatMap((_, i) => fit.trts.map((__, j) => [i, j] as const));
   const nLo = formatRVector(pairs.map(([i, j]) => r(Lo[i]![j]!))), nUp = formatRVector(pairs.map(([i, j]) => r(Up[i]![j]!)));
   const dLo = formatRVector(pairs.map(([i, j]) => r(D[i]![j]! - z * DS[i]![j]!))), dUp = formatRVector(pairs.map(([i, j]) => r(D[i]![j]! + z * DS[i]![j]!)));
-  const fmt = (x: number): string => e(x).toFixed(digits);
+  // (an infinite estimate, exp of a large one, is netmeta's "Inf" padded to digits + 1 characters: "  Inf" with 4 digits,
+  // "Inf" with 0 to 2; experiments/w148/b9/05-netleague-inf.txt. -Inf and NaN do not occur, written alike)
+  const fmt = (x: number): string => {
+    const v = e(x);
+    return Number.isFinite(v) ? v.toFixed(digits) : (v > 0 ? "Inf" : v < 0 ? "-Inf" : "NaN").padStart(digits + 1, " ");
+  };
   return fit.trts.map((t, i) => fit.trts.map((__, j) => {
     if (i === j) return t;
     if (i > j) { const k = j * n + i; return `${fmt(T[j]![i]!)} ${ob}${nLo[k]}${sepr}${nUp[k]}${cb}`; }
