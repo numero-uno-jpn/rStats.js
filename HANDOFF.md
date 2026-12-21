@@ -5,7 +5,26 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90。次のセッションはここから)
+## 今の状態: 1.48.0 の作業中 (2026-12-21、セッション 91。次のセッションはここから)
+
+**ユーザーの決定 (2026-12-21):** 1.47.0 の後の残りを全部 1 回で **1.48.0** に (機能の追加を再開)。実装は Claude の独立エージェントが分野ごとに
+1 体ずつ。rstats-ui 0.4.0 を同じ日に公開。emmeans の報告 D1548・D1549・D1554 の裏取りは ChatGPT (送るのはユーザー)。
+計画 **briefs/w148/plan.ja.md** (塊 A0・A1・B1〜B8・C・P9)、記録 **experiments/w148-log.md**、Issue #597。
+
+- 作業ブランチ **dev/1.48** (手元だけ、worktree `.claude/worktrees/w148`)。エージェント用の worktree `.claude/worktrees/w148a` (塊ごとのブランチ
+  dev/w148-<塊> を dev/1.48 の先端から)。node_modules は本体への symlink。
+- 依頼文: 共通の雛形 experiments/w148/request-agent-template.ja.md + 塊ごとの experiments/w148/request-agent-<塊>.ja.md (ブランチ・土台・差異の
+  ID の始まりは起動のときに書く)。順序 A1 → B3 → B4 → B7 → B5 → B2 → B6 → B1 → B8、同時に 1 体。
+- **A0 (Claude) は済み** (experiments/w148/a0/): c1 の TSDoc、api-ja-extract (移った鍵の訳を保つ・使われないファイルを消す・重複で止まる)、
+  D1551 の警告、nsdiffs の警告 (forecast と同じ)、デモの 30 秒のタイムアウトで一つ前の版へ、report の Error 層 (RB2)。W5 の残りは P9 へ。
+  A0 の差異 1 件は A1 の取り込みの後に番号を付ける (experiments/w148/a0/pending-differences.md の D-A0-1、コードと試験のコメントも)。
+- **A1 (照合の残り) のエージェントが作業中** (dev/w148-a1、差異は D1555 から)。終わったら検査して dev/1.48 に merge → B3 を起動。
+- **C:** ChatGPT への依頼 (ブランチ chatgpt/w148-c、指示書 briefs/w148/chatgpt-c.ja.md、依頼文 experiments/w148/request-chatgpt-c.ja.md) は
+  push 済み、ユーザーが送る。答え experiments/w148/c/answer.md の SHA が来たら fetch して読み、R で確かめる。
+- 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
+- 途中で見つけた他の塊の項目: experiments/w148/found.md。
+
+## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
 
 **1.47.0 を 2026-12-21 に公開** (main d93b7ab32 = CI 緑の公開のコミット、タグ v1.47.0、npm 承認済み (staged 8384f2fe)。その上に
 cd29a934b [skip ci]: docs/ja/api/other.json の重複キー (ReportEffectSize・ReportStyle、@category Output の前の残り) で Pages の日本語 API が
