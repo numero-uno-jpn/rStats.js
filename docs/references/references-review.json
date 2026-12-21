@@ -27724,18 +27724,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "terpstra1952": {
@@ -27800,7 +27800,7 @@
     },
     "therneau_grambsch2000_book": {
       "bibliography": {
-        "status": "verified",
+        "status": "verified_with_issues",
         "checkedFields": [
           "title",
           "author list and order",
@@ -27814,7 +27814,23 @@
           "book DOI",
           "book extent"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "Possible duplicate publication",
+            "existingValue": "therneau_grambsch2000_book is a separate reference ID with the same title, authors, year, and publisher as therneau2000_book.",
+            "proposedValue": "Record the pair as a suspected duplicate; retain both IDs without merging or deleting either record.",
+            "explanation": "The official Springer record identifies one 2000 first-edition book, Modeling Survival Data: Extending the Cox Model, by Terry M. Therneau and Patricia M. Grambsch. The two canonical IDs therefore appear to represent the same publication.",
+            "evidence": [
+              {
+                "source": "Springer Nature (official book publisher)",
+                "url": "https://link.springer.com/book/10.1007/978-1-4757-3294-8",
+                "checkedOn": "2026-12-21",
+                "supports": "The title, author list, 2000 copyright year, and publisher identify the same first-edition book represented by both reference IDs.",
+                "notes": "Both records describe Modeling Survival Data: Extending the Cox Model by Terry M. Therneau and Patricia M. Grambsch. Retain both IDs pending an explicit deduplication decision."
+              }
+            ]
+          }
+        ],
         "evidence": [
           {
             "source": "Springer Nature (official book publisher)",
@@ -27833,18 +27849,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "therneau_gramsch_pankratz2003": {
@@ -27879,18 +27895,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "therneau2000_book": {
@@ -27917,6 +27933,21 @@
             "existingValue": null,
             "proposedValue": "10.1007/978-1-4757-3294-8",
             "explanation": "Springer's official record identifies the e-book DOI for the same 2000 first edition; the protected record omits it."
+          },
+          {
+            "field": "Possible duplicate publication",
+            "existingValue": "therneau2000_book is a separate reference ID with the same title, authors, year, and publisher as therneau_grambsch2000_book.",
+            "proposedValue": "Record the pair as a suspected duplicate; retain both IDs without merging or deleting either record.",
+            "explanation": "The official Springer record identifies one 2000 first-edition book, Modeling Survival Data: Extending the Cox Model, by Terry M. Therneau and Patricia M. Grambsch. The two canonical IDs therefore appear to represent the same publication.",
+            "evidence": [
+              {
+                "source": "Springer Nature (official book publisher)",
+                "url": "https://link.springer.com/book/10.1007/978-1-4757-3294-8",
+                "checkedOn": "2026-12-21",
+                "supports": "The title, author list, 2000 copyright year, and publisher identify the same first-edition book represented by both reference IDs.",
+                "notes": "Both records describe Modeling Survival Data: Extending the Cox Model by Terry M. Therneau and Patricia M. Grambsch. Retain both IDs pending an explicit deduplication decision."
+              }
+            ]
           }
         ],
         "evidence": [
