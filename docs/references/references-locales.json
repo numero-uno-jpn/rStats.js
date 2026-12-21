@@ -1178,49 +1178,97 @@
     "classint_manual_2025": {
       "note": {
         "ja": "RのclassInt version 0.4-11の公式リファレンスマニュアル。地図やグラフのための一変量階級区分について、style名、引数、区間の境界処理、各方式の出力を説明するソフトウェア資料。各階級化アルゴリズムの原著とは区別する。",
-        "en": "The official reference manual for classInt version 0.4-11 for R. It documents software behavior for univariate class intervals used in maps and graphics, including style names, arguments, boundary handling, and output rules. It should be distinguished from original papers on the individual classification algorithms."
+        "en": "The official reference manual for classInt version 0.4-11 for R. It documents software behavior for univariate class intervals used in maps and graphics, including style names, arguments, boundary handling, and output rules. It should be distinguished from original papers on the individual classification algorithms.",
+        "de": "Das offizielle Referenzhandbuch für classInt Version 0.4-11 für R. Es dokumentiert das Softwareverhalten für univariate Klassenintervalle in Karten und Grafiken, darunter Stilnamen, Argumente, Intervallgrenzen und Ausgaberegeln. Es ist von den Originalarbeiten zu den einzelnen Klassifikationsalgorithmen zu unterscheiden.",
+        "es": "Manual oficial de referencia de classInt versión 0.4-11 para R. Documenta el comportamiento del software para intervalos de clase univariados utilizados en mapas y gráficos, incluidos los nombres de los estilos, los argumentos, el tratamiento de los límites de los intervalos y las reglas de salida. Debe distinguirse de los artículos originales de cada algoritmo de clasificación.",
+        "fr": "Manuel de référence officiel de classInt version 0.4-11 pour R. Il documente le comportement du logiciel pour les intervalles de classes univariés utilisés dans les cartes et les graphiques, notamment les noms des styles, les arguments, le traitement des bornes et les règles de sortie. À distinguer des articles originaux consacrés à chaque algorithme de classification.",
+        "ko": "R의 classInt 버전 0.4-11 공식 참조 매뉴얼이다. 지도와 그래프에 사용하는 일변량 계급 구간에 대해 style 이름, 인수, 구간 경계 처리 및 출력 규칙 등 소프트웨어 동작을 설명한다. 각 계급화 알고리즘의 원논문과 구분해야 한다.",
+        "pt": "Manual oficial de referência do classInt versão 0.4-11 para R. Documenta o comportamento do software para intervalos de classe univariados usados em mapas e gráficos, incluindo nomes dos estilos, argumentos, tratamento dos limites dos intervalos e regras de saída. Deve ser distinguido dos artigos originais de cada algoritmo de classificação.",
+        "zh": "这是 R 的 classInt 0.4-11 版官方参考手册，记录地图和图形中使用的一元分级区间的软件行为，包括样式名称、参数、区间边界处理和输出规则。应与各个分级算法的原始论文区分。"
       }
     },
     "cleveland_devlin1988": {
       "note": {
         "ja": "多変量の局所重み付き回帰（loess）を回帰分析に適用する方法を提示した論文。局所適合によるデータ探索、パラメトリックモデルの診断、ノンパラメトリックな回帰曲面の推定を扱う。",
-        "en": "This paper develops locally weighted regression (loess) for multivariate regression analysis. It discusses local fitting for data exploration, diagnostics of parametric models, and estimation of nonparametric regression surfaces."
+        "en": "This paper develops locally weighted regression (loess) for multivariate regression analysis. It discusses local fitting for data exploration, diagnostics of parametric models, and estimation of nonparametric regression surfaces.",
+        "de": "Diese Arbeit entwickelt lokal gewichtete Regression (loess) für die multivariate Regressionsanalyse. Sie behandelt lokale Anpassungen zur Datenexploration, Diagnostik parametrischer Modelle und die Schätzung nichtparametrischer Regressionsflächen.",
+        "es": "Este artículo desarrolla la regresión localmente ponderada (loess) para el análisis de regresión multivariante. Trata el ajuste local para la exploración de datos, el diagnóstico de modelos paramétricos y la estimación de superficies de regresión no paramétricas.",
+        "fr": "Cet article développe la régression localement pondérée (loess) pour l'analyse de régression multivariée. Il traite de l'ajustement local pour l'exploration des données, du diagnostic des modèles paramétriques et de l'estimation de surfaces de régression non paramétriques.",
+        "ko": "이 논문은 다변량 회귀분석에 국소 가중 회귀(loess)를 적용하는 방법을 개발한다. 국소 적합을 통한 자료 탐색, 모수 모형의 진단 및 비모수 회귀 곡면의 추정을 다룬다.",
+        "pt": "Este artigo desenvolve a regressão localmente ponderada (loess) para análise de regressão multivariada. Aborda o ajuste local para exploração de dados, o diagnóstico de modelos paramétricos e a estimação de superfícies de regressão não paramétricas.",
+        "zh": "本文将局部加权回归（loess）用于多变量回归分析，讨论了通过局部拟合进行数据探索、参数模型诊断以及非参数回归曲面的估计。"
       }
     },
     "cleveland_grosse_shyu1992": {
       "note": {
         "ja": "Statistical Models in Sの「Local Regression Models」章。loessのS実装、モデル適合、計算、推論、診断などをまとめ、局所回帰のソフトウェア仕様と計算方法を確認する資料となる。",
-        "en": "The “Local Regression Models” chapter in Statistical Models in S. It describes the S implementation of loess, model fitting, computation, inference, and diagnostics, and serves as a reference for software specifications and computational methods in local regression."
+        "en": "The “Local Regression Models” chapter in Statistical Models in S. It describes the S implementation of loess, model fitting, computation, inference, and diagnostics, and serves as a reference for software specifications and computational methods in local regression.",
+        "de": "Das Kapitel „Local Regression Models“ in *Statistical Models in S*. Es beschreibt die S-Implementierung von loess, die Modellanpassung, Berechnung, Inferenz und Diagnostik und dient als Referenz für Softwarespezifikationen und Berechnungsverfahren der lokalen Regression.",
+        "es": "Capítulo «Local Regression Models» de *Statistical Models in S*. Describe la implementación de loess en S, el ajuste de modelos, los cálculos, la inferencia y el diagnóstico, y sirve como referencia para las especificaciones del software y los métodos computacionales de regresión local.",
+        "fr": "Chapitre « Local Regression Models » de *Statistical Models in S*. Il décrit l'implémentation de loess dans S, l'ajustement des modèles, les calculs, l'inférence et le diagnostic ; il sert de référence pour les spécifications logicielles et les méthodes de calcul de la régression locale.",
+        "ko": "『Statistical Models in S』의 「Local Regression Models」 장이다. S에서 loess를 구현한 방법, 모형 적합, 계산, 추론 및 진단을 설명하며 국소 회귀의 소프트웨어 사양과 계산 방법을 확인하는 참고 자료이다.",
+        "pt": "Capítulo “Local Regression Models” de *Statistical Models in S*. Descreve a implementação de loess em S, o ajuste de modelos, os cálculos, a inferência e o diagnóstico, servindo como referência para especificações de software e métodos computacionais de regressão local.",
+        "zh": "这是《Statistical Models in S》中的“Local Regression Models”一章，介绍 loess 在 S 中的实现、模型拟合、计算、推断和诊断，可作为核对局部回归软件规范与计算方法的参考资料。"
       }
     },
     "cleveland_grosse1991": {
       "note": {
         "ja": "局所回帰の計算を効率化するためのアルゴリズムを扱う論文。kd-tree、局所適合の補間、自由度近似などの計算方法を整理する。",
-        "en": "This paper addresses computational methods for efficient local regression, including kd-trees, interpolation of local fits, and approximations to degrees of freedom."
+        "en": "This paper addresses computational methods for efficient local regression, including kd-trees, interpolation of local fits, and approximations to degrees of freedom.",
+        "de": "Diese Arbeit behandelt Rechenverfahren zur effizienten lokalen Regression, darunter kd-Bäume, Interpolation lokaler Anpassungen und Approximationen der Freiheitsgrade.",
+        "es": "Este artículo aborda métodos computacionales para realizar regresión local de forma eficiente, incluidos los árboles kd, la interpolación de ajustes locales y las aproximaciones de los grados de libertad.",
+        "fr": "Cet article traite des méthodes de calcul permettant d'effectuer efficacement une régression locale, notamment les arbres kd, l'interpolation des ajustements locaux et les approximations des degrés de liberté.",
+        "ko": "이 논문은 국소 회귀를 효율적으로 계산하기 위한 방법을 다루며 kd-tree, 국소 적합값의 보간 및 자유도의 근사 등을 포함한다.",
+        "pt": "Este artigo aborda métodos computacionais para realizar regressão local de forma eficiente, incluindo árvores kd, interpolação de ajustes locais e aproximações dos graus de liberdade.",
+        "zh": "本文讨论了提高局部回归计算效率的方法，包括 kd 树、局部拟合的插值以及自由度近似。"
       }
     },
     "cleveland1979": {
       "note": {
         "ja": "散布図の平滑化に用いるロバスト局所重み付き回帰を提示した原著論文。近傍点に大きな重みを与える局所多項式適合と、外れ値の影響を抑えるロバスト再重み付けを説明する。",
-        "en": "The original paper presenting robust locally weighted regression for scatterplot smoothing. It describes local polynomial fitting that gives greater weight to nearby points and robust reweighting that limits the influence of outliers."
+        "en": "The original paper presenting robust locally weighted regression for scatterplot smoothing. It describes local polynomial fitting that gives greater weight to nearby points and robust reweighting that limits the influence of outliers.",
+        "de": "Der Originalartikel zur robusten lokal gewichteten Regression für die Glättung von Streudiagrammen. Er beschreibt lokale Polynomapproximationen mit höherer Gewichtung benachbarter Punkte sowie robuste Neugewichtungen, die den Einfluss von Ausreißern begrenzen.",
+        "es": "Artículo original que presenta la regresión localmente ponderada robusta para suavizar diagramas de dispersión. Describe el ajuste de polinomios locales que asigna mayor peso a los puntos cercanos y una reponderación robusta que limita la influencia de los valores atípicos.",
+        "fr": "Article original présentant la régression localement pondérée robuste pour le lissage des nuages de points. Il décrit l'ajustement de polynômes locaux donnant davantage de poids aux points voisins, ainsi qu'une repondération robuste qui limite l'influence des valeurs aberrantes.",
+        "ko": "산점도 평활화를 위한 강건 국소 가중 회귀를 처음 제시한 논문이다. 가까운 점에 더 큰 가중치를 부여하는 국소 다항식 적합과 이상치의 영향을 제한하는 강건 재가중 절차를 설명한다.",
+        "pt": "Artigo original que apresenta a regressão localmente ponderada robusta para suavização de diagramas de dispersão. Descreve o ajuste de polinômios locais que atribui maior peso aos pontos próximos e uma reponderação robusta que limita a influência de valores atípicos.",
+        "zh": "本文首次提出用于散点图平滑的稳健局部加权回归，介绍了对邻近点赋予更大权重的局部多项式拟合，以及用于限制离群值影响的稳健重新加权方法。"
       }
     },
     "cleveland1981": {
       "note": {
         "ja": "ロバスト局所重み付き回帰LOWESSのプログラムと計算手順を示した短い論文。1979年の方法論論文と区別し、実装手順やプログラムの出典として参照する。",
-        "en": "A short paper presenting the LOWESS program and its computational procedure. It should be distinguished from the 1979 methodological paper and cited as a source for the program and implementation procedure."
+        "en": "A short paper presenting the LOWESS program and its computational procedure. It should be distinguished from the 1979 methodological paper and cited as a source for the program and implementation procedure.",
+        "de": "Ein kurzer Artikel, der das LOWESS-Programm und sein Berechnungsverfahren vorstellt. Er ist von der methodischen Arbeit aus dem Jahr 1979 zu unterscheiden und als Quelle für das Programm und das Implementierungsverfahren zu zitieren.",
+        "es": "Artículo breve que presenta el programa LOWESS y su procedimiento computacional. Debe distinguirse del artículo metodológico de 1979 y citarse como fuente del programa y del procedimiento de implementación.",
+        "fr": "Bref article présentant le programme LOWESS et sa procédure de calcul. Il doit être distingué de l'article méthodologique de 1979 et cité comme source du programme et de la procédure d'implémentation.",
+        "ko": "LOWESS 프로그램과 계산 절차를 제시한 짧은 논문이다. 1979년 방법론 논문과 구분하여 프로그램 및 구현 절차의 출처로 인용해야 한다.",
+        "pt": "Artigo breve que apresenta o programa LOWESS e seu procedimento computacional. Deve ser distinguido do artigo metodológico de 1979 e citado como fonte do programa e do procedimento de implementação.",
+        "zh": "这是一篇介绍 LOWESS 程序及其计算过程的短文。应与 1979 年的方法学论文区分，并将其作为程序和实现步骤的来源引用。"
       }
     },
     "cleveland1990_stl": {
       "note": {
         "ja": "LOESSの反復適用によって時系列を季節成分、トレンド成分、残差に分解するSTL手法の原著論文。ロバスト推定、季節周期、平滑化幅、欠測値への対応などの特徴を説明する。",
-        "en": "The original paper on STL, which decomposes a time series into seasonal, trend, and remainder components through repeated applications of LOESS. It describes robust estimation, seasonal periods, smoothing parameters, and handling of missing values."
+        "en": "The original paper on STL, which decomposes a time series into seasonal, trend, and remainder components through repeated applications of LOESS. It describes robust estimation, seasonal periods, smoothing parameters, and handling of missing values.",
+        "de": "Der Originalartikel zur STL-Methode, die eine Zeitreihe durch wiederholte Anwendung von LOESS in saisonale, Trend- und Restkomponenten zerlegt. Er beschreibt robuste Schätzung, saisonale Perioden, Glättungsparameter und den Umgang mit fehlenden Werten.",
+        "es": "Artículo original sobre STL, que descompone una serie temporal en componentes estacional, de tendencia y residual mediante aplicaciones repetidas de LOESS. Describe la estimación robusta, los períodos estacionales, los parámetros de suavizado y el tratamiento de valores faltantes.",
+        "fr": "Article original sur la méthode STL, qui décompose une série temporelle en composantes saisonnière, tendancielle et résiduelle par applications répétées de LOESS. Il décrit l'estimation robuste, les périodes saisonnières, les paramètres de lissage et le traitement des valeurs manquantes.",
+        "ko": "LOESS를 반복 적용하여 시계열을 계절, 추세 및 잔차 성분으로 분해하는 STL 방법의 원논문이다. 강건 추정, 계절 주기, 평활화 매개변수 및 결측값 처리 특성을 설명한다.",
+        "pt": "Artigo original sobre STL, que decompõe uma série temporal em componentes sazonal, de tendência e residual por meio de aplicações repetidas de LOESS. Descreve estimação robusta, períodos sazonais, parâmetros de suavização e tratamento de valores ausentes.",
+        "zh": "本文是 STL 方法的原始论文，该方法通过反复应用 LOESS 将时间序列分解为季节、趋势和余项成分，并介绍了稳健估计、季节周期、平滑参数及缺失值处理。"
       }
     },
     "clopper_pearson1934": {
       "note": {
         "ja": "二項比率の正確な信頼区間（Clopper–Pearson区間）を提示した原著論文。二項分布に基づく信頼限界を構成し、名目被覆率を下回らない保守的な区間として知られる。",
-        "en": "The original paper presenting exact confidence limits for a binomial proportion, now known as the Clopper–Pearson interval. It constructs confidence limits based on the binomial distribution and is known for producing conservative intervals whose coverage does not fall below the nominal level."
+        "en": "The original paper presenting exact confidence limits for a binomial proportion, now known as the Clopper–Pearson interval. It constructs confidence limits based on the binomial distribution and is known for producing conservative intervals whose coverage does not fall below the nominal level.",
+        "de": "Der Originalartikel zu den exakten Konfidenzgrenzen für einen Binomialanteil, heute als Clopper-Pearson-Intervall bekannt. Er konstruiert Konfidenzgrenzen auf Grundlage der Binomialverteilung; das resultierende Intervall ist konservativ und seine Überdeckungswahrscheinlichkeit unterschreitet das nominale Niveau nicht.",
+        "es": "Artículo original que presenta límites de confianza exactos para una proporción binomial, conocidos actualmente como intervalo de Clopper–Pearson. Construye los límites a partir de la distribución binomial; el intervalo resultante es conservador y su probabilidad de cobertura no queda por debajo del nivel nominal.",
+        "fr": "Article original présentant les limites de confiance exactes d'une proportion binomiale, aujourd'hui connues sous le nom d'intervalle de Clopper-Pearson. Les limites sont construites à partir de la loi binomiale ; l'intervalle obtenu est conservateur et sa probabilité de couverture n'est pas inférieure au niveau nominal.",
+        "ko": "현재 Clopper–Pearson 구간으로 알려진 이항비율의 정확한 신뢰한계를 처음 제시한 논문이다. 이항분포에 기반해 신뢰한계를 구성하며, 명목 포함확률보다 낮아지지 않는 보수적인 구간으로 알려져 있다.",
+        "pt": "Artigo original que apresenta limites de confiança exatos para uma proporção binomial, hoje conhecidos como intervalo de Clopper–Pearson. Constrói os limites com base na distribuição binomial; o intervalo resultante é conservador e sua probabilidade de cobertura não fica abaixo do nível nominal.",
+        "zh": "本文首次提出二项比例的精确置信限，即现在所称的 Clopper–Pearson 区间。该方法基于二项分布构造置信限，所得区间具有保守性，其覆盖概率不会低于名义水平。"
       }
     },
     "cochran_estimates1954": {
