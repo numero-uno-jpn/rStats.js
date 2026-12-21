@@ -8587,11 +8587,11 @@
             "notes": ""
           },
           {
-            "source": "Irwin (1935), Tests of significance for differences between percentages based on small numbers",
-            "url": "https://www.jstor.org/stable/2983604",
+            "source": "Encyclopedia of Mathematics, Joseph Oscar Irwin",
+            "url": "https://encyclopediaofmath.org/wiki/Irwin%2C_Joseph_Oscar",
             "checkedOn": "2026-12-21",
-            "supports": "Independent 1935 treatment of significance testing for differences between percentages based on small numbers.",
-            "notes": "Bibliographic identity is supported by the journal record."
+            "supports": "Identifies Irwin's 1935 paper, Tests of significance for differences between percentages based on small numbers, Metron 12, 83–94.",
+            "notes": "Supports the bibliographic identity of the independently published work."
           }
         ]
       },
@@ -8606,36 +8606,52 @@
         "zh": "completed"
       },
       "apiReference": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "issues": [
           {
-            "field": "Fisher 1935 exact-test and odds-ratio scope",
-            "existingValue": "The crosswalk assigns this paper the `algorithm-or-method-source` role for `fisherTest`, `chisqTest`, and `oddsRatio`, with scope describing fixed-margin exact inference.",
-            "proposedValue": "Keep the crosswalk attribution provisional pending full-text inspection. Use the earlier contingency-table paper as the direct method source for `fisherTest` and the relevant chi-square interpretation. Retain this paper only as theoretical background if its full text supports that role; do not attribute the odds-ratio estimator or conditional MLE interval to it without a specific passage.",
-            "explanation": "The official publisher record identifies this paper as a broad discussion of inductive inference but does not substantiate the exact 2×2 conditional test or odds-ratio claims. A separate, indexed contingency-table paper is the established primary source for Fisher's exact test. The `oddsRatio` map entry itself limits the connection to the Fisher p-value rather than the conditional MLE interval, but the source attribution still needs full-text verification.",
+            "field": "chisqTest crosswalk attribution",
+            "existingValue": "The protected crosswalk assigns Fisher (1935) an algorithm-or-method-source role for chisqTest, with applicability text describing Fisher exact conditional inference.",
+            "proposedValue": "Retain Fisher (1935) as a direct method source for fisherTest; remove or reclassify its chisqTest link because the paper supports exact conditional inference, not Pearson's chi-square algorithm.",
+            "explanation": "The fisherTest implementation is explicitly based on fixed-margin hypergeometric inference and cites Fisher (1935). The chisqTest entry's applicability text describes Fisher exact inference rather than the Pearson chi-square method; Pearson (1900) is already the direct source for that method. The crosswalk is protected and has not been changed in this audit.",
             "evidence": [
               {
-                "source": "Wiley (official journal publisher)",
-                "url": "https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2397-2335.1935.tb04208.x",
+                "source": "rStats.js Fisher exact-test implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/fisherTest.ts",
                 "checkedOn": "2026-12-21",
-                "supports": "The article's title and publication identity; the abstract/metadata do not establish the exact-test attribution.",
-                "notes": ""
-              },
-              {
-                "source": "Royal Society Publishing (official journal publisher)",
-                "url": "https://royalsocietypublishing.org/doi/10.1098/rsta.1922.0009",
-                "checkedOn": "2026-12-21",
-                "supports": "The separately indexed contingency-table paper is the primary source for interpreting chi-square in contingency tables and calculating P.",
+                "supports": "The implementation comment identifies the fixed-margin hypergeometric distribution and cites Fisher (1935) for exact conditional inference.",
                 "notes": ""
               },
               {
                 "source": "rStats.js protected API reference map",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
                 "checkedOn": "2026-12-21",
-                "supports": "The current crosswalk assigns this 1935 paper to `fisherTest`, `chisqTest`, and `oddsRatio`.",
-                "notes": "The crosswalk remains unchanged."
+                "supports": "The map assigns Fisher (1935) to both fisherTest and chisqTest, with Fisher-exact applicability text in each.",
+                "notes": ""
+              },
+              {
+                "source": "Pearson (1900) normalized reference",
+                "url": "https://doi.org/10.1080/14786440009463897",
+                "checkedOn": "2026-12-21",
+                "supports": "The direct historical source for Pearson's chi-square test, already linked by the crosswalk.",
+                "notes": ""
               }
             ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "rStats.js Fisher exact-test implementation",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/fisherTest.ts",
+            "checkedOn": "2026-12-21",
+            "supports": "Implementation's hypergeometric conditional test and citation to Fisher (1935).",
+            "notes": ""
+          },
+          {
+            "source": "rStats.js protected API reference map",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+            "checkedOn": "2026-12-21",
+            "supports": "Current crosswalk links Fisher (1935) to fisherTest, chisqTest, and oddsRatio.",
+            "notes": ""
           }
         ]
       }
