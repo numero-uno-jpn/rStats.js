@@ -2377,6 +2377,21 @@
         }
       },
       {
+        "id": "models.survreg.rayleigh-fixed-scale",
+        "when": "a Rayleigh model is fitted with a user-specified scale that is then ignored",
+        "message": "Rayleigh has a fixed scale, user specified value ignored",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.warning.prefixed",
         "when": "a warning concerns a named variable and is prefixed with its name",
         "message": "{variable}: {message}",

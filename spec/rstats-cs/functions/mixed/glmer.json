@@ -1191,6 +1191,7 @@
         "when": "a log or square root is taken of a negative value, producing NaN",
         "message": "NaNs produced",
         "evidence": [
+          "runtime",
           "static"
         ],
         "provenance": {

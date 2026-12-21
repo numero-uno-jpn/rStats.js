@@ -402,4 +402,7 @@ export const jaWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "同順位があるため、係数が正しくない可能性があります",
   "models.anova.perfect-fit-unreliable": "適合がほぼ完全な場合、ANOVA の F 検定は信頼できません",
   "smoothing.supsmu.nonfinite-observations-deleted": "NA、NaN、または Inf を含む観測値を {count} 件削除しました",
+  "models.coxph.tolerance-eps": "数値の精度のため、tolerance は eps より小さくしてください",
+  "models.survreg.rayleigh-fixed-scale": "Rayleigh 分布の尺度は固定されています。指定された値は無視されます",
+  "timeseries.thetaf.missing-values-deleted": "欠損値を {count} 個削除しました",
 };

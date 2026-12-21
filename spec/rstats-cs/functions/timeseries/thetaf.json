@@ -623,34 +623,19 @@
         }
       },
       {
-        "when": "(pending)",
-        "message": "# missing value deleted",
+        "id": "timeseries.thetaf.missing-values-deleted",
+        "when": "missing values are present in the input series and are dropped before fitting",
+        "message": "{count} missing values deleted",
         "evidence": [
-          "runtime"
+          "runtime",
+          "static"
         ],
         "provenance": {
           "evidence": "scaffold",
+          "id": "scaffold",
           "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
-      },
-      {
-        "when": "(pending)",
-        "message": "# missing values deleted",
-        "evidence": [
-          "runtime"
-        ],
-        "provenance": {
-          "evidence": "scaffold",
-          "message": "scaffold",
-          "when": "scaffold"
-        },
-        "pending": [
-          "when"
-        ]
+          "when": "llm"
+        }
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",

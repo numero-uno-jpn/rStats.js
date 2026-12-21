@@ -402,4 +402,7 @@ export const ptWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "O coeficiente pode estar incorreto devido aos empates",
   "models.anova.perfect-fit-unreliable": "Os testes F da ANOVA não são fiáveis com um ajuste praticamente perfeito",
   "smoothing.supsmu.nonfinite-observations-deleted": "Foram removidas {count} observações com NA, NaN ou Inf",
+  "models.coxph.tolerance-eps": "Para precisão numérica, tolerance deve ser < eps",
+  "models.survreg.rayleigh-fixed-scale": "A distribuição de Rayleigh tem escala fixa; o valor especificado pelo utilizador será ignorado",
+  "timeseries.thetaf.missing-values-deleted": "{count} valores ausentes foram removidos",
 };

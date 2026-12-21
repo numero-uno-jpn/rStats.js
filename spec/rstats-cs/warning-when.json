@@ -248,6 +248,7 @@
   "models.coxph.infinite-coefficient-kind": "the partial likelihood converges while a coefficient diverges to infinity under start or iteration checks",
   "models.coxph.infinite-coefficient-list": "the Newton-Raphson fit converges while listed variables have diverging or implausibly large coefficients",
   "models.coxph.infinite-coefficients": "the Cox fit runs out of iterations or has a gradient-based sign of possibly infinite coefficients",
+  "models.coxph.tolerance-eps": "control.tolerChol is not below control.eps (the fit goes on)",
   "models.emmeans.no-valid-sigma": "bias adjustment is requested but the sigma values are missing, empty, negative or non-finite",
   "models.emmeans.recycle-length": "the number of rows is not a multiple of the length of the sigma vector",
   "models.fisher-scoring.non-convergence": "the Fisher scoring iterations reach the limit without meeting the convergence criterion",
@@ -331,6 +332,7 @@
   "models.survreg.exponential-fixed-scale": "an exponential survival fit is given a scale value that the family ignores",
   "models.survreg.invalid-interval-na": "an interval-censored observation has its lower endpoint above its upper endpoint",
   "models.survreg.invalid-status-na": "a survival event status code is not one the coding defines",
+  "models.survreg.rayleigh-fixed-scale": "a Rayleigh model is fitted with a user-specified scale that is then ignored",
   "models.warning.counted": "repeated warnings from bootstrap refits are collapsed into counted messages",
   "models.warning.prefixed": "a warning concerns a named variable and is prefixed with its name",
   "multivariate.ckmeans.max-at-bound": "the selected number of clusters equals the upper end of a range that could be widened",
@@ -402,6 +404,7 @@
   "timeseries.nsdiffs.frequency-too-low": "the frequency given is below 1",
   "timeseries.pvalue-greater-than-printed": "the test statistic falls beyond the table bound giving a larger p-value",
   "timeseries.pvalue-smaller-than-printed": "the test statistic falls beyond the table bound giving a smaller p-value",
-  "timeseries.structts.optim-convergence-problem": "the underlying optimizer returns a nonzero convergence code"
+  "timeseries.structts.optim-convergence-problem": "the underlying optimizer returns a nonzero convergence code",
+  "timeseries.thetaf.missing-values-deleted": "missing values are present in the input series and are dropped before fitting"
  }
 }

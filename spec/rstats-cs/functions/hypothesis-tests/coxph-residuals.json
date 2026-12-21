@@ -572,6 +572,20 @@
         }
       },
       {
+        "id": "models.coxph.tolerance-eps",
+        "when": "control.tolerChol is not below control.eps (the fit goes on)",
+        "message": "For numerical accuracy, tolerance should be < eps",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.survival.iteration-nonconvergence",
         "when": "an iterative survival fit reaches its iteration limit without converging",
         "message": "Ran out of iterations and did not converge",

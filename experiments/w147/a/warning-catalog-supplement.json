@@ -1,5 +1,5 @@
 {
-  "recordCount": 110,
+  "recordCount": 113,
   "records": [
     {
       "file": "src/models/lm.ts",
@@ -1320,6 +1320,42 @@
         "smoothing.supsmu.nonfinite-observations-deleted"
       ],
       "rationale": "This warning ID was observed in the WA6 runtime collector audit. Its exact registered source template is anchored here because its runtime emission is not represented as a distinct source-position record in the baseline warning inventory."
+    },
+    {
+      "file": "src/models/coxph.ts",
+      "line": 1290,
+      "function": "coxph",
+      "kind": "literal",
+      "text": "For numerical accuracy, tolerance should be < eps",
+      "classification": "runtime-audit-catalog-entry",
+      "targetWarningIds": [
+        "models.coxph.tolerance-eps"
+      ],
+      "rationale": "coxph.control's warning, added in 1.47.0's W4 (control.tolerChol not below control.eps) and found untranslated by the last runtime audit (session 90)."
+    },
+    {
+      "file": "src/models/survreg.ts",
+      "line": 1541,
+      "function": "survreg",
+      "kind": "template",
+      "text": "has a fixed scale, user specified value ignored",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "models.survreg.rayleigh-fixed-scale"
+      ],
+      "rationale": "The fixed-scale warning names the distribution; the Rayleigh form was added in 1.47.0's W4 and found untranslated by the last runtime audit (session 90)."
+    },
+    {
+      "file": "src/timeseries/forecastSimple.ts",
+      "line": 441,
+      "function": "thetaf",
+      "kind": "template",
+      "text": "missing value${nMissing === 1 ? \"\" : \"s\"} deleted",
+      "classification": "typed-template",
+      "targetWarningIds": [
+        "timeseries.thetaf.missing-values-deleted"
+      ],
+      "rationale": "thetaf's count of the missing values ets skips (R's words, singular for one), added in 1.47.0's W1 and found untranslated by the last runtime audit (session 90)."
     }
   ]
 }

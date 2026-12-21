@@ -402,4 +402,7 @@ export const zhWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "存在并列值，系数可能不正确",
   "models.anova.perfect-fit-unreliable": "对于几乎完美的拟合，ANOVA F 检验不可靠",
   "smoothing.supsmu.nonfinite-observations-deleted": "删除了 {count} 个含 NA、NaN 或 Inf 的观测值",
+  "models.coxph.tolerance-eps": "为保证数值精度，tolerance 应小于 eps",
+  "models.survreg.rayleigh-fixed-scale": "Rayleigh 分布的尺度固定，用户指定的值将被忽略",
+  "timeseries.thetaf.missing-values-deleted": "已删除 {count} 个缺失值",
 };

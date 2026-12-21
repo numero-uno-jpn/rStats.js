@@ -1633,6 +1633,7 @@
       "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-plot-emmip.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",
+      "test/fuzz1351-regression-robust.test.ts",
       "test/fuzz1351-tests-Banova.test.ts",
       "test/fuzz1351-tests-Bes.test.ts",
       "test/fuzz1351-tests-Binf.test.ts",

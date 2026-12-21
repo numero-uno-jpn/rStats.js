@@ -402,4 +402,7 @@ export const koWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "동률이 있어 계수가 정확하지 않을 수 있습니다",
   "models.anova.perfect-fit-unreliable": "적합이 거의 완벽한 경우 ANOVA F 검정은 신뢰할 수 없습니다",
   "smoothing.supsmu.nonfinite-observations-deleted": "NA, NaN 또는 Inf가 있는 관측값 {count}개를 삭제했습니다",
+  "models.coxph.tolerance-eps": "수치 정확도를 위해 tolerance는 eps보다 작아야 합니다",
+  "models.survreg.rayleigh-fixed-scale": "Rayleigh 분포의 척도는 고정되어 있으며 사용자가 지정한 값은 무시됩니다",
+  "timeseries.thetaf.missing-values-deleted": "결측값 {count}개를 삭제했습니다",
 };

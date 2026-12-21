@@ -704,6 +704,20 @@
         }
       },
       {
+        "id": "models.coxph.tolerance-eps",
+        "when": "control.tolerChol is not below control.eps (the fit goes on)",
+        "message": "For numerical accuracy, tolerance should be < eps",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
         "id": "models.formula-expr.df-too-small",
         "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
         "message": "'df' was too small; have used {df}",

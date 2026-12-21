@@ -402,4 +402,7 @@ export const frWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "Le coefficient peut être incorrect en raison des ex æquo",
   "models.anova.perfect-fit-unreliable": "Les tests F de l’ANOVA ne sont pas fiables avec un ajustement presque parfait",
   "smoothing.supsmu.nonfinite-observations-deleted": "{count} observations contenant NA, NaN ou Inf ont été supprimées",
+  "models.coxph.tolerance-eps": "Pour la précision numérique, tolerance doit être < eps",
+  "models.survreg.rayleigh-fixed-scale": "La loi de Rayleigh a une échelle fixe ; la valeur spécifiée par l’utilisateur est ignorée",
+  "timeseries.thetaf.missing-values-deleted": "{count} valeurs manquantes ont été supprimées",
 };

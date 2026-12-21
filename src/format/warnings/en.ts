@@ -402,4 +402,7 @@ export const enWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "Coefficient may be incorrect due to ties",
   "models.anova.perfect-fit-unreliable": "ANOVA F-tests on an essentially perfect fit are unreliable",
   "smoothing.supsmu.nonfinite-observations-deleted": "{count} observations with NAs, NaNs and/or Infs deleted",
+  "models.coxph.tolerance-eps": "For numerical accuracy, tolerance should be < eps",
+  "models.survreg.rayleigh-fixed-scale": "Rayleigh has a fixed scale, user specified value ignored",
+  "timeseries.thetaf.missing-values-deleted": "{count} missing values deleted",
 };

@@ -252,6 +252,7 @@
     "models.coxph.infinite-coefficient-kind": "Loglik converged before variable  {variables} ; beta may be infinite. ",
     "models.coxph.infinite-coefficient-list": "Loglik converged before variable  {variables} ; coefficient may be infinite. ",
     "models.coxph.infinite-coefficients": "one or more coefficients may be infinite",
+    "models.coxph.tolerance-eps": "For numerical accuracy, tolerance should be < eps",
     "models.emmeans.no-valid-sigma": "Bias adjustment skipped: No valid 'sigma' provided\n(And perhaps bias.adjust should NOT be used; see ? summary.emmGrid)",
     "models.emmeans.recycle-length": "longer object length is not a multiple of shorter object length",
     "models.fisher-scoring.non-convergence": "the Fisher scoring did not converge",
@@ -335,6 +336,7 @@
     "models.survreg.exponential-fixed-scale": "Exponential has a fixed scale, user specified value ignored",
     "models.survreg.invalid-interval-na": "Invalid interval: start > stop, NA created",
     "models.survreg.invalid-status-na": "Invalid status value, converted to NA",
+    "models.survreg.rayleigh-fixed-scale": "Rayleigh has a fixed scale, user specified value ignored",
     "models.warning.counted": "{count} warning(s): {message}",
     "models.warning.prefixed": "{variable}: {message}",
     "multivariate.ckmeans.max-at-bound": "Max number of clusters used. Consider increasing k!\n",
@@ -406,13 +408,14 @@
     "timeseries.nsdiffs.frequency-too-low": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
     "timeseries.pvalue-greater-than-printed": "p-value greater than printed p-value",
     "timeseries.pvalue-smaller-than-printed": "p-value smaller than printed p-value",
-    "timeseries.structts.optim-convergence-problem": "possible convergence problem: '{method}' gave code = {code} and message ‘{message}’"
+    "timeseries.structts.optim-convergence-problem": "possible convergence problem: '{method}' gave code = {code} and message ‘{message}’",
+    "timeseries.thetaf.missing-values-deleted": "{count} missing values deleted"
   },
   "runtime": {
     "capture": {
-      "pairs": 3175,
+      "pairs": 3180,
       "sources": 237,
-      "srcTree": "720c127f3516"
+      "srcTree": "f0c53cc44562"
     },
     "bySource": {
       "add": {
@@ -746,6 +749,7 @@
           "models.coxph.infinite-coefficient-kind",
           "models.coxph.infinite-coefficient-list",
           "models.coxph.infinite-coefficients",
+          "models.coxph.tolerance-eps",
           "models.levels.unknown-key",
           "models.survival.iteration-nonconvergence",
           "models.survreg.invalid-status-na"
@@ -935,6 +939,7 @@
       },
       "glmer": {
         "ids": [
+          "meta.nan-produced",
           "models.glm-family.noninteger-binomial-successes",
           "models.glm-family.noninteger-poisson-response",
           "models.glmer.separation-warning",
@@ -1797,13 +1802,15 @@
       },
       "survfitCoxph": {
         "ids": [
-          "models.coxph.infinite-coefficient-list"
+          "models.coxph.infinite-coefficient-list",
+          "models.coxph.tolerance-eps"
         ]
       },
       "survreg": {
         "ids": [
           "models.survival.iteration-nonconvergence",
-          "models.survreg.exponential-fixed-scale"
+          "models.survreg.exponential-fixed-scale",
+          "models.survreg.rayleigh-fixed-scale"
         ]
       },
       "survSplit": {
@@ -1819,10 +1826,8 @@
         ]
       },
       "thetaf": {
-        "ids": [],
-        "uncatalogued": [
-          "# missing value deleted",
-          "# missing values deleted"
+        "ids": [
+          "timeseries.thetaf.missing-values-deleted"
         ]
       },
       "thetaMd": {
@@ -3182,6 +3187,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3552,6 +3558,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3573,6 +3580,7 @@
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficient-list",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.levels.unknown-key",
         "models.survival.iteration-nonconvergence",
         "models.survreg.invalid-status-na"
@@ -3589,6 +3597,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.survival.iteration-nonconvergence"
       ],
       "runtime": [],
@@ -3634,6 +3643,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -3662,6 +3672,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -5003,6 +5014,7 @@
         "models.warning.prefixed"
       ],
       "runtime": [
+        "meta.nan-produced",
         "models.glm-family.noninteger-binomial-successes",
         "models.glm-family.noninteger-poisson-response",
         "models.glmer.separation-warning",
@@ -9216,6 +9228,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -9551,6 +9564,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -10123,6 +10137,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -10154,6 +10169,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -10171,7 +10187,8 @@
         "numerics.integrate.not-converged-one-iteration"
       ],
       "runtime": [
-        "models.coxph.infinite-coefficient-list"
+        "models.coxph.infinite-coefficient-list",
+        "models.coxph.tolerance-eps"
       ],
       "noWarnings": false
     },
@@ -10199,11 +10216,13 @@
         "models.survreg.exponential-fixed-scale",
         "models.survreg.invalid-interval-na",
         "models.survreg.invalid-status-na",
+        "models.survreg.rayleigh-fixed-scale",
         "models.warning.prefixed"
       ],
       "runtime": [
         "models.survival.iteration-nonconvergence",
-        "models.survreg.exponential-fixed-scale"
+        "models.survreg.exponential-fixed-scale",
+        "models.survreg.rayleigh-fixed-scale"
       ],
       "noWarnings": false
     },
@@ -10357,12 +10376,11 @@
         "optim.optim.lbfgsb-control-ignored",
         "optim.optim.nelder-mead-1d",
         "timeseries.ets.frequency-too-high",
-        "timeseries.ets.not-enough-data-for-damping"
+        "timeseries.ets.not-enough-data-for-damping",
+        "timeseries.thetaf.missing-values-deleted"
       ],
-      "runtime": [],
-      "uncatalogued": [
-        "# missing value deleted",
-        "# missing values deleted"
+      "runtime": [
+        "timeseries.thetaf.missing-values-deleted"
       ],
       "noWarnings": false
     },
@@ -10425,6 +10443,7 @@
         "models.coxph.cluster-ignored-robust-false",
         "models.coxph.infinite-coefficient-kind",
         "models.coxph.infinite-coefficients",
+        "models.coxph.tolerance-eps",
         "models.formula-expr.df-too-small",
         "models.formula.response-dropped",
         "models.formula.term-no-columns",
@@ -10488,6 +10507,7 @@
         "models.survreg.exponential-fixed-scale",
         "models.survreg.invalid-interval-na",
         "models.survreg.invalid-status-na",
+        "models.survreg.rayleigh-fixed-scale",
         "models.warning.prefixed"
       ],
       "runtime": [

@@ -1911,9 +1911,11 @@
       "test/formula122.test.ts",
       "test/formula122edge2.test.ts",
       "test/fuzz1351-regression-robust.test.ts",
+      "test/review147.test.ts",
       "test/rlm.test.ts",
       "test/sizeedge.test.ts",
-      "test/unknownOptions.test.ts"
+      "test/unknownOptions.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

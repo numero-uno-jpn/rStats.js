@@ -201,6 +201,7 @@
     "tests": [
       "test/formatWarnings.test.ts",
       "test/guide12.test.ts",
+      "test/review147.test.ts",
       "test/warningAudit.validate.test.ts",
       "test/warningInventory.test.ts"
     ],

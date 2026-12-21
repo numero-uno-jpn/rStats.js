@@ -402,4 +402,7 @@ export const deWarnings: Readonly<Record<string, string>> = {
   "htest.kendallw.coefficient-ties": "Der Koeffizient ist aufgrund von Bindungen möglicherweise falsch",
   "models.anova.perfect-fit-unreliable": "ANOVA-F-Tests sind bei einer nahezu perfekten Anpassung unzuverlässig",
   "smoothing.supsmu.nonfinite-observations-deleted": "{count} Beobachtungen mit NA, NaN oder Inf wurden entfernt",
+  "models.coxph.tolerance-eps": "Für die numerische Genauigkeit sollte tolerance < eps sein",
+  "models.survreg.rayleigh-fixed-scale": "Die Rayleigh-Verteilung hat eine feste Skala; der benutzerdefinierte Wert wird ignoriert",
+  "timeseries.thetaf.missing-values-deleted": "{count} fehlende Werte wurden entfernt",
 };

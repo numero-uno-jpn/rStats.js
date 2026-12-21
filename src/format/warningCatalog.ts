@@ -412,6 +412,9 @@ export const warningTemplates = {
   "htest.kendallw.coefficient-ties": "Coefficient may be incorrect due to ties",
   "models.anova.perfect-fit-unreliable": "ANOVA F-tests on an essentially perfect fit are unreliable",
   "smoothing.supsmu.nonfinite-observations-deleted": "{count} observations with NAs, NaNs and/or Infs deleted",
+  "models.coxph.tolerance-eps": "For numerical accuracy, tolerance should be < eps",
+  "models.survreg.rayleigh-fixed-scale": "Rayleigh has a fixed scale, user specified value ignored",
+  "timeseries.thetaf.missing-values-deleted": "{count} missing values deleted",
 } as const;
 
 export type WarningId = keyof typeof warningTemplates;
@@ -1060,6 +1063,8 @@ const warningPatterns: readonly WarningPattern[] = [
   { id: "smoothing.spline.endpoint-y-mismatch", expression: /^(spline|splinefun): first and last y values differ - using y\[(\d+L?)\] for both$/, placeholders: [{ name: "function", kind: "identifier" }, { name: "index", kind: "text" }] },
   { id: "meta.escalc.large-smd", expression: /^One or more SMD values are unusually large \(i\.e\., abs\(yi\) > (.+)\)\.\nMaybe SEs were used in place of SDs to compute them\?$/, placeholders: [{ name: "value", kind: "numeric-text" }] },
   { id: "smoothing.supsmu.nonfinite-observations-deleted", expression: /^(\d+) observations with NAs, NaNs and\/or Infs deleted$/, placeholders: [{ name: "count", kind: "integer" }] },
+  // (thetaf: "1 missing value deleted", "2 missing values deleted", R's words for the values its ets skips; 1.47.0)
+  { id: "timeseries.thetaf.missing-values-deleted", expression: /^(\d+) missing values? deleted$/, placeholders: [{ name: "count", kind: "integer" }] },
 ];
 
 export function warningPatternMatchCountForTest(message: string): number {
