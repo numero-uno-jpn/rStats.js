@@ -938,37 +938,73 @@
     "brunner_puri2001": {
       "note": {
         "ja": "要因計画におけるノンパラメトリック推測を整理した論文。正規性を仮定しない独立群・反復測定・不均衡デザインの解析を、相対効果や順位に基づく方法を含めて統一的に論じる。",
-        "en": "A review of nonparametric inference for factorial designs. It discusses analyses of independent groups, repeated measures, and unbalanced designs without normality assumptions, including relative effects and rank-based methods."
+        "en": "A review of nonparametric inference for factorial designs. It discusses analyses of independent groups, repeated measures, and unbalanced designs without normality assumptions, including relative effects and rank-based methods.",
+        "de": "Diese Übersichtsarbeit behandelt nichtparametrische Inferenz für faktorielle Versuchspläne. Sie erörtert Analysen unabhängiger Gruppen, Messwiederholungen und unausgewogener Designs ohne Normalitätsannahme, einschließlich relativer Effekte und rangbasierter Verfahren.",
+        "es": "Revisión de la inferencia no paramétrica en diseños factoriales. Analiza grupos independientes, medidas repetidas y diseños desequilibrados sin suponer normalidad, e incluye métodos basados en efectos relativos y rangos.",
+        "fr": "Revue de l'inférence non paramétrique dans les plans factoriels. Elle examine l'analyse de groupes indépendants, de mesures répétées et de plans déséquilibrés sans hypothèse de normalité, notamment au moyen d'effets relatifs et de méthodes fondées sur les rangs.",
+        "ko": "이 논문은 요인 설계에서의 비모수 추론을 정리한다. 정규성을 가정하지 않고 독립집단, 반복측정 및 불균형 설계를 분석하는 방법을 상대효과와 순위 기반 방법을 포함하여 통합적으로 논의한다.",
+        "pt": "Revisão da inferência não paramétrica em delineamentos fatoriais. Discute análises de grupos independentes, medidas repetidas e delineamentos desbalanceados sem pressupor normalidade, incluindo métodos baseados em efeitos relativos e postos.",
+        "zh": "本文综述了因子设计中的非参数推断，讨论了不要求正态性假设的独立组、重复测量和不平衡设计分析，包括相对效应和基于秩的方法。"
       }
     },
     "burnham_anderson2002_book": {
       "note": {
         "ja": "情報量規準に基づくモデル選択とマルチモデル推論を体系的に扱う第2版の教科書。AIC、候補モデル集合、モデル選択の不確実性、モデル平均化などを説明する。",
-        "en": "The second edition of a textbook on information-theoretic model selection and multimodel inference. It discusses AIC, candidate model sets, model-selection uncertainty, and model averaging."
+        "en": "The second edition of a textbook on information-theoretic model selection and multimodel inference. It discusses AIC, candidate model sets, model-selection uncertainty, and model averaging.",
+        "de": "Die zweite Auflage eines Lehrbuchs zur informations-theoretischen Modellselektion und multimodalen Inferenz. Behandelt werden AIC, Kandidatenmodelle, Unsicherheit der Modellauswahl und Modellmittelung.",
+        "es": "Segunda edición de un libro sobre selección de modelos basada en la teoría de la información e inferencia multimodelo. Trata el AIC, los conjuntos de modelos candidatos, la incertidumbre en la selección de modelos y el promediado de modelos.",
+        "fr": "Deuxième édition d'un ouvrage consacré à la sélection de modèles fondée sur la théorie de l'information et à l'inférence multimodèle. Il traite de l'AIC, des ensembles de modèles candidats, de l'incertitude liée à la sélection et de la moyenne de modèles.",
+        "ko": "정보이론에 기반한 모형 선택과 다중모형 추론을 체계적으로 다룬 교재의 제2판이다. AIC, 후보 모형 집합, 모형 선택의 불확실성 및 모형 평균화를 설명한다.",
+        "pt": "Segunda edição de um livro sobre seleção de modelos baseada na teoria da informação e inferência multimodelo. Aborda o AIC, conjuntos de modelos candidatos, incerteza na seleção de modelos e média de modelos.",
+        "zh": "这是一本系统介绍基于信息论的模型选择和多模型推断的教材的第二版，讨论 AIC、候选模型集合、模型选择的不确定性以及模型平均。"
       }
     },
     "butcher2008_book": {
       "note": {
         "ja": "常微分方程式の数値解法を扱う第2版の教科書。Euler法からRunge–Kutta法、線形多段法、一般線形法までを体系的に解説し、次数・安定性・誤差解析を扱う。",
-        "en": "The second edition of a textbook on numerical methods for ordinary differential equations. It systematically covers methods from Euler and Runge–Kutta schemes to linear multistep and general linear methods, including order, stability, and error analysis."
+        "en": "The second edition of a textbook on numerical methods for ordinary differential equations. It systematically covers methods from Euler and Runge–Kutta schemes to linear multistep and general linear methods, including order, stability, and error analysis.",
+        "de": "Die zweite Auflage eines Lehrbuchs über numerische Verfahren für gewöhnliche Differentialgleichungen. Systematisch behandelt werden Verfahren von Euler- und Runge-Kutta-Methoden bis zu linearen Mehrschritt- und allgemeinen linearen Verfahren, einschließlich Ordnung, Stabilität und Fehleranalyse.",
+        "es": "Segunda edición de un libro sobre métodos numéricos para ecuaciones diferenciales ordinarias. Presenta sistemáticamente métodos que van desde los esquemas de Euler y Runge–Kutta hasta los métodos lineales multipaso y los métodos lineales generales, incluidos el orden, la estabilidad y el análisis del error.",
+        "fr": "Deuxième édition d'un ouvrage sur les méthodes numériques pour les équations différentielles ordinaires. Il présente systématiquement les méthodes d'Euler et de Runge-Kutta, les méthodes linéaires multipas et les méthodes linéaires générales, ainsi que l'ordre, la stabilité et l'analyse de l'erreur.",
+        "ko": "상미분방정식의 수치해법을 다룬 교재의 제2판이다. Euler법과 Runge–Kutta법부터 선형 다단법과 일반 선형법까지 체계적으로 설명하며 차수, 안정성 및 오차 분석을 다룬다.",
+        "pt": "Segunda edição de um livro sobre métodos numéricos para equações diferenciais ordinárias. Apresenta sistematicamente métodos desde os esquemas de Euler e Runge–Kutta até métodos lineares multipasso e métodos lineares gerais, incluindo ordem, estabilidade e análise de erro.",
+        "zh": "这是一本关于常微分方程数值方法的教材的第二版，系统介绍从 Euler 法和 Runge–Kutta 法到线性多步法和一般线性法的各种方法，并讨论阶数、稳定性和误差分析。"
       }
     },
     "byrd_lu_nocedal_zhu1995": {
       "note": {
         "ja": "単純な上下限制約を持つ大規模非線形最適化のためのL-BFGS-B法を提示した原著論文。勾配射影とlimited-memory BFGS近似を組み合わせ、制約付き問題を効率的に解く方法を示す。",
-        "en": "The original paper presenting L-BFGS-B for large-scale nonlinear optimization with simple bound constraints. It combines gradient projection with a limited-memory BFGS approximation to solve constrained problems efficiently."
+        "en": "The original paper presenting L-BFGS-B for large-scale nonlinear optimization with simple bound constraints. It combines gradient projection with a limited-memory BFGS approximation to solve constrained problems efficiently.",
+        "de": "Der Originalartikel stellt L-BFGS-B für großskalige nichtlineare Optimierung mit einfachen Schrankenrestriktionen vor. Das Verfahren kombiniert Gradientenprojektion mit einer Limited-Memory-BFGS-Approximation, um beschränkte Probleme effizient zu lösen.",
+        "es": "Artículo original que presenta L-BFGS-B para optimización no lineal a gran escala con restricciones simples de cotas. Combina la proyección del gradiente con una aproximación BFGS de memoria limitada para resolver eficientemente problemas con restricciones.",
+        "fr": "Article original présentant L-BFGS-B pour l'optimisation non linéaire à grande échelle avec de simples contraintes de bornes. La méthode combine la projection du gradient et une approximation BFGS à mémoire limitée afin de résoudre efficacement des problèmes contraints.",
+        "ko": "이 논문은 단순한 상하한 제약이 있는 대규모 비선형 최적화를 위한 L-BFGS-B 방법을 처음 제시한다. 경사 투영과 제한 메모리 BFGS 근사를 결합하여 제약 최적화 문제를 효율적으로 푼다.",
+        "pt": "Artigo original que apresenta o L-BFGS-B para otimização não linear em grande escala com restrições simples de limites. Combina projeção do gradiente com uma aproximação BFGS de memória limitada para resolver problemas restritos de forma eficiente.",
+        "zh": "本文首次提出用于具有简单边界约束的大规模非线性优化的 L-BFGS-B 方法，将梯度投影与有限内存 BFGS 近似相结合，以高效求解约束优化问题。"
       }
     },
     "cailliez1983": {
       "note": {
         "ja": "非ユークリッド距離をユークリッド距離として表現するために加える最小定数の解析解を導いた論文。最小加法定数を、特定の2n×2n行列の最大固有値として表す。",
-        "en": "This paper derives an analytical solution for the smallest additive constant needed to represent a non-Euclidean dissimilarity matrix in Euclidean space. It expresses the minimum constant as the largest eigenvalue of a particular 2n×2n matrix."
+        "en": "This paper derives an analytical solution for the smallest additive constant needed to represent a non-Euclidean dissimilarity matrix in Euclidean space. It expresses the minimum constant as the largest eigenvalue of a particular 2n×2n matrix.",
+        "de": "Diese Arbeit leitet eine analytische Lösung für die kleinste additive Konstante her, die erforderlich ist, um eine nicht-euklidische Unähnlichkeitsmatrix im euklidischen Raum darzustellen. Die minimale Konstante wird als größter Eigenwert einer bestimmten 2n×2n-Matrix ausgedrückt.",
+        "es": "Este artículo deriva una solución analítica para la menor constante aditiva necesaria para representar una matriz de disimilitudes no euclidianas en un espacio euclidiano. Expresa la constante mínima como el mayor valor propio de una matriz específica de 2n×2n.",
+        "fr": "Cet article établit une solution analytique pour la plus petite constante additive nécessaire à la représentation d'une matrice de dissimilarités non euclidiennes dans un espace euclidien. La constante minimale est exprimée comme la plus grande valeur propre d'une matrice particulière de dimension 2n×2n.",
+        "ko": "이 논문은 비유클리드 비유사도 행렬을 유클리드 공간에서 표현하는 데 필요한 최소 가산 상수의 해석적 해를 도출한다. 최소 상수를 특정한 2n×2n 행렬의 최대 고유값으로 표현한다.",
+        "pt": "Este artigo deriva uma solução analítica para a menor constante aditiva necessária para representar uma matriz de dissimilaridades não euclidiana em um espaço euclidiano. Expressa a constante mínima como o maior autovalor de uma matriz específica de 2n×2n.",
+        "zh": "本文推导了将非欧氏差异矩阵表示为欧氏空间距离所需的最小加性常数的解析解，并将该最小常数表示为特定 2n×2n 矩阵的最大特征值。"
       }
     },
     "cain_lange1984": {
       "note": {
         "ja": "Cox比例ハザード回帰の係数推定に対する個々の観測値の影響を近似評価する方法を提示した論文。推定や推論に大きく影響する症例を特定するための影響診断の基礎資料である。",
-        "en": "This paper presents an approximate method for assessing the influence of individual observations on coefficient estimates in Cox proportional-hazards regression. It provides a basis for influence diagnostics that identify cases with potentially large effects on estimation and inference."
+        "en": "This paper presents an approximate method for assessing the influence of individual observations on coefficient estimates in Cox proportional-hazards regression. It provides a basis for influence diagnostics that identify cases with potentially large effects on estimation and inference.",
+        "de": "Diese Arbeit stellt ein approximatives Verfahren zur Beurteilung des Einflusses einzelner Beobachtungen auf die Koeffizientenschätzungen in der Cox-Proportional-Hazards-Regression vor. Sie bietet eine Grundlage für Einflussdiagnostik zur Identifizierung von Fällen, die Schätzung und Inferenz stark beeinflussen können.",
+        "es": "Este artículo presenta un método aproximado para evaluar la influencia de observaciones individuales en las estimaciones de coeficientes de la regresión de riesgos proporcionales de Cox. Proporciona fundamentos para diagnósticos de influencia que identifican casos con posibles efectos importantes sobre la estimación y la inferencia.",
+        "fr": "Cet article présente une méthode approchée pour évaluer l'influence d'observations individuelles sur les estimations des coefficients d'une régression de Cox à risques proportionnels. Il constitue une base pour les diagnostics d'influence visant à repérer les observations susceptibles d'affecter fortement l'estimation et l'inférence.",
+        "ko": "이 논문은 Cox 비례위험 회귀에서 개별 관측값이 회귀계수 추정치에 미치는 영향을 근사적으로 평가하는 방법을 제시한다. 추정과 추론에 큰 영향을 줄 수 있는 사례를 식별하는 영향 진단의 기초 자료이다.",
+        "pt": "Este artigo apresenta um método aproximado para avaliar a influência de observações individuais nas estimativas dos coeficientes da regressão de riscos proporcionais de Cox. Fornece fundamentos para diagnósticos de influência que identificam casos com possíveis efeitos importantes sobre a estimação e a inferência.",
+        "zh": "本文提出了一种近似方法，用于评估单个观测值对 Cox 比例风险回归系数估计的影响，为识别可能显著影响估计和推断的观测对象提供影响诊断的基础。"
       }
     },
     "cameron_miller2015": {
@@ -980,13 +1016,25 @@
     "cameron_trivedi1986": {
       "note": {
         "ja": "計数アウトカムに対するPoisson、複合Poissonなどの回帰モデルと推定量・検定を比較した論文。分布仮定の違いが推定と検定に与える影響を検討し、医師受診回数データへの適用例を示す。",
-        "en": "This paper compares regression models, estimators, and tests for count outcomes, including Poisson and compound Poisson models. It examines how distributional assumptions affect estimation and testing and illustrates the methods with data on physician consultation counts."
+        "en": "This paper compares regression models, estimators, and tests for count outcomes, including Poisson and compound Poisson models. It examines how distributional assumptions affect estimation and testing and illustrates the methods with data on physician consultation counts.",
+        "de": "Diese Arbeit vergleicht Regressionsmodelle, Schätzer und Tests für Zähldaten, darunter Poisson- und zusammengesetzte Poisson-Modelle. Sie untersucht, wie Verteilungsannahmen die Schätzung und das Testen beeinflussen, und veranschaulicht die Verfahren anhand von Daten zur Häufigkeit von Arztbesuchen.",
+        "es": "Este artículo compara modelos de regresión, estimadores y pruebas para datos de recuento, incluidos los modelos de Poisson y Poisson compuesto. Examina cómo los supuestos distributivos afectan a la estimación y a las pruebas, e ilustra los métodos con datos sobre el número de consultas médicas.",
+        "fr": "Cet article compare des modèles de régression, des estimateurs et des tests pour les données de comptage, notamment les modèles de Poisson et de Poisson composé. Il examine l'effet des hypothèses de distribution sur l'estimation et les tests, et illustre les méthodes à l'aide de données sur le nombre de consultations médicales.",
+        "ko": "이 논문은 포아송 및 복합 포아송 모형을 포함하여 계수형 결과에 대한 회귀모형, 추정량 및 검정을 비교한다. 분포 가정이 추정과 검정에 미치는 영향을 살펴보고 의사 진료 횟수 자료를 이용해 방법을 예시한다.",
+        "pt": "Este artigo compara modelos de regressão, estimadores e testes para dados de contagem, incluindo modelos de Poisson e Poisson composto. Examina como as hipóteses distributivas afetam a estimação e os testes e ilustra os métodos com dados sobre o número de consultas médicas.",
+        "zh": "本文比较了计数型结果的回归模型、估计量和检验方法，包括 Poisson 和复合 Poisson 模型，考察分布假设对估计与检验的影响，并以就诊次数数据为例说明这些方法。"
       }
     },
     "carkeet2015": {
       "note": {
         "ja": "Bland–Altman一致限界の信頼区間について、測定差が正規分布に従う仮定の下で厳密なパラメトリック区間を導いた論文。従来の近似区間と区別し、正規性仮定が適用条件となることを明示する。",
-        "en": "This paper derives exact parametric confidence intervals for Bland–Altman limits of agreement under the assumption that paired measurement differences are normally distributed. It distinguishes these exact intervals from earlier approximations and makes the normality assumption explicit."
+        "en": "This paper derives exact parametric confidence intervals for Bland–Altman limits of agreement under the assumption that paired measurement differences are normally distributed. It distinguishes these exact intervals from earlier approximations and makes the normality assumption explicit.",
+        "de": "Diese Arbeit leitet exakte parametrische Konfidenzintervalle für Bland-Altman-Übereinstimmungsgrenzen unter der Annahme her, dass die gepaarten Messdifferenzen normalverteilt sind. Sie unterscheidet diese exakten Intervalle von früheren Approximationen und benennt die Normalitätsannahme ausdrücklich.",
+        "es": "Este artículo deriva intervalos de confianza paramétricos exactos para los límites de concordancia de Bland–Altman bajo el supuesto de que las diferencias entre mediciones pareadas siguen una distribución normal. Distingue estos intervalos exactos de aproximaciones anteriores y explicita el supuesto de normalidad.",
+        "fr": "Cet article établit des intervalles de confiance paramétriques exacts pour les limites d'accord de Bland-Altman, en supposant que les différences entre mesures appariées suivent une loi normale. Il distingue ces intervalles exacts des approximations antérieures et explicite l'hypothèse de normalité.",
+        "ko": "이 논문은 짝지은 측정값의 차이가 정규분포를 따른다는 가정 아래 Bland–Altman 일치한계의 정확한 모수적 신뢰구간을 도출한다. 기존 근사 구간과 구분하여 정확 구간을 제시하고 정규성 가정을 명시한다.",
+        "pt": "Este artigo deriva intervalos de confiança paramétricos exatos para os limites de concordância de Bland–Altman sob a hipótese de que as diferenças entre medidas pareadas seguem distribuição normal. Distingue esses intervalos exatos das aproximações anteriores e explicita a hipótese de normalidade.",
+        "zh": "本文在配对测量差值服从正态分布的假设下，推导了 Bland–Altman 一致性界限的精确参数置信区间。文中将这些精确区间与早期近似区间区分开来，并明确说明了正态性假设。"
       }
     },
     "carpenter_bithell2000": {
