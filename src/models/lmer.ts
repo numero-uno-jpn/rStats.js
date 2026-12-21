@@ -690,6 +690,14 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   const singular = theta.some((v, j) => s.lower[j] === 0 && v < 1e-4);
   const messages = [...s.messages];
   if (singular) messages.push("boundary (singular) fit: see help('isSingular')");
+  // (with n − p = 1 the REML criterion profiled over σ is the same for every θ: one residual contrast has one
+  // variance, which σ and θ share, so θ stays at its start and σ and β follow from it. lme4 stops elsewhere on the
+  // same flat criterion with "Hessian is numerically singular"; rStats.js says why: D1551,
+  // experiments/w147/w3/40-lmer-269-ridge.R)
+  const warnings = [...s.warnings];
+  if (reml && n - p === 1 && theta.length > 0) {
+    warnings.push("REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, so they, sigma and the fixed effects are not uniquely determined");
+  }
 
   const result: LmerResult = {
     formula,
@@ -714,7 +722,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     REMLcrit,
     singular,
     messages,
-    warnings: [...s.warnings],
+    warnings,
   };
   const snapshot: DataFrame = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, v.slice()]));
   attachState<LmerInternals>(result, INTERNALS, {
