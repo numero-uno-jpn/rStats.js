@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (142)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
+- [R の誤り](#r-bug) (143)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (410)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (652)
+- [意図的な違い](#design-choice) (653)
 - [R に合わせた挙動](#matched) (64)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (37)
@@ -184,6 +184,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1569 | 1.47.0 | 重みつき lmer のプロファイル | (`confintLmer`、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA で、ほかは Wald 区間よりずっと狭くなります (x: Wald の [-0.836, 0.746] に対し [-0.056, 0.057])。分散パラメータの区間は rStats.js と一致します。rStats.js の限界は重みつきのモデルのものです: 各限界で係数をそこに固定した R 自身の当て直し (offset で、列を除く) の ML の逸脱度は、推定値での逸脱度 + qchisq(0.95, 1) に 1e-10 まで一致します (experiments/w148/b3/05-profile-weights-check.R)。 | R: lme4; R の誤り: 確定 |
 | D1570 | 1.47.0 | 重みつき lmer の Kenward-Roger | (`ddf: "Kenward-Roger"` の `lmerSummary`・`lmerAnova`・`lmerContest`、`kenwardRoger`、lmer の当てはめの emmeans の既定の df; 1.48.0): rStats.js は重みつきのモデル V = σ² W⁻¹ + Z G Z' の Kenward と Roger の量を計算します (白色化で変わらないので、白色化したデータを式で書いた重みなしの当てはめのものと一致します。test/lmerWeights148.test.ts)。重みつきの当てはめでの pbkrtest の値 (lmerTest と emmeans から) は、これとも、重みを除いた V のものとも、重みを分散とみなしたものとも違います (experiments/w148/b3/04-kr-weights-hypothesis.mts。たとえば切片の df は 10.73 に対し 17.04、Satterthwaite は 10.77)。仮説 2 つで未解明です。重みがない (offset だけの) ときは rStats.js の値は pbkrtest と一致します。 | 推定周辺平均; R: emmeans, lmerTest; R の誤り: 疑い |
 | D1573 | 1.47.0 | 重みつき lmer のセミパラメトリック・ブートストラップ | (`type: "semiparametric"` の `bootMerLmer`; 1.48.0): rStats.js は正の重みの行のピアソン残差 √w r を引き、行き先の行の √w で割ります。こうすると行 i の残差の分散はモデルのとおり σ² / w_i になります。重み 0 の行は NaN です (当て直しはその行を除きます)。lme4 2.0.6 は重みによらずすべての行で生の残差を引きます (experiments/w148/b3/15-bootmer-semiparametric.txt)。重みがなければ、同じ種で R と同じ複製になります。 | R: lme4; R の誤り: 確定 |
+| D1576 | 1.47.0 | 交互作用のある共変量の lmerTest の Type II 検定 | (y ~ x * A + (1 \| S) の `type: "II"` の `lmerAnova`; 1.48.0): lmerTest 3.2.1 の x の検定は x の尺度で変わります。x を 2^-20 倍 (約 5e-6) にすると Sum Sq は 14.34 になり、もとの尺度では 45.74 です (別のデータでは 0.0065 と 1601.26)。A と x:A の行はどちらの尺度でも同じで、当てはめも同じです (experiments/w148/b3b/03-nagq-weight0-typeII.txt)。係数についての仮説の F 検定は x の単位によらないはずです。rStats.js はどの尺度でも、もとの尺度の x の検定を返します。 | R: lmerTest; R の誤り: 疑い |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -692,6 +693,9 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1103 | 1.35.1 | 欠測行のある二項 cbind() の glmer の当てはめのブートストラップ | (`bootMerGlmer`、method が boot の `confintGlmer`; 1.35.1): lme4 の再当てはめはすべて停止し ("replacement has 32 rows, data has 33")、bootMer は NA を返し、confint は停止します ("*all* bootstrap runs failed!")。rStats.js は再当てはめします。 | R: lme4 |
 | D1104 | 1.35.1 | glmer の当てはめのプロファイル | (method が profile の `confintGlmer`; 1.35.1): lme4 は停止します (当てはめが途中で止まっていた場合 (D0542) は "profiling detected new, lower deviance"、"Profiling over both the residual variance and fixed effects is not numerically consistent with profiling over the fixed effects only")。rStats.js は限界を返します。 | R: lme4 |
 | D1478 | 1.45.0 | nAGQ が 99・100・−100 の clmm | (1.45.0 の点検): R は止まります ("NA/NaN/Inf in foreign function call (arg 13)")。±100 に丸める 100.4 と −100.6 も同じです。nAGQ 50 は動きます (experiments/cs145-lib/p1-crash-arraylen.R のデータで logLik −41.39748508)。rStats.js は当てはめます: 99・100・−100 で logLik −41.3974850785 (R の 50 の値)。1・3.5 (4)・−2.5 (−2) の当てはめは R と同じです (experiments/cs145-lib/p2-distributions.txt)。 | R: ordinal |
+| D1574 | 1.47.0 | nAGQ が 0 と 1 の間の glmer | (`glmer`; 1.48.0): lme4 2.0.6 は `nAGQ = 0.5` で "theta size mismatch" のエラーで止まります。一方 1.5 と 2.5 は 1 と 2 として扱います (推定値が同じ。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。rStats.js は整数部分をとるので、0.5 は 0 (`nAGQ = 0` の当てはめ) です。R が −0.5 を 0 とするのと同じです (D0559)。 | R: lme4 |
+| D1575 | 1.47.0 | 事前重み 0 の行がある gaussian の glmer | (`glmer`、恒等以外のリンクの gaussian 族; 1.48.0): lme4 2.0.6 の基準はどの θ でも Inf になる (重み 0 の行の対数密度) ので、最適化は出発点 (θ 1、または与えた start) をそのまま返し、警告もメッセージも出しません。固定効果はそこでの penalized IRLS のものです。rStats.js は glm と同じくその行を尤度から除くので、当てはめはその行のないデータの当てはめです (行を除いたデータの lme4: θ 0.33697、行があると 1.00000。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。 | R: lme4 |
+| D1578 | 1.47.0 | se.fit と式の re.form による lmer の予測 | (`seFit: true` と <code>reForm: "~(1 &#124; S)"</code> の `lmerPredict`; 1.48.0): lme4 2.0.6 は止まります ("number of rows of matrices must match"、fuzz1351-mixed-w148)。rStats.js は予測とその標準誤差を返します。 | R: lme4 |
 
 <a id="r-fails-survival-analysis"></a>
 
@@ -1742,7 +1746,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0672 |  | プロファイルの区間の端 | rStats.js は、プロファイル化した逸脱度の符号付き平方根の根として端を求めます。R はプロファイルの格子点をスプライン (警告の後は直線) で補間します。境界の近くや群が少ないときは 3〜4 桁目で違います(変量切片の分散が 0 のとき 2e-3、群が 2 つのとき 2e-4)。切れ目が逸脱度の分解能より小さいほど `level` が小さいときは、推定値の近くで符号付き平方根を直線で補間します。 |  |
 | D0674 |  | 分散パラメータのある family | R は Gamma・逆ガウス分布の `glmer` のプロファイルを断ります ("can't (yet) profile GLMMs with non-fixed scale parameters")。rStats.js は分散パラメータを局外パラメータとしてほかのパラメータをプロファイルします (R での offset による当て直しで確かめた)。`.sigma` の行は NaN で、警告を出します。 |  |
 | D0675 |  | 局所解のプロファイル | 計数がとても少ない Poisson では、Laplace 近似の当てはめが局所解になることがあります (点検で、切片を低く固定すると当てはめより小さい逸脱度になった)。R も rStats.js も警告を出さず、そこでの切片の下端には意味がありません。両者の値は違います (−4.16 と −3.88)。 |  |
-| D0988 | 1.34.0 | 固定効果と変量効果で厳密に当てはまる応答 | (各群の点が共通の傾きの直線上にある、または群内で定数) はエラーです。θ を大きくすると基準が限りなく下がり (残差分散が 0 に近づく)、推定値がありません (D0548 と同じ)。lme4 は場合によって違う収束の警告で止まります (nloptwrap の code −4 "NLOPT_ROUNDOFF_LIMITED"、"Model is nearly unidentifiable: very large eigenvalue"、"unable to evaluate scaled gradient" と退化した Hessian)。 1.48.0 からは、θ = ∞ に向かう途中で最小化が止まった場合もこのエラーです (以前は "the minimisation of the criterion over theta did not converge"。experiments/w148/b3/13-ml-four-rows.R)。 | R: lme4 |
+| D0988 | 1.34.0 | 固定効果と変量効果で厳密に当てはまる応答 | (各群の点が共通の傾きの直線上にある、または群内で定数) はエラーです。θ を大きくすると基準が限りなく下がり (残差分散が 0 に近づく)、推定値がありません (D0548 と同じ)。lme4 は場合によって違う収束の警告で止まります (nloptwrap の code −4 "NLOPT_ROUNDOFF_LIMITED"、"Model is nearly unidentifiable: very large eigenvalue"、"unable to evaluate scaled gradient" と退化した Hessian)。 基準が境界に局所最小をもつと、lme4 はそこで警告なしに止まることがあります (x が定数の y ~ x + A + (1 \| S) の 5 行の ML: θ 1.8e-8、逸脱度 15.77。θ 1e8 では −53 まで下がる。fuzz1351-mixed-w148)。 1.48.0 からは、θ = ∞ に向かう途中で最小化が止まった場合もこのエラーです (以前は "the minimisation of the criterion over theta did not converge"。experiments/w148/b3/13-ml-four-rows.R)。 このエラーは θ 1e4 と 1e8 (1e8 で評価できなければ 1e6) の基準が見つけた点より低いことを条件にします。θ によらない基準 (D1551) では、1.48.0 より前は 1e8 での丸めからこのエラーになりました。 | R: lme4 |
 | D1001 | 1.34.0 | 分離したデータの clmm | R の clmm は clm と同じ警告 (Hessian が数値的に特異、相対基準を満たさない) を出し vcov を返しません。rStats.js の clmm は反復の止まった所を警告なしで返します (どちらの推定値も任意の大きな値)。 | R: ordinal |
 | D1042 | 1.35.0 | 分離したデータ (ある因子の水準で応答がすべて 0) の glmer | **R:** 警告なし。有限の点で止まる (probit −6.3、標準誤差 836。logit −28.7、6.4e5)<br>**rStats.js:** 警告 "glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)"。固定効果は逸脱度が変わらなくなった所 (−8.6、−38.2)、他の係数とその標準誤差は lme4 と同じ (1.35.0。1.34.1 では probit の係数が −1e151 に達して標準誤差が NaN、logit と cloglog は失敗) | R: lme4 |
 | D1054 | 1.35.0 | simulateGlmer の逆ガウス分布の応答 | : lme4 は statmod の rinvgauss を使い、参照のイメージにはありません (R 本体に逆ガウスの生成法はない)。rStats.js は Michael, Schucany and Haas (1976) の生成法で、反復の n 個の標準正規乱数のあと n 個の一様乱数、分散パラメータ σ²/w です。応答の前の変量効果は R の乱数の流れどおりで、応答は R と照合していません。 | R: lme4 |
@@ -1752,6 +1756,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1108 | 1.35.1 | θ が大きくなるにつれ基準が際限なく減少する lmer の当てはめのブートストラップ | (method が boot の `confintLmer`; 1.35.1; D0988 と同じ): 再当てはめには推定値がなく、rStats.js では失敗しますが、lme4 の再当てはめは sd/sigma が 6500 付近で収束の警告つきで停止します。 | R: lme4 |
 | D1536 | 1.47.0 | lme4 の penalised IRLS が NaN で止まる `glmer` | (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと "PIRLS loop resulted in NaN value" (または "Downdated VtV is not positive definite") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。 | R: lme4 |
 | D1571 | 1.47.0 | 論理値の `subset` の欠測値 | (`lmer`、`glmer`; 1.48.0): rStats.js は R の `subset()` と同じくその行を除きます。lme4 のモデルフレームはそれを NA の行にし、`na.action` がそれを除きます (`na.exclude` では埋めるので、NA を 1 つ含む 14 行の subset で残差が 15 個になります。experiments/w148/b3/07-subset.txt)。当てはめは同じで、`naAction: "exclude"` の rStats.js の行ごとの出力は選んだ行ごとに 1 つです。`subset` のある当てはめの `rows` と `naAction` は絞ったデータに対するものです。 | データフレーム; R: lme4 |
+| D1577 | 1.47.0 | 0 から 1 の外の lmerStep の alpha | (0 未満か 1 を超える `alphaRandom` または `alphaFixed` の `lmerStep`; 1.48.0): RangeError ("alphaRandom must be a number from 0 to 1") です。これらの選択肢は有意水準だからです。lmerTest 3.2.1 の step はどんな数も受け、2 ならどの項も残し、−1 ならどの項も除きます (experiments/w148/b3b/01-probes.txt)。rStats.js では `reduceRandom: false` と `reduceFixed: false`、または水準 1 と 0 で同じ結果になります。 | R: lmerTest |
 
 <a id="design-choice-survival-analysis"></a>
 

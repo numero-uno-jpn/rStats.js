@@ -13833,8 +13833,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **A response fitted exactly by the fixed and the random effects** (each group's points on lines of a common slope, or a response constant within groups) is an error: the criterion decreases without bound as theta grows (the residual variance tends to 0) and there is no estimate, as in D0548. lme4 stops with a convergence warning that depends on the case (nloptwrap's code −4 \"NLOPT_ROUNDOFF_LIMITED\", \"Model is nearly unidentifiable: very large eigenvalue\", \"unable to evaluate scaled gradient\" with a degenerate Hessian). Since 1.48.0 this error also where the minimiser stopped on the way to theta = Infinity (before, \"the minimisation of the criterion over theta did not converge\"; experiments/w148/b3/13-ml-four-rows.R).",
-        "ja": "- **固定効果と変量効果で厳密に当てはまる応答** (各群の点が共通の傾きの直線上にある、または群内で定数) はエラーです。θ を大きくすると基準が限りなく下がり (残差分散が 0 に近づく)、推定値がありません (D0548 と同じ)。lme4 は場合によって違う収束の警告で止まります (nloptwrap の code −4 \"NLOPT_ROUNDOFF_LIMITED\"、\"Model is nearly unidentifiable: very large eigenvalue\"、\"unable to evaluate scaled gradient\" と退化した Hessian)。 1.48.0 からは、θ = ∞ に向かう途中で最小化が止まった場合もこのエラーです (以前は \"the minimisation of the criterion over theta did not converge\"。experiments/w148/b3/13-ml-four-rows.R)。"
+        "en": "- **A response fitted exactly by the fixed and the random effects** (each group's points on lines of a common slope, or a response constant within groups) is an error: the criterion decreases without bound as theta grows (the residual variance tends to 0) and there is no estimate, as in D0548. lme4 stops with a convergence warning that depends on the case (nloptwrap's code −4 \"NLOPT_ROUNDOFF_LIMITED\", \"Model is nearly unidentifiable: very large eigenvalue\", \"unable to evaluate scaled gradient\" with a degenerate Hessian). Where the criterion has a local minimum at the boundary, lme4 may stop there without a warning (ML on 5 rows of y ~ x + A + (1 | S) with x constant: theta 1.8e-8, the deviance 15.77, which falls to −53 at theta 1e8; fuzz1351-mixed-w148). Since 1.48.0 this error also where the minimiser stopped on the way to theta = Infinity (before, \"the minimisation of the criterion over theta did not converge\"; experiments/w148/b3/13-ml-four-rows.R). The error needs the criterion at theta 1e4 and 1e8 (1e6 where 1e8 cannot be evaluated) below the one found: a criterion that does not depend on theta (D1551) had given it from its rounding at 1e8 before 1.48.0.",
+        "ja": "- **固定効果と変量効果で厳密に当てはまる応答** (各群の点が共通の傾きの直線上にある、または群内で定数) はエラーです。θ を大きくすると基準が限りなく下がり (残差分散が 0 に近づく)、推定値がありません (D0548 と同じ)。lme4 は場合によって違う収束の警告で止まります (nloptwrap の code −4 \"NLOPT_ROUNDOFF_LIMITED\"、\"Model is nearly unidentifiable: very large eigenvalue\"、\"unable to evaluate scaled gradient\" と退化した Hessian)。 基準が境界に局所最小をもつと、lme4 はそこで警告なしに止まることがあります (x が定数の y ~ x + A + (1 | S) の 5 行の ML: θ 1.8e-8、逸脱度 15.77。θ 1e8 では −53 まで下がる。fuzz1351-mixed-w148)。 1.48.0 からは、θ = ∞ に向かう途中で最小化が止まった場合もこのエラーです (以前は \"the minimisation of the criterion over theta did not converge\"。experiments/w148/b3/13-ml-four-rows.R)。 このエラーは θ 1e4 と 1e8 (1e8 で評価できなければ 1e6) の基準が見つけた点より低いことを条件にします。θ によらない基準 (D1551) では、1.48.0 より前は 1e8 での丸めからこのエラーになりました。"
       },
       "functions": [
         "lmer"
@@ -14306,6 +14306,251 @@
         "pkg:lme4",
         "topic:random",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1574",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **glmer with nAGQ between 0 and 1** (`glmer`; 1.48.0): lme4 2.0.6 stops with \"theta size mismatch\" for `nAGQ = 0.5`, while it takes 1.5 and 2.5 as 1 and 2 (the same estimates; experiments/w148/b3b/03-nagq-weight0-typeII.txt). rStats.js takes the integer part, so 0.5 is 0 (the fit of `nAGQ = 0`), as R does for −0.5 (D0559).",
+        "ja": "- **nAGQ が 0 と 1 の間の glmer** (`glmer`; 1.48.0): lme4 2.0.6 は `nAGQ = 0.5` で \"theta size mismatch\" のエラーで止まります。一方 1.5 と 2.5 は 1 と 2 として扱います (推定値が同じ。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。rStats.js は整数部分をとるので、0.5 は 0 (`nAGQ = 0` の当てはめ) です。R が −0.5 を 0 とするのと同じです (D0559)。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3b/03-nagq-weight0-typeII.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4"
+      ]
+    },
+    {
+      "id": "D1575",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **A gaussian glmer with a prior weight of 0** (`glmer`, the gaussian family with a link other than the identity; 1.48.0): lme4 2.0.6's criterion is Inf at every θ (the log density of the row of weight 0), so its optimiser returns its start (θ 1, or the start given) with no warning or message; its fixed effects are those of the penalised IRLS there. rStats.js leaves the row out of the likelihood, as glm does: its fit is that of the data without the row (lme4 on the data without the row: θ 0.33697 for its 1.00000 with the row; experiments/w148/b3b/03-nagq-weight0-typeII.txt).",
+        "ja": "- **事前重み 0 の行がある gaussian の glmer** (`glmer`、恒等以外のリンクの gaussian 族; 1.48.0): lme4 2.0.6 の基準はどの θ でも Inf になる (重み 0 の行の対数密度) ので、最適化は出発点 (θ 1、または与えた start) をそのまま返し、警告もメッセージも出しません。固定効果はそこでの penalized IRLS のものです。rStats.js は glm と同じくその行を尤度から除くので、当てはめはその行のないデータの当てはめです (行を除いたデータの lme4: θ 0.33697、行があると 1.00000。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3b/03-nagq-weight0-typeII.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:output",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1576",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with `type: \"II\"` of y ~ x * A + (1 | S); 1.48.0): lmerTest 3.2.1's test of x is not invariant to the scale of x. With x at its values times 2^-20 (about 5e-6), its Sum Sq is 14.34 where x unscaled gives 45.74 (and 0.0065 for 1601.26 on other data), while the rows of A and x:A are the same at both scales and the fits are the same (experiments/w148/b3b/03-nagq-weight0-typeII.txt). An F-test of a hypothesis about the coefficients does not depend on the units of x; rStats.js gives the test of x unscaled at every scale.",
+        "ja": "- **交互作用のある共変量の lmerTest の Type II 検定** (y ~ x * A + (1 | S) の `type: \"II\"` の `lmerAnova`; 1.48.0): lmerTest 3.2.1 の x の検定は x の尺度で変わります。x を 2^-20 倍 (約 5e-6) にすると Sum Sq は 14.34 になり、もとの尺度では 45.74 です (別のデータでは 0.0065 と 1601.26)。A と x:A の行はどちらの尺度でも同じで、当てはめも同じです (experiments/w148/b3b/03-nagq-weight0-typeII.txt)。係数についての仮説の F 検定は x の単位によらないはずです。rStats.js はどの尺度でも、もとの尺度の x の検定を返します。"
+      },
+      "functions": [
+        "lmerAnova"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "From the outputs: the same fit at both scales, the rows of A and x:A the same, the row of x different (experiments/w148/b3b/03-nagq-weight0-typeII.txt)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3b/03-nagq-weight0-typeII.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1577",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **lmerStep's alpha outside 0 to 1** (`lmerStep` with `alphaRandom` or `alphaFixed` below 0 or above 1; 1.48.0): a RangeError (\"alphaRandom must be a number from 0 to 1\"): the options are levels of significance. lmerTest 3.2.1's step takes any number: 2 keeps every term and −1 eliminates every term (experiments/w148/b3b/01-probes.txt), which `reduceRandom: false` and `reduceFixed: false`, or a level of 1 and 0, give in rStats.js.",
+        "ja": "- **0 から 1 の外の lmerStep の alpha** (0 未満か 1 を超える `alphaRandom` または `alphaFixed` の `lmerStep`; 1.48.0): RangeError (\"alphaRandom must be a number from 0 to 1\") です。これらの選択肢は有意水準だからです。lmerTest 3.2.1 の step はどんな数も受け、2 ならどの項も残し、−1 ならどの項も除きます (experiments/w148/b3b/01-probes.txt)。rStats.js では `reduceRandom: false` と `reduceFixed: false`、または水準 1 と 0 で同じ結果になります。"
+      },
+      "functions": [
+        "lmerStep"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3b/01-probes.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lmerTest",
+        "topic:interface",
+        "topic:random",
+        "topic:validation"
+      ]
+    },
+    {
+      "id": "D1578",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **predict of an lmer fit with se.fit and re.form a formula** (`lmerPredict` with `seFit: true` and `reForm: \"~(1 | S)\"`; 1.48.0): lme4 2.0.6 stops (\"number of rows of matrices must match\", fuzz1351-mixed-w148); rStats.js gives the predictions and their standard errors.",
+        "ja": "- **se.fit と式の re.form による lmer の予測** (`seFit: true` と `reForm: \"~(1 | S)\"` の `lmerPredict`; 1.48.0): lme4 2.0.6 は止まります (\"number of rows of matrices must match\"、fuzz1351-mixed-w148)。rStats.js は予測とその標準誤差を返します。"
+      },
+      "functions": [
+        "lmerPredict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4"
       ]
     },
     {
