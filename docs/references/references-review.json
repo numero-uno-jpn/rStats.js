@@ -7975,14 +7975,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "fay2010": {
@@ -8139,14 +8139,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "fine_gray1999": {
@@ -8785,14 +8785,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "fleming1982": {
@@ -9335,14 +9335,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "friedrich_adhikari_beyene2008": {
@@ -9469,14 +9469,14 @@
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "gail_lubin_rubinstein1981": {
@@ -9874,12 +9874,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "golub_pereyra1973": {
@@ -10065,12 +10065,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "goodman1954": {
@@ -10166,12 +10166,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "gower_ross1969": {
@@ -10235,12 +10235,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "gower1966": {
@@ -10641,12 +10641,12 @@
       "translations": {
         "ja": "completed",
         "en": "completed",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "greenwood1926_report": {
