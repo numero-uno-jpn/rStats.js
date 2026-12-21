@@ -1388,25 +1388,49 @@
     "cook2005": {
       "note": {
         "ja": "行為者とパートナーの相互依存を考慮するActor–Partner Interdependence Model（APIM）を、縦断的な二者関係の一般モデルとして説明した論文。行為者効果とパートナー効果を同時に評価し、相互作用が双方向となる状況を扱う。",
-        "en": "This paper presents the Actor–Partner Interdependence Model (APIM) as a general longitudinal model for dyadic relationships with interdependence. It estimates actor and partner effects simultaneously and addresses settings in which interpersonal influence is bidirectional."
+        "en": "This paper presents the Actor–Partner Interdependence Model (APIM) as a general longitudinal model for dyadic relationships with interdependence. It estimates actor and partner effects simultaneously and addresses settings in which interpersonal influence is bidirectional.",
+        "de": "Diese Arbeit beschreibt das Actor-Partner Interdependence Model (APIM) als allgemeines Längsschnittmodell für interdependente dyadische Beziehungen. Es schätzt Akteurs- und Partnereffekte gleichzeitig und behandelt Situationen mit wechselseitigem zwischenmenschlichem Einfluss.",
+        "es": "Este artículo presenta el modelo de interdependencia actor–pareja (APIM) como un modelo longitudinal general para relaciones diádicas interdependientes. Estima simultáneamente los efectos del actor y de la pareja y aborda situaciones en las que la influencia interpersonal es bidireccional.",
+        "fr": "Cet article présente le modèle d'interdépendance acteur-partenaire (APIM) comme modèle longitudinal général pour les relations dyadiques interdépendantes. Il estime simultanément les effets acteur et partenaire et traite des situations où l'influence interpersonnelle est bidirectionnelle.",
+        "ko": "이 논문은 상호의존성을 갖는 이자 관계를 위한 일반적인 종단 모형으로 행위자-파트너 상호의존 모형(APIM)을 설명한다. 행위자 효과와 파트너 효과를 동시에 추정하며 대인 영향이 양방향으로 작용하는 상황을 다룬다.",
+        "pt": "Este artigo apresenta o Modelo de Interdependência Ator–Parceiro (APIM) como modelo longitudinal geral para relações diádicas interdependentes. Estima simultaneamente os efeitos do ator e do parceiro e aborda situações em que a influência interpessoal é bidirecional.",
+        "zh": "本文将行为者–伴侣相互依赖模型（APIM）作为具有相互依赖关系的二元组纵向通用模型加以介绍，同时估计行为者效应和伴侣效应，并讨论人际影响呈双向作用的情形。"
       }
     },
     "cooley_tukey1965": {
       "note": {
         "ja": "離散Fourier変換を高速に計算するCooley–Tukeyアルゴリズムを提示した原著論文。複素Fourier級数の計算を分割統治によって効率化し、FFTの普及につながった。",
-        "en": "The original paper presenting the Cooley–Tukey algorithm for efficient computation of the discrete Fourier transform. It accelerates complex Fourier-series calculations using a divide-and-conquer strategy and helped establish the FFT."
+        "en": "The original paper presenting the Cooley–Tukey algorithm for efficient computation of the discrete Fourier transform. It accelerates complex Fourier-series calculations using a divide-and-conquer strategy and helped establish the FFT.",
+        "de": "Der Originalartikel stellt den Cooley-Tukey-Algorithmus zur effizienten Berechnung der diskreten Fourier-Transformation vor. Er beschleunigt Berechnungen komplexer Fourier-Reihen durch ein Teile-und-herrsche-Verfahren und trug zur Verbreitung der schnellen Fourier-Transformation (FFT) bei.",
+        "es": "Artículo original que presenta el algoritmo de Cooley–Tukey para calcular eficientemente la transformada discreta de Fourier. Acelera los cálculos de series de Fourier complejas mediante una estrategia de divide y vencerás y contribuyó a la difusión de la transformada rápida de Fourier (FFT).",
+        "fr": "Article original présentant l'algorithme de Cooley-Tukey pour calculer efficacement la transformée de Fourier discrète. Il accélère le calcul des séries de Fourier complexes grâce à une stratégie de diviser pour régner et a contribué à la diffusion de la transformée de Fourier rapide (FFT).",
+        "ko": "이 논문은 이산 푸리에 변환을 효율적으로 계산하는 Cooley–Tukey 알고리즘의 원논문이다. 분할 정복 전략으로 복소 푸리에 급수 계산을 가속화했으며 고속 푸리에 변환(FFT)의 보급에 기여했다.",
+        "pt": "Artigo original que apresenta o algoritmo de Cooley–Tukey para calcular eficientemente a transformada discreta de Fourier. Acelera os cálculos de séries de Fourier complexas por meio de uma estratégia de divisão e conquista e contribuiu para a difusão da transformada rápida de Fourier (FFT).",
+        "zh": "本文首次提出了用于高效计算离散 Fourier 变换的 Cooley–Tukey 算法。该算法通过分治策略加速复 Fourier 级数的计算，并推动了快速 Fourier 变换（FFT）的普及。"
       }
     },
     "copenhaver_holland1988": {
       "note": {
         "ja": "多重比較に用いる最大studentized range統計量の分布を数値計算する方法を提示した論文。Gaussian quadratureとsecant法を組み合わせ、単純効果の多重検定や同時信頼限界に応用する。",
-        "en": "This paper presents a numerical method for computing the distribution of the maximum studentized-range statistic used in multiple comparisons. It combines Gaussian quadrature with the secant method and applies the distribution to multiple tests and simultaneous confidence limits for simple effects."
+        "en": "This paper presents a numerical method for computing the distribution of the maximum studentized-range statistic used in multiple comparisons. It combines Gaussian quadrature with the secant method and applies the distribution to multiple tests and simultaneous confidence limits for simple effects.",
+        "de": "Diese Arbeit stellt ein numerisches Verfahren zur Berechnung der Verteilung der maximalen studentisierten Spannweite vor, die bei Mehrfachvergleichen verwendet wird. Es kombiniert Gaußsche Quadratur mit dem Sekantenverfahren und wendet die Verteilung auf multiple Tests und simultane Konfidenzgrenzen für einfache Effekte an.",
+        "es": "Este artículo presenta un método numérico para calcular la distribución del rango studentizado máximo utilizado en comparaciones múltiples. Combina cuadratura de Gauss con el método de la secante y aplica la distribución a pruebas múltiples y límites de confianza simultáneos para efectos simples.",
+        "fr": "Cet article présente une méthode numérique de calcul de la distribution de l'étendue studentisée maximale utilisée dans les comparaisons multiples. Elle combine la quadrature de Gauss et la méthode de la sécante, et applique cette distribution aux tests multiples et aux limites de confiance simultanées pour les effets simples.",
+        "ko": "이 논문은 다중비교에 사용하는 최대 studentized range 통계량의 분포를 계산하는 수치 방법을 제시한다. Gaussian 구적법과 할선법을 결합하며 단순효과에 대한 다중 검정과 동시 신뢰한계에 이 분포를 적용한다.",
+        "pt": "Este artigo apresenta um método numérico para calcular a distribuição da amplitude studentizada máxima usada em comparações múltiplas. Combina quadratura de Gauss com o método da secante e aplica a distribuição a testes múltiplos e limites de confiança simultâneos para efeitos simples.",
+        "zh": "本文提出了一种数值方法，用于计算多重比较中最大 studentized range 统计量的分布。该方法结合 Gaussian 求积与割线法，并将所得分布用于简单效应的多重检验和同时置信限。"
       }
     },
     "cox_snell1989_book": {
       "note": {
         "ja": "二値データ解析の第2版の教科書。ロジスティック回帰、尤度に基づくモデル適合、モデル比較、適合度評価などを体系的に扱う。Cox–Snell型擬似決定係数は、尤度比に基づくモデル適合の尺度の一つとして位置づける。",
-        "en": "The second edition of a textbook on binary-data analysis. It systematically covers logistic regression, likelihood-based model fitting, model comparison, and goodness-of-fit assessment. The Cox–Snell pseudo-R² is one likelihood-based measure of model fit discussed in this methodological context."
+        "en": "The second edition of a textbook on binary-data analysis. It systematically covers logistic regression, likelihood-based model fitting, model comparison, and goodness-of-fit assessment. The Cox–Snell pseudo-R² is one likelihood-based measure of model fit discussed in this methodological context.",
+        "de": "Die zweite Auflage eines Lehrbuchs zur Analyse binärer Daten. Systematisch behandelt werden logistische Regression, likelihoodbasierte Modellanpassung, Modellvergleich und Anpassungsgüte. Das Cox-Snell-Pseudo-R² wird in diesem methodischen Zusammenhang als eines der auf der Likelihood beruhenden Anpassungsmaße eingeordnet.",
+        "es": "Segunda edición de un libro sobre análisis de datos binarios. Trata sistemáticamente la regresión logística, el ajuste de modelos basado en la verosimilitud, la comparación de modelos y la bondad de ajuste. El pseudo-R² de Cox–Snell se presenta en este contexto como una de las medidas de ajuste basadas en la verosimilitud.",
+        "fr": "Deuxième édition d'un ouvrage sur l'analyse des données binaires. Il traite systématiquement de la régression logistique, de l'ajustement des modèles fondé sur la vraisemblance, de la comparaison des modèles et de la qualité d'ajustement. Le pseudo-R² de Cox-Snell y est présenté comme l'une des mesures d'ajustement fondées sur la vraisemblance.",
+        "ko": "이진 자료 분석을 다룬 교재의 제2판이다. 로지스틱 회귀, 우도 기반 모형 적합, 모형 비교 및 적합도 평가를 체계적으로 다룬다. Cox–Snell 유사 R²는 우도에 기반한 모형 적합도 지표 중 하나로 설명된다.",
+        "pt": "Segunda edição de um livro sobre análise de dados binários. Trata sistematicamente da regressão logística, do ajuste de modelos baseado na verossimilhança, da comparação de modelos e da qualidade do ajuste. O pseudo-R² de Cox–Snell é apresentado nesse contexto como uma das medidas de ajuste baseadas na verossimilhança.",
+        "zh": "这是一本二元数据分析教材的第二版，系统介绍 logistic 回归、基于似然的模型拟合、模型比较和拟合优度评估。Cox–Snell 伪 R² 在此方法学背景下被视为一种基于似然的模型拟合度量。"
       }
     },
     "cox1974_polyserial": {
@@ -1418,25 +1442,49 @@
     "coxme_manual_2_2_22_2024": {
       "note": {
         "ja": "CRAN版coxme 2.2-22の公式マニュアル。混合効果Coxモデルの式、Gaussian random effects、初期値・固定分散・ties・controlなど、特定バージョンの関数引数と動作を確認するソフトウェア資料である。フレイルティモデルやpenalized partial likelihoodの理論的根拠とは区別する。",
-        "en": "The official manual for CRAN coxme 2.2-22. It documents version-specific arguments and behavior for mixed-effects Cox models, including formulas, Gaussian random effects, initial values, fixed variances, ties, and control settings. It should be distinguished from methodological sources on frailty models and penalized partial likelihood."
+        "en": "The official manual for CRAN coxme 2.2-22. It documents version-specific arguments and behavior for mixed-effects Cox models, including formulas, Gaussian random effects, initial values, fixed variances, ties, and control settings. It should be distinguished from methodological sources on frailty models and penalized partial likelihood.",
+        "de": "Das offizielle Handbuch für CRAN coxme 2.2-22. Es dokumentiert versionsspezifische Argumente und das Verhalten von Cox-Modellen mit gemischten Effekten, darunter Formeln, gaußsche Zufallseffekte, Startwerte, festgehaltene Varianzen, Bindungen und Steuerungsoptionen. Es ist von methodischen Quellen zu Frailty-Modellen und penalized partial likelihood zu unterscheiden.",
+        "es": "Manual oficial de CRAN coxme 2.2-22. Documenta los argumentos y el comportamiento específicos de esa versión para modelos de Cox con efectos mixtos, incluidas fórmulas, efectos aleatorios gaussianos, valores iniciales, varianzas fijas, empates y opciones de control. Debe distinguirse de las fuentes metodológicas sobre modelos de fragilidad y verosimilitud parcial penalizada.",
+        "fr": "Manuel officiel de CRAN pour coxme 2.2-22. Il documente les arguments et le comportement propres à cette version des modèles de Cox à effets mixtes, notamment les formules, les effets aléatoires gaussiens, les valeurs initiales, les variances fixées, les ex æquo et les options de contrôle. À distinguer des sources méthodologiques sur les modèles de fragilité et la vraisemblance partielle pénalisée.",
+        "ko": "CRAN coxme 2.2-22의 공식 매뉴얼이다. 혼합효과 Cox 모형의 수식, Gaussian 랜덤효과, 초기값, 고정 분산, 동률 처리 및 제어 설정 등 해당 버전의 인수와 동작을 설명한다. 프레일티 모형과 벌점 부분우도의 방법론적 근거 문헌과 구분해야 한다.",
+        "pt": "Manual oficial do CRAN para coxme 2.2-22. Documenta os argumentos e o comportamento específicos dessa versão dos modelos de Cox com efeitos mistos, incluindo fórmulas, efeitos aleatórios gaussianos, valores iniciais, variâncias fixas, empates e opções de controle. Deve ser distinguido das fontes metodológicas sobre modelos de fragilidade e verossimilhança parcial penalizada.",
+        "zh": "这是 CRAN coxme 2.2-22 的官方手册，记录该版本混合效应 Cox 模型的参数和行为，包括公式、Gaussian 随机效应、初始值、固定方差、并列值处理及控制选项。应与 frailty 模型和惩罚部分似然的方法学文献区分。"
       }
     },
     "cramer_von_mises1928": {
       "note": {
         "ja": "確率積分変換を頻度統計に利用する方法を論じたvon Misesの論文。経験分布関数と理論分布の差を二乗積分で評価するCramér–von Mises型適合度検定の初期の理論的出典である。",
-        "en": "A paper by von Mises on the use of the probability integral in frequency statistics. It is an early theoretical source for Cramér–von Mises-type goodness-of-fit tests based on the integrated squared difference between an empirical distribution function and a theoretical distribution."
+        "en": "A paper by von Mises on the use of the probability integral in frequency statistics. It is an early theoretical source for Cramér–von Mises-type goodness-of-fit tests based on the integrated squared difference between an empirical distribution function and a theoretical distribution.",
+        "de": "Eine Arbeit von von Mises über die Verwendung des Wahrscheinlichkeitsintegrals in der Frequenzstatistik. Sie ist eine frühe theoretische Quelle für Anpassungstests vom Cramér-von-Mises-Typ, die die integrierte quadrierte Differenz zwischen empirischer und theoretischer Verteilungsfunktion auswerten.",
+        "es": "Artículo de von Mises sobre el uso de la integral de probabilidad en estadística frecuencial. Es una fuente teórica temprana de las pruebas de bondad de ajuste del tipo Cramér–von Mises, basadas en la diferencia cuadrática integrada entre una función de distribución empírica y una teórica.",
+        "fr": "Article de von Mises consacré à l'utilisation de l'intégrale de probabilité en statistique fréquentiste. Il constitue une source théorique ancienne des tests d'adéquation de type Cramér-von Mises, fondés sur l'intégrale du carré de l'écart entre une fonction de répartition empirique et une fonction théorique.",
+        "ko": "이 논문은 빈도주의 통계에서 확률적분을 활용하는 방법을 다룬 von Mises의 연구이다. 경험적 분포함수와 이론적 분포함수 사이의 제곱 차이를 적분해 평가하는 Cramér–von Mises형 적합도 검정의 초기 이론적 출처이다.",
+        "pt": "Artigo de von Mises sobre o uso da integral de probabilidade na estatística frequentista. É uma fonte teórica inicial dos testes de aderência do tipo Cramér–von Mises, baseados na diferença quadrática integrada entre uma função de distribuição empírica e uma teórica.",
+        "zh": "这是 von Mises 关于在频率学派统计中使用概率积分的论文，是 Cramér–von Mises 类拟合优度检验的早期理论来源；这类检验依据经验分布函数与理论分布函数之差的平方积分进行评价。"
       }
     },
     "cribari_neto_zeileis2010": {
       "note": {
         "ja": "Rのbetaregパッケージによるベータ回帰の推定、診断、残差解析を解説した論文。0と1の間にある連続比率データの平均を、平均・精度パラメータに分けて回帰モデル化する。",
-        "en": "This paper describes estimation, diagnostics, and residual analysis for beta regression using the betareg package for R. It models the mean of continuous proportion data in (0,1), separating the mean and precision parameters."
+        "en": "This paper describes estimation, diagnostics, and residual analysis for beta regression using the betareg package for R. It models the mean of continuous proportion data in (0,1), separating the mean and precision parameters.",
+        "de": "Diese Arbeit beschreibt Schätzung, Diagnostik und Residuenanalyse der Betaregression mit dem R-Paket betareg. Modelliert wird der Mittelwert stetiger Anteilsdaten im Intervall (0,1), wobei Mittelwert- und Präzisionsparameter getrennt werden.",
+        "es": "Este artículo describe la estimación, el diagnóstico y el análisis de residuos de la regresión beta mediante el paquete betareg para R. Modela la media de datos de proporciones continuas en (0,1), separando los parámetros de media y precisión.",
+        "fr": "Cet article décrit l'estimation, le diagnostic et l'analyse des résidus de la régression bêta à l'aide du package R betareg. Il modélise la moyenne de données de proportions continues dans (0,1), en séparant les paramètres de moyenne et de précision.",
+        "ko": "이 논문은 R의 betareg 패키지를 이용한 베타 회귀의 추정, 진단 및 잔차 분석을 설명한다. (0,1) 범위의 연속 비율 자료의 평균을 모형화하며 평균 모수와 정밀도 모수를 분리한다.",
+        "pt": "Este artigo descreve a estimação, o diagnóstico e a análise de resíduos da regressão beta usando o pacote betareg para R. Modela a média de dados de proporções contínuas em (0,1), separando os parâmetros de média e precisão.",
+        "zh": "本文介绍了利用 R 的 betareg 包进行 beta 回归的估计、诊断和残差分析。该方法对取值位于 (0,1) 的连续比例数据的均值建模，并将均值参数与精度参数分开。"
       }
     },
     "critchlow_fligner1991": {
       "note": {
         "ja": "一元配置における分布自由な多重比較を扱う論文。Steel–Dwass法の性質を検討し、Dunn型Bonferroni近似より保守性の低い大標本近似と、位置差に対する同時信頼区間を提示する。",
-        "en": "This paper studies distribution-free multiple comparisons in one-way designs. It investigates properties of the Steel–Dwass method, provides large-sample approximations that are less conservative than Dunn-type Bonferroni procedures, and derives simultaneous confidence intervals for pairwise location differences."
+        "en": "This paper studies distribution-free multiple comparisons in one-way designs. It investigates properties of the Steel–Dwass method, provides large-sample approximations that are less conservative than Dunn-type Bonferroni procedures, and derives simultaneous confidence intervals for pairwise location differences.",
+        "de": "Diese Arbeit untersucht verteilungsfreie Mehrfachvergleiche in einfaktoriellen Designs. Sie analysiert Eigenschaften des Steel-Dwass-Verfahrens, stellt Großstichprobenapproximationen vor, die weniger konservativ als Dunn-artige Bonferroni-Verfahren sind, und leitet simultane Konfidenzintervalle für paarweise Lageunterschiede her.",
+        "es": "Este artículo estudia comparaciones múltiples no paramétricas en diseños de un factor. Analiza las propiedades del método de Steel–Dwass, presenta aproximaciones asintóticas menos conservadoras que los procedimientos de Bonferroni de tipo Dunn y deriva intervalos de confianza simultáneos para diferencias de localización por pares.",
+        "fr": "Cet article étudie les comparaisons multiples sans hypothèse de distribution dans les plans à un facteur. Il examine les propriétés de la méthode de Steel-Dwass, propose des approximations asymptotiques moins conservatrices que les procédures de Bonferroni de type Dunn et établit des intervalles de confiance simultanés pour les différences de localisation par paires.",
+        "ko": "이 논문은 일원 설계에서 분포 가정이 필요 없는 다중비교를 연구한다. Steel–Dwass 방법의 성질을 검토하고 Dunn형 Bonferroni 절차보다 덜 보수적인 대규모 표본 근사법과 쌍별 위치 차이에 대한 동시 신뢰구간을 제시한다.",
+        "pt": "Este artigo estuda comparações múltiplas livres de distribuição em delineamentos de um fator. Analisa as propriedades do método de Steel–Dwass, apresenta aproximações assintóticas menos conservadoras que os procedimentos de Bonferroni do tipo Dunn e deriva intervalos de confiança simultâneos para diferenças de localização entre pares.",
+        "zh": "本文研究了单因素设计中的分布无关多重比较，考察 Steel–Dwass 方法的性质，提出了比 Dunn 类 Bonferroni 程序更不保守的大样本近似，并推导了成对位置差异的同时置信区间。"
       }
     },
     "cronbach1951": {
