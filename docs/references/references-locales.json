@@ -1706,19 +1706,37 @@
     "dufey2020": {
       "note": {
         "ja": "Passing–Bablok回帰を、データのスケーリングと回転後にKendallのτが0となる条件から導出した論文。傾き・切片・臨床判断点でのバイアスの分散を解析的に推定する方法を示し、Kendallのτ計算を高速化するKnightアルゴリズムにも触れる。",
-        "en": "This paper derives Passing–Bablok regression from the condition that Kendall's tau is zero after scaling and rotating the data. It provides analytical variance estimates for the slope, intercept, and bias at a medical decision point, and discusses the Knight algorithm for faster computation of Kendall's tau."
+        "en": "This paper derives Passing–Bablok regression from the condition that Kendall's tau is zero after scaling and rotating the data. It provides analytical variance estimates for the slope, intercept, and bias at a medical decision point, and discusses the Knight algorithm for faster computation of Kendall's tau.",
+        "de": "Die Arbeit leitet die Passing-Bablok-Regression aus der Bedingung her, dass Kendalls Tau nach Skalierung und Rotation der Daten null ist. Sie liefert analytische Varianzschätzungen für Steigung, Achsenabschnitt und Bias an einem medizinischen Entscheidungspunkt und behandelt außerdem den Knight-Algorithmus zur schnelleren Berechnung von Kendalls Tau.",
+        "es": "El artículo deriva la regresión de Passing–Bablok a partir de la condición de que la tau de Kendall sea cero después de escalar y rotar los datos. Proporciona estimaciones analíticas de la varianza de la pendiente, la ordenada al origen y el sesgo en un punto de decisión médica, y comenta el algoritmo de Knight para calcular la tau de Kendall con mayor rapidez.",
+        "fr": "L’article déduit la régression de Passing–Bablok de la condition selon laquelle le tau de Kendall est nul après mise à l’échelle et rotation des données. Il fournit des estimations analytiques de la variance de la pente, de l’ordonnée à l’origine et du biais en un point de décision médicale, et évoque l’algorithme de Knight pour accélérer le calcul du tau de Kendall.",
+        "ko": "데이터를 스케일링하고 회전한 뒤 Kendall의 타우가 0이 되는 조건에서 Passing–Bablok 회귀를 유도한 논문이다. 기울기, 절편 및 임상적 판단점에서의 편향에 대한 분석적 분산 추정법을 제시하고 Kendall의 타우를 빠르게 계산하는 Knight 알고리즘도 다룬다.",
+        "pt": "O artigo deriva a regressão de Passing–Bablok da condição de que o tau de Kendall seja zero após o escalonamento e a rotação dos dados. Apresenta estimativas analíticas da variância da inclinação, do intercepto e do viés em um ponto de decisão médica, além de abordar o algoritmo de Knight para acelerar o cálculo do tau de Kendall.",
+        "zh": "本文从数据缩放和旋转后 Kendall τ 等于零这一条件出发，推导 Passing–Bablok 回归。文章给出斜率、截距以及医学决策点处偏倚的解析方差估计，并讨论用于加速 Kendall τ 计算的 Knight 算法。"
       }
     },
     "dunn_smyth1996": {
       "note": {
         "ja": "離散応答を含む独立応答モデルに対して、適合分布関数を反転して標準正規分位へ変換するrandomized quantile residualを提示した原著論文。離散応答では乱数化により連続な残差を構成し、正規性に基づく残差診断を可能にする。",
-        "en": "The original paper introducing randomized quantile residuals for models with independent responses, including discrete outcomes. It inverts the fitted distribution function and transforms it to standard-normal quantiles; randomization produces continuous residuals for discrete responses and enables normality-based diagnostics."
+        "en": "The original paper introducing randomized quantile residuals for models with independent responses, including discrete outcomes. It inverts the fitted distribution function and transforms it to standard-normal quantiles; randomization produces continuous residuals for discrete responses and enables normality-based diagnostics.",
+        "de": "Der Originalartikel führt randomisierte Quantilresiduen für Modelle mit unabhängigen Antworten einschließlich diskreter Zielgrößen ein. Die angepasste Verteilungsfunktion wird invertiert und in Standardnormalquantile transformiert; bei diskreten Antworten erzeugt die Randomisierung stetige Residuen und ermöglicht so normalitätsbasierte Diagnostik.",
+        "es": "Artículo original que introduce los residuos cuantílicos aleatorizados para modelos con respuestas independientes, incluidas las discretas. Invierte la función de distribución ajustada y la transforma en cuantiles normales estándar; en respuestas discretas, la aleatorización genera residuos continuos y permite diagnósticos basados en la normalidad.",
+        "fr": "Article original introduisant les résidus quantiles randomisés pour les modèles à réponses indépendantes, y compris discrètes. Il inverse la fonction de répartition ajustée et la transforme en quantiles normaux standard ; pour les réponses discrètes, la randomisation produit des résidus continus et permet des diagnostics fondés sur la normalité.",
+        "ko": "이 논문은 이산형 반응을 포함한 독립 반응 모형에 대해 무작위화 분위수 잔차를 도입한 원저 논문이다. 적합된 분포함수를 역변환해 표준정규 분위수로 변환하며, 이산형 반응에서는 무작위화를 통해 연속 잔차를 구성하여 정규성 기반 진단을 가능하게 한다.",
+        "pt": "Artigo original que introduz resíduos quantílicos aleatorizados para modelos com respostas independentes, inclusive discretas. Inverte a função de distribuição ajustada e a transforma em quantis normais padrão; para respostas discretas, a aleatorização produz resíduos contínuos e permite diagnósticos baseados na normalidade.",
+        "zh": "本文首次提出适用于独立响应模型（包括离散响应）的随机化分位数残差。该方法对拟合分布函数进行反演，并转换为标准正态分位数；对于离散响应，通过随机化构造连续残差，从而支持基于正态性的诊断。"
       }
     },
     "dunn1964": {
       "note": {
         "ja": "複数の独立標本をまとめて順位付けし、その順位和からどの母集団間に差があるかを評価するDunnの多重比較法を提示した論文。順位の同順位処理と大標本正規近似を扱う。",
-        "en": "This paper introduces Dunn's multiple-comparison procedure, which ranks observations jointly across independent samples and uses rank sums to assess which populations differ. It discusses ties and large-sample normal approximations."
+        "en": "This paper introduces Dunn's multiple-comparison procedure, which ranks observations jointly across independent samples and uses rank sums to assess which populations differ. It discusses ties and large-sample normal approximations.",
+        "de": "Die Arbeit führt Dunns Mehrfachvergleichsverfahren ein: Beobachtungen aus mehreren unabhängigen Stichproben werden gemeinsam gerangordnet, und anhand der Rangsumme wird beurteilt, welche Populationen sich unterscheiden. Behandelt werden Bindungen und Normalapproximationen für große Stichproben.",
+        "es": "El artículo presenta el procedimiento de comparaciones múltiples de Dunn: se ordenan conjuntamente las observaciones de varias muestras independientes y se utilizan las sumas de rangos para evaluar qué poblaciones difieren. Trata el manejo de empates y las aproximaciones normales para muestras grandes.",
+        "fr": "L’article présente la procédure de comparaisons multiples de Dunn : les observations de plusieurs échantillons indépendants sont classées conjointement, puis les sommes des rangs servent à déterminer quelles populations diffèrent. Il traite des ex æquo et des approximations normales pour les grands échantillons.",
+        "ko": "여러 독립 표본의 관측값을 함께 순위화하고 순위합을 이용해 어느 모집단 간에 차이가 있는지 평가하는 Dunn 다중비교법을 소개한 논문이다. 동순위 처리와 대규모 표본에서의 정규근사를 다룬다.",
+        "pt": "O artigo apresenta o procedimento de comparações múltiplas de Dunn: as observações de várias amostras independentes são classificadas em conjunto, e as somas dos postos são usadas para avaliar quais populações diferem. Aborda empates e aproximações normais para grandes amostras.",
+        "zh": "本文提出 Dunn 多重比较方法：将多个独立样本的观测值合并排序，并利用秩和判断哪些总体之间存在差异。文章还讨论并列秩的处理和大样本正态近似。"
       }
     },
     "dunnett_gent1977": {
@@ -1730,31 +1748,61 @@
     "dunnett1955": {
       "note": {
         "ja": "複数の処理群を一つの対照群と比較するDunnett検定の原著論文。全ペア比較ではなく各処理群対対照群の比較に対して家族内第一種過誤率を制御し、対照群との比較に適した多重比較法を提示する。",
-        "en": "The original paper on Dunnett's test for comparing several treatment groups with a single control. Rather than comparing all pairs, it controls the familywise type-I error rate for treatment-versus-control comparisons and provides a multiple-comparison procedure tailored to that setting."
+        "en": "The original paper on Dunnett's test for comparing several treatment groups with a single control. Rather than comparing all pairs, it controls the familywise type-I error rate for treatment-versus-control comparisons and provides a multiple-comparison procedure tailored to that setting.",
+        "de": "Der Originalartikel zu Dunnetts Test für den Vergleich mehrerer Behandlungsgruppen mit einer gemeinsamen Kontrollgruppe. Statt alle Paare zu vergleichen, kontrolliert das Verfahren die familienweise Fehlerwahrscheinlichkeit erster Art für die Vergleiche jeder Behandlungsgruppe mit der Kontrolle.",
+        "es": "Artículo original sobre la prueba de Dunnett para comparar varios grupos de tratamiento con un único grupo de control. En lugar de comparar todos los pares, el procedimiento controla la tasa de error de tipo I familiar en las comparaciones de cada tratamiento con el control.",
+        "fr": "Article original sur le test de Dunnett, destiné à comparer plusieurs groupes de traitement à un groupe témoin commun. Plutôt que de comparer toutes les paires, la procédure contrôle le risque d’erreur de type I par famille pour les comparaisons de chaque traitement avec le témoin.",
+        "ko": "여러 처치군을 하나의 공통 대조군과 비교하는 Dunnett 검정의 원저 논문이다. 모든 쌍을 비교하는 대신 각 처치군과 대조군의 비교에서 가족단위 제1종 오류율을 제어한다.",
+        "pt": "Artigo original sobre o teste de Dunnett para comparar vários grupos de tratamento com um único grupo de controle. Em vez de comparar todos os pares, o procedimento controla a taxa de erro do tipo I por família nas comparações de cada tratamento com o controle.",
+        "zh": "Dunnett 检验的原始论文，用于将多个处理组与一个共同对照组进行比较。该方法不进行所有组间的两两比较，而是控制各处理组与对照组比较时的族错误率（第一类错误）。"
       }
     },
     "durbin_koopman2001_book": {
       "note": {
         "ja": "状態空間時系列モデルを体系的に扱う初版の教科書。カルマンフィルタ、平滑化、尤度計算、欠測観測、非ガウス状態空間モデルなどを説明する。2001年初版と2012年の第2版を区別して引用する。",
-        "en": "The first edition of a comprehensive textbook on state-space time-series models. It covers the Kalman filter, smoothing, likelihood evaluation, missing observations, and non-Gaussian state-space models. Cite the 2001 first edition distinctly from the second edition published in 2012."
+        "en": "The first edition of a comprehensive textbook on state-space time-series models. It covers the Kalman filter, smoothing, likelihood evaluation, missing observations, and non-Gaussian state-space models. Cite the 2001 first edition distinctly from the second edition published in 2012.",
+        "de": "Umfassendes Lehrbuch der Zustandsraummodelle für Zeitreihen in der ersten Auflage. Es behandelt den Kalman-Filter, Glättung, Likelihood-Berechnung, fehlende Beobachtungen und nichtgaußsche Zustandsraummodelle. Die Erstausgabe von 2001 ist von der 2012 erschienenen zweiten Auflage zu unterscheiden.",
+        "es": "Manual exhaustivo sobre modelos de series temporales en espacio de estados, correspondiente a la primera edición. Abarca el filtro de Kalman, el suavizado, el cálculo de la verosimilitud, las observaciones faltantes y los modelos de espacio de estados no gaussianos. Debe distinguirse la primera edición de 2001 de la segunda, publicada en 2012.",
+        "fr": "Ouvrage de référence sur les modèles de séries temporelles en espace d’état, dans sa première édition. Il traite du filtre de Kalman, du lissage, du calcul de la vraisemblance, des observations manquantes et des modèles d’espace d’état non gaussiens. Il convient de distinguer l’édition originale de 2001 de la deuxième édition publiée en 2012.",
+        "ko": "상태공간 시계열 모형을 체계적으로 다루는 교과서의 초판이다. 칼만 필터, 평활화, 우도 계산, 결측 관측값 및 비가우스 상태공간 모형을 설명한다. 2001년 초판과 2012년에 출판된 제2판을 구분해 인용해야 한다.",
+        "pt": "Livro abrangente sobre modelos de séries temporais em espaço de estados, correspondente à primeira edição. Aborda o filtro de Kalman, a suavização, o cálculo da verossimilhança, observações ausentes e modelos de espaço de estados não gaussianos. A primeira edição de 2001 deve ser distinguida da segunda, publicada em 2012.",
+        "zh": "系统介绍状态空间时间序列模型的综合性教材，内容对应第一版。涵盖卡尔曼滤波、平滑、似然计算、缺失观测以及非高斯状态空间模型。引用时应将 2001 年第一版与 2012 年出版的第二版区分开来。"
       }
     },
     "duval_tweedie2000": {
       "note": {
         "ja": "メタ解析のファンネルプロット非対称性に基づき、欠落した可能性のある研究数を推定し、統合効果を補正するtrim-and-fill法を提示した論文。出版バイアスの存在を証明する検定ではなく、非対称性の原因と仮定を踏まえて解釈する。",
-        "en": "This paper introduces trim-and-fill, which estimates potentially missing studies from funnel-plot asymmetry and adjusts the pooled effect. It is not a definitive test proving publication bias; results should be interpreted in light of alternative causes of asymmetry and the method's assumptions."
+        "en": "This paper introduces trim-and-fill, which estimates potentially missing studies from funnel-plot asymmetry and adjusts the pooled effect. It is not a definitive test proving publication bias; results should be interpreted in light of alternative causes of asymmetry and the method's assumptions.",
+        "de": "Die Arbeit führt Trim-and-Fill ein, ein Verfahren, das anhand der Trichterplot-Asymmetrie potenziell fehlende Studien schätzt und den gepoolten Effekt anpasst. Es ist kein definitiver Test, der Publikationsbias nachweist; die Ergebnisse sind unter Berücksichtigung anderer Asymmetrieursachen und der Modellannahmen zu interpretieren.",
+        "es": "El artículo introduce el método trim-and-fill, que estima los estudios potencialmente ausentes a partir de la asimetría del gráfico de embudo y ajusta el efecto combinado. No es una prueba definitiva que demuestre la existencia de sesgo de publicación; los resultados deben interpretarse considerando otras causas de asimetría y los supuestos del método.",
+        "fr": "L’article introduit la méthode trim-and-fill, qui estime le nombre d’études potentiellement manquantes à partir de l’asymétrie du graphique en entonnoir et ajuste l’effet combiné. Il ne s’agit pas d’un test définitif prouvant l’existence d’un biais de publication ; les résultats doivent être interprétés en tenant compte des autres causes possibles d’asymétrie et des hypothèses de la méthode.",
+        "ko": "메타분석의 깔때기 그림 비대칭성을 바탕으로 누락되었을 가능성이 있는 연구 수를 추정하고 통합 효과를 보정하는 trim-and-fill 방법을 제시한 논문이다. 출판 편향의 존재를 확증하는 검정은 아니므로, 비대칭성의 다른 원인과 방법의 가정을 고려해 결과를 해석해야 한다.",
+        "pt": "O artigo introduz o método trim-and-fill, que estima estudos potencialmente ausentes com base na assimetria do gráfico de funil e ajusta o efeito combinado. Não é um teste definitivo que comprove a existência de viés de publicação; os resultados devem ser interpretados considerando outras causas de assimetria e os pressupostos do método.",
+        "zh": "本文提出 trim-and-fill 方法：根据漏斗图的不对称性估计可能缺失的研究数量，并对合并效应进行调整。该方法并非能够确证发表偏倚存在的检验；解释结果时应考虑不对称性的其他原因及方法本身的假设。"
       }
     },
     "dwass1960": {
       "note": {
         "ja": "k標本の順位に基づく多重比較法を扱う論文集所収章。順位統計量を用いて複数群間の差を評価する方法の初期の出典であり、後のSteel–Dwass型手法の歴史的背景となる。",
-        "en": "A collected-volume chapter on rank-order multiple-comparison procedures for k samples. It is an early source for using rank statistics to assess differences among multiple groups and provides historical background for later Steel–Dwass-type methods."
+        "en": "A collected-volume chapter on rank-order multiple-comparison procedures for k samples. It is an early source for using rank statistics to assess differences among multiple groups and provides historical background for later Steel–Dwass-type methods.",
+        "de": "Kapitel in einem Sammelband über rangbasierte Mehrfachvergleichsverfahren für k Stichproben. Es ist eine frühe Quelle für die Verwendung von Rangstatistiken zur Beurteilung von Unterschieden zwischen mehreren Gruppen und bietet historischen Hintergrund für spätere Steel-Dwass-Verfahren.",
+        "es": "Capítulo de una obra colectiva sobre procedimientos de comparaciones múltiples basados en rangos para k muestras. Es una fuente temprana del uso de estadísticos de rangos para evaluar diferencias entre varios grupos y aporta contexto histórico para los métodos posteriores de tipo Steel–Dwass.",
+        "fr": "Chapitre d’un ouvrage collectif consacré aux procédures de comparaisons multiples fondées sur les rangs pour k échantillons. Il constitue une source ancienne sur l’utilisation de statistiques de rang pour évaluer les différences entre plusieurs groupes et apporte un éclairage historique sur les méthodes ultérieures de type Steel–Dwass.",
+        "ko": "k개 표본의 순위 기반 다중비교 절차를 다룬 편저 수록 장이다. 여러 집단 간 차이를 평가하는 데 순위 통계량을 사용하는 초기 문헌이며, 후대 Steel–Dwass형 방법의 역사적 배경을 제공한다.",
+        "pt": "Capítulo de uma coletânea sobre procedimentos de comparações múltiplas baseados em postos para k amostras. É uma fonte inicial para o uso de estatísticas de postos na avaliação de diferenças entre vários grupos e oferece contexto histórico para métodos posteriores do tipo Steel–Dwass.",
+        "zh": "收录于论文集的章节，讨论适用于 k 个样本的基于秩次的多重比较检验。该文是利用秩统计量评估多个组间差异的早期文献，也为后来的 Steel–Dwass 类方法提供历史背景。"
       }
     },
     "efron_tibshirani1993_book": {
       "note": {
         "ja": "ブートストラップ法の理論と応用を体系的に扱う教科書。再標本化、標準誤差、バイアス補正、信頼区間、BCa法、仮説検定などを説明し、実データ解析での利用例を示す。",
-        "en": "A comprehensive textbook on the theory and practice of bootstrap methods. It covers resampling, standard errors, bias correction, confidence intervals, the BCa method, and hypothesis testing, with examples of practical data analysis."
+        "en": "A comprehensive textbook on the theory and practice of bootstrap methods. It covers resampling, standard errors, bias correction, confidence intervals, the BCa method, and hypothesis testing, with examples of practical data analysis.",
+        "de": "Umfassendes Lehrbuch zur Theorie und Anwendung des Bootstrap-Verfahrens. Es behandelt Resampling, Standardfehler, Bias-Korrektur, Konfidenzintervalle, das BCa-Verfahren und Hypothesentests und veranschaulicht die praktische Datenanalyse.",
+        "es": "Manual exhaustivo sobre la teoría y la práctica del bootstrap. Abarca el remuestreo, los errores estándar, la corrección del sesgo, los intervalos de confianza, el método BCa y las pruebas de hipótesis, con ejemplos de análisis de datos aplicado.",
+        "fr": "Ouvrage de référence sur la théorie et la pratique du bootstrap. Il traite du rééchantillonnage, des erreurs-types, de la correction du biais, des intervalles de confiance, de la méthode BCa et des tests d’hypothèse, avec des exemples d’analyse de données appliquée.",
+        "ko": "부트스트랩의 이론과 응용을 체계적으로 다루는 교과서이다. 재표집, 표준오차, 편향 보정, 신뢰구간, BCa 방법 및 가설검정을 설명하고 실제 자료 분석 사례를 제시한다.",
+        "pt": "Livro abrangente sobre a teoria e a prática do bootstrap. Aborda reamostragem, erros-padrão, correção de viés, intervalos de confiança, o método BCa e testes de hipóteses, com exemplos de análise de dados aplicada.",
+        "zh": "系统介绍 Bootstrap 理论与应用的教材。内容包括重抽样、标准误、偏倚校正、置信区间、BCa 方法和假设检验，并提供实际数据分析示例。"
       }
     },
     "efron1977": {
@@ -1778,13 +1826,25 @@
     "eilers_marx1996": {
       "note": {
         "ja": "B-spline基底に差分ペナルティを課すP-spline平滑化を提案した論文。基底関数の数を多く取り、係数の隣接差分に罰則を加えることで、柔軟性と平滑性を両立させる。",
-        "en": "This paper introduces P-spline smoothing by applying difference penalties to B-spline bases. It uses a relatively large number of basis functions and penalizes differences between adjacent coefficients to balance flexibility and smoothness."
+        "en": "This paper introduces P-spline smoothing by applying difference penalties to B-spline bases. It uses a relatively large number of basis functions and penalizes differences between adjacent coefficients to balance flexibility and smoothness.",
+        "de": "Die Arbeit führt die P-Spline-Glättung ein, bei der Differenzstrafen auf B-Spline-Basen angewendet werden. Eine relativ große Zahl von Basisfunktionen wird verwendet; Differenzen benachbarter Koeffizienten werden bestraft, um Flexibilität und Glätte auszubalancieren.",
+        "es": "El artículo introduce el suavizado mediante P-splines, que aplica penalizaciones de diferencias a bases B-spline. Utiliza un número relativamente elevado de funciones de base y penaliza las diferencias entre coeficientes adyacentes para equilibrar flexibilidad y suavidad.",
+        "fr": "L’article introduit le lissage par P-splines, qui applique des pénalités de différences aux bases B-splines. Il utilise un nombre relativement élevé de fonctions de base et pénalise les différences entre coefficients adjacents afin de concilier flexibilité et régularité.",
+        "ko": "B-스플라인 기저에 차분 페널티를 적용하는 P-스플라인 평활화를 제안한 논문이다. 비교적 많은 기저함수를 사용하고 인접 계수 간 차이에 벌점을 부여해 유연성과 평활성의 균형을 맞춘다.",
+        "pt": "O artigo introduz a suavização por P-splines, que aplica penalizações de diferenças às bases B-spline. Utiliza um número relativamente grande de funções de base e penaliza diferenças entre coeficientes adjacentes para equilibrar flexibilidade e suavidade.",
+        "zh": "本文提出 P-spline 平滑方法，即对 B 样条基函数施加差分惩罚。该方法使用较多的基函数，并对相邻系数之间的差分进行惩罚，以平衡灵活性与平滑性。"
       }
     },
     "eispack1976_book": {
       "note": {
         "ja": "実対称・非対称行列の固有値と固有ベクトルを計算するEISPACKルーチン群の公式ガイド。三重対角化、QL法、Hessenberg化、QR法、特異値分解などの数値アルゴリズムとソフトウェア構成を説明する。",
-        "en": "The official guide to EISPACK routines for computing eigenvalues and eigenvectors of real symmetric and nonsymmetric matrices. It documents numerical algorithms and software organization for tridiagonalization, QL, Hessenberg reduction, QR, and singular-value decomposition."
+        "en": "The official guide to EISPACK routines for computing eigenvalues and eigenvectors of real symmetric and nonsymmetric matrices. It documents numerical algorithms and software organization for tridiagonalization, QL, Hessenberg reduction, QR, and singular-value decomposition.",
+        "de": "Offizieller Leitfaden zu den EISPACK-Routinen zur Berechnung von Eigenwerten und Eigenvektoren reeller symmetrischer und nichtsymmetrischer Matrizen. Er dokumentiert numerische Algorithmen und die Softwarestruktur für Tridiagonalisierung, QL-Verfahren, Hessenberg-Reduktion, QR-Verfahren und Singulärwertzerlegung.",
+        "es": "Guía oficial de las rutinas EISPACK para calcular valores y vectores propios de matrices reales simétricas y no simétricas. Documenta algoritmos numéricos y la organización del software para la reducción tridiagonal, el método QL, la reducción de Hessenberg, el método QR y la descomposición en valores singulares.",
+        "fr": "Guide officiel des routines EISPACK destinées au calcul des valeurs propres et des vecteurs propres de matrices réelles symétriques et non symétriques. Il documente les algorithmes numériques et l’organisation logicielle pour la tridiagonalisation, la méthode QL, la réduction de Hessenberg, la méthode QR et la décomposition en valeurs singulières.",
+        "ko": "실수 대칭 및 비대칭 행렬의 고유값과 고유벡터를 계산하는 EISPACK 루틴의 공식 안내서이다. 삼중대각화, QL법, Hessenberg 축약, QR법 및 특이값 분해를 위한 수치 알고리즘과 소프트웨어 구성을 설명한다.",
+        "pt": "Guia oficial das rotinas EISPACK para calcular autovalores e autovetores de matrizes reais simétricas e não simétricas. Documenta algoritmos numéricos e a organização do software para tridiagonalização, método QL, redução de Hessenberg, método QR e decomposição em valores singulares.",
+        "zh": "介绍 EISPACK 例程的官方指南，用于计算实对称和非对称矩阵的特征值与特征向量。该指南记录了三对角化、QL 方法、Hessenberg 约化、QR 方法和奇异值分解等数值算法及软件组织结构。"
       }
     },
     "escobar_meeker1992": {
