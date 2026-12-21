@@ -61,7 +61,7 @@ export function invBoxCox(z: readonly number[], lambda: number, options: InvBoxC
   lambda = naNumber(lambda); // generated: na-normalize.mjs
   options = naOptions(options, ["fvar"]); // generated: na-normalize.mjs
   // (R's error; rStats.js left the values unadjusted)
-  if (options.biasadj && options.fvar === undefined) throw new RangeError("fvar must be provided when biasadj=TRUE");
+  if (options.biasadj && options.fvar === undefined) throw new RangeError("`fvar` must be provided when `biasadj = TRUE`.");
   const base = z.map((v) => {
     if (lambda === 0) return Math.exp(v);
     const t = lambda * v + 1;
@@ -131,7 +131,7 @@ export function boxCoxLambda(x: readonly number[], options: BoxCoxLambdaOptions 
     // data not strictly positive: R's warning, and the groups of a mean of 0 or below left out (their mean^(1 - lambda) is
     // undefined; R's choice for such a series of 10000 values is 1.0584858 against 1.0584951 here, UNRESOLVED-ts-3 of
     // briefs/check-1.35.1/p2f-done.ja.md; rStats.js's criterion was NaN, so the search ended at the upper bound)
-    if (xa.some((v) => v <= 0)) reportWarnings("boxCoxLambda", ["Guerrero's method for selecting a Box-Cox parameter (lambda) is given for strictly positive data."]);
+    if (xa.some((v) => v <= 0)) reportWarnings("boxCoxLambda", ["Guerrero's method for selecting a Box-Cox parameter (`lambda`) is given for strictly positive data."]);
     const used = mu.map((v) => !(v <= 0));
     const cv = (lam: number): number => {
       // a group with one observed value (no standard deviation) is left out, as R's (fuzz1351-timeseries-fcarima: -0.5893
@@ -576,8 +576,8 @@ export function ndiffs(x: readonly number[], options: NdiffsOptions = {}): numbe
   // 1.44.3 (GLM timeseries1 H5): an unknown test is R's match.arg error, not the Phillips-Perron test
   if (test !== "kpss" && test !== "adf" && test !== "pp") throw new RangeError("'arg' should be one of \"kpss\", \"adf\", \"pp\"");
   // forecast's limits of alpha (the tables' range), with its warnings (experiments/fuzz1351-timeseries-urtest.json)
-  if (alpha < 0.01) { reportWarnings("ndiffs", ["Specified alpha value is less than the minimum, setting alpha=0.01"]); alpha = 0.01; }
-  if (alpha > 0.1) { reportWarnings("ndiffs", ["Specified alpha value is larger than the maximum, setting alpha=0.1"]); alpha = 0.1; }
+  if (alpha < 0.01) { reportWarnings("ndiffs", ["Specified `alpha` value is less than the minimum, setting `alpha = 0.01`."]); alpha = 0.01; }
+  if (alpha > 0.1) { reportWarnings("ndiffs", ["Specified `alpha` value is larger than the maximum, setting `alpha = 0.1`."]); alpha = 0.1; }
   // the tests do not depend on the scale: the series divided by a power of two (exact), so that 1e+-300 works
   let y = standardise(centred(tsInput(x, "ndiffs", { missing: "allow" }).filter(Number.isFinite)));
   const isConstant = (v: readonly number[]): boolean => v.every((a) => a === v[0]);

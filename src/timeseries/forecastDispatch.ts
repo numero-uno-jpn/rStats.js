@@ -116,7 +116,7 @@ export function stlm(y: readonly number[], options: StlmOptions): StlmResult {
   y = naNumbers(y); // generated: na-normalize.mjs
   const m = options.frequency; const lambda = options.lambda ?? null; const biasadj = options.biasadj ?? false;
   // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
-  if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
+  if (!(m > 1)) throw new RangeError("`y` must be a seasonal time series.");
   if (y.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
   const x = lambda === null ? y.map(Number) : boxCox(y, lambda);
   const dec = unreported(() => mstlFit(x, { frequency: m, ...(options.sWindow !== undefined ? { sWindow: options.sWindow } : {}), ...(options.robust !== undefined ? { robust: options.robust } : {}) }));

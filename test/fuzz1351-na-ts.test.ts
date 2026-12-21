@@ -102,23 +102,13 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1440 (r-bug, suspected): R's runmed with na.omit and endrule median differs next to an end from runmed of the values left; rStats.js's is that",
   },
   { fn: "fft", when: (c) => (A.fft(series(c)).re as number[]).every(Number.isNaN), reason: "D1441 (r-bug, suspected): R's fft of data with a missing value is finite at some frequencies; rStats.js's NaN everywhere" },
-  {
-    fn: "dm.test",
-    when: (c) => {
-      const x = series(c);
-      const n = x.length, k = x.filter((v) => !Number.isNaN(v)).length;
-      const ours = A.dmTest(x.map((a) => a - 10), nums(c.input.y).map((a) => a - 5)).statistic as number;
-      const r = nums((c.r.value as Any)?.statistic)[0]!;
-      // (n, the length with the missing value, in the variance's divisor and in the small-sample correction: k / (k - 1) = (n / k) (n - 1)^2 / (n (n - 2)))
-      return (place(c) === "first" || place(c) === "last") && n === k + 1 && Math.abs(r - ours * Math.sqrt(k / (k - 1))) <= 1e-9 * Math.abs(r);
-    },
-    reason: "D1442 (r-bug, suspected): forecast's dm.test uses the length including the missing end value in the variance's divisor and the small-sample correction: R's statistic is sqrt(k / (k - 1)) times rStats.js's (k observed)",
-  },
+  // (dm.test with a missing end value, D1442: forecast 9.1.0 uses the k observed differences, as rStats.js; 9.0.2 used
+  // the length with the missing one, sqrt(k / (k - 1)) times rStats.js's statistic)
   // (1.47.0, D1443: decompose with missing values at the ends, thetaf without a seasonal period and pp.test with one
   // at the end compute as R's)
-  { fn: "thetaf", when: (c) => /No model able to be fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets (under thetaf) finds no model on these series with missing values; rStats.js fits, the missing values skipped by the filter" },
+  { fn: "thetaf", when: (c) => /No model (able to be|could be) fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets (under thetaf) finds no model on these series with missing values; rStats.js fits, the missing values skipped by the filter" },
   ...["ses", "holt"].map((fn): KnownFuzz => ({
-    fn, when: (c) => /No model able to be fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets finds no model on the series with missing values; rStats.js fits, the missing values skipped by the filter",
+    fn, when: (c) => /No model (able to be|could be) fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets finds no model on the series with missing values; rStats.js fits, the missing values skipped by the filter",
   })),
   {
     fn: "holt",

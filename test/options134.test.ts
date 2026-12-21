@@ -344,9 +344,10 @@ describe("forecast: ets's npaths, ndiffs' max.d, nsdiffs' max.D, stlm's etsmodel
       .toEqual([n.i2_default, n.i2_max1, n.i2_max0.value, n.i2_adf_max1, n.i1_max3]);
     expect([nsdiffs(n.sea, { frequency: 4 }), nsdiffs(n.sea, { frequency: 4, maxD: 0 }), nsdiffs(n.sea, { frequency: 4, maxD: 2 })])
       .toEqual([n.sea_default, n.sea_max0.value, n.sea_max2]);
-    // knownDifference (D0804): the OCSB test's lag chosen by AIC is used as chosen (forecast uses one lag less): on the
-    // seasonal difference rStats.js takes lag 3 (statistic -1.71 above the critical -1.89), R lag 2 (-1.92)
-    expect(n.sea_ocsb_max2).toBe(1);
+    // the OCSB test's lag chosen by AIC is used as chosen, as forecast 9.1.0 (R007): on the seasonal difference lag 3
+    // (statistic -1.71 above the critical -1.89), so a second seasonal difference; 9.0.2 used one lag less (lag 2,
+    // -1.92) and gave 1 (D0804)
+    expect(n.sea_ocsb_max2).toBe(2);
     expect(nsdiffs(n.sea, { frequency: 4, test: "ocsb", maxD: 2 })).toBe(2);
   });
   it("stlm etsModel", () => {

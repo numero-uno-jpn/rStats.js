@@ -94,11 +94,8 @@ export const KNOWN: KnownFuzz[] = [
     when: exactConstant,
     reason: "D0814: a constant series: its seasonally adjusted series is STL's rounding noise around the constant, on which the choice between additive and multiplicative errors (and R's intervals) rests",
   })),
-  {
-    fn: "stlm",
-    when: (c) => c.opts.lambda !== undefined && c.opts.biasadj === true && series(c).some(Number.isNaN) && ((c.r.value as { fitted?: string[] } | undefined)?.fitted ?? []).every((v) => v === "NA"),
-    reason: "D1247 (NEW-ts-43, design): stlm with a Box-Cox lambda, biasadj and a missing value: R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA (experiments/check1351-p2k-stlm-lambda1.txt); rStats.js takes the variance of the observed residuals",
-  },
+  // (stlm with a Box-Cox lambda, biasadj and a missing value, D1247: forecast 9.1.0 takes the variance of the observed
+  // residuals, as rStats.js; 9.0.2 gave NA fitted values)
   { fn: "stlm", when: boxCoxFar, reason: NEW_TS_42 },
   { fn: "forecast.stlm", when: (c) => { const o = observed(c); const sp = Math.max(...o) - Math.min(...o); return sp > 0 && Math.abs(mean(c)) >= 1e10 * sp; }, reason: NEW_TS_42 },
   {
@@ -106,10 +103,11 @@ export const KNOWN: KnownFuzz[] = [
     when: (c) => series(c).length <= 5,
     reason: "D1241 (NEW-ts-29): ets on at most 5 values (forecast of 4 or 5 values): R's simple fits there differ with missing values, constants or far scales added (experiments/check1351-p2j-ets-short1.txt)",
   },
-  ...["forecast.stlm", "forecast"].map((fn) => ({
+  // (forecast of a series, the same rule: no case is left with forecast 9.1.0)
+  ...["forecast.stlm"].map((fn) => ({
     fn,
-    when: (c: FuzzCase) => has(c, "na") && rWarns(c, /missing value deleted/),
-    reason: "D0957 and D0812: a missing value among the first observations (of the series, or of its seasonally adjusted series): R's ets warns and fits from other initial states (another model)",
+    when: (c: FuzzCase) => has(c, "na") && series(c).slice(0, 10).some(Number.isNaN),
+    reason: "D0957 and D0812: a missing value among the first 10 observations (of the series, or of its seasonally adjusted series): R's ets fits from other initial states (another model; forecast 9.0.2 warned \"1 missing value deleted\", 9.1.0 does not)",
   })),
   // (stlf's tiny series agree since its missing values are interpolated as R's: experiments/check1351-ts9-log.md)
   { fn: "forecast", when: tiny, reason: TINY },

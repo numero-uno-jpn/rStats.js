@@ -78,10 +78,8 @@ const KNOWN: KnownFuzz[] = [
     fn: "po.test", when: (c) => c.r.value !== undefined && constant({ ...c, input: { x: rows(c.input.x, nums(c.input.x).length / Number(c.input.ncol)).map((r) => r[0]) } }),
     reason: "D1257 (NEW-ts-11, design): poTest of columns that fit exactly (a constant first column) is an error; R's value comes from residuals of rounding noise",
   },
-  {
-    fn: "dm.test", when: (c) => Number(c.opts.h) === 2 && nums(c.input.e1).filter((v) => !Number.isNaN(v)).length === 2,
-    reason: "D1257 (NEW-ts-14, both, rounding): two differences with h = 2 (after the missing ones at the ends are dropped): the long-run variance is 0 up to rounding; R's is a tiny positive number (the statistic -1.02e8 for e1 = (NA, 0, 0)), rStats.js's exactly 0 (horizon 1 with forecast's warning, as R where its rounding is negative)",
-  },
+  // (dm.test of two differences with h = 2, D1257 NEW-ts-14: forecast 9.1.0 agrees, its long-run variance from the
+  // observed differences)
   // (UNRESOLVED-ts-2 of p2f settled in p2h: R's constancy is all.equal's, src/timeseries/stl.ts nearlyConstant; the series
   // without an observed value are NEW-ts-10 above)
   {

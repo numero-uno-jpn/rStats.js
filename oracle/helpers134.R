@@ -1,6 +1,3 @@
-# oracle-platform: amd64
-# oracle-image: rstats-oracle-amd64:4.6.2-w147b
-# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md; x86_64 R since then, arm64 R before)
 # The exported helpers that had no comparison with R until 1.34.0, against the public functions they stand for
 # (experiments/check134-B-helpers1.R and experiments/check134-B-log.md section 3), for test/fixtures/helpers134.json:
 #   genqInterval            metafor 5.2.1: confint(rma(yi, vi, weights = a, method = "GENQ")), the tau^2 row
@@ -15,6 +12,8 @@
 #   SSasymp ... SSweibull   stats: the self-start models' values and "gradient" attributes (the parameters given as
 #                           names of objects, which is when R attaches the gradient)
 source("/oracle/_common.R")
+# (1.48.0 A1: forecast 9.1.0 gives the same easter() and ocsb.test() values, compared on x86_64 R, so the fixture
+# stays on arm64 R with forecast 9.0.2: experiments/w148/a1/log.md)
 suppressPackageStartupMessages({ library(metafor); library(meta); library(qcc); library(forecast); library(tseries); library(jsonlite) })
 
 s17 <- function(x) num2str(x)

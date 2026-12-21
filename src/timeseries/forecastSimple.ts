@@ -303,8 +303,8 @@ export function holt(y: readonly number[], options: HoltOptions = {}): SimpleFor
   const h = horizonOf(options.h ?? 10, "forecast"); const level = [...(options.level ?? [80, 95])];
   const damped = options.damped ?? false; const expo = options.exponential ?? false;
   // (R's check and warning: experiments/fuzz1351-timeseries-expsmooth.json)
-  if (y.length < 2) throw new RangeError("I need at least two observations to estimate trend.");
-  const warnings = damped && options.initial === "simple" ? ["Damped Holt's method requires optimal initialization"] : [];
+  if (y.length < 2) throw new RangeError("At least two observations are required to estimate the trend.");
+  const warnings = damped && options.initial === "simple" ? ["Damped Holt's method requires optimal initialization."] : [];
   const spec: EtsSpec = { error: expo ? "M" : "A", trend: expo ? "M" : "A", damped, season: "N", m: 1 };
   const fit = options.initial === "simple"
     ? unreported(() => etsFixedInitial(y, spec, expo ? { l: y[0]!, b: y[1]! / y[0]! } : { l: y[0]!, b: y[1]! - y[0]! }, {}, "mse", "simple"))
@@ -445,9 +445,10 @@ export function thetaf(y: readonly number[], options: ThetafOptions = {}): Simpl
 /**
  * Croston's method for intermittent demand (forecast's `croston()`): SES with alpha on the non-zero demands and on the
  * intervals between them (counted from time 0), each started at its first value; forecast k z / p with k = 1 (croston),
- * 1 - alpha/2 (sba) or 1 - alpha/(2 - alpha) (sbj). No intervals. Departs from R when the last observation is a
- * demand: R's forecast is the state before it (the last fitted value, the last observation unused; log 91), rStats.js
- * forecasts from the state after it.
+ * 1 - alpha/2 (sba) or 1 - alpha/(2 - alpha) (sbj). No intervals. The forecast is that of the state after the last
+ * observation, and the fitted values are missing (NaN) up to and including the first demand, before the smoothing
+ * starts, as forecast 9.1.0 (9.0.2 forecast from the state before the last observation and fitted 0 before the
+ * first demand).
  * Equivalent to `forecast::croston()` in R.
  *
  * @param y Numeric time-series observations.
@@ -458,7 +459,7 @@ export function thetaf(y: readonly number[], options: ThetafOptions = {}): Simpl
 export function croston(y: readonly number[], options: CrostonOptions = {}): {
   /** The point forecast, the same value for every horizon. */
   mean: number[];
-  /** The in-sample fitted values (NaN at the first time). */
+  /** The in-sample fitted values (NaN up to and including the first demand). */
   fitted: number[];
   /** The name of the method. */
   method: string;
@@ -471,7 +472,7 @@ export function croston(y: readonly number[], options: CrostonOptions = {}): {
   // 1.44.3 (GLM timeseries1 H3): an unknown type is R's match.arg error, not the sbj forecast
   if (type !== "croston" && type !== "sba" && type !== "sbj") throw new RangeError("'arg' should be one of \"croston\", \"sba\", \"sbj\"");
   // (R's check)
-  if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("alpha must be between 0 and 1");
+  if (!(alpha >= 0 && alpha <= 1)) throw new RangeError("`alpha` must be between 0 and 1.");
   const k = type === "croston" ? 1 : type === "sba" ? 1 - alpha / 2 : 1 - alpha / (2 - alpha);
   // at least two demands (the first starts the smoothing of the sizes and of the intervals), as R's; missing values
   // an error (log 107)
@@ -480,7 +481,8 @@ export function croston(y: readonly number[], options: CrostonOptions = {}): {
   const n = y.length; const fitted = new Array<number>(n).fill(NaN);
   let z = NaN, p = NaN; let last = 0; // time of the last demand (time 0 before the series)
   for (let t = 0; t < n; t++) {
-    if (t > 0) fitted[t] = Number.isNaN(z) ? 0 : (k * z) / p;
+    // (missing before the smoothing starts at the first demand, as forecast 9.1.0; 9.0.2 gave 0 there)
+    if (!Number.isNaN(z)) fitted[t] = (k * z) / p;
     if (y[t]! !== 0) {
       const interval = t + 1 - last; last = t + 1;
       if (Number.isNaN(z)) { z = y[t]!; p = interval; } else { z += alpha * (y[t]! - z); p += alpha * (interval - p); }
@@ -508,7 +510,7 @@ export function stlf(y: readonly number[], options: StlfOptions): SimpleForecast
   options = naOptions(options, ["level"]); // generated: na-normalize.mjs
   const m = options.frequency;
   // forecast's errors (experiments/fuzz1351-timeseries-fcstl.json): a series that is not seasonal, or of two periods or less
-  if (!(m > 1)) throw new RangeError("y is not a seasonal ts object");
+  if (!(m > 1)) throw new RangeError("`y` must be a seasonal time series.");
   if (y.length <= 2 * m) throw new RangeError("series is not periodic or has less than two periods");
   const h = horizonOf(options.h ?? 2 * m, "forecast"); const level = [...(options.level ?? [80, 95])];
   const d = unreported(() => mstlFit(y, { frequency: m })); const seas = d.seasonal ?? new Array<number>(y.length).fill(0);
@@ -558,8 +560,8 @@ export interface TslmResult {
 /**
  * Linear regression on a trend (1..n) and seasonal dummies (forecast's `tslm(y ~ trend + season)`), the first season
  * the baseline. `season` defaults to true for a seasonal series (frequency above 1) and to false otherwise; `season:
- * true` with a frequency of 1 or below is an error, as R's ("Non-seasonal data cannot be modelled using a seasonal
- * factor"). The frequency must be positive.
+ * true` with a frequency of 1 or below is an error, as R's ("Non-seasonal data can't be modelled using a seasonal
+ * factor."). The frequency must be positive.
  * Equivalent to `forecast::tslm()` in R.
  *
  * @param y Numeric time-series observations; missing values are omitted from the regression fit.
@@ -573,7 +575,7 @@ export function tslm(y: readonly number[], options: TslmOptions = {}): TslmResul
   // R's ts() refuses a frequency of 0 or below (experiments/fuzz1351-timeseries-fcstl.json)
   if (!(m > 0)) throw new RangeError("'frequency' must be positive");
   // R's error for a season asked of a series that is not seasonal (fuzz1351-timeseries-fcstl); the default leaves it out
-  if (options.season === true && !(m > 1)) throw new RangeError("Non-seasonal data cannot be modelled using a seasonal factor");
+  if (options.season === true && !(m > 1)) throw new RangeError("Non-seasonal data can't be modelled using a seasonal factor.");
   const useT = options.trend ?? true; const useS = (options.season ?? true) && m > 1;
   y = tsInput(y, "tslm", { missing: "allow" });
   const n = y.length;

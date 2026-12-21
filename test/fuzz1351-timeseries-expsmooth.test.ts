@@ -3,7 +3,7 @@
 // holtWinters (HoltWinters), predictHoltWinters (predict.HoltWinters), ets, forecastEts (forecast.ets), ses, holt, hw,
 // croston and thetaf. See test/helpers/fuzz.ts.
 import { describe, expect, it } from "vitest";
-import { croston, ets, forecastEts, holt, holtWinters, hw, predictHoltWinters, ses, thetaf, type SimpleForecast } from "../src/entries/timeseries.js";
+import { boxCox, croston, ets, forecastEts, holt, holtWinters, hw, predictHoltWinters, ses, thetaf, type SimpleForecast } from "../src/entries/timeseries.js";
 import { setWarningHandler } from "../src/index.js";
 import { camelOptions, checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 import type { Fields } from "./helpers/degenerate.js";
@@ -85,9 +85,24 @@ const series = (c: FuzzCase): number[] => nums(c.input.x ?? c.input.y);
 const observed = (c: FuzzCase): number[] => series(c).filter((v) => !Number.isNaN(v));
 /** every observed value the same */
 const exactConstant = (c: FuzzCase): boolean => { const o = observed(c); return o.length > 0 && o.every((v) => v === o[0]); };
+/**
+ * every observed value the same after the case's Box-Cox transformation (lambda given): values near 1e-305 with lambda
+ * 2 or 0.5, whose powers are 0 or vanish beside 1 (forecast 9.1.0 fits these, 9.0.2 warned or failed: 1.48.0 A1)
+ */
+const constantAfterBoxCox = (c: FuzzCase): boolean => {
+  const l = Number(c.opts.lambda);
+  if (c.opts.lambda === undefined || !Number.isFinite(l)) return false;
+  const o = boxCox(observed(c), l);
+  return o.length > 0 && o.every((v) => v === o[0]);
+};
+/**
+ * a missing value among the first 10 observations, which forecast's ets uses for its initial states: R starts from
+ * other initial states and reaches another fit (D0957; forecast 9.0.2 warned "1 missing value deleted" there, 9.1.0
+ * does not: experiments/w148/a1/03-ets-na-91.txt)
+ */
+const naAmongFirst = (c: FuzzCase): boolean => has(c, "na") && series(c).slice(0, 10).some(Number.isNaN);
 /** at most 5 values: R's simple fits */
 const short = (c: FuzzCase): boolean => series(c).length <= 5;
-const rError = (c: FuzzCase, re: RegExp): boolean => c.r.error !== undefined && re.test(c.r.error);
 const rWarns = (c: FuzzCase, re: RegExp): boolean => c.r.warnings.some((w) => re.test(w));
 /** the series far from unit scale, where R's fits depend on the scale (D0808): above 1e100 or below 1e-3 in size */
 const farScale = (c: FuzzCase): boolean => { const m = Math.max(0, ...observed(c).map(Math.abs)); return m > 1e100 || m < 1e-3; };
@@ -134,7 +149,6 @@ const within = (c: FuzzCase, field: string, tol: number): boolean => {
 const D0808 = "D0808: far from unit scale R's fits overflow or underflow (L-BFGS-B's \"needs finite values\", \"No model able to be fitted\", \"Unable to estimate a model\", -Inf limits) or its optimiser's absolute stopping rule stops early (series below 1e-3); rStats.js fits the series divided by a power of two";
 const SHORT = "D1241 (NEW-ts-29): ets on at most 5 values: on clean short series R and rStats.js give the same model, warnings and forecasts (162 of 192 designed calls, experiments/check1351-p2j-ets-short1.txt); they differ (a) on two values with a trend, where the squared errors are minimal along a valley and each optimiser stops at another point of it (both: sigma2 equal, alpha and beta not), and (b) for AAA on m < n < 2m values, where R keeps its starting parameters with sigma2 NaN and NA forecasts and rStats.js refuses (design); the fuzz cases meet these with missing values, constants or far scales added (UNRESOLVED-ts-5, settled)";
 const CONSTANT = "D0814: a constant series: rStats.js fits the model asked for at its starting parameters with sigma2 0; R's fit is rounding noise (any alpha, a damped trend chosen, forecasts from simulated paths that explode, NA)";
-const NA_FAIL = "D1242 (NEW-ts-31): R's ets (and ses, holt, hw) fails (\"No model able to be fitted\") on series with missing values where rStats.js fits (missing values skipped by the filter, D0812)";
 const KNOWN: KnownFuzz[] = [
   // HoltWinters and its predictions
   { fn: "HoltWinters", when: (c) => farScale(c) && (c.r.error !== undefined || rWarns(c, /Inf replaced/)), reason: D0808 },
@@ -142,34 +156,36 @@ const KNOWN: KnownFuzz[] = [
   { fn: "predict.HoltWinters", when: (c) => farScale(c), reason: D0808 },
   { fn: "predict.HoltWinters", when: (c) => within(c, "fit", 1e-4), reason: "D0802: R's L-BFGS-B stops short of the minimum (case 288: R's SSE 300071.4763724, rStats.js's 300071.4763706; experiments/check1351-p2i-expsmooth-probe2.txt), which moves the predictions by about 1e-6 relative" },
   // ets
-  { fn: "ets", when: (c) => exactConstant(c), reason: CONSTANT },
+  { fn: "ets", when: (c) => exactConstant(c) || constantAfterBoxCox(c), reason: CONSTANT },
   { fn: "ets", when: (c) => short(c), reason: SHORT },
-  { fn: "ets", when: (c) => (has(c, "scaleHuge") || has(c, "scaleTiny")) && c.r.error !== undefined, reason: D0808 },
+  // (D0808's case of R's error far from unit scale, #397, and D0802's other damping, #379: forecast 9.1.0 fits #397,
+  // whose Box-Cox transformation is constant, and chooses rStats.js's model for #379, 385, 387 and 518)
   { fn: "ets", when: (c) => betterOptimum(c), reason: "D0802: R's optimiser stops at a worse point (or does not reach the better model): rStats.js's chosen fit has the smaller information criterion" },
-  { fn: "ets", when: (c) => rChoseOtherDamping(c), reason: "D0802: R chose the other damping; rStats.js's fit of R's model has the larger criterion (R's optimiser stops at a worse point)" },
   { fn: "ets", when: (c) => nearTie(c), reason: "D1241 (NEW-ts-33): two models whose criteria differ by less than 1e-4 relative (2e-5 here): the choice follows the optimisers' last digits" },
-  { fn: "ets", when: (c) => has(c, "na") && rWarns(c, /missing value deleted/), reason: "D0957 and D0812: a missing value among the first observations: R warns and fits from other initial states (its fits there have infinite log-likelihoods)" },
+  { fn: "ets", when: (c) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states (its fits there can have infinite log-likelihoods)" },
   { fn: "ets", when: (c) => c.opts.model === undefined && observed(c).length === series(c).length && Math.max(...observed(c).map(Math.abs)) < 1.5e-8 && (c.r.value as { method?: string } | undefined)?.method === "Simple exponential smoothing",
     reason: "D1243 (NEW-ts-27): R's ets takes a series as constant when its first value is below 1.5e-8 in size and the mean absolute difference from it is below 1.5e-8 (all.equal compares absolutely there): simple exponential smoothing for any series near 1e-300; rStats.js compares relatively (experiments/check1351-p2i-expsmooth-probe1.txt)" },
   // forecast.ets
   { fn: "forecast.ets", when: (c) => exactConstant(c), reason: CONSTANT },
   { fn: "forecast.ets", when: (c) => short(c), reason: SHORT },
   { fn: "forecast.ets", when: (c) => rChoseOtherDamping(c), reason: "D0802: R chose the other damping; rStats.js's fit of R's model has the larger AICc (R's optimiser stops at a worse point)" },
-  { fn: "forecast.ets", when: (c) => has(c, "na") && rWarns(c, /missing value deleted/), reason: "D0957 and D0812: a missing value among the first observations: R warns and fits from other initial states" },
+  { fn: "forecast.ets", when: (c) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states" },
   { fn: "forecast.ets", when: (c) => has(c, "largeN"), reason: "D0802: R's optimiser stops at a worse point (the ets fit of the same series: rStats.js's log-likelihood is higher)" },
   { fn: "forecast.ets", when: (c) => c.r.error === undefined && ours(c) === undefined && observed(c)[0]! > 10 * observed(c)[Math.floor(observed(c).length / 2)]!,
     reason: "D1244 (NEW-ts-32, rStats.js): MAM on a series whose first value is 20 times the others: rStats.js finds no admissible fit (\"no model able to be fitted\"); R's fit forecasts values that go negative" },
   // ses, holt, hw, thetaf, croston
   ...(["ses", "holt", "hw", "thetaf"] as const).flatMap((fn): KnownFuzz[] => [
-    // (thetaf's constant cases with missing values agree with R from 1.47.0, when thetaf stopped refusing them, D1443)
-    ...(fn === "thetaf" ? [] : [{ fn, when: (c: FuzzCase) => exactConstant(c), reason: CONSTANT }]),
+    // (thetaf's constant cases with missing values agree with R from 1.47.0, when thetaf stopped refusing them, D1443;
+    // ses's from forecast 9.1.0, which fits them)
+    ...(fn === "thetaf" || fn === "ses" ? [] : [{ fn, when: (c: FuzzCase) => exactConstant(c), reason: CONSTANT }]),
     ...(fn === "hw" ? [] : [{ fn, when: short, reason: SHORT }]),
     { fn, when: (c) => farScale(c), reason: D0808 },
-    ...(fn === "ses" || fn === "holt" ? [{ fn, when: (c: FuzzCase) => has(c, "na") && rError(c, /No model able to be fitted/), reason: NA_FAIL }] : []),
+    // (forecast 9.1.0 fits the series with missing values of this experiment that 9.0.2 could not, D1242: see
+    // test/fuzz1351-na-ts.test.ts for those it still cannot; a missing value among the first observations, D0957)
+    ...(fn === "ses" ? [{ fn, when: (c: FuzzCase) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states" }] : []),
     { fn, when: (c) => has(c, "largeN"), reason: "D0802: R's optimiser stops at a worse point (the ets fit of the same series: rStats.js's log-likelihood is higher)" },
   ]),
   { fn: "ses", when: (c) => has(c, "na") && within(c, "mean", 1e-4), reason: "D0812: missing values skipped by the filter; R's likelihood counts the length, which moves the optimum (relative 1e-5 in the forecasts)" },
-  { fn: "croston", when: (c) => { const y = series(c); return y[y.length - 1] !== 0; }, reason: "D0805: croston forecasts from the state after the last observation, a demand here; R forecasts from the state before it (its last fitted value)" },
 ];
 
 describe("fuzz1351-timeseries-expsmooth: exponential smoothing on covering arrays", () => {

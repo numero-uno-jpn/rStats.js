@@ -41,20 +41,16 @@ describe("auto.arima (forecast)", () => {
       const approx = opts.approximation ?? (x.length > 150 || m > 12);
       const r = parseTrace(c.trace as string[]);
       const ours = fit.trace.map((e) => ({ model: modelName(e, m), value: e.ic }));
-      if (name === "lakehuron") {
-        // R continues from ARIMA(0,1,0) with the earlier best's drift flag and stops (log 81, not imitated): the five
-        // initial models agree, and the search here goes on to a lower AICc than R's choice
-        expect(ours.slice(0, 5)).toEqual(r.slice(0, 5).map((e, i) => ({ ...e, value: ours[i]!.value })));
-        for (let i = 0; i < 5; i++) if (r[i]!.value !== Infinity) expect(Math.abs(ours[i]!.value - r[i]!.value)).toBeLessThan(6e-3);
-        expect(fit.aicc).toBeLessThan(num(c.aicc));
-        return;
-      }
       expect(ours.map((e) => e.model)).toEqual(r.map((e) => e.model));
       for (let i = 0; i < r.length; i++) {
         // lh ARIMA(3,0,2) with zero mean: R's optimiser stops at an interior local maximum (AICc 84.63); ours reaches the
         // higher likelihood at the MA unit-root boundary (81.69, root 1.0000), which the 1.01 rule rejects. Neither is
         // near the chosen model's 65.30.
         if (name === "lh_full" && r[i]!.model === "ARIMA(3,0,2) with zero mean") continue;
+        // LakeHuron (forecast 9.1.0 searches as rStats.js from ARIMA(0,1,0): D0803; 9.0.2 stopped there, log 81):
+        // ARIMA(1,1,1) is Inf in R, whose CSS-ML fit stops at a saddle point of the likelihood (var.coef with a negative
+        // variance; R's ML fit and rStats.js's reach AICc 221.057): D1556 (experiments/w148/a1/07c-lakehuron-111-varcoef.txt)
+        if (name === "lakehuron" && r[i]!.model === "ARIMA(1,1,1)") { expect(r[i]!.value).toBe(Infinity); expect(Math.abs(ours[i]!.value - 221.05708926149975)).toBeLessThan(1e-6); continue; }
         // USAccDeaths, full search: R's CSS-ML fit fails ("non-finite finite-difference value" in optim) and prints Inf;
         // R's ML fit of (1,1,1)(2,1,0) reaches the AICc found here, 862.9468 (log 83)
         if (name === "usacc_full" && ["ARIMA(1,1,1)(2,1,0)[12]", "ARIMA(3,1,0)(2,1,0)[12]"].includes(r[i]!.model)) continue;

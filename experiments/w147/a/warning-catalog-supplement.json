@@ -510,7 +510,7 @@
       "line": 347,
       "function": "warningTemplates",
       "kind": "template",
-      "text": "I can't handle data with frequency greater than {count}. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+      "text": "Seasonal models are not supported for data with frequency greater than {count}, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts.",
       "classification": "runtime-audit-catalog-entry",
       "targetWarningIds": [
         "timeseries.ets.frequency-too-high"
@@ -522,7 +522,7 @@
       "line": 348,
       "function": "warningTemplates",
       "kind": "literal",
-      "text": "Not enough data to use damping",
+      "text": "Not enough data to use damping.",
       "classification": "runtime-audit-catalog-entry",
       "targetWarningIds": [
         "timeseries.ets.not-enough-data-for-damping"
@@ -786,7 +786,7 @@
       "line": 370,
       "function": "warningTemplates",
       "kind": "literal",
-      "text": "Damped Holt's method requires optimal initialization",
+      "text": "Damped Holt's method requires optimal initialization.",
       "classification": "runtime-audit-catalog-entry",
       "targetWarningIds": [
         "timeseries.holt.damped-requires-optimal-init"
@@ -1110,7 +1110,7 @@
       "line": 397,
       "function": "warningTemplates",
       "kind": "template",
-      "text": "I can't handle data with frequency less than {count}. Seasonality will be ignored.",
+      "text": "Seasonality is not supported for data with frequency less than {count}, ignoring it.",
       "classification": "runtime-audit-catalog-entry",
       "targetWarningIds": [
         "timeseries.nsdiffs.frequency-too-low"

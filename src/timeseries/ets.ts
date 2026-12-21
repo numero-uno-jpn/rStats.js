@@ -211,7 +211,8 @@ const UPPER = { alpha: 0.9999, beta: 0.9999, gamma: 0.9999, phi: 0.98 };
 /**
  * Fixed smoothing parameters within the usual bounds, beta at most alpha and gamma at most 1 - alpha: whether the model
  * has the component or not, as R's (ets(model = "ANN", phi = 0.5) and ets(beta = -1) of a non-seasonal series are
- * "No model able to be fitted": experiments/check1351-p2i-expsmooth-probe1.txt)
+ * "No model able to be fitted" in forecast 9.0.2, "No model could be fitted." in 9.1.0:
+ * experiments/check1351-p2i-expsmooth-probe1.txt)
  */
 function fixedFeasible(fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>>): boolean {
   const inside = (k: "alpha" | "beta" | "gamma" | "phi"): boolean => fixed[k] === undefined || (fixed[k]! >= LOWER[k] && fixed[k]! <= UPPER[k]);
@@ -595,7 +596,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const seasonal = m0 > 1 && m0 <= 24;
   // forecast's warning when the seasonal component is to be chosen (Z) at a period above 24 (experiments/
   // check134-C-log.md, 4: not for N; a seasonal letter A or M is an error in R)
-  const warnings = m0 > 24 && model[2] === "Z" ? ["I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."] : [];
+  const warnings = m0 > 24 && model[2] === "Z" ? ["Seasonal models are not supported for data with frequency greater than 24, fitting a non-seasonal model. Try `stlf()` for seasonal forecasts."] : [];
   const seasons: EtsSeason[] = model[2] === "Z" ? (!seasonal ? ["N"] : additiveOnly || !positive ? ["N", "A"] : ["N", "A", "M"]) : [model[2] as EtsSeason];
   const fixed: Partial<Record<"alpha" | "beta" | "gamma" | "phi", number>> = {};
   for (const k of ["alpha", "beta", "gamma", "phi"] as const) if (options[k] !== undefined) fixed[k] = options[k]!;
@@ -609,15 +610,15 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   const constantSes = options.model === undefined && x.every((v) => !Number.isNaN(v)) && etsConstant(x);
   // (R's checks: experiments/check1351-p2f-expsmooth-probe1.txt, check1351-p2i-expsmooth-probe1.txt)
   if (!(m0 > 0)) throw new RangeError("'frequency' must be positive");
-  if (!(nmse >= 1 && nmse <= 30)) throw new RangeError("nmse out of range");
+  if (!(nmse >= 1 && nmse <= 30)) throw new RangeError("`nmse` must be between 1 and 30.");
   if (!fixedFeasible(fixed)) throw new Error("ets: no model able to be fitted");
   if (!constantSes) {
     // the letters given: a damped trend without a trend, M with additive only, the restricted combinations and a
     // seasonal letter on non-seasonal data are R's errors
     const given = (i: number, k: string): boolean => model[i] === k;
     if ((options.damped === true && given(1, "N")) || (additiveOnly && /M/.test(model))
-      || (restrict && ((given(0, "A") && (given(1, "M") || given(2, "M"))) || (given(0, "M") && given(1, "M") && given(2, "A"))))) throw new RangeError("Forbidden model combination");
-    if ((given(2, "A") || given(2, "M")) && m0 <= 1) throw new RangeError("Nonseasonal data");
+      || (restrict && ((given(0, "A") && (given(1, "M") || given(2, "M"))) || (given(0, "M") && given(1, "M") && given(2, "A"))))) throw new RangeError("Forbidden model combination.");
+    if ((given(2, "A") || given(2, "M")) && m0 <= 1) throw new RangeError("Can't fit a seasonal model to non-seasonal data.");
   } else {
     const spec: EtsSpec = { error: "A", trend: "N", damped: false, season: "N", m: 1 };
     const f = etsAt(x, spec, { alpha: 0.99999, l: x[0]! }, 2);
@@ -714,7 +715,7 @@ export function ets(y: readonly number[], options: EtsOptions = {}): EtsResult {
   if (!best) throw new Error("ets: no model able to be fitted");
   // a damped trend asked for where the simple fits drop it: forecast's warning (holt(damped = TRUE) of 2 to 5 values:
   // experiments/fuzz1351-timeseries-expsmooth.json)
-  if (options.damped === true && fits.some((f) => f.r === best && f.simple)) warnings.unshift("Not enough data to use damping");
+  if (options.damped === true && fits.some((f) => f.r === best && f.simple)) warnings.unshift("Not enough data to use damping.");
   return withEtsWarnings(unscaleFit(best, c, lambda, biasadj, x, sh), warnings);
 }
 
@@ -818,8 +819,8 @@ export function forecastEts(fit: EtsResult, options: ForecastEtsOptions = {}): E
 /** forecastEts on the fit's own scale, before the inverse Box-Cox transformation. */
 function forecastEtsScaled(fit: EtsResult, options: { h?: number; level?: readonly number[]; npaths?: number; seed?: number }): { mean: number[]; lower: number[][]; upper: number[][]; level: number[]; variance: number[] | null } {
   const spec = fit.spec; const m = spec.m; const h0 = options.h ?? (m > 1 ? 2 * m : 10); const level = [...(options.level ?? [80, 95])];
-  // (R's errors: "Forecast horizon out of bounds" at 0 and below, "cannot assign 'tsp'" below 1; a fraction truncated)
-  if (!(h0 >= 1)) throw new RangeError("Forecast horizon out of bounds");
+  // (R's errors: "`h` must be positive." at 0 and below (forecast 9.1.0; 9.0.2 "Forecast horizon out of bounds"), "cannot assign 'tsp'" below 1; a fraction truncated)
+  if (!(h0 >= 1)) throw new RangeError("`h` must be positive.");
   const h = Math.floor(h0);
   const par = fit.par; const last = fit.states[fit.states.length - 1]!; const s2 = fit.sigma2;
   const al = par.alpha, be = par.beta ?? 0, ga = par.gamma ?? 0, ph = spec.damped ? par.phi ?? 1 : 1;
