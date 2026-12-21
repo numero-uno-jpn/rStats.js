@@ -705,9 +705,10 @@ function mixedModel(fn: string, fit: LmerResult | GlmerResult, generalised: bool
     const fv = fd.frame.variables[i];
     if (i !== fd.terms.response && fv?.kind === "factor") xlevels[v] = fv.levels;
   });
-  // glmer's offset argument: an array enters the grid as its mean, as glm's; a column name is read from the grid's rows,
-  // filled with the column's mean when the grid does not have it (experiments/debug144-log.md E2, E3)
-  const givenOffset = generalised ? (internals.options as { offset?: Parameters<typeof rowValues>[0] }).offset : undefined;
+  // glmer's and lmer's offset argument: an array enters the grid as its mean, as glm's; a column name is read from the
+  // grid's rows, filled with the column's mean when the grid does not have it (experiments/debug144-log.md E2, E3; lmer
+  // 1.48.0, as emmeans: experiments/w148/b3/02-lmer-weights-downstream.txt)
+  const givenOffset = (internals.options as { offset?: Parameters<typeof rowValues>[0] }).offset;
   let staticOffset = 0;
   let offsetColumn: string | undefined;
   let offsetMean = 0;

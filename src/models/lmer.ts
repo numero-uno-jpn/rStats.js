@@ -495,6 +495,11 @@ export interface LmerInternals {
   weights?: number[];
   /** The offset of the rows used (the argument and the formula's offset() terms), when there is one */
   offset?: number[];
+  /**
+   * The structure in the units of the data (X, Z and the terms' matrices unweighted, the response y itself), when the
+   * fit has prior weights or an offset (simulateLmer forms its responses from it)
+   */
+  unweighted?: MixedModelStructure;
 }
 
 /**
@@ -566,6 +571,8 @@ function priorValues(formula: string, data: DataFrame, options: LmerOptions): Pr
   const nAll = firstColumn?.length ?? 0;
   const weightsAll = options.weights === undefined ? undefined : rowValues(options.weights, data, nAll, "weights");
   const offsetAll = options.offset === undefined ? undefined : rowValues(options.offset, data, nAll, "offset");
+  // (R's message, before the model frame's own for negative weights)
+  if (weightsAll?.some((w) => w < 0)) throw new RangeError("all(weights >= 0) is not TRUE");
   const dropMask = Array.from({ length: nAll }, (_, i) => (Number.isNaN(offsetAll?.[i] ?? 0) ? NaN : (weightsAll?.[i] ?? 1)));
   return { ...(weightsAll === undefined ? {} : { weightsAll }), ...(offsetAll === undefined ? {} : { offsetAll }), dropMask };
 }
@@ -872,6 +879,7 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
     sigma,
     ...(weights === undefined ? {} : { weights }),
     ...(offset === undefined ? {} : { offset }),
+    ...(original === unweighted ? {} : { unweighted }),
   });
   return result;
 }

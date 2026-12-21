@@ -12,19 +12,24 @@ import { nestedColumns } from "./estimable.js";
 import { reported, Warnings } from "../internal/warnings.js";
 import { checkLmerOptions, lmerInternals, lmerWithCriterion, logicalOption, type LmerResult } from "./lmer.js";
 import { fixedEffectsDescription, lmerHypotheses, type HypothesisType, type LmerHypotheses } from "./lmerHypotheses.js";
-import { fTestOf, lmerSatterthwaite, type LmerFRow, type LmerSatterthwaite } from "./lmerTest.js";
+import { ddfOption, fTestOf, krFTest, lmerKenwardRoger, lmerSatterthwaite, type LmerFRow, type LmerSatterthwaite } from "./lmerTest.js";
 import type { DataFrame } from "./modelFrame.js";
 import type { DataUsageResult } from "../internal/dataUsage.js";
 
 /**
- * Options of {@link lmerAnova} for one fit. R's `ddf` gives the Error `lmerAnova: argument 'ddf' is not supported`,
- * any other key a RangeError.
+ * Options of {@link lmerAnova} for one fit. Any other key is a RangeError.
  *
  * @category Mixed models
  */
 export interface LmerAnovaOptions {
   /** The type of the sums of squares: `"III"` (default), `"II"` or `"I"` (also `3`, `2`, `1`). */
   type?: LmerAnovaType | 1 | 2 | 3;
+  /**
+   * The denominator degrees of freedom: `"Satterthwaite"` (default) or `"Kenward-Roger"` (each term's Wald F of
+   * Kenward and Roger's adjusted covariance times their scaling λ, with their df, as lmerTest's with pbkrtest; REML fits
+   * only, an Error for an ML fit as in lmerTest).
+   */
+  ddf?: "Satterthwaite" | "Kenward-Roger";
 }
 
 /**
@@ -43,7 +48,7 @@ export interface LmerAnovaTable extends DataUsageResult {
   meanSq: number[];
   /** R's `NumDF`. */
   numDF: number[];
-  /** R's `DenDF`: Satterthwaite's denominator degrees of freedom. */
+  /** R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom. */
   denDF: number[];
   /** R's `F value`. */
   F: number[];
@@ -134,10 +139,19 @@ export function anovaRowsOf(
   termLabels: readonly string[],
   warnings: Warnings,
 ): { terms: string[]; rows: LmerFRow[] } {
+  return anovaRowsWith((L) => fTestOf(s, L, undefined, warnings), { hypotheses, messages: [] }, termLabels);
+}
+
+/** The rows of an ANOVA table from the hypotheses and a joint test of a hypothesis matrix (internal) */
+function anovaRowsWith(
+  test: (L: readonly (readonly number[])[]) => LmerFRow | undefined,
+  { hypotheses }: LmerHypotheses,
+  termLabels: readonly string[],
+): { terms: string[]; rows: LmerFRow[] } {
   const terms: string[] = [];
   const rows: LmerFRow[] = [];
   for (const h of hypotheses) {
-    const row = h.values.length === 0 ? undefined : fTestOf(s, h.values, undefined, warnings);
+    const row = h.values.length === 0 ? undefined : test(h.values);
     if (row === undefined) continue;
     terms.push(h.term);
     rows.push(row);
@@ -153,11 +167,20 @@ export function anovaRowsOf(
 function anovaOfFit(fit: LmerResult, options: LmerAnovaOptions): LmerAnovaTable {
   const type = TYPES[String(options.type ?? "III")];
   if (type === undefined) throw new RangeError(`type must be "I", "II" or "III", not ${JSON.stringify(options.type)}`);
+  const ddf = ddfOption(options.ddf, false);
   const { hypotheses, termLabels } = anovaHypotheses(fit, type);
-  const s = lmerSatterthwaite(fit);
   const warnings = new Warnings();
-  s.warnings.forEach((w) => warnings.add(w));
-  const { terms, rows } = anovaRowsOf(s, hypotheses, termLabels, warnings);
+  let terms: string[];
+  let rows: LmerFRow[];
+  if (ddf === "Kenward-Roger") {
+    const kr = lmerKenwardRoger(fit);
+    const fixef = lmerInternals(fit).fixef;
+    ({ terms, rows } = anovaRowsWith((L) => krFTest(kr, fixef, fit.sigma, L, undefined, warnings), hypotheses, termLabels));
+  } else {
+    const s = lmerSatterthwaite(fit);
+    s.warnings.forEach((w) => warnings.add(w));
+    ({ terms, rows } = anovaRowsOf(s, hypotheses, termLabels, warnings));
+  }
   const column = (k: keyof LmerFRow): number[] => rows.map((r) => r[k]);
   return {
     type,
@@ -203,7 +226,7 @@ export interface ComparedModel {
   mixed?: { data: DataFrame; snapshot: DataFrame; rows: readonly number[]; response: string };
   /** The response as the family reads it, one per row used (compared by value where a fit has no formula) */
   response: () => readonly number[];
-  /** The prior weights, one per row used (all 1 for lmer) */
+  /** The prior weights, one per row used (all 1 for lmer without weights) */
   weights: () => readonly number[];
   /** The family and link (lmer: gaussian, identity) */
   family: string;
@@ -221,7 +244,7 @@ export function comparedLmer(fit: LmerResult): ComparedModel {
   const internals = lmerInternals(fit);
   const { snapshot, data } = internals;
   const lhs = fit.formula.slice(0, fit.formula.indexOf("~"));
-  const ones = (): number[] => new Array<number>(fit.nObs).fill(1);
+  const ones = (): number[] => new Array<number>(fit.rows.length).fill(1);
   return {
     nObs: fit.nObs,
     df: fit.df,
@@ -231,11 +254,12 @@ export function comparedLmer(fit: LmerResult): ComparedModel {
     mixed: { data, snapshot, rows: fit.rows, response: lhs.replace(/\s+/g, "") },
     // (the left-hand side of lmer's formula is a column name)
     response: () => fit.rows.map((i) => Number(snapshot[lhs.trim()]?.[i] ?? NaN)),
-    weights: ones,
+    weights: () => internals.weights ?? ones(),
     family: "gaussian",
     link: "identity",
-    offset: () => new Array<number>(fit.nObs).fill(0),
-    x: () => internals.structure.x,
+    offset: () => internals.offset ?? new Array<number>(fit.rows.length).fill(0),
+    // (the model matrix in the units of the data: a weighted fit's structure is whitened)
+    x: () => (internals.unweighted ?? internals.structure).x,
     randomTerms: fit.varCorr,
   };
 }
@@ -398,7 +422,7 @@ export function lmerAnova(
     // (the logical value is checked with the options, before the fits)
     return reported("lmerAnova", compareFits(fit, { ...checked, refit: logicalOption(checked.refit, true) }), ...fit);
   }
-  checkLmerOptions("lmerAnova", options, ["ddf"]);
-  checkOptions(options, ["type"], "lmerAnova");
+  checkLmerOptions("lmerAnova", options, []);
+  checkOptions(options, ["type", "ddf"], "lmerAnova");
   return reported("lmerAnova", anovaOfFit(fit as LmerResult, (options ?? {}) as LmerAnovaOptions), fit);
 }
