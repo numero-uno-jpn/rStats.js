@@ -680,7 +680,13 @@
     "bland1986": {
       "note": {
         "ja": "臨床測定における2つの測定法の一致を評価する方法を提示した原著論文。相関係数だけでは一致を評価できないことを指摘し、差のプロットと一致限界を用いる方法を説明する。",
-        "en": "The original paper presenting methods for assessing agreement between two clinical measurement methods. It explains why correlation alone is inadequate for assessing agreement and describes the use of plots of differences and limits of agreement."
+        "en": "The original paper presenting methods for assessing agreement between two clinical measurement methods. It explains why correlation alone is inadequate for assessing agreement and describes the use of plots of differences and limits of agreement.",
+        "de": "Der Originalartikel stellt Verfahren zur Beurteilung der Übereinstimmung zweier klinischer Messmethoden vor. Er erläutert, warum eine Korrelation allein zur Beurteilung der Übereinstimmung nicht ausreicht, und beschreibt Differenzdiagramme sowie Übereinstimmungsgrenzen.",
+        "es": "Artículo original que presenta métodos para evaluar la concordancia entre dos métodos de medición clínica. Explica por qué la correlación por sí sola no basta para evaluar la concordancia y describe el uso de gráficos de diferencias y límites de concordancia.",
+        "fr": "Article original présentant des méthodes d’évaluation de l’accord entre deux méthodes de mesure clinique. Il explique pourquoi la corrélation seule ne suffit pas à évaluer l’accord et décrit l’utilisation de graphiques des différences et de limites d’accord.",
+        "ko": "두 임상 측정 방법 간의 일치도를 평가하는 방법을 제시한 원저 논문이다. 상관계수만으로는 일치도를 평가하기에 충분하지 않은 이유를 설명하고, 차이 도표와 일치한계를 이용하는 방법을 소개한다.",
+        "pt": "Artigo original que apresenta métodos para avaliar a concordância entre dois métodos de medição clínica. Explica por que a correlação, isoladamente, não é suficiente para avaliar a concordância e descreve o uso de gráficos das diferenças e limites de concordância.",
+        "zh": "提出两种临床测量方法之间一致性评价方法的原始论文。文章说明仅凭相关系数不足以评价一致性，并介绍了差值图和一致性界限的使用。"
       }
     },
     "bland1999": {
@@ -770,7 +776,13 @@
     "box_cox1964": {
       "note": {
         "ja": "Box–Coxべき変換を尤度に基づいて検討した原著論文。適切な変換の選択と変換後のモデル推論を扱う。論文本文の掲載ページは211–243であり、同じ号の244–252ページは論文に対するDiscussionである。",
-        "en": "The original paper on likelihood-based analysis of the Box–Cox power transformation. It addresses selecting an appropriate transformation and inference under the transformed model. The article itself occupies pages 211–243; pages 244–252 in the same issue contain the separate discussion."
+        "en": "The original paper on likelihood-based analysis of the Box–Cox power transformation. It addresses selecting an appropriate transformation and inference under the transformed model. The article itself occupies pages 211–243; pages 244–252 in the same issue contain the separate discussion.",
+        "de": "Der Originalartikel untersucht die Box-Cox-Potenztransformation anhand der Likelihood. Er behandelt die Auswahl einer geeigneten Transformation und die Inferenz im transformierten Modell. Der Artikel selbst umfasst die Seiten 211–243; die Seiten 244–252 derselben Ausgabe enthalten eine separate Diskussion.",
+        "es": "Artículo original que estudia la transformación de potencia de Box-Cox mediante métodos basados en la verosimilitud. Aborda la selección de una transformación adecuada y la inferencia con el modelo transformado. El artículo ocupa las páginas 211–243; las páginas 244–252 del mismo número corresponden a una discusión separada.",
+        "fr": "Article original consacré à l’analyse par vraisemblance de la transformation de puissance de Box–Cox. Il traite du choix d’une transformation appropriée et de l’inférence dans le modèle transformé. L’article proprement dit occupe les pages 211–243 ; les pages 244–252 du même numéro correspondent à une discussion distincte.",
+        "ko": "Box–Cox 거듭제곱 변환을 우도에 기반해 분석한 원저 논문이다. 적절한 변환의 선택과 변환된 모형에서의 추론을 다룬다. 논문 본문은 211–243쪽이며, 같은 호의 244–252쪽은 별도의 토론이다.",
+        "pt": "Artigo original sobre a análise da transformação de potência de Box–Cox baseada na verossimilhança. Aborda a seleção de uma transformação adequada e a inferência no modelo transformado. O artigo propriamente dito ocupa as páginas 211–243; as páginas 244–252 do mesmo fascículo contêm uma discussão separada.",
+        "zh": "基于似然方法研究 Box–Cox 幂变换的原始论文，讨论适当变换的选择以及变换后模型中的推断。论文正文页码为 211–243；同一期的 244–252 页是单独的讨论部分。"
       }
     },
     "box_pierce1970": {
@@ -1586,7 +1598,13 @@
     "diaconis_mosteller1989": {
       "note": {
         "ja": "偶然の一致（coincidence）が生じる確率を研究するためのモデルと方法を整理した論文。誕生日問題、複数の一致機会、選択バイアスなどを扱い、偶然の一致を定量的に評価する枠組みを提供する。",
-        "en": "A review of models and methods for studying the probability of coincidences. It discusses the birthday problem, multiple opportunities for coincidence, and selection bias, providing a framework for quantifying chance coincidences."
+        "en": "A review of models and methods for studying the probability of coincidences. It discusses the birthday problem, multiple opportunities for coincidence, and selection bias, providing a framework for quantifying chance coincidences.",
+        "de": "Übersichtsarbeit zu Modellen und Methoden für die Untersuchung der Wahrscheinlichkeit von Koinzidenzen. Behandelt werden unter anderem das Geburtstagsproblem, mehrere Gelegenheiten für Koinzidenzen und Selektionsverzerrungen. Der Beitrag bietet einen Rahmen zur quantitativen Bewertung zufälliger Koinzidenzen.",
+        "es": "Revisión de modelos y métodos para estudiar la probabilidad de coincidencias. Trata, entre otros temas, el problema del cumpleaños, las múltiples oportunidades de coincidencia y el sesgo de selección. Ofrece un marco para cuantificar las coincidencias debidas al azar.",
+        "fr": "Revue des modèles et méthodes permettant d’étudier la probabilité des coïncidences. Elle aborde notamment le problème des anniversaires, les occasions multiples de coïncidence et le biais de sélection, et propose un cadre pour quantifier les coïncidences dues au hasard.",
+        "ko": "우연한 일치가 발생할 확률을 연구하기 위한 모형과 방법을 정리한 종설 논문이다. 생일 문제, 여러 차례의 일치 기회, 선택 편향 등을 다루며 우연한 일치를 정량적으로 평가하는 틀을 제시한다.",
+        "pt": "Revisão de modelos e métodos para estudar a probabilidade de coincidências. Aborda o problema dos aniversários, as múltiplas oportunidades de coincidência e o viés de seleção, oferecendo uma estrutura para quantificar coincidências atribuíveis ao acaso.",
+        "zh": "综述研究偶然巧合发生概率的模型与方法。文章讨论生日问题、多次出现巧合的机会以及选择偏倚等内容，为定量评估随机巧合提供了框架。"
       }
     },
     "dickey_fuller1979": {
@@ -1598,19 +1616,37 @@
     "didonato_morris1986": {
       "note": {
         "ja": "正規化不完全ガンマ関数比P(a,x)、Q(a,x)とその逆関数を有効桁数を保って計算するアルゴリズムを提示した論文。級数・連分数などの領域別計算法と、逆関数計算の手順を扱う。",
-        "en": "This paper presents algorithms for computing the normalized incomplete gamma ratios P(a,x) and Q(a,x), and their inverse functions, while preserving significant digits. It covers region-specific methods such as series and continued fractions and procedures for inverse computation."
+        "en": "This paper presents algorithms for computing the normalized incomplete gamma ratios P(a,x) and Q(a,x), and their inverse functions, while preserving significant digits. It covers region-specific methods such as series and continued fractions and procedures for inverse computation.",
+        "de": "Der Beitrag stellt Algorithmen zur Berechnung der normierten unvollständigen Gamma-Funktionsquotienten P(a,x) und Q(a,x) sowie ihrer Umkehrfunktionen vor, wobei signifikante Stellen erhalten bleiben sollen. Behandelt werden gebietsabhängige Verfahren wie Reihen und Kettenbrüche sowie Verfahren zur Inversion.",
+        "es": "El artículo presenta algoritmos para calcular los cocientes gamma incompletos normalizados P(a,x) y Q(a,x), así como sus funciones inversas, conservando las cifras significativas. Describe métodos específicos según la región de parámetros, como series y fracciones continuas, y procedimientos para el cálculo inverso.",
+        "fr": "L’article présente des algorithmes de calcul des rapports gamma incomplets normalisés P(a,x) et Q(a,x), ainsi que de leurs fonctions inverses, en préservant les chiffres significatifs. Il décrit des méthodes adaptées aux différentes régions de paramètres, notamment les séries et les fractions continues, ainsi que les procédures d’inversion.",
+        "ko": "정규화 불완전 감마 비율 P(a,x), Q(a,x)과 그 역함수를 유효숫자를 보존하며 계산하는 알고리즘을 제시한다. 급수와 연분수 등 매개변수 영역별 계산법 및 역함수 계산 절차를 다룬다.",
+        "pt": "O artigo apresenta algoritmos para calcular as razões gama incompletas normalizadas P(a,x) e Q(a,x), bem como suas funções inversas, preservando os algarismos significativos. Descreve métodos específicos para diferentes regiões dos parâmetros, como séries e frações contínuas, e procedimentos de inversão.",
+        "zh": "本文提出计算正则化不完全伽马函数比值 P(a,x)、Q(a,x) 及其反函数的算法，以保持有效数字。文章介绍了按参数区域选用的级数、连分数等方法，以及反函数的计算步骤。"
       }
     },
     "didonato_morris1992": {
       "note": {
         "ja": "正規化不完全ベータ関数比とその補数を有効桁数で計算するACM Algorithm 708の原著論文。パラメータ領域に応じた計算方法を使い分け、数値的な安定性と精度を確保する。",
-        "en": "The original paper for ACM Algorithm 708, which computes normalized incomplete beta-function ratios and their complements to significant-digit accuracy. It uses different computational methods across parameter regions to maintain numerical stability and precision."
+        "en": "The original paper for ACM Algorithm 708, which computes normalized incomplete beta-function ratios and their complements to significant-digit accuracy. It uses different computational methods across parameter regions to maintain numerical stability and precision.",
+        "de": "Originalarbeit zu ACM Algorithm 708, der normierte unvollständige Betafunktionsquotienten und ihre Komplemente mit signifikanter Stellenzahl berechnet. Zur Sicherung numerischer Stabilität und Genauigkeit werden je nach Parameterbereich unterschiedliche Berechnungsverfahren eingesetzt.",
+        "es": "Artículo original del algoritmo 708 de ACM, que calcula los cocientes beta incompletos normalizados y sus complementos con precisión de cifras significativas. Emplea distintos métodos de cálculo según la región de parámetros para mantener la estabilidad numérica y la precisión.",
+        "fr": "Article original de l’algorithme 708 de l’ACM, qui calcule les rapports bêta incomplets normalisés et leurs compléments avec une précision en chiffres significatifs. Des méthodes de calcul différentes sont utilisées selon la région des paramètres afin de préserver la stabilité numérique et la précision.",
+        "ko": "정규화 불완전 베타 함수 비율과 그 여함수를 유효숫자 수준의 정확도로 계산하는 ACM 알고리즘 708의 원저 논문이다. 수치적 안정성과 정밀도를 유지하기 위해 매개변수 영역에 따라 서로 다른 계산법을 사용한다.",
+        "pt": "Artigo original do algoritmo 708 da ACM, que calcula as razões beta incompletas normalizadas e seus complementos com precisão de algarismos significativos. Utiliza métodos de cálculo distintos conforme a região dos parâmetros para manter a estabilidade numérica e a precisão.",
+        "zh": "介绍 ACM 算法 708 的原始论文。该算法以有效数字精度计算正则化不完全贝塔函数比值及其补数，并根据参数区域采用不同的计算方法，以保持数值稳定性和精度。"
       }
     },
     "diebold_mariano1995": {
       "note": {
         "ja": "二つの予測の精度が等しいという帰無仮説を検定するDiebold–Mariano検定の原著論文。損失関数を広く選択でき、予測誤差が非正規、系列相関、同時相関を持つ場合も扱う。",
-        "en": "The original paper on the Diebold–Mariano test of equal predictive accuracy. It allows a wide range of loss functions and addresses forecast errors that may be nonnormal, serially correlated, or contemporaneously correlated."
+        "en": "The original paper on the Diebold–Mariano test of equal predictive accuracy. It allows a wide range of loss functions and addresses forecast errors that may be nonnormal, serially correlated, or contemporaneously correlated.",
+        "de": "Der Originalartikel zum Diebold-Mariano-Test der Gleichheit prädiktiver Genauigkeit. Er lässt eine breite Auswahl an Verlustfunktionen zu und behandelt Prognosefehler, die nicht normalverteilt sowie seriell oder zeitgleich korreliert sein können.",
+        "es": "Artículo original sobre la prueba de Diebold–Mariano de igualdad de precisión predictiva. Permite una amplia variedad de funciones de pérdida y contempla errores de pronóstico que pueden no ser normales y presentar correlación serial o contemporánea.",
+        "fr": "Article original sur le test de Diebold–Mariano de l’égalité de la précision prédictive. Il autorise un large choix de fonctions de perte et traite des erreurs de prévision qui peuvent être non normales, autocorrélées ou corrélées entre les deux prévisions.",
+        "ko": "예측 정확도가 같다는 가설을 검정하는 Diebold–Mariano 검정의 원저 논문이다. 다양한 손실함수를 허용하며, 정규분포를 따르지 않거나 계열상관 또는 동시상관을 보일 수 있는 예측 오차를 다룬다.",
+        "pt": "Artigo original sobre o teste de Diebold–Mariano para a igualdade da precisão preditiva. Permite uma ampla variedade de funções de perda e trata de erros de previsão que podem não ser normais e apresentar correlação serial ou contemporânea.",
+        "zh": "Diebold–Mariano 预测准确性相等检验的原始论文。该方法允许采用多种损失函数，并讨论预测误差可能呈非正态分布、具有序列相关或同期相关的情形。"
       }
     },
     "dieter_ahrens1974": {
@@ -1622,25 +1658,49 @@
     "domingos_pazzani1997": {
       "note": {
         "ja": "単純ベイズ分類器が属性のクラス条件付き独立性を満たさない場合でも、0–1損失に基づく分類規則として最適になり得る条件を示した論文。確率推定の二乗損失最適性と、誤分類率に関する分類最適性を区別する。",
-        "en": "This paper identifies conditions under which the naive Bayes classifier can be optimal as a zero-one-loss classification rule even when attributes are not conditionally independent given the class. It distinguishes optimality of probability estimates under quadratic loss from optimality of classification under misclassification loss."
+        "en": "This paper identifies conditions under which the naive Bayes classifier can be optimal as a zero-one-loss classification rule even when attributes are not conditionally independent given the class. It distinguishes optimality of probability estimates under quadratic loss from optimality of classification under misclassification loss.",
+        "de": "Die Arbeit identifiziert Bedingungen, unter denen der Naive-Bayes-Klassifikator trotz fehlender bedingter Unabhängigkeit der Merkmale gegeben die Klasse als Klassifikationsregel unter 0-1-Verlust optimal sein kann. Sie unterscheidet die Optimalität von Wahrscheinlichkeitsschätzungen unter quadratischem Verlust von der Optimalität der Klassifikation unter Fehlklassifikationsverlust.",
+        "es": "El artículo identifica condiciones bajo las cuales el clasificador naive Bayes puede ser óptimo como regla de clasificación con pérdida 0–1, aunque los atributos no sean condicionalmente independientes dada la clase. Distingue la optimalidad de las estimaciones de probabilidad bajo pérdida cuadrática de la optimalidad de la clasificación bajo pérdida por errores de clasificación.",
+        "fr": "L’article établit des conditions dans lesquelles le classifieur naïf bayésien peut être optimal comme règle de classification sous une perte 0–1, même lorsque les attributs ne sont pas conditionnellement indépendants sachant la classe. Il distingue l’optimalité des estimations de probabilité sous perte quadratique de celle de la classification sous perte de mauvaise classification.",
+        "ko": "속성들이 클래스가 주어졌을 때 조건부 독립이 아니더라도 단순 베이즈 분류기가 0–1 손실을 기준으로 최적의 분류 규칙이 될 수 있는 조건을 제시한다. 제곱 손실에서의 확률 추정 최적성과 오분류 손실에서의 분류 최적성을 구분한다.",
+        "pt": "O artigo identifica condições em que o classificador naive Bayes pode ser ótimo como regra de classificação sob perda 0–1, mesmo quando os atributos não são condicionalmente independentes dada a classe. Distingue a optimalidade das estimativas de probabilidade sob perda quadrática da optimalidade da classificação sob perda por classificação incorreta.",
+        "zh": "本文给出简单贝叶斯分类器在属性并非给定类别后条件独立时，仍可能作为 0–1 损失下最优分类规则的条件。文章区分了平方损失下概率估计的最优性与误分类损失下分类决策的最优性。"
       }
     },
     "donsker1952": {
       "note": {
         "ja": "経験分布関数と母集団分布関数の差に関するDoobの発見的導出を正当化し、Kolmogorov–Smirnov型極限定理への拡張を示した論文。経験過程の弱収束、後のDonskerの不変原理につながる漸近理論の基礎資料である。",
-        "en": "This paper justifies Doob's heuristic derivation for the difference between empirical and population distribution functions and extends it to Kolmogorov–Smirnov-type limit theorems. It is foundational for weak convergence of empirical processes and the later Donsker invariance principle."
+        "en": "This paper justifies Doob's heuristic derivation for the difference between empirical and population distribution functions and extends it to Kolmogorov–Smirnov-type limit theorems. It is foundational for weak convergence of empirical processes and the later Donsker invariance principle.",
+        "de": "Die Arbeit rechtfertigt Doobs heuristische Herleitung für die Differenz zwischen empirischer und Populationsverteilungsfunktion und erweitert sie auf Grenzwertsätze vom Kolmogorov-Smirnov-Typ. Sie bildet eine Grundlage für die schwache Konvergenz empirischer Prozesse und das spätere Donsker-Invarianzprinzip.",
+        "es": "El artículo justifica la derivación heurística de Doob para la diferencia entre las funciones de distribución empírica y poblacional, y la amplía a teoremas límite del tipo Kolmogorov–Smirnov. Es fundamental para la convergencia débil de los procesos empíricos y el posterior principio de invariancia de Donsker.",
+        "fr": "L’article justifie la dérivation heuristique de Doob concernant la différence entre les fonctions de répartition empirique et de la population, puis l’étend à des théorèmes limites de type Kolmogorov–Smirnov. Il constitue un fondement de la convergence faible des processus empiriques et du principe d’invariance de Donsker développé ultérieurement.",
+        "ko": "경험분포함수와 모집단 분포함수의 차이에 관한 Doob의 발견적 유도를 정당화하고 Kolmogorov–Smirnov형 극한정리로 확장한 논문이다. 경험과정의 약한 수렴과 이후의 Donsker 불변원리에 기초를 제공한다.",
+        "pt": "O artigo justifica a derivação heurística de Doob para a diferença entre as funções de distribuição empírica e populacional e a estende a teoremas-limite do tipo Kolmogorov–Smirnov. Constitui uma base para a convergência fraca de processos empíricos e para o posterior princípio de invariância de Donsker.",
+        "zh": "本文论证了 Doob 关于经验分布函数与总体分布函数之差的启发式推导，并将其推广到 Kolmogorov–Smirnov 型极限定理。该文是经验过程弱收敛理论及后来 Donsker 不变原理的重要基础。"
       }
     },
     "drasgow1986": {
       "note": {
         "ja": "polychoric相関とpolyserial相関について、潜在連続変数モデル、定義、推定、利用を整理した百科事典の概説章。観測された順序カテゴリや二値変数を潜在正規変数の閾値化として扱う理論的背景を提供する。",
-        "en": "An encyclopedia overview of polychoric and polyserial correlations, covering latent-continuous-variable models, definitions, estimation, and applications. It provides theoretical background for treating observed ordinal or binary variables as thresholded latent normal variables."
+        "en": "An encyclopedia overview of polychoric and polyserial correlations, covering latent-continuous-variable models, definitions, estimation, and applications. It provides theoretical background for treating observed ordinal or binary variables as thresholded latent normal variables.",
+        "de": "Enzyklopädischer Überblick über polychorische und polyserielle Korrelationen mit Schwerpunkt auf Modellen latenter kontinuierlicher Variablen, Definitionen, Schätzung und Anwendungen. Er bietet den theoretischen Hintergrund dafür, beobachtete ordinale oder binäre Variablen als Schwellenkategorisierungen latenter normalverteilter Variablen zu behandeln.",
+        "es": "Capítulo de revisión enciclopédica sobre las correlaciones policóricas y poliseriales, que abarca los modelos de variables continuas latentes, las definiciones, la estimación y las aplicaciones. Proporciona el fundamento teórico para tratar las variables ordinales o binarias observadas como categorizaciones por umbrales de variables normales latentes.",
+        "fr": "Chapitre de synthèse encyclopédique sur les corrélations polychorique et polyseriale, couvrant les modèles à variables continues latentes, les définitions, l’estimation et les applications. Il fournit le fondement théorique permettant de considérer les variables ordinales ou binaires observées comme des variables normales latentes discrétisées par seuils.",
+        "ko": "다분상관과 다연상관을 다루는 백과사전식 개관 장으로, 잠재 연속변수 모형, 정의, 추정 및 응용을 정리한다. 관측된 순서형 또는 이항 변수를 잠재 정규변수의 임계값 범주화로 다루는 이론적 배경을 제공한다.",
+        "pt": "Capítulo de revisão enciclopédica sobre correlações policóricas e polisseriais, abrangendo modelos de variáveis contínuas latentes, definições, estimação e aplicações. Fornece a fundamentação teórica para tratar variáveis ordinais ou binárias observadas como categorizações por limiares de variáveis normais latentes.",
+        "zh": "关于多分相关和多系列相关的百科全书综述章节，涵盖潜在连续变量模型、定义、估计和应用。该章为将观测到的有序或二元变量视为潜在正态变量经阈值切分后的结果提供理论背景。"
       }
     },
     "drezner_wesolowsky1990": {
       "note": {
         "ja": "二変量正規確率を計算する数値アルゴリズムを提示した論文。相関係数に関する二変量確率の偏微分公式を利用し、確率積分を効率的に評価する。",
-        "en": "This paper presents a numerical algorithm for computing bivariate normal probabilities. It uses a formula for the partial derivative of the bivariate probability with respect to the correlation coefficient to evaluate the probability integral efficiently."
+        "en": "This paper presents a numerical algorithm for computing bivariate normal probabilities. It uses a formula for the partial derivative of the bivariate probability with respect to the correlation coefficient to evaluate the probability integral efficiently.",
+        "de": "Die Arbeit stellt einen numerischen Algorithmus zur Berechnung bivariater Normalwahrscheinlichkeiten vor. Dabei wird eine Formel für die partielle Ableitung der bivariaten Wahrscheinlichkeit nach dem Korrelationskoeffizienten genutzt, um das Wahrscheinlichkeitsintegral effizient auszuwerten.",
+        "es": "El artículo presenta un algoritmo numérico para calcular probabilidades normales bivariadas. Utiliza una fórmula para la derivada parcial de la probabilidad bivariada con respecto al coeficiente de correlación, lo que permite evaluar eficientemente la integral de probabilidad.",
+        "fr": "L’article présente un algorithme numérique de calcul des probabilités normales bivariées. Il exploite une formule de dérivée partielle de la probabilité bivariée par rapport au coefficient de corrélation afin d’évaluer efficacement l’intégrale de probabilité.",
+        "ko": "이 논문은 이변량 정규확률을 계산하는 수치 알고리즘을 제시한다. 상관계수에 대한 이변량 확률의 편미분 공식을 이용해 확률 적분을 효율적으로 계산한다.",
+        "pt": "O artigo apresenta um algoritmo numérico para calcular probabilidades normais bivariadas. Utiliza uma fórmula para a derivada parcial da probabilidade bivariada em relação ao coeficiente de correlação, permitindo avaliar a integral de probabilidade de forma eficiente.",
+        "zh": "本文提出计算二元正态概率的数值算法。该算法利用二元概率关于相关系数的偏导数公式，高效地计算概率积分。"
       }
     },
     "dufey2020": {
