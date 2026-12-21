@@ -21484,11 +21484,11 @@
                 "notes": "The record explicitly states that no full text is available; it confirms bibliographic metadata only."
               },
               {
-                "source": "Wiley DOI record for the 1999 correction",
-                "url": "https://doi.org/10.1002/%28SICI%291097-0258%2819990530%2918%3A10%3C1293%3A%3AAID-SIM175%3E3.0.CO%3B2-7",
+                "source": "Wiley Online Library citing article",
+                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1827",
                 "checkedOn": "2026-12-21",
-                "supports": "The publisher-assigned DOI for the one-page correction to Newcombe's 1998 article.",
-                "notes": "The DOI is identified in a Wiley-hosted citing article and in the ResearchGate publication metadata. The correction full text itself could not be accessed."
+                "supports": "The official Wiley reference list cites Newcombe's 1999 correction and gives the full DOI 10.1002/(SICI)1097-0258(19990530)18:10<1293::AID-SIM175>3.0.CO;2-7.",
+                "notes": "This is a later Wiley-hosted article citing the correction, not the correction's own full text."
               },
               {
                 "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
@@ -21642,6 +21642,13 @@
                 "checkedOn": "2026-12-21",
                 "supports": "Current links and evidence paths for binomDiffCI, binomRatioCI, propTest, binomDiffEquivalenceTest, and the two sample-size APIs.",
                 "notes": "The crosswalk is protected and remains unchanged in this audit."
+              },
+              {
+                "source": "rStats.js two-sample proportion equivalence sample-size API specification",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/two-sample-proportion-equivalence.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The scaffold specification defines the equivalence sample-size formula as the Chow, Shao and Wang (2003), section 4.2 formula; it is not a confidence-interval algorithm from Newcombe (1998).",
+                "notes": "Specification maturity is scaffold; this is not evidence of a runtime implementation."
               }
             ]
           }
@@ -21695,6 +21702,13 @@
             "checkedOn": "2026-12-21",
             "supports": "The equality and equivalence APIs are sample-size formulas explicitly attributed to Chow, Shao and Wang (2003), section 4.2, not to Newcombe's interval-comparison article.",
             "notes": "The related equivalence specification is `two-sample-proportion-equivalence.json`; both are scaffold specifications."
+          },
+          {
+            "source": "rStats.js two-sample proportion equivalence sample-size API specification",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/two-sample-proportion-equivalence.json",
+            "checkedOn": "2026-12-21",
+            "supports": "The scaffold specification defines the equivalence sample-size formula as the Chow, Shao and Wang (2003), section 4.2 formula; it is not a confidence-interval algorithm from Newcombe (1998).",
+            "notes": "Specification maturity is scaffold; this is not evidence of a runtime implementation."
           }
         ]
       }
