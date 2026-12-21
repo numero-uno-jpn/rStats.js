@@ -152,6 +152,30 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "exponentiate",
+                "type": "string",
+                "required": false,
+                "tsType": "\"always\" | \"auto\" | \"never\"",
+                "default": "auto",
+                "description": "The scale of the estimates and their limits (1.48.0), as {@link format }'s `exponentiate`: `\"auto\"` (default)\nexponentiates them when the fit's `sm` is a ratio measure (OR, RR, HR, IRR, ROM), as netmeta's `backtransf = TRUE`;\n`\"always\"` exponentiates them whatever the measure; `\"never\"` keeps the scale of TE (netmeta's `backtransf = FALSE`).",
+                "acceptedValues": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "conditional": "always",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
               }
             ],
             "provenance": {
@@ -349,6 +373,15 @@
           "description": "The netleague condition concerns digits, whole, number in a function-specific structure not expressible as a fixed scalar path or aggregate predicate. The trigger's observed failure is \"netleague: 'digits' must be a whole number\"; approximating it with the available DSL would conflate this condition with other valid input shapes, so it remains unsupported.",
           "provenance": "llm"
         }
+      },
+      {
+        "when": "options.exponentiate is not \"auto\", \"always\" or \"never\"",
+        "message": "netleague: invalid exponentiate option",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "The value is one of the accepted values; the ordinary form choice validation covers it."
+        }
       }
     ],
     "warnings": [],
@@ -530,7 +563,9 @@
   "verification": {
     "tests": [
       "test/fuzz1351-tests-Cnet.test.ts",
+      "test/netleagueBacktransfFuzz.test.ts",
       "test/netmeta.test.ts",
+      "test/netmetaExponentiate.test.ts",
       "test/options134.test.ts"
     ],
     "fixtures": [

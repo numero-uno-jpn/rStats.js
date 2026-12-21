@@ -1,0 +1,146 @@
+== cor(d)
+           a          b          c
+a          1  0.8219949  0.8387421
+b  0.8219949          1  0.4136651
+c  0.8387421  0.4136651          1
+== cov(d)
+      a     b     c
+a   2.5   2.5  2.75
+b   2.5   3.7  1.65
+c  2.75  1.65   4.3
+== cor(d, d2)
+            u          v
+a        -0.8  0.9449112
+b   -0.328798  0.9009862
+c  -0.9912407  0.7348978
+== cov(d, d2)
+       u     v
+a     -2   2.5
+b     -1   2.9
+c  -3.25  2.55
+== cor(d, spearman)
+     a    b    c
+a    1  0.8  0.8
+b  0.8    1  0.3
+c  0.8  0.3    1
+== cor(d, kendall)
+     a    b    c
+a    1  0.6  0.6
+b  0.6    1  0.2
+c  0.6  0.2    1
+== cov(d, kendall)
+    a   b   c
+a  20  12  12
+b  12  20   4
+c  12   4  20
+== cor(d, d.a) 
+ TypeError give 'x' and 'y' both as data frames, or neither: a data frame with a vector or a matrix is not supported
+== cor(d['a'])
+   a
+a  1
+== cor(no rows)
+     a    b
+a  NaN  NaN
+b  NaN  NaN
+== cor(no columns)
+
+== cor(character col) 
+ TypeError 'x' must be numeric
+== cov(character col) 
+ TypeError is.numeric(x) || is.logical(x) is not TRUE
+== cor(logical col)
+           a          l
+a          1  0.2581989
+l  0.2581989          1
+== cov(logical col)
+           a          l
+a   1.666667  0.1666667
+l  0.1666667       0.25
+== cor(d, character y) 
+ TypeError 'y' must be numeric
+== cov(d, character y) 
+ TypeError is.numeric(y) || is.logical(y) is not TRUE
+== cov.wt(character col) 
+ RangeError 'x' must contain finite values only
+== cov.wt(logical col)
+center        2.5, 0.75
+observations  4
+covariance
+           a          l
+a   1.666667  0.1666667
+l  0.1666667       0.25
+== cov2cor(cov(d))
+           a          b          c
+a          1  0.8219949  0.8387421
+b  0.8219949          1  0.4136651
+c  0.8387421  0.4136651          1
+== cov.wt(d)
+center        3, 3.2, 5.4
+observations  5
+covariance
+      a     b     c
+a   2.5   2.5  2.75
+b   2.5   3.7  1.65
+c  2.75  1.65   4.3
+== cov.wt(d, wt, cor)
+center        3.6, 3.8, 6.1
+observations  5
+wt            0.1, 0.2, 0.1, 0.2, 0.4
+covariance
+          a         b         c
+a  2.756757  3.405405  2.621622
+b  3.405405  5.351351  2.189189
+c  2.621622  2.189189  3.635135
+correlation
+           a          b          c
+a          1  0.8866207  0.8281529
+b  0.8866207          1  0.4963537
+c  0.8281529  0.4963537          1
+== cov.wt(d, center FALSE)
+center        no
+observations  5
+covariance
+       a      b      c
+a  13.75   14.5     23
+b   14.5   16.5  23.25
+c     23  23.25  40.75
+== cov.wt(d, ML)
+center        3, 3.2, 5.4
+observations  5
+covariance
+     a     b     c
+a    2     2   2.2
+b    2  2.96  1.32
+c  2.2  1.32  3.44
+== cor(dn)
+     a    b    c
+a  NaN  NaN  NaN
+b  NaN  NaN  NaN
+c  NaN  NaN  NaN
+== cor(dn, pairwise)
+           a          b          c
+a          1  0.8823529  0.9057257
+b  0.8823529          1  0.6381723
+c  0.9057257  0.6381723          1
+== cor(dn, complete)
+           a          b          c
+a          1  0.9078413  0.9607689
+b  0.9078413          1  0.7559289
+c  0.9607689  0.7559289          1
+== cor(dn, all.obs) 
+ RangeError missing observations in cov/cor
+== cov.wt(dn) 
+ RangeError 'x' must contain finite values only
+== cor(dk)
+            x 1          2y
+x 1           1  -0.9233805
+2y   -0.9233805           1
+== cor(d, d[1:2]) 
+ RangeError incompatible dimensions
+== cor(matrix)
+           [,1]       [,2]       [,3]
+[1,]          1  0.8219949  0.8387421
+[2,]  0.8219949          1  0.4136651
+[3,]  0.8387421  0.4136651          1
+== cor(d) raw
+{"rowNames":["a","b","c"],"colNames":["a","b","c"],"values":[[1,0.8219949365267865,0.8387421368293256],[0.8219949365267865,1,0.41366507371521766],[0.8387421368293256,0.41366507371521766,1]]}

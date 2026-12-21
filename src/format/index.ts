@@ -55,9 +55,15 @@ export interface FormatOptions {
   full?: boolean;
   /** Add explanations of what is shown (where the locale has them). Default `false`. */
   explain?: boolean;
-  /** Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto. */
+  /**
+   * Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never
+   * keeps the original scale. Default auto. It applies to meta's results, metacum, metainf, subgroups, trimfill and (from
+   * 1.48.0) netmeta and netsplit (whose estimates and limits it exponentiates; see `netleague`'s own `exponentiate` for
+   * the league table); "always" or "never" for any other result (metareg, metabias, a test, a model) is a RangeError
+   * (1.48.0; before, it was ignored).
+   */
   exponentiate?: "auto" | "always" | "never";
-  /** @deprecated Alias for `exponentiate`: `true` means `"auto"`, `false` means `"never"`. Cannot be combined with `exponentiate`. */
+  /** @deprecated Alias for `exponentiate`: `true` means `"auto"`, `false` means `"never"` (an error for a result that does not use it, as `"never"`). Cannot be combined with `exponentiate`. */
   backtransf?: boolean;
 }
 
@@ -87,7 +93,10 @@ export function toBlocks(x: unknown, options: FormatOptions = {}): Block[] {
   checkOptions(options, TO_BLOCKS_KEYS, "toBlocks"); // generated: option-keys.mjs
   checkOptions(nestedOptions(options, "locale"), TO_BLOCKS_LOCALE_KEYS, "toBlocks", "locale"); // generated: option-keys.mjs
   checkValues(options, "toBlocks");
-  const blocks = walk(x, { digits: options.digits ?? 4, full: options.full ?? false, explain: options.explain ?? false, exponentiate: options.exponentiate ?? (options.backtransf === false ? "never" : "auto") });
+  // (exponentiate "always" or "never", or backtransf false, on a result that does not use it is an error, 1.48.0; "auto"
+  // and backtransf true are the default)
+  const exponentiate = options.exponentiate ?? (options.backtransf === false ? "never" : "auto");
+  const blocks = walk(x, { digits: options.digits ?? 4, full: options.full ?? false, explain: options.explain ?? false, exponentiate, exponentiateExplicit: exponentiate !== "auto" });
   if (options.locale === undefined) return blocks;
   return blocks.map((block): Block => {
     if (block.type !== "list" || typeof block.title !== "object" || !("label" in block.title) || block.title.label !== "warnings") return block;

@@ -35,7 +35,7 @@
             }
           }
         ],
-        "tsSignature": "(fit: NetmetaResult): Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; warnings: string[]; dataUsage?: DataUsage; }",
+        "tsSignature": "(fit: NetmetaResult): Record<\"compare.common\" | \"compare.random\" | \"direct.common\" | \"direct.random\" | \"indirect.common\" | \"indirect.random\", NetsplitPart> & { \"prop.random\": number[]; \"prop.common\": number[]; sm: string; warnings: string[]; dataUsage?: DataUsage; }",
         "provenance": {
           "arguments": "typescript",
           "id": "scaffold",
@@ -80,6 +80,20 @@
         "type": "numeric-vector",
         "tsType": "number[]",
         "description": "The direct evidence proportion of each comparison, common effect (v_network / v_direct; 0 without direct evidence).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sm",
+        "type": "string",
+        "tsType": "string",
+        "description": "The summary measure of the fit (its `sm`; 1.48.0): with a ratio measure {@link format } shows the estimates exponentiated.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -198,6 +212,7 @@
       "test/meta1443.test.ts",
       "test/metaEdge120.test.ts",
       "test/netmeta.test.ts",
+      "test/netmetaExponentiate.test.ts",
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [

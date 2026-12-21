@@ -20,12 +20,12 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (136)
+- [R の誤り](#r-bug) (137)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (650)
+- [意図的な違い](#design-choice) (651)
 - [R に合わせた挙動](#matched) (64)
-- [対応していないもの](#unsupported) (34)
+- [対応していないもの](#unsupported) (35)
 - [補足](#note) (36)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -103,6 +103,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1353 | 1.35.1 | ブートストラップを使った 2 つの ROC 曲線の検出力 | (`powerRocTest`, 1.35.1): pROC はブートストラップを 1 回だけ引き (その次の一様乱数は最初の曲線の var の後のもの)、差の分散は負または外れています (検出力は "NaNs produced" とともに NaN)。rStats.js は var、var、cov をブートストラップします。 | R: pROC; R の誤り: 疑い |
 | D1431 | 1.35.1 | 欠測のある DescTools の JonckheereTerpstraTest | (`jonckheereTest`、1.43.0): DescTools は x や群に NA のある観測を除きます(p 値はそれを除いたデータの p 値と同じ)。rStats.js も同じです。網羅の配列で見た負の p 値 (-1.74、-0.17) は D0263 (R 4.6 での正確な p 値、報告 R015) のもので、欠測がなくても起きます (同順位のない 3 個ずつの 3 群で -0.196。並べ替えの正確な p 値は 0.0036)。experiments/na143-chatgpt-check2.R、experiments/fuzz1351-na-group.R (1.43.0)。 | R: DescTools; R の誤り: 確定 |
 | D1514 | 1.47.0 | glass を指定した boot_t_TOST の SMD の境界 | (`bootTTOST`; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 SD (var.equal) か平均 SD で生の尺度に変換します。一方 t_TOST は glass が指す群の SD (glass1 なら第 1 群) を使います。rStats.js の bootTTOST は tTOST・t_TOST と同じく変換するので、glass と SMD の境界では生の境界 (とそれによる検定) が boot_t_TOST と異なります。欠測がなく大きさが等しいと TOSTER の二つの SD が一致し、違いは見えませんでした。experiments/w147/w3/12-boottost-glass.R、12b-ttost-glass.R。 | R: TOSTER; R の誤り: 疑い |
+| D1564 | 1.48.0 | Grubbs の検定の両側の p 値 | (`grubbsTest`、`twoSided: true`、1.48.0。rStats Studio の 1.47.0 への意見から): outliers の `grubbs.test(two.sided = TRUE)` は片側の p 値を 2 倍し、1 を超えるときは 2 からそれを引きます(2 min(p, 1 − p))。そのため外れ値の証拠が弱いほど両側の p 値が小さくなり、外れ値のない標本 (片側の p 1) では p 0 になります。type 10・11・20 のどれでも同じです (experiments/w148/b9/01-grubbs-types-two-sided.txt)。rStats.js は min(1, 2p) をとります。片側の p が 0.5 以下のとき (R と一致するところ) は今までと同じです。1.48.0 より前は R と同じ値を返していました。報告 R084 (下書き)。 | R: outliers; R の誤り: 確定; 報告: R084 |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -1862,6 +1863,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1501 | 1.47.0 | sm "MLN" で平均が 0 の metamean | (`metamean`、1.47.0 の確認): meta はその研究を k に数え (4 つ中 k = 4)、TE は -Inf、重みは 0 です。rStats.js はその研究を除きます (k = 3、`dataUsage` の理由は TE と seTE の nonFinite)。統合の値は同じです: metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm = "MLN") の TE.common は 1.0776058、TE.random は 1.0181601 で、どちらも同じです (rStats.js は 1.0776058027967745 と 1.018160145448533)。experiments/w147/w1/01-batch.R。 | R: meta |
 | D1533 | 1.47.0 | 対比が閉じない多群試験での netmeta の Q.inconsistency | (`netmeta`・`decompDesign`; 1.47.0): 3 群試験の対比が `tol.multiarm` の範囲で整合しないとき (A−B 0.373、A−C 0.634、B−C 0.262、case 130)、R の Q.inconsistency は、その試験の対比をアルファベット順で最初の治療を基準に閉じた (B−C を (A−C) − (A−B) に置き換えた) デザイン間の Q です。治療の名前で値が変わり (記録のまま 2.145476、A を Z に改名すると 2.140823)、Q.heterogeneity + Q.inconsistency は Q になりません (Q − Q.heterogeneity は 2.145494)。rStats.js の Q.inconsistency は Q − Q.heterogeneity で、名前によりません。experiments/w147/w3/32-netmeta-qinc.R。 | R: netmeta |
 | D1546 | 1.47.0 | 基準の群を与えないときの netmeta | (`netmeta`; 1.47.0): netmeta は (処理の順で) 最初の処理を `reference.group` に入れます。rStats.js の `referenceGroup` は null (与えられていない) のままです。与えた基準は netmeta と同じ規則で処理に対応させます。 | R: netmeta |
+| D1566 | 1.48.0 | ネットワークメタ分析の逆変換 | (`netmeta`・`netsplit`・`netleague`・`format`、1.48.0。rStats Studio の 1.47.0 への意見から): netmeta の出力・`netsplit`・`netleague` は `backtransf` を受けます (既定は TRUE: 比の指標の `sm` では推定値と区間の exp を出します)。rStats.js の `netmeta` は `sm` を受け (netmeta と同じく当てはめには使わない名札です)、尺度は `format()` の `exponentiate` (netmeta と netsplit: 推定値と区間。標準誤差・z・p・入力の対比は変えません。summary.netmeta の「Original data」と同じ) と、`netleague` 自身の `exponentiate` (結果が文字の表のため) で選びます: `"auto"` (既定) は netmeta の `backtransf = TRUE`、`"never"` は `FALSE`、`"always"` は指標によらず指数変換します (netmeta にはない選択肢。Studio の例には `sm` がありません)。値は netmeta と一致します (experiments/w148/b9/03-netmeta-backtransf.txt。リーグ表は文字まで、網羅の配列 fuzz1351-tests-Cnet の70 件でも: test/netleagueBacktransfFuzz.test.ts)。`format()` のネットワークメタ分析の配置は netmeta の print とは違います (行列をすべて出す)。exp が溢れる推定値は netmeta と同じく "Inf" (digits + 1 文字に詰める) です。大きな exp は double の精度を超える桁まで出るので、その最後の桁が netmeta と違うことがあります (70 件中 1 件: netmeta の 778012582900816384.0000 に対して778012582900832896.0000。推定値の最後のビットが exp で拡大される)。 | R: netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2310,6 +2312,14 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0612 |  |  | 分布パラメータのリサイクル (`rnorm(3, mean = c(0, 10, 100))`)。 |  |
 | D0613 |  |  | R の既定以外の RNG の種類。 | R: R 本体 |
+
+<a id="unsupported-descriptive-statistics"></a>
+
+### 記述統計
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1565 | 1.48.0 | データフレームとベクトル・行列を組み合わせた `cor`・`cov` | : R の `cor(d, v)` や `cor(m, d)` は、データフレームとベクトルまたは行列を一緒に受け付け、結果のデータフレームの側にだけ名前を付けます (もう一方の名前は NULL で、`[,1]` と表示されます)。rStats.js はデータフレーム同士 (`cor(d)`・`cor(d1, d2)`: 名前つきの行列) か配列同士を受け付け、組み合わせは受け付けません: TypeError ("give 'x' and 'y' both as data frames, or neither") になります。ベクトルは 1 列のデータフレームにして渡します(`cor(d, { v })`)。experiments/w148/b9/02-cor-dataframe.txt。 | 検定; R: R 本体 |
 
 <a id="unsupported-data-frames"></a>
 

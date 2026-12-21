@@ -1,0 +1,593 @@
+sm not given: '' backtransf TRUE
+netleague random backtransf TRUE digits 2:
+  A                     B                     C                    
+A "A"                   "1.22 (1.00 to 1.49)" "1.41 (1.21 to 1.66)"
+B "1.24 (1.04 to 1.46)" "B"                   "1.11 (0.82 to 1.48)"
+C "1.40 (1.21 to 1.62)" "1.13 (0.94 to 1.37)" "C"                  
+netleague common backtransf TRUE netmeta's defaults:
+  A                         B                         C                        
+A "A"                       "1.2214 [1.0040; 1.4859]" "1.4129 [1.2053; 1.6563]"
+B "1.2358 [1.0435; 1.4634]" "B"                       "1.1052 [0.8237; 1.4829]"
+C "1.4021 [1.2129; 1.6208]" "1.1346 [0.9369; 1.3741]" "C"                      
+netleague random backtransf FALSE digits 2:
+  A                       B                       C                      
+A "A"                     "0.20 ( 0.00 to  0.40)" "0.35 ( 0.19 to  0.50)"
+B "0.21 ( 0.04 to  0.38)" "B"                     "0.10 (-0.19 to  0.39)"
+C "0.34 ( 0.19 to  0.48)" "0.13 (-0.07 to  0.32)" "C"                    
+netleague common backtransf FALSE netmeta's defaults:
+  A                           B                          
+A "A"                         "0.2000 [ 0.0040;  0.3960]"
+B "0.2117 [ 0.0426;  0.3808]" "B"                        
+C "0.3380 [ 0.1930;  0.4829]" "0.1263 [-0.0652;  0.3178]"
+  C                          
+A "0.3457 [ 0.1867;  0.5046]"
+B "0.1000 [-0.1940;  0.3940]"
+C "C"                        
+
+==== metabias(m, k.min = 3)
+Linear regression test of funnel plot asymmetry
+
+Test result: t = 1.99, df = 3, p-value = 0.1406
+Bias estimate: 1.3258 (SE = 0.6659)
+
+Details:
+- multiplicative residual heterogeneity variance (tau^2 = 0.3198)
+- predictor: standard error
+- weight:    inverse variance
+- reference: Egger et al. (1997), BMJ
+
+==== metareg(m, ~ x)
+
+Mixed-Effects Model (k = 5; tau^2 estimator: REML)
+
+tau^2 (estimated amount of residual heterogeneity):     0 (SE = 0.0258)
+tau (square root of estimated tau^2 value):             0
+I^2 (residual heterogeneity / unaccounted variability): 0.00%
+H^2 (unaccounted variability / sampling variability):   1.00
+R^2 (amount of heterogeneity accounted for):            0.00%
+
+Test for Residual Heterogeneity:
+QE(df = 3) = 2.1454, p-val = 0.5428
+
+Test of Moderators (coefficient 2):
+QM(df = 1) = 0.0819, p-val = 0.7747
+
+Model Results:
+
+         estimate      se    zval    pval    ci.lb   ci.ub    
+intrcpt    0.1707  0.1972  0.8658  0.3866  -0.2158  0.5572    
+x          0.0165  0.0576  0.2862  0.7747  -0.0964  0.1294    
+
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+metabias.meta               package:meta               R Documentation
+
+_T_e_s_t _f_o_r _f_u_n_n_e_l _p_l_o_t _a_s_y_m_m_e_t_r_y
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Test for funnel plot asymmetry, based on rank correlation or
+     linear regression method.
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'meta'
+     metabias(
+       x,
+       method.bias = x$method.bias,
+       plotit = FALSE,
+       correct = FALSE,
+       k.min = 10,
+       ...
+     )
+     
+     ## S3 method for class 'metabias'
+     print(
+       x,
+       digits = gs("digits"),
+       digits.stat = gs("digits.stat"),
+       digits.pval = max(gs("digits.pval"), 2),
+       digits.se = gs("digits.se"),
+       digits.tau2 = gs("digits.tau2"),
+       scientific.pval = gs("scientific.pval"),
+       big.mark = gs("big.mark"),
+       zero.pval = gs("zero.pval"),
+       JAMA.pval = gs("JAMA.pval"),
+       text.tau2 = gs("text.tau2"),
+       details.methods = gs("details"),
+       ...
+     )
+     
+     metabias(x, ...)
+     
+     ## Default S3 method:
+     metabias(
+       x,
+       seTE,
+       method.bias = "Egger",
+       plotit = FALSE,
+       correct = FALSE,
+       k.min = 10,
+       ...
+     )
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: An object of class ‘meta’ or estimated treatment effect in
+          individual studies.
+
+method.bias: A character string indicating which test is to be used
+          (see Details), can be abbreviated.
+
+  plotit: A logical indicating whether a plot should be produced (see
+          Details).
+
+ correct: A logical indicating whether a continuity corrected statistic
+          is used for rank correlation tests.
+
+   k.min: Minimum number of studies to perform test for funnel plot
+          asymmetry.
+
+     ...: Additional arguments passed on to ‘rma.uni’.
+
+  digits: Minimal number of significant digits for estimates, see
+          ‘print.default’.
+
+digits.stat: Minimal number of significant digits for z- or t-value of
+          test for test of funnel plot asymmetry, see ‘print.default’.
+
+digits.pval: Minimal number of significant digits for p-value of test
+          for test of funnel plot asymmetry, see ‘print.default’.
+
+digits.se: Minimal number of significant digits for standard errors,
+          see ‘print.default’.
+
+digits.tau2: Minimal number of significant digits for residual
+          heterogeneity variance, see ‘print.default’.
+
+scientific.pval: A logical specifying whether p-values should be
+          printed in scientific notation, e.g., 1.2345e-01 instead of
+          0.12345.
+
+big.mark: A character used as thousands separator.
+
+zero.pval: A logical specifying whether p-values should be printed with
+          a leading zero.
+
+JAMA.pval: A logical specifying whether p-values for test of overall
+          effect should be printed according to JAMA reporting
+          standards.
+
+text.tau2: Text printed to identify residual heterogeneity variance
+          tau^2.
+
+details.methods: A logical specifying whether details on statistical
+          methods should be printed.
+
+    seTE: Standard error of estimated treatment effect (mandatory if
+          ‘x’ not of class ‘meta’).
+
+_D_e_t_a_i_l_s:
+
+     Functions to conduct rank correlation or linear regression tests
+     for funnel plot asymmetry.
+
+  _C_l_a_s_s_i_c _g_e_n_e_r_i_c _t_e_s_t_s:
+
+       The following tests are generic tests for funnel plot asymmetry
+       which only require estimates of the treatment effect and
+       corresponding standard errors. Accordingly, these are the only
+       tests provided by R function ‘metabias.default’.
+
+       If argument ‘method.bias’ is ‘"Begg"’, the test statistic is
+       based on the rank correlation between standardised treatment
+       estimates and variance estimates of estimated treatment effects;
+       Kendall's tau is used as correlation measure (Begg & Mazumdar,
+       1994). The test statistic follows a standard normal
+       distribution. By default (if ‘correct’ is FALSE), no continuity
+       correction is utilised (Kendall & Gibbons, 1990).
+
+       If argument ‘method.bias’ is ‘"Egger"’, the test statistic is
+       based on a weighted linear regression of the treatment effect on
+       its standard error (Egger et al., 1997). The test statistic
+       follows a t distribution with ‘number of studies - 2’ degrees of
+       freedom.
+
+       If argument ‘method.bias’ is ‘"Thompson"’, the test statistic is
+       based on a weighted linear regression of the treatment effect on
+       its standard error using an additive between-study variance
+       component denoted as methods (3a) - (3d) in Thompson & Sharp
+       (1999). The test statistic follows a t distribution with ‘number
+       of studies - 2’ degrees of freedom.
+
+
+  _T_e_s_t_s _f_o_r _m_e_t_a-_a_n_a_l_y_s_i_s _w_i_t_h _b_i_n_a_r_y _o_u_t_c_o_m_e_s:
+
+       The following tests for funnel plot asymmetry are only available
+       for meta-analyses comparing two binary outcomes, i.e.
+       meta-analyses generated with the ‘metabin’ function. The only
+       exception is the test by Peters et al. (2006) which can also be
+       used in a meta-analysis of single proportions generated with
+       ‘metaprop’.
+
+       If argument ‘method.bias’ is ‘"Harbord"’, the test statistic is
+       based on a weighted linear regression utilising efficient score
+       and score variance (Harbord et al., 2006, 2009). The test
+       statistic follows a t distribution with ‘number of studies - 2’
+       degrees of freedom.
+
+       In order to calculate an arcsine test for funnel plot asymmetry
+       (Rücker et al., 2008), one has to use the ‘metabin’ function
+       with argument ‘sm = "ASD"’ as input to the ‘metabias’ command.
+       The three arcsine tests described in Rücker et al. (2008) can be
+       calculated by setting ‘method.bias’ to ‘"Begg"’, ‘"Egger"’ and
+       ‘"Thompson"’, respectively.
+
+       If argument ‘method.bias’ is ‘"Macaskill"’, the test statistic
+       is based on a weighted linear regression of the treatment effect
+       on the total sample size with weights reciprocal to the variance
+       of the average event probability (Macaskill et al., 2001,
+       _method FPV_). The test statistic follows a t distribution with
+       ‘number of studies - 2’ degrees of freedom.
+
+       If argument ‘method.bias’ is ‘"Peters"’, the test statistic is
+       based on a weighted linear regression of the treatment effect on
+       the inverse of the total sample size with weights reciprocal to
+       the variance of the average event probability (Peters et al.,
+       2006). The test statistic follows a t distribution with ‘number
+       of studies - 2’ degrees of freedom. Note, this test is a variant
+       of Macaskill et al. (2001), _method FPV_, using the inverse
+       sample size as covariate.
+
+       If argument ‘method.bias’ is ‘"Schwarzer"’, the test statistic
+       is based on the rank correlation between a standardised cell
+       frequency and the inverse of the variance of the cell frequency;
+       Kendall's tau is used as correlation measure (Schwarzer et al.,
+       2007). The test statistic follows a standard normal
+       distribution. By default (if ‘correct’ is FALSE), no continuity
+       correction is utilised (Kendall & Gibbons, 1990).
+
+       Finally, for meta-analysis of diagnostic test accuracy studies,
+       if argument ‘method.bias’ is ‘"Deeks"’, the test statistic is
+       based on a weighted linear regression of the log diagnostic odds
+       ratio on the inverse of the squared effective sample size using
+       the effective sample size as weights (Deeks et al., 2005). The
+       test statistic follows a t distribution with ‘number of studies
+       - 2’ degrees of freedom.
+
+
+  _T_e_s_t _f_o_r _t_h_e _s_t_a_n_d_a_r_d_i_s_e_d _m_e_a_n _d_i_f_f_e_r_e_n_c_e:
+
+       If argument ‘method.bias’ is ‘"Pustejovsky"’, the test statistic
+       is based on a weighted linear regression of the treatment effect
+       on the square root of the sum of the inverse group sample sizes
+       using the treatment effect variance as weights (Pustejovsky &
+       Rodgers, 2019). The test statistic follows a t distribution with
+       ‘number of studies - 2’ degrees of freedom.
+
+
+  _R_e_c_o_m_m_e_n_d_a_t_i_o_n_s _a_n_d _d_e_f_a_u_l_t _s_e_t_t_i_n_g_s:
+
+       Following recommendations by Sterne et al. (2011), by default, a
+       test for funnel plot asymmetry is only conducted if the number
+       of studies is ten or larger (argument ‘k.min = 10’). This
+       behaviour can be changed by setting a smaller value for argument
+       ‘k.min’. Note, the minimum number of studies is three.
+
+       If argument ‘method.bias’ is missing, the Harbord test
+       (‘method.bias = "Harbord"’) is used in meta-analyses with a
+       binary outcome for the odds ratio and Deeks' test (‘method.bias
+       = "Deeks"’) for the diagnostic odds ratios. In all other
+       settings, the Egger test (‘method.bias = "Egger"’) is used
+       (Sterne et al., 2011).
+
+       No test for funnel plot asymmetry is conducted in meta-analyses
+       with subgroups.
+
+
+     If argument ‘plotit = TRUE’, a scatter plot is shown if argument
+     ‘method.bias’ is equal to ‘"Begg"’, ‘"Egger"’, ‘"Thompson"’,
+     ‘"Harbord"’, or ‘"Deeks"’.
+
+_V_a_l_u_e:
+
+     A list with class ‘metabias’ containing the following components
+     if a test for funnel plot asymmetry is conducted:
+
+statistic: Test statistic.
+
+      df: The degrees of freedom of the test statistic in the case that
+          it follows a t distribution.
+
+    pval: The p-value for the test.
+
+estimate: Estimates used to calculate test statisic.
+
+  method: A character string indicating what type of test was used.
+
+   title: Title of Cochrane review.
+
+ complab: Comparison label.
+
+ outclab: Outcome label.
+
+var.model: A character string indicating whether none, multiplicative,
+          or additive residual heterogeneity variance was assumed.
+
+method.bias: As defined above.
+
+       x: Meta-analysis object.
+
+ version: Version of R package *meta* used to create object.
+
+     Or a list with the following elements if test is not conducted due
+     to the number of studies:
+
+       k: Number of studies in meta-analysis.
+
+   k.min: Minimum number of studies to perform test for funnel plot
+          asymmetry.
+
+ version: Version of R package *meta* used to create object.
+
+_A_u_t_h_o_r(_s):
+
+     Guido Schwarzer <mailto:guido.schwarzer@uniklinik-freiburg.de>
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Begg CB & Mazumdar M (1994): Operating characteristics of a rank
+     correlation test for publication bias. _Biometrics_, *50*,
+     1088-101
+
+     Deeks JJ, Macaskill P, Irwig L (2005): The performance of tests of
+     publication bias and other sample size effects in systematic
+     reviews of diagnostic test accuracy was assessed. _Journal of
+     Clinical Epidemiology_, *58*:882-93
+
+     Egger M, Smith GD, Schneider M & Minder C (1997): Bias in
+     meta-analysis detected by a simple, graphical test. _British
+     Medical Journal_, *315*, 629-34
+
+     Harbord RM, Egger M & Sterne J (2006): A modified test for
+     small-study effects in meta-analyses of controlled trials with
+     binary endpoints. _Statistics in Medicine_, *25*, 3443-57
+
+     Harbord RM, Harris RJ, Sterne JAC (2009): Updated tests for
+     small-study effects in meta–analyses. _The Stata Journal_, *9*,
+     197-210
+
+     Kendall M & Gibbons JD (1990): _Rank Correlation Methods_. London:
+     Edward Arnold
+
+     Macaskill P, Walter SD, Irwig L (2001): A comparison of methods to
+     detect publication bias in meta-analysis. _Statistics in
+     Medicine_, *20*, 641-54
+
+     Peters JL, Sutton AJ, Jones DR, Abrams KR & Rushton L (2006):
+     Comparison of two methods to detect publication bias in
+     meta-analysis. _Journal of the American Medical Association_,
+     *295*, 676-80
+
+     Pustejovsky JE, Rodgers MA (2019): Testing for funnel plot
+     asymmetry of standardized mean differences. _Research Synthesis
+     Methods_, *10*, 57-71
+
+     Rücker G, Schwarzer G, Carpenter JR (2008): Arcsine test for
+     publication bias in meta-analyses with binary outcomes.
+     _Statistics in Medicine_, *27*, 746-63
+
+     Schwarzer G, Antes G & Schumacher M (2007): A test for publication
+     bias in meta-analysis with sparse binary data. _Statistics in
+     Medicine_, *26*, 721-33
+
+     Sterne, JAC et al. (2011): Recommendations for examining and
+     interpreting funnel plot asymmetry in meta-analyses of randomised
+     controlled trials. _BMJ (Clinical research ed.)_, *343*, 1
+
+     Thompson SG & Sharp, SJ (1999): Explaining heterogeneity in
+     meta-analysis: a comparison of methods, _Statistics in Medicine_,
+     *18*, 2693-708
+
+_S_e_e _A_l_s_o:
+
+     ‘funnel’, ‘funnel.meta’, ‘metabin’, ‘metacont’, ‘metagen’
+
+_E_x_a_m_p_l_e_s:
+
+     data(Olkin1995)
+     ma1 <- metabin(ev.exp, n.exp, ev.cont, n.cont,
+       data = Olkin1995, subset = 1:10, sm = "RR", method = "I")
+     
+     metabias(ma1)
+     metabias(ma1, plotit = TRUE)
+     
+     metabias(ma1, method.bias = "Begg")
+     metabias(ma1, method.bias = "Begg", correct = TRUE)
+     
+     metabias(ma1, method.bias = "Schwarzer")
+     metabias(ma1, method.bias = "Egger")$pval
+     
+     # Arcsine test (based on linear regression)
+     #
+     ma1.as <- update(ma1, sm = "ASD")
+     metabias(ma1.as)
+     # Same result (using function metabias.default)
+     metabias(ma1.as$TE, ma1.as$seTE)
+     
+     # No test for funnel plot asymmetry calculated
+     #
+     ma2 <- update(ma1, subset = 1:5)
+     metabias(ma2)
+     
+     ma3 <- update(ma1, subset = 1:2)
+     metabias(ma3)
+     
+     # Test for funnel plot asymmetry calculated (use of argument k.min)
+     #
+     metabias(ma2, k.min = 5)
+     
+
+metareg.meta               package:meta                R Documentation
+
+_M_e_t_a-_r_e_g_r_e_s_s_i_o_n
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Meta-regression for objects of class ‘meta’. This is a wrapper
+     function for the R function ‘rma.uni’ in the R package *metafor*
+     (Viechtbauer 2010).
+
+_U_s_a_g_e:
+
+     ## S3 method for class 'meta'
+     metareg(
+       x,
+       formula,
+       method.tau = x$method.tau,
+       hakn = x$method.random.ci == "HK",
+       level.ma = x$level.ma,
+       intercept = TRUE,
+       ...
+     )
+     
+     metareg(x, ...)
+     
+     ## Default S3 method:
+     metareg(x, ...)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: An object of class ‘meta’.
+
+ formula: Either a character string or a formula object.
+
+method.tau: A character string indicating which method is used to
+          estimate the between-study variance tau-squared. Either
+          ‘"FE"’, ‘"DL"’, ‘"REML"’, ‘"ML"’, ‘"HS"’, ‘"SJ"’, ‘"HE"’, or
+          ‘"EB"’, can be abbreviated.
+
+    hakn: A logical indicating whether the method by Hartung and Knapp
+          should be used to adjust test statistics and confidence
+          intervals.
+
+level.ma: The level used to calculate confidence intervals for
+          parameter estimates in the meta-regression model.
+
+intercept: A logical indicating whether an intercept should be included
+          in the meta-regression model.
+
+     ...: Additional arguments passed to R function ‘rma.uni’.
+
+_D_e_t_a_i_l_s:
+
+     This R function is a wrapper function for R function ‘rma.uni’ in
+     the R package *metafor* (Viechtbauer 2010).
+
+     Note, results are not back-transformed in printouts of
+     meta-analyses using summary measures with transformations, e.g.,
+     log risk ratios are printed instead of the risk ratio if argument
+     ‘sm = "RR"’ and logit transformed proportions are printed if
+     argument ‘sm = "PLOGIT"’.
+
+     Argument '...' can be used to pass additional arguments to R
+     function ‘rma.uni’. For example, argument ‘control’ to provide a
+     list of control values for the iterative estimation algorithm. See
+     help page of R function ‘rma.uni’ for more details.
+
+_V_a_l_u_e:
+
+     An object of class ‘c("metareg", "rma.uni", "rma")’. Please look
+     at the help page of R function ‘rma.uni’ for more details on the
+     output from this function.
+
+     In addition, a list ‘.meta’ is added to the output containing the
+     following components:
+
+x, formula, method.tau, hakn, level.ma, intercept: As defined above.
+
+    dots: Information provided in argument '...'.
+
+    call: Function call.
+
+ version: Version of R package *meta* used to create object.
+
+version.metafor: Version of R package *metafor* used to create object.
+
+_A_u_t_h_o_r(_s):
+
+     Guido Schwarzer <mailto:guido.schwarzer@uniklinik-freiburg.de>
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Viechtbauer W (2010): Conducting Meta-Analyses in R with the
+     Metafor Package. _Journal of Statistical Software_, *36*, 1-48
+
+_S_e_e _A_l_s_o:
+
+     ‘bubble’, ‘summary.meta’, ‘metagen’
+
+_E_x_a_m_p_l_e_s:
+
+     data(Fleiss1993cont)
+     # Add some (fictitious) grouping variables:
+     Fleiss1993cont$age <- c(55, 65, 55, 65, 55)
+     Fleiss1993cont$region <- c("Europe", "Europe", "Asia", "Asia", "Europe")
+     
+     ma1 <- metacont(n.psyc, mean.psyc, sd.psyc, n.cont, mean.cont, sd.cont,
+       data = Fleiss1993cont, sm = "SMD")
+     ## Not run:
+     
+     # Warning as no information on covariate is available
+     #
+     metareg(ma1)
+     ## End(Not run)
+     
+     
+     # Do meta-regression for covariate region
+     #
+     ma2 <- update(ma1, subgroup = region, tau.common = TRUE, common = FALSE)
+     metareg(ma2)
+     
+     # Same result for
+     # - tau-squared
+     # - test of heterogeneity
+     # - test for subgroup differences
+     # (as argument 'tau.common' was used to create ma2)
+     #
+     ma2
+     metareg(ma2, intercept = FALSE)
+     metareg(ma1, region)
+     
+     # Different result for
+     # - tau-squared
+     # - test of heterogeneity
+     # - test for subgroup differences
+     # (as argument 'tau.common' is - by default - FALSE)
+     #
+     ma3 <- update(ma1, subgroup = region)
+     ma3
+     
+     # Generate bubble plot
+     #
+     bubble(metareg(ma2))
+     
+     # Do meta-regression with two covariates
+     #
+     metareg(ma3, region + age)
+     
+     # Do same meta-regressions using formula notation
+     #
+     metareg(ma1, ~ region)
+     metareg(ma3, ~ region + age)
+     
+     # Print intermediate results for iterative estimation algorithm;
+     # furthermore print results with three digits.
+     #
+     metareg(ma3, region, control = list(verbose = TRUE), digits = 3)
+     
+
+
+==== help lines naming backtransf in metabias and metareg: 0 
+

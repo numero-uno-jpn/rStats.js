@@ -1767,6 +1767,7 @@
       "test/metaLevel121.test.ts",
       "test/metaMissing147.test.ts",
       "test/nan1445.test.ts",
+      "test/netmetaExponentiate.test.ts",
       "test/optionNull1443.test.ts",
       "test/options134.test.ts",
       "test/plot.test.ts",

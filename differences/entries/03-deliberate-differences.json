@@ -115,6 +115,63 @@
       ]
     },
     {
+      "id": "D1565",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "General"
+        ],
+        "ja": [
+          "意図的な違い",
+          "全般"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **`cor`, `cov` of a data frame with a vector or a matrix** (1.48.0): R's `cor(d, v)` and `cor(m, d)` take a data\n  frame together with a vector or a matrix and name only the data frame's side of the result (the other side's names\n  are NULL, printed `[,1]`). rStats.js takes data frames (`cor(d)`, `cor(d1, d2)`: named matrices) or arrays, not a mix:\n  a TypeError (\"give 'x' and 'y' both as data frames, or neither\"). Give the vector as a data frame of one column\n  (`cor(d, { v })`). experiments/w148/b9/02-cor-dataframe.txt.",
+        "ja": "- **データフレームとベクトル・行列を組み合わせた `cor`・`cov`** (1.48.0): R の `cor(d, v)` や `cor(m, d)` は、データフレームと\n  ベクトルまたは行列を一緒に受け付け、結果のデータフレームの側にだけ名前を付けます (もう一方の名前は NULL で、`[,1]` と表示されます)。\n  rStats.js はデータフレーム同士 (`cor(d)`・`cor(d1, d2)`: 名前つきの行列) か配列同士を受け付け、組み合わせは受け付けません:\n  TypeError (\"give 'x' and 'y' both as data frames, or neither\") になります。ベクトルは 1 列のデータフレームにして渡します\n  (`cor(d, { v })`)。experiments/w148/b9/02-cor-dataframe.txt。"
+      },
+      "functions": [
+        "cor",
+        "cov"
+      ],
+      "rFunctions": [
+        "stats::cor",
+        "stats::cov"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b9/02-cor-dataframe.txt",
+        "test/corFrame.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:descriptive-statistics",
+        "area:hypothesis-tests",
+        "pkg:base-r",
+        "topic:interface",
+        "topic:output",
+        "topic:validation"
+      ]
+    },
+    {
       "id": "D0398",
       "kind": "item",
       "section": {

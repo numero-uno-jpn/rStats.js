@@ -278,6 +278,64 @@
       ]
     },
     {
+      "id": "D1564",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Small tests: Tamhane's T2, Page's test and Grubbs' test"
+        ],
+        "ja": [
+          "小さな検定: Tamhane の T2・Page の検定・Grubbs の検定"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **Grubbs' test: the two-sided p-value** (`grubbsTest`, `twoSided: true`; 1.48.0, rStats Studio's feedback on\n  1.47.0): outliers' `grubbs.test(two.sided = TRUE)` doubles the one-sided p-value and, where that is above 1, takes 2\n  minus it (2 min(p, 1 − p)), so the less evidence of an outlier, the smaller the two-sided p-value: a sample without\n  outliers (one-sided p 1) gets p 0. The same in its types 10, 11 and 20 (experiments/w148/b9/01-grubbs-types-two-sided.txt).\n  rStats.js takes min(1, 2p), as before where the one-sided p is at most 0.5 (where R's agrees); before 1.48.0 it gave\n  R's value. Report R084 (draft).",
+        "ja": "- **Grubbs の検定の両側の p 値** (`grubbsTest`、`twoSided: true`、1.48.0。rStats Studio の 1.47.0 への意見から):\n  outliers の `grubbs.test(two.sided = TRUE)` は片側の p 値を 2 倍し、1 を超えるときは 2 からそれを引きます\n  (2 min(p, 1 − p))。そのため外れ値の証拠が弱いほど両側の p 値が小さくなり、外れ値のない標本 (片側の p 1) では p 0 になります。\n  type 10・11・20 のどれでも同じです (experiments/w148/b9/01-grubbs-types-two-sided.txt)。rStats.js は min(1, 2p) をとります。\n  片側の p が 0.5 以下のとき (R と一致するところ) は今までと同じです。1.48.0 より前は R と同じ値を返していました。報告 R084 (下書き)。"
+      },
+      "functions": [
+        "grubbsTest"
+      ],
+      "rFunctions": [
+        "outliers::grubbs.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "From the outputs: with two.sided = TRUE the p-value is 2 - 2p where the one-sided p is above 0.5, in types 10, 11 and 20; a sample without outliers gets p 0 (experiments/w148/b9/01-grubbs-types-two-sided.txt)"
+      },
+      "reports": [
+        "R084"
+      ],
+      "evidence": [
+        "experiments/w148/b9/01-grubbs-types-two-sided.txt",
+        "experiments/w148/studio/01-grubbs-two-sided.txt",
+        "test/grubbsTest.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:outliers",
+        "topic:p-values"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:cancellation"
+        ]
+      }
+    },
+    {
       "id": "D1325",
       "kind": "item",
       "section": {

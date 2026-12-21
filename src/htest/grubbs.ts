@@ -32,7 +32,11 @@ export interface GrubbsTestOptions {
    * farther). Default false.
    */
   opposite?: boolean;
-  /** Use a two-sided p-value. Default false. */
+  /**
+   * Use a two-sided p-value: twice the one-sided p-value, at most 1. Default false. (outliers' `grubbs.test` reflects a
+   * doubled p-value above 1 to 2 minus it, so a sample without outliers gets a two-sided p near 0; rStats.js does not,
+   * from 1.48.0.)
+   */
   twoSided?: boolean;
 }
 
@@ -48,7 +52,10 @@ export interface GrubbsTestResult extends DataUsageResult {
   statistic: [number, number];
   /** Names corresponding to the two entries of `statistic`. */
   statisticName: ["G", "U"];
-  /** P-value for the selected tail and sidedness. */
+  /**
+   * P-value for the selected tail and sidedness: the one-sided upper-tail probability of G, or with `twoSided` twice
+   * that, at most 1.
+   */
   pValue: number;
   /** Text description of the alternative hypothesis. */
   alternative: string;
@@ -148,6 +155,7 @@ export function qgrubbs<T extends Vectorizable>(p: T, n: number, type: number = 
  * Grubbs' test for one outlier. Type 10 tests the value farthest from the mean (the highest or the lowest; the highest
  * on a tie), or with `opposite` the value at the other end, and reports G and U. The alternative names the value as R
  * prints it (15 significant digits). NaN observations are omitted; infinities are rejected. A constant sample has undefined statistics and p = NaN.
+ * The two-sided p-value (`twoSided`) is min(1, 2 × the one-sided p-value); outliers' reflects it to 2 − 2p above 1.
  *
  * Equivalent to R's `outliers::grubbs.test()`. Type 10 only.
  *
@@ -186,8 +194,10 @@ export function grubbsTest(x: Sample, options: GrubbsTestOptions = {}): GrubbsTe
   const moments = groupMoments([values, rest]);
   const U = ((n - 2) * moments.variance[1]!) / ((n - 1) * moments.variance[0]!);
   const tail = grubbsTail10(G, n);
-  const cdf = 1 - tail;
-  const pValue = Number.isNaN(G) ? NaN : Math.min(1, twoSided ? 2 * Math.min(cdf, tail) : tail);
+  // The two-sided p-value is twice the one-sided one, at most 1 (1.48.0, D1564). outliers' grubbs.test takes 2 - 2p when
+  // 2p is above 1 (2 min(p, 1 - p)), so a sample without outliers (one-sided p 1) gets p 0; rStats.js does not copy that
+  // (experiments/w148/b9/01-grubbs-types-two-sided.txt: the same reflection in its types 10, 11 and 20)
+  const pValue = Number.isNaN(G) ? NaN : Math.min(1, twoSided ? 2 * tail : tail);
   const direction = highest ? "highest" : "lowest";
   return reported("grubbsTest", attachUsage({
     method: "Grubbs test for one outlier",

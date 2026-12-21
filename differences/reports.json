@@ -4475,5 +4475,59 @@
         "emmeans": "2.0.4"
       }
     }
+  },
+  {
+    "id": "R084",
+    "title": "grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0",
+    "package": "outliers",
+    "component": "grubbs.test() with two.sided = TRUE (types 10, 11 and 20)",
+    "channel": "email",
+    "url": null,
+    "status": "draft",
+    "reporter": "user",
+    "dates": {
+      "found": "2026-12-22",
+      "drafted": "2026-12-22",
+      "sent": null,
+      "lastChecked": null,
+      "resolved": null
+    },
+    "drafts": [],
+    "reproductions": [],
+    "entries": [
+      "D1564"
+    ],
+    "summary": "grubbs.test(two.sided = TRUE) doubles the one-sided p-value and, where that is above 1, gives 2 minus it, so a one-sided p-value above 0.5 becomes a small two-sided one: a sample without outliers (one-sided p 1) gets p 0. The same in types 10, 11 and 20 (outliers 0.15).",
+    "response": "",
+    "fixedIn": null,
+    "followUp": [],
+    "notes": "Found 2026-12-21 by rStats Studio (a user of rStats.js) in rStats.js 1.47.0, which copied R's value (experiments/w148/studio/FEEDBACK_1.47.0.ja.md, item 1); checked on R 2026-12-22 (experiments/w148/b9/01-grubbs-types-two-sided.txt). rStats.js takes min(1, 2p) from 1.48.0 (D1564). outliers has no BugReports field (DESCRIPTION: maintainer Lukasz Komsta, experiments/w148/b9/01b-outliers-description.txt): e-mail to the maintainer. Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21). Before sending: check with an outside reader (ChatGPT) whether it is known or fixed (memory feedback-r-report-chatgpt-precheck). Clean room: from the outputs and the help page only.",
+    "bugReport": {
+      "title": "grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0",
+      "to": "e-mail: the maintainer of outliers (Lukasz Komsta, address in DESCRIPTION)",
+      "body": "With two.sided = TRUE, grubbs.test() doubles the one-sided p-value and, where the doubled value is above 1, returns 2 minus it. The result is 2 min(p, 1 - p) of the one-sided p: the weaker the evidence of an outlier, the smaller the two-sided p-value once p passes 0.5. On a sample without any outlier (one-sided p = 1) the two-sided p-value is 0, which reads as a highly significant outlier. The same happens in types 10, 11 and 20, and with opposite = TRUE (where the one-sided p is often near 1). Where the one-sided p is at most 0.5 the two-sided value is twice it, as expected.",
+      "reproduction": {
+        "code": "library(outliers)\nx <- c(18, 24, 16, 28, 21, 31, 19, 27, 14, 29, 22, 33, 17, 25, 20, 30, 15, 26, 23, 34, 18, 29, 21, 32)\ngrubbs.test(x)$p.value\ngrubbs.test(x, two.sided = TRUE)$p.value\ny <- c(3.1, 2.4, 2.9, 3.3, 2.8, 3.0, 2.7, 3.2, 2.6, 3.4)\ngrubbs.test(y, opposite = TRUE)$p.value\ngrubbs.test(y, opposite = TRUE, two.sided = TRUE)$p.value\ngrubbs.test(x, type = 11)$p.value\ngrubbs.test(x, type = 11, two.sided = TRUE)$p.value\ngrubbs.test(x, type = 20)$p.value\ngrubbs.test(x, type = 20, two.sided = TRUE)$p.value",
+        "expected": "The two-sided p-value min(1, 2p) of the one-sided p: 1 for x (type 10, one-sided 1), 1 for y with opposite = TRUE (one-sided 0.685), 1 for type 11 (one-sided 1) and 1 for type 20 (one-sided 0.724).",
+        "script": "experiments/repro/R084.R",
+        "observed": "> library(outliers)\n> x <- c(18, 24, 16, 28, 21, 31, 19, 27, 14, 29, 22, 33, 17, 25, 20, 30, 15, 26, 23, 34, 18, 29, 21, 32)\n> grubbs.test(x)$p.value\n[1] 1\n> grubbs.test(x, two.sided = TRUE)$p.value\n[1] 0\n> y <- c(3.1, 2.4, 2.9, 3.3, 2.8, 3.0, 2.7, 3.2, 2.6, 3.4)\n> grubbs.test(y, opposite = TRUE)$p.value\n[1] 0.6853078\n> grubbs.test(y, opposite = TRUE, two.sided = TRUE)$p.value\n[1] 0.6293843\n> grubbs.test(x, type = 11)$p.value\n[1] 1\n> grubbs.test(x, type = 11, two.sided = TRUE)$p.value\n[1] 0\n> grubbs.test(x, type = 20)$p.value\n        1 \n0.7242614 \n> grubbs.test(x, type = 20, two.sided = TRUE)$p.value\n        1 \n0.5514772 ",
+        "observedOn": "R version 4.6.2 (2026-10-29)"
+      },
+      "environment": [
+        "x86_64 Linux (Docker image, R 4.6.2), outliers 0.15"
+      ],
+      "analysis": "From the outputs only (experiments/w148/b9/01-grubbs-types-two-sided.txt, six samples, types 10, 11 and 20, opposite FALSE and TRUE): in every case the two-sided p-value is 2p where 2p <= 1 and 2 - 2p where 2p > 1, p the one-sided p-value of the same call without two.sided. Type 10's one-sided p is an upper-tail (Bonferroni-type) probability of G, so a two-sided version is twice it capped at 1; reflecting it about 0.5 has no meaning as a tail probability.",
+      "suggestion": "Cap the doubled p-value at 1 (p <- min(1, 2 * p)) instead of reflecting it.",
+      "severity": "medium",
+      "evidence": [
+        "experiments/w148/b9/01-grubbs-types-two-sided.R",
+        "experiments/w148/b9/01-grubbs-types-two-sided.txt",
+        "experiments/w148/studio/01-grubbs-two-sided.R",
+        "experiments/w148/studio/01-grubbs-two-sided.txt"
+      ],
+      "versions": {
+        "outliers": "0.15"
+      }
+    }
   }
 ]

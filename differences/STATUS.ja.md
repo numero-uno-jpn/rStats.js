@@ -2,7 +2,7 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1563 件 (箇条書き 1121、表の行 442)、報告 83 件。
+項目 1566 件 (箇条書き 1124、表の行 442)、報告 84 件。
 
 ## 分類ごと
 
@@ -10,25 +10,25 @@
 |---|---|---|
 | `r-inaccurate` | 236 | R の数値が不正確 (rStats.js の方が真の値に近い) |
 | `r-fails` | 407 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 136 | R の誤り (疑い・確定)。rStats.js は真似ない |
-| `design-choice` | 650 | rStats.js の設計上の選択 |
+| `r-bug` | 137 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `design-choice` | 651 | rStats.js の設計上の選択 |
 | `matched` | 64 | R に合わせたもの (R の癖も含む) |
-| `unsupported` | 34 | rStats.js にない R の機能 |
+| `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 36 | 背景の説明 |
 
 ## R の誤りの判定
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1412 | 該当しない |
+| `n/a` | 1414 | 該当しない |
 | `suspected` | 90 | 疑い |
-| `confirmed` | 54 | 確定 |
+| `confirmed` | 55 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1563 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1566 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 309 | 13 | 28 | 16 | 236 | 6 |  | 10 |
+| 意図的な違い | 310 | 13 | 28 | 16 | 236 | 6 | 1 | 10 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -44,7 +44,7 @@
 | 試験デザインの標本サイズと検出力 | 28 | 5 | 5 | 5 | 13 |  |  |  |
 | メタアナリシス | 5 | 1 |  |  | 3 | 1 |  |  |
 | 混合モデルの confint と simulate | 20 | 3 | 7 | 3 | 7 |  |  |  |
-| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 12 |  | 2 | 1 | 8 | 1 |  |  |
+| 小さな検定: Tamhane の T2・Page の検定・Grubbs の検定 | 13 |  | 2 | 2 | 8 | 1 |  |  |
 | 多変量解析: manova・lda・cancor | 10 |  | 2 | 2 | 3 |  |  | 3 |
 | クラスタ分析と古典的多次元尺度法: dist・hclust・kmeans・cmdscale | 28 | 4 | 6 | 6 | 11 | 1 |  |  |
 | 自己相関・対応分析・非計量の尺度法 (1.11.0) | 32 |  | 3 | 5 | 20 | 1 | 1 | 2 |
@@ -56,7 +56,7 @@
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
 | 管理図と一対比較 (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 63 | 4 | 9 | 12 | 29 | 2 | 1 | 6 |
+| 時系列とメタ分析 (1.20.0) | 64 | 4 | 9 | 12 | 30 | 2 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | 推定周辺平均 (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
@@ -81,10 +81,10 @@
 | 確率分布 (`distributions`) | 206 | 86 | 63 | 7 | 41 | 7 | 1 | 1 |
 | 乱数 (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | 特殊関数 (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| 記述統計 (`descriptive-statistics`) | 66 | 8 | 21 | 3 | 28 | 5 |  | 1 |
+| 記述統計 (`descriptive-statistics`) | 67 | 8 | 21 | 3 | 28 | 5 | 1 | 1 |
 | データフレーム (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | データファイル (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| 検定 (`hypothesis-tests`) | 187 | 40 | 47 | 21 | 66 | 10 | 1 | 2 |
+| 検定 (`hypothesis-tests`) | 189 | 40 | 47 | 22 | 66 | 10 | 2 | 2 |
 | 多重比較 (`multiple-comparisons`) | 30 | 4 | 7 | 1 | 16 | 1 | 1 |  |
 | 効果量・検出力・標本サイズ (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | 一致度・信頼性・因子分析 (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
@@ -94,7 +94,7 @@
 | 回帰 (`regression`) | 142 | 15 | 31 | 4 | 77 | 7 | 1 | 7 |
 | 混合モデル (`mixed-models`) | 79 | 7 | 19 | 5 | 44 |  | 2 | 2 |
 | 生存時間解析 (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
-| メタ分析 (`meta-analysis`) | 80 | 14 | 14 | 5 | 36 | 5 | 3 | 3 |
+| メタ分析 (`meta-analysis`) | 81 | 14 | 14 | 5 | 37 | 5 | 3 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 50 | 6 | 11 | 4 | 23 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 67 | 4 | 12 | 13 | 29 | 3 | 1 | 5 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 456 | 60 | 112 | 39 | 218 | 13 | 6 | 8 |
+| `base-r` | 457 | 60 | 112 | 39 | 218 | 13 | 7 | 8 |
 | `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
 | `emmeans` | 42 | 7 | 10 | 3 | 17 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
@@ -140,10 +140,10 @@
 | `car` | 10 |  | 7 |  | 3 |  |  |  |
 | `coxme` | 10 | 1 | 2 | 1 | 5 |  |  | 1 |
 | `exact2x2` | 10 | 2 | 1 | 1 | 6 |  |  |  |
+| `netmeta` | 10 |  | 1 |  | 9 |  |  |  |
 | `e1071` | 9 | 2 | 2 | 2 | 2 | 1 |  |  |
 | `effectsize` | 9 | 1 | 4 |  | 4 |  |  |  |
 | `glmnet` | 9 | 2 |  | 1 | 5 |  |  | 1 |
-| `netmeta` | 9 |  | 1 |  | 8 |  |  |  |
 | `pracma` | 9 | 2 | 6 |  | 1 |  |  |  |
 | `afex` | 8 |  | 4 |  | 4 |  |  |  |
 | `mcr` | 8 | 2 | 1 | 2 | 3 |  |  |  |
@@ -167,12 +167,12 @@
 | `equivalence` | 4 |  | 1 | 1 | 2 |  |  |  |
 | `lawstat` | 4 | 1 |  |  | 3 |  |  |  |
 | `nortest` | 4 |  | 1 | 1 | 2 |  |  |  |
+| `outliers` | 4 | 1 |  | 2 | 1 |  |  |  |
 | `polycor` | 4 | 1 | 3 |  |  |  |  |  |
 | `quantreg` | 4 | 1 |  |  |  | 1 |  | 2 |
 | `qvcalc` | 4 | 1 | 2 |  |  |  |  | 1 |
 | `cobalt` | 3 |  |  |  | 3 |  |  |  |
 | `Matrix` | 3 |  |  |  | 3 |  |  |  |
-| `outliers` | 3 | 1 |  | 1 | 1 |  |  |  |
 | `powerSurvEpi` | 3 | 1 | 1 | 1 |  |  |  |  |
 | `WebPower` | 3 | 1 | 1 |  | 1 |  |  |  |
 | `WeightIt` | 3 |  |  |  | 2 |  | 1 |  |
@@ -201,21 +201,21 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 106 | 遠い裾と非常に小さい確率 | 55 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 87 | 引き算や近い値による桁落ち | 39 | 16 | 3 | 20 | 3 |  | 6 |
-| `overflow` | 326 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 66 | 2 |  | 4 |
+| `overflow` | 327 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 67 | 2 |  | 4 |
 | `scale` | 174 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 101 | 1 | 47 |  |  | 2 |
 | `ties` | 70 | 同順位 | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
 | `degenerate` | 252 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 64 | 23 | 119 | 12 | 1 | 14 |
 | `missing` | 164 | 欠測値 (データの NA・NaN) | 1 | 59 | 16 | 73 | 11 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
+| `validation` | 215 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 3 | 1 |
 | `convergence` | 242 | 反復と最適化: 止まる所、最大点、初期値 | 49 | 51 | 17 | 96 | 11 | 3 | 15 |
 | `random` | 120 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 50 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 4 |  | 1 |
 | `large` | 72 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  | 1 |
-| `interface` | 112 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 8 | 74 | 4 | 4 |  |
-| `output` | 220 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 132 | 10 | 2 | 9 |
+| `interface` | 113 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 8 | 74 | 4 | 5 |  |
+| `output` | 222 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 133 | 10 | 3 | 9 |
 | `intervals` | 148 | 信頼区間と予測区間 | 17 | 36 | 18 | 61 | 9 | 5 | 2 |
-| `p-values` | 100 | p 値と検定統計量 | 20 | 15 | 12 | 47 | 6 |  |  |
+| `p-values` | 101 | p 値と検定統計量 | 20 | 15 | 13 | 47 | 6 |  |  |
 | `r-version` | 72 | R やパッケージの版による | 26 | 11 | 16 | 13 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
@@ -271,7 +271,7 @@
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 68 | 9 | 13 | 13 | 19 | 9 | 1 | 4 |
-| 1.48.0 | 9 | 2 | 1 | 3 | 1 | 1 |  | 1 |
+| 1.48.0 | 12 | 2 | 1 | 4 | 2 | 1 | 1 | 1 |
 
 ## R やパッケージの作者への報告
 
@@ -360,6 +360,7 @@
 | R081 | emmeans | emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged | 候補 |  |  | D1548 |
 | R082 | emmeans | ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable | 候補 |  |  | D1554 |
 | R083 | emmeans | Documentation: the scale on which emmeans()'s offset is added when regrid is given | 候補 |  |  | D1549 |
+| R084 | outliers | grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0 | 文案あり |  |  | D1564 |
 
 ## R の誤りが疑われる・確かめられた項目
 
@@ -424,6 +425,7 @@
 | D1051 | 疑い | lme4 |  | 分散パラメータのある family のブートストラップの標準偏差 (method: "boot" の confintGlmer、1.35.0): lme4 の confint(method = "boot") … |
 | D1053 | 疑い | lme4 |  | 二項分布の cbind() の応答で newdata を与えた simulate (simulateGlmer、1.35.0): lme4 は試行回数を newdata ではなく当てはめから取ります (当てはめの 56 … |
 | D1105 | 疑い | lme4 |  | 2 つの変量項のうち最初を残す re.form での simulate と bootMer (simulateLmer、bootMerLmer; 1.35.1): re.form が ~ (1 — S) の y ~ A … |
+| D1564 | 確定 | outliers | R084 | Grubbs の検定の両側の p 値 (grubbsTest、twoSided: true、1.48.0。rStats Studio の 1.47.0 への意見から): outliers の … |
 | D1328 | 疑い | PMCMRplus |  | 段階的減少の傾向検定での最初の用量の置換 p 値 (1.35.1): PMCMRplus は対立仮説にかかわらず min(1, 2 P(Z ≥ z)) をとり、負の統計量ではすべて 1 になります。rStats.js … |
 | D1208 | 疑い | base-r |  | オフセット 1e8 で群内で定数の応答の manova (manova, 1.35.1): R の残差のランクの判定は丸めの範囲にあり (1e8 では 35 回の判定のうち 3 … |
 | D1209 | 疑い |  |  | 空の宣言された水準があり、すべての水準に事前確率を与える lda (lda, 1.35.1): R はほかの水準の事前確率を再正規化せずに保ち (0.3、0.2)、判別次元を 1 つ多く当てはめます (2 … |
@@ -582,6 +584,7 @@
 - R081 candidate: decide whether to send (emmeans: emtrends of a clm with a scale model in mode mean.class: wrong trends, one row, the trend variable named as averaged)
 - R082 candidate: decide whether to send (emmeans: ordinal modes of a clm stop with 'Argument eta must be a nonempty numeric vector' when no row of the grid is estimable)
 - R083 candidate: decide whether to send (emmeans: Documentation: the scale on which emmeans()'s offset is added when regrid is given)
+- R084 draft: decide whether to send (outliers: grubbs.test(two.sided = TRUE): a one-sided p-value above 0.5 is reflected, so a sample without outliers gets p = 0)
 - D1431 r-bug (confirmed) without a report: - **DescTools' JonckheereTerpstraTest with a missing value** (`jonckheereTest`, 
 - D1440 r-bug (suspected) without a report: - **runmed with na.action "na.omit"** (`runmed`, 1.43.0): R's documentation says
 - D1441 r-bug (suspected) without a report: - **fft of data with a missing value** (`fft`, 1.43.0): R's `fft` gives finite v

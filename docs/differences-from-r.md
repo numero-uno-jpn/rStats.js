@@ -19,12 +19,12 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (136)
+- [Where R is in error](#r-bug) (137)
 - [Where R fails and rStats.js returns a value](#r-fails) (407)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
-- [Deliberate differences](#design-choice) (650)
+- [Deliberate differences](#design-choice) (651)
 - [Behaviour matched to R](#matched) (64)
-- [Not supported](#unsupported) (34)
+- [Not supported](#unsupported) (35)
 - [Notes](#note) (36)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -102,6 +102,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1353 | 1.35.1 | The power of two ROC curves with the bootstrap | (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with "NaNs produced"); rStats.js bootstraps var, var and cov. | R: pROC; error of R: suspected |
 | D1431 | 1.35.1 | DescTools' JonckheereTerpstraTest with a missing value | (`jonckheereTest`, 1.43.0): DescTools leaves out an observation with an NA in x or in the groups (its p-value equals that of the data without it), as rStats.js does. The negative p-values seen in the covering arrays (-1.74, -0.17) are those of D0263 (the exact p-value on R 4.6, report R015): they occur without any missing value too (-0.196 for three groups of three with no ties, where the exact permutation p-value is 0.0036). experiments/na143-chatgpt-check2.R; experiments/fuzz1351-na-group.R (1.43.0). | R: DescTools; error of R: confirmed |
 | D1514 | 1.47.0 | boot_t_TOST's SMD bounds with glass | (`bootTTOST`; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the SMD scale to raw ones with the pooled SD (var.equal) or the average SD whatever glass says, while its t_TOST uses the SD of the group glass names (glass1: the first). rStats.js's bootTTOST converts as tTOST and t_TOST do, so with glass and SMD bounds its raw bounds (and the tests on them) differ from boot_t_TOST's; without a missing value and with equal sizes TOSTER's two SDs coincide, which hid it. experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R. | R: TOSTER; error of R: suspected |
+| D1564 | 1.48.0 | Grubbs' test: the two-sided p-value | (`grubbsTest`, `twoSided: true`; 1.48.0, rStats Studio's feedback on 1.47.0): outliers' `grubbs.test(two.sided = TRUE)` doubles the one-sided p-value and, where that is above 1, takes 2 minus it (2 min(p, 1 − p)), so the less evidence of an outlier, the smaller the two-sided p-value: a sample without outliers (one-sided p 1) gets p 0. The same in its types 10, 11 and 20 (experiments/w148/b9/01-grubbs-types-two-sided.txt). rStats.js takes min(1, 2p), as before where the one-sided p is at most 0.5 (where R's agrees); before 1.48.0 it gave R's value. Report R084 (draft). | R: outliers; error of R: confirmed; reports: R084 |
 
 <a id="r-bug-multiple-comparisons"></a>
 
@@ -1861,6 +1862,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1501 | 1.47.0 | metamean with sm "MLN" and a mean of 0 | (`metamean`; 1.47.0 check): meta counts the study in k (k = 4 of 4) with TE -Inf and weight 0; rStats.js leaves it out (k = 3, `dataUsage` reason nonFinite for TE and seTE). The pooled values are the same: metamean(n = c(10, 12, 15, 9), mean = c(2.1, 0, 3.4, 2.8), sd = c(1, 0.8, 1.2, 1.1), sm = "MLN") gives TE.common 1.0776058 and TE.random 1.0181601 in both (rStats.js 1.0776058027967745 and 1.018160145448533). experiments/w147/w1/01-batch.R. | R: meta |
 | D1533 | 1.47.0 | netmeta's Q.inconsistency with a multi-arm study whose contrasts do not close | (`netmeta`, `decompDesign`; 1.47.0): where a three-arm study's contrasts are inconsistent within `tol.multiarm` (A−B 0.373, A−C 0.634, B−C 0.262, case 130), R's Q.inconsistency is the between-designs Q with the study's contrasts closed on its alphabetically first treatment (B−C replaced by (A−C) − (A−B)): it changes with the treatments' names (2.145476 as recorded, 2.140823 with A renamed Z) and Q.heterogeneity + Q.inconsistency is not Q (2.145494 = Q − Q.heterogeneity). rStats.js's Q.inconsistency is Q − Q.heterogeneity, which does not depend on the names. experiments/w147/w3/32-netmeta-qinc.R. | R: netmeta |
 | D1546 | 1.47.0 | netmeta's reference group when none is given | (`netmeta`; 1.47.0): netmeta stores the first treatment (in its order of the treatments) as `reference.group`; rStats.js's `referenceGroup` stays null (none given). A reference given is matched as netmeta matches it. | R: netmeta |
+| D1566 | 1.48.0 | The back transformation of network meta-analyses | (`netmeta`, `netsplit`, `netleague`, `format`; 1.48.0, rStats Studio's feedback on 1.47.0): netmeta's printouts, `netsplit` and `netleague` take `backtransf` (TRUE by default: a ratio measure `sm` is shown as exp of the estimates and limits). rStats.js's `netmeta` takes `sm` (it only labels the fit, as netmeta's) and shows the scale through `format()`'s `exponentiate` (netmeta and netsplit: the estimates and limits, not the standard errors, z, p or the input contrasts, as summary.netmeta's "Original data") and `netleague`'s own `exponentiate` (its result is a table of text): `"auto"` (default) is netmeta's `backtransf = TRUE`, `"never"` its `FALSE`, and `"always"` exponentiates whatever the measure (netmeta has no such choice; Studio's example has no `sm`). The values agree with netmeta's (experiments/w148/b9/03-netmeta-backtransf.txt; the league tables to the character, also on the 70 cases of the covering array fuzz1351-tests-Cnet, test/netleagueBacktransfFuzz.test.ts). `format()`'s layout of a network meta-analysis is not netmeta's print (it shows all the matrices). An estimate whose exp overflows is netmeta's "Inf" (padded to digits + 1 characters, as netmeta's), and a large exp is printed with digits beyond a double's precision, where its last ones can differ from netmeta's (one case of the 70: 778012582900832896.0000 for 778012582900816384.0000, the estimates' last bits magnified by exp). | R: netmeta |
 
 <a id="design-choice-estimated-marginal-means"></a>
 
@@ -2309,6 +2311,14 @@ Features of R that rStats.js does not offer.
 |---|---|---|---|---|
 | D0612 |  |  | Recycling of distribution parameters (`rnorm(3, mean = c(0, 10, 100))`). |  |
 | D0613 |  |  | RNG kinds other than R's default. | R: base R |
+
+<a id="unsupported-descriptive-statistics"></a>
+
+### Descriptive statistics
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1565 | 1.48.0 | `cor`, `cov` of a data frame with a vector or a matrix | : R's `cor(d, v)` and `cor(m, d)` take a data frame together with a vector or a matrix and name only the data frame's side of the result (the other side's names are NULL, printed `[,1]`). rStats.js takes data frames (`cor(d)`, `cor(d1, d2)`: named matrices) or arrays, not a mix: a TypeError ("give 'x' and 'y' both as data frames, or neither"). Give the vector as a data frame of one column (`cor(d, { v })`). experiments/w148/b9/02-cor-dataframe.txt. | Hypothesis tests; R: base R |
 
 <a id="unsupported-data-frames"></a>
 
