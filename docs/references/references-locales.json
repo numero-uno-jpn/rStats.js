@@ -704,7 +704,13 @@
     "bloomfield1976_book": {
       "note": {
         "ja": "時系列の周波数領域解析を扱う入門書。調和解析、周期図、スペクトル平滑化などを説明し、スペクトル推定の理論的背景となる。ここでは1976年の初版を指し、後年の改訂版と区別する。",
-        "en": "An introductory textbook on frequency-domain analysis of time series. It discusses harmonic analysis, periodograms, and spectral smoothing, providing theoretical background for spectral estimation. This record refers to the 1976 first edition and should be distinguished from later revised editions."
+        "en": "An introductory textbook on frequency-domain analysis of time series. It discusses harmonic analysis, periodograms, and spectral smoothing, providing theoretical background for spectral estimation. This record refers to the 1976 first edition and should be distinguished from later revised editions.",
+        "de": "Ein einführendes Lehrbuch zur Frequenzbereichsanalyse von Zeitreihen. Es behandelt harmonische Analyse, Periodogramme und spektrale Glättung und bietet den theoretischen Hintergrund für die Spektralschätzung. Dieser Datensatz bezieht sich auf die Erstausgabe von 1976 und ist von späteren überarbeiteten Ausgaben zu unterscheiden.",
+        "es": "Libro introductorio sobre el análisis de series temporales en el dominio de la frecuencia. Explica el análisis armónico, los periodogramas y el suavizado espectral, y proporciona fundamentos teóricos para la estimación espectral. Este registro corresponde a la primera edición de 1976 y debe distinguirse de las ediciones revisadas posteriores.",
+        "fr": "Ouvrage d'introduction à l'analyse des séries temporelles dans le domaine fréquentiel. Il présente l'analyse harmonique, les périodogrammes et le lissage spectral, et fournit le cadre théorique de l'estimation spectrale. Cette notice correspond à la première édition de 1976, à distinguer des éditions révisées ultérieures.",
+        "ko": "시계열의 주파수 영역 분석을 소개하는 교재이다. 조화분석, 주기도 및 스펙트럼 평활화를 설명하며 스펙트럼 추정의 이론적 배경을 제공한다. 이 레코드는 1976년 초판을 가리키며 이후 개정판과 구분해야 한다.",
+        "pt": "Livro introdutório sobre a análise de séries temporais no domínio da frequência. Apresenta análise harmônica, periodogramas e suavização espectral, fornecendo fundamentos teóricos para a estimação espectral. Este registro refere-se à primeira edição de 1976 e deve ser distinguido das edições revisadas posteriores.",
+        "zh": "本书介绍时间序列的频域分析，讲解调和分析、周期图和谱平滑，为谱估计提供理论背景。本记录指 1976 年初版，应与之后的修订版区分。"
       }
     },
     "bonett2008": {
@@ -722,7 +728,13 @@
     "boost_math_digamma_2006": {
       "note": {
         "ja": "Boost.Math公式文書に記載されたdigamma関数の実装説明。負の引数に対する反射公式、[0,1]と[2,∞)から[1,2]への漸化式による移動、[1,2]での有理近似、大きな引数での漸近展開を説明する。",
-        "en": "Official Boost.Math documentation describing the digamma implementation. It covers the reflection formula for negative arguments, recurrence shifts from [0,1] and [2,∞) into [1,2], a rational approximation on [1,2], and an asymptotic expansion for large arguments."
+        "en": "Official Boost.Math documentation describing the digamma implementation. It covers the reflection formula for negative arguments, recurrence shifts from [0,1] and [2,∞) into [1,2], a rational approximation on [1,2], and an asymptotic expansion for large arguments.",
+        "de": "Die offizielle Boost.Math-Dokumentation beschreibt die Implementierung der Digamma-Funktion. Sie behandelt die Reflexionsformel für negative Argumente, Verschiebungen mittels Rekursion aus [0,1] und [2,∞) nach [1,2], eine rationale Approximation auf [1,2] sowie eine asymptotische Entwicklung für große Argumente.",
+        "es": "Documentación oficial de Boost.Math que describe la implementación de la función digamma. Incluye la fórmula de reflexión para argumentos negativos, desplazamientos mediante recurrencia desde [0,1] y [2,∞) hasta [1,2], una aproximación racional en [1,2] y un desarrollo asintótico para argumentos grandes.",
+        "fr": "Documentation officielle de Boost.Math décrivant l'implémentation de la fonction digamma. Elle présente la formule de réflexion pour les arguments négatifs, les transformations par récurrence de [0,1] et [2,∞) vers [1,2], une approximation rationnelle sur [1,2] et un développement asymptotique pour les grands arguments.",
+        "ko": "Boost.Math의 digamma 함수 구현을 설명하는 공식 문서이다. 음수 인수에 대한 반사 공식, 재귀식을 이용해 [0,1] 및 [2,∞)의 값을 [1,2] 구간으로 옮기는 방법, [1,2]에서의 유리 근사식과 큰 인수에 대한 점근 전개를 다룬다.",
+        "pt": "Documentação oficial do Boost.Math que descreve a implementação da função digamma. Abrange a fórmula de reflexão para argumentos negativos, deslocamentos por recorrência de [0,1] e [2,∞) para [1,2], uma aproximação racional em [1,2] e uma expansão assintótica para argumentos grandes.",
+        "zh": "Boost.Math 官方文档介绍了 digamma 函数的实现，包括负自变量的反射公式、利用递推关系将 [0,1] 和 [2,∞) 区间的自变量移至 [1,2]、在 [1,2] 上使用有理近似，以及大自变量时的渐近展开。"
       }
     },
     "boost_math_noncentral2026": {
@@ -734,13 +746,25 @@
     "borenstein_hedges_higgins_rothstein2009_corr": {
       "note": {
         "ja": "相関係数をメタ解析の効果量として統合する方法を扱う『Introduction to Meta-Analysis』第6章。相関係数の計算、Fisherのz尺度への変換、研究間で相関を統合する際の考え方を説明する。",
-        "en": "Chapter 6 of Introduction to Meta-Analysis on synthesizing correlation coefficients as effect sizes. It discusses computing correlations, transforming them to Fisher's z scale, and the rationale for pooling correlations across studies."
+        "en": "Chapter 6 of Introduction to Meta-Analysis on synthesizing correlation coefficients as effect sizes. It discusses computing correlations, transforming them to Fisher's z scale, and the rationale for pooling correlations across studies.",
+        "de": "Kapitel 6 von *Introduction to Meta-Analysis* behandelt die Zusammenführung von Korrelationskoeffizienten als Effektstärken. Es erläutert die Berechnung von Korrelationen, ihre Transformation auf die Fisher-z-Skala und die Gründe für die gepoolte Schätzung von Korrelationen über mehrere Studien hinweg.",
+        "es": "El capítulo 6 de *Introduction to Meta-Analysis* trata la síntesis de coeficientes de correlación como tamaños del efecto. Explica el cálculo de correlaciones, su transformación a la escala z de Fisher y los fundamentos para combinar correlaciones de distintos estudios.",
+        "fr": "Le chapitre 6 de *Introduction to Meta-Analysis* traite de la synthèse des coefficients de corrélation en tant que tailles d'effet. Il explique le calcul des corrélations, leur transformation sur l'échelle z de Fisher et les principes qui sous-tendent leur combinaison entre études.",
+        "ko": "『Introduction to Meta-Analysis』 제6장은 상관계수를 효과크기로 통합하는 방법을 다룬다. 상관계수의 계산, Fisher z 척도로의 변환 및 여러 연구의 상관계수를 통합하는 근거를 설명한다.",
+        "pt": "O capítulo 6 de *Introduction to Meta-Analysis* trata da síntese de coeficientes de correlação como tamanhos de efeito. Explica o cálculo das correlações, sua transformação para a escala z de Fisher e os fundamentos para combinar correlações entre estudos.",
+        "zh": "《Introduction to Meta-Analysis》第 6 章讨论将相关系数作为效应量进行综合，介绍相关系数的计算、向 Fisher z 尺度的转换，以及跨研究合并相关系数的基本原理。"
       }
     },
     "bowker1948": {
       "note": {
         "ja": "正方分割表において、対称な位置にあるセル確率が等しいという対称性を検定するBowker検定の原著論文。McNemar検定を多カテゴリの対応データへ拡張した方法として用いられる。",
-        "en": "The original paper on Bowker's test for symmetry in square contingency tables, testing whether probabilities in symmetrically placed cells are equal. It extends the McNemar approach to paired data with multiple categories."
+        "en": "The original paper on Bowker's test for symmetry in square contingency tables, testing whether probabilities in symmetrically placed cells are equal. It extends the McNemar approach to paired data with multiple categories.",
+        "de": "Der Originalartikel zu Bowkers Symmetrietest für quadratische Kontingenztafeln. Geprüft wird, ob die Wahrscheinlichkeiten in symmetrisch angeordneten Zellen gleich sind. Das Verfahren erweitert den McNemar-Ansatz auf gepaarte Daten mit mehreren Kategorien.",
+        "es": "Artículo original de la prueba de simetría de Bowker para tablas de contingencia cuadradas. Contrasta si son iguales las probabilidades de las celdas situadas en posiciones simétricas. El procedimiento extiende el enfoque de McNemar a datos apareados con múltiples categorías.",
+        "fr": "Article original du test de symétrie de Bowker pour les tableaux de contingence carrés. Il teste l'égalité des probabilités des cellules situées en positions symétriques. La méthode étend l'approche de McNemar aux données appariées comportant plusieurs catégories.",
+        "ko": "정방형 분할표에서 대칭성을 검정하는 Bowker 검정의 원논문이다. 서로 대칭 위치에 있는 셀의 확률이 같은지를 검정하며, McNemar 접근법을 여러 범주를 가진 대응 자료로 확장한다.",
+        "pt": "Artigo original do teste de simetria de Bowker para tabelas de contingência quadradas. Testa se são iguais as probabilidades das células em posições simétricas. O procedimento estende a abordagem de McNemar a dados pareados com múltiplas categorias.",
+        "zh": "本文是用于方形列联表的 Bowker 对称性检验的原始论文，检验位于对称位置的单元格概率是否相等，将 McNemar 方法扩展到具有多个类别的配对数据。"
       }
     },
     "box_cox1964": {
@@ -752,7 +776,13 @@
     "box_pierce1970": {
       "note": {
         "ja": "ARIMAモデルの残差自己相関の分布を導き、残差診断のためのBox–Pierce portmanteau検定を提示した原著論文。適合モデルの残差が白色雑音に近いかを複数ラグの自己相関から評価する。",
-        "en": "The original paper deriving the distribution of residual autocorrelations in ARIMA models and presenting the Box–Pierce portmanteau test for residual diagnostics. It assesses whether model residuals are consistent with white noise using autocorrelations across multiple lags."
+        "en": "The original paper deriving the distribution of residual autocorrelations in ARIMA models and presenting the Box–Pierce portmanteau test for residual diagnostics. It assesses whether model residuals are consistent with white noise using autocorrelations across multiple lags.",
+        "de": "Der Originalartikel leitet die Verteilung der Residuenautokorrelationen in ARIMA-Modellen her und stellt den Box-Pierce-Portmanteau-Test zur Residualdiagnostik vor. Anhand der Autokorrelationen über mehrere Verzögerungen wird beurteilt, ob die Modellresiduen mit weißem Rauschen vereinbar sind.",
+        "es": "Artículo original que deriva la distribución de las autocorrelaciones residuales en modelos ARIMA y presenta la prueba portmanteau de Box–Pierce para el diagnóstico de residuos. Evalúa si los residuos del modelo son compatibles con ruido blanco mediante las autocorrelaciones en varios retardos.",
+        "fr": "Article original qui établit la distribution des autocorrélations des résidus dans les modèles ARIMA et présente le test portemanteau de Box-Pierce pour le diagnostic des résidus. Il évalue, à partir des autocorrélations sur plusieurs retards, si les résidus du modèle sont compatibles avec un bruit blanc.",
+        "ko": "이 논문은 ARIMA 모형의 잔차 자기상관 분포를 유도하고 잔차 진단을 위한 Box–Pierce 포트맨토 검정을 제시한 원논문이다. 여러 시차의 자기상관을 이용해 모형 잔차가 백색잡음과 양립하는지를 평가한다.",
+        "pt": "Artigo original que deriva a distribuição das autocorrelações dos resíduos em modelos ARIMA e apresenta o teste portmanteau de Box–Pierce para diagnóstico dos resíduos. Avalia se os resíduos do modelo são compatíveis com ruído branco por meio das autocorrelações em várias defasagens.",
+        "zh": "本文推导了 ARIMA 模型残差自相关的分布，并提出用于残差诊断的 Box–Pierce 端口检验。该检验利用多个滞后阶数的自相关，评估模型残差是否与白噪声相符。"
       }
     },
     "boyles1991": {
@@ -764,19 +794,37 @@
     "bradley_terry1952": {
       "note": {
         "ja": "不完全ブロック計画のペア比較データからBradley–Terryモデルを導入した原著論文。対象間の勝敗確率を、能力パラメータの差に基づくロジスティック関数で表す。",
-        "en": "The original paper introducing the Bradley–Terry model for paired-comparison data from incomplete block designs. It represents the probability that one item defeats another by a logistic function of the difference in their ability parameters."
+        "en": "The original paper introducing the Bradley–Terry model for paired-comparison data from incomplete block designs. It represents the probability that one item defeats another by a logistic function of the difference in their ability parameters.",
+        "de": "Der Originalartikel führt das Bradley-Terry-Modell für Paarvergleichsdaten aus unvollständigen Blockplänen ein. Die Wahrscheinlichkeit, dass ein Objekt ein anderes besiegt, wird durch eine logistische Funktion der Differenz ihrer Fähigkeitsparameter dargestellt.",
+        "es": "Artículo original que introduce el modelo de Bradley–Terry para datos de comparaciones por pares procedentes de diseños de bloques incompletos. Representa la probabilidad de que un elemento venza a otro mediante una función logística de la diferencia entre sus parámetros de habilidad.",
+        "fr": "Article original introduisant le modèle de Bradley-Terry pour les données de comparaisons par paires issues de plans en blocs incomplets. Il représente la probabilité qu'un élément en batte un autre par une fonction logistique de la différence entre leurs paramètres de capacité.",
+        "ko": "불완전 블록 설계에서 얻은 쌍대비교 자료를 위한 Bradley–Terry 모형의 원논문이다. 한 대상이 다른 대상을 이길 확률을 두 대상의 능력 모수 차이에 대한 로지스틱 함수로 나타낸다.",
+        "pt": "Artigo original que introduz o modelo de Bradley–Terry para dados de comparações pareadas provenientes de delineamentos em blocos incompletos. Representa a probabilidade de um item vencer outro por uma função logística da diferença entre seus parâmetros de habilidade.",
+        "zh": "本文首次提出适用于不完全区组设计配对比较数据的 Bradley–Terry 模型，用两个对象能力参数之差的 logistic 函数表示其中一个对象胜过另一个对象的概率。"
       }
     },
     "brannick_potter_benitez_morris2019_hsk": {
       "note": {
         "ja": "メタ解析における異質性推定量のバイアスと精度を比較した研究。Schmidt–Hunter法、研究数kの補正を加えた方法、Hedgesのランダム効果推定量、Bonettの等重み推定量を比較し、新しいMorris推定量を提案する。Morris推定量と既存のHSk推定量を混同しない。",
-        "en": "This study compares bias and precision of heterogeneity estimators in meta-analysis. It compares Schmidt–Hunter, its k-corrected version, Hedges' random-effects estimator, and Bonett's unit-weights estimator, and proposes a new Morris estimator. The Morris estimator should not be confused with the existing HSk estimator."
+        "en": "This study compares bias and precision of heterogeneity estimators in meta-analysis. It compares Schmidt–Hunter, its k-corrected version, Hedges' random-effects estimator, and Bonett's unit-weights estimator, and proposes a new Morris estimator. The Morris estimator should not be confused with the existing HSk estimator.",
+        "de": "Diese Studie vergleicht Verzerrung und Präzision von Heterogenitätsschätzern in Metaanalysen. Verglichen werden das Schmidt-Hunter-Verfahren, dessen um k korrigierte Variante, Hedges' Random-Effects-Schätzer und Bonetts Schätzer mit gleichen Gewichten; außerdem wird ein neuer Morris-Schätzer vorgeschlagen. Dieser ist nicht mit dem bereits bestehenden HSk-Schätzer zu verwechseln.",
+        "es": "Este estudio compara el sesgo y la precisión de estimadores de heterogeneidad en metanálisis. Compara el método de Schmidt–Hunter, su versión corregida por k, el estimador de efectos aleatorios de Hedges y el estimador de pesos iguales de Bonett, y propone un nuevo estimador de Morris. Este último no debe confundirse con el estimador HSk ya existente.",
+        "fr": "Cette étude compare le biais et la précision d'estimateurs de l'hétérogénéité en méta-analyse. Elle compare la méthode de Schmidt-Hunter, sa version corrigée en fonction de k, l'estimateur à effets aléatoires de Hedges et l'estimateur à poids égaux de Bonett, puis propose un nouvel estimateur de Morris. Celui-ci ne doit pas être confondu avec l'estimateur HSk déjà existant.",
+        "ko": "이 연구는 메타분석에서 이질성 추정량의 편향과 정밀도를 비교한다. Schmidt–Hunter 방법, 연구 수 k로 보정한 방법, Hedges의 랜덤효과 추정량 및 Bonett의 동일 가중치 추정량을 비교하고 새로운 Morris 추정량을 제안한다. Morris 추정량을 기존 HSk 추정량과 혼동해서는 안 된다.",
+        "pt": "Este estudo compara o viés e a precisão de estimadores de heterogeneidade em metanálises. Compara o método de Schmidt–Hunter, sua versão corrigida por k, o estimador de efeitos aleatórios de Hedges e o estimador de pesos iguais de Bonett, e propõe um novo estimador de Morris. Este não deve ser confundido com o estimador HSk já existente.",
+        "zh": "该研究比较了荟萃分析中异质性估计量的偏倚和精度，比较 Schmidt–Hunter 方法、按研究数 k 校正的版本、Hedges 随机效应估计量和 Bonett 等权重估计量，并提出一种新的 Morris 估计量。不要将 Morris 估计量与已有的 HSk 估计量混淆。"
       }
     },
     "brant1990": {
       "note": {
         "ja": "順序ロジスティック回帰の比例オッズ仮定を評価するBrant検定を提示した論文。累積二値ロジスティックモデルを個別に適合した結果を比較し、比例性を評価する適合度検定を構成する。",
-        "en": "This paper presents the Brant test for assessing the proportional-odds assumption in ordinal logistic regression. It compares separately fitted cumulative binary logistic models and constructs goodness-of-fit tests for evaluating proportionality."
+        "en": "This paper presents the Brant test for assessing the proportional-odds assumption in ordinal logistic regression. It compares separately fitted cumulative binary logistic models and constructs goodness-of-fit tests for evaluating proportionality.",
+        "de": "Diese Arbeit stellt den Brant-Test zur Prüfung der Proportional-Odds-Annahme in der ordinalen logistischen Regression vor. Dazu werden separat angepasste kumulative binäre logistische Modelle verglichen und Anpassungstests zur Beurteilung der Proportionalität konstruiert.",
+        "es": "Este artículo presenta la prueba de Brant para evaluar el supuesto de odds proporcionales en la regresión logística ordinal. Compara modelos logísticos binarios acumulativos ajustados por separado y construye pruebas de bondad de ajuste para evaluar la proporcionalidad.",
+        "fr": "Cet article présente le test de Brant pour évaluer l'hypothèse des rapports de cotes proportionnels en régression logistique ordinale. Il compare des modèles logistiques binaires cumulatifs ajustés séparément et construit des tests d'adéquation pour évaluer la proportionnalité.",
+        "ko": "이 논문은 순서형 로지스틱 회귀의 비례오즈 가정을 평가하는 Brant 검정을 제시한다. 누적 이항 로지스틱 모형을 각각 적합한 결과를 비교하고 비례성을 평가하는 적합도 검정을 구성한다.",
+        "pt": "Este artigo apresenta o teste de Brant para avaliar a suposição de odds proporcionais na regressão logística ordinal. Compara modelos logísticos binários cumulativos ajustados separadamente e constrói testes de qualidade de ajuste para avaliar a proporcionalidade.",
+        "zh": "本文提出了用于评估有序 logistic 回归比例优势假设的 Brant 检验。该方法比较分别拟合的累积二元 logistic 模型，并构造拟合优度检验以评估比例性。"
       }
     },
     "brent1973_book": {
