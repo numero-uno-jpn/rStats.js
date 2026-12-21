@@ -211,3 +211,10 @@
   theta を出し直していた。最後の繰り返しの theta (k − prev 件の推定) を使うようにすると 19 件が完全に一致し、残り 8 件は反復の
   推定量 (PM・REML・EB・ML) の tau2 の 1e-5 の差だけ (既存の ITERATIVE の KNOWN)。src/meta/metaextra.ts、TSDoc にも書いた。
   KNOWN の W4-7 を消し、ITERATIVE を n.iter.max の条件なしにした。R の実験なし (設計した入力でなく既存の網羅の配列の 27 件で確かめた)。
+
+## 全体の試験 (Node 24、2c997d87b で)
+
+- 1166 ファイル (1 skipped)、13663 件通過 (36 skipped)、失敗 0 (experiments/w148/a1/suite2.log)。tsc --noEmit 通過、differences check
+  ok (1562 件、報告 79)、fuzz-coverage は未照合の関数 0。r-index の出力は変わらない。api-ja-extract: 未訳 0・stale 10 (TSDoc を変えた
+  ets・forecastUtils・forecastSimple・stl・rocTest・emmGrid・metaextra。docs/ja/api の印は戻した: 訳は Claude が後で)。
+- 1 回目 (e92d67d0b): 13645 通過、失敗 1 (differences の STATUS が古い: render で直した)。
