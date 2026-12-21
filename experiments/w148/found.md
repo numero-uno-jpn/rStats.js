@@ -41,3 +41,11 @@ Each line: where it was found, the case, what R does, the block that takes it.
   outputs (image rstats-rdevel-src-arm64, r91121; its small inputs in (d)) against A1's 126 cases
   (experiments/w148/a1/12-r018-rdevel.R, c19-r018-compare-out.txt); if it holds, follow R-devel (the review table of
   1.47.0: "R-devel の直しに合わせる") and update D0079 and R018's record.
+- **From B3 (experiments/w148/b3/log.md, 残り):**
+  - A2: confintLmer's profile interval of sig01 on a fit of 4 groups (experiments/w148/b3/02-lmer-weights-downstream.R,
+    the fit `fo`: y ~ x * A + (1 | g), offset o): the lower end is R 0.1387, rStats.js 0.1153, more than D0672's
+    differences (R's confint was run under suppressWarnings). It is the same without the offset (the fit of y − o), so
+    it is not B3's. Find which is right (the deviance at both ends from a refit with sig01 fixed) and record it.
+  - B5: emmeans' joint_tests, the df2 of a (confounded) row, from R's basis of the null space by an SVD (Choice 35).
+  - The tool `node scripts/na-normalize.mjs` run without arguments wrote broken changes (duplicate imports) to 19
+    unrelated files (B3 reverted them). Fix it or make it refuse to run without arguments (Claude, before P9).
