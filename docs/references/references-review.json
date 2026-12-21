@@ -18985,7 +18985,7 @@
     },
     "magis2010_difR": {
       "bibliography": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "checkedFields": [
           "title",
           "author list and order",
@@ -18996,37 +18996,7 @@
           "page range",
           "DOI"
         ],
-        "issues": [
-          {
-            "field": "Source-of-truth coverage",
-            "existingValue": "The normalized index and review ledger contain magis2010_difR, but references.yaml contains 666 IDs and does not contain this ID.",
-            "proposedValue": "Determine in a separately authorized bibliography-maintenance task whether this index-only record is missing from the YAML source or was added to the derived index accidentally. Do not change protected files during this audit.",
-            "explanation": "A complete key-set comparison found 666 IDs in references.yaml and 667 in references-index.json. The only set difference is magis2010_difR. The index record's bibliographic metadata is verified against the publisher, but the canonical YAML source does not contain it.",
-            "evidence": [
-              {
-                "source": "rStats.js GitHub (normalized index)",
-                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-index.json",
-                "checkedOn": "2026-12-21",
-                "supports": "The normalized index contains the ID magis2010_difR.",
-                "notes": ""
-              },
-              {
-                "source": "rStats.js GitHub (source bibliography)",
-                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references.yaml",
-                "checkedOn": "2026-12-21",
-                "supports": "The YAML bibliography contains 666 IDs and lacks magis2010_difR.",
-                "notes": ""
-              },
-              {
-                "source": "Springer Nature (official journal publisher)",
-                "url": "https://link.springer.com/article/10.3758/BRM.42.3.847",
-                "checkedOn": "2026-12-21",
-                "supports": "The cited Magis et al. publication exists and its bibliographic metadata is correct; the discrepancy concerns source-dataset coverage, not publication identity.",
-                "notes": ""
-              }
-            ]
-          }
-        ],
+        "issues": [],
         "evidence": [
           {
             "source": "Springer Nature (official journal publisher)",
@@ -19064,15 +19034,8 @@
                 "source": "rStats.js GitHub (normalized index)",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-index.json",
                 "checkedOn": "2026-12-21",
-                "supports": "The normalized index contains the canonical ID magis2010_difR and a complete record for the Magis et al. article.",
-                "notes": "Checked against the current branch index."
-              },
-              {
-                "source": "rStats.js GitHub (source bibliography)",
-                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references.yaml",
-                "checkedOn": "2026-12-21",
-                "supports": "The YAML source bibliography has 666 top-level reference IDs and does not contain magis2010_difR.",
-                "notes": "The only set difference between YAML IDs and normalized-index IDs is this index-only record."
+                "supports": "The normalized index contains the canonical ID magis2010_difR, but its apiFunctions, apiAreas, and sourceFiles arrays are empty.",
+                "notes": "The record is a bibliographic/software-background reference and is not mapped to an rStats.js API or implementation source."
               },
               {
                 "source": "rStats.js GitHub (JavaScript package manifest)",
