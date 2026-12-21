@@ -28957,66 +28957,105 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "issues": [
           {
-            "field": "Annotation scope: efficient-score process versus baseline-hazard estimation",
-            "existingValue": "The Japanese annotation describes the paper as background for both the cumulative score process and baseline estimation asymptotics in `survfitCoxph`.",
-            "proposedValue": "Describe the paper as deriving the asymptotic joint distribution of the time-indexed efficient-score process in the Cox proportional-hazards model under random entry, with a multivariate-normal limit and independent increments. Do not attribute the Breslow/Efron baseline cumulative-hazard estimator to this paper; verify separately whether its full derivation supports the exact cumulative-hazard variance used by `survfitCoxph`.",
-            "explanation": "The official publisher abstract explicitly concerns the score statistic evaluated at different times and its limiting Gaussian process with independent increments. It does not describe estimation of the baseline cumulative hazard. The implementation cites this paper for the variance of the predicted cumulative hazard, but the exact formula-level connection cannot be confirmed from the abstract because the full article is PDF-only.",
+            "field": "Cumulative-hazard variance attribution",
+            "existingValue": "The protected API crosswalk and source comment cite Tsiatis (1981) for the variance of the predicted cumulative hazard in `survfitCoxph`.",
+            "proposedValue": "Limit the verified annotation to the time-indexed efficient-score process and its multivariate-normal limit with independent increments. Keep the cumulative-hazard variance attribution explicitly unverified until the full article's derivation can be inspected; do not attribute Breslow/Efron baseline-hazard estimation to this paper.",
+            "explanation": "The official publisher abstract establishes the time-indexed efficient-score result under random entry. The implementation comment cites Tsiatis for cumulative-hazard variance, but the publisher makes the full text available only as a PDF and the formula-level derivation has not been checked. The note therefore states the verified result and transparently records the unresolved implementation connection.",
             "evidence": [
               {
                 "source": "Oxford Academic (official journal publisher)",
                 "url": "https://academic.oup.com/biomet/article-abstract/68/1/311/237766",
                 "checkedOn": "2026-12-21",
-                "supports": "The abstract states that the time-indexed Cox score statistic converges to a multivariate-normal process with independent increments under random entry.",
+                "supports": "The abstract states that the time-indexed score statistic in the Cox proportional-hazards model converges to a multivariate-normal process with independent increments under random entry.",
                 "notes": "The publisher indicates that the full text is available only as a PDF."
               },
               {
                 "source": "rStats.js Cox survival-curve implementation",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/survfitCoxph.ts",
                 "checkedOn": "2026-12-21",
-                "supports": "The implementation cites Tsiatis for the variance of the predicted cumulative hazard and contains a standard-error calculation combining the baseline cumulative-hazard variance term with the fitted-coefficient variance.",
-                "notes": "The exact derivation should be checked against the full article before approving this attribution."
+                "supports": "The source comment cites Tsiatis for predicted cumulative-hazard variance; the standard-error calculation includes a baseline cumulative-hazard variance term and the fitted-coefficient variance.",
+                "notes": "The exact derivation has not been matched to the full paper."
               }
             ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/68/1/311/237766",
+            "checkedOn": "2026-12-21",
+            "supports": "Title, author, journal, volume, issue, pages, DOI, and the abstract's efficient-score-process result.",
+            "notes": ""
+          },
+          {
+            "source": "rStats.js Cox survival-curve implementation",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/survfitCoxph.ts",
+            "checkedOn": "2026-12-21",
+            "supports": "The implementation's current Tsiatis citation is limited to cumulative-hazard variance; it does not establish the paper as the source of Breslow/Efron estimation.",
+            "notes": ""
           }
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       },
       "apiReference": {
         "status": "verified_with_issues",
         "issues": [
           {
             "field": "survfitCoxph methodological scope",
-            "existingValue": "The crosswalk describes this paper as a source for the Cox survival curve, baseline cumulative hazard, and counting-process formulation.",
-            "proposedValue": "Limit this paper's scope to the asymptotic distribution of the time-indexed efficient-score process and its independent-increment structure; retain the cumulative-hazard variance attribution only after full-text formula verification. Do not cite it as the source of Breslow/Efron baseline-hazard estimation.",
-            "explanation": "The source file contains an implemented `survfitCoxph` function, but implementation presence is separate from API-specification maturity. The publisher abstract supports the efficient-score process result but does not support the broad baseline-hazard-estimation scope in the crosswalk. The code's use of the paper for cumulative-hazard variance is plausible but remains unverified at formula level because the full article is not available in the retrieved publisher text.",
+            "existingValue": "The protected crosswalk describes Tsiatis (1981) as a source for the Cox survival curve, baseline cumulative hazard, and counting-process formulation.",
+            "proposedValue": "Limit Tsiatis (1981) to the asymptotic distribution of the time-indexed efficient-score process and its independent-increment structure. Retain the cumulative-hazard variance attribution only as provisional until formula-level full-text verification; do not cite it as the source of Breslow/Efron baseline-hazard estimation.",
+            "explanation": "The publisher abstract supports the efficient-score-process result but does not support the broad baseline-hazard-estimation scope in the crosswalk. The code's use of the paper for cumulative-hazard variance is plausible but remains unverified at formula level because the full article is available only as a PDF and could not be inspected.",
             "evidence": [
               {
                 "source": "Oxford Academic (official journal publisher)",
                 "url": "https://academic.oup.com/biomet/article-abstract/68/1/311/237766",
                 "checkedOn": "2026-12-21",
-                "supports": "The article's abstract concerns the time-indexed efficient-score process, not baseline-hazard estimation.",
+                "supports": "The abstract concerns the time-indexed efficient-score process, not baseline-hazard estimation.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The map currently assigns this paper to the Cox survival curve, baseline cumulative hazard, and counting-process formulation.",
                 "notes": ""
               },
               {
                 "source": "rStats.js Cox survival-curve implementation",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/survfitCoxph.ts",
                 "checkedOn": "2026-12-21",
-                "supports": "`survfitCoxph` is implemented; the source comment cites Tsiatis for cumulative-hazard variance.",
+                "supports": "The implementation cites Tsiatis for the variance of the predicted cumulative hazard.",
                 "notes": ""
               }
             ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Oxford Academic (official journal publisher)",
+            "url": "https://academic.oup.com/biomet/article-abstract/68/1/311/237766",
+            "checkedOn": "2026-12-21",
+            "supports": "Official abstract and bibliographic metadata.",
+            "notes": ""
+          },
+          {
+            "source": "rStats.js Cox survival-curve implementation",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/survfitCoxph.ts",
+            "checkedOn": "2026-12-21",
+            "supports": "Current source citation and standard-error implementation.",
+            "notes": ""
           }
         ]
       }
