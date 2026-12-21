@@ -86,3 +86,5 @@ Seven references currently have nine documented `apiReference` issues: `tukey194
 The review ledger also records a suspected duplicate pair: `newcombe1998` and `newcombe1998_independent_proportions` identify the same 1998 Newcombe article (identical DOI and PMID). Both IDs remain intact pending an explicit canonical-ID decision.
 
 All eight `newcombe1998` translations are intentionally marked `needs_review` until the linked 1999 erratum is obtained and checked; the text is provisional and is not counted as completed.
+
+In `api-reference-map.json`, `status` values such as `draft` and `scaffold` describe API-specification maturity, not whether runtime implementation code exists. Review the specification path and implementation evidence separately.
