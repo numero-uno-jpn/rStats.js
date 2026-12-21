@@ -30,3 +30,9 @@
   experiments/repro/R084.R・.json。道具: scripts/differences/reports.mjs の版を記録するパッケージに outliers を足した
   (なかったので bugReport.versions が空になった)。
 - 型 11・20 は rStats.js では未対応 (D0679、RangeError) のまま。両側の規則は type 10 だけに効く。
+
+### コーディネーターからの決まりの追加 (2026-12-22、項目 2 の作業中に受けた)
+
+- 項目 3: exponentiate に対応しない結果 (metareg・metabias など、比の尺度にする値のないもの) に `exponentiate` を明示して渡したときは、
+  "always" でも "never" でもエラーにする (渡さないとき・既定のときは今のまま)。対応する結果は Studio の理解では、メタ分析の結果・
+  metacum・metainf・subgroup・trimfill と、1.48.0 から netmeta・netleague・netsplit。違いがあれば判断待ちに書く。

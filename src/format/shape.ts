@@ -61,6 +61,12 @@ export function namedMatrix(v: Obj): { rows: ArrayLike<number>[]; rowNames?: str
   if (isStrArray(v.rows) && columnNames !== undefined && isMatrix(v.values) && v.values.length === v.rows.length && v.values[0]!.length === columnNames.length) {
     return { rows: v.values, rowNames: v.rows, colNames: columnNames };
   }
+  // (rStats.js's NamedMatrix { rowNames, colNames, values } on its own: cor, cov and covWt of a data frame, alias's
+  // complete and partial; 1.48.0. Before, it was shown under the title "values", and inside a result not at all)
+  if (Object.keys(v).every((k) => k === "rowNames" || k === "colNames" || k === "values") && isMatrix(v.values) &&
+      isStrArray(v.rowNames) && isStrArray(v.colNames) && v.values.length === v.rowNames.length && v.values[0]!.length === v.colNames.length) {
+    return { rows: v.values, rowNames: v.rowNames, colNames: v.colNames };
+  }
   if (!isMatrix(v.rows)) return undefined;
   const names = (n: unknown): string[] | undefined => (isStrArray(n) ? n : typeof n === "string" ? [n] : undefined);
   const rowNames = names(v.rowNames);

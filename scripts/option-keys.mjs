@@ -426,6 +426,9 @@ const CONDITIONS = {
   survfitCoxph: { 1: (p) => `typeof ${p[0]} === "object" && !Array.isArray(${p[0]}) && isOptionsObject(${p[1]})` },
   // geeAnova(fit, reduced) compares two fits; geeAnova(fit, options) is the sequential table
   geeAnova: { 1: (p) => `!isGeeResult(${p[1]})` },
+  // cov(d1, d2) and cor(d1, d2) of two data frames (1.48.0); cov(x, options) (src/descriptive/cov.ts)
+  cov: { 1: (p) => `isOptionsObject(${p[1]}) && !isFrameArg(${p[1]})` },
+  cor: { 1: (p) => `isOptionsObject(${p[1]}) && !isFrameArg(${p[1]})` },
 };
 
 /**
