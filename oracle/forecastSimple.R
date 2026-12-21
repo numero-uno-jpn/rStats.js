@@ -1,5 +1,7 @@
 # issue: 570
 # oracle-platform: amd64
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
 # Public outputs of forecast 9.0.2's simple methods (meanf, naive, rwf, snaive, ses, holt, hw, thetaf, croston, stlf,
 # tslm) and small functions (accuracy, ma, fourier, seasonaldummy, monthdays, easter, bizdays, dm.test, CV,
 # checkresiduals, tsCV, arimaorder, findfrequency, na.interp, tsoutliers, tsclean, seasonal / trendcycle / remainder)

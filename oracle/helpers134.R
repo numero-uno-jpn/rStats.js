@@ -1,3 +1,6 @@
+# oracle-platform: amd64
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md; x86_64 R since then, arm64 R before)
 # The exported helpers that had no comparison with R until 1.34.0, against the public functions they stand for
 # (experiments/check134-B-helpers1.R and experiments/check134-B-log.md section 3), for test/fixtures/helpers134.json:
 #   genqInterval            metafor 5.2.1: confint(rma(yi, vi, weights = a, method = "GENQ")), the tau^2 row

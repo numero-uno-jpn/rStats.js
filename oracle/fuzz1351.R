@@ -29,6 +29,18 @@ if (nzchar(ONLY)) {
   NAMES <- NAMES[keep]
   cat(sprintf("FUZZ1351_ONLY: %s\n", paste(NAMES, collapse = ", ")))
 }
+# The areas with an experiment that loads forecast (na and timeseries) are R's values under forecast 9.1.0 (1.48.0 A1:
+# experiments/w148/a1/log.md), the image rstats-oracle-amd64:4.6.2-w147b (experiments/w147/w3/forecast91/Dockerfile),
+# while the other areas keep the 4.6.2 image. On an image with an older forecast those areas are left out whole (their
+# files not touched), so that they are made only as
+#   RSTATS_ORACLE_AMD64_IMAGE=rstats-oracle-amd64:4.6.2-w147b FUZZ1351_ONLY='^fuzz1351-(na|timeseries)-' npm run oracle -- fuzz1351
+loads_forecast <- vapply(NAMES, function(nm) any(grepl("library\\(forecast\\)|forecast::", readLines(file.path("/oracle", paste0("_", nm, ".R"))))), NA)
+if (any(loads_forecast) && packageVersion("forecast") < "9.1.0") {
+  old <- unique(vapply(NAMES[loads_forecast], area_of, ""))
+  cat(sprintf("forecast %s (9.1.0 wanted): the area(s) %s left out\n", as.character(packageVersion("forecast")), paste(old, collapse = ", ")))
+  NAMES <- NAMES[!vapply(NAMES, area_of, "") %in% old]
+  if (length(NAMES) == 0) stop("forecast ", as.character(packageVersion("forecast")), ": every experiment chosen needs forecast 9.1.0 (the image rstats-oracle-amd64:4.6.2-w147b)")
+}
 rscript <- file.path(R.home("bin"), "Rscript")
 lib <- readLines("/oracle/_fuzz1351-lib.R")
 docs_of <- list()
@@ -47,7 +59,7 @@ for (nm in NAMES) {
 }
 pk <- c("jsonlite", "TOSTER", "pROC", "clinfun", "powerSurvEpi", "epiR", "survival", "cmprsk", "survivalROC", "mcr", "psych",
   "metafor", "lme4", "emmeans", "lmerTest", "pbkrtest", "boot", "MASS", "Matrix", "expm", "numDeriv", "pracma", "deSolve", "ca",
-  "splines", "Matching", "cobalt", "WeightIt", "tableone", "interactions", "mediation", "sandwich", "ordinal")
+  "splines", "Matching", "cobalt", "WeightIt", "tableone", "interactions", "mediation", "sandwich", "ordinal", "forecast")
 packages <- vapply(pk, function(p) as.character(packageVersion(p)), "")
 tj <- function(x) jsonlite::toJSON(x, auto_unbox = TRUE, digits = NA)
 # The cases of the axis largeN (one per function, some hundreds of KB each: briefs/check-1.35.1.ja.md section 4, the

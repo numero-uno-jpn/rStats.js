@@ -1,4 +1,6 @@
 # oracle-platform: amd64
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
 # The example data of the demo's Plots tab and R's values of what each figure shows, written to demo/plot-data.json
 # (npm run oracle -- demoplots). The data are R's and its packages' datasets (survival's lung, pROC's aSAH,
 # metafor's dat.bcg, netmeta's Senn2013, faithful, precip, InsectSprays, mtcars, cars, Nile, USAccDeaths,

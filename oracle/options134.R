@@ -1,4 +1,6 @@
 # oracle-platform: amd64
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
 # The options that no comparison with R used before 1.34.0 (briefs/check-2026-12/2-tests.ja.md section 1c), each
 # with values where it changes the result, for test/fixtures/options134.json (test/options134.test.ts; the trial and
 # error is in experiments/check134-X2-log.md). x86_64 R because rfree1way and forecast's simulated intervals draw
