@@ -296,7 +296,13 @@
     "andersen_gill1982": {
       "note": {
         "ja": "計数過程の理論を用いてCox回帰モデルの大標本性質を研究した論文。時変共変量や複数イベント過程を含む生存データ解析における計数過程表現と漸近理論の基礎資料である。",
-        "en": "This paper studies large-sample properties of the Cox regression model using counting-process theory. It provides foundational material on counting-process representations and asymptotic theory for survival analysis involving time-dependent covariates and multiple event processes."
+        "en": "This paper studies large-sample properties of the Cox regression model using counting-process theory. It provides foundational material on counting-process representations and asymptotic theory for survival analysis involving time-dependent covariates and multiple event processes.",
+        "de": "Diese Arbeit untersucht die asymptotischen Eigenschaften des Cox-Regressionsmodells mithilfe der Theorie der Zählprozesse. Sie bietet grundlegende Darstellungen der Zählprozessrepräsentation und der asymptotischen Theorie für Überlebenszeitanalysen mit zeitabhängigen Kovariaten und mehreren Ereignisprozessen.",
+        "es": "Este artículo estudia las propiedades asintóticas del modelo de regresión de Cox mediante la teoría de los procesos de conteo. Proporciona fundamentos sobre la representación mediante procesos de conteo y la teoría asintótica para el análisis de supervivencia con covariables dependientes del tiempo y múltiples procesos de eventos.",
+        "fr": "Cet article étudie les propriétés asymptotiques du modèle de régression de Cox à l'aide de la théorie des processus de comptage. Il fournit les fondements de la représentation par processus de comptage et de la théorie asymptotique pour l'analyse de survie avec covariables dépendantes du temps et processus d'événements multiples.",
+        "ko": "이 논문은 계수과정 이론을 이용해 Cox 회귀모형의 점근적 성질을 연구한다. 시간의존 공변량과 여러 사건 과정을 포함하는 생존분석에서 계수과정 표현과 점근이론의 기초를 제공한다.",
+        "pt": "Este artigo estuda as propriedades assintóticas do modelo de regressão de Cox usando a teoria dos processos de contagem. Fornece fundamentos para a representação por processos de contagem e para a teoria assintótica na análise de sobrevivência com covariáveis dependentes do tempo e múltiplos processos de eventos.",
+        "zh": "本文利用计数过程理论研究 Cox 回归模型的大样本性质，为包含时变协变量和多个事件过程的生存分析提供计数过程表示及渐近理论方面的基础。"
       }
     },
     "anderson_darling1954": {
@@ -314,13 +320,25 @@
     "ansari_bradley1960": {
       "note": {
         "ja": "独立2標本の尺度（ばらつき）の違いを順位に基づいて検定するAnsari–Bradley法の原著論文。位置の差を検定する順位和検定とは異なり、分布の広がりの違いを対象とする。",
-        "en": "The original paper on the Ansari–Bradley procedure, a rank-based test for differences in scale or dispersion between two independent samples. Unlike rank-sum tests for location differences, it targets differences in spread."
+        "en": "The original paper on the Ansari–Bradley procedure, a rank-based test for differences in scale or dispersion between two independent samples. Unlike rank-sum tests for location differences, it targets differences in spread.",
+        "de": "Der Originalartikel zum Ansari-Bradley-Verfahren, einem rangbasierten Test auf Unterschiede der Skala beziehungsweise Streuung zwischen zwei unabhängigen Stichproben. Anders als Rangsummentests auf Lageunterschiede zielt das Verfahren auf Unterschiede in der Streuung ab.",
+        "es": "Artículo original del procedimiento de Ansari-Bradley, una prueba basada en rangos para detectar diferencias de escala o dispersión entre dos muestras independientes. A diferencia de las pruebas de suma de rangos que evalúan diferencias de localización, este procedimiento se centra en las diferencias de dispersión.",
+        "fr": "Article original présentant la procédure d'Ansari-Bradley, un test fondé sur les rangs destiné à détecter des différences d'échelle ou de dispersion entre deux échantillons indépendants. Contrairement aux tests de somme des rangs portant sur la localisation, cette procédure cible les différences de dispersion.",
+        "ko": "독립된 두 표본 사이의 척도 또는 산포 차이를 검정하는 순위 기반 Ansari–Bradley 절차의 원논문이다. 위치 차이를 검정하는 순위합 검정과 달리 분포의 퍼짐 정도 차이를 대상으로 한다.",
+        "pt": "Artigo original do procedimento de Ansari–Bradley, um teste baseado em postos para detectar diferenças de escala ou dispersão entre duas amostras independentes. Ao contrário dos testes de soma de postos voltados a diferenças de localização, esse procedimento tem como alvo diferenças na dispersão.",
+        "zh": "本文是 Ansari–Bradley 方法的原始论文，该方法是一种基于秩的检验，用于比较两个独立样本的尺度或离散程度。它不同于检验位置差异的秩和检验，关注的是分布离散程度的差异。"
       }
     },
     "anscombe1948": {
       "note": {
         "ja": "Poisson、二項、負の二項データに対する変換を扱った論文。分散安定化変換の理論的背景として参照できる。二項データの逆正弦平方根変換と、Poisson率に対する補正付き平方根変換などは区別して扱う。",
-        "en": "This paper studies transformations for Poisson, binomial, and negative-binomial data. It is a methodological source for variance-stabilizing transformations. The arcsine square-root transformation for binomial data should be distinguished from corrected square-root transformations for Poisson rates."
+        "en": "This paper studies transformations for Poisson, binomial, and negative-binomial data. It is a methodological source for variance-stabilizing transformations. The arcsine square-root transformation for binomial data should be distinguished from corrected square-root transformations for Poisson rates.",
+        "de": "Diese Arbeit untersucht Transformationen für Poisson-, Binomial- und negativ-binomiale Daten. Sie ist eine methodische Quelle für varianzstabilisierende Transformationen. Die arcsin-Quadratwurzel-Transformation für Binomialdaten ist dabei von korrigierten Quadratwurzeltransformationen für Poisson-Raten zu unterscheiden.",
+        "es": "Este artículo estudia transformaciones para datos de Poisson, binomiales y binomiales negativos. Es una fuente metodológica sobre transformaciones estabilizadoras de la varianza. Debe distinguirse la transformación arcoseno de la raíz cuadrada para datos binomiales de las transformaciones de raíz cuadrada con corrección para tasas de Poisson.",
+        "fr": "Cet article étudie des transformations pour les données de Poisson, binomiales et binomiales négatives. Il constitue une source méthodologique sur les transformations stabilisatrices de variance. Il convient de distinguer la transformation arcsinus de la racine carrée pour les données binomiales des transformations de racine carrée corrigées pour les taux de Poisson.",
+        "ko": "이 논문은 포아송, 이항 및 음이항 자료에 대한 변환을 다룬다. 분산 안정화 변환의 방법론적 참고 문헌이다. 이항 자료의 아크사인 제곱근 변환과 포아송 비율에 적용하는 보정 제곱근 변환은 구분해야 한다.",
+        "pt": "Este artigo estuda transformações para dados de Poisson, binomiais e binomiais negativos. É uma fonte metodológica sobre transformações estabilizadoras da variância. Deve-se distinguir a transformação arco-seno da raiz quadrada para dados binomiais das transformações de raiz quadrada corrigidas para taxas de Poisson.",
+        "zh": "本文研究了 Poisson、二项和负二项数据的变换，是方差稳定化变换的方法学参考文献。应区分用于二项数据的反正弦平方根变换与用于 Poisson 率的校正平方根变换。"
       }
     },
     "apa2020": {
@@ -332,31 +350,61 @@
     "armitage_mcpherson_rowe1969": {
       "note": {
         "ja": "データの蓄積に伴って同じ有意水準の検定を繰り返すと、帰無仮説が正しい場合でも有意な結果を得る確率が名目水準を超えることを示した論文。逐次解析や群逐次試験における第一種過誤率の制御を考える基礎資料である。",
-        "en": "This paper shows that repeatedly applying tests at a fixed significance level as data accumulate raises the probability of a significant result under the null above the nominal level. It is foundational for controlling type-I error in sequential analyses and group-sequential trials."
+        "en": "This paper shows that repeatedly applying tests at a fixed significance level as data accumulate raises the probability of a significant result under the null above the nominal level. It is foundational for controlling type-I error in sequential analyses and group-sequential trials.",
+        "de": "Diese Arbeit zeigt, dass die wiederholte Anwendung von Tests mit einem festen Signifikanzniveau bei fortlaufend eintreffenden Daten unter der Nullhypothese die Wahrscheinlichkeit eines signifikanten Ergebnisses über das nominale Niveau hinaus erhöht. Sie bildet eine Grundlage für die Kontrolle des Fehlers 1. Art in sequentiellen Analysen und gruppensequenziellen Studien.",
+        "es": "Este artículo muestra que aplicar repetidamente pruebas con un nivel de significación fijo a medida que se acumulan los datos aumenta, bajo la hipótesis nula, la probabilidad de obtener un resultado significativo por encima del nivel nominal. Es fundamental para controlar el error de tipo I en análisis secuenciales y ensayos secuenciales por grupos.",
+        "fr": "Cet article montre que l'application répétée de tests à un niveau de signification fixe au fur et à mesure de l'accumulation des données augmente, sous l'hypothèse nulle, la probabilité d'obtenir un résultat significatif au-delà du niveau nominal. Il constitue une référence fondamentale pour contrôler le risque d'erreur de type I dans les analyses séquentielles et les essais séquentiels par groupes.",
+        "ko": "이 논문은 데이터가 누적되는 동안 고정된 유의수준으로 검정을 반복하면 귀무가설이 참일 때 유의한 결과가 나올 확률이 명목 유의수준을 초과한다는 점을 보인다. 순차 분석과 군 순차 시험에서 제1종 오류를 통제하기 위한 기초 문헌이다.",
+        "pt": "Este artigo mostra que a aplicação repetida de testes com nível de significância fixo à medida que os dados se acumulam aumenta, sob a hipótese nula, a probabilidade de obter um resultado significativo acima do nível nominal. É uma referência fundamental para o controle do erro do tipo I em análises sequenciais e ensaios sequenciais por grupos.",
+        "zh": "本文指出，随着数据不断累积而反复使用固定显著性水平进行检验，会使原假设成立时获得显著结果的概率超过名义水平。该文是序贯分析和组序贯试验中控制第一类错误率的基础文献。"
       }
     },
     "assimakopoulos_nikolopoulos2000": {
       "note": {
         "ja": "Theta予測法を提案した論文。時系列の二階差分に係数Thetaを適用して局所曲率を変え、元系列の平均と傾きを保つTheta-lineを構成する。",
-        "en": "This paper introduces the Theta forecasting method. It modifies local curvature by applying a coefficient, Theta, to the second differences of a time series, producing Theta-lines that retain the original series' mean and slope."
+        "en": "This paper introduces the Theta forecasting method. It modifies local curvature by applying a coefficient, Theta, to the second differences of a time series, producing Theta-lines that retain the original series' mean and slope.",
+        "de": "Diese Arbeit führt die Theta-Prognosemethode ein. Dabei wird die lokale Krümmung verändert, indem ein Koeffizient Theta auf die zweiten Differenzen einer Zeitreihe angewendet wird. So entstehen Theta-Linien, die Mittelwert und Steigung der ursprünglichen Reihe beibehalten.",
+        "es": "Este artículo introduce el método de pronóstico Theta. Modifica la curvatura local aplicando un coeficiente Theta a las segundas diferencias de una serie temporal y construye líneas Theta que conservan la media y la pendiente de la serie original.",
+        "fr": "Cet article introduit la méthode de prévision Theta. Elle modifie la courbure locale en appliquant un coefficient Theta aux différences secondes d'une série temporelle et construit des lignes Theta qui conservent la moyenne et la pente de la série d'origine.",
+        "ko": "이 논문은 Theta 예측법을 제안한다. 시계열의 2차 차분에 계수 Theta를 적용해 국소 곡률을 조정하고, 원래 시계열의 평균과 기울기를 유지하는 Theta 선을 구성한다.",
+        "pt": "Este artigo introduz o método de previsão Theta. Ele modifica a curvatura local aplicando um coeficiente Theta às segundas diferenças de uma série temporal e constrói linhas Theta que preservam a média e a inclinação da série original.",
+        "zh": "本文提出了 Theta 预测方法。该方法将系数 Theta 作用于时间序列的二阶差分，以调整局部曲率，并构造保留原序列均值和斜率的 Theta 线。"
       }
     },
     "austin2009": {
       "note": {
         "ja": "傾向スコアマッチング後の共変量バランスを評価する方法を論じた論文。標準化差、分散比、分布の比較などを扱い、標本サイズに強く依存する有意差検定だけに頼らないバランス診断を推奨する。",
-        "en": "This paper discusses methods for assessing covariate balance after propensity-score matching. It covers standardized differences, variance ratios, and distributional comparisons, recommending diagnostics that do not rely solely on significance tests that are strongly affected by sample size."
+        "en": "This paper discusses methods for assessing covariate balance after propensity-score matching. It covers standardized differences, variance ratios, and distributional comparisons, recommending diagnostics that do not rely solely on significance tests that are strongly affected by sample size.",
+        "de": "Diese Arbeit behandelt Verfahren zur Beurteilung der Kovariatenbalance nach einem Propensity-Score-Matching. Sie erörtert standardisierte Differenzen, Varianzverhältnisse und Verteilungsvergleiche und empfiehlt Diagnosen, die sich nicht allein auf Signifikanztests stützen, deren Ergebnisse stark von der Stichprobengröße abhängen.",
+        "es": "Este artículo aborda métodos para evaluar el equilibrio de covariables después del emparejamiento por puntuación de propensión. Examina diferencias estandarizadas, razones de varianzas y comparaciones de distribuciones, y recomienda diagnósticos que no dependan exclusivamente de pruebas de significación muy sensibles al tamaño muestral.",
+        "fr": "Cet article présente des méthodes d'évaluation de l'équilibre des covariables après appariement par score de propension. Il examine les différences standardisées, les rapports de variances et les comparaisons de distributions, et recommande des diagnostics qui ne reposent pas uniquement sur des tests de signification fortement influencés par la taille de l'échantillon.",
+        "ko": "이 논문은 성향점수 매칭 후 공변량 균형을 평가하는 방법을 다룬다. 표준화 차이, 분산비 및 분포 비교를 설명하고, 표본 크기에 크게 좌우되는 유의성 검정에만 의존하지 않는 진단 방법을 권고한다.",
+        "pt": "Este artigo aborda métodos para avaliar o equilíbrio das covariáveis após o pareamento por escore de propensão. Examina diferenças padronizadas, razões de variâncias e comparações de distribuições, recomendando diagnósticos que não dependam apenas de testes de significância fortemente influenciados pelo tamanho da amostra.",
+        "zh": "本文讨论了倾向评分匹配后评估协变量平衡的方法，包括标准化差异、方差比和分布比较，并建议不要仅依赖受样本量显著影响的显著性检验进行平衡诊断。"
       }
     },
     "ayer_brunk_ewing_reid_silverman1955": {
       "note": {
         "ja": "順序制約のある二項確率の最尤推定を扱った論文。隣接する推定値が制約に反する場合に観測数をプールして推定値を更新する手順を示し、isotonic regressionとpool-adjacent-violators algorithmの基礎となった。",
-        "en": "This paper studies maximum-likelihood estimation of binomial probabilities under order restrictions. It describes pooling adjacent observations when estimated proportions violate the required order, providing a foundation for isotonic regression and the pool-adjacent-violators algorithm."
+        "en": "This paper studies maximum-likelihood estimation of binomial probabilities under order restrictions. It describes pooling adjacent observations when estimated proportions violate the required order, providing a foundation for isotonic regression and the pool-adjacent-violators algorithm.",
+        "de": "Diese Arbeit untersucht die Maximum-Likelihood-Schätzung von Binomialwahrscheinlichkeiten unter Ordnungsrestriktionen. Sie beschreibt, wie benachbarte Beobachtungen zusammengefasst werden, wenn die geschätzten Anteile die vorgegebene Ordnung verletzen. Damit liefert sie eine Grundlage für isotone Regression und den Pool-Adjacent-Violators-Algorithmus.",
+        "es": "Este artículo estudia la estimación de máxima verosimilitud de probabilidades binomiales bajo restricciones de orden. Describe cómo agrupar observaciones adyacentes cuando las proporciones estimadas incumplen el orden requerido. Proporciona así una base para la regresión isotónica y el algoritmo de agrupamiento de violadores adyacentes (PAVA).",
+        "fr": "Cet article étudie l'estimation du maximum de vraisemblance de probabilités binomiales sous contraintes d'ordre. Il décrit le regroupement d'observations adjacentes lorsque les proportions estimées ne respectent pas l'ordre imposé. Il fournit ainsi un fondement à la régression isotonique et à l'algorithme de regroupement des violateurs adjacents (PAVA).",
+        "ko": "이 논문은 순서 제약 아래에서 이항확률의 최대우도 추정을 연구한다. 추정 비율이 요구되는 순서를 위반할 때 인접 관측값을 묶어 추정치를 갱신하는 절차를 설명하며, 등위회귀와 인접 위반자 풀링 알고리즘(PAVA)의 기초가 된다.",
+        "pt": "Este artigo estuda a estimação por máxima verossimilhança de probabilidades binomiais sob restrições de ordem. Descreve o agrupamento de observações adjacentes quando as proporções estimadas violam a ordem exigida, fornecendo uma base para a regressão isotônica e o algoritmo de agrupamento de violadores adjacentes (PAVA).",
+        "zh": "本文研究了顺序约束下二项概率的极大似然估计，并说明当估计比例违反指定顺序时如何合并相邻观测值。该方法为保序回归和相邻违序者合并算法（PAVA）奠定了基础。"
       }
     },
     "bakeman2005": {
       "note": {
         "ja": "反復測定を含む分散分析の効果量としてgeneralized eta squaredを推奨した論文。partial eta squaredよりも被験者間・被験者内デザインをまたいだ比較可能性が高い点を説明する。",
-        "en": "This paper recommends generalized eta squared as an effect-size statistic for ANOVA designs with repeated measures. It explains its advantage over partial eta squared in supporting comparisons across between-subjects and within-subjects designs."
+        "en": "This paper recommends generalized eta squared as an effect-size statistic for ANOVA designs with repeated measures. It explains its advantage over partial eta squared in supporting comparisons across between-subjects and within-subjects designs.",
+        "de": "Diese Arbeit empfiehlt generalisiertes Eta-Quadrat als Effektstärkemaß für ANOVA-Designs mit Messwiederholungen. Sie erläutert, dass dieses Maß im Vergleich zum partiellen Eta-Quadrat Vergleiche zwischen Between-Subjects- und Within-Subjects-Designs besser ermöglicht.",
+        "es": "Este artículo recomienda el eta cuadrado generalizado como medida del tamaño del efecto en diseños ANOVA con medidas repetidas. Explica que, frente al eta cuadrado parcial, esta medida facilita las comparaciones entre diseños intersujetos e intrasujetos.",
+        "fr": "Cet article recommande l'êta carré généralisé comme mesure de taille d'effet pour les plans d'ANOVA à mesures répétées. Il explique que, par rapport à l'êta carré partiel, cette mesure facilite les comparaisons entre plans inter-sujets et intra-sujets.",
+        "ko": "이 논문은 반복측정 ANOVA 설계에서 효과크기 지표로 일반화 에타 제곱(generalized eta squared)을 권고한다. 부분 에타 제곱보다 피험자 간 설계와 피험자 내 설계 사이의 비교 가능성이 높다는 점을 설명한다.",
+        "pt": "Este artigo recomenda o eta quadrado generalizado como medida de tamanho de efeito para delineamentos de ANOVA com medidas repetidas. Explica que, em comparação com o eta quadrado parcial, essa medida favorece comparações entre delineamentos entre sujeitos e intrassujeitos.",
+        "zh": "本文建议在包含重复测量的方差分析设计中使用广义 eta 平方作为效应量指标，并说明与偏 eta 平方相比，该指标更有利于在被试间设计和被试内设计之间进行比较。"
       }
     },
     "balduzzi2019": {
