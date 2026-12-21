@@ -25,6 +25,8 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   push 済み、ユーザーが送る。答え experiments/w148/c/answer.md の SHA が来たら fetch して読み、R で確かめる。
 - 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
 - 途中で見つけた他の塊の項目: experiments/w148/found.md。
+- **ブランチの片づけ (2026-12-22、ユーザーの決定):** archive/* のブランチ 29 本を同じ名前のタグに移した (SHA は確かめた、`git show archive/<名前>` はそのまま使える)。
+  chatgpt/w148-c・c2 と手元の dev/w148-a1 は消した。chatgpt/lean-foundations・chatgpt/statistical-glossary・docs/statistical-references はユーザーの別の作業なので触らない。
 - emmeans への報告 R080〜R083 (D1548 の 2 件・D1554・D1549 のヘルプの提案) は下書きのまま。**送るのはユーザーが後日** (2026-12-21 の決定)。
 
 ## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
@@ -418,4 +420,5 @@ briefs/handoff/HANDOFF-1.44.2-1.44.3.md に移した。
    まま止まった。直し方は `https://purge.jsdelivr.net/npm/@numero-uno-jpn/rstats@X.Y.Z/dist/chunks/<名前>.js`)、Pages の API (英日)、
    公開中のデモ (playwright の Chromium で、版・エラー 0・新しい例の pass)。デモの読み込みにタイムアウトは入れない (ユーザーの
    決定 2026-12-11: 確認の手順で防ぐ)。
-7. 作業ブランチを `archive/<名前>` に push、Issue を閉じる、HANDOFF に公開の記録、手元の作業ブランチ・worktree は聞いてから消す。
+7. 作業ブランチの先端を **タグ** `archive/<名前>` にして push (`git push origin <sha>:refs/tags/archive/<名前>`。ブランチにはしない: 2026-12-22 に
+   ユーザーの決定で archive のブランチ 29 本をタグに移した)、Issue を閉じる、HANDOFF に公開の記録、手元の作業ブランチ・worktree は聞いてから消す。
