@@ -26,6 +26,7 @@ import { deparseFormula, expandRhs, parseFormula, splitBarTerms, termsOf, type F
 import { presentLevels, type DataFrame, type FrameVariable } from "./modelFrame.js";
 import { design, type Design, type DesignContrast, type ModelMatrixOptions } from "./modelMatrix.js";
 import type { LevelsOption } from "../internal/levels.js";
+import { DEFAULT_CHECKS, type StructureChecks } from "./mixedControl.js";
 
 /** A random-effects term of a mixed model, after the expansion of its grouping expression and of `||`. */
 export interface RandomEffectsTerm {
@@ -76,6 +77,11 @@ export interface MixedModelStructure {
   formulaOffset?: number[];
   /** The response (rows kept). */
   y: number[];
+  /**
+   * The number of observations of the likelihood, when it is not the number of rows: a weighted lmer's rows of weight
+   * 0 are rows of zeros in its whitened structure, kept in its outputs but not counted (src/models/lmer.ts).
+   */
+  nObs?: number;
   /** Names of the columns of X (aliased columns dropped). */
   xColNames: string[];
   /** The fixed-effects model matrix X (array of rows). */
@@ -116,6 +122,8 @@ export type MixedModelStructureOptions = Omit<ModelMatrixOptions, "contrasts"> &
   contrasts?: Record<string, DesignContrast>;
   /** Rows to drop after the formula's calls are evaluated: NaN marks one (glmer's missing weights and offsets) */
   dropMask?: readonly number[];
+  /** The checks of lme4's control (src/models/mixedControl.ts; default lme4's defaults) */
+  checks?: StructureChecks;
 };
 
 /** The grouping factors of a grouping expression: the variables of each, in the order of the name */
@@ -363,28 +371,37 @@ export function mixedModelStructure(
     const bar = bars[noColumns]!;
     throw new Error(`lmer: the random-effects term '${deparseFormula(bar.lhs)} ${bar.double ? "||" : "|"} ${deparseFormula(bar.group)}' has no columns`);
   }
-  if (groups.some((g) => g.levels.length < 2)) throw new RangeError("grouping factors must have > 1 sampled level");
+  // (lme4's checking options, src/models/mixedControl.ts: "stop" an error, "warning" a warning, "ignore" nothing)
+  const checks = options.checks ?? DEFAULT_CHECKS;
+  const checkWarnings: string[] = [];
+  const check = (action: string, message: string): void => {
+    if (action === "stop" || action === "stopSmall") throw new RangeError(message);
+    if (action === "warning" || action === "warningSmall") checkWarnings.push(message);
+    // ("message" of check.nobs.vs.nlev: lme4 2.0.6 gives no message, experiments/w148/b3/09-control-checks.txt)
+  };
+  if (groups.some((g) => g.levels.length < 2)) check(checks.nlevGtr1, "grouping factors must have > 1 sampled level");
   // (glmer: a grouping factor may have as many levels as there are rows, and a term as many random effects: there is
   // no residual variance to identify)
   const tooMany = generalised ? [] : groups.filter((g) => g.levels.length >= n).map((g) => g.name);
   if (tooMany.length > 0) {
-    throw new RangeError(`number of levels of each grouping factor must be < number of observations (problems: ${tooMany.join(", ")})`);
+    check(checks.nobsVsNlev, `number of levels of each grouping factor must be < number of observations (problems: ${tooMany.join(", ")})`);
   }
   for (const t of terms) {
     const effects = t.nLevels * t.columns.length;
     if (generalised && n < effects) {
-      throw new RangeError(
+      check(checks.nobsVsNRE,
         `number of observations (=${n}) < number of random effects (=${effects}) for term (${t.label}); ` +
           "the random-effects parameters are probably unidentifiable",
       );
     }
     if (!generalised && n <= effects) {
-      throw new RangeError(
+      check(checks.nobsVsNRE,
         `number of observations (=${n}) <= number of random effects (=${effects}) for term (${t.label}); ` +
           "the random-effects parameters and the residual variance (or scale parameter) are probably unidentifiable",
       );
     }
   }
+  if (groups.some((g) => g.levels.length < 5)) check(checks.nlevGtreq5, "grouping factors with < 5 sampled levels may give unreliable estimates");
 
   // a column of a random-effects term not finite (#298: an infinite x in (x | g) reached the factorisation; R stops
   // with "objective in x0 returns NA")
@@ -436,27 +453,43 @@ export function mixedModelStructure(
     }
   }
 
-  // aliased columns of X dropped
+  // check.nobs.vs.rankZ (lme4's control; default "ignore"): rank(Z) by a pivoted QR of Z dense, the Small forms only
+  // when Z has fewer than 1e6 elements (as lme4's help says); n must exceed it (lmer; glmer: at least it)
+  const rankZAction = checks.nobsVsRankZ;
+  if (rankZAction !== "ignore" && !(rankZAction.endsWith("Small") && n * z.length >= 1e6)) {
+    const dense = Array.from({ length: n }, () => new Array<number>(z.length).fill(0));
+    z.forEach((col, j) => col.rows.forEach((i, k) => (dense[i]![j] = col.values[k]!)));
+    const rankZ = z.length === 0 ? 0 : qr(dense).rank;
+    if (generalised ? n < rankZ : n <= rankZ) {
+      check(rankZAction, `number of observations (=${n}) ${generalised ? "<" : "<="} rank(Z) (=${rankZ}); the random-effects parameters${generalised ? " are probably unidentifiable" : " and the residual variance (or scale parameter) are probably unidentifiable"}`);
+    }
+  }
+
+  // aliased columns of X dropped (check.rankX: with a message, a warning, silently; "stop.deficient" an error and
+  // "ignore" no columns dropped, lme4's)
   const messages: string[] = [];
   let x = fixedDesign.x;
   let xColNames = fixedDesign.colNames;
   let xAssign = fixedDesign.assign;
-  if (xColNames.length > 0) {
+  if (xColNames.length > 0 && checks.rankX !== "ignore") {
     const decomposition = qr(x);
     const aliased = new Set(decomposition.pivot.slice(decomposition.rank));
     if (aliased.size > 0) {
+      if (checks.rankX === "stop.deficient") {
+        throw new RangeError(`the fixed-effects model matrix is column rank deficient (rank(X) = ${decomposition.rank} < ${xColNames.length} = p);\nthe fixed effects will be jointly unidentifiable`);
+      }
       const keep = xColNames.map((_, j) => j).filter((j) => !aliased.has(j));
       x = x.map((row) => keep.map((j) => row[j]!));
       xColNames = keep.map((j) => xColNames[j]!);
       xAssign = keep.map((j) => xAssign[j]!);
-      messages.push(
-        `fixed-effect model matrix is rank deficient so dropping ${aliased.size} ${aliased.size === 1 ? "column / coefficient" : "columns / coefficients"}`,
-      );
+      const text = `fixed-effect model matrix is rank deficient so dropping ${aliased.size} ${aliased.size === 1 ? "column / coefficient" : "columns / coefficients"}`;
+      if (checks.rankX === "message+drop.cols") messages.push(text);
+      else if (checks.rankX === "warn+drop.cols") checkWarnings.push(text);
     }
   }
 
   // predictors on very different scales: the standard deviations of the columns that are not all 0 or 1
-  const warnings = [...fixedDesign.warnings];
+  const warnings = [...fixedDesign.warnings, ...checkWarnings];
   const sds: number[] = [];
   for (let j = 0; j < xColNames.length; j++) {
     const col = x.map((row) => row[j]!);
@@ -469,10 +502,14 @@ export function mixedModelStructure(
   // (a constant column other than 0/1 has sd 0, so log(0) = -Infinity and the warning is given: lme4's check includes
   // such columns too, so this is intended)
   const badScale = sds.some((a, i) => Math.abs(Math.log(a)) > limit || sds.some((b, k) => k !== i && Math.abs(Math.log(a / b)) > limit));
-  if (badScale) {
-    warnings.push(
-      "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
-    );
+  // (check.scaleX: lme4 rescales X with the "rescale" forms, which does not change the fit; "message+rescale" gives no
+  // message in lme4 2.0.6, experiments/w148/b3/10-control-checks2.txt)
+  if (badScale && checks.scaleX !== "ignore" && checks.scaleX !== "silent.rescale" && checks.scaleX !== "message+rescale") {
+    const text = checks.scaleX === "warn+rescale"
+      ? "Some predictor variables are on very different scales: auto-rescaled (results NOT adjusted)"
+      : "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.";
+    if (checks.scaleX === "stop") throw new RangeError(text);
+    warnings.push(text);
   }
 
   const out: MixedModelStructure = {

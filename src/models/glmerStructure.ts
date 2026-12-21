@@ -26,6 +26,12 @@ export interface GlmerStructureOptions extends MixedModelStructureOptions {
   offset?: readonly (number | null)[] | Float64Array | string;
   /** The number of points of the adaptive Gauss-Hermite quadrature (0 to 100; default 1, the Laplace approximation). */
   nAGQ?: number;
+  /** Starting means (lme4's mustart): one per row of `data`, or the name of a numeric column. */
+  mustart?: readonly (number | null)[] | Float64Array | string;
+  /** Starting linear predictors (lme4's etastart), taken before `mustart`. */
+  etastart?: readonly (number | null)[] | Float64Array | string;
+  /** The action of the check that the response is not constant (lme4's check.response.not.const; default "stop"). */
+  responseNotConst?: "ignore" | "warning" | "stop";
 }
 
 /** The structure of a generalised linear mixed model (nothing fitted). */
@@ -49,7 +55,7 @@ export interface GlmerStructure extends MixedModelStructure {
 export type Column = readonly (number | null)[] | Float64Array;
 
 /** A weights or offset argument as numbers over all rows of the data (NaN for missing) */
-export function rowValues(given: Column | string, data: DataFrame, nAll: number, what: "weights" | "offset"): number[] {
+export function rowValues(given: Column | string, data: DataFrame, nAll: number, what: "weights" | "offset" | "mustart" | "etastart"): number[] {
   let col: unknown;
   if (typeof given === "string") {
     col = Object.hasOwn(data, given) ? data[given] : undefined;
@@ -104,11 +110,13 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
   const weightsAll = options.weights === undefined ? undefined : rowValues(options.weights, data, nAll, "weights");
   const offsetAll = options.offset === undefined ? undefined : rowValues(options.offset, data, nAll, "offset");
   const frameData = data;
-  const dropMask = weightsAll === undefined && offsetAll === undefined ? undefined
-    : Array.from({ length: nAll }, (_, i) => (Number.isNaN(weightsAll?.[i] ?? 0) || Number.isNaN(offsetAll?.[i] ?? 0) ? NaN : 1));
+  const mustartAll = options.mustart === undefined ? undefined : rowValues(options.mustart, data, nAll, "mustart");
+  const etastartAll = options.etastart === undefined ? undefined : rowValues(options.etastart, data, nAll, "etastart");
+  const dropMask = weightsAll === undefined && offsetAll === undefined && mustartAll === undefined && etastartAll === undefined ? undefined
+    : Array.from({ length: nAll }, (_, i) => ([weightsAll, offsetAll, mustartAll, etastartAll].some((v) => Number.isNaN(v?.[i] ?? 0)) ? NaN : 1));
 
-  const { levels, contrasts } = options;
-  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), ...(dropMask === undefined ? {} : { dropMask }) }, true);
+  const { levels, contrasts, checks } = options;
+  const s = mixedModelStructure(formula, frameData, { ...(levels === undefined ? {} : { levels }), ...(contrasts === undefined ? {} : { contrasts }), ...(dropMask === undefined ? {} : { dropMask }), ...(checks === undefined ? {} : { checks }) }, true);
   const rows = s.rows;
   const n = rows.length;
   // nAGQ > 1: exactly one term with one column, with R's two messages from its two checks (terms in lmer's order):
@@ -167,7 +175,22 @@ export function glmerStructure(formula: string, data: DataFrame, options: GlmerS
     const mean = mustart.reduce((sum, v) => sum + v, 0) / mustart.length;
     mustart = mustart.map(() => mean);
   }
-  if (new Set(prepared.y).size < 2) throw new RangeError("Response is constant");
+  // starting values given (lme4's etastart, then mustart, as glm's): they must be valid means of the family
+  if (etastartAll !== undefined || mustartAll !== undefined) {
+    const given = etastartAll !== undefined ? rows.map((i) => family.linkinv(etastartAll[i]!)) : rows.map((i) => mustartAll![i]!);
+    // (the family's valid means: binomial in (0, 1), gaussian any, the others positive)
+    const valid = (m: number): boolean => Number.isFinite(m) && (family.family === "binomial" ? m > 0 && m < 1 : family.family === "gaussian" || m > 0);
+    if (given.some((m) => !valid(m))) {
+      const bad = given.find((m) => !valid(m))!;
+      throw new RangeError(family.family === "binomial" ? `Value ${bad} out of range (0, 1)` : `invalid starting means: ${bad}`);
+    }
+    mustart = given;
+  }
+  if (new Set(prepared.y).size < 2) {
+    const action = options.responseNotConst ?? "stop";
+    if (action === "stop") throw new RangeError("Response is constant");
+    if (action === "warning") warnings.add("Response is constant");
+  }
 
   return {
     ...s,

@@ -505,15 +505,15 @@
  "totals": {
   "functions": 845,
   "uncoveredFunctions": 0,
-  "keys": 3094,
-  "uncoveredKeys": 0,
-  "values": 2069,
-  "uncoveredValues": 0,
-  "pairs": 492427,
-  "uncoveredPairs": 87553,
-  "triples": 184169,
-  "uncoveredTriples": 60180,
-  "axisGaps": 3486,
+  "keys": 3167,
+  "uncoveredKeys": 73,
+  "values": 2164,
+  "uncoveredValues": 95,
+  "pairs": 518625,
+  "uncoveredPairs": 109712,
+  "triples": 195608,
+  "uncoveredTriples": 70751,
+  "axisGaps": 3489,
   "functionsWithAxisGaps": 614
  },
  "areas": {
@@ -604,15 +604,15 @@
   "mixed": {
    "functions": 22,
    "uncoveredFunctions": 0,
-   "keys": 96,
-   "uncoveredKeys": 0,
-   "values": 61,
-   "uncoveredValues": 0,
-   "pairs": 19032,
-   "uncoveredPairs": 5585,
-   "triples": 7938,
-   "uncoveredTriples": 5407,
-   "axisGaps": 66,
+   "keys": 169,
+   "uncoveredKeys": 73,
+   "values": 156,
+   "uncoveredValues": 95,
+   "pairs": 45230,
+   "uncoveredPairs": 27744,
+   "triples": 19377,
+   "uncoveredTriples": 15978,
+   "axisGaps": 69,
    "functionsWithAxisGaps": 22
   },
   "multivariate": {
@@ -1072,8 +1072,777 @@
  "problems": [],
  "uncovered": {
   "functions": [],
-  "options": [],
-  "values": []
+  "options": [
+   [
+    "bootMerGlmer",
+    "type"
+   ],
+   [
+    "bootMerLmer",
+    "type"
+   ],
+   [
+    "glmer",
+    "subset"
+   ],
+   [
+    "glmer",
+    "control"
+   ],
+   [
+    "glmer",
+    "mustart"
+   ],
+   [
+    "glmer",
+    "etastart"
+   ],
+   [
+    "glmer",
+    "control.optimizer"
+   ],
+   [
+    "glmer",
+    "control.restart_edge"
+   ],
+   [
+    "glmer",
+    "control.boundary.tol"
+   ],
+   [
+    "glmer",
+    "control.calc.derivs"
+   ],
+   [
+    "glmer",
+    "control.use.last.params"
+   ],
+   [
+    "glmer",
+    "control.sparseX"
+   ],
+   [
+    "glmer",
+    "control.standardize.X"
+   ],
+   [
+    "glmer",
+    "control.autoscale"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.rankZ"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nlev"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtreq.5"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtr.1"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nRE"
+   ],
+   [
+    "glmer",
+    "control.check.rankX"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX"
+   ],
+   [
+    "glmer",
+    "control.check.formula.LHS"
+   ],
+   [
+    "glmer",
+    "control.check.conv.nobsmax"
+   ],
+   [
+    "glmer",
+    "control.check.conv.nparmax"
+   ],
+   [
+    "glmer",
+    "control.check.conv.grad"
+   ],
+   [
+    "glmer",
+    "control.check.conv.hess"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular"
+   ],
+   [
+    "glmer",
+    "control.optCtrl"
+   ],
+   [
+    "glmer",
+    "control.mod.type"
+   ],
+   [
+    "glmer",
+    "control.tolPwrss"
+   ],
+   [
+    "glmer",
+    "control.compDev"
+   ],
+   [
+    "glmer",
+    "control.nAGQ0initStep"
+   ],
+   [
+    "glmer",
+    "control.check.response.not.const"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular.action"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular.tol"
+   ],
+   [
+    "lmer",
+    "weights"
+   ],
+   [
+    "lmer",
+    "offset"
+   ],
+   [
+    "lmer",
+    "subset"
+   ],
+   [
+    "lmer",
+    "control"
+   ],
+   [
+    "lmer",
+    "start"
+   ],
+   [
+    "lmer",
+    "control.optimizer"
+   ],
+   [
+    "lmer",
+    "control.restart_edge"
+   ],
+   [
+    "lmer",
+    "control.boundary.tol"
+   ],
+   [
+    "lmer",
+    "control.calc.derivs"
+   ],
+   [
+    "lmer",
+    "control.use.last.params"
+   ],
+   [
+    "lmer",
+    "control.sparseX"
+   ],
+   [
+    "lmer",
+    "control.standardize.X"
+   ],
+   [
+    "lmer",
+    "control.autoscale"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.rankZ"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nlev"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtreq.5"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtr.1"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nRE"
+   ],
+   [
+    "lmer",
+    "control.check.rankX"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX"
+   ],
+   [
+    "lmer",
+    "control.check.formula.LHS"
+   ],
+   [
+    "lmer",
+    "control.check.conv.nobsmax"
+   ],
+   [
+    "lmer",
+    "control.check.conv.nparmax"
+   ],
+   [
+    "lmer",
+    "control.check.conv.grad"
+   ],
+   [
+    "lmer",
+    "control.check.conv.hess"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular"
+   ],
+   [
+    "lmer",
+    "control.optCtrl"
+   ],
+   [
+    "lmer",
+    "control.mod.type"
+   ],
+   [
+    "lmer",
+    "control.tolPwrss"
+   ],
+   [
+    "lmer",
+    "control.compDev"
+   ],
+   [
+    "lmer",
+    "control.nAGQ0initStep"
+   ],
+   [
+    "lmer",
+    "control.check.response.not.const"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular.action"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular.tol"
+   ],
+   [
+    "lmer",
+    "start.theta"
+   ],
+   [
+    "lmerAnova",
+    "ddf"
+   ],
+   [
+    "lmerContest",
+    "ddf"
+   ],
+   [
+    "lmerPredict",
+    "newoffset"
+   ]
+  ],
+  "values": [
+   [
+    "bootMerGlmer",
+    "type",
+    "parametric"
+   ],
+   [
+    "bootMerGlmer",
+    "type",
+    "semiparametric"
+   ],
+   [
+    "bootMerLmer",
+    "type",
+    "parametric"
+   ],
+   [
+    "bootMerLmer",
+    "type",
+    "semiparametric"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.rankZ",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.rankZ",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.rankZ",
+    "stopSmall"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.rankZ",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.rankZ",
+    "warningSmall"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nlev",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nlev",
+    "message"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nlev",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nlev",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtreq.5",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtreq.5",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtreq.5",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtr.1",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtr.1",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.nlev.gtr.1",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nRE",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nRE",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.nobs.vs.nRE",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.rankX",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.rankX",
+    "message+drop.cols"
+   ],
+   [
+    "glmer",
+    "control.check.rankX",
+    "silent.drop.cols"
+   ],
+   [
+    "glmer",
+    "control.check.rankX",
+    "stop.deficient"
+   ],
+   [
+    "glmer",
+    "control.check.rankX",
+    "warn+drop.cols"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX",
+    "message+rescale"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX",
+    "silent.rescale"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX",
+    "warn+rescale"
+   ],
+   [
+    "glmer",
+    "control.check.scaleX",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.formula.LHS",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular",
+    "message"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.mod.type",
+    "glmer"
+   ],
+   [
+    "glmer",
+    "control.mod.type",
+    "lmer"
+   ],
+   [
+    "glmer",
+    "control.check.response.not.const",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.response.not.const",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.response.not.const",
+    "warning"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular.action",
+    "ignore"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular.action",
+    "message"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular.action",
+    "stop"
+   ],
+   [
+    "glmer",
+    "control.check.conv.singular.action",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.rankZ",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.rankZ",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.rankZ",
+    "stopSmall"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.rankZ",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.rankZ",
+    "warningSmall"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nlev",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nlev",
+    "message"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nlev",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nlev",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtreq.5",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtreq.5",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtreq.5",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtr.1",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtr.1",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.nlev.gtr.1",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nRE",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nRE",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.nobs.vs.nRE",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.rankX",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.rankX",
+    "message+drop.cols"
+   ],
+   [
+    "lmer",
+    "control.check.rankX",
+    "silent.drop.cols"
+   ],
+   [
+    "lmer",
+    "control.check.rankX",
+    "stop.deficient"
+   ],
+   [
+    "lmer",
+    "control.check.rankX",
+    "warn+drop.cols"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX",
+    "message+rescale"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX",
+    "silent.rescale"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX",
+    "warn+rescale"
+   ],
+   [
+    "lmer",
+    "control.check.scaleX",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.formula.LHS",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular",
+    "message"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.mod.type",
+    "glmer"
+   ],
+   [
+    "lmer",
+    "control.mod.type",
+    "lmer"
+   ],
+   [
+    "lmer",
+    "control.check.response.not.const",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.response.not.const",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.response.not.const",
+    "warning"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular.action",
+    "ignore"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular.action",
+    "message"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular.action",
+    "stop"
+   ],
+   [
+    "lmer",
+    "control.check.conv.singular.action",
+    "warning"
+   ],
+   [
+    "lmerAnova",
+    "ddf",
+    "Kenward-Roger"
+   ],
+   [
+    "lmerAnova",
+    "ddf",
+    "Satterthwaite"
+   ],
+   [
+    "lmerContest",
+    "ddf",
+    "Kenward-Roger"
+   ],
+   [
+    "lmerContest",
+    "ddf",
+    "Satterthwaite"
+   ],
+   [
+    "lmerSummary",
+    "ddf",
+    "Kenward-Roger"
+   ]
+  ]
  },
  "combos": {
   "pairs": {
@@ -1286,12 +2055,12 @@
     "5ed853488db6"
    ],
    "bootMerGlmer": [
-    186,
-    "57aba453aa7d"
+    271,
+    "bc2490086283"
    ],
    "bootMerLmer": [
-    188,
-    "a42c800b6600"
+    273,
+    "d0fe496f11dd"
    ],
    "clmm": [
     190,
@@ -1330,8 +2099,8 @@
     "33bc1a129e86"
    ],
    "glmer": [
-    1252,
-    "c182fdd8de70"
+    13209,
+    "d55297c7cdef"
    ],
    "glmerAnova": [
     42,
@@ -1339,31 +2108,31 @@
    ],
    "glmerPredict": [
     179,
-    "c83173fe0f4b"
+    "1f8e779cf287"
    ],
    "glmerSummary": [
     29,
     "33bc1a129e86"
    ],
    "lmer": [
-    304,
-    "6065c7bca61a"
+    10098,
+    "370cfa81a450"
    ],
    "lmerAnova": [
-    320,
-    "b1aca359f7b1"
+    402,
+    "b7682cbd17cd"
    ],
    "lmerContest": [
-    62,
-    "94c853ff11b3"
+    143,
+    "f0282227fa30"
    ],
    "lmerPredict": [
-    419,
-    "64b9d5c4c92c"
+    472,
+    "3b252f0c50d8"
    ],
    "lmerSummary": [
-    174,
-    "b42838344e14"
+    196,
+    "b6117d139e5c"
    ],
    "simulateGlmer": [
     441,
@@ -2504,12 +3273,16 @@
     "7dcfaa296deb"
    ],
    "glmer": [
-    4186,
-    "d6a3a6e65e56"
+    13460,
+    "bbc601c8b2ae"
    ],
    "glmerPredict": [
     87,
-    "a4d8484f2495"
+    "502ed071a4b3"
+   ],
+   "lmer": [
+    1297,
+    "b651b9133456"
    ],
    "simulateGlmer": [
     400,
@@ -15212,9 +15985,13 @@
     "nsim": 35,
     "seed": 41,
     "useU": 36,
-    "reForm": 25
+    "reForm": 25,
+    "type": 0
    },
-   "values": {},
+   "values": {
+    "type=parametric": 0,
+    "type=semiparametric": 0
+   },
    "axes": {
     "na": 21,
     "ties": 26,
@@ -15232,11 +16009,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 0,
    "pairs": {
-    "total": 735,
-    "uncovered": 186
+    "total": 855,
+    "uncovered": 271
    },
    "triples": {
     "total": 0,
@@ -15254,9 +16031,13 @@
     "nsim": 45,
     "seed": 56,
     "useU": 49,
-    "reForm": 35
+    "reForm": 35,
+    "type": 0
    },
-   "values": {},
+   "values": {
+    "type=parametric": 0,
+    "type=semiparametric": 0
+   },
    "axes": {
     "na": 34,
     "ties": 33,
@@ -15274,11 +16055,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 0,
    "pairs": {
-    "total": 735,
-    "uncovered": 188
+    "total": 855,
+    "uncovered": 273
    },
    "triples": {
     "total": 0,
@@ -15705,9 +16486,42 @@
     "start": 72,
     "contrasts": 50,
     "levels": 45,
+    "subset": 0,
+    "control": 0,
+    "mustart": 0,
+    "etastart": 0,
     "naAction": 21,
     "start.theta": 49,
-    "start.fixef": 49
+    "start.fixef": 49,
+    "control.optimizer": 0,
+    "control.restart_edge": 0,
+    "control.boundary.tol": 0,
+    "control.calc.derivs": 0,
+    "control.use.last.params": 0,
+    "control.sparseX": 0,
+    "control.standardize.X": 0,
+    "control.autoscale": 0,
+    "control.check.nobs.vs.rankZ": 0,
+    "control.check.nobs.vs.nlev": 0,
+    "control.check.nlev.gtreq.5": 0,
+    "control.check.nlev.gtr.1": 0,
+    "control.check.nobs.vs.nRE": 0,
+    "control.check.rankX": 0,
+    "control.check.scaleX": 0,
+    "control.check.formula.LHS": 0,
+    "control.check.conv.nobsmax": 0,
+    "control.check.conv.nparmax": 0,
+    "control.check.conv.grad": 0,
+    "control.check.conv.hess": 0,
+    "control.check.conv.singular": 0,
+    "control.optCtrl": 0,
+    "control.mod.type": 0,
+    "control.tolPwrss": 0,
+    "control.compDev": 0,
+    "control.nAGQ0initStep": 0,
+    "control.check.response.not.const": 0,
+    "control.check.conv.singular.action": 0,
+    "control.check.conv.singular.tol": 0
    },
    "values": {
     "family=Gamma": 27,
@@ -15726,7 +16540,50 @@
     "link=sqrt": 9,
     "naAction=exclude": 7,
     "naAction=fail": 7,
-    "naAction=omit": 7
+    "naAction=omit": 7,
+    "control.check.nobs.vs.rankZ=ignore": 0,
+    "control.check.nobs.vs.rankZ=stop": 0,
+    "control.check.nobs.vs.rankZ=stopSmall": 0,
+    "control.check.nobs.vs.rankZ=warning": 0,
+    "control.check.nobs.vs.rankZ=warningSmall": 0,
+    "control.check.nobs.vs.nlev=ignore": 0,
+    "control.check.nobs.vs.nlev=message": 0,
+    "control.check.nobs.vs.nlev=stop": 0,
+    "control.check.nobs.vs.nlev=warning": 0,
+    "control.check.nlev.gtreq.5=ignore": 0,
+    "control.check.nlev.gtreq.5=stop": 0,
+    "control.check.nlev.gtreq.5=warning": 0,
+    "control.check.nlev.gtr.1=ignore": 0,
+    "control.check.nlev.gtr.1=stop": 0,
+    "control.check.nlev.gtr.1=warning": 0,
+    "control.check.nobs.vs.nRE=ignore": 0,
+    "control.check.nobs.vs.nRE=stop": 0,
+    "control.check.nobs.vs.nRE=warning": 0,
+    "control.check.rankX=ignore": 0,
+    "control.check.rankX=message+drop.cols": 0,
+    "control.check.rankX=silent.drop.cols": 0,
+    "control.check.rankX=stop.deficient": 0,
+    "control.check.rankX=warn+drop.cols": 0,
+    "control.check.scaleX=ignore": 0,
+    "control.check.scaleX=message+rescale": 0,
+    "control.check.scaleX=silent.rescale": 0,
+    "control.check.scaleX=stop": 0,
+    "control.check.scaleX=warn+rescale": 0,
+    "control.check.scaleX=warning": 0,
+    "control.check.formula.LHS=stop": 0,
+    "control.check.conv.singular=ignore": 0,
+    "control.check.conv.singular=message": 0,
+    "control.check.conv.singular=stop": 0,
+    "control.check.conv.singular=warning": 0,
+    "control.mod.type=glmer": 0,
+    "control.mod.type=lmer": 0,
+    "control.check.response.not.const=ignore": 0,
+    "control.check.response.not.const=stop": 0,
+    "control.check.response.not.const=warning": 0,
+    "control.check.conv.singular.action=ignore": 0,
+    "control.check.conv.singular.action=message": 0,
+    "control.check.conv.singular.action=stop": 0,
+    "control.check.conv.singular.action=warning": 0
    },
    "axes": {
     "na": 28,
@@ -15762,15 +16619,15 @@
     "separation",
     "singular"
    ],
-   "factors": 27,
+   "factors": 58,
    "groups": 2,
    "pairs": {
-    "total": 2525,
-    "uncovered": 1252
+    "total": 16745,
+    "uncovered": 13209
    },
    "triples": {
-    "total": 4980,
-    "uncovered": 4186
+    "total": 15060,
+    "uncovered": 13460
    }
   },
   "glmerAnova": {
@@ -15907,12 +16764,90 @@
     "REML": 201,
     "contrasts": 11,
     "levels": 10,
-    "naAction": 21
+    "weights": 0,
+    "offset": 0,
+    "subset": 0,
+    "control": 0,
+    "start": 0,
+    "naAction": 21,
+    "control.optimizer": 0,
+    "control.restart_edge": 0,
+    "control.boundary.tol": 0,
+    "control.calc.derivs": 0,
+    "control.use.last.params": 0,
+    "control.sparseX": 0,
+    "control.standardize.X": 0,
+    "control.autoscale": 0,
+    "control.check.nobs.vs.rankZ": 0,
+    "control.check.nobs.vs.nlev": 0,
+    "control.check.nlev.gtreq.5": 0,
+    "control.check.nlev.gtr.1": 0,
+    "control.check.nobs.vs.nRE": 0,
+    "control.check.rankX": 0,
+    "control.check.scaleX": 0,
+    "control.check.formula.LHS": 0,
+    "control.check.conv.nobsmax": 0,
+    "control.check.conv.nparmax": 0,
+    "control.check.conv.grad": 0,
+    "control.check.conv.hess": 0,
+    "control.check.conv.singular": 0,
+    "control.optCtrl": 0,
+    "control.mod.type": 0,
+    "control.tolPwrss": 0,
+    "control.compDev": 0,
+    "control.nAGQ0initStep": 0,
+    "control.check.response.not.const": 0,
+    "control.check.conv.singular.action": 0,
+    "control.check.conv.singular.tol": 0,
+    "start.theta": 0
    },
    "values": {
     "naAction=exclude": 7,
     "naAction=fail": 7,
-    "naAction=omit": 7
+    "naAction=omit": 7,
+    "control.check.nobs.vs.rankZ=ignore": 0,
+    "control.check.nobs.vs.rankZ=stop": 0,
+    "control.check.nobs.vs.rankZ=stopSmall": 0,
+    "control.check.nobs.vs.rankZ=warning": 0,
+    "control.check.nobs.vs.rankZ=warningSmall": 0,
+    "control.check.nobs.vs.nlev=ignore": 0,
+    "control.check.nobs.vs.nlev=message": 0,
+    "control.check.nobs.vs.nlev=stop": 0,
+    "control.check.nobs.vs.nlev=warning": 0,
+    "control.check.nlev.gtreq.5=ignore": 0,
+    "control.check.nlev.gtreq.5=stop": 0,
+    "control.check.nlev.gtreq.5=warning": 0,
+    "control.check.nlev.gtr.1=ignore": 0,
+    "control.check.nlev.gtr.1=stop": 0,
+    "control.check.nlev.gtr.1=warning": 0,
+    "control.check.nobs.vs.nRE=ignore": 0,
+    "control.check.nobs.vs.nRE=stop": 0,
+    "control.check.nobs.vs.nRE=warning": 0,
+    "control.check.rankX=ignore": 0,
+    "control.check.rankX=message+drop.cols": 0,
+    "control.check.rankX=silent.drop.cols": 0,
+    "control.check.rankX=stop.deficient": 0,
+    "control.check.rankX=warn+drop.cols": 0,
+    "control.check.scaleX=ignore": 0,
+    "control.check.scaleX=message+rescale": 0,
+    "control.check.scaleX=silent.rescale": 0,
+    "control.check.scaleX=stop": 0,
+    "control.check.scaleX=warn+rescale": 0,
+    "control.check.scaleX=warning": 0,
+    "control.check.formula.LHS=stop": 0,
+    "control.check.conv.singular=ignore": 0,
+    "control.check.conv.singular=message": 0,
+    "control.check.conv.singular=stop": 0,
+    "control.check.conv.singular=warning": 0,
+    "control.mod.type=glmer": 0,
+    "control.mod.type=lmer": 0,
+    "control.check.response.not.const=ignore": 0,
+    "control.check.response.not.const=stop": 0,
+    "control.check.response.not.const=warning": 0,
+    "control.check.conv.singular.action=ignore": 0,
+    "control.check.conv.singular.action=message": 0,
+    "control.check.conv.singular.action=stop": 0,
+    "control.check.conv.singular.action=warning": 0
    },
    "axes": {
     "na": 28,
@@ -15926,6 +16861,9 @@
     "pow2": 0,
     "offset": 0,
     "outlier": 1,
+    "weights0": 0,
+    "weightsExtreme": 0,
+    "weightsFrac": 0,
     "singular": 0,
     "optionsCombined": 16
    },
@@ -15937,17 +16875,20 @@
     "scaleTiny",
     "pow2",
     "offset",
+    "weights0",
+    "weightsExtreme",
+    "weightsFrac",
     "singular"
    ],
-   "factors": 17,
-   "groups": 0,
+   "factors": 52,
+   "groups": 1,
    "pairs": {
-    "total": 642,
-    "uncovered": 304
+    "total": 12046,
+    "uncovered": 10098
    },
    "triples": {
-    "total": 0,
-    "uncovered": 0
+    "total": 1359,
+    "uncovered": 1297
    }
   },
   "lmerAnova": {
@@ -15959,6 +16900,7 @@
    "via": 0,
    "keys": {
     "type": 53,
+    "ddf": 0,
     "refit": 35,
     "names": 9
    },
@@ -15968,7 +16910,9 @@
     "type=III": 7,
     "type=1": 6,
     "type=2": 6,
-    "type=3": 6
+    "type=3": 6,
+    "ddf=Kenward-Roger": 0,
+    "ddf=Satterthwaite": 0
    },
    "axes": {
     "na": 0,
@@ -15996,11 +16940,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 15,
+   "factors": 16,
    "groups": 0,
    "pairs": {
-    "total": 593,
-    "uncovered": 320
+    "total": 701,
+    "uncovered": 402
    },
    "triples": {
     "total": 0,
@@ -16018,9 +16962,13 @@
     "rhs": 75,
     "joint": 56,
     "confint": 60,
-    "level": 65
+    "level": 65,
+    "ddf": 0
    },
-   "values": {},
+   "values": {
+    "ddf=Kenward-Roger": 0,
+    "ddf=Satterthwaite": 0
+   },
    "axes": {
     "na": 42,
     "ties": 49,
@@ -16038,11 +16986,11 @@
    "axisGaps": [
     "single"
    ],
-   "factors": 16,
+   "factors": 17,
    "groups": 0,
    "pairs": {
-    "total": 741,
-    "uncovered": 62
+    "total": 861,
+    "uncovered": 143
    },
    "triples": {
     "total": 0,
@@ -16062,7 +17010,8 @@
     "allowNewLevels": 29,
     "randomOnly": 18,
     "type": 18,
-    "seFit": 30
+    "seFit": 30,
+    "newoffset": 0
    },
    "values": {
     "type=link": 9,
@@ -16093,11 +17042,11 @@
     "offset",
     "outlier"
    ],
-   "factors": 18,
+   "factors": 19,
    "groups": 0,
    "pairs": {
-    "total": 830,
-    "uncovered": 419
+    "total": 914,
+    "uncovered": 472
    },
    "triples": {
     "total": 0,
@@ -16115,6 +17064,7 @@
     "ddf": 42
    },
    "values": {
+    "ddf=Kenward-Roger": 0,
     "ddf=Satterthwaite": 20,
     "ddf=lme4": 22
    },
@@ -16145,8 +17095,8 @@
    "factors": 12,
    "groups": 0,
    "pairs": {
-    "total": 286,
-    "uncovered": 174
+    "total": 308,
+    "uncovered": 196
    },
    "triples": {
     "total": 0,

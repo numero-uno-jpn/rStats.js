@@ -25,6 +25,21 @@ export {
   type LmerCompareOptions,
   type LmerCompareTable,
 } from "../models/lmerAnova.js";
+export {
+  lmerStep,
+  lsMeans,
+  ranova,
+  type LmerStepFixedTable,
+  type LmerStepOptions,
+  type LmerStepRandomTable,
+  type LmerStepResult,
+  type LsMeansOptions,
+  type LsMeansTable,
+  type RanovaOptions,
+  type RanovaTable,
+} from "../models/lmerStep.js";
+export type { MixedControl, MixedCheckAction } from "../models/mixedControl.js";
+export type { MixedSubset } from "../models/mixedSubset.js";
 export { glmer, type GlmerOptions, type GlmerResult } from "../models/glmer.js";
 export { glmerSummary, type GlmerSummary, type GlmerSummaryOptions } from "../models/glmerSummary.js";
 export { glmerAnova, type GlmerAnovaOptions, type GlmerAnovaTable } from "../models/glmerAnova.js";

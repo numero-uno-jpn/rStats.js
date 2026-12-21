@@ -99,6 +99,11 @@ export interface ProfiledDevianceOptions {
 /** What does not depend on θ: the cross-products, Z by rows, the groups of columns and the pattern of the factor */
 export interface SparseSystem {
   n: number;
+  /**
+   * The number of observations of the likelihood: n, less the rows of prior weight 0 of a weighted lmer (rows of zeros
+   * in the whitened system, which add nothing else to the criterion)
+   */
+  nLik: number;
   p: number;
   q: number;
   /** Number of groups of columns (one per level of each term) */
@@ -340,6 +345,7 @@ export function sparseSystemOf(s: MixedModelStructure): SparseSystem {
 
   const result: SparseSystem = {
     n,
+    nLik: s.nObs ?? n,
     p,
     q,
     nGroups,
@@ -645,7 +651,7 @@ export function profiledDeviance(
   let logDetRX = 0;
   for (let k = 0; k < p; k++) logDetRX += Math.log(rx[k + k * p]!);
   logDetRX *= 2;
-  const df = reml ? n - p : n;
+  const df = reml ? sys.nLik - p : sys.nLik;
   const deviance = (reml ? logDetL + logDetRX : logDetL) + df * (1 + Math.log((2 * Math.PI * prss) / df));
   const out: ProfiledDeviance = { deviance, beta, u, b, rss, ussq, prss, logDetL, logDetRX };
 
@@ -1028,7 +1034,7 @@ function sparseGradient(
       }
     }
   }
-  const df = reml ? n - p : n;
+  const df = reml ? sys.nLik - p : sys.nLik;
   const prssFactor = (2 * df) / prss;
   for (const { row: rr, col: c, theta: ti } of structure.lambda) {
     let tr = 0;

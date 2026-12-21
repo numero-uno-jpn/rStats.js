@@ -196,6 +196,6 @@ describe("unknown keys of an options object", () => {
     const d = { y: [1, 2, 3, 4, 5, 6, 7, 8], g: ["a", "a", "b", "b", "c", "c", "d", "d"] };
     expect(() => lmer("y ~ 1 + (1 | g)", d, { reml: false } as never)).toThrow(RangeError);
     expect(() => lmer("y ~ 1 + (1 | g)", d, { reml: false } as never)).toThrow(unknown("lmer", "reml"));
-    expect(() => lmer("y ~ 1 + (1 | g)", d, { reml: false, weights: [1] } as never)).toThrow(new Error("lmer: argument 'weights' is not supported"));
+    expect(() => lmer("y ~ 1 + (1 | g)", d, { reml: false, verbose: 1 } as never)).toThrow(new Error("lmer: argument 'verbose' is not supported"));
   });
 });

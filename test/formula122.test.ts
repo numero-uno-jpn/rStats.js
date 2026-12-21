@@ -203,7 +203,6 @@ describe("the other formula entry points", () => {
   });
   it("entry points that do not take offset() terms say so", () => {
     expect(() => rlm("y ~ x + offset(z)", data)).toThrow("offset() terms are not supported by rlm");
-    expect(() => lmer("y ~ x + offset(z) + (1 | id)", data)).toThrow("offset() terms are not supported by lmer");
   });
 });
 

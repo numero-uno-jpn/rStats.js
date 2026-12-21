@@ -1004,15 +1004,18 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `ordinal::clmm()` | `clmm` | Fit a cumulative link mixed model: a cumulative link model with random effects `(lhs \| group)`, by the Laplace approximation or Gauss-Hermite quadrature. |
 | `lme4::confint.merMod()` | `confintGlmer` | Confidence intervals for a generalized linear mixed-model fit. |
 | `lme4::confint.merMod()` | `confintLmer` | Confidence intervals for a linear mixed-model fit. |
-| `lmerTest::contest()` | `lmerContest` | Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom. |
+| `lmerTest::contest()` | `lmerContest` | Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom, or with `ddf: "Kenward-Roger"` Kenward and Roger's. |
 | `coxme::coxme()` | `coxme` | Fit a Cox model with Gaussian random effects. |
 | `lme4::glmer()` | `glmer` | Fit a generalized linear mixed model by the Laplace approximation, by adaptive Gauss-Hermite quadrature or with the fixed effects from the penalised IRLS. |
 | `lme4::lmer()` | `lmer` | Fit a linear mixed model by REML or maximum likelihood. |
+| `lmerTest::ls_means()` | `lsMeans` | The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by `lmer`, with their t-tests and confidence intervals: lmerTest's `ls_means()`. |
 | `coxme::predict.coxme()` | `coxmePredict` | Predictions of a coxme fit: the linear predictors Xβ + Zb of the rows used or their exponentials. |
 | `lme4::predict()` | `glmerPredict` | Predictions of a generalized linear mixed model fitted by `glmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, on the link or the response scale, optionally with their standard errors. |
 | `lme4::predict()` | `lmerPredict` | Predictions of a linear mixed model fitted by `lmer`, at the rows of the fit or at new data, with all, some or none of the random-effects terms, optionally with their standard errors. |
+| `lmerTest::ranova()` | `ranova` | The likelihood-ratio tests of the random-effects terms of a linear mixed model fitted by `lmer`: lmerTest's `ranova()`. |
 | `lme4::simulate.merMod()` | `simulateGlmer` | Simulations from a generalized linear mixed-model fit. |
 | `lme4::simulate.merMod()` | `simulateLmer` | Simulations from a linear mixed-model fit. |
+| `lmerTest::step()` | `lmerStep` | Backward elimination of the random-effects terms and then of the fixed-effects terms of a linear mixed model fitted by `lmer`: lmerTest's `step()`. |
 | `ordinal::summary.clmm()` | `clmmSummary` | Summary of a cumulative link mixed model: the thresholds and location coefficients with standard errors, Wald z and p-values, and the variance components. |
 | `lme4::summary()` | `glmerSummary` | The summary of a generalized linear mixed model fitted by `glmer`: the coefficient table with p-values, the correlation of the fixed effects, the quantiles of the scaled residuals, the information criteria, the variance components and the numbers of groups. |
 | `lmerTest::summary()` | `lmerSummary` | The coefficient table of a linear mixed model fitted by `lmer`, with Satterthwaite's degrees of freedom and the p-values of the t-tests: the `summary()` of a fit by lmerTest. |

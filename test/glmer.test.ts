@@ -223,8 +223,10 @@ describe("glmer", () => {
 
     it("are checked: an object, R's arguments not supported, unknown keys (also in start)", () => {
       expect(() => glmer(formula, data, null as never)).toThrow(TypeError);
-      expect(() => fit({ mustart: [0.5] })).toThrow(new Error("glmer: argument 'mustart' is not supported"));
-      expect(() => fit({ control: {} })).toThrow(new Error("glmer: argument 'control' is not supported"));
+      expect(() => fit({ verbose: 1 })).toThrow(new Error("glmer: argument 'verbose' is not supported"));
+      // (1.48.0: mustart, etastart, control and subset are supported, test/mixedControl148.test.ts)
+      expect(() => fit({ mustart: [0.5] })).toThrow("variable lengths differ (found for '(mustart)')");
+      expect(() => fit({ control: { foo: 1 } })).toThrow(RangeError);
       expect(() => fit({ REML: false })).toThrow(RangeError);
       expect(() => fit({ REML: false })).toThrow(unknown("REML"));
       expect(() => fit({ start: { par: [1] } })).toThrow(unknown("start.par"));

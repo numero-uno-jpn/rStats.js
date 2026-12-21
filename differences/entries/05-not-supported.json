@@ -252,8 +252,8 @@
       },
       "version": null,
       "text": {
-        "en": "- `lmer`: the covariance structures of lme4 2.0 (`diag()`, `cs()`, `ar1()` terms), `weights`, `offset`, `subset`,\n  `na.action` (rows with a missing value are always dropped), `start` and `control`; `simulate`, `confint` and\n  `profile`; lmerTest's Kenward-Roger method, `ranova`, `ls_means` and `step`.",
-        "ja": "- `lmer`: lme4 2.0 の共分散の構造 (`diag()`・`cs()`・`ar1()` の項)、`weights`、`offset`、`subset`、`na.action`\n  (欠測値のある行は常に除きます)、`start`、`control`。`simulate`、`confint`、`profile`。lmerTest の\n  Kenward-Roger 法、`ranova`、`ls_means`、`step`。"
+        "en": "- `lmer`: the covariance structures of lme4 2.0 (`diag()`, `cs()`, `ar1()` terms); lme4's `profile()` object itself (the profile intervals are `confintLmer` with method profile; `simulate`, `confint` and `bootMer` are `simulateLmer`, `confintLmer` and `bootMerLmer`); `verbose` and `devFunOnly`. Since 1.48.0 `weights`, `offset` (and `offset()` terms), `subset`, `start` and `control` are options of `lmer` (`na.action` is `naAction`, since 1.43.0), lmerTest's Kenward-Roger method is `ddf: \"Kenward-Roger\"`, and `ranova`, `ls_means` and `step` are `ranova`, `lsMeans` and `lmerStep`.",
+        "ja": "- `lmer`: lme4 2.0 の共分散の構造 (`diag()`・`cs()`・`ar1()` の項)。lme4 の `profile()` のオブジェクトそのもの (プロファイルの区間は method profile の `confintLmer`。`simulate`・`confint`・`bootMer` は `simulateLmer`・`confintLmer`・`bootMerLmer`)。`verbose` と `devFunOnly`。1.48.0 からは `weights`、`offset` (と `offset()` の項)、`subset`、`start`、`control` は `lmer` のオプションです (`na.action` は 1.43.0 からの `naAction`)。lmerTest の Kenward-Roger 法は `ddf: \"Kenward-Roger\"`、`ranova`・`ls_means`・`step` は `ranova`・`lsMeans`・`lmerStep` です。"
       },
       "functions": [
         "confint",
@@ -282,7 +282,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-22",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
@@ -294,73 +294,11 @@
         "area:model-selection",
         "pkg:lme4",
         "pkg:lmerTest",
+        "topic:interface",
         "topic:intervals",
-        "topic:missing",
         "topic:random",
         "topic:weights"
       ]
-    },
-    {
-      "id": "D1000",
-      "kind": "item",
-      "section": {
-        "en": [
-          "Not supported"
-        ],
-        "ja": [
-          "未対応"
-        ]
-      },
-      "version": "1.34.0",
-      "text": {
-        "en": "- `lmer` with a response nearly fitted by the random effects (within-group differences of 0.001, a finite maximum at θ ≈ 1826): lme4's optimiser stops at θ = 1825.66787 with \"unable to evaluate scaled gradient\" and a degenerate-Hessian warning; rStats.js (since 1.35.1; before, its minimiser failed with \"did not converge\") converges to 1825.66349 without warnings, its REML criterion 2e-11 below lme4's (experiments/w147/w1num/c5-near.mts).",
-        "ja": "- 変量効果でほぼ当てはまる応答 (群内の差が 0.001、θ ≈ 1826 に有限の最大点) の `lmer`: lme4 の最適化は θ = 1825.66787 で \"unable to evaluate scaled gradient\" と退化した Hessian の警告を出して止まります。rStats.js は (1.35.1 から。以前は最小化が失敗 (\"did not converge\")) 警告なしで 1825.66349 に収束し、その REML 基準は lme4 の値より 2e-11 小さくなります (experiments/w147/w1num/c5-near.mts)。"
-      },
-      "functions": [
-        "lmer"
-      ],
-      "rFunctions": [
-        "lme4::lmer"
-      ],
-      "links": {
-        "paths": [],
-        "urls": []
-      },
-      "classification": "r-inaccurate",
-      "classSource": "manual",
-      "bug": {
-        "verdict": "n/a",
-        "basis": ""
-      },
-      "reports": [],
-      "evidence": [
-        "experiments/degenerate134b-models.R",
-        "experiments/degenerate134b-models.json",
-        "experiments/check134-X3b-log.md",
-        "test/degenerate134b-models.test.ts",
-        "experiments/check134-final-log.md",
-        "experiments/w147/w1num/c5-near.mts"
-      ],
-      "followUp": [],
-      "review": {
-        "status": "reviewed",
-        "by": "claude",
-        "date": "2026-12-02",
-        "note": "from the 1.34.0 check"
-      },
-      "notes": "",
-      "tags": [
-        "area:mixed-models",
-        "pkg:lme4",
-        "topic:convergence",
-        "topic:degenerate",
-        "topic:output"
-      ],
-      "tagEdits": {
-        "remove": [
-          "topic:random"
-        ]
-      }
     },
     {
       "id": "D0618",
@@ -375,8 +313,8 @@
       },
       "version": null,
       "text": {
-        "en": "- `glmer`: `subset`, `na.action` (rows with a missing value are always dropped), `control`, `mustart` and `etastart`\n  (`start` for theta and the fixed effects is available), the quasi families; the profile of the dispersion of Gamma, inverse Gaussian and gaussian fits (D0674; `simulate`, `confint` and `profile` are `simulateGlmer`, `confintGlmer` and `bootMerGlmer`). `nlmer` (see [ROADMAP.md](../ROADMAP.md)).",
-        "ja": "- `glmer`: `subset`、`na.action` (欠測値のある行は常に除きます)、`control`、`mustart`、`etastart` (θ と固定効果の\n  `start` は使えます)、quasi 族。Gamma・逆ガウス・gaussian の当てはめの分散パラメータのプロファイル (D0674。`simulate`・`confint`・`profile` は `simulateGlmer`・`confintGlmer`・`bootMerGlmer` にあります)。\n  `nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。"
+        "en": "- `glmer`: the quasi families (lme4 has none); the profile of the dispersion of Gamma, inverse Gaussian and gaussian fits (D0674; `simulate`, `confint` and `profile` are `simulateGlmer`, `confintGlmer` and `bootMerGlmer`); the semiparametric bootstrap (lme4: \"questionable for GLMMs\"); `verbose` and `devFunOnly`. `nlmer` (see [ROADMAP.md](../ROADMAP.md)). Since 1.48.0 `subset`, `control`, `mustart` and `etastart` are options of `glmer` (`na.action` is `naAction`, since 1.43.0; `start` for theta and the fixed effects was there before).",
+        "ja": "- `glmer`: quasi 族 (lme4 にもない)。Gamma・逆ガウス・gaussian の当てはめの分散パラメータのプロファイル (D0674。`simulate`・`confint`・`profile` は `simulateGlmer`・`confintGlmer`・`bootMerGlmer` にあります)。セミパラメトリック・ブートストラップ (lme4: \"questionable for GLMMs\")。`verbose` と `devFunOnly`。`nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。1.48.0 からは `subset`・`control`・`mustart`・`etastart` は `glmer` のオプションです (`na.action` は 1.43.0 からの `naAction`、θ と固定効果の `start` は前からあります)。"
       },
       "functions": [
         "bootMerGlmer",
@@ -405,7 +343,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-22",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
@@ -413,8 +351,9 @@
         "area:data-frames",
         "area:linear-models-and-anova",
         "area:mixed-models",
+        "pkg:lme4",
+        "topic:interface",
         "topic:intervals",
-        "topic:missing",
         "topic:random"
       ]
     },

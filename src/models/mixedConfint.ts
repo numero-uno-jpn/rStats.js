@@ -675,7 +675,8 @@ function confintLmerImpl(fit: LmerResult, options: MixedConfintOptions): MixedCo
       };
     }
     const r = profiledDeviance(structure, theta, reml);
-    const n = structure.y.length;
+    // (the observations of the likelihood: a weighted fit's rows of weight 0 left out)
+    const n = structure.nObs ?? structure.y.length;
     const p = structure.xColNames.length;
     const df = reml ? n - p : n;
     return r.logDetL + (reml ? r.logDetRX : 0) + r.prss / (sigma * sigma) + df * Math.log(2 * Math.PI * sigma * sigma);

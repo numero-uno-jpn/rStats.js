@@ -439,15 +439,17 @@ export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}
   checkOptions(nestedOptions(options, "newparams"), SIMULATE_LMER_NEWPARAMS_KEYS, "simulateLmer", "newparams"); // generated: option-keys.mjs
   if (typeof fit !== "object" || fit === null) throw new TypeError("fit must be a result returned by lmer");
   const internals = lmerInternals(fit);
-  const s = internals.structure;
+  // (a fit with prior weights or an offset: the structure in the units of the data, not the whitened one it was fitted on)
+  const s = internals.unweighted ?? internals.structure;
   const { n, selection, allowNewLevels } = prepare(options, s, reFormReader(internals, fit.formula, false));
   const warnings: string[] = [];
   const p = parameters(options.newparams, { theta: internals.theta, beta: fit.fixef, sigma: fit.sigma }, true, warnings);
   const conditionedAll = allTermsSelected(s.terms, selection.completeTerms);
+  const offset = internals.offset;
   const design = options.newdata !== undefined
     ? newDataDesign(fit, false, s, options.newdata, p.beta, allowNewLevels)
     : fitDesign(s, options.newparams?.beta !== undefined
-      ? s.x.map((row) => row.reduce((sum, v, k) => sum + v * p.beta[k]!, 0))
+      ? s.x.map((row, i) => row.reduce((sum, v, k) => sum + v * p.beta[k]!, offset?.[i] ?? 0))
       // (η̂ itself only where the loop below takes it as it is: with any newparams the conditional effects are added
       // to η̂ − Zb̂; 1.44.3, η̂ with them added gave Xβ̂ + 2Zb̂ for newparams without theta)
       : fixedOfFit(s, fit.fitted, internals.b, conditionedAll && options.newparams === undefined));
@@ -458,7 +460,15 @@ export function simulateLmer(fit: LmerResult, options: MixedSimulateOptions = {}
   for (let j = 0; j < n; j++) {
     // (the fit's own η̂ where every term is conditioned on and nothing is new: R's fitted values, bit for bit)
     const eta = conditionedAll && options.newdata === undefined && options.newparams === undefined ? design.fixed : linearPredictor(design, effects[j]!);
-    sims.push(eta.map((m) => rnorm1(m, p.sigma)));
+    // Prior weights (the fit's rows): the residual standard deviation σ / √w_i, as the model says (lme4 2.0.6 draws σ
+    // for every row, as if the weights were 1: D1568); a row of weight 0 has no distribution, NaN (its normal is drawn
+    // all the same, so that the other rows keep R's stream)
+    const w = options.newdata === undefined ? internals.weights : undefined;
+    sims.push(eta.map((m, i) => {
+      const wi = w?.[i] ?? 1;
+      const v = rnorm1(m, wi === 1 || wi === 0 ? p.sigma : p.sigma / Math.sqrt(wi));
+      return wi === 0 ? NaN : v;
+    }));
   }
   sims.names = Array.from({ length: n }, (_, j) => `sim_${j + 1}`);
   sims.warnings = warnings;

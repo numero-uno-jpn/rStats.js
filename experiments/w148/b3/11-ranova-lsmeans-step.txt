@@ -1,0 +1,360 @@
+"rep","B","A","g","x","h","y"
+boundary (singular) fit: see help('isSingular')
+1,"u","p","g01",-1.38,"h1",8.9
+2,"u","p","g01",-0.04,"h2",8.19
+1,"v","p","g01",2.02,"h3",10.55
+2,"v","p","g01",-0.6,"h1",9.26
+1,"w","p","g01",-0.52,"h2",8
+2,"w","p","g01",-0.07,"h3",8.64
+1,"u","q","g01",1.83,"h1",11.54
+2,"u","q","g01",-0.84,"h2",9.71
+1,"v","q","g01",-0.25,"h3",9.7
+2,"v","q","g01",0.35,"h1",10.39
+1,"w","q","g01",-0.25,"h2",9.09
+2,"w","q","g01",2.15,"h3",9.74
+1,"u","p","g02",-1.39,"h1",8.82
+2,"u","p","g02",-1.13,"h2",8.54
+1,"v","p","g02",-1.86,"h3",7.9
+2,"v","p","g02",0.42,"h1",10.2
+1,"w","p","g02",0.64,"h2",8.27
+2,"w","p","g02",-0.2,"h3",8.07
+1,"u","q","g02",0.03,"h1",9.06
+2,"u","q","g02",2.13,"h2",10.36
+1,"v","q","g02",0.16,"h3",9.32
+2,"v","q","g02",2.15,"h1",11.05
+1,"w","q","g02",0.5,"h2",9.22
+2,"w","q","g02",2.46,"h3",10.39
+1,"u","p","g03",1.19,"h1",10.38
+2,"u","p","g03",-1.6,"h2",8.22
+1,"v","p","g03",-1.32,"h3",8.59
+2,"v","p","g03",-0.25,"h1",9.82
+1,"w","p","g03",-0.92,"h2",8.58
+2,"w","p","g03",-0.86,"h3",8.53
+1,"u","q","g03",0.9,"h1",11.2
+2,"u","q","g03",0.58,"h2",11.01
+1,"v","q","g03",-0.15,"h3",10.28
+2,"v","q","g03",-1.27,"h1",9.37
+1,"w","q","g03",-0.03,"h2",10.24
+2,"w","q","g03",-0.94,"h3",8.77
+1,"u","p","g04",-0.11,"h1",8.82
+2,"u","p","g04",-0.32,"h2",8.55
+1,"v","p","g04",0.12,"h3",9.8
+2,"v","p","g04",-0.82,"h1",9.45
+1,"w","p","g04",0.13,"h2",9.03
+2,"w","p","g04",-1.26,"h3",9.34
+1,"u","q","g04",-0.2,"h1",9.63
+2,"u","q","g04",-0.27,"h2",10.76
+1,"v","q","g04",0.79,"h3",10.98
+2,"v","q","g04",-0.8,"h1",9.71
+1,"w","q","g04",-0.96,"h2",7.97
+2,"w","q","g04",2.49,"h3",10.26
+1,"u","p","g05",1.05,"h1",9.13
+2,"u","p","g05",1.48,"h2",9.29
+1,"v","p","g05",-0.13,"h3",9.4
+2,"v","p","g05",0.41,"h1",8.86
+1,"w","p","g05",0.31,"h2",9.08
+2,"w","p","g05",0.4,"h3",8.55
+1,"u","q","g05",-0.19,"h1",10.17
+2,"u","q","g05",-0.05,"h2",9.48
+1,"v","q","g05",-0.59,"h3",10.64
+2,"v","q","g05",0.43,"h1",11.41
+1,"w","q","g05",-0.91,"h2",8.46
+2,"w","q","g05",-0.08,"h3",9.43
+1,"u","p","g06",-0.23,"h1",9.54
+2,"u","p","g06",0.26,"h2",9.82
+1,"v","p","g06",-0.32,"h3",9.95
+2,"v","p","g06",0.59,"h1",10.51
+1,"w","p","g06",0.55,"h2",10.12
+2,"w","p","g06",-1.05,"h3",10.14
+1,"u","q","g06",0.6,"h1",11.44
+2,"u","q","g06",2.11,"h2",12.06
+1,"v","q","g06",-1.07,"h3",11.21
+2,"v","q","g06",0.07,"h1",11.7
+1,"w","q","g06",-0.42,"h2",10.84
+2,"w","q","g06",-0.98,"h3",10.2
+== ranova f1
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A * B + x + (x | g) + (1 | h)
+             npar            logLik              AIC                LRT Df
+<none>         12 -63.3933698309490 150.786739661898                      
+x in (x | g)   10 -63.7272481786130 147.454496357226  0.667756695328052  2
+(1 | h)        11 -63.3933698299322 148.786739659864 -0.000000002033687  1
+             Pr(>Chisq)
+<none>                 
+x in (x | g)    0.71614
+(1 | h)         1.00000
+== ranova f1 reduce.terms FALSE
+boundary (singular) fit: see help('isSingular')
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A * B + x + (x | g) + (1 | h)
+        npar            logLik              AIC               LRT Df Pr(>Chisq)
+<none>    12 -63.3933698309490 150.786739661898                                
+(x | g)    9 -78.3628431128934 174.725686225787 29.93894656388883  3 1.4215e-06
+(1 | h)   11 -63.3933698299322 148.786739659864 -0.00000000203369  1          1
+           
+<none>     
+(x | g) ***
+(1 | h)    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+boundary (singular) fit: see help('isSingular')
+== ranova f2
+boundary (singular) fit: see help('isSingular')
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (1 | g) + (0 + x | g)
+                 npar            logLik              AIC              LRT Df
+<none>              6 -76.8737246062564 165.747449212513                    
+(1 | g)             5 -86.1627636573188 182.325527314638 18.5780781021249  1
+x in (0 + x | g)    5 -76.8737246062441 163.747449212488 -0.0000000000245  1
+                 Pr(>Chisq)    
+<none>                         
+(1 | g)          1.6309e-05 ***
+x in (0 + x | g)          1    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== ranova f3 ML
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (1 | g)
+        npar            logLik              AIC              LRT Df Pr(>Chisq)
+<none>     5 -73.5475315098690 157.095063019738                               
+(1 | g)    4 -82.4157303436829 172.831460687366 17.7363976676278  1 2.5373e-05
+           
+<none>     
+(1 | g) ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+boundary (singular) fit: see help('isSingular')
+== ranova f4
+boundary (singular) fit: see help('isSingular')
+ANOVA-like table for random-effects: Single term deletions
+
+Model:
+y ~ A + x + (0 + x | g) + (1 | g)
+                 npar            logLik              AIC               LRT Df
+<none>              6 -76.8737246062563 165.747449212513                     
+x in (0 + x | g)    5 -76.8737246062441 163.747449212488 -0.00000000002441  1
+(1 | g)             5 -86.1627636573188 182.325527314638 18.57807810212498  1
+                 Pr(>Chisq)    
+<none>                         
+x in (0 + x | g)          1    
+(1 | g)          1.6309e-05 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+== ls_means f1
+Least Squares Means table:
+
+                Estimate         Std. Error  df  t value              lower
+Ap     9.250999592040793  0.223436440575171 5.8 41.40327  8.700529594432798
+Aq    10.091521755088703  0.223419490633307 5.8 45.16849  9.541075206507122
+Bu     9.717830002234249  0.230623329041650 6.6 42.13724  9.166028546370114
+Bv    10.067948547841670  0.230461223781399 6.6 43.68608  9.516209280575465
+Bw     9.228003470618326  0.230721796622569 6.6 39.99624  8.676154098296593
+Ap:Bu  9.126252819768323  0.252943611222952 9.5 36.08019  8.558375974198732
+Aq:Bu 10.309407184700177  0.253746198545461 9.6 40.62881  9.740742421345844
+Ap:Bv  9.623600563428742  0.251795002310840 9.3 38.21998  9.056907610400851
+Aq:Bv 10.512296532254597  0.251829933142965 9.3 41.74363  9.945574432431865
+Ap:Bw  9.003145392925317  0.251991297508808 9.3 35.72800  8.436255043311554
+Aq:Bw  9.452861548311335  0.253016220480051 9.5 37.36069  8.884925721360393
+                   upper   Pr(>|t|)    
+Ap     9.801469589648789 1.9719e-08 ***
+Aq    10.641968303670284 1.1905e-08 ***
+Bu    10.269631458098385 2.7243e-09 ***
+Bv    10.619687815107875 2.2421e-09 ***
+Bw     9.779852842940059 3.7506e-09 ***
+Ap:Bu  9.694129665337915 1.8290e-11 ***
+Aq:Bu 10.878071948054510 4.6413e-12 ***
+Ap:Bv 10.190293516456633 1.4809e-11 ***
+Aq:Bv 11.079018632077329 6.4639e-12 ***
+Ap:Bw  9.570035742539080 2.6152e-11 ***
+Aq:Bw 10.020797375262276 1.2850e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Confidence level: 95%
+  Degrees of freedom method: Satterthwaite 
+== ls_means f1 which A
+Least Squares Means table:
+
+             Estimate         Std. Error  df  t value              lower
+Ap  9.250999592040793  0.223436440575171 5.8 41.40327  8.700529594432798
+Aq 10.091521755088703  0.223419490633307 5.8 45.16849  9.541075206507122
+                upper   Pr(>|t|)    
+Ap  9.801469589648789 1.9719e-08 ***
+Aq 10.641968303670284 1.1905e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Confidence level: 95%
+  Degrees of freedom method: Satterthwaite 
+== ls_means f1 pairwise B
+Least Squares Means table:
+
+                   Estimate          Std. Error   df  t value
+Bu - Bv -0.3501185456074196  0.1451773203127960 59.2 -2.41166
+Bu - Bw  0.4898265316159243  0.1461585855597226 60.0  3.35134
+Bv - Bw  0.8399450772233439  0.1423226270225744 54.7  5.90170
+                      lower               upper   Pr(>|t|)    
+Bu - Bv -0.6405999608907176 -0.0596371303241216  0.0190011 *  
+Bu - Bw  0.1974683694173536  0.7821846938144950  0.0013956 ** 
+Bv - Bw  0.5546854852436318  1.1252046692030560 2.3603e-07 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Confidence level: 95%
+  Degrees of freedom method: Satterthwaite 
+== ls_means f1 KR
+Least Squares Means table:
+
+             Estimate         Std. Error  df  t value              lower
+Ap  9.250999592040793  0.224468190183497 5.7 41.21296  8.694271815303599
+Aq 10.091521755088703  0.224405695541941 5.7 44.96999  9.534917803509801
+                upper   Pr(>|t|)    
+Ap  9.807727368777988 2.9263e-08 ***
+Aq 10.648125706667605 1.7901e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Confidence level: 95%
+  Degrees of freedom method: Kenward-Roger 
+== emmeans f1 A, B, A:B
+NOTE: Results may be misleading due to involvement in interactions
+ A    emmean         SE   df lower.CL  upper.CL
+ p  9.251000 0.22343644 5.84 8.700530  9.801470
+ q 10.091522 0.22341949 5.84 9.541075 10.641968
+
+Results are averaged over the levels of: B 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+NOTE: Results may be misleading due to involvement in interactions
+ B    emmean         SE   df lower.CL  upper.CL
+ u  9.717830 0.23062333 6.62 9.166029 10.269631
+ v 10.067949 0.23046122 6.60 9.516209 10.619688
+ w  9.228003 0.23072180 6.63 8.676154  9.779853
+
+Results are averaged over the levels of: A 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+ A B    emmean         SE   df lower.CL  upper.CL
+ p u  9.126253 0.25294361 9.47 8.558376  9.694130
+ q u 10.309407 0.25374620 9.59 9.740742 10.878072
+ p v  9.623601 0.25179500 9.31 9.056908 10.190294
+ q v 10.512297 0.25182993 9.32 9.945574 11.079019
+ p w  9.003145 0.25199130 9.34 8.436255  9.570036
+ q w  9.452862 0.25301622 9.48 8.884926 10.020797
+
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+== ls_means f5 (covariate in an interaction)
+Least Squares Means table:
+
+             Estimate         Std. Error  df  t value              lower
+Ap  9.214853827285546  0.229248527678282 5.9 40.19591  8.651210969708314
+Aq 10.069949605762403  0.228859300803169 5.8 44.00061  9.506328420384245
+Bu  9.680137126093895  0.237428920932673 6.8 40.77067  9.114606227530805
+Bv 10.048097687357396  0.236280123260084 6.6 42.52621  9.483042377335929
+Bw  9.198970336120636  0.236718351983937 6.7 38.86040  8.633737175691628
+                upper   Pr(>|t|)    
+Ap  9.778496684862779 2.0896e-08 ***
+Aq 10.633570791140562 1.3545e-08 ***
+Bu 10.245668024656984 2.4374e-09 ***
+Bv 10.613152997378863 2.4728e-09 ***
+Bw  9.764203496549644 4.0235e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+  Confidence level: 95%
+  Degrees of freedom method: Satterthwaite 
+== emmeans f5 A
+NOTE: Results may be misleading due to involvement in interactions
+ A    emmean         SE   df lower.CL  upper.CL
+ p  9.214854 0.22924853 5.88 8.651211  9.778497
+ q 10.069950 0.22885930 5.84 9.506328 10.633571
+
+Results are averaged over the levels of: B 
+Degrees-of-freedom method: satterthwaite 
+Confidence level used: 0.95 
+== step f1
+Backward reduced random-effect table:
+
+             Eliminated npar  logLik    AIC     LRT Df Pr(>Chisq)    
+<none>                    12 -63.393 150.79                          
+(1 | h)               1   11 -63.393 148.79  0.0000  1     1.0000    
+x in (x | g)          2    9 -63.730 145.46  0.6725  2     0.7145    
+(1 | g)               0    8 -78.363 172.73 29.2665  1  6.308e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Backward reduced fixed-effect table:
+Degrees of freedom method: Satterthwaite 
+
+    Eliminated  Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+A:B          1  1.5669  0.7835     2 60.005  3.0756   0.05351 .  
+A            0 12.2646 12.2646     1 62.033 45.1342 6.580e-09 ***
+B            0  8.4474  4.2237     2 62.004 15.5432 3.377e-06 ***
+x            0 13.7224 13.7224     1 62.599 50.4986 1.345e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ A + B + x + (1 | g)
+Linear mixed model fit by REML ['lmerModLmerTest']
+Formula: y ~ A + B + x + (1 | g)
+   Data: d
+REML criterion at convergence: 131.9509
+Random effects:
+ Groups   Name        Std.Dev.
+ g        (Intercept) 0.5028  
+ Residual             0.5213  
+Number of obs: 72, groups:  g, 6
+Fixed Effects:
+(Intercept)           Aq           Bv           Bw            x  
+     9.2681       0.8481       0.3463      -0.4889       0.4553  
+== step f1 reduce.random FALSE
+Backward reduced random-effect table:
+
+             Eliminated npar  logLik    AIC     LRT Df Pr(>Chisq)
+<none>                    12 -63.393 150.79                      
+x in (x | g)          0   10 -63.727 147.45 0.66776  2     0.7161
+(1 | h)               0   11 -63.393 148.79 0.00000  1     1.0000
+
+Backward reduced fixed-effect table:
+Degrees of freedom method: Satterthwaite 
+
+    Eliminated Sum Sq Mean Sq NumDF  DenDF F value   Pr(>F)   
+x            0 7.2815  7.2815     1  3.513 30.1585 0.007751 **
+A:B          0 1.6016  0.8008     2 57.235  3.3168 0.043360 * 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ A * B + x + (x | g) + (1 | h)
+== step f1 alpha
+Backward reduced random-effect table:
+
+             Eliminated npar  logLik    AIC     LRT Df Pr(>Chisq)    
+<none>                    12 -63.393 150.79                          
+(1 | h)               1   11 -63.393 148.79  0.0000  1     1.0000    
+x in (x | g)          2    9 -63.730 145.46  0.6725  2     0.7145    
+(1 | g)               0    8 -78.363 172.73 29.2665  1  6.308e-08 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Backward reduced fixed-effect table:
+Degrees of freedom method: Satterthwaite 
+
+    Eliminated  Sum Sq Mean Sq NumDF  DenDF F value    Pr(>F)    
+x            0 13.1473 13.1473     1 60.555 51.6119 1.159e-09 ***
+A:B          0  1.5669  0.7835     2 60.005  3.0756   0.05351 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Model found:
+y ~ A + B + x + (1 | g) + A:B
