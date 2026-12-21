@@ -21,9 +21,13 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   A0 の差異は D1563 (nsdiffs の警告の中の行)。
 - **B9 (Studio の 1.47.0 への意見) は取り込み済み** (merge a5cab283f、D1564〜D1566、報告 R084 は下書き)。判断待ち 7 件は推奨どおり (ユーザー)。
   Studio への補足 (netleague は netleague(fit, { exponentiate }) で) experiments/w148/studio/note-netleague.ja.md はユーザーが渡す。
-- **B3 (混合) のエージェントが作業中** (セッション 92、2026-12-22 に起動。dev/w148-b3、worktree w148a、土台 4e5de2277、差異は D1567 から。
-  found.md の B3 の 2 件目も項目 8 に含めた)。終わったら検査して dev/1.48 に merge。続けて B4 → B7 → B5 → B2 → B6 → B1 → B8 → A2 (同時に 1 体)。
-  途中で止まったら、w148a の experiments/w148/b3/log.md とコミットを見て続きの依頼を新しいエージェントに。dev/w148-b9 は消した (ユーザーの指示 2026-12-22)。
+- **B3 (混合) は取り込み済み** (merge e59385d62、D1567〜D1573。merge の後の全体の試験は fuzzCoverage の登録漏れ 6 件だけで、直した: 8e3c5c395)。
+  ユーザーの決定: 判断待ちはすべて推奨どおり、項目 6 (glmer の .sigma のプロファイル) は今のまま、最適化の control は受け取って何もしない。
+  ほかの塊への項目は found.md (A2: confintLmer の sig01、B5: joint_tests の df2、道具: na-normalize.mjs)。手元の dev/w148-b3 は残してある (消すのはユーザーに聞く)。
+- **B3b (B3 の新しい選択肢の網羅の配列) のエージェントが作業中** (セッション 92 に起動。dev/w148-b3b、worktree w148a、土台 b512e3a15、差異は D1574 から。
+  依頼文 experiments/w148/request-agent-b3b.ja.md、目標は todo.json を B3 の前の状態 (functions・options・values 0、pairs 342・triples 87) に戻すこと)。
+  終わったら検査して dev/1.48 に merge。続けて B4 → B7 → B5 → B2 → B6 → B1 → B8 → A2 (同時に 1 体)。途中で止まったら、w148a の
+  experiments/w148/b3b/log.md とコミットを見て続きの依頼を新しいエージェントに。
 - **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
   (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
 - **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
