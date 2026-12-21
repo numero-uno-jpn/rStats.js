@@ -76,6 +76,11 @@ export interface MixedModelStructure {
   formulaOffset?: number[];
   /** The response (rows kept). */
   y: number[];
+  /**
+   * The number of observations of the likelihood, when it is not the number of rows: a weighted lmer's rows of weight
+   * 0 are rows of zeros in its whitened structure, kept in its outputs but not counted (src/models/lmer.ts).
+   */
+  nObs?: number;
   /** Names of the columns of X (aliased columns dropped). */
   xColNames: string[];
   /** The fixed-effects model matrix X (array of rows). */
