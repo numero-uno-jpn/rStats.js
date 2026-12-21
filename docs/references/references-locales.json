@@ -830,19 +830,37 @@
     "brent1973_book": {
       "note": {
         "ja": "導関数を使わずに関数の最小値や零点を求める数値アルゴリズムを体系的に扱う古典的教科書。Brent法による一次元最小化や求根アルゴリズムの理論的背景となる。",
-        "en": "A classic textbook on numerical algorithms for finding function minima and zeros without derivatives. It provides theoretical background for one-dimensional minimization and root-finding algorithms associated with Brent's methods."
+        "en": "A classic textbook on numerical algorithms for finding function minima and zeros without derivatives. It provides theoretical background for one-dimensional minimization and root-finding algorithms associated with Brent's methods.",
+        "de": "Ein klassisches Lehrbuch über numerische Algorithmen zur Bestimmung von Funktionsminima und Nullstellen ohne Ableitungen. Es bietet den theoretischen Hintergrund für die eindimensionale Minimierung und die Nullstellensuche nach den Verfahren von Brent.",
+        "es": "Libro clásico sobre algoritmos numéricos para encontrar mínimos y ceros de funciones sin utilizar derivadas. Proporciona fundamentos teóricos para la minimización unidimensional y los algoritmos de búsqueda de raíces asociados a los métodos de Brent.",
+        "fr": "Ouvrage classique consacré aux algorithmes numériques permettant de trouver des minima et des zéros de fonctions sans utiliser de dérivées. Il fournit le cadre théorique de la minimisation unidimensionnelle et des algorithmes de recherche de racines associés aux méthodes de Brent.",
+        "ko": "도함수를 사용하지 않고 함수의 최솟값과 영점을 구하는 수치 알고리즘을 다룬 고전적인 교재이다. Brent 방법에 따른 일차원 최소화와 근 찾기 알고리즘의 이론적 배경을 제공한다.",
+        "pt": "Livro clássico sobre algoritmos numéricos para encontrar mínimos e zeros de funções sem utilizar derivadas. Fornece fundamentos teóricos para a minimização unidimensional e os algoritmos de busca de raízes associados aos métodos de Brent.",
+        "zh": "这本经典教材系统介绍了无需导数即可求函数极小值和零点的数值算法，为 Brent 方法相关的一维最小化和求根算法提供理论基础。"
       }
     },
     "breslow_clayton1993": {
       "note": {
         "ja": "一般化線形混合モデルにおける近似推論を扱った論文。過分散、相関誤差、縮小推定、平滑化などをGLMMの枠組みで扱い、penalized quasi-likelihood（PQL）による近似推定を論じる。",
-        "en": "This paper addresses approximate inference in generalized linear mixed models. It treats overdispersion, correlated errors, shrinkage estimation, and smoothing within the GLMM framework and discusses penalized quasi-likelihood (PQL) estimation."
+        "en": "This paper addresses approximate inference in generalized linear mixed models. It treats overdispersion, correlated errors, shrinkage estimation, and smoothing within the GLMM framework and discusses penalized quasi-likelihood (PQL) estimation.",
+        "de": "Diese Arbeit behandelt approximative Inferenz in generalisierten linearen gemischten Modellen. Sie erörtert Überdispersion, korrelierte Fehler, Shrinkage-Schätzung und Glättung im GLMM-Rahmen sowie die Schätzung mittels penalized quasi-likelihood (PQL).",
+        "es": "Este artículo aborda la inferencia aproximada en modelos lineales generalizados mixtos. Trata la sobredispersión, los errores correlacionados, la estimación con contracción y el suavizado en el marco de los GLMM, y analiza la estimación mediante cuasiverosimilitud penalizada (PQL).",
+        "fr": "Cet article traite de l'inférence approchée dans les modèles linéaires généralisés mixtes. Il aborde la surdispersion, les erreurs corrélées, l'estimation avec rétrécissement et le lissage dans le cadre des GLMM, ainsi que l'estimation par quasi-vraisemblance pénalisée (PQL).",
+        "ko": "이 논문은 일반화 선형 혼합모형(GLMM)의 근사 추론을 다룬다. GLMM 틀에서 과산포, 상관된 오차, 축소 추정 및 평활화를 다루고 벌점 준우도(PQL) 추정을 논의한다.",
+        "pt": "Este artigo aborda a inferência aproximada em modelos lineares generalizados mistos. Trata da sobredispersão, de erros correlacionados, da estimação com encolhimento e da suavização no contexto dos GLMM, além de discutir a estimação por quase-verossimilhança penalizada (PQL).",
+        "zh": "本文讨论广义线性混合模型（GLMM）中的近似推断，涉及 GLMM 框架下的过度离散、相关误差、收缩估计和平滑，并讨论惩罚准似然（PQL）估计。"
       }
     },
     "breslow_day1980_book": {
       "note": {
         "ja": "症例対照研究の設計と解析を体系的に扱うIARCの専門書。層別分割表、マッチドデータ、Mantel–Haenszel法、条件付き・無条件ロジスティック回帰などを解説する。",
-        "en": "An IARC monograph on the design and analysis of case-control studies. It covers stratified contingency tables, matched data, the Mantel–Haenszel method, and conditional and unconditional logistic regression."
+        "en": "An IARC monograph on the design and analysis of case-control studies. It covers stratified contingency tables, matched data, the Mantel–Haenszel method, and conditional and unconditional logistic regression.",
+        "de": "Eine IARC-Monografie zur Planung und Analyse von Fall-Kontroll-Studien. Sie behandelt geschichtete Kontingenztafeln, gematchte Daten, das Mantel-Haenszel-Verfahren sowie bedingte und unbedingte logistische Regression.",
+        "es": "Monografía de la IARC sobre el diseño y el análisis de estudios de casos y controles. Abarca tablas de contingencia estratificadas, datos emparejados, el método de Mantel–Haenszel y la regresión logística condicional e incondicional.",
+        "fr": "Monographie du CIRC consacrée à la conception et à l'analyse des études cas-témoins. Elle traite des tableaux de contingence stratifiés, des données appariées, de la méthode de Mantel-Haenszel et de la régression logistique conditionnelle et inconditionnelle.",
+        "ko": "환자-대조군 연구의 설계와 분석을 다룬 IARC 전문서이다. 층화 분할표, 짝지은 자료, Mantel–Haenszel 방법, 조건부 및 비조건부 로지스틱 회귀를 설명한다.",
+        "pt": "Monografia da IARC sobre o delineamento e a análise de estudos caso-controle. Abrange tabelas de contingência estratificadas, dados pareados, o método de Mantel–Haenszel e a regressão logística condicional e incondicional.",
+        "zh": "IARC 关于病例对照研究设计与分析的专著，涵盖分层列联表、匹配数据、Mantel–Haenszel 方法，以及条件和非条件 logistic 回归。"
       }
     },
     "breslow1974": {
@@ -854,31 +872,61 @@
     "brockwell_davis1991_book": {
       "note": {
         "ja": "定常時系列の理論と方法を体系的に扱う第2版の教科書。自己回帰予測、線形フィルタ、スペクトル解析、状態空間表現など、時系列モデルの理論と推測を解説する。",
-        "en": "The second edition of a comprehensive textbook on the theory and methods of stationary time series. It covers autoregressive prediction, linear filters, spectral analysis, state-space representations, and inference for time-series models."
+        "en": "The second edition of a comprehensive textbook on the theory and methods of stationary time series. It covers autoregressive prediction, linear filters, spectral analysis, state-space representations, and inference for time-series models.",
+        "de": "Die zweite Auflage eines umfassenden Lehrbuchs zur Theorie und Methodik stationärer Zeitreihen. Sie behandelt autoregressive Prognosen, lineare Filter, Spektralanalyse, Zustandsraumdarstellungen sowie die Inferenz für Zeitreihenmodelle.",
+        "es": "Segunda edición de un libro de referencia sobre la teoría y los métodos de las series temporales estacionarias. Trata la predicción autorregresiva, los filtros lineales, el análisis espectral, las representaciones en espacio de estados y la inferencia para modelos de series temporales.",
+        "fr": "Deuxième édition d'un ouvrage de référence sur la théorie et les méthodes des séries temporelles stationnaires. Elle traite de la prévision autorégressive, des filtres linéaires, de l'analyse spectrale, des représentations en espace d'état et de l'inférence pour les modèles de séries temporelles.",
+        "ko": "정상 시계열의 이론과 방법을 포괄적으로 다룬 교재의 제2판이다. 자기회귀 예측, 선형 필터, 스펙트럼 분석, 상태공간 표현 및 시계열 모형의 추론을 다룬다.",
+        "pt": "Segunda edição de um livro abrangente sobre a teoria e os métodos de séries temporais estacionárias. Aborda previsão autorregressiva, filtros lineares, análise espectral, representações em espaço de estados e inferência para modelos de séries temporais.",
+        "zh": "这是一本系统介绍平稳时间序列理论与方法的教材的第二版，涵盖自回归预测、线性滤波器、谱分析、状态空间表示以及时间序列模型的推断。"
       }
     },
     "brockwell_davis1996_book": {
       "note": {
         "ja": "時系列解析と予測の入門書。定常・非定常系列、ARMA/ARIMAモデル、モデル構築、診断、予測を例題とともに解説する。",
-        "en": "An introductory textbook on time-series analysis and forecasting. It explains stationary and nonstationary series, ARMA/ARIMA models, model building, diagnostics, and forecasting with worked examples."
+        "en": "An introductory textbook on time-series analysis and forecasting. It explains stationary and nonstationary series, ARMA/ARIMA models, model building, diagnostics, and forecasting with worked examples.",
+        "de": "Ein einführendes Lehrbuch zur Zeitreihenanalyse und Prognose. Es erläutert stationäre und nichtstationäre Reihen, ARMA- und ARIMA-Modelle, Modellbildung, Diagnostik und Prognose anhand ausgearbeiteter Beispiele.",
+        "es": "Libro introductorio sobre análisis y predicción de series temporales. Explica series estacionarias y no estacionarias, modelos ARMA/ARIMA, construcción de modelos, diagnóstico y predicción mediante ejemplos desarrollados.",
+        "fr": "Ouvrage d'introduction à l'analyse et à la prévision des séries temporelles. Il présente les séries stationnaires et non stationnaires, les modèles ARMA/ARIMA, la construction de modèles, le diagnostic et la prévision à l'aide d'exemples détaillés.",
+        "ko": "시계열 분석과 예측을 소개하는 교재이다. 예제를 통해 정상 및 비정상 시계열, ARMA/ARIMA 모형, 모형 구축, 진단 및 예측을 설명한다.",
+        "pt": "Livro introdutório sobre análise e previsão de séries temporais. Explica séries estacionárias e não estacionárias, modelos ARMA/ARIMA, construção de modelos, diagnóstico e previsão por meio de exemplos desenvolvidos.",
+        "zh": "这是一本介绍时间序列分析与预测的入门教材，通过实例讲解平稳与非平稳序列、ARMA/ARIMA 模型、模型构建、诊断和预测。"
       }
     },
     "brookmeyer_crowley1982": {
       "note": {
         "ja": "Kaplan–Meier生存曲線に基づいて中央値生存時間の信頼区間を構成する方法を提示した論文。生存曲線が0.5を横切る時点の推定と、その不確実性の評価を扱う。",
-        "en": "This paper presents a method for constructing a confidence interval for median survival time based on the Kaplan–Meier survival curve. It addresses estimation of the time at which the survival curve crosses 0.5 and quantification of its uncertainty."
+        "en": "This paper presents a method for constructing a confidence interval for median survival time based on the Kaplan–Meier survival curve. It addresses estimation of the time at which the survival curve crosses 0.5 and quantification of its uncertainty.",
+        "de": "Diese Arbeit stellt ein Verfahren zur Konstruktion eines Konfidenzintervalls für die mediane Überlebenszeit auf Grundlage der Kaplan-Meier-Überlebenskurve vor. Sie behandelt die Schätzung des Zeitpunkts, an dem die Überlebenskurve 0,5 unterschreitet, und die Quantifizierung der damit verbundenen Unsicherheit.",
+        "es": "Este artículo presenta un método para construir un intervalo de confianza de la mediana del tiempo de supervivencia a partir de la curva de supervivencia de Kaplan–Meier. Aborda la estimación del momento en que la curva cruza el valor 0,5 y la cuantificación de su incertidumbre.",
+        "fr": "Cet article présente une méthode de construction d'un intervalle de confiance pour la médiane de survie à partir de la courbe de survie de Kaplan-Meier. Il traite de l'estimation du moment où la courbe franchit le seuil de 0,5 et de la quantification de l'incertitude associée.",
+        "ko": "이 논문은 Kaplan–Meier 생존곡선을 바탕으로 중앙 생존시간의 신뢰구간을 구성하는 방법을 제시한다. 생존곡선이 0.5를 통과하는 시점을 추정하고 그 불확실성을 정량화하는 문제를 다룬다.",
+        "pt": "Este artigo apresenta um método para construir um intervalo de confiança da mediana do tempo de sobrevivência com base na curva de Kaplan–Meier. Trata da estimação do momento em que a curva cruza 0,5 e da quantificação da incerteza associada.",
+        "zh": "本文提出了一种基于 Kaplan–Meier 生存曲线构造中位生存时间置信区间的方法，讨论生存曲线穿越 0.5 时点的估计及其不确定性的量化。"
       }
     },
     "brown_cai_dasgupta2001": {
       "note": {
         "ja": "二項比率の信頼区間について、被覆確率と区間長を体系的に比較した論文。Wald区間の被覆率が不安定であることを示し、小標本ではWilson区間やJeffreys等尾区間などを推奨する。Clopper–Pearson区間の原著ではなく、既存手法の比較・評価資料である。",
-        "en": "This paper systematically compares coverage probabilities and lengths of confidence intervals for a binomial proportion. It demonstrates the erratic coverage of the Wald interval and recommends alternatives such as Wilson and equal-tailed Jeffreys intervals for small samples. It is a comparative evaluation, not the original source of the Clopper–Pearson interval."
+        "en": "This paper systematically compares coverage probabilities and lengths of confidence intervals for a binomial proportion. It demonstrates the erratic coverage of the Wald interval and recommends alternatives such as Wilson and equal-tailed Jeffreys intervals for small samples. It is a comparative evaluation, not the original source of the Clopper–Pearson interval.",
+        "de": "Diese Arbeit vergleicht systematisch Überdeckungswahrscheinlichkeiten und Längen von Konfidenzintervallen für einen Binomialanteil. Sie zeigt die unregelmäßige Überdeckung des Wald-Intervalls und empfiehlt für kleine Stichproben Alternativen wie das Wilson-Intervall und das gleichseitige Jeffreys-Intervall. Sie ist eine vergleichende Bewertung und nicht die Originalquelle des Clopper-Pearson-Intervalls.",
+        "es": "Este artículo compara sistemáticamente las probabilidades de cobertura y las longitudes de los intervalos de confianza para una proporción binomial. Muestra la cobertura irregular del intervalo de Wald y recomienda alternativas como el intervalo de Wilson y el intervalo de Jeffreys de colas iguales para muestras pequeñas. Es una evaluación comparativa, no la fuente original del intervalo de Clopper–Pearson.",
+        "fr": "Cet article compare systématiquement les probabilités de couverture et les longueurs des intervalles de confiance d'une proportion binomiale. Il met en évidence la couverture irrégulière de l'intervalle de Wald et recommande, pour les petits échantillons, des solutions telles que l'intervalle de Wilson et l'intervalle de Jeffreys à queues égales. Il s'agit d'une étude comparative, et non de la source originale de l'intervalle de Clopper-Pearson.",
+        "ko": "이 논문은 이항비율 신뢰구간의 포함확률과 구간 길이를 체계적으로 비교한다. Wald 구간의 포함확률이 불안정함을 보이고 소표본에서는 Wilson 구간이나 Jeffreys 등꼬리 구간 등의 대안을 권고한다. Clopper–Pearson 구간의 원전이 아니라 기존 방법을 비교·평가한 연구이다.",
+        "pt": "Este artigo compara sistematicamente as probabilidades de cobertura e os comprimentos dos intervalos de confiança para uma proporção binomial. Demonstra a cobertura irregular do intervalo de Wald e recomenda alternativas como o intervalo de Wilson e o intervalo de Jeffreys de caudas iguais para amostras pequenas. É uma avaliação comparativa, não a fonte original do intervalo de Clopper–Pearson.",
+        "zh": "本文系统比较了二项比例置信区间的覆盖概率和区间长度，指出 Wald 区间的覆盖率表现不稳定，并建议小样本时考虑 Wilson 区间或 Jeffreys 等尾区间等替代方法。本文是对既有方法的比较评估，并非 Clopper–Pearson 区间的原始出处。"
       }
     },
     "brown_forsythe1974": {
       "note": {
         "ja": "分散の等質性を検定するLevene型手法の頑健性を評価した論文。平均の代わりに中央値など、より頑健な中心位置の推定量を用いる統計量を比較し、非正規分布に対する頑健性を検討する。",
-        "en": "This paper evaluates robust Levene-type tests for equality of variances. It compares statistics using more robust measures of central location, such as the median, instead of the mean and examines their robustness to nonnormality."
+        "en": "This paper evaluates robust Levene-type tests for equality of variances. It compares statistics using more robust measures of central location, such as the median, instead of the mean and examines their robustness to nonnormality.",
+        "de": "Diese Arbeit untersucht die Robustheit von Levene-artigen Verfahren zum Test auf Varianzhomogenität. Verglichen werden Teststatistiken, die statt des Mittelwerts robustere Lageparameter wie den Median verwenden; außerdem wird ihre Robustheit gegenüber Nichtnormalität geprüft.",
+        "es": "Este artículo evalúa la robustez de pruebas del tipo de Levene para la igualdad de varianzas. Compara estadísticos que utilizan medidas más robustas de localización, como la mediana, en lugar de la media, y examina su robustez frente a la falta de normalidad.",
+        "fr": "Cet article évalue la robustesse des tests de type Levene pour l'égalité des variances. Il compare des statistiques utilisant des mesures de position plus robustes, telles que la médiane, plutôt que la moyenne, et examine leur robustesse face à la non-normalité.",
+        "ko": "이 논문은 분산의 동질성을 검정하는 Levene형 방법의 강건성을 평가한다. 평균 대신 중앙값과 같은 더 강건한 중심 위치 측도를 사용하는 통계량을 비교하고 비정규성에 대한 강건성을 검토한다.",
+        "pt": "Este artigo avalia a robustez de testes do tipo Levene para igualdade de variâncias. Compara estatísticas que utilizam medidas mais robustas de localização, como a mediana, em vez da média, e examina sua robustez diante da não normalidade.",
+        "zh": "本文评估了用于检验方差齐性的 Levene 类方法的稳健性，比较了使用中位数等比均值更稳健的位置统计量构造的检验统计量，并考察其对非正态分布的稳健程度。"
       }
     },
     "broyden1970": {
