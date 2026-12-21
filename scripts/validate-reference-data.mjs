@@ -43,7 +43,7 @@ for (const [name, schema, data] of [
 }
 
 const indexIds = index.records.map((record) => record.id);
-const yamlIds = [...yaml.matchAll(/^  ([A-Za-z0-9][A-Za-z0-9_-]*):\\s*$/gm)].map((match) => match[1]);
+const yamlIds = [...yaml.matchAll(/^  ([A-Za-z0-9][A-Za-z0-9_-]*):\s*$/gm)].map((match) => match[1]);
 const unique = (values) => new Set(values).size === values.length;
 const sameIds = (left, right) => left.length === right.length && left.every((id) => right.includes(id));
 
@@ -62,9 +62,9 @@ if (!unique(localeIds) || localeIds.some((id) => !indexIds.includes(id))) {
 
 const localeCodes = new Set(["ja", "en", "de", "es", "fr", "ko", "pt", "zh"]);
 const metadataPatterns = [
-  /10\\.\\d{4,9}\\/[^\\s]+/i,
-  /\\b(?:DOI|PMID|ISBN)\\s*[:#]?\\s*\\d/i,
-  /https?:\\/\\//i,
+  /10\.\d{4,9}\/[^\s]+/i,
+  /\b(?:DOI|PMID|ISBN)\s*[:#]?\s*\d/i,
+  /https?:\/\//i,
 ];
 let localeCount = 0;
 for (const [id, entry] of Object.entries(locales.references)) {
