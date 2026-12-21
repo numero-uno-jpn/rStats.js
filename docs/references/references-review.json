@@ -22503,10 +22503,26 @@
         ],
         "issues": [
           {
-            "field": "bibliographic metadata",
-            "existingValue": "Protected references.yaml record",
-            "proposedValue": null,
-            "explanation": "The publisher record appears to use singular 'Note' rather than the existing plural 'Notes'. Verify title and the claim that this paper formalizes Pearson correlation."
+            "field": "Publication title",
+            "existingValue": "`Notes on Regression and Inheritance in the Case of Two Parents`",
+            "proposedValue": "`Note on Regression and Inheritance in the Case of Two Parents`",
+            "explanation": "The publisher record uses the singular title 'Note'. The protected YAML and index currently use the plural form; this discrepancy is retained for a later authorized metadata correction.",
+            "evidence": [
+              {
+                "source": "Royal Society Publishing (official publisher)",
+                "url": "https://royalsocietypublishing.org/doi/10.1098/rspl.1895.0041",
+                "checkedOn": "2026-12-21",
+                "supports": "The publisher's title is singular: 'VII. Note on regression and inheritance in the case of two parents'.",
+                "notes": ""
+              },
+              {
+                "source": "CoChat paper metadata record",
+                "url": "https://app.cochat.ai/papers/10.1098/rspl.1895.0041",
+                "checkedOn": "2026-12-21",
+                "supports": "The DOI record also gives the singular title and confirms the publication identity.",
+                "notes": ""
+              }
+            ]
           }
         ],
         "evidence": [
@@ -22520,18 +22536,68 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Historical attribution and scope of the correlation formula",
+            "existingValue": "The protected Japanese note says this paper formalized the Pearson product-moment correlation coefficient, gave its full definition on the interval −1 to 1, and then claims Pearson established unrelated methods such as the chi-square test.",
+            "proposedValue": "Describe this short note as an early historical source for the term 'coefficient of correlation' and its connection to Galton's function in the context of two-parent regression and inheritance. Do not attribute the complete general product-moment formula or unrelated later methods to this note; the fuller formula and theory belong to a later extended paper.",
+            "explanation": "The publisher abstract describes a law of inheritance under approximately normal deviations. A historical review reports that the short note used the term 'coefficient of correlation' and equated it with Galton's function, while the general product-moment formula was developed in a later, much longer paper. The existing annotation overstates the contribution and includes unrelated claims about Pearson's other work.",
+            "evidence": [
+              {
+                "source": "Royal Society Publishing (official publisher)",
+                "url": "https://royalsocietypublishing.org/doi/10.1098/rspl.1895.0041",
+                "checkedOn": "2026-12-21",
+                "supports": "The paper's abstract and scope concern regression and inheritance in the case of two parents.",
+                "notes": "The publisher page provides the title and abstract; full text is supplied as a PDF."
+              },
+              {
+                "source": "Historical review, The History of Correlation",
+                "url": "https://www.researchgate.net/publication/385797831_The_History_of_Correlation",
+                "checkedOn": "2026-12-21",
+                "supports": "The review distinguishes the 1895 note, which used the term 'coefficient of correlation' for Galton's function, from the later extended paper that developed the product-moment formula.",
+                "notes": "Secondary historical source; used to distinguish the short note from the later full derivation."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "cor and corTest crosswalk scope",
+            "existingValue": "The crosswalk assigns this note the `algorithm-or-method-source` role for Pearson product-moment correlation and applies it to Pearson, Spearman, and Kendall correlation tests.",
+            "proposedValue": "Reclassify this note as `theoretical-background` for the historical terminology and early concept. Use a separate primary source for the general product-moment formula in `cor(method=\"pearson\")`, and restrict this note's `corTest` scope to the Pearson method; cite the corresponding primary sources for Spearman and Kendall methods.",
+            "explanation": "The historical source distinguishes this short note's use of the term 'coefficient of correlation' from the later full derivation of the product-moment formula. The current `corTest` scope also includes Spearman and Kendall tests, which are not supported by this Pearson paper. The reference is useful historical background but is too broad as a direct algorithm source for all three methods.",
+            "evidence": [
+              {
+                "source": "Historical review, The History of Correlation",
+                "url": "https://www.researchgate.net/publication/385797831_The_History_of_Correlation",
+                "checkedOn": "2026-12-21",
+                "supports": "The 1895 note introduced the terminology, while the fuller product-moment formula was developed in a later extended paper.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The `cor` and `corTest` entries currently assign this note the direct method-source role and include Spearman and Kendall in the `corTest` scope.",
+                "notes": "The crosswalk remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "pearson1900": {
