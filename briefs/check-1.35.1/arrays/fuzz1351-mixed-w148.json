@@ -42,7 +42,7 @@
       "export": "lmerPredict",
       "factors": ["newoffset", "newdata", "reForm", "allowNewLevels", "randomOnly", "type", "seFit", "offset", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
       "custom": ["newoffset", "newdata", "reForm"],
-      "levels": {"reForm": ["default", "string"]},
+      "levels": {"reForm": ["default", "false", "string"]},
       "r": {"reForm": "re.form", "allowNewLevels": "allow.new.levels", "randomOnly": "random.only", "seFit": "se.fit"},
       "extra": {"offset": ["default", "none", "column"]},
       "forbidden": [
@@ -53,7 +53,6 @@
       "export": "bootMerLmer",
       "factors": ["type", "nsim", "seed", "useU", "reForm", "form", "reml", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
       "custom": ["nsim", "seed", "reForm"],
-      "levels": {"useU": ["default", "true", "false"]},
       "r": {"useU": "use.u", "reForm": "re.form"},
       "extra": {"form": ["default", "ax", "slope"], "reml": ["default", "ml"]}
     },
@@ -61,7 +60,6 @@
       "export": "bootMerGlmer",
       "factors": ["type", "nsim", "seed", "useU", "reForm", "family", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
       "custom": ["nsim", "seed", "reForm"],
-      "levels": {"useU": ["default", "true", "false"]},
       "r": {"useU": "use.u", "reForm": "re.form"},
       "extra": {"family": ["default", "cbind", "poisson"]}
     },

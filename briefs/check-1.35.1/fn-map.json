@@ -25,7 +25,7 @@
     "summary.lmer.w148": {"export": "lmerSummary", "also": ["lmer"]},
     "anova.lmer.w148": {"export": "lmerAnova", "also": ["lmer"]},
     "contest.lmer.w148": {"export": "lmerContest", "also": ["lmer"]},
-    "predict.lmer.w148": {"export": "lmerPredict", "also": ["lmer"]},
+    "predict.lmer.w148": {"export": "lmerPredict", "also": ["lmer"], "options": {"re.form": {"to": "reForm", "values": {"NA": false}}}},
     "bootMer.lmer.w148": {"export": "bootMerLmer", "also": ["lmer"]},
     "bootMer.glmer.w148": {"export": "bootMerGlmer", "also": ["glmer"]},
     "ranova.w148": {"export": "ranova", "also": ["lmer"]},
