@@ -669,3 +669,25 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   0 stay fitted for every b), which rStats.js's path-following does not handle; a search over the q-subsets of the
   exactly fitted rows was tried and reverted (the dual of such a row is free in [0, 1], not 0 or 1). D1553
   (unsupported); the KNOWN checks R's intervals are the estimates and rStats.js's error. R experiments: 1 here (43).
+
+## reg-4: tobit's stop after a cut-back step (a); reg-3 and the rest of reg-4 (b, D1303 and D1299)
+
+- 36-tobit-iter.txt's last lines (batch 3) read again: at rel.tolerance 0.5 R's results at maxiter 2 and 3 have the same
+  coefficients (154332.54 ...) and the log-likelihoods -92.7675 and -80.893: at maxiter 2 the coefficients are the next
+  full trial from the cut-back point (survreg's documented-by-experiment exit at maxiter, already in rStats.js) with
+  the cut-back point's log-likelihood; at iteration 3 that trial is evaluated and passes. So R evaluates the cut-back
+  trial (-92.77, within 0.5 of the last accepted -98.74) without stopping there.
+- c62-tobit-reltol.mts, the rule "a trial cut back from a worse one is taken without the convergence test" (no R run):
+  rStats.js then gives R's path at maxiter 1, 2, 3 and rel.tolerance 0.5, 0.1, 0.01, 0.001 (to the 7 digits of its
+  start: y of 1e8 plus small differences). But test/survreg.fixture.test.ts case 21 (rel.tolerance 0, R 6 iterations)
+  took 27: its null fit (tolerance 0) has cut-back trials 1 ulp below the last point and one that repeats it exactly,
+  where the old rule stops. The rule kept: skip the test only when the cut-back trial improves on the last accepted
+  point (one that repeats it or is worse is tested as before). All 28 survreg / tobit test files pass (1024 tests);
+  #998 then agrees to 1e-5 (coefficients) and 1e-7 (log-likelihood): a KNOWN of the offset's digits (D1110's kind).
+- c63-tobit-left.mts, the other cases (#259, #287 of reg-3; #632, #886, #1041): every one has contr.sum (R's tobit
+  ignores it, D1299) or toler.chol 0, 0.5 or 2 (aliasing on another scale in R, D1303) with maxiter 2 or rel.tolerance
+  0.5 or 2 (the first trial passes): another parameterization or other aliased columns give another start, so the fits
+  stop elsewhere; with R's settings (treatment contrasts, default toler.chol) #287 is R's fit to 3e-5 after one more
+  iteration (R "Ran out of iterations"). #259 (rel.tolerance 0, toler.chol 0, four rows): R aliases gb and gc both and
+  has the lower log-likelihood. One KNOWN (last in the list) for them; D1303's text extended. R experiments: 0 here
+  (reg-3), 1 before for reg-4 (36).
