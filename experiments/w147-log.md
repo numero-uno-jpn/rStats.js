@@ -256,3 +256,19 @@
   見える。推奨は送る (ユーザーの判断待ち)。証拠 experiments/repro/R045-r91121-arm64.{R,out} を R045 につないだ。
 - **ユーザーの決定 (2026-12-20): R045 は送る** (送るのは 14 件)。送る文面の R-devel を r91121 に (出力は同じ)、環境の欄に aarch64 の R-devel、分析の
   手元のファイルへの参照を外した。**Claude のエージェントを使う作業 (③ W3 の残りと forecast 9.1.0) は今日はできない** (ユーザー)。
+
+## 2026-12-21 — セッション 90
+
+- w147num を dev/w-1.47 (4d1396a10) に早送りし、W3 の残り 8 件と forecast 9.1.0 をエージェント 1 体に (依頼文 experiments/w147/request-agent-w3b.ja.md の
+  「W4 のときと同じ決まり」は新しいエージェントに見えないので、規則を書き出して渡した)。
+- CHANGELOG 1.47.0 を組んだ (各担当の changelog-lines.md と Claude の分を Added・Changed・Fixed・Differences・Repository に。組み立ての道具は
+  $CLAUDE_JOB_DIR/tmp/cl/build.py)。glm-review.mjs に --model と --report (独立レビューは anthropic/claude-haiku-5.5、ユーザーの決定 2026-12-20)。
+- **W3 の 4 回目 (エージェント) を merge (54d7cd577)**: plot-3 (D1549 emmeans の offset と regrid、D1550 交互作用する nuisance、D1551 残差の df 1 の REML、
+  残りは D0840・D1111・D1109)、reg-1 (rlm の基準と重みつき最小二乗を 2 のべきで: case 203 の止まらない反復、D1261)、reg-2 (D1552・D1553)、reg-3 (D1303)、
+  reg-4 (survreg の切り戻しの試行で前より良いものは収束判定なしに受け入れる、R の出力から推定した規則)、reg-6 (D1270 など)、mv-2 (mjca の部分集合: Burt は
+  R と一致、行の座標・indicator・adjusted は未解明)、plot-2 (D1279・D1554、19 件は絞り込みのまま)。forecast 9.1.0 (イメージ 4.6.2-w147b): D0801 の ets 16 件と
+  D1442 の dm.test 10 件が一致、R008・R044 は report reply で fixed。エージェントの全体の試験 (Node 24、5aa27c2d3) 13639 件・失敗 0、differences check 1554 件。
+  src の差分 (rlm・survreg・mjca) は Claude が読んで確かめた (2 のべきの尺度は通常の尺度でビットを変えない)。
+- エージェントの判断待ち (推奨はどれも今は何もしない): (1) forecast の fixture は 1.47.0 では 9.0.2 のまま、1.47.x で 9.1.0 に (新しい差 約 40・古い KNOWN 13、
+  D1242 の正規表現に "No model could be fitted."); (2) D1550 は今のまま (定義どおりの平均); (3) D1551 は後の版で警告; (4) D1549・D1554 を emmeans に報告するか
+  (ユーザー)。
