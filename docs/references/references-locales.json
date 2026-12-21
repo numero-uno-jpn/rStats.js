@@ -170,25 +170,49 @@
     "aalen_johansen1978": {
       "note": {
         "ja": "打ち切りを含む観測から、非一様連続時間Markov過程の遷移確率行列を推定する方法を提示した論文。競合リスクや多状態モデルにおけるAalen–Johansen推定量の基礎となる。",
-        "en": "This paper develops an estimator of the transition probability matrix for non-homogeneous continuous-time Markov processes with censored observations. It provides a foundation for the Aalen–Johansen estimator used in competing-risks and multi-state models."
+        "en": "This paper develops an estimator of the transition probability matrix for non-homogeneous continuous-time Markov processes with censored observations. It provides a foundation for the Aalen–Johansen estimator used in competing-risks and multi-state models.",
+        "de": "Diese Arbeit entwickelt einen Schätzer der Übergangswahrscheinlichkeitsmatrix für nicht homogene zeitstetige Markov-Prozesse bei zensierten Beobachtungen. Sie bildet eine Grundlage für den Aalen-Johansen-Schätzer, der in der Analyse konkurrierender Risiken und in Mehrzustandsmodellen verwendet wird.",
+        "es": "Este artículo desarrolla un estimador de la matriz de probabilidades de transición para procesos de Markov continuos no homogéneos con observaciones censuradas. Constituye una base del estimador de Aalen-Johansen, utilizado en el análisis de riesgos competitivos y en modelos multiestado.",
+        "fr": "Cet article développe un estimateur de la matrice des probabilités de transition pour les processus de Markov continus non homogènes en présence d'observations censurées. Il constitue l'un des fondements de l'estimateur d'Aalen-Johansen, utilisé dans l'analyse des risques concurrents et les modèles multi-états.",
+        "ko": "이 논문은 중도절단 관측이 있는 비동질 연속시간 마르코프 과정의 전이확률행렬 추정량을 제시한다. 경쟁위험 분석과 다상태 모형에서 사용하는 Aalen–Johansen 추정량의 이론적 토대가 된다.",
+        "pt": "Este artigo desenvolve um estimador da matriz de probabilidades de transição para processos de Markov contínuos não homogêneos com observações censuradas. Constitui uma das bases do estimador de Aalen–Johansen, utilizado na análise de riscos competitivos e em modelos multiestado.",
+        "zh": "本文提出了在存在删失观测时估计非齐次连续时间马尔可夫过程转移概率矩阵的方法，是竞争风险分析和多状态模型中 Aalen–Johansen 估计量的理论基础之一。"
       }
     },
     "aalen1978": {
       "note": {
         "ja": "計数過程の枠組みによる非パラメトリック推論を扱い、累積ハザード過程に関する経験過程とその漸近性質を研究した論文。Nelson–Aalen型累積ハザード推定の理論的背景の一つである。",
-        "en": "This paper develops nonparametric inference in the counting-process framework and studies empirical processes for cumulative hazard processes and their asymptotic properties. It is one of the theoretical foundations for Nelson–Aalen-type cumulative-hazard estimation."
+        "en": "This paper develops nonparametric inference in the counting-process framework and studies empirical processes for cumulative hazard processes and their asymptotic properties. It is one of the theoretical foundations for Nelson–Aalen-type cumulative-hazard estimation.",
+        "de": "Diese Arbeit entwickelt die nichtparametrische Inferenz im Zählprozessrahmen und untersucht empirische Prozesse für kumulative Hazardprozesse sowie deren asymptotische Eigenschaften. Sie gehört zu den theoretischen Grundlagen der kumulativen Hazard-Schätzung vom Nelson-Aalen-Typ.",
+        "es": "Este artículo desarrolla la inferencia no paramétrica en el marco de los procesos de conteo y estudia los procesos empíricos asociados a los procesos de riesgo acumulado y sus propiedades asintóticas. Es uno de los fundamentos teóricos de la estimación del riesgo acumulado de tipo Nelson-Aalen.",
+        "fr": "Cet article développe l'inférence non paramétrique dans le cadre des processus de comptage et étudie les processus empiriques associés aux processus de risque cumulé ainsi que leurs propriétés asymptotiques. Il constitue l'un des fondements théoriques des estimateurs du risque cumulé de type Nelson-Aalen.",
+        "ko": "이 논문은 계수과정(counting process) 틀에서 비모수 추론을 전개하고 누적 위험 과정에 관한 경험적 과정과 그 점근적 성질을 연구한다. Nelson–Aalen형 누적 위험 추정의 이론적 토대 중 하나이다.",
+        "pt": "Este artigo desenvolve a inferência não paramétrica no contexto dos processos de contagem e estuda os processos empíricos associados aos processos de risco acumulado e suas propriedades assintóticas. É uma das bases teóricas dos estimadores de risco acumulado do tipo Nelson–Aalen.",
+        "zh": "本文在计数过程框架下发展了非参数推断，并研究累积风险过程的经验过程及其渐近性质，是 Nelson–Aalen 型累积风险估计的理论基础之一。"
       }
     },
     "abramowitz_stegun1964_book": {
       "note": {
         "ja": "ガンマ・ベータ・誤差・Bessel関数など、多数の特殊関数について定義、公式、近似、漸近展開、数表をまとめたNBSのハンドブック。数値計算で用いる特殊関数の標準的な参照資料である。",
-        "en": "An NBS handbook collecting definitions, formulas, approximations, asymptotic expansions, and tables for many special functions, including gamma, beta, error, and Bessel functions. It is a standard reference for special functions used in numerical computation."
+        "en": "An NBS handbook collecting definitions, formulas, approximations, asymptotic expansions, and tables for many special functions, including gamma, beta, error, and Bessel functions. It is a standard reference for special functions used in numerical computation.",
+        "de": "Ein Handbuch des NBS, das Definitionen, Formeln, Approximationen, asymptotische Entwicklungen und Tabellen zu zahlreichen speziellen Funktionen zusammenstellt, darunter Gamma-, Beta-, Fehler- und Bessel-Funktionen. Es ist ein Standardnachschlagewerk für spezielle Funktionen in numerischen Berechnungen.",
+        "es": "Manual del NBS que reúne definiciones, fórmulas, aproximaciones, desarrollos asintóticos y tablas de numerosas funciones especiales, entre ellas las funciones gamma, beta, error y Bessel. Es una obra de consulta estándar para las funciones especiales utilizadas en el cálculo numérico.",
+        "fr": "Manuel du NBS réunissant définitions, formules, approximations, développements asymptotiques et tables de nombreuses fonctions spéciales, notamment les fonctions gamma, bêta, erreur et de Bessel. Il constitue un ouvrage de référence classique pour les fonctions spéciales utilisées en calcul numérique.",
+        "ko": "감마·베타·오차·베셀 함수 등을 비롯한 여러 특수함수의 정의, 공식, 근사식, 점근 전개 및 표를 수록한 NBS 핸드북이다. 수치 계산에 사용되는 특수함수를 위한 표준 참고 문헌이다.",
+        "pt": "Manual do NBS que reúne definições, fórmulas, aproximações, expansões assintóticas e tabelas de numerosas funções especiais, incluindo as funções gama, beta, erro e Bessel. É uma obra de referência padrão para funções especiais usadas em cálculo numérico.",
+        "zh": "美国国家标准局（NBS）编纂的数学手册，汇集了多种特殊函数的定义、公式、近似式、渐近展开和数值表，包括伽马、贝塔、误差函数和贝塞尔函数。它是数值计算中特殊函数的经典参考资料。"
       }
     },
     "aer_tobit_manual2026": {
       "note": {
         "ja": "AER 1.2-17の公式リファレンスマニュアルに含まれるTobit回帰のAPI資料。打ち切り境界や分布指定など、当該バージョンの関数引数と動作を確認するためのソフトウェア資料であり、Tobitモデルの方法論的原著ではない。",
-        "en": "The official reference-manual documentation for the Tobit regression function in AER 1.2-17. It is a software reference for checking function arguments and behavior, including censoring limits and distribution specifications; it is not an original methodological source for the Tobit model."
+        "en": "The official reference-manual documentation for the Tobit regression function in AER 1.2-17. It is a software reference for checking function arguments and behavior, including censoring limits and distribution specifications; it is not an original methodological source for the Tobit model.",
+        "de": "Die offizielle Referenzdokumentation für die Tobit-Regressionsfunktion in AER 1.2-17. Sie dient als Softwaredokumentation zur Prüfung der Funktionsargumente und des Verhaltens, einschließlich Zensierungsgrenzen und Verteilungsangaben; sie ist keine methodische Originalarbeit zum Tobit-Modell.",
+        "es": "Documentación oficial de referencia de la función de regresión Tobit de AER 1.2-17. Es una referencia de software para comprobar los argumentos y el comportamiento de la función, incluidos los límites de censura y las distribuciones especificadas; no es una fuente metodológica original del modelo Tobit.",
+        "fr": "Documentation de référence officielle de la fonction de régression Tobit d'AER 1.2-17. Il s'agit d'une référence logicielle permettant de vérifier les arguments et le comportement de la fonction, notamment les limites de censure et les distributions spécifiées ; ce n'est pas une source méthodologique originale du modèle Tobit.",
+        "ko": "AER 1.2-17의 Tobit 회귀 함수에 대한 공식 참조 매뉴얼이다. 검열 경계와 분포 지정 등을 포함한 함수 인수와 동작을 확인하기 위한 소프트웨어 문서이며, Tobit 모형의 방법론적 원전은 아니다.",
+        "pt": "Documentação oficial de referência da função de regressão Tobit do AER 1.2-17. É uma referência de software para verificar os argumentos e o comportamento da função, incluindo os limites de censura e as distribuições especificadas; não é uma fonte metodológica original do modelo Tobit.",
+        "zh": "AER 1.2-17 中 Tobit 回归函数的官方参考手册。该资料用于核对函数参数及其行为，包括删失界限和分布设定；它不是 Tobit 模型的方法学原始文献。"
       }
     },
     "agresti_ordinal2010_book": {
@@ -200,7 +224,13 @@
     "ahern2001": {
       "note": {
         "ja": "正確二項分布に基づく単群一段階第II相試験デザインの標本数表を提示した論文。許容できない奏効率と望ましい奏効率を区別し、試験の判定規則を正確二項確率に基づいて設計する。",
-        "en": "This paper provides sample-size tables for exact single-stage phase II designs based on the binomial distribution. It designs decision rules using exact binomial probabilities to distinguish an unacceptable response rate from a desirable one."
+        "en": "This paper provides sample-size tables for exact single-stage phase II designs based on the binomial distribution. It designs decision rules using exact binomial probabilities to distinguish an unacceptable response rate from a desirable one.",
+        "de": "Diese Arbeit enthält Stichprobenumfangstabellen für exakte einstufige Phase-II-Designs auf Grundlage der Binomialverteilung. Die Entscheidungsregeln werden anhand exakter Binomialwahrscheinlichkeiten so festgelegt, dass eine nicht akzeptable von einer erwünschten Ansprechrate unterschieden wird.",
+        "es": "Este artículo presenta tablas de tamaños muestrales para diseños exactos de fase II de una sola etapa basados en la distribución binomial. Las reglas de decisión se diseñan mediante probabilidades binomiales exactas para distinguir una tasa de respuesta inaceptable de otra deseable.",
+        "fr": "Cet article présente des tables de tailles d'échantillon pour les plans exacts de phase II à une étape fondés sur la loi binomiale. Les règles de décision sont construites à partir de probabilités binomiales exactes afin de distinguer un taux de réponse inacceptable d'un taux souhaitable.",
+        "ko": "이 논문은 이항분포에 기초한 정확 단일 단계 제2상 시험 설계의 표본수 표를 제시한다. 정확 이항확률을 이용해 허용할 수 없는 반응률과 바람직한 반응률을 구분하는 판정 규칙을 설계한다.",
+        "pt": "Este artigo apresenta tabelas de tamanhos amostrais para delineamentos exatos de fase II em estágio único, baseados na distribuição binomial. As regras de decisão são construídas com probabilidades binomiais exatas para distinguir uma taxa de resposta inaceitável de uma taxa desejável.",
+        "zh": "本文给出了基于二项分布的精确单阶段 II 期试验设计样本量表。该设计利用精确二项概率制定判定规则，以区分不可接受的应答率和理想的应答率。"
       }
     },
     "ahrens_dieter1972_exponential": {
@@ -224,7 +254,13 @@
     "akaike1974": {
       "note": {
         "ja": "統計モデルの識別に用いる情報量規準AICを導入した原著論文。最尤推定の下で、適合度と推定パラメータ数に基づくモデル選択基準を提示した。AICは仮説検定の代替としてではなく、候補モデル間の相対的な選択基準として解釈する。",
-        "en": "The original paper introducing the Akaike Information Criterion (AIC) for statistical model identification. It presents a model-selection criterion based on likelihood fit and the number of estimated parameters. AIC is interpreted as a relative criterion for comparing candidate models, not as a replacement for hypothesis testing."
+        "en": "The original paper introducing the Akaike Information Criterion (AIC) for statistical model identification. It presents a model-selection criterion based on likelihood fit and the number of estimated parameters. AIC is interpreted as a relative criterion for comparing candidate models, not as a replacement for hypothesis testing.",
+        "de": "Der Originalartikel führt das Akaike-Informationskriterium (AIC) zur statistischen Modellidentifikation ein. Er formuliert ein Modellselektionskriterium auf Grundlage der Likelihood-Anpassung und der Anzahl geschätzter Parameter. AIC ist als relatives Kriterium zum Vergleich von Kandidatenmodellen zu verstehen, nicht als Ersatz für Hypothesentests.",
+        "es": "Artículo original que introduce el criterio de información de Akaike (AIC) para la identificación de modelos estadísticos. Propone un criterio de selección basado en el ajuste de la verosimilitud y el número de parámetros estimados. El AIC debe interpretarse como un criterio relativo para comparar modelos candidatos, no como sustituto de las pruebas de hipótesis.",
+        "fr": "Article fondateur introduisant le critère d'information d'Akaike (AIC) pour l'identification des modèles statistiques. Il propose un critère de sélection fondé sur l'ajustement de la vraisemblance et le nombre de paramètres estimés. L'AIC s'interprète comme un critère relatif de comparaison de modèles candidats, et non comme un substitut aux tests d'hypothèse.",
+        "ko": "통계 모형 식별을 위한 Akaike 정보 기준(AIC)을 처음 제안한 논문이다. 우도 적합도와 추정 모수의 수를 바탕으로 모형 선택 기준을 제시한다. AIC는 가설검정을 대체하는 기준이 아니라 후보 모형을 상대적으로 비교하는 기준으로 해석해야 한다.",
+        "pt": "Artigo original que introduz o critério de informação de Akaike (AIC) para a identificação de modelos estatísticos. Apresenta um critério de seleção baseado no ajuste da verossimilhança e no número de parâmetros estimados. O AIC deve ser interpretado como um critério relativo para comparar modelos candidatos, e não como substituto dos testes de hipóteses.",
+        "zh": "本文首次提出用于统计模型识别的赤池信息准则（AIC）。该准则依据似然拟合程度和估计参数个数进行模型选择。AIC 应理解为比较候选模型的相对准则，而不是假设检验的替代方法。"
       }
     },
     "allen1974": {
@@ -236,13 +272,25 @@
     "amemiya1984": {
       "note": {
         "ja": "Tobitモデルを含む打ち切り・切断従属変数モデルを整理した総説。モデルの分類、尤度に基づく推定、計算上の論点を概観する。Tobin (1958)の原著と区別し、方法論の全体像を把握するための資料として用いる。",
-        "en": "A review of limited dependent-variable models, including Tobit models with censoring and truncation. It surveys model classifications, likelihood-based estimation, and computational issues. It should be distinguished from Tobin's (1958) original paper and used as a broad methodological overview."
+        "en": "A review of limited dependent-variable models, including Tobit models with censoring and truncation. It surveys model classifications, likelihood-based estimation, and computational issues. It should be distinguished from Tobin's (1958) original paper and used as a broad methodological overview.",
+        "de": "Ein Überblick über Modelle mit begrenzter abhängiger Variable, einschließlich Tobit-Modellen mit Zensierung und Trunkierung. Die Arbeit behandelt Modellklassifikationen, likelihoodbasierte Schätzung und rechnerische Fragen. Sie ist von Tobins Originalarbeit (1958) zu unterscheiden und dient als umfassende methodische Übersicht.",
+        "es": "Revisión de los modelos con variable dependiente limitada, incluidos los modelos Tobit con censura y truncamiento. Resume las clasificaciones de modelos, la estimación basada en la verosimilitud y las cuestiones computacionales. Debe distinguirse del trabajo original de Tobin (1958) y utilizarse como panorama metodológico general.",
+        "fr": "Revue des modèles à variable dépendante limitée, notamment les modèles Tobit avec censure et troncature. Elle présente les classifications de modèles, l'estimation fondée sur la vraisemblance et les questions de calcul. Elle doit être distinguée de l'article original de Tobin (1958) et sert de synthèse méthodologique générale.",
+        "ko": "검열 및 절단이 있는 Tobit 모형을 포함하여 제한된 종속변수 모형을 정리한 총설이다. 모형의 분류, 우도 기반 추정 및 계산상의 쟁점을 개관한다. Tobin(1958)의 원논문과 구분하여 방법론 전반을 파악하기 위한 자료로 사용한다.",
+        "pt": "Revisão dos modelos com variável dependente limitada, incluindo modelos Tobit com censura e truncamento. Apresenta classificações de modelos, estimação baseada na verossimilhança e questões computacionais. Deve ser distinguida do artigo original de Tobin (1958) e utilizada como visão geral da metodologia.",
+        "zh": "本文综述了有限因变量模型，包括存在删失和截断的 Tobit 模型，概述了模型分类、基于似然的估计及计算问题。应将其与 Tobin（1958）的原始论文区分开来，并将其作为方法学综述使用。"
       }
     },
     "amos1986": {
       "note": {
         "ja": "複素引数・非負次数のBessel関数およびAiry関数を計算するFortranサブルーチン群を提示したACMアルゴリズム論文。数値計算パッケージの歴史的な比較対象・関連実装資料として参照できる。",
-        "en": "This ACM algorithm paper presents a set of Fortran subroutines for computing Bessel functions of complex arguments and nonnegative orders, as well as Airy functions. It can serve as a historical comparison and related implementation reference for numerical software."
+        "en": "This ACM algorithm paper presents a set of Fortran subroutines for computing Bessel functions of complex arguments and nonnegative orders, as well as Airy functions. It can serve as a historical comparison and related implementation reference for numerical software.",
+        "de": "Dieser ACM-Algorithmusartikel stellt eine Sammlung von Fortran-Unterprogrammen zur Berechnung von Bessel-Funktionen mit komplexen Argumenten und nichtnegativen Ordnungen sowie von Airy-Funktionen vor. Er eignet sich als historische Vergleichsquelle und als Referenz für verwandte Implementierungen numerischer Software.",
+        "es": "Este artículo de algoritmos de ACM presenta un conjunto de subrutinas Fortran para calcular funciones de Bessel con argumentos complejos y órdenes no negativos, así como funciones de Airy. Puede utilizarse como referencia histórica comparativa y como documentación de implementaciones relacionadas en software numérico.",
+        "fr": "Cet article consacré aux algorithmes de l'ACM présente un ensemble de sous-programmes Fortran pour le calcul des fonctions de Bessel à argument complexe et d'ordre non négatif, ainsi que des fonctions d'Airy. Il peut servir de référence historique comparative et de source sur des implémentations apparentées en logiciel numérique.",
+        "ko": "이 ACM 알고리즘 논문은 복소수 인수와 음이 아닌 차수의 베셀 함수 및 에어리 함수를 계산하는 Fortran 서브루틴 모음을 제시한다. 수치 소프트웨어의 관련 구현을 역사적으로 비교하고 참고하는 자료로 활용할 수 있다.",
+        "pt": "Este artigo de algoritmos da ACM apresenta um conjunto de sub-rotinas Fortran para calcular funções de Bessel com argumentos complexos e ordens não negativas, bem como funções de Airy. Pode servir como referência histórica comparativa e como fonte sobre implementações relacionadas em software numérico.",
+        "zh": "这篇 ACM 算法论文介绍了一组用于计算复数自变量、非负阶贝塞尔函数以及艾里函数的 Fortran 子程序。可将其作为数值软件相关实现的历史比较资料和参考来源。"
       }
     },
     "andersen_gill1982": {
