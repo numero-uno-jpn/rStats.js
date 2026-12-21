@@ -28503,18 +28503,45 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "robustRma implementation status and CR2 attribution scope",
+            "existingValue": "The API crosswalk labels `robustRma` as `scaffold` and describes this paper as a source for small-sample CR2/BRL and moderator/model-fit tests.",
+            "proposedValue": "Update the API status to reflect the implemented `robustRma` function. Narrow this paper's scope to the small-sample t/Satterthwaite and HTZ moderator/model-fit inference; cite the separate CR2/BRL sources for the covariance estimator itself.",
+            "explanation": "`src/meta/rmaRobust.ts` contains a complete `robustRma` implementation, so `scaffold` is stale. The paper directly supports small-sample moderator and model-fit tests, including Satterthwaite degrees of freedom and HTZ inference. The CR2/BRL covariance estimator is separately attributed in the implementation to Bell–McCaffrey and Pustejovsky–Tipton, so it should not be attributed to this paper alone.",
+            "evidence": [
+              {
+                "source": "rStats.js robust meta-analysis implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/meta/rmaRobust.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The file contains an implemented `robustRma` function with CR1/CR2 variance estimation, Satterthwaite degrees of freedom, and HTZ joint tests.",
+                "notes": "The source header attributes the small-sample tests to Tipton and Pustejovsky and the CR2 estimator to separate sources."
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The crosswalk currently labels the `robustRma`, `btm`, and `btAbilities` entries as `scaffold`.",
+                "notes": "The crosswalk is protected and remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "tobin1958": {
@@ -28792,18 +28819,45 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "btm and btAbilities implementation status",
+            "existingValue": "The protected API crosswalk labels `btm` and `btAbilities` as `scaffold` while assigning this paper the software-lineage role.",
+            "proposedValue": "Update the API status to reflect the implemented `btm` and `btAbilities` functions; retain this paper as a software-lineage and behavior reference.",
+            "explanation": "The referenced source file contains implemented exports for both APIs and their model-fitting behavior. The crosswalk's `scaffold` status is stale; the paper's software-lineage role is appropriate and should remain distinct from the mathematical origin of the Bradley–Terry model.",
+            "evidence": [
+              {
+                "source": "rStats.js Bradley–Terry implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/models/bradleyterry.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The file implements `btm` and `btAbilities`, including player abilities, contest covariates, random player effects fitted by PQL, and bias-reduced estimation.",
+                "notes": "The source identifies BradleyTerry2 behavior as its software reference and states that no R/package source code was ported."
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The crosswalk currently labels the `robustRma`, `btm`, and `btAbilities` entries as `scaffold`.",
+                "notes": "The crosswalk is protected and remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "uno2014": {
