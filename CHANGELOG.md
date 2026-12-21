@@ -13,8 +13,9 @@ The release that finishes, for now, what was known to be left undone (the plan b
 its triage): warnings in eight languages and result sentences (`report`); the faults and differences of numbers that
 the comparisons with R had left open; the UNRESOLVED differences of the randomized comparisons, each fixed, recorded
 with its reason in the differences database, or narrowed; every option and option value of the comparisons' list
-compared with R (a new area, `gaps`); and the descriptions of the specification rStats-CS. The log is
-experiments/w147-log.md with one log per part under experiments/w147/.
+compared with R (a new area, `gaps`); and the descriptions of the specification rStats-CS. An independent review of the
+change (claude-haiku-5.5) found six faults, fixed before the release (experiments/review147-haiku-summary.md). The log
+is experiments/w147-log.md with one log per part under experiments/w147/.
 
 ### Added
 
@@ -42,6 +43,7 @@ experiments/w147-log.md with one log per part under experiments/w147/.
 - `dnbinom` with `mu`: a size so large that size + x loses x is the Poisson's to O(1/size) (`dnbinom(1e100, 1e300, { mu: 1e100, log: true })` was -3.6e34; now -116.048, where R gives +5e-101).
 - `qccGroups` with every sample label missing is an error, as R's (it gave an empty result); `ranktest`'s `reported()` is given the fit it received, not the inner rank correlation.
 - `dataUsage`: the rows of the survival formulas' `Surv` event, `strata()`, `cluster()` and `frailty()` whose value is not among the levels given are `notInLevels` (they were `missing`); `survfit`'s formula form records the rows left out for a group or a missing id with their variable.
+- `rlm` with a column above about 1.27e308 in magnitude: the power of 2 that scales the columns for the covariance (and, from this release, the fit and its stopping criterion) is at most 2^1023 (it was 2^1024 = Infinity, so that the column became 0 and the fit "singular").
 - `glmConfint` gives the limits when the prior weights are all far from 1 (all 1e100: the estimate to double precision; R stops with an error), profiling with the weights divided by a power of 2; with weights far below 1 under a fixed dispersion, a limit beyond where the fits can be computed in double precision is NaN instead of a wrong value (all 1e-10: was -116.7 for an intercept whose limit is near -8.7e8) (D1495).
 - `aovEz` takes factor columns whose names are not syntactic (`__proto__`, `my grp`, `_g`, `1g`, `g-h`), as afex: the row names give them in R's backquotes (`` `my grp`:t ``); before, such a name was an error of the formula, and a between factor named `__proto__` was lost.
 - `mcreg` makes an `errorRatio` of 0 or below (or infinite) an error with every regression method, not only Deming and weighted Deming (mcr stops for Deming, WDeming and LinReg and ignores it for Passing-Bablok) (D1364).
