@@ -121,7 +121,10 @@ export interface GlmerOptions extends NaActionOptions {
   start?: {
     /** Starting values of θ (R's `start = list(theta = ...)`). */
     theta?: readonly number[];
-    /** Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R). */
+    /**
+     * Starting values of the fixed effects (R's `start = list(fixef = ...)`; not with nAGQ = 0, as in R). Where the
+     * minimisation does not finish from the start given, it is made again from glmer's own start.
+     */
     fixef?: readonly number[];
   };
   /**

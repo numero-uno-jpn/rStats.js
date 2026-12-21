@@ -323,7 +323,8 @@ export interface LsMeansTable extends DataUsageResult {
  * The least-squares means of the factor terms of the fixed part of a linear mixed model fitted by {@link lmer}, with
  * their t-tests and confidence intervals: lmerTest's `ls_means()`. A term qualifies when all its variables are factors
  * (string, boolean or given `levels`); the means average over the other factors with equal weights, the covariates at
- * their means, as {@link emmeans} does: the estimates and standard errors are emmeans' estimated marginal means, the
+ * their means, as {@link emmeans} does, over the full grid of the levels (no nesting is detected; a mean over an empty
+ * cell is not estimable, NaN, as lmerTest's NA): the estimates and standard errors are emmeans' estimated marginal means, the
  * degrees of freedom Satterthwaite's by default (emmeans' default for lmer fits is Kenward-Roger), and nothing is
  * adjusted for multiplicity. With `pairwise: true`, every difference of two means of a term. Equivalent to
  * `lmerTest::ls_means()` in R.
@@ -480,8 +481,9 @@ function droppable(labels: readonly string[], keep: readonly string[]): string[]
  * by {@link lmer}: lmerTest's `step()`. The random part first: repeatedly the reduction of {@link ranova} with the
  * largest p-value is made while that p-value is above `alphaRandom`; then the fixed part: repeatedly the term with the
  * largest p-value of its Type III F-test (Satterthwaite's df), among the terms not contained in another term (and not
- * in `keep`), is dropped while it is above `alphaFixed`. When no random-effects term is left, the fixed terms are tested
- * by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.
+ * in `keep`, and with a test), is dropped while it is above `alphaFixed`. The last step's tests of the terms not contained
+ * in another (those of `keep` and the aliased ones, NaN, too) are the table's rows with step 0. When no random-effects
+ * term is left, the fixed terms are tested by lm's drop1 F-tests. Equivalent to `lmerTest::step()` in R.
  *
  * @param fit A result of {@link lmer} (the object it returned, not a copy).
  * @param options `alphaRandom`, `alphaFixed`, `reduceRandom`, `reduceFixed`, `keep` (see {@link LmerStepOptions}).

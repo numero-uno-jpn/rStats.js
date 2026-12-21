@@ -474,7 +474,8 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  * only, once the intercept's element is 0) stay at the start, 1 on the diagonal and 0 off it, as in lme4.
  * Where the fixed and random effects fit the response exactly (the criterion decreases without bound as θ grows and
  * the residual variance tends to 0) there is no estimate: an Error (lme4 stops with a convergence warning that
- * depends on the case). A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in
+ * depends on the case, or at a local minimum on the boundary). A criterion that does not depend on θ (REML with one
+ * residual degree of freedom, or random-effects columns within those of the fixed part) is fitted, θ at its start. A column of a random-effects term beyond 2^±500 in size whose estimate cannot be evaluated in
  * the units of the data (θ overflows there) is a RangeError: rescale that predictor. The computation is sparse (a sparse Cholesky factorisation, as in lme4), so many groups are handled quickly.
  *
  * The functions that take the fit ({@link lmerSummary}, {@link lmerAnova}, {@link lmerContest} and the others) need

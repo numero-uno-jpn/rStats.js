@@ -44,7 +44,7 @@ export interface LmerAnovaTable extends DataUsageResult {
   terms: string[];
   /** R's `Sum Sq`: F σ² NumDF. */
   sumSq: number[];
-  /** R's `Mean Sq`: F σ². */
+  /** R's `Mean Sq`: F σ² (under Kenward-Roger, lmerTest's: the unscaled Wald F times σ², pbkrtest's scaling left out). */
   meanSq: number[];
   /** R's `NumDF`. */
   numDF: number[];
