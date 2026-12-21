@@ -428,25 +428,49 @@
     "barlow_bartholomew_bremner_brunk1972_book": {
       "note": {
         "ja": "単調性などの順序制約下における推定・検定とisotonic regressionを体系的に扱う教科書。pool-adjacent-violators algorithmを含む順序制約付き推論の理論的基礎として参照される。",
-        "en": "A textbook providing a systematic treatment of estimation and testing under order restrictions, including monotonicity constraints and isotonic regression. It is a foundational reference for inference under order restrictions, including the pool-adjacent-violators algorithm."
+        "en": "A textbook providing a systematic treatment of estimation and testing under order restrictions, including monotonicity constraints and isotonic regression. It is a foundational reference for inference under order restrictions, including the pool-adjacent-violators algorithm.",
+        "de": "Dieses Lehrbuch behandelt systematisch Schätzung und Testen unter Ordnungsrestriktionen, einschließlich Monotoniebedingungen und isotoner Regression. Es ist eine grundlegende Referenz für Inferenz unter Ordnungsrestriktionen, einschließlich des Pool-Adjacent-Violators-Algorithmus.",
+        "es": "Este libro ofrece un tratamiento sistemático de la estimación y las pruebas bajo restricciones de orden, incluidas las condiciones de monotonía y la regresión isotónica. Es una referencia fundamental para la inferencia bajo restricciones de orden, incluido el algoritmo de agrupamiento de violadores adyacentes.",
+        "fr": "Cet ouvrage traite systématiquement de l'estimation et des tests sous contraintes d'ordre, notamment les contraintes de monotonie et la régression isotonique. Il constitue une référence fondamentale pour l'inférence sous contraintes d'ordre, y compris l'algorithme de regroupement des violateurs adjacents.",
+        "ko": "이 교재는 단조성 제약을 포함한 순서 제약 아래의 추정과 검정을 체계적으로 다루며 등위회귀도 설명한다. 인접 위반자 풀링 알고리즘을 포함하여 순서 제약 추론의 이론적 기초를 제공하는 참고 문헌이다.",
+        "pt": "Este livro trata sistematicamente da estimação e dos testes sob restrições de ordem, incluindo restrições de monotonicidade e regressão isotônica. É uma referência fundamental para a inferência sob restrições de ordem, inclusive o algoritmo de agrupamento de violadores adjacentes.",
+        "zh": "本书系统论述了顺序约束下的估计与检验，包括单调性约束和保序回归，是顺序约束推断的基础参考文献，其中也包括相邻违序者合并算法。"
       }
     },
     "barnard1947": {
       "note": {
         "ja": "2×2分割表に対するBarnardの無条件検定を提示した原著論文。独立した二項標本の成功確率の等しさを検定し、共通の nuisance parameter に関する扱いを含む。Fisherの条件付き検定とは異なり、両方の周辺度数を条件付けて固定しない。",
-        "en": "The original paper introducing Barnard's unconditional test for 2×2 tables. It tests equality of success probabilities in two independent binomial samples and addresses the nuisance parameter. Unlike Fisher's conditional test, it does not condition on and fix both margins."
+        "en": "The original paper introducing Barnard's unconditional test for 2×2 tables. It tests equality of success probabilities in two independent binomial samples and addresses the nuisance parameter. Unlike Fisher's conditional test, it does not condition on and fix both margins.",
+        "de": "Der Originalartikel führt Barnards unbedingten Test für 2×2-Kontingenztafeln ein. Er prüft die Gleichheit der Erfolgswahrscheinlichkeiten zweier unabhängiger Binomialstichproben und behandelt den gemeinsamen Störparameter. Anders als Fishers bedingter Test fixiert er nicht beide Randhäufigkeiten durch Konditionierung.",
+        "es": "Artículo original que introduce la prueba incondicional de Barnard para tablas de contingencia 2×2. Contrasta la igualdad de las probabilidades de éxito en dos muestras binomiales independientes y aborda el parámetro nuisance común. A diferencia de la prueba condicional de Fisher, no condiciona fijando ambos márgenes.",
+        "fr": "Article original introduisant le test inconditionnel de Barnard pour les tableaux de contingence 2×2. Il teste l'égalité des probabilités de succès de deux échantillons binomiaux indépendants et traite le paramètre de nuisance commun. Contrairement au test conditionnel de Fisher, il ne conditionne pas sur les deux marges fixées.",
+        "ko": "이 논문은 2×2 분할표에 대한 Barnard 비조건부 검정을 처음 제시한다. 서로 독립인 두 이항표본의 성공확률이 같은지를 검정하며 공통의 방해모수를 다룬다. Fisher 조건부 검정과 달리 두 주변합을 조건화하여 고정하지 않는다.",
+        "pt": "Artigo original que introduz o teste incondicional de Barnard para tabelas de contingência 2×2. Testa a igualdade das probabilidades de sucesso em duas amostras binomiais independentes e trata o parâmetro de perturbação comum. Ao contrário do teste condicional de Fisher, não condiciona fixando ambas as margens.",
+        "zh": "本文首次提出用于 2×2 列联表的 Barnard 无条件检验，检验两个独立二项样本的成功概率是否相等，并处理共同的干扰参数。与 Fisher 条件检验不同，该方法不通过条件化来固定两个边际合计。"
       }
     },
     "bartlett_mental_factors1937": {
       "note": {
         "ja": "因子分析における因子得点の推定法の基礎となった論文。独自性（uniqueness）を考慮した重み付き推定に基づくBartlett法の歴史的出典である。",
-        "en": "A foundational paper for estimating factor scores in factor analysis. It is the historical source of Bartlett's method, which uses weighted estimation accounting for uniquenesses."
+        "en": "A foundational paper for estimating factor scores in factor analysis. It is the historical source of Bartlett's method, which uses weighted estimation accounting for uniquenesses.",
+        "de": "Diese Arbeit gehört zu den Grundlagen der Schätzung von Faktorwerten in der Faktorenanalyse. Sie ist die historische Quelle für Bartletts Methode, bei der die Einzigartigkeiten der Variablen in einer gewichteten Schätzung berücksichtigt werden.",
+        "es": "Este artículo es una de las fuentes fundamentales para la estimación de puntuaciones factoriales en el análisis factorial. Es la fuente histórica del método de Bartlett, que utiliza una estimación ponderada teniendo en cuenta las unicidades.",
+        "fr": "Cet article fait partie des travaux fondateurs sur l'estimation des scores factoriels en analyse factorielle. Il constitue la source historique de la méthode de Bartlett, qui repose sur une estimation pondérée tenant compte des spécificités.",
+        "ko": "이 논문은 요인분석에서 요인점수를 추정하는 방법의 기초가 된 연구이다. 변수의 고유분산을 고려한 가중 추정을 사용하는 Bartlett 방법의 역사적 출처이다.",
+        "pt": "Este artigo é uma das fontes fundamentais para a estimação de escores fatoriais na análise fatorial. É a fonte histórica do método de Bartlett, que utiliza estimação ponderada levando em conta as unicidades.",
+        "zh": "本文是因子分析中因子得分估计方法的基础文献之一，也是 Bartlett 方法的历史来源；该方法采用加权估计并考虑变量的独特方差。"
       }
     },
     "bartlett1937": {
       "note": {
         "ja": "十分統計量の性質と小標本検定を論じた論文で、等分散性を検定するBartlett検定の出典として引用される。検定は母集団の正規性を前提とし、正規性からの逸脱に敏感である。",
-        "en": "This paper discusses properties of sufficiency and small-sample tests and is cited as the source of Bartlett's test for homogeneity of variances. The test assumes normally distributed populations and is sensitive to departures from normality."
+        "en": "This paper discusses properties of sufficiency and small-sample tests and is cited as the source of Bartlett's test for homogeneity of variances. The test assumes normally distributed populations and is sensitive to departures from normality.",
+        "de": "Diese Arbeit behandelt Eigenschaften suffizienter Statistik und Tests bei kleinen Stichproben und wird als Quelle für den Bartlett-Test auf Varianzhomogenität zitiert. Der Test setzt normalverteilte Populationen voraus und reagiert empfindlich auf Abweichungen von der Normalverteilung.",
+        "es": "Este artículo analiza propiedades de la suficiencia y pruebas para muestras pequeñas, y se cita como fuente de la prueba de Bartlett para la homogeneidad de varianzas. La prueba presupone poblaciones normales y es sensible a las desviaciones de la normalidad.",
+        "fr": "Cet article examine les propriétés de la suffisance et les tests pour petits échantillons ; il est cité comme source du test de Bartlett d'homogénéité des variances. Ce test suppose des populations normales et est sensible aux écarts à la normalité.",
+        "ko": "이 논문은 충분성의 성질과 소표본 검정을 다루며, 분산의 동질성을 검정하는 Bartlett 검정의 출처로 인용된다. 이 검정은 모집단의 정규성을 가정하며 정규성에서 벗어나는 경우에 민감하다.",
+        "pt": "Este artigo discute propriedades da suficiência e testes para pequenas amostras, sendo citado como fonte do teste de Bartlett para homogeneidade de variâncias. O teste pressupõe populações normais e é sensível a desvios da normalidade.",
+        "zh": "本文讨论了充分统计量的性质和小样本检验，并常被引用为 Bartlett 方差齐性检验的来源。该检验假设总体服从正态分布，对偏离正态性的情况较为敏感。"
       }
     },
     "bates_chambers1992": {
@@ -458,7 +482,13 @@
     "bates_watts1988_book": {
       "note": {
         "ja": "非線形回帰分析の理論と実践を体系的に扱う教科書。反復推定、局所線形化、初期値、収束、モデル評価、推論などを解説し、非線形最小二乗法の方法論的背景となる。",
-        "en": "A comprehensive textbook on the theory and practice of nonlinear regression. It discusses iterative estimation, local linearization, starting values, convergence, model assessment, and inference, providing methodological background for nonlinear least squares."
+        "en": "A comprehensive textbook on the theory and practice of nonlinear regression. It discusses iterative estimation, local linearization, starting values, convergence, model assessment, and inference, providing methodological background for nonlinear least squares.",
+        "de": "Ein umfassendes Lehrbuch zur Theorie und Praxis der nichtlinearen Regression. Es behandelt iterative Schätzung, lokale Linearisierung, Startwerte, Konvergenz, Modellbewertung und Inferenz und bietet damit den methodischen Hintergrund für nichtlineare kleinste Quadrate.",
+        "es": "Libro de referencia sobre la teoría y la práctica de la regresión no lineal. Trata la estimación iterativa, la linealización local, los valores iniciales, la convergencia, la evaluación de modelos y la inferencia, y proporciona el fundamento metodológico de los mínimos cuadrados no lineales.",
+        "fr": "Ouvrage de référence sur la théorie et la pratique de la régression non linéaire. Il traite de l'estimation itérative, de la linéarisation locale, des valeurs initiales, de la convergence, de l'évaluation des modèles et de l'inférence, et fournit le cadre méthodologique des moindres carrés non linéaires.",
+        "ko": "비선형 회귀의 이론과 실제를 포괄적으로 다루는 교재이다. 반복 추정, 국소 선형화, 초기값, 수렴, 모형 평가 및 추론을 설명하며 비선형 최소제곱법의 방법론적 배경을 제공한다.",
+        "pt": "Livro abrangente sobre a teoria e a prática da regressão não linear. Aborda estimação iterativa, linearização local, valores iniciais, convergência, avaliação de modelos e inferência, oferecendo a base metodológica dos mínimos quadrados não lineares.",
+        "zh": "本书系统介绍了非线性回归的理论与实践，涵盖迭代估计、局部线性化、初始值、收敛、模型评估和推断，为非线性最小二乘法提供方法学背景。"
       }
     },
     "bates2015": {
@@ -470,13 +500,25 @@
     "bauer_curran2005": {
       "note": {
         "ja": "固定効果・マルチレベル回帰における交互作用の解釈方法を整理した論文。単純傾斜検定とJohnson–Neyman法を説明し、条件付き効果が有意となる予測変数の範囲を評価する方法を扱う。",
-        "en": "This paper reviews methods for interpreting interactions in fixed-effects and multilevel regression. It explains simple-slope tests and the Johnson–Neyman technique for identifying ranges of a predictor over which conditional effects are statistically significant."
+        "en": "This paper reviews methods for interpreting interactions in fixed-effects and multilevel regression. It explains simple-slope tests and the Johnson–Neyman technique for identifying ranges of a predictor over which conditional effects are statistically significant.",
+        "de": "Diese Arbeit ordnet Verfahren zur Interpretation von Interaktionen in Regressionen mit festen Effekten und in Mehrebenenmodellen ein. Sie erläutert Tests einfacher Steigungen und das Johnson-Neyman-Verfahren zur Bestimmung der Wertebereiche eines Prädiktors, in denen bedingte Effekte statistisch signifikant sind.",
+        "es": "Este artículo revisa métodos para interpretar interacciones en regresiones de efectos fijos y modelos multinivel. Explica las pruebas de pendientes simples y el método de Johnson-Neyman para identificar los intervalos de valores de un predictor en los que los efectos condicionales son estadísticamente significativos.",
+        "fr": "Cet article passe en revue les méthodes d'interprétation des interactions dans les régressions à effets fixes et les modèles multiniveaux. Il explique les tests de pentes simples et la méthode de Johnson-Neyman, qui permet de déterminer les valeurs d'un prédicteur pour lesquelles les effets conditionnels sont statistiquement significatifs.",
+        "ko": "이 논문은 고정효과 회귀와 다층 회귀에서 상호작용을 해석하는 방법을 정리한다. 단순기울기 검정과 Johnson–Neyman 방법을 설명하며, 조건부 효과가 통계적으로 유의한 예측변수의 값 범위를 식별하는 방법을 다룬다.",
+        "pt": "Este artigo revisa métodos para interpretar interações em regressões de efeitos fixos e modelos multiníveis. Explica testes de inclinações simples e o método de Johnson–Neyman para identificar os intervalos de valores de um preditor nos quais os efeitos condicionais são estatisticamente significativos.",
+        "zh": "本文综述了固定效应回归和多层回归中交互作用的解释方法，介绍了简单斜率检验和 Johnson–Neyman 方法，用于确定条件效应具有统计学显著性的预测变量取值范围。"
       }
     },
     "baujat2002": {
       "note": {
         "ja": "メタ解析の異質性に寄与する研究を探索するBaujatプロットを提案した論文。横軸にCochranのQ統計量への各研究の寄与、縦軸に当該研究を除いた場合の統合効果への影響をとり、異質性の原因候補を視覚的に調べる。",
-        "en": "This paper introduces the Baujat plot for exploring studies that contribute to meta-analysis heterogeneity. The horizontal axis represents each study's contribution to Cochran's Q statistic, and the vertical axis represents its influence on the pooled effect when the study is omitted."
+        "en": "This paper introduces the Baujat plot for exploring studies that contribute to meta-analysis heterogeneity. The horizontal axis represents each study's contribution to Cochran's Q statistic, and the vertical axis represents its influence on the pooled effect when the study is omitted.",
+        "de": "Diese Arbeit führt den Baujat-Plot ein, mit dem Studien untersucht werden können, die zur Heterogenität einer Metaanalyse beitragen. Die horizontale Achse zeigt den Beitrag jeder Studie zur Cochran-Q-Statistik; die vertikale Achse zeigt ihren Einfluss auf den gepoolten Effekt, wenn die betreffende Studie weggelassen wird.",
+        "es": "Este artículo introduce el gráfico de Baujat para explorar qué estudios contribuyen a la heterogeneidad de un metanálisis. El eje horizontal representa la contribución de cada estudio al estadístico Q de Cochran, y el eje vertical representa su influencia en el efecto combinado al excluir dicho estudio.",
+        "fr": "Cet article introduit le graphique de Baujat, qui permet d'explorer les études contribuant à l'hétérogénéité d'une méta-analyse. L'axe horizontal représente la contribution de chaque étude à la statistique Q de Cochran, et l'axe vertical son influence sur l'effet combiné lorsque l'étude est exclue.",
+        "ko": "이 논문은 메타분석의 이질성에 기여하는 연구를 탐색하기 위한 Baujat 도표를 제안한다. 가로축은 각 연구의 Cochran Q 통계량에 대한 기여도를, 세로축은 해당 연구를 제외했을 때 통합 효과크기에 미치는 영향을 나타낸다.",
+        "pt": "Este artigo introduz o gráfico de Baujat para explorar os estudos que contribuem para a heterogeneidade de uma metanálise. O eixo horizontal representa a contribuição de cada estudo para a estatística Q de Cochran, e o eixo vertical representa sua influência no efeito combinado quando o estudo é excluído.",
+        "zh": "本文提出了 Baujat 图，用于探索对荟萃分析异质性有贡献的研究。横轴表示各研究对 Cochran Q 统计量的贡献，纵轴表示剔除该研究后其对合并效应量的影响。"
       }
     },
     "beaton_tukey1974": {
@@ -500,7 +542,13 @@
     "belisle1992": {
       "note": {
         "ja": "適応的な冷却スケジュールを含むシミュレーテッド・アニーリング法の収束定理を示した論文。一定の条件の下で、生成される状態列が目的関数の大域的最小値へ収束する性質を論じる。",
-        "en": "This paper establishes convergence theorems for simulated annealing algorithms, including algorithms with adaptive cooling schedules. Under specified conditions, it studies convergence of the generated states toward a global minimum of the objective function."
+        "en": "This paper establishes convergence theorems for simulated annealing algorithms, including algorithms with adaptive cooling schedules. Under specified conditions, it studies convergence of the generated states toward a global minimum of the objective function.",
+        "de": "Diese Arbeit beweist Konvergenzsätze für Simulated-Annealing-Algorithmen, einschließlich Verfahren mit adaptiven Abkühlungsplänen. Unter bestimmten Voraussetzungen untersucht sie die Konvergenz der erzeugten Zustände zu einem globalen Minimum der Zielfunktion.",
+        "es": "Este artículo establece teoremas de convergencia para algoritmos de recocido simulado, incluidos los que utilizan calendarios de enfriamiento adaptativos. Bajo determinadas condiciones, estudia la convergencia de los estados generados hacia un mínimo global de la función objetivo.",
+        "fr": "Cet article établit des théorèmes de convergence pour les algorithmes de recuit simulé, y compris ceux utilisant des calendriers de refroidissement adaptatifs. Sous certaines conditions, il étudie la convergence des états générés vers un minimum global de la fonction objectif.",
+        "ko": "이 논문은 적응적 냉각 일정이 포함된 알고리즘을 비롯하여 시뮬레이티드 어닐링 알고리즘의 수렴 정리를 제시한다. 특정 조건 아래에서 생성된 상태열이 목적함수의 전역 최솟값으로 수렴하는 성질을 연구한다.",
+        "pt": "Este artigo estabelece teoremas de convergência para algoritmos de recozimento simulado, incluindo aqueles com esquemas de resfriamento adaptativos. Sob condições específicas, estuda a convergência dos estados gerados para um mínimo global da função objetivo.",
+        "zh": "本文为模拟退火算法（包括采用自适应降温方案的算法）建立了收敛定理，并研究在特定条件下生成的状态序列收敛到目标函数全局最小值的性质。"
       }
     },
     "bell_mccaffrey2002_report": {
