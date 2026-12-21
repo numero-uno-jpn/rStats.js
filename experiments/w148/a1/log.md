@@ -160,3 +160,11 @@
   c19-r018-compare.mts (r018-144 の候補の規則を R-devel の水準に当てる): どの候補もまとめては合わない。
 - 結末: 未解明 (R の実験 2 回)。R-devel は日々変わるので、R が直しを公開する (4.7.0) まで rStats.js の規則のまま。D0079 の followUp に
   書いた。判断待ちに書いた (外部の読み手に新しい規則を聞くか、公開を待つか)。
+
+## 項目 7 (一部) D0135 (omega の Heywood) (記録で閉じた: verdict confirmed)
+
+- 判断が未決だったのは bug.verdict (「minres の勾配は数学的な確認が要る」)。勾配でなく目的関数で確かめた: 13-omega-minres.R で
+  網羅の配列の Heywood の 4 例 (c03-omega-heywood.mts で抜き出した) を psych の fa (minres) にかけ、fa 自身の残差行列から
+  非対角の残差の平方和を出した。c20-omega-minres.mts: 3 例は rStats.js と 1e-9 で同じ、#44 は psych 0.014745181 に対し rStats.js は
+  同じ制約の中で 0.014745083 (psych が最小より上で止まる)。psych の当てはめは文書の目的関数の最小ではない → **verdict を confirmed**
+  にした (basis に書いた)。rStats.js は今のまま (最小まで進む)。R の実験 1 回。

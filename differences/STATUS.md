@@ -22,9 +22,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `n/a` | 1410 | not a question of a bug in R |
 | `suspected` | 91 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 53 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 54 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
-| `undecided` | 1 | under investigation |
+| `undecided` | 0 | under investigation |
 
 ## Review
 
@@ -379,7 +379,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D0106 | confirmed |  | R024 | optim(method = "CG") — cgmin overwrites the start's value with the accepted one before fitting the parabola … |
 | D1025 | confirmed | base-r |  | rma(yi, vi, mods = x, intercept = FALSE) — QE is not the sum of the model's squared Pearson residuals: 0.2368 … |
 | D0134 | confirmed | nortest | R025 | nortest's pearson.test with a value whose pnorm rounds to 1 (an outlier about 8.3 sd or more above the mean) … |
-| D0135 | undecided | psych | R026 | psych's omega (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) — fa passes L-BFGS-B the … |
+| D0135 | confirmed | psych | R026 | psych's omega (minres) with a uniqueness at the lower bound 0.005 (a Heywood case) — fa passes L-BFGS-B the … |
 | D0136 | confirmed | psych | R026 | psych's alpha with a singular item correlation matrix (a repeated item, an item that is the sum of others, or … |
 | D0192 | confirmed |  | R027 | qbinom(-1e10, 1e5, 0.01, log.p = TRUE) — 37 (search stops early) — 0 (F(0) ≈ e^-1005 exceeds e^-1e10) |
 | D0220 | confirmed |  | R028 | qhyper(1 - 1e-15, 1e4, 1e5, 5000) — 5000 — 617 (by definition) |
