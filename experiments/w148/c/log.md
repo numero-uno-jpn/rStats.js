@@ -35,3 +35,4 @@ CRAN has 2.0.5 (2026-11-23).
   over; the answer's advice to keep it apart from R080), R082 (D1554), R083 (D1549, the help). `report repro`
   recorded the transcripts on R 4.6.2 with emmeans 2.0.4; the same code on 2.0.6 (repro-R08*-2.0.6.txt) gives the same
   output (R082 with only the error messages printed: the same errors).
+- ユーザーの決定 (2026-12-21): R080〜R083 は今は送らない。データベースの下書き (draft) にとどめ、後日ユーザーが改めて送る (各報告の notes に記録)。

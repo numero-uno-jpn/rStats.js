@@ -4282,7 +4282,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
     "bugReport": {
       "title": "emtrends() of a clm with a scale model: the latent and linear.predictor trends leave out the scale",
       "body": "For a clm() fit with a scale model, emtrends() in mode \"linear.predictor\" or \"latent\" gives the slope of the location part (the coefficient of x, with the sign of the mode) at every level of the scale factor. emmeans() in the same mode divides the location's linear predictor by the scale, so its estimates change with x at another rate: the trends are not the derivative of the estimates. In the example (scale coefficient Bb2 = 0.711), linear.predictor: the trend at b2 is -0.616, the difference quotient of emmeans() -0.3025 (= -0.616 / exp(0.711)); latent: the trends are 0.616 at b1 and b2, the quotients 0.4317 at both (= 0.616 / exp(0.711 / 2)). Without a scale model the trends and quotients agree.",
@@ -4338,7 +4338,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
     "bugReport": {
       "title": "emtrends() of a clm with a scale model in mode \"mean.class\": a wrong trend, one row, and x named as averaged over",
       "body": "For a clm() fit with a scale model, emtrends(fit, ~ B, var = \"x\", mode = \"mean.class\") prints one row (b1) instead of one per level of B, with x.trend 8.62 (SE 5.15) and the note \"Results are averaged over the levels of: x\". The difference quotients of emmeans() in mode mean.class at the mean of x are 0.282 (b1) and 0.195 (b2). Without the scale model the trend is the quotient (0.213 and 0.2128).",
@@ -4392,7 +4392,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
     "bugReport": {
       "title": "emmeans() of a clm: the probability modes stop with \"Argument eta must be a nonempty numeric vector\" when no row of the grid is estimable",
       "body": "For a clm() fit with an aliased covariate (here a constant z, whose coefficient is NA), a grid that sets it to another value has no estimable row. emmeans() without a mode, and in modes \"linear.predictor\" and \"latent\", gives the rows as nonEst; in modes \"prob\", \"cum.prob\", \"exc.prob\" and \"mean.class\" it stops with \"Argument eta must be a nonempty numeric vector\". The same happens through emmip() and for other aliased covariates (x of 1e8 plus small differences, x near 1e-300) at values of at or cov.reduce; with a scale model the linear.predictor mode stops too.",
@@ -4446,7 +4446,7 @@
     "response": "",
     "fixedIn": null,
     "followUp": [],
-    "notes": "",
+    "notes": "Not to be sent now: the user sends it on a later day (the user's decision, 2026-12-21).",
     "bugReport": {
       "title": "Documentation: on which scale emmeans()'s offset is added when regrid is given",
       "body": "emmeans(fit, ~ A, offset = 0.5, regrid = \"response\") on a Poisson fit adds 0.5 to the regridded rates (4.40 for a rate of 3.90), whereas emmeans(fit, ~ A, offset = 0.5) with type = \"response\", ref_grid(fit, offset = 0.5, regrid = \"response\") and an offset() term in the model put the offset on the linear predictor (exp(eta + 0.5) = 6.42). The help says that the argument \"adds an offset to the predictions, or overrides any offset in the model or its reference grid\", without the scale; since the model's and the reference grid's offsets are on the linear predictor, a reader expects the same for this one. Is the order intended? If so, a sentence in the help (the offset is added to the predictions on the grid's current scale, after any regrid) would prevent the misreading. (Also seen: regrid given to emmeans() for an emmGrid object, as in emmeans(ref_grid(fit, offset = 0.5), ~ A, regrid = \"response\"), is ignored without a message.)",

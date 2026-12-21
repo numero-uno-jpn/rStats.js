@@ -23,6 +23,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   push 済み、ユーザーが送る。答え experiments/w148/c/answer.md の SHA が来たら fetch して読み、R で確かめる。
 - 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
 - 途中で見つけた他の塊の項目: experiments/w148/found.md。
+- emmeans への報告 R080〜R083 (D1548 の 2 件・D1554・D1549 のヘルプの提案) は下書きのまま。**送るのはユーザーが後日** (2026-12-21 の決定)。
 
 ## 今の状態: 1.47.0 と rstats-ui 0.3.0 を公開 (2026-12-21、セッション 90)
 
