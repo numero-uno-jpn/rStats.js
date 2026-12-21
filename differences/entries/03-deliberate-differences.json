@@ -137,8 +137,8 @@
         "cov"
       ],
       "rFunctions": [
-        "cor",
-        "cov"
+        "stats::cor",
+        "stats::cov"
       ],
       "links": {
         "paths": [],
@@ -166,7 +166,6 @@
         "area:descriptive-statistics",
         "area:hypothesis-tests",
         "pkg:base-r",
-        "pkg:pROC",
         "topic:interface",
         "topic:output",
         "topic:validation"

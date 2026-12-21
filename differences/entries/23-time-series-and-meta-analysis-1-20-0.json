@@ -2356,7 +2356,6 @@
         "ja": "- **ネットワークメタ分析の逆変換** (`netmeta`・`netsplit`・`netleague`・`format`、1.48.0。rStats Studio の 1.47.0 への意見から):\n  netmeta の出力・`netsplit`・`netleague` は `backtransf` を受けます (既定は TRUE: 比の指標の `sm` では推定値と区間の exp を出します)。\n  rStats.js の `netmeta` は `sm` を受け (netmeta と同じく当てはめには使わない名札です)、尺度は `format()` の `exponentiate`\n  (netmeta と netsplit: 推定値と区間。標準誤差・z・p・入力の対比は変えません。summary.netmeta の「Original data」と同じ) と、\n  `netleague` 自身の `exponentiate` (結果が文字の表のため) で選びます: `\"auto\"` (既定) は netmeta の `backtransf = TRUE`、\n  `\"never\"` は `FALSE`、`\"always\"` は指標によらず指数変換します (netmeta にはない選択肢。Studio の例には `sm` がありません)。\n  値は netmeta と一致します (experiments/w148/b9/03-netmeta-backtransf.txt。リーグ表は文字まで、網羅の配列 fuzz1351-tests-Cnet の\n  70 件でも: test/netleagueBacktransfFuzz.test.ts)。`format()` のネットワークメタ分析の配置は netmeta の print とは違います (行列をすべて出す)。\n  exp が溢れる推定値は netmeta と同じく \"Inf\" (digits + 1 文字に詰める) です。大きな exp は double の精度を超える桁まで\n  出るので、その最後の桁が netmeta と違うことがあります (70 件中 1 件: netmeta の 778012582900816384.0000 に対して\n  778012582900832896.0000。推定値の最後のビットが exp で拡大される)。"
       },
       "functions": [
-        "format",
         "netleague",
         "netmeta",
         "netsplit"
@@ -2394,7 +2393,6 @@
       "notes": "",
       "tags": [
         "area:meta-analysis",
-        "area:output",
         "pkg:netmeta",
         "topic:output",
         "topic:overflow"

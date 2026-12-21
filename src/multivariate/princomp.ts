@@ -173,7 +173,7 @@ function frameRows(d: DataFrame): { names: string[]; rows: number[][] } {
  * @example
  * ```ts
  * covWt([[1, 2], [2, 3], [4, 3]], { wt: [1, 2, 1] }).cov;
- * covWt({ a: [1, 2, 4], b: [2, 3, 3] }, { wt: [1, 2, 1] }).cov; // { rowNames: ["a", "b"], colNames: ["a", "b"], values: [...] }
+ * covWt({ a: [1, 2, 4], b: [2, 3, 3] }, { wt: [1, 2, 1] }).cov; // { rowNames: ["a", "b"], colNames: ["a", "b"], values: [[1.9, 0.5], [0.5, 0.3]] }
  * ```
  *
  * @throws RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's "'x' must contain finite values

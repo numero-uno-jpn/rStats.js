@@ -289,6 +289,8 @@
                 "tsType": "string",
                 "default": "",
                 "description": "The summary measure of TE, as netmeta's `sm` (\"OR\", \"RR\", \"HR\", \"MD\", \"SMD\", ...; 1.48.0). It does not change the\nfit; with a ratio measure (OR, RR, HR, IRR, ROM) TE is on the log scale and {@link format } and {@link netleague}\nshow the estimates exponentiated by default (netmeta's `backtransf = TRUE`). Default \"\" (none).",
+                "conditional": "always",
+                "constraints": [],
                 "provenance": {
                   "default": "typescript",
                   "description": "tsdoc",
@@ -296,9 +298,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "conditional": "always",
-                "constraints": []
+                }
               }
             ],
             "provenance": {
@@ -1538,6 +1538,7 @@
       "test/meta1443.test.ts",
       "test/metaEdge120.test.ts",
       "test/metaLevel121.test.ts",
+      "test/netleagueBacktransfFuzz.test.ts",
       "test/netmeta.test.ts",
       "test/netmetaExponentiate.test.ts",
       "test/options134.test.ts",

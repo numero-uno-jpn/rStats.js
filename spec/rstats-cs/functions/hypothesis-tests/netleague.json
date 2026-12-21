@@ -165,6 +165,8 @@
                   "always",
                   "never"
                 ],
+                "conditional": "always",
+                "constraints": [],
                 "provenance": {
                   "acceptedValues": "typescript",
                   "default": "typescript",
@@ -173,9 +175,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "conditional": "always",
-                "constraints": []
+                }
               }
             ],
             "provenance": {
@@ -563,6 +563,7 @@
   "verification": {
     "tests": [
       "test/fuzz1351-tests-Cnet.test.ts",
+      "test/netleagueBacktransfFuzz.test.ts",
       "test/netmeta.test.ts",
       "test/netmetaExponentiate.test.ts",
       "test/options134.test.ts"

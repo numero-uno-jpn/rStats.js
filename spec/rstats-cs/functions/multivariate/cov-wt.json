@@ -832,7 +832,7 @@
         "Multivariate analysis"
       ],
       "examples": [
-        "```ts\ncovWt([[1, 2], [2, 3], [4, 3]], { wt: [1, 2, 1] }).cov;\ncovWt({ a: [1, 2, 4], b: [2, 3, 3] }, { wt: [1, 2, 1] }).cov; // { rowNames: [\"a\", \"b\"], colNames: [\"a\", \"b\"], values: [...] }\n```"
+        "```ts\ncovWt([[1, 2], [2, 3], [4, 3]], { wt: [1, 2, 1] }).cov;\ncovWt({ a: [1, 2, 4], b: [2, 3, 3] }, { wt: [1, 2, 1] }).cov; // { rowNames: [\"a\", \"b\"], colNames: [\"a\", \"b\"], values: [[1.9, 0.5], [0.5, 0.3]] }\n```"
       ],
       "throws": [
         "RangeError for a value of `x` that is not finite (NaN, ±Infinity; R's \"'x' must contain finite values\nonly\"), negative weights or weights that do not sum to a positive number."
