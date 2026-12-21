@@ -2561,18 +2561,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bissell1990": {
@@ -2600,18 +2600,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "blanche2013": {
@@ -2639,18 +2639,34 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API crosswalk maps blanche2013 to seSpPPVNPV as an algorithm-or-method source for time-dependent sensitivity, specificity, PPV and NPV under censoring.",
+            "proposedValue": "Retain blanche2013 as a source for inverse-probability-of-censoring-weighted time-dependent ROC/AUC estimation and AUC comparison. Review its direct applicability to seSpPPVNPV separately; the article's verified scope is AUC estimation and inference, and direct support for the full threshold-specific sensitivity/specificity/PPV/NPV function has not been established.",
+            "explanation": "The article's abstract describes nonparametric IPCW estimators for two time-dependent AUC definitions under competing risks, their asymptotic properties, confidence intervals, and tests comparing AUCs for two markers measured on the same subjects. It does not describe PPV/NPV or a threshold-specific sensitivity/specificity function. The protected API crosswalk is not changed.",
+            "evidence": [
+              {
+                "source": "PubMed record and abstract",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/24027076/",
+                "checkedOn": "2026-12-21",
+                "supports": "The stated methods are time-dependent AUC estimators, two definitions of specificity with competing risks, asymptotic properties, confidence intervals and tests comparing AUCs.",
+                "notes": "The abstract does not establish direct support for the separate seSpPPVNPV API or its PPV/NPV outputs; treat the crosswalk link as requiring scope review."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bland_altman2007": {
@@ -2802,18 +2818,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bloomfield1976_book": {
@@ -2880,18 +2896,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "boost_math_bessel_0a0fb4e": {
@@ -3307,18 +3323,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bradley_terry1952": {
@@ -3834,18 +3850,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "brunner_puri2001": {
@@ -4162,18 +4178,34 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API crosswalk maps Cameron and Miller (2015) to robustRma as a direct source for robust variance estimation for dependent effect sizes, small-sample CR2/BRL, and moderator/model-fit tests.",
+            "proposedValue": "Use Cameron and Miller (2015) as general background for cluster-robust regression inference, including few-cluster and multiway settings. Do not treat it as a direct source for meta-analysis of dependent effect sizes or the specific CR2/BRL procedures; those require the dedicated meta-analysis and CR2/BRL sources already present in the crosswalk.",
+            "explanation": "The paper's stated scope is regression inference when errors are correlated within clusters and independent across clusters. It discusses cluster-robust standard errors, few clusters, multiway clustering and fixed effects, but is not a methodological paper on dependent-effect-size meta-analysis or the specific CR2/BRL estimator. The protected API crosswalk is not changed.",
+            "evidence": [
+              {
+                "source": "Cameron and Miller author-hosted full text",
+                "url": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2014_July_09.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The paper's abstract and contents describe cluster-robust inference for regression with within-cluster error correlation, few clusters, multiway clustering and estimators other than OLS.",
+                "notes": "The paper is a valid general cluster-robust inference reference, but does not establish the specific meta-analysis and CR2/BRL scope assigned in the protected crosswalk."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "cameron_trivedi1986": {
@@ -4388,7 +4420,7 @@
     },
     "casagrande_pike1978": {
       "bibliography": {
-        "status": "verified",
+        "status": "verified_with_issues",
         "checkedFields": [
           "title",
           "authors",
@@ -4399,7 +4431,30 @@
           "pages",
           "DOI where applicable"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "authors",
+            "existingValue": [
+              "Casagrande JT",
+              "Pike MC"
+            ],
+            "proposedValue": [
+              "Casagrande JT",
+              "Pike MC",
+              "Smith PG"
+            ],
+            "explanation": "The original issue listing for Biometrics 34(3), pages 483–486, names J. T. Casagrande, M. C. Pike, and P. G. Smith. PubMed's record lists only the first two authors; the journal issue record is preferred for the complete author list. The protected bibliography remains unchanged.",
+            "evidence": [
+              {
+                "source": "JSTOR original issue contents, Biometrics 34(3)",
+                "url": "https://www.jstor.org/stable/2530613",
+                "checkedOn": "2026-12-21",
+                "supports": "Full author list (J. T. Casagrande, M. C. Pike, and P. G. Smith), article title, journal, volume, issue and pages 483–486.",
+                "notes": "Compared with PubMed PMID 719125, which lists only Casagrande and Pike. The journal issue record confirms Smith as the third author."
+              }
+            ]
+          }
+        ],
         "evidence": [
           {
             "source": "PubMed / Biometrics",
@@ -4411,18 +4466,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "cephes_doubledoc": {
@@ -4450,18 +4505,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "chalmers2012_mirt": {
