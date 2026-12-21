@@ -50,3 +50,10 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **B3 (混合) のエージェントを起動** (dev/w148-b3、worktree w148a、土台 4e5de2277、差異は D1567 から)。依頼文は request-agent-template.ja.md の本文 +
   request-agent-b3.ja.md。補足を 1 つ足した: found.md の B3 の 2 件目 (推定できない固定効果の方向が 2 つ以上のときの列と lmerTest の df、
   c/answer-b.md の B3) も項目 8 に含め、R の出力で確かめてから使う。
+- **B3 を取り込んだ** (merge e59385d62、ぶつかる所なし。エージェントの報告: 項目 1〜5・7・8 は済み、6 は基準だけ、網羅の配列は残り。差異 D1567〜D1573、
+  D0617・D0618 を書き直し、D0988 に追記、D1000 を混合モデルの節へ)。src の差分を読んだ (重み・offset のない当てはめは前と同じ経路)。
+  merge の後の全体の試験 (Node 24): 13816 件のうち失敗 6、すべて fuzzCoverage (新しい export lmerStep・lsMeans・ranova の factors と todo の
+  未記入、エージェントの最後の登録の後)。factors/mixed.json に 3 関数を足し (ほかの分野の変化は戻し、1.44.3 M4 の注記は残した)、
+  todo.json を書き直した (8e3c5c395)。fuzzCoverage は通る。計算の試験の失敗は 0。
+- B3 のほかの塊への項目は found.md へ (A2: confintLmer の sig01 の profile の下限 R 0.1387・rStats.js 0.1153、B5: joint_tests の (confounded) の
+  df2、道具: na-normalize.mjs を引数なしで流すと 19 ファイルを壊す)。
