@@ -198,6 +198,8 @@ Check whether the annotation:
 
 API-reference appropriateness is a separate assessment. A valid publication may still be an inappropriate citation for a particular API or option. Do not change `api-reference-map.json`; record suspected mismatches in the optional `apiReference.issues` array with evidence. Keep annotation-content issues in `annotation.issues`; do not conflate the two review dimensions.
 
+The `status` field in `api-reference-map.json` (`draft` or `scaffold`) describes API-specification maturity, not whether runtime implementation code exists. Do not mark that status as stale solely because a source file is present or absent; assess the API specification and implementation evidence as separate questions.
+
 Do not mark an annotation verified merely because its cited publication exists.
 
 ## 7. Eight-language annotation workflow
