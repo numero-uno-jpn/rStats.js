@@ -20,10 +20,10 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (137)
+- [R の誤り](#r-bug) (141)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
-- [意図的な違い](#design-choice) (651)
+- [意図的な違い](#design-choice) (652)
 - [R に合わせた挙動](#matched) (64)
 - [対応していないもの](#unsupported) (35)
 - [補足](#note) (36)
@@ -179,6 +179,10 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1093 | 1.35.1 | ランク落ちの L と 0 でない右辺での lmerTest の contest | (`lmerContest`, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs ではなく右辺そのものと比べるので、整合する仮説を 2 回書くと (L = rbind(l, l)、rhs = c(2, 2)) F は 254.6 になり、1 行では 179.4 になります (lmerTest は "Contrast is rank deficient and test may be affected" とも警告します)。`lmerContest` は 1 行の検定を返します。 | R: lmerTest; R の誤り: 疑い |
 | D1096 | 1.35.1 | スカラーの変量項が 1 つの ordinal の clmm は loglog と cloglog のリンクを入れ替える | (`clmm`, 1.35.1): 標準偏差が 0 付近のとき、リンクが "loglog" の R の clmm は cloglog モデルの対数尤度を 8 桁まで返します (逆も同じ)。その clm と、変量項が 2 つの clmm は正しいです。`clmm` は指定したリンクで当てはめます。 | R: ordinal; R の誤り: 疑い |
 | D1105 | 1.35.1 | 2 つの変量項のうち最初を残す re.form での simulate と bootMer | (`simulateLmer`、`bootMerLmer`; 1.35.1): re.form が ~ (1 \| S) の y ~ A + (1 \| S) + (1 \| I) では、lme4 は 2 番目の項の効果を最初の項の θ で生成します (I の 2.223 に対して 0.507 なので、その乱数は rStats.js の 0.228 倍)。rStats.js は各項自身の θ を使います。 | R: lme4; R の誤り: 疑い |
+| D1567 | 1.47.0 | 重み 0 の行のある lmer | (`lmer`; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます: 推定値・対数尤度・検定はその行のない当てはめと同じです (当てはめ値と残差はその行にも出し、`nObs` は正の重みの行を数え、`dataUsage` は "zeroWeight" と記録します)。lme4 2.0.6 はその行を白色化した系のゼロの行として n に数えるため、推定値が変わり (experiments/w148/b3/01-lmer-weights.R のデータで θ は行のない当てはめの 2.915 に対し 3.954、σ は 0.647 に対し 0.566)、対数尤度は -Inf になります。 | R: lme4; R の誤り: 疑い |
+| D1568 | 1.47.0 | 重みつき lmer の simulate | (`simulateLmer`; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN です。lme4 2.0.6 は重みが 1 であるかのようにすべての行で σ を使います (experiments/w148/b3/02-lmer-weights-downstream.R の 4000 回の模擬の標準偏差は重み 1 のものです)。乱数は R の列を使うので、重みが 1 の行の値は R と同じです。パラメトリック・ブートストラップ (`bootMerLmer`、method boot の `confintLmer`) もこれに従います。 | R: lme4; R の誤り: 疑い |
+| D1569 | 1.47.0 | 重みつき lmer のプロファイル | (`confintLmer`、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA で、ほかは Wald 区間よりずっと狭くなります (x: Wald の [-0.836, 0.746] に対し [-0.056, 0.057])。分散パラメータの区間は rStats.js と一致します。rStats.js の限界は重みつきのモデルのものです: 各限界で係数をそこに固定した R 自身の当て直し (offset で、列を除く) の ML の逸脱度は、推定値での逸脱度 + qchisq(0.95, 1) に 1e-10 まで一致します (experiments/w148/b3/05-profile-weights-check.R)。 | R: lme4; R の誤り: 疑い |
+| D1570 | 1.47.0 | 重みつき lmer の Kenward-Roger | (`ddf: "Kenward-Roger"` の `lmerSummary`・`lmerAnova`・`lmerContest`、`kenwardRoger`、lmer の当てはめの emmeans の既定の df; 1.48.0): rStats.js は重みつきのモデル V = σ² W⁻¹ + Z G Z' の Kenward と Roger の量を計算します (白色化で変わらないので、白色化したデータを式で書いた重みなしの当てはめのものと一致します。test/lmerWeights148.test.ts)。重みつきの当てはめでの pbkrtest の値 (lmerTest と emmeans から) は、これとも、重みを除いた V のものとも、重みを分散とみなしたものとも違います (experiments/w148/b3/04-kr-weights-hypothesis.mts。たとえば切片の df は 10.73 に対し 17.04、Satterthwaite は 10.77)。仮説 2 つで未解明です。重みがない (offset だけの) ときは rStats.js の値は pbkrtest と一致します。 | 推定周辺平均; R: emmeans, lmerTest; R の誤り: 疑い |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -1746,6 +1750,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1102 | 1.35.1 | 1 つか 2 つの行の群からなる少数の 2 値または二項の行の glmer | (`glmer` とそのブートストラップの再当てはめ、1.35.1): lme4 が当てはめを返す所で、rStats.js の逸脱度の最小化は終わりません ("did not converge"。ブートストラップの反復は失敗します)。確かめた失敗の当てはめ (照合の 10 件、1.47.0) はすべて固定効果の部分が分離しており (成功だけ、または失敗だけの水準や x の片側。glm はデータが分離している可能性を警告します)、有限の最大点はありません。lme4 は最適化が止まった所を返します (係数は ±20 付近、標準誤差は 1e3 付近。"Hessian is numerically singular" が出ることもあります)。experiments/w147/w1num/c5-sep.mts。 | R: lme4 |
 | D1108 | 1.35.1 | θ が大きくなるにつれ基準が際限なく減少する lmer の当てはめのブートストラップ | (method が boot の `confintLmer`; 1.35.1; D0988 と同じ): 再当てはめには推定値がなく、rStats.js では失敗しますが、lme4 の再当てはめは sd/sigma が 6500 付近で収束の警告つきで停止します。 | R: lme4 |
 | D1536 | 1.47.0 | lme4 の penalised IRLS が NaN で止まる `glmer` | (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと "PIRLS loop resulted in NaN value" (または "Downdated VtV is not positive definite") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。 | R: lme4 |
+| D1571 | 1.47.0 | 論理値の `subset` の欠測値 | (`lmer`、`glmer`; 1.48.0): rStats.js は R の `subset()` と同じくその行を除きます。lme4 のモデルフレームはそれを NA の行にし、`na.action` がそれを除きます (`na.exclude` では埋めるので、NA を 1 つ含む 14 行の subset で残差が 15 個になります。experiments/w148/b3/07-subset.txt)。当てはめは同じで、`naAction: "exclude"` の rStats.js の行ごとの出力は選んだ行ごとに 1 つです。`subset` のある当てはめの `rows` と `naAction` は絞ったデータに対するものです。 | データフレーム; R: lme4 |
 
 <a id="design-choice-survival-analysis"></a>
 

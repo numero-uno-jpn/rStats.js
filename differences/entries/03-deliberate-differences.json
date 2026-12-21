@@ -13876,6 +13876,260 @@
       }
     },
     {
+      "id": "D1567",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infinite residual variance and no information. rStats.js leaves it out of the likelihood: the estimates, the log-likelihood and the tests are those of the fit without the row (its fitted value and residual are still given, `nObs` counts the rows of positive weight, `dataUsage` records it as \"zeroWeight\"). lme4 2.0.6 keeps it as a row of zeros in its whitened system, counted in n, so that its estimates change (on experiments/w148/b3/01-lmer-weights.R's data θ 3.954 for 2.915 without the row, σ 0.566 for 0.647) and its log-likelihood is -Inf.",
+        "ja": "- **重み 0 の行のある lmer** (`lmer`; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます: 推定値・対数尤度・検定はその行のない当てはめと同じです (当てはめ値と残差はその行にも出し、`nObs` は正の重みの行を数え、`dataUsage` は \"zeroWeight\" と記録します)。lme4 2.0.6 はその行を白色化した系のゼロの行として n に数えるため、推定値が変わり (experiments/w148/b3/01-lmer-weights.R のデータで θ は行のない当てはめの 2.915 に対し 3.954、σ は 0.647 に対し 0.566)、対数尤度は -Inf になります。"
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "a row of weight 0 changes lme4's estimates and gives logLik -Inf"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/01-lmer-weights.txt",
+        "test/lmerWeights148.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:r-version",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1568",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the residual of row i with standard deviation σ / √w_i, as the model says; a row of weight 0 gets NaN. lme4 2.0.6 draws σ for every row, as if the weights were 1 (the standard deviations of 4000 simulations of experiments/w148/b3/02-lmer-weights-downstream.R are those of unit weights). The draws use R's stream: with weights 1 the values are R's. The parametric bootstrap (`bootMerLmer`, `confintLmer` with method boot) follows from it.",
+        "ja": "- **重みつき lmer の simulate** (`simulateLmer`; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN です。lme4 2.0.6 は重みが 1 であるかのようにすべての行で σ を使います (experiments/w148/b3/02-lmer-weights-downstream.R の 4000 回の模擬の標準偏差は重み 1 のものです)。乱数は R の列を使うので、重みが 1 の行の値は R と同じです。パラメトリック・ブートストラップ (`bootMerLmer`、method boot の `confintLmer`) もこれに従います。"
+      },
+      "functions": [
+        "bootMerLmer",
+        "confintLmer",
+        "simulateLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "simulate ignores the prior weights of an LMM"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/02-lmer-weights-downstream.txt",
+        "experiments/w148/b3/06-simulate-weights.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:random",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1569",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lme4 2.0.6's profile intervals of the fixed effects of a weighted fit are wrong: NA for the intercept and far narrower than the Wald intervals for the others (x: [-0.056, 0.057] for the Wald [-0.836, 0.746]); those of the variance parameters agree with rStats.js's. rStats.js's limits are those of the weighted model: at each limit the ML deviance of R's own refit with the coefficient held there (by an offset, the column dropped) is the deviance at the estimates plus qchisq(0.95, 1) to 1e-10 (experiments/w148/b3/05-profile-weights-check.R).",
+        "ja": "- **重みつき lmer のプロファイル** (`confintLmer`、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA で、ほかは Wald 区間よりずっと狭くなります (x: Wald の [-0.836, 0.746] に対し [-0.056, 0.057])。分散パラメータの区間は rStats.js と一致します。rStats.js の限界は重みつきのモデルのものです: 各限界で係数をそこに固定した R 自身の当て直し (offset で、列を除く) の ML の逸脱度は、推定値での逸脱度 + qchisq(0.95, 1) に 1e-10 まで一致します (experiments/w148/b3/05-profile-weights-check.R)。"
+      },
+      "functions": [
+        "confintLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's own offset refits put the limits where rStats.js has them"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/02-lmer-weights-downstream.txt",
+        "experiments/w148/b3/05-profile-weights-check.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:intervals",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1570",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerContest` with `ddf: \"Kenward-Roger\"`, `kenwardRoger`, emmeans' default df of lmer fits; 1.48.0): rStats.js computes Kenward and Roger's quantities for the weighted model, V = σ² W⁻¹ + Z G Z' (by its whitening, under which they do not change: they equal those of the unweighted fit of the whitened data written as a formula, test/lmerWeights148.test.ts). pbkrtest's (through lmerTest and emmeans) for weighted fits are neither these nor those of V without the weights nor of the weights taken as variances (experiments/w148/b3/04-kr-weights-hypothesis.mts; e.g. the intercept's df 17.04 against 10.73, Satterthwaite's 10.77); unresolved after 2 hypotheses. Without weights (an offset only) rStats.js's values are pbkrtest's.",
+        "ja": "- **重みつき lmer の Kenward-Roger** (`ddf: \"Kenward-Roger\"` の `lmerSummary`・`lmerAnova`・`lmerContest`、`kenwardRoger`、lmer の当てはめの emmeans の既定の df; 1.48.0): rStats.js は重みつきのモデル V = σ² W⁻¹ + Z G Z' の Kenward と Roger の量を計算します (白色化で変わらないので、白色化したデータを式で書いた重みなしの当てはめのものと一致します。test/lmerWeights148.test.ts)。重みつきの当てはめでの pbkrtest の値 (lmerTest と emmeans から) は、これとも、重みを除いた V のものとも、重みを分散とみなしたものとも違います (experiments/w148/b3/04-kr-weights-hypothesis.mts。たとえば切片の df は 10.73 に対し 17.04、Satterthwaite は 10.77)。仮説 2 つで未解明です。重みがない (offset だけの) ときは rStats.js の値は pbkrtest と一致します。"
+      },
+      "functions": [
+        "kenwardRoger",
+        "lmerAnova",
+        "lmerContest",
+        "lmerSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the KR quantities of a weighted model are invariant under its whitening; pbkrtest's are not those"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/04-kr-weights-hypothesis.txt",
+        "test/lmerWeights148.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "area:mixed-models",
+        "pkg:emmeans",
+        "pkg:lmerTest",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1571",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **A missing value in a logical `subset`** (`lmer`, `glmer`; 1.48.0): rStats.js drops the row, as R's `subset()` does. lme4's model frame makes it a row of NA, which `na.action` then drops (and `na.exclude` pads: residuals of 15 values for a subset of 14 rows with one NA, experiments/w148/b3/07-subset.txt). The fits are the same; with `naAction: \"exclude\"` rStats.js's per-row outputs have one value per selected row. The `rows` and `naAction` of a fit with `subset` are relative to the restricted data.",
+        "ja": "- **論理値の `subset` の欠測値** (`lmer`、`glmer`; 1.48.0): rStats.js は R の `subset()` と同じくその行を除きます。lme4 のモデルフレームはそれを NA の行にし、`na.action` がそれを除きます (`na.exclude` では埋めるので、NA を 1 つ含む 14 行の subset で残差が 15 個になります。experiments/w148/b3/07-subset.txt)。当てはめは同じで、`naAction: \"exclude\"` の rStats.js の行ごとの出力は選んだ行ごとに 1 つです。`subset` のある当てはめの `rows` と `naAction` は絞ったデータに対するものです。"
+      },
+      "functions": [
+        "glmer",
+        "lmer",
+        "subset"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/07-subset.txt",
+        "test/mixedSubset148.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:data-frames",
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D0549",
       "kind": "item",
       "section": {

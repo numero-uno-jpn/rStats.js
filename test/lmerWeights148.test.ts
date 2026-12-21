@@ -67,24 +67,25 @@ function criterionAt(fit: LmerResult, theta: readonly number[], reml: boolean): 
 /** The whitened data and formula of a case (see the header) */
 function whitened(c: Case): { formula: string; data: DataFrame; logW: number } {
   const d = fixture.data[c.data]! as Record<string, number[] & string[]>;
-  const n = d.y.length;
+  const y = d.y!;
+  const n = y.length;
   const w = c.weights === null ? new Array<number>(n).fill(1) : (d[c.weights] as number[]);
   const o = c.offset === null ? (c.formula.includes("offset(o)") ? (d.o as number[]) : new Array<number>(n).fill(0)) : (d[c.offset] as number[]);
   const r = w.map(Math.sqrt);
-  const ys = (d.y as number[]).map((y, i) => r[i]! * (y - o[i]!));
+  const ys = (y as number[]).map((y, i) => r[i]! * (y - o[i]!));
   if (c.data === "d1") {
     const x = d.x as number[];
     const q = (d.A as string[]).map((a) => (a === "q" ? 1 : 0));
     return {
       formula: "ys ~ 0 + c1 + cx + cq + cxq + (0 + c1 | g)",
-      data: { ys, c1: r, cx: x.map((v, i) => r[i]! * v), cq: q.map((v, i) => r[i]! * v), cxq: x.map((v, i) => r[i]! * v * q[i]!), g: d.g },
+      data: { ys, c1: r, cx: x.map((v, i) => r[i]! * v), cq: q.map((v, i) => r[i]! * v), cxq: x.map((v, i) => r[i]! * v * q[i]!), g: d.g! },
       logW: w.reduce((a, v) => a + Math.log(v), 0),
     };
   }
   const t = d.t as number[];
   return {
     formula: "ys ~ 0 + c1 + ct + (0 + c1 + ct | g)",
-    data: { ys, c1: r, ct: t.map((v, i) => r[i]! * v), g: d.g },
+    data: { ys, c1: r, ct: t.map((v, i) => r[i]! * v), g: d.g! },
     logW: w.reduce((a, v) => a + Math.log(v), 0),
   };
 }
