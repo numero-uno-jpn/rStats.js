@@ -138,3 +138,23 @@
   (3) 明示した "auto" はエラーにしない (既定の値なので)。ほかの案: "auto" も明示ならエラー。
   (4) netmeta の format() の配置は R の print (参照の治療との比較の表) に寄せず、今の generic の配置のまま値だけ変えた。
       ほかの案: R の print に似た family の layout を作る (大きい)。
+
+### 項目 3 の続き: 網羅の照合の結果と端
+
+- 04-netleague-backtransf.txt (R、70 件): 表 22 件、エラー 48 件 (Cnet の配列と同じ: 特異な系 46・digits < 0 の 2)。
+  c07-netleague-fuzz-check.mts/.txt: 等しい 17、両方エラー 19、R だけ特異 29 (D0809、データが 1 から遠い)、digits の小数 4 (D0401)、
+  違う 1 (下)。最初は 2 件違った:
+  - 44 番 (TE 1e8): exp が溢れて rStats.js は "Infinity"、R は "Inf"。05-netleague-inf.R/.txt で R の幅を確かめた (推定値は
+    digits + 1 文字に詰めた "Inf"、区間はベクトルの共通の幅)。formatRVector と推定値の整形を R と同じにした (対数の尺度でも Inf なら
+    同じ: 前は "Infinity")。
+  - 68 番: exp が 1e17 を超え、toFixed(4) が double の精度を超える桁を出す。最後の桁が R と違う (推定値の 1e-15 の違いが exp で拡大)。
+    既知の差として試験に (数として相対 1e-12 で一致)、D1566 に書いた。
+- oracle/netleagueBacktransf.R (生成器が実験と同じ中身で書く) → test/fixtures/netleagueBacktransf.json は実験の出力と同じ (確認済み)。
+- fuzz-coverage: netmeta の sm、netleague の exponentiate とその組を exempt.json に理由つきで足し、todo.json の netmeta の組の hash を
+  更新 (`--write-todo`、26 組は同じ、因子の番号がずれた分)。
+
+### 全体の試験 (Node 24)
+
+- 1 回目: 1174 ファイル、2 件失敗 (13694 通過)。(1) test/differences.test.ts: D1566 の自動の tag area:output (format の分類) が
+  taxonomy にない → D1566 の functions から format を外した (D1565 の rFunctions も stats::cor・stats::cov にして pkg:pROC の誤りを
+  消した)。(2) test/docExamples.test.ts: covWt の TSDoc の例の `values: [...]` が読めない → 値を書いた。どちらも直して該当の試験は通過。
