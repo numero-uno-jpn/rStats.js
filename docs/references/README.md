@@ -11,6 +11,7 @@ This directory contains the bibliographic source of truth, a normalized search i
 - [references-locales.json](./references-locales.json) — separate multilingual explanatory annotations; bibliographic metadata remains in `references.yaml`.
 - [references-review.json](./references-review.json) — per-reference bibliography, annotation, and eight-language translation review status, issues, and evidence.
 - [references-locales.schema.json](./references-locales.schema.json) and [references-review.schema.json](./references-review.schema.json) — JSON Schemas for the new locale and review datasets.
+- [`scripts/validate-reference-data.mjs`](../../scripts/validate-reference-data.mjs) — validates the locale/review schemas, cross-file ID coverage, completed-translation text, and explicit identifier/URL duplication.
 - [clean-room-research.md](./clean-room-research.md) — paper-based research notes already preserved in rStats.js.
 - [clean-room-algorithms.md](./clean-room-algorithms.md) — numerical algorithm citations extracted from source comments and linked to implementation files.
 - [coverage-and-maintenance.md](./coverage-and-maintenance.md) — scope, coverage boundaries, and rules for adding references.
@@ -21,6 +22,11 @@ This directory contains the bibliographic source of truth, a normalized search i
 The initial import from ReactiveStat contained 152 records across 35 topical sections; after merging one duplicate/collision, 151 imported records remain, with their existing IDs, bibliographic metadata, links, Japanese annotations, and topical organization preserved. The current YAML and normalized index each contain **667 records**, with identical reference-ID sets. The initial import from ReactiveStat retains 151 records. Earlier 294-record totals are obsolete. Imported record IDs are retained; two existing records were augmented with verified DOI/source details rather than duplicated. No runtime integration is introduced.
 
 The imported bibliography is a valuable starting corpus, not a claim that every rStats.js public method is already covered. Some entries support whole subject areas, while others are method-specific. See the coverage notes before treating a citation as the exact source for a particular implementation.
+
+
+## Validate the annotation datasets
+
+From the repository root, run `node scripts/validate-reference-data.mjs`. The validator checks both new JSON Schemas, confirms that the YAML and normalized index contain the same unique IDs, checks that the review ledger covers every reference, verifies locale references and completed-translation text, and flags explicit identifiers or URLs duplicated in annotation text. It does not modify the protected bibliography or API crosswalk.
 
 ## How to use it
 
