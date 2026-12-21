@@ -44,3 +44,9 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - **B9 を取り込んだ** (merge a5cab283f、ぶつかる所なし。src と試験は B9 の全体の試験 (Node 24、失敗 0) のコミットと同じ)。D1564〜D1566、
   報告 R084 (outliers、下書き、送らない)。**ユーザーの決定: B9 の判断待ち 7 件はすべて推奨どおり。** netleague は format() でなく
   netleague(fit, { exponentiate }) で変換する (Studio の理解と違う) → Studio への補足 experiments/w148/studio/note-netleague.ja.md (ユーザーが渡す)。
+
+## 2026-12-22 — セッション 92: B3
+
+- **B3 (混合) のエージェントを起動** (dev/w148-b3、worktree w148a、土台 4e5de2277、差異は D1567 から)。依頼文は request-agent-template.ja.md の本文 +
+  request-agent-b3.ja.md。補足を 1 つ足した: found.md の B3 の 2 件目 (推定できない固定効果の方向が 2 つ以上のときの列と lmerTest の df、
+  c/answer-b.md の B3) も項目 8 に含め、R の出力で確かめてから使う。

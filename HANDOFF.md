@@ -5,7 +5,7 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態: 1.48.0 の作業中 (2026-12-22、セッション 91 の終わり。次のセッションはここから)
+## 今の状態: 1.48.0 の作業中 (2026-12-22、セッション 92。次のセッションはここから)
 
 **ユーザーの決定 (2026-12-21):** 1.47.0 の後の残りを全部 1 回で **1.48.0** に (機能の追加を再開)。実装は Claude の独立エージェントが分野ごとに
 1 体ずつ。rstats-ui 0.4.0 を同じ日に公開。emmeans の報告 D1548・D1549・D1554 の裏取りは ChatGPT (送るのはユーザー)。
@@ -21,9 +21,9 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
   A0 の差異は D1563 (nsdiffs の警告の中の行)。
 - **B9 (Studio の 1.47.0 への意見) は取り込み済み** (merge a5cab283f、D1564〜D1566、報告 R084 は下書き)。判断待ち 7 件は推奨どおり (ユーザー)。
   Studio への補足 (netleague は netleague(fit, { exponentiate }) で) experiments/w148/studio/note-netleague.ja.md はユーザーが渡す。
-- **次にやること: B3 (混合) を起動する。** `git -C .claude/worktrees/w148a switch -c dev/w148-b3 dev/1.48`、依頼文は request-agent-template.ja.md の本文 +
-  request-agent-b3.ja.md (ブランチ・土台のコミット・差異の ID の始まり D1567 を書き込む)。エージェントは同時に 1 体。続けて B4 → B7 → B5 → B2 → B6 → B1 → B8 → A2。
-  dev/w148-b9 は消した (ユーザーの指示 2026-12-22)。worktree w148a は dev/1.48 の先端で detached。
+- **B3 (混合) のエージェントが作業中** (セッション 92、2026-12-22 に起動。dev/w148-b3、worktree w148a、土台 4e5de2277、差異は D1567 から。
+  found.md の B3 の 2 件目も項目 8 に含めた)。終わったら検査して dev/1.48 に merge。続けて B4 → B7 → B5 → B2 → B6 → B1 → B8 → A2 (同時に 1 体)。
+  途中で止まったら、w148a の experiments/w148/b3/log.md とコミットを見て続きの依頼を新しいエージェントに。dev/w148-b9 は消した (ユーザーの指示 2026-12-22)。
 - **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
   (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
 - **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
