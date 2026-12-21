@@ -72,6 +72,9 @@ experiments/w147-log.md with one log per part under experiments/w147/.
 - `seSpPPVNPV` with `iid` gives R's warnings ("no non-missing arguments to max; returning -Inf", "NAs introduced by coercion to integer range") where an evaluation time comes before every observed time, as R; it gave them at every time without a case (also after a censoring or an event of another cause).
 - `glmConfint` gives an infinite limit where the profile levels off below the cutoff (the same signed root at a point and at twice its distance): an inverse Gaussian fit with the log link whose group coefficient's profile stays at 1.77 < 1.96 gave a limit 1178 standard errors out, where its fits overflowed; separated poisson data give ±Inf where they gave NaN (D1500).
 - `isoMDS` is MASS's optimizer: optim's BFGS on Kruskal's stress with `reltol` = `tol` and `abstol` 0.01 (a stress of 0.01 per cent counts as a perfect fit). It stopped at its own tolerance test where R goes on (3.2603 where R reaches 3.2155) and went on to 0 where R stops below 0.01 per cent; its trace and result are now R's, line by line (D0709).
+- `rlm` takes its stopping criterion and its weighted least squares over the columns divided by powers of 2: with a column near 1e300 and a case weight of 1e8 the criterion overflowed to NaN, so the fit never stopped and ended with "'x' is singular"; it now converges as on the same data times 2^−1005 (D1261).
+- `survreg` and `tobit` take a trial cut back from a worse one without the convergence test when it improves on the last accepted point, as R's survreg: with a coarse `relTolerance` (0.5) the fit stopped at the cut-back point, within the tolerance of the last one, where R goes on (−92.77 where R reaches −80.89).
+- `mjca` with `subsetcat` keeps the rows that hold no category of the subset and up to min(J_sub, J − Q) dimensions (the subset matrix is centred with the full table's masses): it stopped with "empty active category" on such a row and kept J_sub − Q_sub dimensions, none where the subset has one category of each variable; the Burt subset analysis now has the ca package's singular values, inertias and column results.
 - `coxph` (and `survfitCoxph`, which fits one): the warning "For numerical accuracy, tolerance should be < eps" where
   `control.tolerChol` is not below `control.eps`, as R's `coxph.control` (the fit goes on, as R's).
 - `survreg`: a scale given with the `rayleigh` distribution gives R's warning "Rayleigh has a fixed scale, user
@@ -103,7 +106,7 @@ experiments/w147-log.md with one log per part under experiments/w147/.
 
 ### Differences from R and the comparisons
 
-- New entries D1495 to @@DMAX@@ in differences/ (docs/differences-from-r.md): R's own faults that the comparisons found (rStats.js computes the right values), deliberate differences, and the differences left unexplained, each with its experiments.
+- New entries D1495 to D1554 in differences/ (docs/differences-from-r.md): R's own faults that the comparisons found (rStats.js computes the right values), deliberate differences, and the differences left unexplained, each with its experiments.
 - Comparisons with R: every option and option value of the randomized comparisons' list that no comparison reached
   before (236 options, 265 values and naResid at the start of W4) is now compared on covering arrays, in a new area of
   experiments, `gaps` (experiments/fuzz1351-gaps-*.R, test/fuzz1351-gaps-*.test.ts, fixture

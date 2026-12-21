@@ -865,7 +865,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
    const m = x.reduce((acc, row) => Math.max(acc, Math.abs(row[j]!)), 0);
    return m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1;
  });
- const effectiveObsWeights =(residuals: readonly number[], s: number): number[] => {
+ const effectiveObsWeights = (residuals: readonly number[], s: number): number[] => {
    const u = residuals.map((r, i) => (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) * r : r) / s);
    return u.map((v, i) => psiWeight(psi, v, model) * observationWeights[i]!);
  };
