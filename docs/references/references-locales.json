@@ -13,8 +13,14 @@
   "references": {
     "agresti2012": {
       "note": {
-        "ja": "カテゴリカルデータ解析の第3版。分割表、ロジスティック回帰、順序カテゴリデータ、対数線形モデルなどを体系的に扱う。既存の第3版の書誌情報は確認できたが、第4版が2024年に刊行されたという記述は出版社情報で確認できていないため、版の更新情報は別途確認する。",
-        "en": "Third edition of a comprehensive textbook on categorical data analysis, covering contingency tables, logistic regression, ordinal data, and loglinear models. The third-edition record is supported; a claim that a fourth edition appeared in 2024 has not been confirmed from publisher information and should be checked separately."
+        "ja": "カテゴリカルデータ解析の主要な方法を体系的に扱い、分割表、ロジスティック回帰、順序カテゴリデータ、対数線形モデルなどを解説する。",
+        "en": "This work provides a systematic treatment of major methods for categorical data analysis, including contingency tables, logistic regression, ordinal data, and loglinear models.",
+        "de": "Das Werk behandelt systematisch zentrale Methoden der kategorialen Datenanalyse, darunter Kontingenztafeln, logistische Regression, ordinale Daten und loglineare Modelle.",
+        "es": "La obra presenta de forma sistemática los principales métodos de análisis de datos categóricos, incluidas las tablas de contingencia, la regresión logística, los datos ordinales y los modelos loglineales.",
+        "fr": "L’ouvrage présente de manière systématique les principales méthodes d’analyse des données catégorielles, notamment les tableaux de contingence, la régression logistique, les données ordinales et les modèles log-linéaires.",
+        "ko": "범주형 자료 분석의 주요 방법을 체계적으로 다루며 분할표, 로지스틱 회귀, 순서형 자료 및 로그선형 모형 등을 설명한다.",
+        "pt": "A obra apresenta sistematicamente os principais métodos de análise de dados categóricos, incluindo tabelas de contingência, regressão logística, dados ordinais e modelos log-lineares.",
+        "zh": "本书系统介绍分类数据分析的主要方法，包括列联表、逻辑回归、有序数据和对数线性模型。"
       }
     },
     "fagerland2017_book": {
@@ -110,7 +116,13 @@
     "austin2015": {
       "note": {
         "ja": "傾向スコアによる逆確率治療重み付け（IPTW）の実践的な方法論を整理した論文。重み付け後の共変量バランス評価、安定化重み、極端な重みへの対処などを論じる。適用時には重みの分布とバランス診断を確認する必要がある。",
-        "en": "This practical methods paper reviews inverse-probability-of-treatment weighting (IPTW) using propensity scores. It discusses post-weighting covariate-balance assessment, stabilized weights, and handling extreme weights. Applications should examine the weight distribution and balance diagnostics."
+        "en": "This practical methods paper reviews inverse-probability-of-treatment weighting (IPTW) using propensity scores. It discusses post-weighting covariate-balance assessment, stabilized weights, and handling extreme weights. Applications should examine the weight distribution and balance diagnostics.",
+        "de": "Dieser praxisorientierte Methodenartikel behandelt die inverse Wahrscheinlichkeitsgewichtung der Behandlung (IPTW) anhand von Propensity Scores. Er erörtert die Beurteilung der Kovariatenbalance nach der Gewichtung, stabilisierte Gewichte und den Umgang mit extremen Gewichten. Bei der Anwendung sollten die Gewichtsverteilung und die Balance-Diagnostik geprüft werden.",
+        "es": "Este artículo metodológico práctico revisa la ponderación por la inversa de la probabilidad de tratamiento (IPTW) mediante puntuaciones de propensión. Trata la evaluación del equilibrio de covariables tras la ponderación, los pesos estabilizados y el manejo de pesos extremos. En las aplicaciones deben examinarse la distribución de los pesos y los diagnósticos de equilibrio.",
+        "fr": "Cet article méthodologique pratique passe en revue la pondération par l’inverse de la probabilité de traitement (IPTW) à l’aide des scores de propension. Il aborde l’évaluation de l’équilibre des covariables après pondération, les poids stabilisés et la gestion des poids extrêmes. Les applications doivent examiner la distribution des poids et les diagnostics d’équilibre.",
+        "ko": "성향점수를 이용한 역확률 치료 가중치(IPTW)의 실무적 방법론을 정리한 논문이다. 가중치 적용 후 공변량 균형 평가, 안정화 가중치 및 극단적 가중치의 처리 등을 논의한다. 실제 적용에서는 가중치 분포와 균형 진단을 확인해야 한다.",
+        "pt": "Este artigo metodológico prático revisa a ponderação pelo inverso da probabilidade de tratamento (IPTW) usando escores de propensão. Discute a avaliação do equilíbrio das covariáveis após a ponderação, pesos estabilizados e o tratamento de pesos extremos. As aplicações devem examinar a distribuição dos pesos e os diagnósticos de equilíbrio.",
+        "zh": "本文介绍利用倾向评分进行逆概率治疗加权（IPTW）的实用方法，讨论加权后的协变量平衡评估、稳定化权重以及极端权重的处理。实际应用时应检查权重分布和协变量平衡诊断。"
       }
     },
     "pearson1895": {
@@ -139,8 +151,14 @@
     },
     "anderson1954": {
       "note": {
-        "ja": "Anderson–Darling適合度検定に関する論文で、大標本臨界値を扱う。検定の最初の理論的提案そのものではないため、原著と説明する場合はAnderson and Darling (1952) と区別する。",
-        "en": "A paper on the Anderson–Darling goodness-of-fit test that addresses large-sample critical values. It is not the original theoretical proposal of the test; references to the foundational work should distinguish it from Anderson and Darling (1952)."
+        "ja": "Anderson–Darling適合度検定の大標本臨界値を扱う論文。検定の最初の理論的提案そのものではないため、原著と説明する場合はAnderson and Darling (1952) と区別する。",
+        "en": "A paper on the Anderson–Darling goodness-of-fit test that addresses large-sample critical values. It is not the original theoretical proposal of the test; references to the foundational work should distinguish it from Anderson and Darling (1952).",
+        "de": "Die Arbeit behandelt kritische Werte für große Stichproben beim Anderson-Darling-Anpassungstest. Sie ist nicht die ursprüngliche theoretische Formulierung des Tests; die grundlegende Arbeit von Anderson und Darling (1952) ist davon zu unterscheiden.",
+        "es": "El artículo aborda los valores críticos para muestras grandes de la prueba de bondad de ajuste de Anderson–Darling. No es la formulación teórica original de la prueba; debe distinguirse del trabajo fundacional de Anderson y Darling (1952).",
+        "fr": "L’article porte sur les valeurs critiques en grand échantillon du test d’ajustement d’Anderson–Darling. Il ne constitue pas la formulation théorique initiale du test et doit être distingué du travail fondateur d’Anderson et Darling (1952).",
+        "ko": "Anderson–Darling 적합도 검정의 대규모 표본 임계값을 다룬 논문이다. 검정의 최초 이론적 제안은 아니므로 Anderson과 Darling(1952)의 기초 연구와 구분해야 한다.",
+        "pt": "O artigo aborda os valores críticos para grandes amostras do teste de aderência de Anderson–Darling. Não é a formulação teórica original do teste e deve ser distinguido do trabalho fundamental de Anderson e Darling (1952).",
+        "zh": "本文讨论 Anderson–Darling 拟合优度检验的大样本临界值，并非该检验最初的理论提出；引用基础理论时应与 Anderson 和 Darling（1952）的工作区分。"
       }
     },
     "nelson1972": {
@@ -152,7 +170,13 @@
     "brunner2000": {
       "note": {
         "ja": "ノンパラメトリックなBehrens–Fisher問題について、漸近理論と小標本近似を提示した論文。2群の分散や分布形が異なる状況を許容し、確率的優越性に関わる相対効果を扱う。単純な分布同一性検定と説明しない。",
-        "en": "This paper develops asymptotic theory and a small-sample approximation for the nonparametric Behrens–Fisher problem. It allows the two groups to have different variances and distribution shapes and concerns a relative effect related to stochastic superiority. It should not be summarized simply as a test of identical distributions."
+        "en": "This paper develops asymptotic theory and a small-sample approximation for the nonparametric Behrens–Fisher problem. It allows the two groups to have different variances and distribution shapes and concerns a relative effect related to stochastic superiority. It should not be summarized simply as a test of identical distributions.",
+        "de": "Die Arbeit entwickelt asymptotische Theorie und eine Klein-Stichproben-Approximation für das nichtparametrische Behrens-Fisher-Problem. Sie erlaubt unterschiedliche Varianzen und Verteilungsformen in den beiden Gruppen und behandelt einen relativen Effekt im Zusammenhang mit stochastischer Überlegenheit. Sie sollte nicht einfach als Test auf identische Verteilungen beschrieben werden.",
+        "es": "El artículo desarrolla teoría asintótica y una aproximación para muestras pequeñas del problema no paramétrico de Behrens–Fisher. Permite que los dos grupos tengan varianzas y formas de distribución diferentes y aborda un efecto relativo relacionado con la superioridad estocástica. No debe resumirse simplemente como una prueba de igualdad de distribuciones.",
+        "fr": "L’article développe une théorie asymptotique et une approximation pour petits échantillons du problème non paramétrique de Behrens–Fisher. Il autorise des variances et des formes de distribution différentes entre les deux groupes et porte sur un effet relatif lié à la supériorité stochastique. Il ne doit pas être résumé comme un simple test d’égalité des distributions.",
+        "ko": "비모수 Behrens–Fisher 문제에 대한 점근이론과 소표본 근사를 개발한 논문이다. 두 집단의 분산과 분포 형태가 서로 다른 상황을 허용하며 확률적 우월성과 관련된 상대 효과를 다룬다. 단순한 분포 동일성 검정으로 요약해서는 안 된다.",
+        "pt": "O artigo desenvolve teoria assintótica e uma aproximação para pequenas amostras do problema não paramétrico de Behrens–Fisher. Permite que os dois grupos tenham variâncias e formas de distribuição diferentes e trata de um efeito relativo relacionado à superioridade estocástica. Não deve ser resumido simplesmente como um teste de igualdade de distribuições.",
+        "zh": "本文为非参数 Behrens–Fisher 问题建立渐近理论并提出小样本近似，允许两组具有不同的方差和分布形态，研究与随机优势有关的相对效应。不应将其简单概括为两个分布相同的检验。"
       }
     },
     "mauchly1940": {
@@ -307,8 +331,14 @@
     },
     "anderson_darling1954": {
       "note": {
-        "ja": "Anderson–Darling適合度検定に関する1954年の論文。検定の基礎となる漸近理論はAnderson and Darling (1952) に発表されており、本論文を検定の最初の提案と位置づけない。なお、同一書誌情報を持つ別ID `anderson1954` が存在するため、重複候補として管理する。",
-        "en": "A 1954 paper on the Anderson–Darling goodness-of-fit test. The foundational asymptotic theory was published by Anderson and Darling in 1952, so this paper should not be described as the test's original proposal. A second record, `anderson1954`, has identical bibliographic metadata and is being tracked as a possible duplicate."
+        "ja": "Anderson–Darling適合度検定の大標本臨界値を扱う論文。検定の基礎となる漸近理論はAnderson and Darling (1952) によって先に示されており、本論文は検定の最初の提案ではない。",
+        "en": "This paper addresses large-sample critical values for the Anderson–Darling goodness-of-fit test. The foundational asymptotic theory had already been presented by Anderson and Darling (1952), so this paper is not the original proposal of the test.",
+        "de": "Die Arbeit behandelt kritische Werte für große Stichproben beim Anderson-Darling-Anpassungstest. Die grundlegende asymptotische Theorie war bereits zuvor von Anderson und Darling (1952) entwickelt worden; diese Arbeit ist daher nicht der ursprüngliche Vorschlag des Tests.",
+        "es": "El artículo trata los valores críticos para muestras grandes de la prueba de bondad de ajuste de Anderson–Darling. La teoría asintótica fundamental ya había sido presentada por Anderson y Darling (1952), por lo que este trabajo no es la propuesta original de la prueba.",
+        "fr": "L’article traite des valeurs critiques en grand échantillon du test d’ajustement d’Anderson–Darling. La théorie asymptotique fondamentale avait déjà été présentée par Anderson et Darling (1952) ; cet article n’est donc pas la proposition originale du test.",
+        "ko": "Anderson–Darling 적합도 검정의 대규모 표본 임계값을 다룬 논문이다. 검정의 기초가 되는 점근이론은 Anderson과 Darling(1952)이 이미 제시했으므로 이 논문이 검정의 최초 제안은 아니다.",
+        "pt": "O artigo trata dos valores críticos para grandes amostras do teste de aderência de Anderson–Darling. A teoria assintótica fundamental já havia sido apresentada por Anderson e Darling (1952), portanto este trabalho não é a proposta original do teste.",
+        "zh": "本文讨论 Anderson–Darling 拟合优度检验的大样本临界值。该检验的基础渐近理论已由 Anderson 和 Darling（1952）提出，因此本文并非该检验的最初提出文献。"
       }
     },
     "anderson1983": {
@@ -410,7 +440,13 @@
     "balduzzi2019": {
       "note": {
         "ja": "Rのmetaおよびmetasensパッケージを用いて二値アウトカムのメタ解析を行う実践的チュートリアル。固定効果・ランダム効果モデル、サブグループ解析、欠測アウトカムの感度分析、小規模研究効果の評価を例示する。掲載例ではHarbord検定、trim-and-fill法、limit meta-analysisを扱う。",
-        "en": "A practical tutorial on conducting meta-analysis of binary outcomes in R using the meta and metasens packages. It demonstrates fixed- and random-effects models, subgroup analysis, sensitivity analyses for missing outcomes, and assessment of small-study effects. The worked example uses the Harbord test, trim-and-fill, and limit meta-analysis."
+        "en": "A practical tutorial on conducting meta-analysis of binary outcomes in R using the meta and metasens packages. It demonstrates fixed- and random-effects models, subgroup analysis, sensitivity analyses for missing outcomes, and assessment of small-study effects. The worked example uses the Harbord test, trim-and-fill, and limit meta-analysis.",
+        "de": "Ein praxisorientiertes Tutorial zur Metaanalyse binärer Endpunkte in R mit den Paketen meta und metasens. Es veranschaulicht Fixed- und Random-Effects-Modelle, Subgruppenanalysen, Sensitivitätsanalysen bei fehlenden Endpunkten und die Beurteilung von Small-Study-Effekten. Das Anwendungsbeispiel verwendet den Harbord-Test, Trim-and-Fill und eine Limit-Metaanalyse.",
+        "es": "Tutorial práctico sobre metaanálisis de resultados binarios en R con los paquetes meta y metasens. Presenta modelos de efectos fijos y aleatorios, análisis de subgrupos, análisis de sensibilidad para resultados faltantes y evaluación de efectos de estudios pequeños. El ejemplo utiliza la prueba de Harbord, trim-and-fill y metaanálisis de límite.",
+        "fr": "Tutoriel pratique sur la méta-analyse de critères binaires dans R avec les packages meta et metasens. Il illustre les modèles à effets fixes et aléatoires, les analyses en sous-groupes, les analyses de sensibilité pour les critères manquants et l’évaluation des effets des petites études. L’exemple utilise le test de Harbord, trim-and-fill et la méta-analyse par limite.",
+        "ko": "R의 meta 및 metasens 패키지를 이용한 이항 결과 메타분석의 실무 튜토리얼이다. 고정효과 및 무작위효과 모형, 하위그룹 분석, 결측 결과에 대한 민감도 분석, 소규모 연구 효과 평가를 예시한다. 실제 예제에서는 Harbord 검정, trim-and-fill 및 limit meta-analysis를 사용한다.",
+        "pt": "Tutorial prático sobre metanálise de desfechos binários no R com os pacotes meta e metasens. Demonstra modelos de efeitos fixos e aleatórios, análise de subgrupos, análises de sensibilidade para desfechos ausentes e avaliação de efeitos de estudos pequenos. O exemplo utiliza o teste de Harbord, trim-and-fill e metanálise por limite.",
+        "zh": "本文是使用 R 的 meta 和 metasens 软件包进行二元结局荟萃分析的实用教程，示范固定效应和随机效应模型、亚组分析、缺失结局的敏感性分析以及小样本研究效应评估。文中的实例使用 Harbord 检验、trim-and-fill 方法和极限荟萃分析。"
       }
     },
     "balduzzi2023": {
@@ -494,7 +530,13 @@
     "bates2015": {
       "note": {
         "ja": "Rのlme4パッケージにおける線形混合効果モデルの適合方法を解説した論文。lmerによるML/REML推定、プロファイル化された逸脱度・REML基準、モデル表現と数値最適化を扱う。本文は線形混合モデルを対象としており、glmerやnAGQの根拠として引用しない。",
-        "en": "This paper describes fitting linear mixed-effects models with the lme4 package for R. It covers ML/REML estimation with lmer, profiled deviance and REML criteria, model representation, and numerical optimization. It concerns linear mixed models and should not be cited as the source for glmer or nAGQ behavior."
+        "en": "This paper describes fitting linear mixed-effects models with the lme4 package for R. It covers ML/REML estimation with lmer, profiled deviance and REML criteria, model representation, and numerical optimization. It concerns linear mixed models and should not be cited as the source for glmer or nAGQ behavior.",
+        "de": "Der Artikel beschreibt die Anpassung linearer gemischter Modelle mit dem R-Paket lme4. Er behandelt ML-/REML-Schätzung mit lmer, profilierte Deviance- und REML-Kriterien, die Modelldarstellung und numerische Optimierung. Er betrifft lineare gemischte Modelle und sollte nicht als Quelle für das Verhalten von glmer oder nAGQ zitiert werden.",
+        "es": "El artículo describe el ajuste de modelos lineales mixtos con el paquete lme4 de R. Trata la estimación ML/REML mediante lmer, la deviance perfilada y los criterios REML, la representación del modelo y la optimización numérica. Se refiere a modelos lineales mixtos y no debe citarse como fuente del comportamiento de glmer o nAGQ.",
+        "fr": "L’article décrit l’ajustement de modèles linéaires mixtes avec le package R lme4. Il traite de l’estimation ML/REML avec lmer, de la déviance profilée et des critères REML, de la représentation du modèle et de l’optimisation numérique. Il porte sur les modèles linéaires mixtes et ne doit pas être cité comme source du comportement de glmer ou de nAGQ.",
+        "ko": "R의 lme4 패키지를 이용한 선형 혼합효과 모형의 적합 방법을 설명한 논문이다. lmer의 ML/REML 추정, 프로파일 deviance 및 REML 기준, 모형 표현과 수치 최적화를 다룬다. 선형 혼합모형을 대상으로 하므로 glmer나 nAGQ 동작의 출처로 인용해서는 안 된다.",
+        "pt": "O artigo descreve o ajuste de modelos lineares de efeitos mistos com o pacote lme4 do R. Aborda estimação ML/REML com lmer, deviance perfilada e critérios REML, representação do modelo e otimização numérica. Trata de modelos lineares mistos e não deve ser citado como fonte do comportamento de glmer ou nAGQ.",
+        "zh": "本文介绍使用 R 的 lme4 软件包拟合线性混合效应模型，涵盖 lmer 的 ML/REML 估计、剖面偏差与 REML 准则、模型表示和数值优化。本文讨论的是线性混合模型，不应将其作为 glmer 或 nAGQ 行为的依据。"
       }
     },
     "bauer_curran2005": {
@@ -2996,19 +3038,37 @@
     "austin2011": {
       "note": {
         "ja": "傾向スコアによるペアマッチング後の二値アウトカムについて、独立標本として扱う方法と対応のある方法をモンテカルロ・シミュレーションで比較した研究。McNemar検定と対応データ用の分散推定は、Pearsonカイ二乗検定や独立標本用の標準誤差に比べ、検討した条件で第一種過誤率・95%信頼区間の被覆率が名目値に近く、区間も狭かった。結論はペアマッチング後のリスク差（絶対リスク減少）に関するもので、すべての傾向スコア解析やアウトカムに一般化しない。",
-        "en": "This Monte Carlo study compares independent-sample and paired-sample inference for binary outcomes after propensity-score pair matching. In the scenarios studied, McNemar's test and paired-data variance estimates produced type I error rates and 95% confidence-interval coverage closer to their nominal values, with narrower intervals, than Pearson's chi-square test and independent-sample standard errors. The conclusions concern risk differences (absolute risk reductions) after pair matching and should not be generalized to every propensity-score analysis or outcome type."
+        "en": "This Monte Carlo study compares independent-sample and paired-sample inference for binary outcomes after propensity-score pair matching. In the scenarios studied, McNemar's test and paired-data variance estimates produced type I error rates and 95% confidence-interval coverage closer to their nominal values, with narrower intervals, than Pearson's chi-square test and independent-sample standard errors. The conclusions concern risk differences (absolute risk reductions) after pair matching and should not be generalized to every propensity-score analysis or outcome type.",
+        "de": "Diese Monte-Carlo-Studie vergleicht Verfahren für unabhängige und gepaarte Stichproben bei binären Endpunkten nach Propensity-Score-Paarmatching. In den untersuchten Szenarien lagen die Fehlerwahrscheinlichkeit erster Art und die Überdeckung der 95%-Konfidenzintervalle bei McNemars Test und Varianzschätzungen für gepaarte Daten näher an den Nominalwerten; zugleich waren die Intervalle enger als bei Pearsons Chi-Quadrat-Test und Standardfehlern für unabhängige Stichproben. Die Schlussfolgerungen betreffen Risikodifferenzen nach Paarmatching und sind nicht auf alle Propensity-Score-Analysen oder Endpunkttypen übertragbar.",
+        "es": "Este estudio de Monte Carlo compara la inferencia para muestras independientes y pareadas en resultados binarios después del emparejamiento por pares mediante puntuación de propensión. En los escenarios estudiados, la prueba de McNemar y las estimaciones de varianza para datos pareados produjeron tasas de error de tipo I y coberturas de intervalos de confianza del 95% más próximas a sus valores nominales, además de intervalos más estrechos, que la prueba chi-cuadrado de Pearson y los errores estándar para muestras independientes. Las conclusiones se refieren a diferencias de riesgo tras el emparejamiento y no deben generalizarse a todos los análisis de puntuación de propensión ni a todos los tipos de resultado.",
+        "fr": "Cette étude de Monte-Carlo compare l’inférence pour échantillons indépendants et appariés concernant des résultats binaires après appariement par paires sur le score de propension. Dans les scénarios étudiés, le test de McNemar et les estimations de variance pour données appariées ont produit des taux d’erreur de type I et une couverture des intervalles de confiance à 95 % plus proches des valeurs nominales, avec des intervalles plus étroits, que le test du chi carré de Pearson et les erreurs-types pour échantillons indépendants. Les conclusions concernent les différences de risque après appariement et ne doivent pas être généralisées à toutes les analyses par score de propension ni à tous les types de critères.",
+        "ko": "이 몬테카를로 연구는 성향점수 쌍 매칭 후 이항 결과에 대해 독립표본 추론과 대응표본 추론을 비교한다. 검토한 시나리오에서 McNemar 검정과 대응자료 분산 추정은 Pearson 카이제곱 검정 및 독립표본 표준오차보다 제1종 오류율과 95% 신뢰구간 피복률이 명목값에 더 가까웠고 구간도 더 좁았다. 결론은 쌍 매칭 후 위험차(절대 위험 감소)에 관한 것이며 모든 성향점수 분석이나 결과 유형으로 일반화해서는 안 된다.",
+        "pt": "Este estudo de Monte Carlo compara a inferência para amostras independentes e pareadas em desfechos binários após pareamento por escore de propensão. Nos cenários estudados, o teste de McNemar e as estimativas de variância para dados pareados produziram taxas de erro do tipo I e cobertura de intervalos de confiança de 95% mais próximas dos valores nominais, além de intervalos mais estreitos, do que o teste qui-quadrado de Pearson e os erros-padrão para amostras independentes. As conclusões dizem respeito a diferenças de risco após o pareamento e não devem ser generalizadas para toda análise por escore de propensão ou tipo de desfecho.",
+        "zh": "这项蒙特卡洛研究比较了倾向评分配对匹配后，针对二元结局采用独立样本推断与配对样本推断的表现。在所研究的情形下，与 Pearson 卡方检验和独立样本标准误相比，McNemar 检验及配对数据方差估计所得的第一类错误率和 95% 置信区间覆盖率更接近名义值，区间也更窄。结论针对配对匹配后的风险差（绝对风险降低），不应推广到所有倾向评分分析或结局类型。"
       }
     },
     "austin2011caliper": {
       "note": {
         "ja": "傾向スコア・マッチングで平均差（連続アウトカム）およびリスク差（二値アウトカム）を推定する場合のcaliper幅を、シミュレーションで比較した論文。ロジット変換した傾向スコアの標準偏差の0.2倍を推奨するが、これは検討した条件に基づく実用的な推奨値であり、すべての共変量構成・推定対象に対する普遍的な最適値ではない。",
-        "en": "This paper uses simulations to compare caliper widths for propensity-score matching when estimating differences in means (continuous outcomes) and risk differences (binary outcomes). It recommends a caliper equal to 0.2 times the standard deviation of the logit of the propensity score. This is a practical recommendation based on the scenarios studied, not a universally optimal value for every covariate structure or estimand."
+        "en": "This paper uses simulations to compare caliper widths for propensity-score matching when estimating differences in means (continuous outcomes) and risk differences (binary outcomes). It recommends a caliper equal to 0.2 times the standard deviation of the logit of the propensity score. This is a practical recommendation based on the scenarios studied, not a universally optimal value for every covariate structure or estimand.",
+        "de": "Die Arbeit vergleicht anhand von Simulationen Caliper-Breiten beim Propensity-Score-Matching zur Schätzung von Mittelwertdifferenzen (kontinuierliche Endpunkte) und Risikodifferenzen (binäre Endpunkte). Empfohlen wird eine Caliper-Breite von 0,2 Standardabweichungen des Logits des Propensity Scores. Dies ist eine praxisorientierte Empfehlung auf Grundlage der untersuchten Szenarien und kein universell optimaler Wert für jede Kovariatenstruktur oder jedes Estimand.",
+        "es": "El artículo compara mediante simulaciones los anchos del caliper en el emparejamiento por puntuación de propensión al estimar diferencias de medias (resultados continuos) y diferencias de riesgo (resultados binarios). Recomienda un caliper igual a 0,2 desviaciones estándar del logit de la puntuación de propensión. Se trata de una recomendación práctica basada en los escenarios estudiados, no de un valor universalmente óptimo para toda estructura de covariables o estimando.",
+        "fr": "L’article compare par simulation les largeurs de caliper pour l’appariement sur le score de propension lors de l’estimation de différences de moyennes (critères continus) et de différences de risque (critères binaires). Il recommande un caliper égal à 0,2 écart-type du logit du score de propension. Il s’agit d’une recommandation pratique fondée sur les scénarios étudiés, et non d’une valeur universellement optimale pour toute structure de covariables ou tout estimand.",
+        "ko": "이 논문은 평균차(연속형 결과)와 위험차(이항 결과)를 추정할 때 성향점수 매칭의 caliper 폭을 시뮬레이션으로 비교한다. 로짓 변환한 성향점수의 표준편차의 0.2배를 권고하지만, 이는 연구에서 검토한 시나리오에 근거한 실용적 권고이며 모든 공변량 구조나 추정대상에 보편적으로 최적인 값은 아니다.",
+        "pt": "O artigo compara por simulação larguras de caliper para pareamento por escore de propensão ao estimar diferenças de médias (desfechos contínuos) e diferenças de risco (desfechos binários). Recomenda um caliper igual a 0,2 desvio-padrão do logit do escore de propensão. Trata-se de uma recomendação prática baseada nos cenários estudados, não de um valor universalmente ótimo para toda estrutura de covariáveis ou estimando.",
+        "zh": "本文通过模拟比较倾向评分匹配中用于估计均值差（连续结局）和风险差（二元结局）的卡钳宽度。文章建议卡钳宽度取倾向评分 logit 的标准差的 0.2 倍。这是基于研究所考察情形的实用建议，并非适用于所有协变量结构或估计目标的普遍最优值。"
       }
     },
     "boschloo1970": {
       "note": {
         "ja": "Fisherの条件付き正確検定のp値を検定統計量として用い、帰無仮説下のヌイサンスパラメータについて棄却確率を最大化する非条件付き正確検定を提案した原著論文。Fisher検定の保守性を緩和し、片側Fisher–Boschloo検定は片側Fisher正確検定より一様に高い検出力を持つ。Lydersen et al.（2009）は2×2表の関連検定における非条件付き正確検定を有力な選択肢として推奨している。",
-        "en": "This paper proposes an unconditional exact test that uses Fisher's conditional exact p-value as its test statistic and maximizes the rejection probability over the nuisance parameter under the null hypothesis. It reduces the conservatism of Fisher's test; the one-sided Fisher–Boschloo test is uniformly more powerful than the one-sided Fisher exact test. Lydersen et al. (2009) recommend unconditional exact tests as a strong choice for testing association in 2×2 tables."
+        "en": "This paper proposes an unconditional exact test that uses Fisher's conditional exact p-value as its test statistic and maximizes the rejection probability over the nuisance parameter under the null hypothesis. It reduces the conservatism of Fisher's test; the one-sided Fisher–Boschloo test is uniformly more powerful than the one-sided Fisher exact test. Lydersen et al. (2009) recommend unconditional exact tests as a strong choice for testing association in 2×2 tables.",
+        "de": "Die Arbeit schlägt einen unbedingten exakten Test vor, der den bedingten exakten p-Wert von Fisher als Teststatistik verwendet und unter der Nullhypothese die Verwerfungswahrscheinlichkeit über den Störparameter maximiert. Dadurch wird die Konservativität des Fisher-Tests verringert; der einseitige Fisher-Boschloo-Test ist dem einseitigen exakten Fisher-Test gleichmäßig überlegen. Lydersen et al. (2009) empfehlen unbedingte exakte Tests als aussichtsreiche Wahl für Assoziationstests in 2×2-Tabellen.",
+        "es": "El artículo propone una prueba exacta incondicional que utiliza como estadístico el valor p de la prueba exacta condicional de Fisher y maximiza la probabilidad de rechazo respecto del parámetro nuisance bajo la hipótesis nula. Reduce el carácter conservador de la prueba de Fisher; la prueba unilateral de Fisher–Boschloo tiene uniformemente mayor potencia que la prueba exacta unilateral de Fisher. Lydersen et al. (2009) recomiendan las pruebas exactas incondicionales como una opción sólida para contrastar asociación en tablas 2×2.",
+        "fr": "L’article propose un test exact inconditionnel qui utilise comme statistique le p-valeur du test exact conditionnel de Fisher et maximise la probabilité de rejet par rapport au paramètre de nuisance sous l’hypothèse nulle. Il réduit le caractère conservateur du test de Fisher ; le test unilatéral de Fisher–Boschloo est uniformément plus puissant que le test exact unilatéral de Fisher. Lydersen et al. (2009) recommandent les tests exacts inconditionnels comme une option solide pour tester l’association dans les tableaux 2×2.",
+        "ko": "Fisher의 조건부 정확검정 p값을 검정통계량으로 사용하고 귀무가설 아래 nuisance 모수에 대해 기각확률을 최대화하는 비조건부 정확검정을 제안한 원저 논문이다. Fisher 검정의 보수성을 완화하며 단측 Fisher–Boschloo 검정은 단측 Fisher 정확검정보다 균일하게 높은 검정력을 갖는다. Lydersen 등(2009)은 2×2 표의 연관성 검정에서 비조건부 정확검정을 유력한 선택지로 권고한다.",
+        "pt": "O artigo propõe um teste exato incondicional que utiliza o valor de p do teste exato condicional de Fisher como estatística de teste e maximiza a probabilidade de rejeição em relação ao parâmetro de perturbação sob a hipótese nula. Reduz o caráter conservador do teste de Fisher; o teste unilateral de Fisher–Boschloo tem poder uniformemente maior que o teste exato unilateral de Fisher. Lydersen et al. (2009) recomendam testes exatos incondicionais como uma opção forte para testar associação em tabelas 2×2.",
+        "zh": "本文提出一种非条件精确检验，以 Fisher 条件精确检验的 p 值作为检验统计量，并在原假设下对干扰参数最大化拒绝概率。该方法减轻了 Fisher 检验的保守性；单侧 Fisher–Boschloo 检验的检验效能一致高于单侧 Fisher 精确检验。Lydersen 等（2009）将非条件精确检验推荐为 2×2 列联表关联性检验的有力选择。"
       }
     },
     "cochran1950": {
