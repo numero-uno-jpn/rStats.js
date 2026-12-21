@@ -421,8 +421,8 @@
     },
     "bandara_hyndman_bergmeir2021": {
       "note": {
-        "ja": "複数の季節周期を持つ時系列を分解するMSTL法の2021年arXivプレプリント。STLを拡張し、複数季節性を持つ高頻度系列に対応する。後に2025年、International Journal of Operational Research 52(1), 79–98として刊行されている（DOI: 10.1504/IJOR.2025.143957）。最終刊行版を引用する場合は出版版の書誌情報を用いる。",
-        "en": "The 2021 arXiv preprint introducing MSTL, a method for decomposing time series with multiple seasonal patterns. It extends STL to handle high-frequency series with multiple seasonalities. A journal version was later published in 2025 in International Journal of Operational Research, 52(1), 79–98 (DOI: 10.1504/IJOR.2025.143957). Cite the journal-version metadata when referring to the final publication."
+        "ja": "複数の季節周期を持つ時系列を分解するMSTL法を提示した研究。STLを拡張し、複数の季節性を持つ高頻度系列を扱えるようにする。",
+        "en": "This work introduces MSTL, a method for decomposing time series with multiple seasonal patterns. It extends STL to handle high-frequency series with multiple seasonalities."
       }
     },
     "barlow_bartholomew_bremner_brunk1972_book": {
@@ -3667,8 +3667,8 @@
     },
     "hotelling1933": {
       "note": {
-        "ja": "主成分分析を統計的手法として定式化し、共分散行列の固有値・固有ベクトルによって変数群の主要な変動方向を求める方法を示した論文の第1部。第1部は1933年9月号（24巻6号、417–441頁）に掲載され、本文末尾で翌月号への続編を予告している。rStats.jsの`princomp`の歴史的・理論的出典として用いる場合、別掲載の第2部（24巻7号、498–520頁、DOI 10.1037/h0070888）も併せて確認する。",
-        "en": "Part I of the paper that formalized principal component analysis as a statistical method, deriving principal directions of variation from the eigenvalues and eigenvectors of a covariance matrix. Part I appeared in the September 1933 issue (24(6), 417–441) and explicitly announced a continuation in the following issue. When using it as a historical and theoretical source for rStats.js's `princomp`, consult Part II as well (24(7), 498–520; DOI 10.1037/h0070888)."
+        "ja": "主成分分析を統計的手法として定式化し、共分散行列の固有値・固有ベクトルに基づいて変数群の主要な変動方向を求める方法を示した研究。",
+        "en": "This work formalizes principal component analysis as a statistical method, deriving the principal directions of variation from the eigenvalues and eigenvectors of a covariance matrix."
       }
     },
     "hotelling1936": {
