@@ -25265,18 +25265,41 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API crosswalk describes Schröer and Trenkler (1995) as a source for both exact two-sample Smirnov distributions and one-sample Kolmogorov distribution calculations in `ksTest`.",
+            "proposedValue": "Limit this source to the exact and randomization distributions for two- and three-sample Smirnov/Kolmogorov–Smirnov procedures, including ties and unequal sample sizes. Cite Kolmogorov/Smirnov sources for the one-sample Kolmogorov distribution.",
+            "explanation": "The publisher abstract explicitly scopes the paper to two- or three-sample procedures and the extension of Hodges's algorithm to ties and unequal sample sizes. The rStats.js one-sample branch uses a separate Kolmogorov distribution implementation; the protected crosswalk is not modified.",
+            "evidence": [
+              {
+                "source": "Schröer and Trenkler (1995), official Elsevier publisher record",
+                "url": "https://www.sciencedirect.com/science/article/pii/016794739400040P",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract states that the paper compares two- or three-sample procedures and extends Hodges's algorithm for ties, unequal sample sizes, and three samples.",
+                "notes": "The abstract does not describe the one-sample Kolmogorov distribution."
+              },
+              {
+                "source": "rStats.js `ksTest` source",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/ksTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The one-sample branch calls the separate Kolmogorov distribution routines, while the two-sample branch calls the Smirnov distribution routines.",
+                "notes": "This confirms the crosswalk should scope Schröer–Trenkler to the two-sample Smirnov branch."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "schuirmann1987": {
@@ -25312,18 +25335,48 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API reference relevance",
+            "existingValue": "The protected API crosswalk assigns Schuirmann (1987) as an algorithm-or-method source for mean, proportion, log-ratio, and Wilcoxon/signed-rank TOST procedures.",
+            "proposedValue": "Treat Schuirmann (1987) as the direct source for the two one-sided t-test procedure for equivalence of means (originally average bioavailability). For proportion equivalence, cite the score-test method sources such as Miettinen–Nurminen; for nonparametric signed-rank TOST, cite the signed-rank/effect-size sources and treat Schuirmann only as background for the TOST framework.",
+            "explanation": "The article compares TOST with a power approach for average bioavailability and explicitly relates the result to a 1−2α confidence interval. It does not derive the score test for independent proportions or the Wilcoxon signed-rank TOST. The protected crosswalk is not modified.",
+            "evidence": [
+              {
+                "source": "Schuirmann (1987), official PubMed/MEDLINE record",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/3450848/",
+                "checkedOn": "2026-12-21",
+                "supports": "The abstract specifies two one-sided tests for equivalence of average bioavailabilities and the corresponding 1−2α confidence-interval approach.",
+                "notes": "The paper's scope is average bioavailability, not binary proportions or rank tests."
+              },
+              {
+                "source": "rStats.js equivalence-test source",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/equivalence.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The independent-proportion equivalence procedure uses score statistics and identifies Miettinen–Nurminen (1985) as its method source.",
+                "notes": "This distinguishes the proportion test from the mean-based TOST method."
+              },
+              {
+                "source": "rStats.js nonparametric TOST source",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/tostExtra.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The Wilcoxon TOST implementation cites rank-based effect-size sources separately from Schuirmann's TOST paper.",
+                "notes": "This supports treating Schuirmann as framework background rather than the rank-test algorithm source."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "schwarz1978": {
@@ -25358,18 +25411,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "schwarzer_ruecker2022": {
@@ -25408,18 +25461,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "scipy_xsf_c6a3afe": {
@@ -25446,18 +25499,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "scott1979": {
@@ -25485,18 +25538,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "scrucca2004": {
@@ -25531,18 +25584,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "scrucca2016": {
@@ -25585,18 +25638,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "searle_casella_mcculloch1992_book": {
@@ -25624,18 +25677,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "searle_population_1980": {
@@ -25670,18 +25723,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "sekhon2011": {
