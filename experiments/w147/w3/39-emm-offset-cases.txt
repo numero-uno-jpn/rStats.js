@@ -1,0 +1,129 @@
+== 179 coef as recorded 
+           (Intercept)                    Aa2                    Aa3                    Bb2                      x                Aa2:Bb2                Aa3:Bb2 
+  1.16473026856544e+00   1.79998725686011e-01  -8.29564087826472e-03  -3.76771252545874e-01 -5.41491983279162e-296   1.68292273585865e+00   2.57988606625495e-01 
+== 179 as recorded 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1  3.2 0.915  7 1    a1  
+ a2  9.5 4.160  7 1    a2  
+ a3  3.5 1.190  7 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== 179 as recorded, offset 0 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1  2.7 0.915  7 1    a1  
+ a2  9.0 4.160  7 1    a2  
+ a3  3.0 1.190  7 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== 179 x times 2^-977: coef 
+         (Intercept)                  Aa2                  Aa3                  Bb2                    x              Aa2:Bb2              Aa3:Bb2 
+ 1.16473026856544437  0.17999872568601052 -0.00829564087826472 -0.37677125254587424 -0.06916681776118098  1.68292273585864938  0.25798860662549467 
+== 179 x times 2^-977, at times 2^-977 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1  3.2 0.915  7 1    a1  
+ a2  9.5 4.160  7 1    a2  
+ a3  3.5 1.190  7 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== 179 x times 2^-977, at times 2^-977, offset 0 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1  2.7 0.915  7 1    a1  
+ a2  9.0 4.160  7 1    a2  
+ a3  3.0 1.190  7 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== 179 x times 2^-977, at 0 (the at values of the record, in the rescaled units: 1.5e-294 and 3.5e-294) 
+NOTE: A nesting structure was detected in the fitted model:
+    A %in% x, B %in% x
+[1] "ERROR Irregular reference grid: Marginal means cannot be determined.\nYou can possibly fix this with the 'force_regular' function."
+== 179 x times 2^-977, no nuisance, offset 0 
+NOTE: A nesting structure was detected in the fitted model:
+    A %in% x, B %in% x
+[1] "ERROR Irregular reference grid: Marginal means cannot be determined.\nYou can possibly fix this with the 'force_regular' function."
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+WARNING:  Hessian is numerically singular: parameters are not uniquely determined 
+== 269 fit as recorded: fixef, sigma, theta 
+[[1]]
+          (Intercept)                   Aa2                   Aa3                   Bb2               Aa2:Bb2               Aa3:Bb2 
+ 1.71039658757872e+00 -2.79565661771418e-05  4.91289805436173e-01 -1.49080859605045e+00  2.07185512801893e+00  2.25179098555260e+00 
+
+[[2]]
+[1] 1.07619419282803
+
+[[3]]
+   S.(Intercept) 
+1.93189243027586 
+
+== 269 as recorded 
+Suggestion: Add 'at = list(x = ...)' to call to see > 1 value per group.
+ A      x B   yvar    SE  df tvar xvar         
+ a1 1e+08 b1  7.53 10.70 0.5 a1   100000005.047
+ a1 1e+08 b2  3.25  2.42 0.5 a1   100000005.047
+ a2 1e+08 b1  7.53 12.90 0.5 a2   100000005.047
+ a2 1e+08 b2 11.89 19.20 0.5 a2   100000005.047
+ a3 1e+08 b1 11.04 17.60 0.5 a3   100000005.047
+ a3 1e+08 b2 21.35 32.00 0.5 a3   100000005.047
+
+Degrees-of-freedom method: user-specified 
+== 269 as recorded, offset 0 
+Suggestion: Add 'at = list(x = ...)' to call to see > 1 value per group.
+ A      x B   yvar    SE  df tvar xvar         
+ a1 1e+08 b1  5.53 10.70 0.5 a1   100000005.047
+ a1 1e+08 b2  1.25  2.42 0.5 a1   100000005.047
+ a2 1e+08 b1  5.53 12.90 0.5 a2   100000005.047
+ a2 1e+08 b2  9.89 19.20 0.5 a2   100000005.047
+ a3 1e+08 b1  9.04 17.60 0.5 a3   100000005.047
+ a3 1e+08 b2 19.35 32.00 0.5 a3   100000005.047
+
+Degrees-of-freedom method: user-specified 
+== 269 x - 1e8: fixef, sigma, theta 
+[1] "ERROR no applicable method for 'fixef' applied to an object of class \"character\""
+== 269 x - 1e8, offset 0 
+[1] "ERROR Can't handle an object of class  “character” \n Use help(\"models\", package = \"emmeans\") for information on supported models."
+== 269 lm of the same fixed part, x - 1e8 
+      (Intercept)               Aa2               Aa3               Bb2                 x           Aa2:Bb2           Aa3:Bb2 
+ 7.07011641059807  2.87475727491782  1.39085758329981 -2.43317074637731 -1.06457725341149 -3.50674505876331  1.44228563108048 
+== D nuisance B proportional, offset 0.5 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1 3.98 0.210  5 1    a1  
+ a2 5.63 0.285  5 1    a2  
+ a3 3.10 0.131  5 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== D nuisance B proportional, offset 0 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1 3.48 0.210  5 1    a1  
+ a2 5.13 0.285  5 1    a2  
+ a3 2.60 0.131  5 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== D nuisance B equal, offset 0 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1 3.48 0.210  5 1    a1  
+ a2 5.13 0.285  5 1    a2  
+ a3 2.60 0.131  5 1    a3  
+
+Results are averaged over the levels of: 0 nuisance factors, B, x 
+== D no nuisance, offset 0 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1 3.48 0.210  5 1    a1  
+ a2 5.13 0.285  5 1    a2  
+ a3 2.60 0.131  5 1    a3  
+
+Results are averaged over the levels of: B, x 
+== D no nuisance, offset 0.5 
+NOTE: Results may be misleading due to involvement in interactions
+ A  yvar    SE df tvar xvar
+ a1 3.98 0.210  5 1    a1  
+ a2 5.63 0.285  5 1    a2  
+ a3 3.10 0.131  5 1    a3  
+
+Results are averaged over the levels of: B, x 

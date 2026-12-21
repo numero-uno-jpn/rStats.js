@@ -19,13 +19,13 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (133)
+- [Where R is in error](#r-bug) (134)
 - [Where R fails and rStats.js returns a value](#r-fails) (405)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (233)
-- [Deliberate differences](#design-choice) (647)
+- [Deliberate differences](#design-choice) (648)
 - [Behaviour matched to R](#matched) (62)
 - [Not supported](#unsupported) (34)
-- [Notes](#note) (34)
+- [Notes](#note) (35)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -215,6 +215,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D0845 | 1.24.0 | mvt for equivalence tests uses the correlation of the statistics | (R's error not imitated). With `delta` and `side` 0 the statistics are (\|Q − θ₀\| − δ)/SE; near the boundary they behave as s_j (Q_j − θ_j)/SE_j, s_j the sign of Q_j − θ₀, so their correlation is s_i s_j ρ_ij. R uses ρ_ij, the correlation of the estimates; when ρ_ij > 0 and the signs differ this makes its adjusted p values too small (the familywise error rate is not controlled). The two agree when the estimates have one sign (two contrasts of opposite signs: 0.0027574 in R, 0.0025922 in rStats.js). The signs are those of the estimates (a plug-in): near θ₀ they can change with the data, and the p values with them. | R: equivalence; error of R: confirmed; reports: R003 |
 | D1538 | 1.47.0 | emtrends with emmeans' offset argument | (`emtrends`; 1.47.0): emmeans adds the value of `offset` to the trends (for an lm, a poisson glm, with or without an offset term: the slope plus 0.5 for `offset = 0.5`, plus 1 for 1, minus 2 for −2; experiments/w147/w4/11-emtrends-offset.txt). A trend is a derivative, which a constant offset does not change: rStats.js gives the slope whatever the offset. | R: emmeans; error of R: suspected |
 | D1548 | 1.47.0 | emtrends of a clm with a scale model | (`emtrends`; 1.47.0): emmeans' trends in the latent, linear.predictor and mean.class modes are not the difference quotients of its own `emmeans` at x0 and x0 + h (`at`): for one data set the mean-class trends −22.7, 32.4, −28.2 (standard errors 18 to 65) against quotients −0.0033, 0.34, 0.23; in the latent and linear.predictor modes every level of the scale model's factor gets the trend at its first level; and the note names the variable of the trends ("averaged over the levels of: x") where the averaging is over the scale model's factor. Its cum.prob, exc.prob and prob trends are the quotients. rStats.js's trends are the difference quotients of its `emmeans` in every mode, which agree with emmeans' (but for linear.predictor averaged over the scale model's factor, where the means themselves differ: unresolved). experiments/w147/w4/13-emtrends-clm-scale.txt and 13b-emtrends-clm-scale-365.txt. | R: emmeans, ordinal; error of R: suspected |
+| D1549 | 1.47.0 | emmeans' offset with regrid in the same call | (`refGrid`, `emmeans`, `emmipData` with `offset` and `regrid`; 1.47.0): emmeans regrids the grid's estimates without the offset and then adds the offset on the new scale, with the standard errors of offset 0: for a Poisson fit with offset 0.5 and regrid "response" its rates are the rates without the offset plus 0.5 (4.40 for 3.90, where exp(eta + 0.5) is 6.42); for a logit fit with offset 2 and regrid "log" (type "response") e^2 times the probability without it (3.97, a probability above 1); with regrid "sqrt" (sqrt(mu) + 0.5)^2. `regrid()` applied afterwards to the same grid puts the offset on the linear predictor (6.42), and so does a model offset (an `offset()` term) in the same call; the help page describes the offset as one added to the predictions on the link scale. rStats.js applies the offset to the linear predictor before regrid in every case (R's regrid() afterwards). experiments/w147/w3/38-emm-offset-regrid.R. | Plot data; R: emmeans; error of R: suspected |
 
 <a id="r-bug-multivariate-analysis"></a>
 
@@ -1879,6 +1880,7 @@ rStats.js deliberately differs: interface, defaults, stricter checks, convention
 | D1540 | 1.47.0 | regrid "identity" | (`regrid`, and the `regrid` option of `emmeans`, `refGrid`, `jointTests`; 1.47.0): rStats.js takes "identity" as another name of "response"; emmeans has no "identity" among its transformations and stops ("'arg' should be one of ..."). | R: emmeans |
 | D1542 | 1.47.0 | The df of a joint test | (`emmTest` with `joint: true` and `df`; 1.47.0): rStats.js uses the given df as the denominator df of the joint F test; emmeans' `test(joint = TRUE, df = )` ignores it (the model's df). Since 1.47.0 a group with non-estimable rows is tested on its estimable part with the note "e", as emmeans (it was NaN with the note "nonEst"). | R: emmeans |
 | D1545 | 1.47.0 | The static offset of a reference grid | (`refGrid` of a glm with an `offset` argument; 1.47.0): R's summary of the grid has a column `.static.offset.`; rStats.js's summary does not (its predictions include the offset, as R's). | R: emmeans |
+| D1550 | 1.47.0 | A nuisance factor that interacts with another factor | (`refGrid`, `emmeans`, `emmipData` with `nuisance`; 1.47.0): emmeans' help requires that nuisance factors do not interact with other factors; given one that does (B of `y ~ A * B + x`), emmeans quietly leaves it out of the nuisance factors (its summary: "averaged over the levels of: 0 nuisance factors, B, x") and averages over it as over any factor of the grid, with the weights of emmeans and after regrid. rStats.js averages over it as a nuisance factor (the linear predictor averaged with `wtNuis`'s weights, before regrid), which is a well-defined average there too. The two agree without regrid and with equal weights; with regrid "response" they differ: on case 179 of the random comparisons (a log-scale fit) R's means are rStats.js's without the nuisance factor to all digits (2.7019811 for a1, offset 0) and rStats.js's with it 2.8015; on designed data R's standard error 0.210 is rStats.js's 0.2104 without it (0.2111 with it). experiments/w147/w3/39-emm-offset-cases.R. | Plot data; R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -2522,6 +2524,7 @@ Background, not a difference by itself.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D1090 | 1.35.1 | A coefficient that tends to infinity in coxme | (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning "Loglik converged before variable j ; coefficient may be infinite." and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with "the penalized information is numerically singular". | R: coxme |
+| D1551 | 1.47.0 | REML with one residual degree of freedom | (`lmer`; 1.47.0): with n − p = 1 the REML criterion profiled over sigma does not depend on theta (one residual contrast has one variance, sigma^2 (1 + theta^2 ...), which the two parameters share), so every theta is an optimum and theta, sigma and the fixed effects are not determined. On 7 rows with 6 fixed effects (case 269 of the random comparisons) the criterion is 5.232278068816875 from theta 0 to 100; lme4 ends at theta 1.93 with "Hessian is numerically singular: parameters are not uniquely determined", rStats.js at 1 (its starting value), without a warning. Both fits are equally valid; the means and contrasts computed from them differ. experiments/w147/w3/40-lmer-269-ridge.R. | R: lme4 |
 
 <a id="note-survival-analysis"></a>
 

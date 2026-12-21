@@ -20,13 +20,13 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (133)
+- [R の誤り](#r-bug) (134)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (405)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (233)
-- [意図的な違い](#design-choice) (647)
+- [意図的な違い](#design-choice) (648)
 - [R に合わせた挙動](#matched) (62)
 - [対応していないもの](#unsupported) (34)
-- [補足](#note) (34)
+- [補足](#note) (35)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -216,6 +216,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D0845 | 1.24.0 | 同等性の検定の mvt は統計量の相関を使います | (R の誤りは模倣しません)。`delta` と `side` 0 の統計量は (\|Q − θ₀\| − δ)/SE で、境界の近くでは s_j (Q_j − θ_j)/SE_j (s_j は Q_j − θ₀ の符号) のようにふるまうので、相関は s_i s_j ρ_ij です。R は推定値の相関ρ_ij を使い、ρ_ij > 0 で符号が違うときに調整した p 値が小さくなりすぎます (族ごとの第一種の過誤率を守れません)。推定値の符号がそろっていれば同じです (符号の違う 2 つの対比で R は 0.0027574、rStats.js は 0.0025922)。符号は推定値のもので (プラグイン)、θ₀ の近くではデータで変わり、p 値もそれに伴って変わります。 | R: equivalence; R の誤り: 確定; 報告: R003 |
 | D1538 | 1.47.0 | emmeans の offset 引数を付けた emtrends | (`emtrends`; 1.47.0): emmeans は `offset` の値を傾きに足します (lm でも poisson の glm でも、offset の項の有無にかかわらず、`offset = 0.5` で傾き + 0.5、1 で + 1、−2 で − 2。experiments/w147/w4/11-emtrends-offset.txt)。傾きは微分なので一定の offset では変わりません。rStats.js は offset にかかわらず傾きを返します。 | R: emmeans; R の誤り: 疑い |
 | D1548 | 1.47.0 | 尺度のモデルのある clm の emtrends | (`emtrends`; 1.47.0): emmeans の latent・linear.predictor・mean.class のモードの傾きは、自身の `emmeans` の x0 と x0 + h (`at`) での値の差分商になりません: あるデータで mean.class の傾き−22.7、32.4、−28.2 (標準誤差 18〜65) に対して差分商は −0.0033、0.34、0.23。latent と linear.predictor では尺度のモデルの因子のどの水準にも最初の水準での傾きを返し、平均したのは尺度のモデルの因子なのに注記は傾きの変数を挙げます("averaged over the levels of: x")。cum.prob・exc.prob・prob の傾きは差分商です。rStats.js の傾きはどのモードでも自身の `emmeans` の差分商で、emmeans のそれと一致します (尺度のモデルの因子で平均した linear.predictor は除く。そこでは平均そのものが違い、未解明)。experiments/w147/w4/13-emtrends-clm-scale.txt と 13b-emtrends-clm-scale-365.txt。 | R: emmeans, ordinal; R の誤り: 疑い |
+| D1549 | 1.47.0 | 同じ呼び出しで regrid を伴う emmeans の offset | (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`; 1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差はoffset 0 のもの)。offset 0.5・regrid "response" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの(exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid "log" (type "response") の logit の当てはめではoffset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid "sqrt" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から`regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそうなります。ヘルプは offset をリンクの尺度の予測に足すものとして説明しています。rStats.js はどの場合も offset を regridの前に線形予測子へ入れます (R の後からの regrid() と同じ)。experiments/w147/w3/38-emm-offset-regrid.R。 | 描画用のデータ; R: emmeans; R の誤り: 疑い |
 
 <a id="r-bug-multivariate-analysis"></a>
 
@@ -1880,6 +1881,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D1540 | 1.47.0 | regrid の "identity" | (`regrid`、`emmeans`・`refGrid`・`jointTests` の `regrid`; 1.47.0): rStats.js は "identity" を "response" の別名として受け取ります。emmeans の変換に "identity" はなく、エラーで止まります ("'arg' should be one of ...")。 | R: emmeans |
 | D1542 | 1.47.0 | 同時検定の自由度 | (`joint: true` と `df` を付けた `emmTest`; 1.47.0): rStats.js は与えた df を同時 F 検定の分母の自由度にします。emmeans の `test(joint = TRUE, df = )` はそれを無視します (モデルの自由度)。1.47.0 から、推定できない行を含む群は emmeans と同じく推定できる部分で検定し、注 "e" を付けます (以前は NaN と注 "nonEst")。 | R: emmeans |
 | D1545 | 1.47.0 | 参照グリッドの固定の offset | (`offset` 引数を付けた glm の `refGrid`; 1.47.0): R のグリッドの summary には `.static.offset.` の列がありますが、rStats.js の summary にはありません (予測値は R と同じく offset を含みます)。 | R: emmeans |
+| D1550 | 1.47.0 | ほかの因子と交互作用する nuisance の因子 | (`nuisance` を与えた `refGrid`・`emmeans`・`emmipData`; 1.47.0): emmeans のヘルプは nuisance の因子がほかの因子と交互作用しないことを求めています。交互作用する因子 (`y ~ A * B + x`の B) を与えると、emmeans は黙ってそれを nuisance の因子から外し (要約に "averaged over the levels of: 0 nuisance factors, B, x")、格子のほかの因子と同じように emmeans の重みで、regrid の後に平均します。rStats.js はそれを nuisanceの因子として平均します (線形予測子を `wtNuis` の重みで、regrid の前に平均。そこでも定義された平均です)。regridなしで重みが等しければ両者は一致し、regrid "response" では違います: 乱数入力の照合の case 179 (対数の尺度の当てはめ)では R の平均は nuisance の因子なしの rStats.js のものとすべての桁で一致し (a1 で 2.7019811、offset 0)、因子ありのrStats.js は 2.8015 です。設計したデータでは R の標準誤差 0.210 は因子なしの rStats.js の 0.2104 です (ありは 0.2111)。experiments/w147/w3/39-emm-offset-cases.R。 | 描画用のデータ; R: emmeans |
 
 <a id="design-choice-causal-inference"></a>
 
@@ -2523,6 +2525,7 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D1090 | 1.35.1 | coxme で無限大に向かう係数 | (部分尤度が固定効果について単調な場合。たとえば 1 の対象者が全員ほかより先にイベントを起こす 2 値の共変量; 1.35.1): どちらも警告 "Loglik converged before variable j ; coefficient may be infinite." つきで当てはめを返し、積分部分尤度は一致しますが、その係数を別の点で止める (R は対数尤度の相対変化が 1e-8 を下回ったところ) ので、係数、その分散、線形予測子、罰則付き尤度は異なります。どちらも推定値ではありません。1.35.1 より前は `coxme` はそこで "the penalized information is numerically singular" で停止しました。 | R: coxme |
+| D1551 | 1.47.0 | 残差の自由度が 1 の REML | (`lmer`; 1.47.0): n − p = 1 では sigma について最大化した REML の基準が theta によりません (1 つの残差の対比の分散 sigma^2 (1 + theta^2 ...) を 2 つのパラメータが分け合う) ので、どの theta も最適で、theta・sigma・固定効果は定まりません。固定効果 6 個の 7 行 (乱数入力の照合の case 269) では theta 0 から 100 まで基準は5.232278068816875 です。lme4 は "Hessian is numerically singular: parameters are not uniquely determined" とともにtheta 1.93 で止まり、rStats.js は警告なしに 1 (初期値) で止まります。どちらの当てはめも同じく正当で、そこから計算した平均と対比が違います。experiments/w147/w3/40-lmer-269-ridge.R。 | R: lme4 |
 
 <a id="note-survival-analysis"></a>
 

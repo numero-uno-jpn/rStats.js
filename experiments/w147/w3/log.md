@@ -570,3 +570,42 @@ agree-1, mv-4, num-11, htestA-9).
   2^1000) for the variances to be represented". No warning text added or changed; seSpPPVNPV's two R warnings now
   come under R's condition (a time before every observed time). No line of the warning catalog supplement moved (none
   of its records is in a file changed here).
+
+# Batch 4 (2026-12-21: the 8 left, forecast 9.1.0)
+
+From 4d1396a10. Each item is given at most three R experiments; past that it is left (c) with its reason and the count.
+
+## plot-3: the 8 cases settled (b)
+
+- 37a-help-refgrid.R (the predecessor's, the help of ref_grid and regrid): the offset is "added" to the predictions
+  (or overrides the model's); nuisance factors "must not interact with other factors".
+- c54/c55-plot3-offset.mts: #264 (logit, offset 2, regrid "log", type response) R 7.389 = e^2 times rStats.js's
+  probability 1; #33 (poisson, offset 0.5, regrid "response") R's rates are rStats.js's with offset 0 plus 0.5 in all
+  six cells; the same rule fits #36 (lm, regrid "sqrt": (sqrt(mu0) + 0.5)^2) and #53 (log, regrid "logit", link
+  scale: + 2), which earlier entries (D1228) catch.
+- 38-emm-offset-regrid.R (designed: poisson, logit, lm of log(y) with offsets 0.5 / 2 / -1 and regrid response, log,
+  logit, sqrt; a model offset): within one call (ref_grid, emmeans or emmip) R regrids the estimates without the
+  offset and adds the offset on the new scale, standard errors those of offset 0 (P2 4.40 = 3.90 + 0.5; L2 3.97 = e^2
+  p0; L4 2.54 = p0 + 2); regrid() applied afterwards (P3 6.42 = exp(eta + 0.5)) and a model offset() term (O2) put
+  it on the link scale. New D1549 (r-bug, suspected): rStats.js always as R's regrid() afterwards.
+- 39-emm-offset-cases.R: #179 (lm of log(y), x near 1e294, at x = 3, 7, nuisance B with A * B): R's values do not
+  change with x and the at values times 2^-977; R's summary says "0 nuisance factors": B interacts with A, so R leaves
+  it out of the nuisance factors. c56-plot3-nuisance.mts: R's #179 at offset 0 is rStats.js's without the nuisance
+  factor to all digits (2.7019811, 9.0018265, 3.0005810; SE 0.9154964), rStats.js's with it 2.80 (averaged on the
+  linear predictor before regrid). Designed data: R's SE 0.210 = rStats.js's without (0.2104; with 0.2111). New D1550
+  (design-choice): rStats.js keeps the nuisance averaging, a well-defined average.
+- #269 (lmer of log(y), 7 complete rows, 7 fixed coefficients, x near 1e8): R and rStats.js both drop x as aliased
+  (6 fixed effects) but their fits differ (R theta 1.93, "Hessian is numerically singular"; rStats.js theta 1, no
+  warning). 40-lmer-269-ridge.R (the REML criterion by its formula, checked against REMLcrit at R's theta; lmer's
+  devFunOnly is refused by the checker): 5.232278068816875 at every theta from 0 to 100, each theta's fixed effects
+  those of the fit there (rStats.js's at 1, R's at 1.93). With n - p = 1 one residual contrast carries one variance
+  that sigma and theta share. New D1551 (note); rStats.js's NaN means are D0839 (the aliased x, its estimability check
+  with scaled columns). On x - 1e8 R stops ("objective in x0 returns NA"), rStats.js too (exact fit, D0988).
+- The other kinds: #20 differed only by rStats.js's separation warning carried in the plot's warnings (the test now
+  leaves it out there too, as from the fit's: a); #153 (a separated logit at x 1e8, probabilities 1 - 2e-16) R's SE =
+  2^-52 times rStats.js's link-scale SE to 5e-6 (D1110's digits): D0840 (R floors binomial mu.eta); #204 (mlm,
+  residuals of rank 0): D1111; #299 (poisson, x near 1e-306, at 3, 7, link scale 3.4e306): R's SE Inf, rStats.js's
+  3.49e306 and unchanged with x and at times 2^k: D1109's kind.
+- The test: five KNOWN entries replace UNRESOLVED-plot-3 (each checked by FUZZ_SKIP_KNOWN to catch only its cases: D1549
+  #33, #179 (and #264, which the D1109 entry would also take); D1551 #269; D0840 #153; D1111 #204; D1109 #299). R
+  experiments: 3 (38, 39, 40).

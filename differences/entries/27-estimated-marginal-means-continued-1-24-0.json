@@ -471,6 +471,130 @@
       ]
     },
     {
+      "id": "D1549",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmipData` with `offset` and `regrid`;\n  1.47.0): emmeans regrids the grid's estimates without the offset and then adds the offset on the new scale, with the\n  standard errors of offset 0: for a Poisson fit with offset 0.5 and regrid \"response\" its rates are the rates without\n  the offset plus 0.5 (4.40 for 3.90, where exp(eta + 0.5) is 6.42); for a logit fit with offset 2 and regrid \"log\"\n  (type \"response\") e^2 times the probability without it (3.97, a probability above 1); with regrid \"sqrt\"\n  (sqrt(mu) + 0.5)^2. `regrid()` applied afterwards to the same grid puts the offset on the linear predictor (6.42),\n  and so does a model offset (an `offset()` term) in the same call; the help page describes the offset as one added to\n  the predictions on the link scale. rStats.js applies the offset to the linear predictor before regrid in every case\n  (R's regrid() afterwards). experiments/w147/w3/38-emm-offset-regrid.R.",
+        "ja": "- **同じ呼び出しで regrid を伴う emmeans の offset** (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`;\n  1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差は\n  offset 0 のもの)。offset 0.5・regrid \"response\" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの\n  (exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid \"log\" (type \"response\") の logit の当てはめでは\n  offset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid \"sqrt\" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から\n  `regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそう\n  なります。ヘルプは offset をリンクの尺度の予測に足すものとして説明しています。rStats.js はどの場合も offset を regrid\n  の前に線形予測子へ入れます (R の後からの regrid() と同じ)。experiments/w147/w3/38-emm-offset-regrid.R。"
+      },
+      "functions": [
+        "emmeans",
+        "emmipData",
+        "refGrid",
+        "regrid"
+      ],
+      "rFunctions": [
+        "offset"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "emmeans' own regrid() afterwards and a model offset put the offset on the link scale; within the call the regridded values are those of offset 0 shifted on the new scale (experiments/w147/w3/38-emm-offset-regrid.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/38-emm-offset-regrid.txt",
+        "test/fuzz1351-plot-emmip.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "area:plot-data",
+        "pkg:emmeans",
+        "topic:interface"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ],
+        "remove": [
+          "topic:r-version"
+        ]
+      }
+    },
+    {
+      "id": "D1550",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **A nuisance factor that interacts with another factor** (`refGrid`, `emmeans`, `emmipData` with `nuisance`;\n  1.47.0): emmeans' help requires that nuisance factors do not interact with other factors; given one that does (B\n  of `y ~ A * B + x`), emmeans quietly leaves it out of the nuisance factors (its summary: \"averaged over the levels\n  of: 0 nuisance factors, B, x\") and averages over it as over any factor of the grid, with the weights of emmeans\n  and after regrid. rStats.js averages over it as a nuisance factor (the linear predictor averaged with `wtNuis`'s\n  weights, before regrid), which is a well-defined average there too. The two agree without regrid and with equal\n  weights; with regrid \"response\" they differ: on case 179 of the random comparisons (a log-scale fit) R's means are\n  rStats.js's without the nuisance factor to all digits (2.7019811 for a1, offset 0) and rStats.js's with it 2.8015;\n  on designed data R's standard error 0.210 is rStats.js's 0.2104 without it (0.2111 with it).\n  experiments/w147/w3/39-emm-offset-cases.R.",
+        "ja": "- **ほかの因子と交互作用する nuisance の因子** (`nuisance` を与えた `refGrid`・`emmeans`・`emmipData`; 1.47.0):\n  emmeans のヘルプは nuisance の因子がほかの因子と交互作用しないことを求めています。交互作用する因子 (`y ~ A * B + x`\n  の B) を与えると、emmeans は黙ってそれを nuisance の因子から外し (要約に \"averaged over the levels of: 0 nuisance\n  factors, B, x\")、格子のほかの因子と同じように emmeans の重みで、regrid の後に平均します。rStats.js はそれを nuisance\n  の因子として平均します (線形予測子を `wtNuis` の重みで、regrid の前に平均。そこでも定義された平均です)。regrid\n  なしで重みが等しければ両者は一致し、regrid \"response\" では違います: 乱数入力の照合の case 179 (対数の尺度の当てはめ)\n  では R の平均は nuisance の因子なしの rStats.js のものとすべての桁で一致し (a1 で 2.7019811、offset 0)、因子ありの\n  rStats.js は 2.8015 です。設計したデータでは R の標準誤差 0.210 は因子なしの rStats.js の 0.2104 です (ありは 0.2111)。\n  experiments/w147/w3/39-emm-offset-cases.R。"
+      },
+      "functions": [
+        "emmeans",
+        "emmipData",
+        "refGrid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/39-emm-offset-cases.txt",
+        "test/fuzz1351-plot-emmip.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "area:plot-data",
+        "pkg:emmeans",
+        "topic:interface",
+        "topic:weights"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:interface"
+        ],
+        "remove": [
+          "topic:exact",
+          "topic:r-version",
+          "topic:random"
+        ]
+      }
+    },
+    {
       "id": "D1230",
       "kind": "item",
       "section": {
