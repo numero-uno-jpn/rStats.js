@@ -22231,10 +22231,26 @@
         ],
         "issues": [
           {
-            "field": "bibliographic metadata",
+            "field": "Missing DOI",
             "existingValue": "Protected references.yaml record",
-            "proposedValue": null,
-            "explanation": "PubMed lists DOI 10.1515/cclm.1983.21.11.709, omitted from the protected record."
+            "proposedValue": "10.1515/cclm.1983.21.11.709",
+            "explanation": "The official publisher record and Crossref-derived metadata provide DOI 10.1515/cclm.1983.21.11.709. The protected YAML currently omits this identifier; it should be added only in an authorized metadata update.",
+            "evidence": [
+              {
+                "source": "De Gruyter (official journal publisher)",
+                "url": "https://www.degruyterbrill.com/document/doi/10.1515/cclm.1983.21.11.709/html",
+                "checkedOn": "2026-12-21",
+                "supports": "The publisher record provides the article title, authors, journal, volume, issue, pages 709–720, and DOI 10.1515/cclm.1983.21.11.709.",
+                "notes": ""
+              },
+              {
+                "source": "CiNii Research / Crossref-derived metadata",
+                "url": "https://cir.nii.ac.jp/crid/1361137044024268928",
+                "checkedOn": "2026-12-21",
+                "supports": "The DOI is independently listed with the article's journal and page range.",
+                "notes": ""
+              }
+            ]
           }
         ],
         "evidence": [
