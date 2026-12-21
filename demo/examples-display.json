@@ -751,6 +751,10 @@
   "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst fit = lmer(\"rt ~ day + (day | subj)\", d);\nconst s = lmerSummary(fit);\nconst c = lmerContest(fit, [0, 1], { rhs: 10, joint: false });\nconst a = lmerAnova(fit);\na;",
   "values": "[...s.df, ...s.tValue, ...s.pValue, ...c.df, ...c.tValue, ...c.pValue, ...c.lower, ...c.upper, ...a.F, ...a.denDF, ...a.pValue]"
  },
+ "lmer-ranova-step": {
+  "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\", \"s7\", \"s8\"].flatMap((s) => [s, s, s, s]), grp: [\"c\", \"c\", \"c\", \"c\", \"t\", \"t\", \"t\", \"t\"].flatMap((g) => [g, g, g, g]), day: Array.from({ length: 32 }, (_, i) => i % 4), rt: [251,  262,  280,  293,  230,  251,  265,  282,  270,  275,  290,  318,  242,  263,  270,  296,  260,  284,  309,  330,  238,  245,  262,  268,  255,  270,  281,  300,  241,  249,  266,  279] };\nconst fit = lmer(\"rt ~ grp + day + (day | subj)\", d);\nconst r = ranova(fit);\nconst m = lsMeans(fit);\nconst s = lmerStep(fit);\ns;",
+  "values": "[...r.LRT.slice(1), ...r.pValue.slice(1), ...m.estimate, ...m.stdError, ...m.df, ...s.random.pValue.slice(1), ...s.fixed.F]"
+ },
  "lmer-compare": {
   "code": "const d = { subj: [\"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\"].flatMap((s) => [s, s, s, s]), day: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3], rt: [251, 262, 280, 293, 230, 251, 265, 282, 270, 275, 290, 318, 242, 263, 270, 296, 260, 284, 309, 330, 238, 245, 262, 268] };\nconst m1 = lmer(\"rt ~ day + (1 | subj)\", d);\nconst m2 = lmer(\"rt ~ day + (day | subj)\", d);\nconst t = lmerAnova([m1, m2], { names: [\"m1\", \"m2\"] });\nt;",
   "values": "[...t.AIC, ...t.logLik, t.Chisq[1], t.Df[1], t.pValue[1]]"

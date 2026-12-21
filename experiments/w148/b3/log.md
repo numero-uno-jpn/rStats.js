@@ -122,6 +122,14 @@
 - 全体の試験 1 回目 (Node 24、項目 3 の後の 7a224b501 + ログ): 13780 件のうち失敗 8 (differences の review 1 と fuzzCoverage 7、どちらも
   記録の未記入。直した)。計算の試験の失敗は 0。
 
+## 2026-12-22 — 全体の試験 2 回目と登録
+
+- 全体の試験 (Node 24、1bed85595): 13815 件のうち通過 13772・失敗 3 (comparisons.json の台帳、デモの例、docs/ja/r-functions.json の
+  説明: どれも新しい export ranova・lsMeans・lmerStep の登録)。計算の試験の失敗は 0。
+- 直した: test/comparisons.json に 3 行、docs/ja/r-functions.json に 3 つの説明 (と lmerContest の KR) と docs/ja/r-functions.md、
+  デモの例 lmer-ranova-step (models、R の結果は DEMO_ONLY=lmer-ranova-step npm run demo:r。最初は R の step() が stats の step に
+  当たって失敗、lmerTest::step に直した)。3 つの試験は通る。
+
 ## 判断待ち
 
 - (項目 1) 重み 0 の行を尤度から除いた (lme4 は数える)。ほかの案: lme4 に合わせる (logLik -Inf)。理由: 情報のない行で推定値が変わるのは
@@ -136,6 +144,8 @@
   役に立つ。null (最適化しない) だけはエラー。
 - (項目 4) R の step は rStats.js では lmerStep、ls_means は lsMeans (rStats.js の step は lm と glm の stepAIC 系にある)。最終の式は
   固定効果の項、次に変量効果の項の順 (R の update() とは順が違う)。変量効果がなくなったとき model は undefined (式を lm で当てはめる)。
+- (登録) 新しい export のデモの例を今足した (NOT_IN_DEMO_YET ではなく)。理由: NOT_IN_DEMO_YET は CHANGELOG の Unreleased の節が要り、
+  ranova は 0.14.0 の節に「含まない」と名前が出るので規則に合わない。作業ブランチなので公開中のデモは公開まで変わらない。
 
 (下に順に足す)
 

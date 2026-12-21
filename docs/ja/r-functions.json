@@ -487,7 +487,7 @@
   "lmer": "REML または最尤法による線形混合モデルの当てはめ",
   "glmer": "Laplace 近似 (nAGQ = 1)、適応的 Gauss-Hermite 求積 (nAGQ = 2〜100) または罰則付き IRLS の固定効果 (nAGQ = 0) による一般化線形混合モデルの当てはめ",
   "lmerSummary": "lmer の当てはめの係数表 (Satterthwaite の自由度と t 検定の p 値つき)",
-  "lmerContest": "lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite の自由度による F 検定または t 検定)",
+  "lmerContest": "lmer の当てはめの固定効果の対比 L β = rhs の検定 (Satterthwaite または Kenward-Roger の自由度による F 検定または t 検定)",
   "lmerAnova": "lmer の当てはめの Type III, II, I の分散分析表 (Satterthwaite の自由度による F 検定)、または複数の当てはめの尤度比検定による比較",
   "glmerSummary": "glmer の当てはめの要約 (p 値つきの係数表、固定効果の相関、尺度化された残差の分位点、情報量規準、分散成分、群の数)",
   "glmerAnova": "glmer の当てはめの固定効果の項の分散分析表 (逐次 Wald 統計量)、または glmer, lmer, glm の当てはめの尤度比検定による比較",
@@ -935,5 +935,8 @@
   "mcnemarSampleSize": "McNemar 検定の標本サイズ (Connor 1987 の近似、丸めない値)",
   "wpCorrelation": "有限標本の補正をした Fisher の z による相関の検定の検出力、または与えた検出力に対する標本サイズ、相関、有意水準のいずれか",
   "wpRmanova": "反復測定分散分析の F 検定 (群間、被験者内、交互作用) の検出力、または与えた検出力に対する標本サイズか効果量",
-  "selectionDesign": "ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985): 最良の群を選ぶ確率と各群の人数"
+  "selectionDesign": "ランダム化第 II 相の選択デザイン (Simon, Wittes and Ellenberg 1985): 最良の群を選ぶ確率と各群の人数",
+  "ranova": "lmer の当てはめの変量効果の項の尤度比検定 (項を 1 つずつ縮める、または除く): lmerTest の ranova()",
+  "lsMeans": "lmer の当てはめの固定効果の因子の項の最小二乗平均と、その t 検定と信頼区間: lmerTest の ls_means()",
+  "lmerStep": "lmer の当てはめの変量効果の項、次に固定効果の項の後ろ向きの消去: lmerTest の step()"
 }
