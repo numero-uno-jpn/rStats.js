@@ -23,8 +23,8 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R fails and rStats.js returns a value](#r-fails) (407)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (235)
 - [Deliberate differences](#design-choice) (648)
-- [Behaviour matched to R](#matched) (63)
-- [Not supported](#unsupported) (35)
+- [Behaviour matched to R](#matched) (64)
+- [Not supported](#unsupported) (34)
 - [Notes](#note) (36)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -2207,6 +2207,7 @@ rStats.js deliberately does what R does, also where that may surprise.
 | D0774 | 1.17.0 | `loglmAnova` | As R (kept on purpose): `loglmAnova`'s p-values are `1 - pchisq()`, so a p-value below about 1e-16 is 0 and small ones lose digits; a sampling zero fitted as 0 makes Pearson's statistic NaN. |  |
 | D1448 | 1.43.0 | geeglm with weights of 0 | (`geeglm`, 1.43.0; as geepack's since 1.47.0): geepack's fitted values of a geeglm fit include the rows of weight 0, with their response residuals and Pearson residuals of 0 (sqrt(0) times the residual). Since 1.47.0 rStats.js's `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` give the same (NaN before). experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R. | R: geepack |
 | D1436 | 1.47.0 | geeglm's per-row fields | (`geeglm`, `geePredict`; 1.43.0, as geepack's since 1.47.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as geepack's fitted values under na.omit; `geePredict` without new data (and `naResid`) pads them with NaN at the rows left out under `naAction: "exclude"`, as R's fitted() of a na.exclude fit. Before 1.47.0 they had one value per input row, NaN at the rows left out, whatever `naAction`. experiments/fuzz1351-na-model.R (1.43.0; compared from 1.47.0). | R: geepack |
+| D1553 | 1.47.0 | Rank intervals of a response fitted exactly by every row | (`rqSummary` with `se: "rank"`; 1.47.0, as quantreg's from 1.48.0): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose critical value the rank statistic passes at once (0.5), the restricted problem's vertex at the estimate is degenerate (the rows stay fitted exactly as the coefficient moves) and no restricted basis is dual feasible there; rStats.js then gives the estimates as both endpoints, as quantreg (1.47.0 stopped with "rank inversion: no feasible restricted basis at the estimate"). At higher levels both give unbounded intervals; with more rows R stops instead (D1297). | R: quantreg |
 
 <a id="matched-survival-analysis"></a>
 
@@ -2355,7 +2356,6 @@ Features of R that rStats.js does not offer.
 | Id | Version | Subject | Difference | Related |
 |---|---|---|---|---|
 | D0862 | 1.25.0 | Left out | the flexible links (Aranda-Ordaz, log-gamma), `convergence()`, `slice()`, `clm2`/`clmm2`, scale and nominal effects in clmm (R's clmm has none either). | R: base R |
-| D1553 | 1.47.0 | Rank intervals of a response fitted exactly by every row | (`rqSummary` with `se: "rank"`; 1.47.0, a limitation): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose critical value the rank statistic passes at once (0.5), rStats.js stops with "rank inversion: no feasible restricted basis at the estimate": the restricted problem's vertex at the estimate is degenerate (rows that stay fitted exactly as the coefficient moves), which its path-following does not handle. quantreg gives the estimates as both endpoints. At higher levels both give unbounded intervals; with more rows R stops instead (D1297). | R: quantreg |
 
 <a id="unsupported-survival-analysis"></a>
 

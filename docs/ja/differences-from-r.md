@@ -24,8 +24,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (235)
 - [意図的な違い](#design-choice) (648)
-- [R に合わせた挙動](#matched) (63)
-- [対応していないもの](#unsupported) (35)
+- [R に合わせた挙動](#matched) (64)
+- [対応していないもの](#unsupported) (34)
 - [補足](#note) (36)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2208,6 +2208,7 @@ rStats.js が意図して R と違う: 入出力、既定値、より厳しい�
 | D0774 | 1.17.0 | `loglmAnova` | R と同じにしたところ: `loglmAnova` の p 値は `1 - pchisq()` なので、1e-16 程度より小さい p は 0 になり、小さい p は桁を失います。標本ゼロが 0 と当てはめられると Pearson の統計量は NaN になります。 |  |
 | D1448 | 1.43.0 | 重み 0 の行のある geeglm | (`geeglm`、1.43.0。1.47.0 から geepack と同じ): geepack の geeglm の当てはめ値は重み 0 の行を含み、その応答の残差と、0 の Pearson 残差 (残差の sqrt(0) 倍) を持ちます。1.47.0 から rStats.js の `fittedValues`、`linearPredictors`、`residuals`、`pearsonResiduals` も同じ値を返します (以前は NaN)。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。 | R: geepack |
 | D1436 | 1.47.0 | geeglm の行ごとのフィールド | (`geeglm`・`geePredict`、1.43.0。1.47.0 から geepack と同じ): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` はモデルフレームの行 (欠測値のない入力の行。重み 0 の行を含む) ごとに 1 つで、na.omit での geepack の当てはめ値と同じです。新しいデータなしの `geePredict` (と `naResid`) は、`naAction: "exclude"` のとき除いた行を NaN で埋めます (R の na.exclude の当てはめの fitted() と同じ)。1.47.0 より前は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN でした。experiments/fuzz1351-na-model.R (1.43.0。1.47.0 から照合)。 | R: geepack |
+| D1553 | 1.47.0 | すべての行で厳密に当てはまる応答の順位の区間 | (`se: "rank"` の `rqSummary`; 1.47.0、1.48.0 から quantreg と同じ): 定数の応答(すべての行で厳密に当てはまる) で残差の自由度が 1、順位の統計量がすぐに臨界値を超える水準 (0.5) のとき、推定値での制約つきの問題の頂点が退化していて (係数を動かしても行が厳密に当てはまったまま)、そこで双対実行可能な制約つきの基底がありません。rStats.js はquantreg と同じく推定値を両端にします (1.47.0 は "rank inversion: no feasible restricted basis at the estimate" で止まっていました)。より高い水準ではどちらも区間が有界になりません。行が多いと R は代わりに止まります (D1297)。 | R: quantreg |
 
 <a id="matched-survival-analysis"></a>
 
@@ -2356,7 +2357,6 @@ rStats.js にない R の機能。
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
 | D0862 | 1.25.0 | 含めなかったもの | 柔軟なリンク (Aranda-Ordaz、log-gamma)、`convergence()`、`slice()`、`clm2`/`clmm2`、clmm の尺度効果と名義効果 (R の clmm にもありません)。 | R: R 本体 |
-| D1553 | 1.47.0 | すべての行で厳密に当てはまる応答の順位の区間 | (`se: "rank"` の `rqSummary`; 1.47.0、制限): 定数の応答 (すべての行が厳密に当てはまる) で残差の自由度が 1、順位の統計量がすぐに臨界値を越える水準 (0.5) では、rStats.js は "rank inversion: no feasible restricted basis at the estimate" で止まります。推定値での制約つきの問題の頂点が退化していて (係数を動かしても厳密に当てはまり続ける行がある)、rStats.js の経路の追跡はそれを扱いません。quantreg は推定値を両端として返します。より高い水準では両者とも区間は有界でなく、行が多いと R のほうが止まります (D1297)。 | R: quantreg |
 
 <a id="unsupported-survival-analysis"></a>
 

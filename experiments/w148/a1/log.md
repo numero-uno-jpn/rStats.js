@@ -131,3 +131,9 @@
     oracle/emmRegridSigma.R、test/emmRegridSigma.test.ts (8 件)。
   - 残り 2 件 (#289: latent・regrid logit・rescale で 1 つの値が 2e-6、#294: prob・offset 0・regrid probit・rescale で 1%):
     UNRESOLVED-plot-2 (R の実験 3 回: 46・47・10)。
+
+## 項目 2 W3 の残り: D1553 (rqSummary の rank の退化した頂点) (直した)
+
+- 推定値で双対実行可能な制約つきの基底が見つからないとき、推定値ですべての行が厳密に当てはまっていれば (定数の応答など)、
+  端点を推定値にする (quantreg と同じ。T が臨界値に届かない向きは前の判定で有界でないとされる)。src/models/rq.ts。
+  網羅の配列の #160 は R と一致し、D1553 の KNOWN を消した。D1553 は matched に書き直した。R の実験なし。

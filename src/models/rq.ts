@@ -1027,6 +1027,10 @@ function rqRankDual(xr: readonly number[][], basis: readonly number[], positive:
   try { a = solveLinear(transposed, rhs); } catch { return undefined; }
   return a.every((v) => v > -RANK_TOL && v < 1 + RANK_TOL) ? a : undefined;
 }
+/** The coefficients of the basic solution through the rows of `basis` (the start's vertex) */
+function startFit(x: readonly number[][], basis: readonly number[], y: readonly number[]): number[] {
+  return solveLinear(basis.map((i) => [...x[i]!]), basis.map((i) => y[i]!));
+}
 function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number, tau: number, start: number,
   startBasis: readonly number[], direction: 1 | -1, critical: number): number {
   const n = y.length;
@@ -1097,7 +1101,15 @@ function rqRankEndpoint(x: readonly number[][], y: readonly number[], j: number,
     const score = -direction * value + (sign[leave] ? RANK_TOL / 2 : 0);
     if (!found || score > best) { basis = candidate; positive = sign; a = dual; best = score; found = true; }
   }
-  if (!found) throw new RangeError("rank inversion: no feasible restricted basis at the estimate");
+  if (!found) {
+    // every row fitted exactly at the estimate (a constant response, an exact fit): the vertex is degenerate, the rows
+    // stay fitted exactly as b moves and no restricted basis is dual feasible there. T passes the critical value at
+    // once (the case above where it cannot pass is unbounded): the endpoint is the estimate, as quantreg's (1.48.0 A1,
+    // D1553: before, this error; experiments/w147/w3/43-rq-rank-onedf.txt)
+    const exact = y.every((yi, i) => Math.abs(yi - dot(x[i]!, startFit(x, startBasis, y))) <= RANK_TOL * (1 + Math.abs(yi)));
+    if (exact) return start;
+    throw new RangeError("rank inversion: no feasible restricted basis at the estimate");
+  }
   let b = start;
   let t = statistic(basis, positive, a);
   const target = direction < 0 ? critical : -critical;
