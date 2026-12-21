@@ -21461,157 +21461,242 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified_with_issues",
         "issues": [
           {
-            "field": "Erratum not yet inspected",
-            "existingValue": "The 1998 article's method scope and formulas were not fully checked; PubMed records an ErratumIn citation (Stat Med 1999;18(10):1293) whose correction text has not been reviewed.",
-            "proposedValue": "The full 1998 article has now been inspected and its main method distinctions and Appendix I scope are verified. Keep the annotation in progress and its translations at needs_review until the separate 1999 correction text is obtained and checked for any affected formulas or results.",
-            "explanation": "The complete article text confirms the fixed-denominator unconditional methods for the difference of proportions, the separate conditional ratio treatment in Appendix I, and the numbering of methods 10 and 11. The correction is separately recorded by PubMed and its DOI is cited by the publisher, but the correction page itself has not been obtained. Accuracy takes priority over marking the note and translations complete.",
+            "field": "Linked 1999 correction text not inspected",
+            "existingValue": "PubMed links an ErratumIn record for Statistics in Medicine 1999 May 30;18(10):1293, but the correction text has not been obtained.",
+            "proposedValue": "Use the revised annotation based on the inspected 1998 article, and record the 1999 correction's exact metadata and DOI without inferring its contents. Keep the annotation status `verified_with_issues` until the correction text can be inspected and its effect on any formula or result determined.",
+            "explanation": "The full 1998 article is now available and has been checked directly: the fixed-m,n unconditional comparison, method numbering, Wilson-combination methods 10–11, and the distinct conditional m+n setup in Appendix I are all confirmed. PubMed confirms the linked correction; the ResearchGate correction record confirms its title, author, issue, page and DOI, but explicitly has no full text. A Wiley-hosted citing article also gives the publisher DOI. It is therefore no longer appropriate to describe the original article's contents as unverified, but it would be equally inappropriate to claim that the correction is merely typographical or leaves the methods unchanged.",
             "evidence": [
               {
-                "source": "PubMed / MEDLINE linked correction metadata",
+                "source": "PubMed / MEDLINE",
                 "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
                 "checkedOn": "2026-12-21",
-                "supports": "The original article record explicitly lists an ErratumIn citation to Statistics in Medicine 1999;18(10):1293.",
-                "notes": "This confirms the correction's existence and citation but does not expose its text."
+                "supports": "Matching article metadata and the linked ErratumIn record: Statistics in Medicine 1999 May 30;18(10):1293.",
+                "notes": "The record confirms that a correction exists but does not provide its text."
               },
               {
-                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
-                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+                "source": "ResearchGate publication record for Newcombe's 1999 correction",
+                "url": "https://www.researchgate.net/publication/299150179_Interval_estimation_for_the_difference_between_independent_proportions_comparison_of_eleven_methods_vol_17_pg_873_1998",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
-                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
+                "supports": "Correction title, author Robert G. Newcombe, Statistics in Medicine 18(10), page 1293, and DOI 10.1002/(SICI)1097-0258(19990530)18:10<1293::AID-SIM175>3.0.CO;2-7.",
+                "notes": "The record explicitly states that no full text is available; it confirms bibliographic metadata only."
               },
               {
-                "source": "Wiley (official journal publisher)",
-                "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+                "source": "Wiley DOI record for the 1999 correction",
+                "url": "https://doi.org/10.1002/%28SICI%291097-0258%2819990530%2918%3A10%3C1293%3A%3AAID-SIM175%3E3.0.CO%3B2-7",
                 "checkedOn": "2026-12-21",
-                "supports": "Official title, author, journal, volume, issue, pages, DOI, and abstract.",
-                "notes": "The publisher's linked correction DOI is also cited in a later Wiley article's reference list."
+                "supports": "The publisher-assigned DOI for the one-page correction to Newcombe's 1998 article.",
+                "notes": "The DOI is identified in a Wiley-hosted citing article and in the ResearchGate publication metadata. The correction full text itself could not be accessed."
+              },
+              {
+                "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
+                "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
               }
             ]
           }
         ],
         "evidence": [
           {
-            "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
-            "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+            "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
+            "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
             "checkedOn": "2026-12-21",
-            "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
-            "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
+            "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
+            "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
           },
           {
-            "source": "PubMed / MEDLINE linked correction metadata",
-            "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
-            "checkedOn": "2026-12-21",
-            "supports": "The original article record explicitly lists an ErratumIn citation to Statistics in Medicine 1999;18(10):1293.",
-            "notes": "This confirms the correction's existence and citation but does not expose its text."
-          },
-          {
-            "source": "Wiley (official journal publisher)",
+            "source": "Wiley Online Library (official journal publisher)",
             "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
             "checkedOn": "2026-12-21",
-            "supports": "Official publication metadata and abstract.",
-            "notes": ""
+            "supports": "Official article-level citation, author, journal, volume, issue, page range, DOI, publication history, and abstract.",
+            "notes": "The abstract independently confirms the unconditional comparison and the two Wilson-score approaches."
+          },
+          {
+            "source": "PubMed / MEDLINE",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+            "checkedOn": "2026-12-21",
+            "supports": "Matching article metadata and the linked ErratumIn record: Statistics in Medicine 1999 May 30;18(10):1293.",
+            "notes": "The record confirms that a correction exists but does not provide its text."
           }
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "needs_review",
-        "es": "needs_review",
-        "fr": "needs_review",
-        "ko": "needs_review",
-        "pt": "needs_review",
-        "zh": "needs_review"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       },
       "apiReference": {
         "status": "verified_with_issues",
         "issues": [
           {
             "field": "binomRatioCI scope and evidence",
-            "existingValue": "The crosswalk assigns this article to `binomRatioCI` with an `appliesTo` label describing an independent-proportion difference interval; its evidence points to `src/htest/propTest.ts`.",
-            "proposedValue": "Retain the article as a source for `binomRatioCI` only if that API implements the conditional ratio-of-proportions construction in Appendix I, and state explicitly that the combined denominator `m+n` is fixed. If the API targets fixed group denominators, use a source for that different model. Replace `propTest.ts` as evidence for the scaffold ratio API.",
-            "explanation": "The article's main text treats the difference with fixed m and n, but Appendix I does explicitly derive ratio intervals under a distinct conditional setup with m+n fixed. Thus the source is relevant to a narrowly specified conditional ratio method, not a generic fixed-denominator ratio interval. The current crosswalk description is wrong, and `propTest.ts` implements `propTest`, not `binomRatioCI`.",
+            "existingValue": "The crosswalk assigns this article to `binomRatioCI` as an algorithm-or-method source with an `appliesTo` label describing a difference interval; its evidence points to `src/htest/propTest.ts`.",
+            "proposedValue": "Remove this reference from `binomRatioCI` unless the API is deliberately re-scoped to the specific conditional Wilson-derived ratio interval in Appendix I, with the combined denominator m+n fixed. The current specification is an independent-binomial risk-ratio interval using Katz's log method or Koopman's score method; cite those method sources instead. Do not use `propTest.ts` as evidence for the scaffold API.",
+            "explanation": "The main article compares fixed-m,n unconditional intervals for a difference. Appendix I does discuss ratios under a different conditional formulation with m+n fixed, but that is not the sampling formulation or either method described by the current `binomRatioCI` specification. The current crosswalk's `appliesTo` text is also a difference-interval description, and `propTest.ts` implements a different API.",
             "evidence": [
               {
-                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
-                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+                "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
-                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
+                "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
+                "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
+              },
+              {
+                "source": "rStats.js binomRatioCI API specification",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/binom-ratio-ci.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The scaffold specification defines an independent-binomial risk-ratio interval with Katz log and Koopman score methods, not the conditional Wilson-derived interval in Newcombe Appendix I.",
+                "notes": "Specification maturity is scaffold; this is not evidence of a runtime implementation."
               },
               {
                 "source": "rStats.js propTest implementation",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
                 "checkedOn": "2026-12-21",
-                "supports": "The source comment states that propTest uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for a two-group difference; it does not implement Newcombe methods 10–11.",
-                "notes": "The same source cites Newcombe (1998), method 4, for the one-proportion Wilson interval, but method 4 in the independent-difference paper is Jeffreys–Perks."
+                "supports": "The code implements a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for the difference of two proportions; it does not implement Newcombe methods 10–11.",
+                "notes": "The comment cites Newcombe (1998), method 4, for the single-proportion interval, but the current reference ID is the separate independent-difference article, in which method 4 is Jeffreys–Perks."
               },
               {
                 "source": "rStats.js protected API reference map",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
                 "checkedOn": "2026-12-21",
-                "supports": "The map links this article to binomDiffCI, binomRatioCI, propTest, equality/equivalence APIs, and uses src/htest/propTest.ts as evidence for several scaffold APIs.",
-                "notes": "The crosswalk is protected and is not changed in this audit."
+                "supports": "Current links and evidence paths for binomDiffCI, binomRatioCI, propTest, binomDiffEquivalenceTest, and the two sample-size APIs.",
+                "notes": "The crosswalk is protected and remains unchanged in this audit."
               }
             ]
           },
           {
             "field": "propTest algorithm-source attribution",
-            "existingValue": "The crosswalk cites this paper as an algorithm-or-method source for `propTest` and its independent-proportion difference interval / score-based inference; the source comment cites Newcombe (1998), method 4, for the one-proportion Wilson interval.",
-            "proposedValue": "Remove the direct method-source attribution to this paper for the current `propTest` confidence intervals, or classify it only as background for proportion-difference inference. Cite the separate single-proportion interval source for the Wilson interval if that method remains in scope.",
-            "explanation": "In this paper, method 4 is the Jeffreys–Perks method; methods 10 and 11 are the Wilson-score combinations for the difference between two independent proportions. The current `propTest.ts` code instead uses a continuity-corrected Wald interval for the two-group difference and a Wilson interval for a single proportion. It does not implement methods 10 or 11, and this paper is not the source for its single-proportion Wilson interval. The code's method-4 attribution is therefore inconsistent with the cited article.",
+            "existingValue": "The crosswalk cites this independent-difference article as an algorithm-or-method source for `propTest`; the implementation comment cites Newcombe (1998), method 4, for the one-proportion Wilson score interval.",
+            "proposedValue": "Remove this 873–890 independent-difference article from `propTest`'s direct algorithm-source role, or retain it only as general background for comparing independent proportions. The two-group interval in `propTest` is continuity-corrected Wald, not Newcombe methods 10–11. Method 4 in this article is Jeffreys–Perks. The code comment's single-proportion method 4 belongs to Newcombe's separate 857–872 single-proportion article (PMID 9595616), not this reference ID; Wilson (1927) remains the direct source unless that distinct publication is added under its own ID.",
+            "explanation": "The full independent-difference article identifies method 4 as Jeffreys–Perks and methods 10–11 as the Wilson-score combinations. The code uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for two proportions. Newcombe's separate single-proportion article has its own title, page range, DOI and PMID; it must not be conflated with this independent-difference article.",
             "evidence": [
               {
-                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
-                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+                "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
-                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
+                "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
+                "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
               },
               {
                 "source": "rStats.js propTest implementation",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
                 "checkedOn": "2026-12-21",
-                "supports": "The source comment states that propTest uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for a two-group difference; it does not implement Newcombe methods 10–11.",
-                "notes": "The same source cites Newcombe (1998), method 4, for the one-proportion Wilson interval, but method 4 in the independent-difference paper is Jeffreys–Perks."
+                "supports": "The code implements a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for the difference of two proportions; it does not implement Newcombe methods 10–11.",
+                "notes": "The comment cites Newcombe (1998), method 4, for the single-proportion interval, but the current reference ID is the separate independent-difference article, in which method 4 is Jeffreys–Perks."
+              },
+              {
+                "source": "Wiley Online Library record for Newcombe's separate single-proportion article",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C857%3A%3AAID-SIM777%3E3.0.CO%3B2-E",
+                "checkedOn": "2026-12-21",
+                "supports": "A distinct Newcombe 1998 article on single-proportion intervals, pages 857–872, DOI ending SIM777, PMID 9595616; its method 4 is the continuity-corrected Wilson score interval.",
+                "notes": "This is not the current `newcombe1998` reference, which is the independent-proportions article on pages 873–890."
               }
             ]
           },
           {
-            "field": "scaffold API roles and implementation evidence",
-            "existingValue": "The crosswalk assigns this article an algorithm-or-method-source role for equality/equivalence APIs and uses `src/htest/propTest.ts` as evidence for multiple APIs whose status is `scaffold`.",
-            "proposedValue": "Keep the article as the direct interval-method source for `binomDiffCI`; classify it as theoretical background for equality/equivalence APIs only if those APIs make decisions by inverting the cited intervals. Do not use `propTest.ts` as implementation evidence for scaffold APIs that it does not implement.",
-            "explanation": "The article compares confidence-interval procedures; it does not introduce the Pearson equality test or an equivalence-testing procedure. The API map marks the affected APIs as scaffold, while the cited source file contains only `propTest`. The method-source role and evidence paths should distinguish interval construction from the test algorithms and from future, unimplemented APIs.",
+            "field": "scaffold API roles and evidence paths",
+            "existingValue": "The crosswalk links this article as an algorithm-or-method source to `binomDiffCI`, `binomDiffEquivalenceTest`, `twoSampleProportionEquality`, and `twoSampleProportionEquivalence`; it uses `propTest.ts` and `tostExtra.ts` as evidence for several scaffold APIs.",
+            "proposedValue": "Retain this article as the direct method source for `binomDiffCI`'s `method=\"score\"` (Newcombe method 10). For `binomDiffEquivalenceTest`, treat it at most as background for confidence-interval duality, not as the TOST algorithm source. Remove it from the two sample-size APIs, whose formulas are attributed to Chow, Shao and Wang (2003), section 4.2. Replace `propTest.ts` as `binomDiffCI` evidence with the relevant scaffold specification; do not treat `propTest.ts` or `tostExtra.ts` as implementations of APIs whose specification status is `scaffold`.",
+            "explanation": "The `binomDiffCI` specification explicitly defines its `score` method as Newcombe's method 10, so that link is well scoped. The equivalence-test specification instead defines TOST statistics using Miettinen–Nurminen, Farrington–Manning or Wald methods; Newcombe's paper compares intervals and is not the source of the TOST algorithm. The equality and equivalence sample-size specifications both explicitly give the Chow, Shao and Wang (2003) section 4.2 formula. The crosswalk's current evidence paths point to other functions or to files that do not implement the scaffold APIs.",
             "evidence": [
               {
-                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
-                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+                "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
-                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
+                "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
+                "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
               },
               {
-                "source": "rStats.js propTest implementation",
-                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
+                "source": "rStats.js binomDiffCI API specification",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/binom-diff-ci.json",
                 "checkedOn": "2026-12-21",
-                "supports": "The source comment states that propTest uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for a two-group difference; it does not implement Newcombe methods 10–11.",
-                "notes": "The same source cites Newcombe (1998), method 4, for the one-proportion Wilson interval, but method 4 in the independent-difference paper is Jeffreys–Perks."
+                "supports": "The scaffold specification defines `method=\"score\"` as Newcombe's hybrid score interval, method 10.",
+                "notes": "Specification maturity is scaffold; this is not evidence of a runtime implementation."
+              },
+              {
+                "source": "rStats.js binomDiffEquivalenceTest API specification",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/binom-diff-equivalence-test.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The scaffold specification defines a two-one-sided-test equivalence procedure using Miettinen–Nurminen, Farrington–Manning, or Wald score/variance choices, dual to a confidence interval.",
+                "notes": "Newcombe evaluates confidence intervals but is not the primary source for the TOST algorithm."
+              },
+              {
+                "source": "rStats.js two-sample proportion sample-size API specifications",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/two-sample-proportion-equality.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The equality and equivalence APIs are sample-size formulas explicitly attributed to Chow, Shao and Wang (2003), section 4.2, not to Newcombe's interval-comparison article.",
+                "notes": "The related equivalence specification is `two-sample-proportion-equivalence.json`; both are scaffold specifications."
               },
               {
                 "source": "rStats.js protected API reference map",
                 "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
                 "checkedOn": "2026-12-21",
-                "supports": "The map links this article to binomDiffCI, binomRatioCI, propTest, equality/equivalence APIs, and uses src/htest/propTest.ts as evidence for several scaffold APIs.",
-                "notes": "The crosswalk is protected and is not changed in this audit."
+                "supports": "Current links and evidence paths for binomDiffCI, binomRatioCI, propTest, binomDiffEquivalenceTest, and the two sample-size APIs.",
+                "notes": "The crosswalk is protected and remains unchanged in this audit."
               }
             ]
           }
         ],
-        "evidence": []
+        "evidence": [
+          {
+            "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
+            "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
+            "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
+          },
+          {
+            "source": "rStats.js propTest implementation",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
+            "checkedOn": "2026-12-21",
+            "supports": "The code implements a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for the difference of two proportions; it does not implement Newcombe methods 10–11.",
+            "notes": "The comment cites Newcombe (1998), method 4, for the single-proportion interval, but the current reference ID is the separate independent-difference article, in which method 4 is Jeffreys–Perks."
+          },
+          {
+            "source": "rStats.js protected API reference map",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+            "checkedOn": "2026-12-21",
+            "supports": "Current links and evidence paths for binomDiffCI, binomRatioCI, propTest, binomDiffEquivalenceTest, and the two sample-size APIs.",
+            "notes": "The crosswalk is protected and remains unchanged in this audit."
+          },
+          {
+            "source": "rStats.js binomDiffCI API specification",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/binom-diff-ci.json",
+            "checkedOn": "2026-12-21",
+            "supports": "The scaffold specification defines `method=\"score\"` as Newcombe's hybrid score interval, method 10.",
+            "notes": "Specification maturity is scaffold; this is not evidence of a runtime implementation."
+          },
+          {
+            "source": "rStats.js binomRatioCI API specification",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/binom-ratio-ci.json",
+            "checkedOn": "2026-12-21",
+            "supports": "The scaffold specification defines an independent-binomial risk-ratio interval with Katz log and Koopman score methods, not the conditional Wilson-derived interval in Newcombe Appendix I.",
+            "notes": "Specification maturity is scaffold; this is not evidence of a runtime implementation."
+          },
+          {
+            "source": "rStats.js binomDiffEquivalenceTest API specification",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/binom-diff-equivalence-test.json",
+            "checkedOn": "2026-12-21",
+            "supports": "The scaffold specification defines a two-one-sided-test equivalence procedure using Miettinen–Nurminen, Farrington–Manning, or Wald score/variance choices, dual to a confidence interval.",
+            "notes": "Newcombe evaluates confidence intervals but is not the primary source for the TOST algorithm."
+          },
+          {
+            "source": "rStats.js two-sample proportion sample-size API specifications",
+            "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/spec/rstats-cs/functions/hypothesis-tests/two-sample-proportion-equality.json",
+            "checkedOn": "2026-12-21",
+            "supports": "The equality and equivalence APIs are sample-size formulas explicitly attributed to Chow, Shao and Wang (2003), section 4.2, not to Newcombe's interval-comparison article.",
+            "notes": "The related equivalence specification is `two-sample-proportion-equivalence.json`; both are scaffold specifications."
+          }
+        ]
       }
     },
     "newcombe1998_independent_proportions": {
