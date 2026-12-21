@@ -36,9 +36,9 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 317 | 13 | 28 | 21 | 237 | 6 | 1 | 11 |
+| Deliberate differences | 318 | 14 | 28 | 21 | 237 | 6 | 1 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
-| Not supported | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
+| Not supported | 27 |  |  | 1 | 15 | 1 | 10 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
 | Parametric survival regression | 11 |  |  |  | 10 |  |  | 1 |
 | Sample size and power for trial designs | 28 | 5 | 5 | 5 | 13 |  |  |  |
@@ -113,7 +113,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 457 | 60 | 112 | 39 | 218 | 13 | 7 | 8 |
-| `lme4` | 61 | 8 | 10 | 7 | 33 |  | 1 | 2 |
+| `lme4` | 62 | 8 | 10 | 7 | 33 |  | 2 | 2 |
 | `emmeans` | 43 | 7 | 10 | 4 | 17 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
@@ -205,14 +205,14 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `scale` | 174 | invariance under the units: data scaled by powers of ten or two, a large common value | 23 | 101 | 1 | 47 |  |  | 2 |
 | `ties` | 70 | ties and tied ranks | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
 | `degenerate` | 253 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 64 | 23 | 119 | 12 | 1 | 15 |
-| `missing` | 165 | missing values (NA, NaN in data) | 1 | 59 | 16 | 74 | 11 | 2 | 2 |
+| `missing` | 163 | missing values (NA, NaN in data) | 1 | 59 | 16 | 74 | 11 |  | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 215 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 3 | 1 |
 | `convergence` | 242 | iterations and optimisers: where they stop, maxima, starting values | 49 | 51 | 17 | 96 | 11 | 3 | 15 |
 | `random` | 123 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 14 | 69 | 3 | 5 | 2 |
 | `exact` | 50 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 4 |  | 1 |
 | `large` | 72 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  | 1 |
-| `interface` | 113 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 74 | 4 | 5 |  |
+| `interface` | 115 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 74 | 4 | 7 |  |
 | `output` | 223 | messages, warnings, printing and labels | 7 | 42 | 18 | 133 | 10 | 3 | 10 |
 | `intervals` | 150 | confidence and prediction intervals | 17 | 36 | 20 | 61 | 9 | 5 | 2 |
 | `p-values` | 101 | p-values and test statistics | 20 | 15 | 13 | 47 | 6 |  |  |

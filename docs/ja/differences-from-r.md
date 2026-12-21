@@ -2333,8 +2333,8 @@ rStats.js にない R の機能。
 
 | 番号 | 版 | 対象 | 違い | 関連 |
 |---|---|---|---|---|
-| D0617 |  | `lmer` | `lmer`: lme4 2.0 の共分散の構造 (`diag()`・`cs()`・`ar1()` の項)、`weights`、`offset`、`subset`、`na.action` (欠測値のある行は常に除きます)、`start`、`control`。`simulate`、`confint`、`profile`。lmerTest のKenward-Roger 法、`ranova`、`ls_means`、`step`。 | 線形代数, 線形モデルと分散分析, 混合モデル, モデル選択; R: lme4, lmerTest |
-| D0618 |  | `glmer` | `glmer`: `subset`、`na.action` (欠測値のある行は常に除きます)、`control`、`mustart`、`etastart` (θ と固定効果の`start` は使えます)、quasi 族。Gamma・逆ガウス・gaussian の当てはめの分散パラメータのプロファイル (D0674。`simulate`・`confint`・`profile` は `simulateGlmer`・`confintGlmer`・`bootMerGlmer` にあります)。`nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。 | 線形モデルと分散分析, 混合モデル |
+| D0617 |  | `lmer` | `lmer`: lme4 2.0 の共分散の構造 (`diag()`・`cs()`・`ar1()` の項)。lme4 の `profile()` のオブジェクトそのもの (プロファイルの区間は method profile の `confintLmer`。`simulate`・`confint`・`bootMer` は `simulateLmer`・`confintLmer`・`bootMerLmer`)。`verbose` と `devFunOnly`。1.48.0 からは `weights`、`offset` (と `offset()` の項)、`subset`、`start`、`control` は `lmer` のオプションです (`na.action` は 1.43.0 からの `naAction`)。lmerTest の Kenward-Roger 法は `ddf: "Kenward-Roger"`、`ranova`・`ls_means`・`step` は `ranova`・`lsMeans`・`lmerStep` です。 | 線形代数, 線形モデルと分散分析, 混合モデル, モデル選択; R: lme4, lmerTest |
+| D0618 |  | `glmer` | `glmer`: quasi 族 (lme4 にもない)。Gamma・逆ガウス・gaussian の当てはめの分散パラメータのプロファイル (D0674。`simulate`・`confint`・`profile` は `simulateGlmer`・`confintGlmer`・`bootMerGlmer` にあります)。セミパラメトリック・ブートストラップ (lme4: "questionable for GLMMs")。`verbose` と `devFunOnly`。`nlmer` ([ROADMAP.ja.md](../../ROADMAP.ja.md) を参照してください)。1.48.0 からは `subset`・`control`・`mustart`・`etastart` は `glmer` のオプションです (`na.action` は 1.43.0 からの `naAction`、θ と固定効果の `start` は前からあります)。 | 線形モデルと分散分析, 混合モデル; R: lme4 |
 
 <a id="unsupported-hypothesis-tests"></a>
 
