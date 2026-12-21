@@ -19,7 +19,7 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (136)
+- [Where R is in error](#r-bug) (137)
 - [Where R fails and rStats.js returns a value](#r-fails) (407)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
 - [Deliberate differences](#design-choice) (650)
@@ -102,6 +102,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1353 | 1.35.1 | The power of two ROC curves with the bootstrap | (`powerRocTest`, 1.35.1): pROC draws one bootstrap only (its next uniform is that after var of the first curve) and its variance of the difference is negative or off (power NaN with "NaNs produced"); rStats.js bootstraps var, var and cov. | R: pROC; error of R: suspected |
 | D1431 | 1.35.1 | DescTools' JonckheereTerpstraTest with a missing value | (`jonckheereTest`, 1.43.0): DescTools leaves out an observation with an NA in x or in the groups (its p-value equals that of the data without it), as rStats.js does. The negative p-values seen in the covering arrays (-1.74, -0.17) are those of D0263 (the exact p-value on R 4.6, report R015): they occur without any missing value too (-0.196 for three groups of three with no ties, where the exact permutation p-value is 0.0036). experiments/na143-chatgpt-check2.R; experiments/fuzz1351-na-group.R (1.43.0). | R: DescTools; error of R: confirmed |
 | D1514 | 1.47.0 | boot_t_TOST's SMD bounds with glass | (`bootTTOST`; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the SMD scale to raw ones with the pooled SD (var.equal) or the average SD whatever glass says, while its t_TOST uses the SD of the group glass names (glass1: the first). rStats.js's bootTTOST converts as tTOST and t_TOST do, so with glass and SMD bounds its raw bounds (and the tests on them) differ from boot_t_TOST's; without a missing value and with equal sizes TOSTER's two SDs coincide, which hid it. experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R. | R: TOSTER; error of R: suspected |
+| D1564 | 1.48.0 | Grubbs' test: the two-sided p-value | (`grubbsTest`, `twoSided: true`; 1.48.0, rStats Studio's feedback on 1.47.0): outliers' `grubbs.test(two.sided = TRUE)` doubles the one-sided p-value and, where that is above 1, takes 2 minus it (2 min(p, 1 − p)), so the less evidence of an outlier, the smaller the two-sided p-value: a sample without outliers (one-sided p 1) gets p 0. The same in its types 10, 11 and 20 (experiments/w148/b9/01-grubbs-types-two-sided.txt). rStats.js takes min(1, 2p), as before where the one-sided p is at most 0.5 (where R's agrees); before 1.48.0 it gave R's value. Report R084 (draft). | R: outliers; error of R: confirmed; reports: R084 |
 
 <a id="r-bug-multiple-comparisons"></a>
 

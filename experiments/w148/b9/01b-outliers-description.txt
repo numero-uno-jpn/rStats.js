@@ -1,0 +1,9 @@
+Package: outliers
+Version: 0.15
+Date: 2022-03-26
+Maintainer: Lukasz Komsta <lukasz.komsta@umlub.pl>
+BugReports: (none)
+URL: https://www.R-project.org, http://www.komsta.net/
+License: GPL (>= 2)
+Packaged: 2022-03-26 08:10:08 UTC; root
+Date/Publication: 2022-03-26 09:00:02 UTC

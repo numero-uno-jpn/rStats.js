@@ -1,0 +1,236 @@
+grubbs.test              package:outliers              R Documentation
+
+_G_r_u_b_b_s _t_e_s_t_s _f_o_r _o_n_e _o_r _t_w_o _o_u_t_l_i_e_r_s _i_n _d_a_t_a _s_a_m_p_l_e
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     Performs Grubbs' test for one outlier, two outliers on one tail,
+     or two outliers on opposite tails, in small sample.
+
+_U_s_a_g_e:
+
+     grubbs.test(x, type = 10, opposite = FALSE, two.sided = FALSE)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       x: a numeric vector for data values.
+
+opposite: a logical indicating whether you want to check not the value
+          with largest difference from the mean, but opposite (lowest,
+          if most suspicious is highest etc.)
+
+    type: Integer value indicating test variant. 10 is a test for one
+          outlier (side is detected automatically and can be reversed
+          by ‘opposite’ parameter). 11 is a test for two outliers on
+          opposite tails, 20 is test for two outliers in one tail.
+
+two.sided: Logical value indicating if there is a need to treat this
+          test as two-sided.
+
+_D_e_t_a_i_l_s:
+
+     The function can perform three tests given and discussed by Grubbs
+     (1950).
+
+     First test (10) is used to detect if the sample dataset contains
+     one outlier, statistically different than the other values. Test
+     is based by calculating score of this outlier G (outlier minus
+     mean and divided by sd) and comparing it to appropriate critical
+     values. Alternative method is calculating ratio of variances of
+     two datasets - full dataset and dataset without outlier. The
+     obtained value called U is bound with G by simple formula.
+
+     Second test (11) is used to check if lowest and highest value are
+     two outliers on opposite tails of sample. It is based on
+     calculation of ratio of range to standard deviation of the sample.
+
+     Third test (20) calculates ratio of variance of full sample and
+     sample without two extreme observations. It is used to detect if
+     dataset contains two outliers on the same tail.
+
+     The p-values are calculated using ‘qgrubbs’ function.
+
+_V_a_l_u_e:
+
+statistic: the value statistic. For type 10 it is difference between
+          outlier and the mean divided by standard deviation, and for
+          type 20 it is sample range divided by standard deviation.
+          Additional value U is ratio of sample variances with and
+          withour suspicious outlier.  According to Grubbs (1950) these
+          values for type 10 are bound by simple formula and only one
+          of them can be used, but function gives both. For type 20 the
+          G is the same as U.
+
+ p.value: the p-value for the test.
+
+alternative: a character string describing the alternative hypothesis.
+
+  method: a character string indicating what type of test was
+          performed.
+
+data.name: name of the data argument.
+
+_A_u_t_h_o_r(_s):
+
+     Lukasz Komsta
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Grubbs, F.E. (1950). Sample Criteria for testing outlying
+     observations. Ann. Math. Stat. 21, 1, 27-58.
+
+_S_e_e _A_l_s_o:
+
+     ‘dixon.test’, ‘chisq.out.test’
+
+_E_x_a_m_p_l_e_s:
+
+     set.seed(1234)
+     x = rnorm(10)
+     grubbs.test(x)
+     grubbs.test(x,type=20)
+     grubbs.test(x,type=11)
+     
+
+qgrubbs                package:outliers                R Documentation
+
+_C_a_l_c_u_l_a_t_e _c_r_i_t_i_c_a_l _v_a_l_u_e_s _a_n_d _p-_v_a_l_u_e_s _f_o_r _G_r_u_b_b_s _t_e_s_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function is designed to calculate critical values for Grubbs
+     tests for outliers detecting and to approximate p-values
+     reversively.
+
+_U_s_a_g_e:
+
+     qgrubbs(p, n, type = 10, rev = FALSE)
+     pgrubbs(q, n, type = 10)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       p: vector of probabilities.
+
+       q: vector of quantiles.
+
+       n: sample size.
+
+    type: Integer value indicating test variant. 10 is a test for one
+          outlier (side is detected automatically and can be reversed
+          by ‘opposite’ parameter). 11 is a test for two outliers on
+          opposite tails, 20 is test for two outliers in one tail.
+
+     rev: if set to TRUE, function ‘qgrubbs’ acts as ‘pgrubbs’.
+
+_D_e_t_a_i_l_s:
+
+     The critical values for test for one outlier is calculated
+     according to approximations given by Pearson and Sekar (1936). The
+     formula is simply reversed to obtain p-value.
+
+     The values for two outliers test (on opposite sides) are
+     calculated according to David, Hartley, and Pearson (1954). Their
+     formula cannot be rearranged to obtain p-value, thus such values
+     are obtained by ‘uniroot’.
+
+     For test checking presence of two outliers at one tail, the
+     tabularized distribution (Grubbs, 1950) is used, and
+     approximations of p-values are interpolated using ‘qtable’.
+
+_V_a_l_u_e:
+
+     A vector of quantiles or p-values.
+
+_A_u_t_h_o_r(_s):
+
+     Lukasz Komsta
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Grubbs, F.E. (1950). Sample Criteria for testing outlying
+     observations. Ann. Math. Stat. 21, 1, 27-58.
+
+     Pearson, E.S., Sekar, C.C. (1936). The efficiency of statistical
+     tools and a criterion for the rejection of outlying observations.
+     Biometrika, 28, 3, 308-320.
+
+     David, H.A, Hartley, H.O., Pearson, E.S. (1954). The distribution
+     of the ratio, in a single normal sample, of range to standard
+     deviation. Biometrika, 41, 3, 482-493.
+
+_S_e_e _A_l_s_o:
+
+     ‘grubbs.test’
+
+
+qgrubbs                package:outliers                R Documentation
+
+_C_a_l_c_u_l_a_t_e _c_r_i_t_i_c_a_l _v_a_l_u_e_s _a_n_d _p-_v_a_l_u_e_s _f_o_r _G_r_u_b_b_s _t_e_s_t_s
+
+_D_e_s_c_r_i_p_t_i_o_n:
+
+     This function is designed to calculate critical values for Grubbs
+     tests for outliers detecting and to approximate p-values
+     reversively.
+
+_U_s_a_g_e:
+
+     qgrubbs(p, n, type = 10, rev = FALSE)
+     pgrubbs(q, n, type = 10)
+     
+_A_r_g_u_m_e_n_t_s:
+
+       p: vector of probabilities.
+
+       q: vector of quantiles.
+
+       n: sample size.
+
+    type: Integer value indicating test variant. 10 is a test for one
+          outlier (side is detected automatically and can be reversed
+          by ‘opposite’ parameter). 11 is a test for two outliers on
+          opposite tails, 20 is test for two outliers in one tail.
+
+     rev: if set to TRUE, function ‘qgrubbs’ acts as ‘pgrubbs’.
+
+_D_e_t_a_i_l_s:
+
+     The critical values for test for one outlier is calculated
+     according to approximations given by Pearson and Sekar (1936). The
+     formula is simply reversed to obtain p-value.
+
+     The values for two outliers test (on opposite sides) are
+     calculated according to David, Hartley, and Pearson (1954). Their
+     formula cannot be rearranged to obtain p-value, thus such values
+     are obtained by ‘uniroot’.
+
+     For test checking presence of two outliers at one tail, the
+     tabularized distribution (Grubbs, 1950) is used, and
+     approximations of p-values are interpolated using ‘qtable’.
+
+_V_a_l_u_e:
+
+     A vector of quantiles or p-values.
+
+_A_u_t_h_o_r(_s):
+
+     Lukasz Komsta
+
+_R_e_f_e_r_e_n_c_e_s:
+
+     Grubbs, F.E. (1950). Sample Criteria for testing outlying
+     observations. Ann. Math. Stat. 21, 1, 27-58.
+
+     Pearson, E.S., Sekar, C.C. (1936). The efficiency of statistical
+     tools and a criterion for the rejection of outlying observations.
+     Biometrika, 28, 3, 308-320.
+
+     David, H.A, Hartley, H.O., Pearson, E.S. (1954). The distribution
+     of the ratio, in a single normal sample, of range to standard
+     deviation. Biometrika, 41, 3, 482-493.
+
+_S_e_e _A_l_s_o:
+
+     ‘grubbs.test’
+
+

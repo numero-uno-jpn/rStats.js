@@ -123,7 +123,7 @@
                 "required": false,
                 "tsType": "boolean",
                 "default": false,
-                "description": "Use a two-sided p-value. Default false.",
+                "description": "Use a two-sided p-value: twice the one-sided p-value, at most 1. Default false. (outliers' `grubbs.test` reflects a\ndoubled p-value above 1 to 2 minus it, so a sample without outliers gets a two-sided p near 0; rStats.js does not,\nfrom 1.48.0.)",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -224,7 +224,7 @@
         "id": "pValue",
         "type": "number",
         "tsType": "number",
-        "description": "P-value for the selected tail and sidedness.",
+        "description": "P-value for the selected tail and sidedness: the one-sided upper-tail probability of G, or with `twoSided` twice\nthat, at most 1.",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -497,7 +497,7 @@
         "widget": "checkbox",
         "order": 4,
         "label": "Two-sided p-value",
-        "help": "Use a two-sided p-value. Default false.",
+        "help": "Use a two-sided p-value: twice the one-sided p-value, at most 1. Default false.",
         "localized": {
           "ja": {
             "label": "両側 p 値",
