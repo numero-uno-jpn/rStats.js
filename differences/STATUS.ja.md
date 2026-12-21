@@ -2,17 +2,17 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1554 件 (箇条書き 1112、表の行 442)、報告 79 件。
+項目 1557 件 (箇条書き 1115、表の行 442)、報告 79 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
-| `r-inaccurate` | 234 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 406 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-inaccurate` | 235 | R の数値が不正確 (rStats.js の方が真の値に近い) |
+| `r-fails` | 407 | R が止まる・NA などを返す (rStats.js は値を返す) |
 | `r-bug` | 134 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 648 | rStats.js の設計上の選択 |
-| `matched` | 62 | R に合わせたもの (R の癖も含む) |
+| `matched` | 63 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
 | `note` | 35 | 背景の説明 |
 
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1407 | 該当しない |
-| `suspected` | 86 | 疑い |
+| `n/a` | 1408 | 該当しない |
+| `suspected` | 88 | 疑い |
 | `confirmed` | 53 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 1 | 調査中 |
 
 ## 確認
 
-確認済み 1554 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1557 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -56,7 +56,7 @@
 | Tobit 回帰・ベータ回帰・対数線形モデル (1.17.0) | 38 | 3 | 9 | 4 | 18 | 3 | 1 |  |
 | 管理図と一対比較 (1.18.0) | 35 | 1 | 9 | 2 | 19 | 2 |  | 2 |
 | 時間依存 ROC (1.19.0) | 20 |  | 4 | 1 | 13 | 1 |  | 1 |
-| 時系列とメタ分析 (1.20.0) | 59 | 3 | 8 | 12 | 28 | 1 | 1 | 6 |
+| 時系列とメタ分析 (1.20.0) | 62 | 4 | 9 | 12 | 28 | 2 | 1 | 6 |
 | 描画用のデータ (1.21.0) | 14 | 1 |  |  | 12 |  | 1 |  |
 | モデル式 (1.22.0) | 8 |  | 1 |  | 3 | 1 | 3 |  |
 | 推定周辺平均 (1.23.0) | 34 | 4 | 6 | 2 | 17 |  | 4 | 1 |
@@ -98,7 +98,7 @@
 | 推定周辺平均 (`estimated-marginal-means`) | 49 | 6 | 11 | 4 | 22 |  | 5 | 1 |
 | 因果推論 (`causal-inference`) | 44 | 1 | 3 |  | 37 |  | 2 | 1 |
 | 多変量解析 (`multivariate-analysis`) | 65 | 4 | 12 | 11 | 29 | 3 | 1 | 5 |
-| 時系列 (`time-series`) | 80 | 7 | 8 | 21 | 35 | 2 |  | 7 |
+| 時系列 (`time-series`) | 83 | 8 | 9 | 21 | 35 | 3 |  | 7 |
 | 平滑化 (`smoothing`) | 40 |  | 5 | 12 | 20 |  | 1 | 2 |
 | 描画用のデータ (`plot-data`) | 19 |  | 2 | 1 | 14 |  | 2 |  |
 | 線形代数 (`linear-algebra`) | 58 | 2 | 22 | 1 | 21 | 8 | 2 | 2 |
@@ -112,7 +112,7 @@
 
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 459 | 59 | 112 | 40 | 221 | 13 | 6 | 8 |
+| `base-r` | 455 | 59 | 112 | 39 | 218 | 13 | 6 | 8 |
 | `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
 | `emmeans` | 40 | 7 | 10 | 3 | 16 |  | 3 | 1 |
@@ -120,6 +120,7 @@
 | `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
 | `meta` | 25 | 2 | 6 | 2 | 14 | 1 |  |  |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
+| `forecast` | 22 | 1 | 2 | 7 | 8 | 2 |  | 2 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
 | `pROC` | 18 | 3 | 2 | 3 | 9 |  | 1 |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
@@ -131,7 +132,6 @@
 | `pwr` | 13 | 1 | 9 |  | 3 |  |  |  |
 | `TOSTER` | 13 | 1 | 4 | 3 | 5 |  |  |  |
 | `extraDistr` | 12 | 4 | 6 |  | 2 |  |  |  |
-| `forecast` | 12 |  |  | 4 | 5 | 1 |  | 2 |
 | `ordinal` | 12 | 1 | 4 | 2 | 4 |  |  | 1 |
 | `sandwich` | 12 | 1 |  |  | 11 |  |  |  |
 | `stats4` | 12 | 2 | 6 |  | 4 |  |  |  |
@@ -201,22 +201,22 @@
 |---|---|---|---|---|---|---|---|---|---|
 | `tail` | 105 | 遠い裾と非常に小さい確率 | 54 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 87 | 引き算や近い値による桁落ち | 39 | 16 | 3 | 20 | 3 |  | 6 |
-| `overflow` | 325 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 65 | 2 |  | 4 |
+| `overflow` | 326 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 66 | 2 |  | 4 |
 | `scale` | 174 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 101 | 1 | 47 |  |  | 2 |
 | `ties` | 70 | 同順位 | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
-| `degenerate` | 246 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 63 | 21 | 118 | 10 | 2 | 13 |
-| `missing` | 160 | 欠測値 (データの NA・NaN) | 1 | 59 | 15 | 71 | 10 | 2 | 2 |
+| `degenerate` | 248 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 64 | 21 | 118 | 11 | 2 | 13 |
+| `missing` | 163 | 欠測値 (データの NA・NaN) | 1 | 59 | 16 | 72 | 11 | 2 | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 214 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
-| `convergence` | 240 | 反復と最適化: 止まる所、最大点、初期値 | 48 | 51 | 17 | 96 | 11 | 3 | 14 |
+| `convergence` | 241 | 反復と最適化: 止まる所、最大点、初期値 | 49 | 51 | 17 | 96 | 11 | 3 | 14 |
 | `random` | 120 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 49 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 3 |  | 1 |
 | `large` | 71 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  |  |
-| `interface` | 111 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 8 | 73 | 4 | 4 |  |
+| `interface` | 112 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 9 | 73 | 4 | 4 |  |
 | `output` | 218 | メッセージ、警告、表示、ラベル | 7 | 42 | 18 | 131 | 10 | 2 | 8 |
 | `intervals` | 148 | 信頼区間と予測区間 | 17 | 36 | 18 | 61 | 8 | 6 | 2 |
 | `p-values` | 100 | p 値と検定統計量 | 20 | 15 | 12 | 47 | 6 |  |  |
-| `r-version` | 70 | R やパッケージの版による | 26 | 11 | 15 | 12 | 4 |  | 2 |
+| `r-version` | 71 | R やパッケージの版による | 26 | 11 | 15 | 13 | 4 |  | 2 |
 | `platform` | 9 | 環境による (FMA、libm、x86_64 と arm64、BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | 定数や臨界値の表 |  |  |  | 1 |  |  |  |
 | `weights` | 155 | 重み (ケース・度数・抽出) | 11 | 39 | 11 | 77 | 9 | 5 | 3 |
@@ -271,6 +271,7 @@
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 68 | 9 | 13 | 14 | 18 | 8 | 2 | 4 |
+| 1.48.0 | 3 | 1 | 1 |  |  | 1 |  |  |
 
 ## R やパッケージの作者への報告
 
@@ -282,14 +283,14 @@
 | R004 | coxme | The penalized df of a correlated first term with sparse levels does not follow from coxme's own variance matrix | 送付済み | 2026-11-29 | 2026-12-15 | D0866 |
 | R005 | pROC | var(method = "obuchowski") omits the A-B covariance term (var(r) != cov(r, r)) | 修正しない | 2026-11-30 | 2026-12-15 | D0890 |
 | R006 | urca | ur.pp builds the statistic with y_t instead of y_{t-1} (and a 1:0 loop with use.lag = 0) | 送付済み | 2026-11-27 | 2026-12-15 | D0804 |
-| R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 取り下げ |  | 2026-12-01 | D0804 |
+| R007 | forecast | ocsb.test compares lags 1..maxlag on a common sample and reports and uses one lag less (off by one) | 取り下げ |  | 2026-12-21 | D0804 |
 | [R008](https://github.com/robjhyndman/forecast/issues/1339) | forecast | Bug in forecast.ets: Damping parameter phi is delayed by one step for analytical forecasts in Class 3 models (ETS(M,Ad,M)) | 修正済み | 2026-11-27 | 2026-12-21 | D0801 |
-| R009 | forecast | croston() forecasts from the state before the last observation | 取り下げ |  | 2026-12-01 | D0805 |
+| R009 | forecast | croston() forecasts from the state before the last observation | 取り下げ |  | 2026-12-21 | D0805 |
 | R010 | R (stats) | ansari.test(conf.int = TRUE) with ties and an exact test: error "object 'cint' not found" | 文案あり |  | 2026-11-30 | D0242, D0244 |
 | [R011](https://bugs.r-project.org/show_bug.cgi?id=19388) | R (stats) | The third derivative divides by h once instead of h^2 | 送付済み | 2026-12-01 | 2026-12-15 | D0574 |
 | R012 | MASS | predict.polr ignores the offset of newdata | 送付済み | 2026-11-20 | 2026-12-15 |  |
 | R013 | forecast | auto.arima skips the neighbours without the constant after ARIMA(0,d,0) without one | 取り下げ |  | 2026-12-01 | D0803 |
-| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 取り下げ |  | 2026-12-01 | D0807 |
+| R014 | forecast | meanf with missing values uses the length instead of the number of observed values | 取り下げ |  | 2026-12-21 | D0807 |
 | R015 | DescTools | JonckheereTerpstraTest: two-sided p-values above 1 and negative exact p-values on R 4.6 | 文案あり |  | 2026-11-30 | D0262, D0263 |
 | R016 | epiR | epi.2by2 (OR.strata.score): The score interval of the odds ratio is searched in steps from 1.1 times the estimate | 文案あり |  | 2026-11-30 | D0068 |
 | R017 | Exact | exact.test(method = "boschloo"), two-sided "square": The rejection region is completed by Barnard's convexity | 文案あり |  | 2026-11-30 | D0071 |
@@ -315,7 +316,7 @@
 | R037 | R (stats) | integrate over reversed infinite ranges: integrate | 文案あり |  | 2026-11-30 | D0374 |
 | R038 | epiR | epi.ssequb, epi.ssequc, epi.sssupb: Sample size and power for trial designs | 文案あり |  | 2026-11-30 | D0658, D0660, D0661 |
 | R039 | exact2x2 | power of the paired 2 x 2 test with errbound = 0: The power at errbound = 0 is not the exact power | 文案あり |  | 2026-11-30 | D0663 |
-| R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 取り下げ |  | 2026-12-01 | D0805 |
+| R040 | forecast | easter(easter.mon = TRUE) misplaces the Easter shares depending on the start of the series | 取り下げ |  | 2026-12-21 | D0805 |
 | R041 | forecast | hw(initial = "simple"): the intervals put the Holt-Winters beta* into the ets variance as beta | 文案あり |  | 2026-12-01 | D0805 |
 | R042 | forecast | thetaf with a seasonal adjustment: the interval width is not reseasonalised | 文案あり |  | 2026-12-01 | D0805 |
 | [R043](https://bugs.r-project.org/show_bug.cgi?id=19293) | R (stats) | fisher.test: 2x2 confidence limits and conditional MLE are inaccurate because uniroot() is called with its default tolerance | 修正済み | 2026-11-09 | 2026-12-07 | D0061 |
@@ -442,11 +443,13 @@
 | D0799 | 確定 |  | R001 | predictHoltWinters の乗法の区間: 季節の係数を巡回的にとります (R は固定の位置から読みます。R Bugzilla 19369)。 |
 | D0800 | 確定 |  | R002 | stl の頑健化の重み: \|R\| の正しい中央値の 6 倍 (R は偶数の長さの一部で違う順序統計量をとります。R Bugzilla 19370)。 |
 | D0801 | 確定 | forecast | R008, R044 | forecastEts: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。 ets の減衰傾向の amse も同じです。 forecast 9.1.0 … |
-| D0803 | 確定 |  | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 |
+| D0803 | 確定 | forecast | R013 | autoArima の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの 近傍を飛ばします)。 forecast 9.1.0 はそう探索します … |
+| D1556 | 疑い | forecast |  | 鞍点で止まる auto.arima の候補の当てはめ (autoArima; 1.48.0、forecast 9.1.0): LakeHuron で forecast 9.1.0 の探索 (今は rStats.js … |
 | D0804 | 確定 | forecast | R006, R007 | ndiffs(test = "pp") は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。 ラグの選び方を指定した ocsbTest は … |
-| D0805 | 確定 |  | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
+| D1555 | 疑い | forecast |  | ラグを選ぶ短い系列での nsdiffs と ocsb.test (nsdiffs、ocsbTest; 1.48.0、forecast 9.1.0): forecast 9.1.0 の ocsb.test は … |
+| D0805 | 確定 | forecast | R009, R040, R041, R042 | croston は最後の観測の後の状態から予測します。四半期の easter(easterMon = true) は各四半期に割り当てます。 holt(initial = "simple") と hw(initial … |
 | D1518 | 疑い | metafor |  | 切片のない rma: yi を中心化したかのような Q_E と τ² (rma の intercept: false; 1.47.0): metafor の rma … |
-| D0807 | 確定 | base-r | R014 | 欠測のある meanf: 区間に観測値の数を使います (R は長さを使います)。 |
+| D0807 | 確定 | forecast | R014 | 欠測のある meanf: 区間に観測値の数を使います (R は長さを使います)。 forecast 9.1.0 も同じです (R014): 1.48.0 から照合は一致します。 |
 | D1248 | 疑い | base-r |  | 1000 年より前の暦 (easter、bizdays; 1.35.1): R のその年の日付は解釈できないので ("character string is not in a standard unambiguous … |
 | D1249 | 疑い | base-r |  | 観測が 1 つ、または定数の応答での cvLm (cvLm, 1.35.1): 観測が 1 つのとき、自由度調整済み R² は rStats.js では NaN (残差の自由度がない)、R では 0 です。R の QR … |
 | D1251 | 疑い | base-r |  | h が 1 未満の fourier (fourier, 1.35.1): rStats.js ではエラーです。R の行 n + 1 から n + h は逆順に数えます (h = 0 では行 n + 1 と n、h = … |

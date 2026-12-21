@@ -105,7 +105,8 @@ export function etsFilter(y: readonly number[], spec: EtsSpec, par: EtsParameter
   for (let t = 0; t < n; t++) {
     const T = trend === "N" ? l : trend === "A" ? l + ph * b : l * b ** ph;
     const sm = season === "N" ? 0 : s[m - 1]!;
-    // a missing value: the states move on without a correction (the error 0), and it is left out of the likelihood (log 108)
+    // a missing value: the states move on without a correction (the error 0), and its error is left out of the sum of
+    // squares (log 108); for multiplicative errors log|mu| is counted there too, as R's (1.48.0 A1, D1557)
     const miss = Number.isNaN(y[t]!);
     const mt = season === "N" ? T : season === "A" ? T + sm : T * sm;
     mu[t] = mt;
@@ -135,13 +136,18 @@ export function etsFilter(y: readonly number[], spec: EtsSpec, par: EtsParameter
       }
     }
     e[t] = miss ? NaN : ee;
-    if (!miss) { nObs++; sse += ee * ee; if (error === "M") sumLogMu += Math.log(Math.abs(mt)); }
+    if (!miss) { nObs++; sse += ee * ee; }
+    if (error === "M") sumLogMu += Math.log(Math.abs(mt));
     l = ln; b = bn;
     if (season !== "N") s = [sn, ...s.slice(0, m - 1)];
     states.push(row());
   }
   // n the length including missing values, as R's (log 108: R's log-likelihood with an NA is -0.5 n log(sse) with n
-  // = 72 for 71 observations, equal to 1e-15)
+  // = 72 for 71 observations, equal to 1e-15), and the sum of log|mu| over every time, the missing ones too, as R's
+  // (experiments/w148/a1/03-ets-na-91.txt: R's value minus that over the observed times is -log|mu| at the missing
+  // time). Both count the missing times, so that the criteria of every model move by the same 2 n log c when the
+  // series is divided by c (unscaleFit) and the comparison of additive and multiplicative models does not depend on
+  // the scale; 1.47.0 left the missing times out of the sum of log|mu| only (D1557)
   void nObs;
   const lik = n * Math.log(sse) + (error === "M" ? 2 * sumLogMu : 0);
   return { e, mu, states, lik, sse };
@@ -172,7 +178,8 @@ function etsLik(y: readonly number[], spec: EtsSpec, par: EtsParameters, sbuf: F
       ee = miss ? 0 : (y[t]! - mt) / mt;
       if (season === "A") { ln = T + al * mt * ee; bn = trend === "N" ? b : trend === "A" ? ph * b + be * mt * ee : b ** ph + (be * mt * ee) / l; sn = sm + ga * mt * ee; }
       else { ln = T * (1 + al * ee); bn = trend === "N" ? b : trend === "A" ? ph * b + be * T * ee : b ** ph * (1 + be * ee); sn = season === "M" ? sm * (1 + ga * ee) : sm; }
-      if (!miss) sumLogMu += Math.log(mt);
+      // (the missing times too, as etsFilter)
+      sumLogMu += Math.log(mt);
     }
     if (!miss) { nObs++; sse += ee * ee; }
     l = ln; b = bn;
@@ -574,7 +581,9 @@ function unscaleFit(fs: EtsResult, c: number, lambda: number | null, biasadj: bo
  * likelihood within the usual bounds and the admissible region (R's optimiser can stop earlier). As R's, a constant
  * series without missing values and with no model given is simple exponential smoothing (method "Simple exponential
  * smoothing", alpha 0.99999, the criteria NaN), and fixed smoothing parameters outside the usual bounds are an error
- * whether the model has the component or not.
+ * whether the model has the component or not. Missing values are skipped by the filter (the states move on without a
+ * correction); the log-likelihood counts them as R's: n is the length of the series, and for multiplicative errors
+ * log|mu| at the missing times is included.
  * Equivalent to `forecast::ets()` in R.
  *
  * @category Time series

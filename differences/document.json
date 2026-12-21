@@ -8081,7 +8081,23 @@
     },
     {
       "kind": "entry",
+      "id": "D1556",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
       "id": "D0804",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1555",
       "before": {
         "en": [],
         "ja": []
@@ -8314,6 +8330,14 @@
     {
       "kind": "entry",
       "id": "D0957",
+      "before": {
+        "en": [],
+        "ja": []
+      }
+    },
+    {
+      "kind": "entry",
+      "id": "D1557",
       "before": {
         "en": [],
         "ja": []

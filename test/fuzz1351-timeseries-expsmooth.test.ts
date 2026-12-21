@@ -132,13 +132,6 @@ const rChoseOtherDamping = (c: FuzzCase): boolean => {
     return fit(rDamped) >= fit(!rDamped);
   } catch { return false; }
 };
-/** ets: rStats.js's and R's criteria (the case's ic) within 1e-4 relative: two models nearly tied */
-const nearTie = (c: FuzzCase): boolean => {
-  const v = ours(c); const r = c.r.value as Record<string, unknown> | undefined;
-  if (v === undefined || r === undefined) return false;
-  const ic = String(c.opts.ic ?? "aicc"); const a = Number(v[ic]); const e = nums(r[ic])[0]!;
-  return Number.isFinite(a) && Number.isFinite(e) && Math.abs(a - e) <= 1e-4 * Math.max(1, Math.abs(e));
-};
 /** the largest relative difference of a field below tol */
 const within = (c: FuzzCase, field: string, tol: number): boolean => {
   const v = ours(c); const e = nums((c.r.value as Record<string, unknown> | undefined)?.[field]);
@@ -161,7 +154,8 @@ const KNOWN: KnownFuzz[] = [
   // (D0808's case of R's error far from unit scale, #397, and D0802's other damping, #379: forecast 9.1.0 fits #397,
   // whose Box-Cox transformation is constant, and chooses rStats.js's model for #379, 385, 387 and 518)
   { fn: "ets", when: (c) => betterOptimum(c), reason: "D0802: R's optimiser stops at a worse point (or does not reach the better model): rStats.js's chosen fit has the smaller information criterion" },
-  { fn: "ets", when: (c) => nearTie(c), reason: "D1241 (NEW-ts-33): two models whose criteria differ by less than 1e-4 relative (2e-5 here): the choice follows the optimisers' last digits" },
+  // (D1241 NEW-ts-33, two models nearly tied: the case had a missing value, and from 1.48.0 the multiplicative
+  // log-likelihood counts log|mu| at the missing times as R's, D1557, so that both choose the same model)
   { fn: "ets", when: (c) => naAmongFirst(c), reason: "D0957 and D0812: a missing value among the first 10 observations: R fits from other initial states (its fits there can have infinite log-likelihoods)" },
   { fn: "ets", when: (c) => c.opts.model === undefined && observed(c).length === series(c).length && Math.max(...observed(c).map(Math.abs)) < 1.5e-8 && (c.r.value as { method?: string } | undefined)?.method === "Simple exponential smoothing",
     reason: "D1243 (NEW-ts-27): R's ets takes a series as constant when its first value is below 1.5e-8 in size and the mean absolute difference from it is below 1.5e-8 (all.equal compares absolutely there): simple exponential smoothing for any series near 1e-300; rStats.js compares relatively (experiments/check1351-p2i-expsmooth-probe1.txt)" },
