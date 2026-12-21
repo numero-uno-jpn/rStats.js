@@ -14,3 +14,10 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - 状態の確認: 対応しない 35 件のうち D0616 は 1.47.0 で済み。1.47.0 で D1541・D1553 が加わった。見直しの表の D1443・D1436・D0678 は
   1.47.0 で直っている。照合のイメージ 4.6.2-w147 (statmod・sp・clubSandwich・logcondens) と 4.6.2-w147b (forecast 9.1.0) は手元にある。
 - worktree w148 (dev/1.48) と w148a (detached) を main 1b788c9d2 から作った。node_modules は本体への symlink。
+- Issue #597 を作った (計画の承認で了承)。
+- C: ChatGPT への指示書 briefs/w148/chatgpt-c.ja.md と依頼文。一時ブランチ chatgpt/w148-c (3198adf26 = main + 指示書) を push (ユーザーの了承)。送るのはユーザー。
+- A1 のエージェントを起動 (dev/w148-a1、土台 0716827ba、差異は D1555 から)。途中で決まりを 1 つ変えた: 新しい警告は英語だけ、カタログは P9 で 1 回 (SendMessage で伝えた)。
+- A0 (Claude) を済ませた (experiments/w148/a0/log.md): c1 の TSDoc、api-ja-extract の直し、D1551 の警告、nsdiffs の警告、デモのタイムアウト、report の Error 層。
+  W5 の残りは P9 へ。haiku の費用はここまで $0.0118 (訳 2 回)。
+- 見つけたもの (experiments/w148/found.md): ocsbTest の短い系列 (B8)、lmer の ML で残差の df 1 (B3)。
+- 残りの塊の依頼文を用意した (B3・B4・B7・B5・B2・B6・B1・B8)。
