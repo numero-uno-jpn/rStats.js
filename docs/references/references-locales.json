@@ -1375,8 +1375,8 @@
     },
     "cleveland1981": {
       "note": {
-        "ja": "ロバスト局所重み付き回帰LOWESSのプログラムと計算手順を示した短い論文。1979年の方法論論文と区別し、実装手順やプログラムの出典として参照する。",
-        "en": "A short paper presenting the LOWESS program and its computational procedure. It should be distinguished from the 1979 methodological paper and cited as a source for the program and implementation procedure.",
+        "ja": "ロバスト局所重み付き回帰LOWESSのプログラムと計算手順を示した短い論文。局所適合の実装手順や計算上の設定を確認する資料であり、ロバスト局所回帰の方法論そのものを最初に提案した論文とは役割が異なる。",
+        "en": "A short paper presenting the LOWESS program and its computational procedure. It documents implementation steps and computational settings for local fitting and serves a different role from the paper that originally introduced the methodology of robust local regression.",
         "de": "Ein kurzer Artikel, der das LOWESS-Programm und sein Berechnungsverfahren vorstellt. Er ist von der methodischen Arbeit aus dem Jahr 1979 zu unterscheiden und als Quelle für das Programm und das Implementierungsverfahren zu zitieren.",
         "es": "Artículo breve que presenta el programa LOWESS y su procedimiento computacional. Debe distinguirse del artículo metodológico de 1979 y citarse como fuente del programa y del procedimiento de implementación.",
         "fr": "Bref article présentant le programme LOWESS et sa procédure de calcul. Il doit être distingué de l'article méthodologique de 1979 et cité comme source du programme et de la procédure d'implémentation.",
@@ -1387,8 +1387,8 @@
     },
     "cleveland1990_stl": {
       "note": {
-        "ja": "LOESSの反復適用によって時系列を季節成分、トレンド成分、残差に分解するSTL手法の原著論文。ロバスト推定、季節周期、平滑化幅、欠測値への対応などの特徴を説明する。",
-        "en": "The original paper on STL, which decomposes a time series into seasonal, trend, and remainder components through repeated applications of LOESS. It describes robust estimation, seasonal periods, smoothing parameters, and handling of missing values.",
+        "ja": "LOESSの反復適用によって時系列を季節成分、トレンド成分、残差に分解するSTL手法の原著論文。季節・トレンドの平滑化幅を柔軟に指定でき、ロバスト推定、任意の整数周期、欠測値への対応を備える。",
+        "en": "The original paper on STL, which decomposes a time series into seasonal, trend, and remainder components through repeated applications of LOESS. It allows flexible specification of seasonal and trend smoothing, and includes robust estimation, arbitrary integer seasonal periods, and handling of missing values.",
         "de": "Der Originalartikel zur STL-Methode, die eine Zeitreihe durch wiederholte Anwendung von LOESS in saisonale, Trend- und Restkomponenten zerlegt. Er beschreibt robuste Schätzung, saisonale Perioden, Glättungsparameter und den Umgang mit fehlenden Werten.",
         "es": "Artículo original sobre STL, que descompone una serie temporal en componentes estacional, de tendencia y residual mediante aplicaciones repetidas de LOESS. Describe la estimación robusta, los períodos estacionales, los parámetros de suavizado y el tratamiento de valores faltantes.",
         "fr": "Article original sur la méthode STL, qui décompose une série temporelle en composantes saisonnière, tendancielle et résiduelle par applications répétées de LOESS. Il décrit l'estimation robuste, les périodes saisonnières, les paramètres de lissage et le traitement des valeurs manquantes.",
@@ -1399,8 +1399,8 @@
     },
     "clopper_pearson1934": {
       "note": {
-        "ja": "二項比率の正確な信頼区間（Clopper–Pearson区間）を提示した原著論文。二項分布に基づく信頼限界を構成し、名目被覆率を下回らない保守的な区間として知られる。",
-        "en": "The original paper presenting exact confidence limits for a binomial proportion, now known as the Clopper–Pearson interval. It constructs confidence limits based on the binomial distribution and is known for producing conservative intervals whose coverage does not fall below the nominal level.",
+        "ja": "二項比率に対する正確な信頼限界を提示した原著論文。二項分布の上下側確率を反転して区間を構成し、被覆確率が名目水準を下回らない保守的なClopper–Pearson区間の基礎となる。",
+        "en": "The original paper presenting exact confidence limits for a binomial proportion. It constructs the interval by inverting the lower- and upper-tail probabilities of the binomial distribution and forms the basis of the conservative Clopper–Pearson interval, whose coverage does not fall below the nominal level.",
         "de": "Der Originalartikel zu den exakten Konfidenzgrenzen für einen Binomialanteil, heute als Clopper-Pearson-Intervall bekannt. Er konstruiert Konfidenzgrenzen auf Grundlage der Binomialverteilung; das resultierende Intervall ist konservativ und seine Überdeckungswahrscheinlichkeit unterschreitet das nominale Niveau nicht.",
         "es": "Artículo original que presenta límites de confianza exactos para una proporción binomial, conocidos actualmente como intervalo de Clopper–Pearson. Construye los límites a partir de la distribución binomial; el intervalo resultante es conservador y su probabilidad de cobertura no queda por debajo del nivel nominal.",
         "fr": "Article original présentant les limites de confiance exactes d'une proportion binomiale, aujourd'hui connues sous le nom d'intervalle de Clopper-Pearson. Les limites sont construites à partir de la loi binomiale ; l'intervalle obtenu est conservateur et sa probabilité de couverture n'est pas inférieure au niveau nominal.",
@@ -1411,8 +1411,8 @@
     },
     "cochran_estimates1954": {
       "note": {
-        "ja": "異なる研究・実験から得られた推定値を重み付きで統合する方法を扱う論文。研究間のばらつきを評価するCochranのQ統計量の基礎となり、メタ解析における固定効果統合と異質性評価の歴史的な方法論資料である。",
-        "en": "This paper develops methods for combining estimates from different studies or experiments using weights. It is a foundational source for Cochran's Q statistic for assessing between-study variability and for fixed-effect pooling and heterogeneity assessment in meta-analysis.",
+        "ja": "複数の独立した研究・実験から得られた推定値を、その分散の逆数に基づく重みで統合する方法を扱った論文。統合推定値の周りの研究間変動を評価するCochranのQ統計量を導き、固定効果統合の下での異質性検定の基礎を与える。Qは異質性の検定統計量であり、研究間分散そのものの推定量ではない。",
+        "en": "This paper develops methods for combining estimates from independent studies or experiments using weights based on their inverse variances. It introduces Cochran's Q statistic for assessing variation among study estimates around the pooled value and provides a basis for heterogeneity testing under fixed-effect pooling. Q is a test statistic for heterogeneity, not an estimator of the between-study variance itself.",
         "de": "Diese Arbeit entwickelt gewichtete Verfahren zur Kombination von Schätzungen aus verschiedenen Studien oder Experimenten. Sie ist eine grundlegende Quelle für Cochrans Q-Statistik zur Beurteilung der Variabilität zwischen Studien sowie für Fixed-Effect-Pooling und Heterogenitätsbewertung in Metaanalysen.",
         "es": "Este artículo desarrolla métodos ponderados para combinar estimaciones procedentes de distintos estudios o experimentos. Es una fuente fundamental del estadístico Q de Cochran para evaluar la variabilidad entre estudios y para la combinación de efectos fijos y la evaluación de la heterogeneidad en metanálisis.",
         "fr": "Cet article développe des méthodes pondérées pour combiner des estimations provenant de différentes études ou expériences. Il constitue une source fondamentale de la statistique Q de Cochran, utilisée pour évaluer la variabilité interétudes, ainsi que de la combinaison à effets fixes et de l'évaluation de l'hétérogénéité en méta-analyse.",
@@ -1423,8 +1423,8 @@
     },
     "cohen1960": {
       "note": {
-        "ja": "名義尺度で2人の評価者が行った分類の一致度を、偶然一致を考慮して評価するCohenのκ係数を提示した原著論文。観測一致率と周辺分布から期待される偶然一致率を用いて一致度を補正する。",
-        "en": "The original paper introducing Cohen's kappa for assessing agreement between two raters classifying nominal-scale data while accounting for chance agreement. It adjusts observed agreement using the chance agreement expected from the marginal distributions.",
+        "ja": "名義尺度で2人の評価者が行った分類の一致度を、偶然一致を考慮して評価するCohenのκ係数を提示した原著論文。観測一致率から、各評価者の周辺分布に基づく期待偶然一致率を差し引いて補正する。",
+        "en": "The original paper introducing Cohen's kappa for assessing agreement between two raters classifying nominal-scale data while accounting for chance agreement. It adjusts observed agreement by the chance agreement expected from the marginal distributions of the two raters.",
         "de": "Der Originalartikel führt Cohens Kappa zur Beurteilung der Übereinstimmung zweier Beurteiler bei nominalskalierten Klassifikationen unter Berücksichtigung zufälliger Übereinstimmung ein. Das beobachtete Maß an Übereinstimmung wird anhand der aus den Randverteilungen erwarteten Zufallsübereinstimmung korrigiert.",
         "es": "Artículo original que introduce el coeficiente kappa de Cohen para evaluar la concordancia entre dos evaluadores que clasifican datos nominales, teniendo en cuenta la concordancia debida al azar. Ajusta la concordancia observada mediante la concordancia esperada por azar a partir de las distribuciones marginales.",
         "fr": "Article original introduisant le coefficient kappa de Cohen pour évaluer l'accord entre deux évaluateurs classant des données nominales, en tenant compte de l'accord dû au hasard. Il corrige l'accord observé à l'aide de l'accord attendu par hasard à partir des distributions marginales.",
@@ -1435,8 +1435,8 @@
     },
     "cohen1968": {
       "note": {
-        "ja": "カテゴリ間の不一致の程度に応じた重みを導入し、部分点を許容するweighted kappaを提示した論文。順序カテゴリで、隣接カテゴリの不一致と大きく離れたカテゴリの不一致を異なる重みで扱う。",
-        "en": "This paper introduces weighted kappa, assigning weights to disagreements according to their severity and allowing partial credit. For ordinal categories, it distinguishes disagreements between adjacent categories from disagreements between categories farther apart.",
+        "ja": "カテゴリ間の不一致の程度に応じた重みを導入し、部分点を許容するweighted kappaを提示した論文。順序カテゴリでは、隣接カテゴリ間の不一致と大きく離れたカテゴリ間の不一致を異なる重みで扱える。",
+        "en": "This paper introduces weighted kappa, assigning weights to disagreements according to their severity and allowing partial credit. For ordinal categories, it permits different weights for disagreements between adjacent categories and disagreements between categories farther apart.",
         "de": "Diese Arbeit führt gewichtetes Kappa ein, bei dem Abweichungen je nach Schweregrad gewichtet werden und Teilübereinstimmung berücksichtigt werden kann. Bei ordinalen Kategorien werden Abweichungen zwischen benachbarten Kategorien anders gewichtet als solche zwischen weiter auseinanderliegenden Kategorien.",
         "es": "Este artículo introduce la kappa ponderada, que asigna pesos a los desacuerdos según su gravedad y permite reconocer concordancias parciales. En categorías ordinales, diferencia los desacuerdos entre categorías adyacentes de los que se producen entre categorías más alejadas.",
         "fr": "Cet article introduit le kappa pondéré, qui attribue des poids aux désaccords selon leur importance et permet de tenir compte d'un accord partiel. Pour les catégories ordinales, il distingue les désaccords entre catégories adjacentes de ceux entre catégories plus éloignées.",
@@ -1459,8 +1459,8 @@
     },
     "cole_hernan2008": {
       "note": {
-        "ja": "周辺構造モデルで用いる逆確率重みの構成方法を解説した論文。測定された交絡と選択バイアスを調整するための重みを説明し、consistency、exchangeability、positivity、重みモデルの適切な指定という仮定を明示する。極端な重みの切り詰めはバイアスと精度のトレードオフを伴う。",
-        "en": "This paper explains construction of inverse-probability weights for marginal structural models. It describes weights for adjusting measured confounding and selection bias and states the assumptions of consistency, exchangeability, positivity, and correct specification of the weight models. Truncating extreme weights involves a bias–precision trade-off.",
+        "ja": "周辺構造モデルで用いる逆確率重みの構成方法を解説した論文。治療・曝露と打ち切りに対する重み、安定化重み、時間依存交絡の調整を扱い、consistency、exchangeability、positivity、重みモデルの適切な指定という仮定を明示する。極端な重みの切り詰めはバイアスと精度のトレードオフを伴う。",
+        "en": "This paper explains construction of inverse-probability weights for marginal structural models. It discusses weights for treatment or exposure and censoring, stabilized weights, and adjustment for time-varying confounding. It states the assumptions of consistency, exchangeability, positivity, and correct specification of the weight models; truncating extreme weights involves a bias–precision trade-off.",
         "de": "Diese Arbeit erläutert die Konstruktion inverser Wahrscheinlichkeitsgewichte für marginale Strukturmodelle. Sie beschreibt Gewichte zur Adjustierung für gemessene Confounder und Selektionsbias und nennt die Annahmen Konsistenz, Austauschbarkeit, Positivität und korrekte Spezifikation der Gewichtsmodelle. Das Trunkieren extremer Gewichte bringt einen Zielkonflikt zwischen Bias und Präzision mit sich.",
         "es": "Este artículo explica cómo construir ponderaciones por probabilidad inversa para modelos estructurales marginales. Describe ponderaciones para ajustar la confusión medida y el sesgo de selección, y explicita los supuestos de consistencia, intercambiabilidad, positividad y especificación correcta de los modelos de ponderación. La truncación de pesos extremos implica un compromiso entre sesgo y precisión.",
         "fr": "Cet article explique la construction de poids par probabilité inverse pour les modèles structurels marginaux. Il décrit les poids permettant d'ajuster la confusion mesurée et le biais de sélection, et énonce les hypothèses de cohérence, d'échangeabilité, de positivité et de spécification correcte des modèles de pondération. La troncature des poids extrêmes implique un compromis entre biais et précision.",
@@ -1471,8 +1471,8 @@
     },
     "collett2003_book": {
       "note": {
-        "ja": "二値・二項データのモデリングを扱う第2版の教科書。ロジスティック回帰、リンク関数、過分散、混合モデル、正確法など、医学研究における二値アウトカム解析を体系的に解説する。",
-        "en": "The second edition of a textbook on modeling binary and binomial data. It systematically covers logistic regression, link functions, overdispersion, mixed models, and exact methods for binary-outcome analysis in medical research.",
+        "ja": "二値・二項アウトカムのモデリングを体系的に扱う教科書。ロジスティック回帰、リンク関数、分割表、過分散、混合モデル、正確法など、医学研究における二値データ解析の理論と実務を解説する。",
+        "en": "A textbook on modelling binary and binomial outcomes. It covers logistic regression, link functions, contingency tables, overdispersion, mixed models, and exact methods, explaining both theory and practice for binary-data analysis in medical research.",
         "de": "Die zweite Auflage eines Lehrbuchs zur Modellierung binärer und binomialer Daten. Systematisch behandelt werden logistische Regression, Linkfunktionen, Überdispersion, gemischte Modelle und exakte Verfahren zur Analyse binärer Endpunkte in der medizinischen Forschung.",
         "es": "Segunda edición de un libro sobre la modelización de datos binarios y binomiales. Trata sistemáticamente la regresión logística, las funciones de enlace, la sobredispersión, los modelos mixtos y los métodos exactos para analizar resultados binarios en investigación médica.",
         "fr": "Deuxième édition d'un ouvrage consacré à la modélisation des données binaires et binomiales. Il traite systématiquement de la régression logistique, des fonctions de lien, de la surdispersion, des modèles mixtes et des méthodes exactes pour l'analyse des critères binaires en recherche médicale.",
@@ -1483,8 +1483,8 @@
     },
     "collett2015_book": {
       "note": {
-        "ja": "医学研究における生存時間データのモデリングを扱う第3版の教科書。Kaplan–Meier法、Cox回帰、パラメトリック生存モデル、時間依存共変量、モデル診断などを解説する。",
-        "en": "The third edition of a textbook on modeling survival data in medical research. It covers Kaplan–Meier estimation, Cox regression, parametric survival models, time-dependent covariates, and model diagnostics.",
+        "ja": "医学研究における生存時間データのモデリングを扱う教科書。Kaplan–Meier法、Cox回帰、パラメトリック生存モデル、モデル診断、時間依存共変量、区間打ち切り、フレイルティ、競合リスク、反復イベントなどを解説する。",
+        "en": "A textbook on modelling survival data in medical research. It covers Kaplan–Meier estimation, Cox regression, parametric survival models, model diagnostics, time-dependent covariates, interval censoring, frailty, competing risks, and recurrent events.",
         "de": "Die dritte Auflage eines Lehrbuchs zur Modellierung von Überlebenszeitdaten in der medizinischen Forschung. Behandelt werden Kaplan-Meier-Schätzung, Cox-Regression, parametrische Überlebensmodelle, zeitabhängige Kovariaten und Modelldiagnostik.",
         "es": "Tercera edición de un libro sobre la modelización de datos de supervivencia en investigación médica. Abarca la estimación de Kaplan–Meier, la regresión de Cox, los modelos paramétricos de supervivencia, las covariables dependientes del tiempo y el diagnóstico de modelos.",
         "fr": "Troisième édition d'un ouvrage sur la modélisation des données de survie en recherche médicale. Il traite de l'estimation de Kaplan-Meier, de la régression de Cox, des modèles paramétriques de survie, des covariables dépendantes du temps et du diagnostic des modèles.",
@@ -1519,8 +1519,8 @@
     },
     "conover1999_book": {
       "note": {
-        "ja": "ノンパラメトリック統計の実務的手法をまとめた第3版の教科書。二項分布、分割表、順位検定、Kolmogorov–Smirnov型検定などを扱い、Fisher正確検定、Mantel–Haenszel法、Kaplan–Meier推定、Jonckheere–Terpstra検定、ブートストラップも含む。",
-        "en": "The third edition of a practical textbook on nonparametric statistics. It covers binomial procedures, contingency tables, rank tests, and Kolmogorov–Smirnov-type tests, including Fisher's exact test, the Mantel–Haenszel method, Kaplan–Meier estimation, the Jonckheere–Terpstra test, and bootstrap methods.",
+        "ja": "ノンパラメトリック統計の実務的手法を体系的にまとめた教科書。二項分布に基づく検定、分割表、順位検定、Kolmogorov–Smirnov型検定などを扱い、Fisher正確検定、Mantel–Haenszel法、Kaplan–Meier推定、順序代替仮説の検定、ブートストラップも含む。",
+        "en": "A practical textbook systematizing nonparametric statistical methods. It covers tests based on the binomial distribution, contingency tables, rank tests, and Kolmogorov–Smirnov-type tests, including Fisher's exact test, the Mantel–Haenszel method, Kaplan–Meier estimation, tests for ordered alternatives, and bootstrap methods.",
         "de": "Die dritte Auflage eines praxisorientierten Lehrbuchs zur nichtparametrischen Statistik. Behandelt werden Binomialverfahren, Kontingenztafeln, Rangtests und Tests vom Kolmogorov-Smirnov-Typ, darunter Fishers exakter Test, das Mantel-Haenszel-Verfahren, Kaplan-Meier-Schätzung, der Jonckheere-Terpstra-Test und Bootstrap-Verfahren.",
         "es": "Tercera edición de un libro práctico sobre estadística no paramétrica. Abarca procedimientos binomiales, tablas de contingencia, pruebas de rangos y pruebas del tipo Kolmogorov–Smirnov, incluidas la prueba exacta de Fisher, el método de Mantel–Haenszel, la estimación de Kaplan–Meier, la prueba de Jonckheere–Terpstra y métodos bootstrap.",
         "fr": "Troisième édition d'un ouvrage pratique sur les statistiques non paramétriques. Il traite des procédures binomiales, des tableaux de contingence, des tests de rangs et des tests de type Kolmogorov-Smirnov, notamment le test exact de Fisher, la méthode de Mantel-Haenszel, l'estimation de Kaplan-Meier, le test de Jonckheere-Terpstra et les méthodes bootstrap.",
