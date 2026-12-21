@@ -19,10 +19,15 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 - **A0 (Claude) は済み** (experiments/w148/a0/): c1 の TSDoc、api-ja-extract (移った鍵の訳を保つ・使われないファイルを消す・重複で止まる)、
   D1551 の警告、nsdiffs の警告 (forecast と同じ)、デモの 30 秒のタイムアウトで一つ前の版へ、report の Error 層 (RB2)。W5 の残りは P9 へ。
   A0 の差異 1 件は A1 の取り込みの後に番号を付ける (experiments/w148/a0/pending-differences.md の D-A0-1、コードと試験のコメントも)。
-- **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ。
-  A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。次は B9 を起動。
-- **C:** ChatGPT への依頼 (ブランチ chatgpt/w148-c、指示書 briefs/w148/chatgpt-c.ja.md、依頼文 experiments/w148/request-chatgpt-c.ja.md) は
-  push 済み、ユーザーが送る。答え experiments/w148/c/answer.md の SHA が来たら fetch して読み、R で確かめる。
+- **B9 (Studio の 1.47.0 への意見) は取り込み済み** (merge a5cab283f、D1564〜D1566、報告 R084 は下書き)。判断待ち 7 件は推奨どおり (ユーザー)。
+  Studio への補足 (netleague は netleague(fit, { exponentiate }) で) experiments/w148/studio/note-netleague.ja.md はユーザーが渡す。
+- **次にやること: B3 (混合) を起動する。** `git -C .claude/worktrees/w148a switch -c dev/w148-b3 dev/1.48`、依頼文は request-agent-template.ja.md の本文 +
+  request-agent-b3.ja.md (ブランチ・土台のコミット・差異の ID の始まり D1567 を書き込む)。エージェントは同時に 1 体。続けて B4 → B7 → B5 → B2 → B6 → B1 → B8 → A2。
+  手元の dev/w148-b9 は取り込み済み (消すのはユーザーに聞いてから)。
+- **A1 (照合の残り) は取り込み済み** (merge a28d48d15、D1555〜D1562、A0 の差異は D1563)。判断待ちは R018 以外推奨どおり、R018 は ChatGPT c2 へ
+  (答えは experiments/w148/c2/、B2 で R-devel で確かめる)。A1 の残りは B8 (found.md) と新しい塊 A2 (W4-1〜6・1e±150 と多数の水準の軸、機能の塊の後)。
+- **C・C2 (ChatGPT) は済み:** 答えは experiments/w148/c/ と c2/ (一時ブランチは消した)。emmeans の報告 R080〜R083 は下書き (送るのはユーザーが後日)。
+  区切り B の 5 件と R018 は各塊へ (found.md)。
 - 新しい警告は英語だけで書き、各塊の changelog-lines.md の「Warnings (to catalogue in P9)」に並べる。カタログ (8 言語・when・契約) は P9 で 1 回。
 - 途中で見つけた他の塊の項目: experiments/w148/found.md。
 - **ブランチの片づけ (2026-12-22、ユーザーの決定):** archive/* のブランチ 29 本を同じ名前のタグに移した (SHA は確かめた、`git show archive/<名前>` はそのまま使える)。

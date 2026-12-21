@@ -41,3 +41,6 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   そのままで構わない。exponentiate に対応しない結果 (metareg・metabias) ではエラーになる、と受け取り、Studio の側で渡す先を対応する結果だけに
   絞る (Studio の HANDOFF の「2026-12-22 — To do when moving to rStats.js 1.48.0」)。rStats.js の側の変更はない。B9 に決まりを 1 つ伝えた:
   対応しない結果に exponentiate を明示して渡したら "always" でも "never" でもエラー (渡さないときは今のまま)。
+- **B9 を取り込んだ** (merge a5cab283f、ぶつかる所なし。src と試験は B9 の全体の試験 (Node 24、失敗 0) のコミットと同じ)。D1564〜D1566、
+  報告 R084 (outliers、下書き、送らない)。**ユーザーの決定: B9 の判断待ち 7 件はすべて推奨どおり。** netleague は format() でなく
+  netleague(fit, { exponentiate }) で変換する (Studio の理解と違う) → Studio への補足 experiments/w148/studio/note-netleague.ja.md (ユーザーが渡す)。
