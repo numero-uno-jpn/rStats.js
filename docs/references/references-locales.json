@@ -2252,55 +2252,109 @@
     "gail_lubin_rubinstein1981": {
       "note": {
         "ja": "マッチド症例対照研究と同時刻死亡を含む生存研究で生じる条件付き尤度を、再帰計算によって効率的に評価する方法を提示した論文。層内の症例数・対照数が大きい場合にも条件付き最尤推定を実行可能にする。",
-        "en": "This paper presents recursive methods for efficiently evaluating conditional likelihoods in matched case-control studies and survival studies with tied death times. It makes conditional maximum-likelihood estimation feasible even when strata contain many cases and controls."
+        "en": "This paper presents recursive methods for efficiently evaluating conditional likelihoods in matched case-control studies and survival studies with tied death times. It makes conditional maximum-likelihood estimation feasible even when strata contain many cases and controls.",
+        "de": "Die Arbeit stellt rekursive Verfahren zur effizienten Berechnung bedingter Likelihoods in gematchten Fall-Kontroll-Studien und Überlebensstudien mit gebundenen Todeszeitpunkten vor. Dadurch wird die bedingte Maximum-Likelihood-Schätzung auch bei Strata mit vielen Fällen und Kontrollen praktikabel.",
+        "es": "El artículo presenta métodos recursivos para calcular eficientemente verosimilitudes condicionales en estudios de casos y controles emparejados y en estudios de supervivencia con tiempos de muerte empatados. Así, la estimación de máxima verosimilitud condicional resulta viable incluso cuando los estratos contienen muchos casos y controles.",
+        "fr": "L’article présente des méthodes récursives permettant de calculer efficacement les vraisemblances conditionnelles dans les études cas-témoins appariées et les études de survie comportant des temps de décès ex æquo. Elles rendent l’estimation du maximum de vraisemblance conditionnelle praticable même lorsque les strates comprennent de nombreux cas et témoins.",
+        "ko": "짝지은 환자-대조군 연구와 사망 시점이 동률인 생존 연구에서 조건부 우도를 효율적으로 계산하는 재귀적 방법을 제시한 논문이다. 각 층에 환자와 대조군이 많아도 조건부 최대우도 추정을 실행할 수 있게 한다.",
+        "pt": "O artigo apresenta métodos recursivos para calcular eficientemente verossimilhanças condicionais em estudos caso-controle pareados e estudos de sobrevivência com tempos de morte empatados. Isso torna viável a estimação de máxima verossimilhança condicional mesmo quando os estratos contêm muitos casos e controles.",
+        "zh": "本文提出递归方法，以高效计算匹配病例对照研究以及死亡时间存在并列情况的生存研究中的条件似然。即使各层包含大量病例和对照，也能进行条件最大似然估计。"
       }
     },
     "games_howell1976": {
       "note": {
         "ja": "標本数が不均等、または分散が等しくない場合の一元配置多重比較法をモンテカルロで比較した論文。等分散を仮定するTukey型手順が不適切となる状況を検討し、Behrens–Fisher統計量の性質を評価する。",
-        "en": "This paper compares one-way multiple-comparison procedures by Monte Carlo simulation when sample sizes are unequal and/or variances differ. It examines settings in which equal-variance Tukey-type procedures are unsuitable and evaluates the Behrens–Fisher statistic."
+        "en": "This paper compares one-way multiple-comparison procedures by Monte Carlo simulation when sample sizes are unequal and/or variances differ. It examines settings in which equal-variance Tukey-type procedures are unsuitable and evaluates the Behrens–Fisher statistic.",
+        "de": "Die Arbeit vergleicht mittels Monte-Carlo-Simulation einfaktorielle Mehrfachvergleichsverfahren bei ungleichen Stichprobenumfängen und/oder unterschiedlichen Varianzen. Sie untersucht Situationen, in denen Tukey-Verfahren mit Varianzgleichheitsannahme ungeeignet sind, und bewertet die Eigenschaften der Behrens-Fisher-Statistik.",
+        "es": "El artículo compara mediante simulación de Monte Carlo procedimientos de comparaciones múltiples de un factor cuando los tamaños muestrales son desiguales o las varianzas difieren. Examina situaciones en las que los procedimientos tipo Tukey que suponen varianzas iguales no son adecuados y evalúa la estadística de Behrens–Fisher.",
+        "fr": "L’article compare par simulation de Monte-Carlo des procédures de comparaisons multiples à un facteur lorsque les tailles d’échantillon sont inégales et/ou les variances différentes. Il examine les situations où les procédures de type Tukey supposant l’égalité des variances sont inadaptées et évalue la statistique de Behrens–Fisher.",
+        "ko": "표본수가 불균등하거나 분산이 서로 다른 경우의 일원배치 다중비교 절차를 몬테카를로 시뮬레이션으로 비교한 논문이다. 등분산을 가정하는 Tukey형 절차가 부적절한 상황을 검토하고 Behrens–Fisher 통계량의 성질을 평가한다.",
+        "pt": "O artigo compara, por simulação de Monte Carlo, procedimentos de comparações múltiplas de um fator quando os tamanhos amostrais são desiguais e/ou as variâncias diferem. Examina situações em que procedimentos do tipo Tukey, que pressupõem variâncias iguais, são inadequados e avalia a estatística de Behrens–Fisher.",
+        "zh": "本文通过蒙特卡洛模拟比较样本量不等和/或方差不等时的单因素多重比较程序。文章考察假定方差相等的 Tukey 类方法不适用的情形，并评价 Behrens–Fisher 统计量的性质。"
       }
     },
     "gardner_harvey_phillips1980": {
       "note": {
         "ja": "Kalmanフィルタを用いてARMAモデルの厳密な最尤推定を行うアルゴリズムを提示した論文。状態空間表現に基づいて尤度を計算し、ARMAパラメータの推定に用いる。",
-        "en": "This paper presents an algorithm for exact maximum-likelihood estimation of ARMA models using the Kalman filter. It computes the likelihood through a state-space representation for estimating ARMA parameters."
+        "en": "This paper presents an algorithm for exact maximum-likelihood estimation of ARMA models using the Kalman filter. It computes the likelihood through a state-space representation for estimating ARMA parameters.",
+        "de": "Die Arbeit stellt einen Algorithmus zur exakten Maximum-Likelihood-Schätzung von ARMA-Modellen mithilfe des Kalman-Filters vor. Die Likelihood wird über eine Zustandsraumdarstellung berechnet und zur Schätzung der ARMA-Parameter verwendet.",
+        "es": "El artículo presenta un algoritmo para la estimación exacta por máxima verosimilitud de modelos ARMA mediante el filtro de Kalman. Calcula la verosimilitud a través de una representación en espacio de estados para estimar los parámetros ARMA.",
+        "fr": "L’article présente un algorithme d’estimation exacte par maximum de vraisemblance des modèles ARMA au moyen du filtre de Kalman. La vraisemblance est calculée à partir d’une représentation en espace d’état pour estimer les paramètres ARMA.",
+        "ko": "칼만 필터를 이용해 ARMA 모형을 정확한 최대우도법으로 추정하는 알고리즘을 제시한 논문이다. 상태공간 표현을 통해 우도를 계산하여 ARMA 모수를 추정한다.",
+        "pt": "O artigo apresenta um algoritmo para a estimação exata por máxima verossimilhança de modelos ARMA por meio do filtro de Kalman. Calcula a verossimilhança através de uma representação em espaço de estados para estimar os parâmetros ARMA.",
+        "zh": "本文提出利用卡尔曼滤波对 ARMA 模型进行精确最大似然估计的算法。该算法通过状态空间表示计算似然，并据此估计 ARMA 参数。"
       }
     },
     "gardner1985": {
       "note": {
         "ja": "指数平滑法の理論と実務を整理した総説。Holt–Winters季節調整、一般化指数平滑、初期値・平滑化パラメータの選択、予測システムの保守などを概観する。",
-        "en": "A review of the theory and practice of exponential smoothing. It surveys Holt–Winters seasonal adjustment, generalized exponential smoothing, selection of initial values and smoothing parameters, and maintenance of forecasting systems."
+        "en": "A review of the theory and practice of exponential smoothing. It surveys Holt–Winters seasonal adjustment, generalized exponential smoothing, selection of initial values and smoothing parameters, and maintenance of forecasting systems.",
+        "de": "Übersichtsarbeit zur Theorie und Praxis der exponentiellen Glättung. Sie behandelt die saisonale Holt-Winters-Glättung, verallgemeinerte exponentielle Glättungsverfahren, die Wahl von Anfangswerten und Glättungsparametern sowie die Wartung von Prognosesystemen.",
+        "es": "Revisión de la teoría y la práctica del suavizado exponencial. Examina el ajuste estacional de Holt–Winters, el suavizado exponencial generalizado, la selección de valores iniciales y parámetros de suavizado, y el mantenimiento de sistemas de pronóstico.",
+        "fr": "Revue de la théorie et de la pratique du lissage exponentiel. Elle passe en revue le lissage saisonnier de Holt–Winters, les méthodes généralisées de lissage exponentiel, le choix des valeurs initiales et des paramètres de lissage, ainsi que la maintenance des systèmes de prévision.",
+        "ko": "지수평활법의 이론과 실제를 정리한 종설 논문이다. Holt–Winters 계절 조정, 일반화 지수평활, 초기값과 평활화 모수의 선택, 예측 시스템의 유지관리를 개관한다.",
+        "pt": "Revisão da teoria e da prática da suavização exponencial. Examina o ajuste sazonal de Holt–Winters, a suavização exponencial generalizada, a seleção de valores iniciais e parâmetros de suavização e a manutenção de sistemas de previsão.",
+        "zh": "综述指数平滑法的理论与实践，概述 Holt–Winters 季节调整、广义指数平滑、初始值和平滑参数的选择，以及预测系统的维护。"
       }
     },
     "garwood1936": {
       "note": {
         "ja": "Poisson分布の平均に対するfiducial limitsを導いた論文。観測カウントから正確な区間を構成し、Poisson率の信頼区間の古典的な方法としてGarwood区間の出典となる。",
-        "en": "This paper derives fiducial limits for the mean of a Poisson distribution. It constructs exact intervals from observed counts and is the classical source for the Garwood confidence interval for a Poisson rate."
+        "en": "This paper derives fiducial limits for the mean of a Poisson distribution. It constructs exact intervals from observed counts and is the classical source for the Garwood confidence interval for a Poisson rate.",
+        "de": "Die Arbeit leitet fiduzielle Grenzen für den Mittelwert einer Poisson-Verteilung her. Sie konstruiert aus beobachteten Zählwerten exakte Intervalle und ist die klassische Quelle des Garwood-Konfidenzintervalls für eine Poisson-Rate.",
+        "es": "El artículo deriva límites fiduciales para la media de una distribución de Poisson. Construye intervalos exactos a partir de los recuentos observados y es la fuente clásica del intervalo de confianza de Garwood para una tasa de Poisson.",
+        "fr": "L’article établit des limites fiduciaires pour la moyenne d’une loi de Poisson. Il construit des intervalles exacts à partir des effectifs observés et constitue la source classique de l’intervalle de confiance de Garwood pour un taux de Poisson.",
+        "ko": "포아송 분포의 평균에 대한 피듀셜 한계를 유도한 논문이다. 관측된 계수값으로부터 정확한 구간을 구성하며 포아송 발생률에 대한 Garwood 신뢰구간의 고전적 출처이다.",
+        "pt": "O artigo deriva limites fiduciais para a média de uma distribuição de Poisson. Constrói intervalos exatos a partir das contagens observadas e é a fonte clássica do intervalo de confiança de Garwood para uma taxa de Poisson.",
+        "zh": "本文推导了泊松分布均值的 fiducial 界限。文章根据观测计数构造精确区间，是泊松率 Garwood 置信区间的经典来源。"
       }
     },
     "gay1983": {
       "note": {
         "ja": "制約のない関数最小化に対するPORTライブラリのモデル信頼領域法を実装したAlgorithm 611の論文。信頼領域モデル、ステップ選択、収束判定など、数値最適化ルーチンの実装背景を示す。",
-        "en": "This paper describes ACM Algorithm 611, implementing a model trust-region approach from the PORT library for unconstrained function minimization. It documents the trust-region model, step selection, and convergence criteria underlying the numerical optimization routines."
+        "en": "This paper describes ACM Algorithm 611, implementing a model trust-region approach from the PORT library for unconstrained function minimization. It documents the trust-region model, step selection, and convergence criteria underlying the numerical optimization routines.",
+        "de": "Die Arbeit beschreibt ACM Algorithm 611, der einen Modell-Vertrauensregionen-Ansatz aus der PORT-Bibliothek zur unbeschränkten Funktionsminimierung implementiert. Dokumentiert werden das Vertrauensregionenmodell, die Schrittwahl und die Konvergenzkriterien der numerischen Optimierungsroutinen.",
+        "es": "El artículo describe el algoritmo 611 de ACM, que implementa un enfoque de modelo y región de confianza de la biblioteca PORT para la minimización de funciones sin restricciones. Documenta el modelo de región de confianza, la elección del paso y los criterios de convergencia de las rutinas de optimización numérica.",
+        "fr": "L’article décrit l’algorithme 611 de l’ACM, qui implémente une approche par modèle et région de confiance de la bibliothèque PORT pour la minimisation de fonctions sans contraintes. Il documente le modèle de région de confiance, le choix du pas et les critères de convergence des routines d’optimisation numérique.",
+        "ko": "제약 없는 함수 최소화를 위해 PORT 라이브러리의 모델 신뢰영역 접근법을 구현한 ACM 알고리즘 611을 설명한 논문이다. 신뢰영역 모형, 스텝 선택 및 수치 최적화 루틴의 수렴 기준을 기술한다.",
+        "pt": "O artigo descreve o algoritmo 611 da ACM, que implementa uma abordagem de modelo e região de confiança da biblioteca PORT para minimização de funções sem restrições. Documenta o modelo de região de confiança, a escolha do passo e os critérios de convergência das rotinas de otimização numérica.",
+        "zh": "本文介绍 ACM 算法 611，该算法实现了 PORT 程序库中用于无约束函数最小化的模型/信赖域方法。文章记录了信赖域模型、步长选择以及数值优化例程的收敛判据。"
       }
     },
     "genz_bretz2009_book": {
       "note": {
         "ja": "多変量正規分布および多変量t分布の確率を数値計算する方法を体系的に扱う専門書。長方形領域確率、条件付き変換、準モンテカルロ法、数値積分のアルゴリズムを解説する。",
-        "en": "A specialized textbook on numerical computation of probabilities for multivariate normal and multivariate t distributions. It covers rectangular probabilities, conditional transformations, quasi-Monte Carlo methods, and numerical integration algorithms."
+        "en": "A specialized textbook on numerical computation of probabilities for multivariate normal and multivariate t distributions. It covers rectangular probabilities, conditional transformations, quasi-Monte Carlo methods, and numerical integration algorithms.",
+        "de": "Spezialisiertes Lehrbuch zur numerischen Berechnung von Wahrscheinlichkeiten der multivariaten Normal- und t-Verteilung. Es behandelt Rechteckwahrscheinlichkeiten, bedingte Transformationen, Quasi-Monte-Carlo-Verfahren und Algorithmen der numerischen Integration.",
+        "es": "Manual especializado sobre el cálculo numérico de probabilidades de distribuciones normales multivariantes y t multivariantes. Abarca probabilidades rectangulares, transformaciones condicionales, métodos cuasi-Monte Carlo y algoritmos de integración numérica.",
+        "fr": "Ouvrage spécialisé consacré au calcul numérique des probabilités des lois normale et t multivariées. Il traite des probabilités rectangulaires, des transformations conditionnelles, des méthodes quasi-Monte-Carlo et des algorithmes d’intégration numérique.",
+        "ko": "다변량 정규분포와 다변량 t분포의 확률을 수치적으로 계산하는 방법을 다룬 전문 교과서이다. 직사각형 영역 확률, 조건부 변환, 준몬테카를로법 및 수치적분 알고리즘을 설명한다.",
+        "pt": "Livro especializado sobre o cálculo numérico de probabilidades das distribuições normal multivariada e t multivariada. Abrange probabilidades retangulares, transformações condicionais, métodos quase-Monte Carlo e algoritmos de integração numérica.",
+        "zh": "专门介绍多元正态分布和多元 t 分布概率数值计算的教材。内容涵盖矩形区域概率、条件变换、准蒙特卡洛方法和数值积分算法。"
       }
     },
     "genz2004": {
       "note": {
         "ja": "二変量・三変量の長方形領域における正規分布およびt分布の確率を計算する数値手法を提示した論文。相関構造を利用した変数変換と数値積分により、累積確率を効率的に評価する。",
-        "en": "This paper presents numerical methods for computing rectangular probabilities of bivariate and trivariate normal and t distributions. It uses transformations exploiting correlation structure and numerical integration to evaluate cumulative probabilities efficiently."
+        "en": "This paper presents numerical methods for computing rectangular probabilities of bivariate and trivariate normal and t distributions. It uses transformations exploiting correlation structure and numerical integration to evaluate cumulative probabilities efficiently.",
+        "de": "Die Arbeit stellt numerische Verfahren zur Berechnung von Rechteckwahrscheinlichkeiten bivariater und trivariater Normal- und t-Verteilungen vor. Durch Transformationen, die die Korrelationsstruktur ausnutzen, und numerische Integration werden kumulative Wahrscheinlichkeiten effizient ausgewertet.",
+        "es": "El artículo presenta métodos numéricos para calcular probabilidades rectangulares de distribuciones normales y t bivariantes y trivariantes. Utiliza transformaciones que aprovechan la estructura de correlación e integración numérica para evaluar eficientemente las probabilidades acumuladas.",
+        "fr": "L’article présente des méthodes numériques de calcul des probabilités rectangulaires des lois normale et t bivariées et trivariées. Il utilise des transformations exploitant la structure de corrélation et l’intégration numérique pour évaluer efficacement les probabilités cumulées.",
+        "ko": "이변량 및 삼변량 정규분포와 t분포의 직사각형 영역 확률을 계산하는 수치 방법을 제시한 논문이다. 상관 구조를 활용한 변수변환과 수치적분으로 누적확률을 효율적으로 평가한다.",
+        "pt": "O artigo apresenta métodos numéricos para calcular probabilidades retangulares das distribuições normal e t bivariadas e trivariadas. Utiliza transformações que exploram a estrutura de correlação e integração numérica para avaliar eficientemente as probabilidades acumuladas.",
+        "zh": "本文提出计算二元和三元正态分布及 t 分布矩形区域概率的数值方法。该方法利用相关结构进行变量变换，并结合数值积分高效计算累积概率。"
       }
     },
     "goldberg1991": {
       "note": {
         "ja": "浮動小数点演算の表現、丸め誤差、桁落ち、例外、IEEE 754規格などを解説した計算機科学向けの総説。数値アルゴリズムの精度・安定性を検討する際の基本資料である。",
-        "en": "A tutorial for computer scientists on floating-point representation, rounding error, cancellation, exceptions, and the IEEE 754 standard. It is a foundational reference when assessing the precision and stability of numerical algorithms."
+        "en": "A tutorial for computer scientists on floating-point representation, rounding error, cancellation, exceptions, and the IEEE 754 standard. It is a foundational reference when assessing the precision and stability of numerical algorithms.",
+        "de": "Ein Tutorial für Informatiker zu Gleitkommadarstellung, Rundungsfehlern, Auslöschung, Ausnahmen und dem IEEE-754-Standard. Es ist eine grundlegende Referenz zur Beurteilung der Genauigkeit und Stabilität numerischer Algorithmen.",
+        "es": "Tutorial dirigido a informáticos sobre la representación de punto flotante, los errores de redondeo, la cancelación, las excepciones y la norma IEEE 754. Es una referencia fundamental para evaluar la precisión y la estabilidad de los algoritmos numéricos.",
+        "fr": "Tutoriel destiné aux informaticiens sur la représentation en virgule flottante, les erreurs d’arrondi, la perte de précision par annulation, les exceptions et la norme IEEE 754. Il constitue une référence fondamentale pour évaluer la précision et la stabilité des algorithmes numériques.",
+        "ko": "부동소수점 표현, 반올림 오차, 상쇄, 예외 및 IEEE 754 표준을 컴퓨터 과학자에게 설명하는 해설 논문이다. 수치 알고리즘의 정밀도와 안정성을 평가할 때 기본적으로 참고할 자료이다.",
+        "pt": "Tutorial dirigido a cientistas da computação sobre representação em ponto flutuante, erros de arredondamento, cancelamento, exceções e o padrão IEEE 754. É uma referência fundamental para avaliar a precisão e a estabilidade de algoritmos numéricos.",
+        "zh": "面向计算机科学家的教程，介绍浮点数表示、舍入误差、消去误差、异常情况和 IEEE 754 标准，是评估数值算法精度与稳定性的基础参考资料。"
       }
     },
     "delong1988": {
@@ -2324,7 +2378,13 @@
     "velleman_hoaglin1981_book": {
       "note": {
         "ja": "Tukeyが発展させた探索的データ解析の9つの手法について、背景となる導出、具体例、FortranおよびBASICによるプログラムを示す書籍。抵抗性直線を含む探索的解析手法の理解と、rStats.jsのTukey型抵抗性直線の実装を検討する際の資料となる。",
-        "en": "This book introduces nine methods of exploratory data analysis developed by Tukey, explaining their derivations, illustrating their use, and providing Fortran and BASIC programs. It is a methodological and implementation reference for exploratory methods, including resistant lines, relevant to rStats.js's Tukey-style resistant-line implementation."
+        "en": "This book introduces nine methods of exploratory data analysis developed by Tukey, explaining their derivations, illustrating their use, and providing Fortran and BASIC programs. It is a methodological and implementation reference for exploratory methods, including resistant lines, relevant to rStats.js's Tukey-style resistant-line implementation.",
+        "de": "Das Buch stellt neun von Tukey entwickelte Verfahren der explorativen Datenanalyse vor, erläutert ihre Herleitungen, veranschaulicht ihre Anwendung und enthält Programme in Fortran und BASIC. Es dient als methodische und Implementierungsreferenz für explorative Verfahren einschließlich resistenter Geraden, die für die Tukey-artige resistente Geradenanpassung in rStats.js relevant sind.",
+        "es": "El libro presenta nueve métodos de análisis exploratorio de datos desarrollados por Tukey, explica sus derivaciones, ilustra su uso e incluye programas en Fortran y BASIC. Sirve como referencia metodológica y de implementación para métodos exploratorios, incluidas las rectas resistentes, pertinentes para la implementación de rectas resistentes de tipo Tukey en rStats.js.",
+        "fr": "L’ouvrage présente neuf méthodes d’analyse exploratoire des données développées par Tukey, en expliquant leurs dérivations, en illustrant leur utilisation et en fournissant des programmes en Fortran et BASIC. Il constitue une référence méthodologique et d’implémentation pour les méthodes exploratoires, notamment les droites résistantes pertinentes pour l’implémentation de droites résistantes de type Tukey dans rStats.js.",
+        "ko": "Tukey가 개발한 탐색적 자료분석의 아홉 가지 방법을 소개하고, 유도 배경과 사용 예를 설명하며 Fortran 및 BASIC 프로그램을 제공하는 책이다. Tukey형 저항성 직선을 포함한 탐색적 방법의 방법론 및 구현 참고문헌으로, rStats.js의 Tukey형 저항성 직선 구현과 관련된다.",
+        "pt": "O livro apresenta nove métodos de análise exploratória de dados desenvolvidos por Tukey, explica suas derivações, ilustra seu uso e fornece programas em Fortran e BASIC. Serve como referência metodológica e de implementação para métodos exploratórios, incluindo retas resistentes, relevantes para a implementação de retas resistentes do tipo Tukey no rStats.js.",
+        "zh": "本书介绍 Tukey 提出的九种探索性数据分析方法，说明其推导过程、应用示例，并提供 Fortran 和 BASIC 程序。该书是探索性方法（包括抗离群直线）的理论与实现参考资料，与 rStats.js 中 Tukey 型抗离群直线的实现相关。"
       }
     },
     "venables_ripley2002_book": {
