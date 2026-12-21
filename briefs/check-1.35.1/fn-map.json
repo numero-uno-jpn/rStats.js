@@ -20,6 +20,17 @@
     "survfit": { "confType": { "a": "arcsin", "log-": "log-log", "logi": "logit", "n": "none", "p": "plain" } }
   },
   "functions": {
+    "lmer.w148": {"export": "lmer", "options": {"control.check.nobs.vs.rankZ": "check.nobs.vs.rankZ", "control.check.nobs.vs.nlev": "check.nobs.vs.nlev", "control.check.nlev.gtreq.5": "check.nlev.gtreq.5", "control.check.nlev.gtr.1": "check.nlev.gtr.1", "control.check.nobs.vs.nRE": "check.nobs.vs.nRE", "control.check.rankX": "check.rankX", "control.check.scaleX": "check.scaleX", "control.check.formula.LHS": "check.formula.LHS", "control.check.conv.singular": "check.conv.singular", "control.check.response.not.const": "check.response.not.const", "control.calc.derivs": "calc.derivs", "control.check.conv.nobsmax": "check.conv.nobsmax", "control.check.conv.nparmax": "check.conv.nparmax"}},
+    "glmer.w148": {"export": "glmer", "options": {"control.check.nobs.vs.rankZ": "check.nobs.vs.rankZ", "control.check.nobs.vs.nlev": "check.nobs.vs.nlev", "control.check.nlev.gtreq.5": "check.nlev.gtreq.5", "control.check.nlev.gtr.1": "check.nlev.gtr.1", "control.check.nobs.vs.nRE": "check.nobs.vs.nRE", "control.check.rankX": "check.rankX", "control.check.scaleX": "check.scaleX", "control.check.formula.LHS": "check.formula.LHS", "control.check.conv.singular": "check.conv.singular", "control.check.response.not.const": "check.response.not.const", "control.calc.derivs": "calc.derivs", "control.check.conv.nobsmax": "check.conv.nobsmax", "control.check.conv.nparmax": "check.conv.nparmax"}},
+    "summary.lmer.w148": {"export": "lmerSummary", "also": ["lmer"]},
+    "anova.lmer.w148": {"export": "lmerAnova", "also": ["lmer"]},
+    "contest.lmer.w148": {"export": "lmerContest", "also": ["lmer"]},
+    "predict.lmer.w148": {"export": "lmerPredict", "also": ["lmer"]},
+    "bootMer.lmer.w148": {"export": "bootMerLmer", "also": ["lmer"]},
+    "bootMer.glmer.w148": {"export": "bootMerGlmer", "also": ["glmer"]},
+    "ranova.w148": {"export": "ranova", "also": ["lmer"]},
+    "ls_means.w148": {"export": "lsMeans", "also": ["lmer"]},
+    "step.w148": {"export": "lmerStep", "also": ["lmer"]},
     "fisher.exact": { "export": "fisherTest" },
     "lm.w4": { "export": "lm" },
     "lm.mat": { "export": "lm" },

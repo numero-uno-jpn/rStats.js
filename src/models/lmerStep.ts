@@ -368,7 +368,9 @@ export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable
   const lmerDf = ddf === "Kenward-Roger" ? "kenward-roger" : "satterthwaite";
   for (const term of which) {
     const vars = term.split(":");
-    const grid = unreported(() => emmeans(fit, vars, { lmerDf }));
+    // (lmerTest's means are over the full grid of the factors' levels, a mean with an empty cell under it not estimable:
+    // emmeans' detection of nesting from the data is switched off, as lmerTest has none)
+    const grid = unreported(() => emmeans(fit, vars, { lmerDf, nesting: null }));
     const names = grid.grid[vars[0]!]!.map((_, i) => vars.map((v) => `${v}${String(grid.grid[v]![i])}`).join(":"));
     const g = pairwise ? unreported(() => contrast(grid, "pairwise", { adjust: "none" })) : grid;
     const s = emmSummary(g, { infer: [true, true], adjust: "none", level } as never);
@@ -378,9 +380,10 @@ export function lsMeans(fit: LmerResult, options?: LsMeansOptions): LsMeansTable
     out.estimate.push(...est);
     out.stdError.push(...(s.data.SE as number[]));
     out.df.push(...(s.data.df as number[]));
-    out.tValue.push(...(s.data["t.ratio"] as number[]));
-    out.lower.push(...(s.data["lower.CL"] as number[]));
-    out.upper.push(...(s.data["upper.CL"] as number[]));
+    // (emmeans names the columns z.ratio and asymp.LCL/UCL where its df are infinite or missing: the same numbers)
+    out.tValue.push(...((s.data["t.ratio"] ?? s.data["z.ratio"]) as number[]));
+    out.lower.push(...((s.data["lower.CL"] ?? s.data["asymp.LCL"]) as number[]));
+    out.upper.push(...((s.data["upper.CL"] ?? s.data["asymp.UCL"]) as number[]));
     out.pValue.push(...(s.data["p.value"] as number[]));
   }
   return reported("lsMeans", inheritUsage(out, [fit]), fit);

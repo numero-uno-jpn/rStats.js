@@ -906,7 +906,7 @@ fitinfo <- function(f, r, sfx = "") {
 # ---- the options of control: the row's keys "control.<name>" (fz_opts) as the list control, with
 # check.conv.singular's action and tolerance as its own list
 take_control <- function(o) {
-  ks <- names(o)[startsWith(names(o), "control.")]
+  ks <- grep("^control\\.", names(o), value = TRUE)
   ctl <- list()
   for (k in ks) {
     key <- sub("^control\\.", "", k)
