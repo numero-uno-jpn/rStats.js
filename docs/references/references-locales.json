@@ -704,13 +704,25 @@
     "begg_mazumdar1994": {
       "note": {
         "ja": "メタ解析の出版バイアスを評価するため、効果量とその分散の関係を順位相関で検定する方法を提案した論文。検定の検出力は研究数、選択機構、効果量推定値の分散範囲、真の効果量などに依存する。",
-        "en": "This paper proposes a rank-correlation method for assessing publication bias in meta-analysis by examining the relationship between effect estimates and their variances. Its power depends on factors including the number of studies, the selection mechanism, the range of variances, and the true effect size."
+        "en": "This paper proposes a rank-correlation method for assessing publication bias in meta-analysis by examining the relationship between effect estimates and their variances. Its power depends on factors including the number of studies, the selection mechanism, the range of variances, and the true effect size.",
+        "de": "Die Arbeit schlägt ein Rangkorrelationsverfahren zur Beurteilung von Publikationsbias in Meta-Analysen vor, das den Zusammenhang zwischen Effektschätzungen und ihren Varianzen untersucht. Die Teststärke hängt unter anderem von der Anzahl der Studien, dem Selektionsmechanismus, dem Varianzbereich und der tatsächlichen Effektgröße ab.",
+        "es": "El artículo propone un método de correlación por rangos para evaluar el sesgo de publicación en metaanálisis mediante el examen de la relación entre las estimaciones del efecto y sus varianzas. La potencia depende, entre otros factores, del número de estudios, del mecanismo de selección, del intervalo de varianzas y del efecto verdadero.",
+        "fr": "L'article propose une méthode de corrélation des rangs pour évaluer le biais de publication dans les méta-analyses en examinant la relation entre les estimations d'effet et leurs variances. La puissance du test dépend notamment du nombre d'études, du mécanisme de sélection, de l'étendue des variances et de la véritable taille d'effet.",
+        "ko": "이 논문은 효과크기 추정치와 그 분산 사이의 관계를 순위상관으로 검정하여 메타분석의 출판편향을 평가하는 방법을 제안한다. 검정력은 연구 수, 선택 기전, 효과크기 추정치의 분산 범위, 실제 효과크기 등에 좌우된다.",
+        "pt": "O artigo propõe um método de correlação por postos para avaliar o viés de publicação em metanálises, examinando a relação entre as estimativas do efeito e suas variâncias. O poder do teste depende, entre outros fatores, do número de estudos, do mecanismo de seleção, da amplitude das variâncias e do verdadeiro tamanho do efeito.",
+        "zh": "该论文提出一种秩相关方法，通过检验效应量估计值与其方差之间的关系来评估元分析中的发表偏倚。检验效能取决于研究数量、选择机制、效应量估计方差的范围以及真实效应量等因素。"
       }
     },
     "begg1994": {
       "note": {
-        "ja": "メタ解析の出版バイアスを評価するため、効果量とその分散の関係を順位相関で検定する方法を提案した論文。検定の検出力は研究数、選択機構、効果量推定値の分散範囲、真の効果量などに依存する。このIDはbegg_mazumdar1994と同一論文を指す重複候補として管理する。",
-        "en": "This paper proposes a rank-correlation method for assessing publication bias in meta-analysis by examining the relationship between effect estimates and their variances. Its power depends on factors including the number of studies, the selection mechanism, the range of variances, and the true effect size. This ID is tracked as a duplicate candidate for the same publication represented by begg_mazumdar1994."
+        "ja": "メタ解析の出版バイアスを評価するため、効果量とその分散の関係を順位相関で検定する方法を提案した論文。検定の検出力は研究数、選択機構、効果量推定値の分散範囲、真の効果量などに依存する。",
+        "en": "This paper proposes a rank-correlation method for assessing publication bias in meta-analysis by examining the relationship between effect estimates and their variances. Its power depends on factors including the number of studies, the selection mechanism, the range of variances, and the true effect size.",
+        "de": "Die Arbeit schlägt ein Rangkorrelationsverfahren zur Beurteilung von Publikationsbias in Meta-Analysen vor, das den Zusammenhang zwischen Effektschätzungen und ihren Varianzen untersucht. Die Teststärke hängt unter anderem von der Anzahl der Studien, dem Selektionsmechanismus, dem Varianzbereich und der tatsächlichen Effektgröße ab.",
+        "es": "El artículo propone un método de correlación por rangos para evaluar el sesgo de publicación en metaanálisis mediante el examen de la relación entre las estimaciones del efecto y sus varianzas. La potencia depende, entre otros factores, del número de estudios, del mecanismo de selección, del intervalo de varianzas y del efecto verdadero.",
+        "fr": "L'article propose une méthode de corrélation des rangs pour évaluer le biais de publication dans les méta-analyses en examinant la relation entre les estimations d'effet et leurs variances. La puissance du test dépend notamment du nombre d'études, du mécanisme de sélection, de l'étendue des variances et de la véritable taille d'effet.",
+        "ko": "이 논문은 효과크기 추정치와 그 분산 사이의 관계를 순위상관으로 검정하여 메타분석의 출판편향을 평가하는 방법을 제안한다. 검정력은 연구 수, 선택 기전, 효과크기 추정치의 분산 범위, 실제 효과크기 등에 좌우된다.",
+        "pt": "O artigo propõe um método de correlação por postos para avaliar o viés de publicação em metanálises, examinando a relação entre as estimativas do efeito e suas variâncias. O poder do teste depende, entre outros fatores, do número de estudos, do mecanismo de seleção, da amplitude das variâncias e do verdadeiro tamanho do efeito.",
+        "zh": "该论文提出一种秩相关方法，通过检验效应量估计值与其方差之间的关系来评估元分析中的发表偏倚。检验效能取决于研究数量、选择机制、效应量估计方差的范围以及真实效应量等因素。"
       }
     },
     "belisle1992": {
@@ -955,8 +967,14 @@
     },
     "boost_math_bessel_0a0fb4e": {
       "note": {
-        "ja": "Boost.MathのBessel関数実装に関するソフトウェア出典として登録されているが、現在記載されたコミットSHAはTuRBO最適化法の追加であり、Bessel関数とは無関係である。正しい上流ソースのコミットまたはファイル履歴が特定されるまで、このレコードをBessel実装の由来として使用しない。",
-        "en": "This record is intended as a software-provenance reference for Boost.Math Bessel-function implementations, but the cited commit SHA adds the TuRBO optimization method and is unrelated to Bessel functions. Do not use it as Bessel implementation provenance until the correct upstream commit or file history is identified."
+        "ja": "このレコードはBoost.MathのBessel関数実装のソフトウェア来歴資料として登録されているが、引用されたコミットはTuRBO最適化法の追加であり、Bessel関数とは無関係である。正しい上流ソースの改訂またはファイル履歴が特定されるまで、Bessel実装の由来として使用しない。",
+        "en": "This record is intended as software provenance for Boost.Math Bessel-function implementations, but the cited commit adds the TuRBO optimization method and is unrelated to Bessel functions. Do not use it as Bessel implementation provenance until the correct upstream revision or file history is identified.",
+        "de": "Dieser Eintrag ist als Softwareherkunftsnachweis für die Bessel-Funktionsimplementierungen von Boost.Math vorgesehen. Der zitierte Commit fügt jedoch das TuRBO-Optimierungsverfahren hinzu und hat keinen Bezug zu Bessel-Funktionen. Er darf erst dann als Herkunftsnachweis verwendet werden, wenn die korrekte Upstream-Revision oder Dateihistorie ermittelt wurde.",
+        "es": "Este registro pretende documentar la procedencia del software de las implementaciones de funciones de Bessel de Boost.Math, pero el commit citado añade el método de optimización TuRBO y no está relacionado con las funciones de Bessel. No debe utilizarse como referencia de procedencia hasta identificar la revisión o el historial de archivos correcto del repositorio original.",
+        "fr": "Cette entrée est censée documenter la provenance logicielle des fonctions de Bessel de Boost.Math, mais le commit cité ajoute la méthode d'optimisation TuRBO et n'a aucun rapport avec les fonctions de Bessel. Elle ne doit pas servir de référence de provenance tant que la bonne révision amont ou l'historique du fichier n'a pas été identifié.",
+        "ko": "이 레코드는 Boost.Math의 Bessel 함수 구현에 대한 소프트웨어 출처로 등록되어 있지만, 인용된 커밋은 TuRBO 최적화 방법을 추가한 것으로 Bessel 함수와 무관하다. 올바른 상류 저장소의 리비전이나 파일 이력을 확인하기 전까지 Bessel 구현의 출처로 사용해서는 안 된다.",
+        "pt": "Este registro pretende documentar a proveniência do software das implementações das funções de Bessel do Boost.Math, mas o commit citado adiciona o método de otimização TuRBO e não tem relação com funções de Bessel. Não deve ser usado como referência de proveniência até que a revisão upstream ou o histórico de arquivos correto seja identificado.",
+        "zh": "该记录原本用于说明Boost.Math中Bessel函数实现的软件来源，但所引用的提交增加的是TuRBO优化方法，与Bessel函数无关。在确定正确的上游版本或文件历史之前，不应将其用作Bessel实现的来源依据。"
       }
     },
     "boost_math_digamma_2006": {
@@ -973,8 +991,14 @@
     },
     "boost_math_noncentral2026": {
       "note": {
-        "ja": "非心分布アルゴリズムのソフトウェア出典として登録されているが、記載されたBoost.Mathコミットはpolicy<>の再定義を修正するもので、非心tや非心カイ二乗のアルゴリズムとは無関係である。正しい上流ソースのコミットを特定するまで、アルゴリズムの由来として引用しない。",
-        "en": "This record is intended as software provenance for noncentral-distribution algorithms, but the cited Boost.Math commit fixes a policy<> redefinition and is unrelated to noncentral t or noncentral chi-square algorithms. Do not cite it as algorithm provenance until the correct upstream commit is identified."
+        "ja": "このレコードは非心分布アルゴリズムのソフトウェア来歴資料として登録されているが、引用されたBoost.Mathコミットはpolicy<>の再定義を修正するもので、非心t分布や非心カイ二乗分布のアルゴリズムとは無関係である。正しい上流ソースの改訂を特定するまで、アルゴリズムの由来として引用しない。",
+        "en": "This record is intended as software provenance for noncentral-distribution algorithms, but the cited Boost.Math commit fixes a policy<> redefinition and is unrelated to noncentral-t or noncentral-chi-square algorithms. Do not cite it as algorithm provenance until the correct upstream revision is identified.",
+        "de": "Dieser Eintrag ist als Softwareherkunftsnachweis für Algorithmen nichtzentraler Verteilungen vorgesehen. Der zitierte Boost.Math-Commit korrigiert jedoch eine Neudefinition von `policy<>` und hat keinen Bezug zu Algorithmen der nichtzentralen t- oder Chi-Quadrat-Verteilung. Er darf erst dann als Algorithmusquelle zitiert werden, wenn die korrekte Upstream-Revision ermittelt wurde.",
+        "es": "Este registro pretende documentar la procedencia del software de los algoritmos de distribuciones no centrales, pero el commit de Boost.Math citado corrige una redefinición de `policy<>` y no está relacionado con los algoritmos de las distribuciones t no central o chi-cuadrado no central. No debe citarse como procedencia algorítmica hasta identificar la revisión correcta del repositorio original.",
+        "fr": "Cette entrée est censée documenter la provenance logicielle des algorithmes de lois non centrales, mais le commit Boost.Math cité corrige une redéfinition de `policy<>` et n'a aucun rapport avec les algorithmes des lois t non centrale ou du chi-deux non central. Il ne doit pas être cité comme source algorithmique tant que la bonne révision amont n'a pas été identifiée.",
+        "ko": "이 레코드는 비중심 분포 알고리즘의 소프트웨어 출처로 등록되어 있지만, 인용된 Boost.Math 커밋은 `policy<>` 재정의 문제를 수정한 것으로 비중심 t 또는 비중심 카이제곱 알고리즘과 무관하다. 올바른 상류 리비전을 확인하기 전까지 알고리즘 출처로 인용해서는 안 된다.",
+        "pt": "Este registro pretende documentar a proveniência do software dos algoritmos de distribuições não centrais, mas o commit do Boost.Math citado corrige uma redefinição de `policy<>` e não está relacionado aos algoritmos das distribuições t não central ou qui-quadrado não central. Não deve ser citado como proveniência algorítmica até que a revisão upstream correta seja identificada.",
+        "zh": "该记录原本用于说明非中心分布算法的软件来源，但所引用的Boost.Math提交修复的是`policy<>`重复定义问题，与非中心t分布或非中心卡方分布算法无关。在确定正确的上游版本之前，不应将其作为算法来源引用。"
       }
     },
     "borenstein_hedges_higgins_rothstein2009_corr": {
@@ -2155,14 +2179,26 @@
     },
     "egger_smith_schneider_minder1997": {
       "note": {
-        "ja": "効果量をその標準誤差に関連づける回帰により、メタ解析のファンネルプロット非対称性を評価するEgger検定の原著論文。小規模研究効果の評価に用いるが、非対称性は出版バイアス以外の要因でも生じ得る。",
-        "en": "The original paper on Egger's test, which assesses funnel-plot asymmetry in meta-analysis by regressing effect estimates on their standard errors. It is used to assess small-study effects, but asymmetry can arise for reasons other than publication bias."
+        "ja": "効果量を標準誤差で標準化した値を精度（標準誤差の逆数）に回帰し、切片を検定してメタ解析のファンネルプロット非対称性を評価するEgger検定の原著論文。小規模研究効果の評価に用いられるが、非対称性は出版バイアス以外の要因でも生じ得る。",
+        "en": "The original paper on Egger's regression test, which regresses standardized effect estimates (effect/SE) on precision (1/SE) and tests the intercept to assess funnel-plot asymmetry. It is used to assess small-study effects, but asymmetry can arise for reasons other than publication bias.",
+        "de": "Die Originalarbeit zum Egger-Regressionstest: Standardisierte Effektschätzer (Effekt/SE) werden auf die Präzision (1/SE) regressiert und der Achsenabschnitt wird geprüft, um eine Asymmetrie des Funnel-Plots zu beurteilen. Der Test dient zur Untersuchung von Small-Study-Effekten; eine Asymmetrie kann jedoch auch andere Ursachen als Publikationsbias haben.",
+        "es": "El artículo original de la prueba de regresión de Egger, que regresa las estimaciones estandarizadas del efecto (efecto/EE) sobre la precisión (1/EE) y contrasta el intercepto para evaluar la asimetría del gráfico de embudo. Se utiliza para evaluar efectos de estudios pequeños, pero la asimetría puede deberse a causas distintas del sesgo de publicación.",
+        "fr": "L'article original du test de régression d'Egger, qui régresse les estimations d'effet standardisées (effet/ET) sur la précision (1/ET) et teste l'ordonnée à l'origine pour évaluer l'asymétrie du graphique en entonnoir. Il sert à étudier les effets des petites études, mais l'asymétrie peut avoir d'autres causes que le biais de publication.",
+        "ko": "이 논문은 표준화 효과크기(효과크기/표준오차)를 정밀도(표준오차의 역수)에 회귀하고 절편을 검정하여 메타분석 퍼널 플롯의 비대칭성을 평가하는 Egger 회귀검정의 원전이다. 소규모 연구 효과를 평가하는 데 사용되지만, 비대칭성은 출판편향 이외의 원인으로도 발생할 수 있다.",
+        "pt": "O artigo original do teste de regressão de Egger, que regride as estimativas padronizadas do efeito (efeito/EP) sobre a precisão (1/EP) e testa o intercepto para avaliar a assimetria do gráfico de funil. É usado para avaliar efeitos de estudos pequenos, mas a assimetria pode ter causas diferentes do viés de publicação.",
+        "zh": "该论文是Egger回归检验的原始文献：将标准化效应量估计值（效应量/标准误）对精度（标准误的倒数）进行回归，并检验截距以评估元分析漏斗图的不对称性。该方法用于评估小样本研究效应，但不对称也可能由发表偏倚以外的因素造成。"
       }
     },
     "egger1997": {
       "note": {
-        "ja": "効果量をその標準誤差に関連づける回帰により、メタ解析のファンネルプロット非対称性を評価するEgger検定の原著論文。小規模研究効果の評価に用いるが、非対称性は出版バイアス以外の要因でも生じ得る。このIDはegger_smith_schneider_minder1997と同一論文の重複候補である。",
-        "en": "The original paper on Egger's test, which assesses funnel-plot asymmetry in meta-analysis by regressing effect estimates on their standard errors. It is used to assess small-study effects, but asymmetry can arise for reasons other than publication bias. This ID is a duplicate candidate for the same article represented by egger_smith_schneider_minder1997."
+        "ja": "効果量を標準誤差で標準化した値を精度（標準誤差の逆数）に回帰し、切片を検定してメタ解析のファンネルプロット非対称性を評価するEgger検定の原著論文。小規模研究効果の評価に用いられるが、非対称性は出版バイアス以外の要因でも生じ得る。",
+        "en": "The original paper on Egger's regression test, which regresses standardized effect estimates (effect/SE) on precision (1/SE) and tests the intercept to assess funnel-plot asymmetry. It is used to assess small-study effects, but asymmetry can arise for reasons other than publication bias.",
+        "de": "Die Originalarbeit zum Egger-Regressionstest: Standardisierte Effektschätzer (Effekt/SE) werden auf die Präzision (1/SE) regressiert und der Achsenabschnitt wird geprüft, um eine Asymmetrie des Funnel-Plots zu beurteilen. Der Test dient zur Untersuchung von Small-Study-Effekten; eine Asymmetrie kann jedoch auch andere Ursachen als Publikationsbias haben.",
+        "es": "El artículo original de la prueba de regresión de Egger, que regresa las estimaciones estandarizadas del efecto (efecto/EE) sobre la precisión (1/EE) y contrasta el intercepto para evaluar la asimetría del gráfico de embudo. Se utiliza para evaluar efectos de estudios pequeños, pero la asimetría puede deberse a causas distintas del sesgo de publicación.",
+        "fr": "L'article original du test de régression d'Egger, qui régresse les estimations d'effet standardisées (effet/ET) sur la précision (1/ET) et teste l'ordonnée à l'origine pour évaluer l'asymétrie du graphique en entonnoir. Il sert à étudier les effets des petites études, mais l'asymétrie peut avoir d'autres causes que le biais de publication.",
+        "ko": "이 논문은 표준화 효과크기(효과크기/표준오차)를 정밀도(표준오차의 역수)에 회귀하고 절편을 검정하여 메타분석 퍼널 플롯의 비대칭성을 평가하는 Egger 회귀검정의 원전이다. 소규모 연구 효과를 평가하는 데 사용되지만, 비대칭성은 출판편향 이외의 원인으로도 발생할 수 있다.",
+        "pt": "O artigo original do teste de regressão de Egger, que regride as estimativas padronizadas do efeito (efeito/EP) sobre a precisão (1/EP) e testa o intercepto para avaliar a assimetria do gráfico de funil. É usado para avaliar efeitos de estudos pequenos, mas a assimetria pode ter causas diferentes do viés de publicação.",
+        "zh": "该论文是Egger回归检验的原始文献：将标准化效应量估计值（效应量/标准误）对精度（标准误的倒数）进行回归，并检验截距以评估元分析漏斗图的不对称性。该方法用于评估小样本研究效应，但不对称也可能由发表偏倚以外的因素造成。"
       }
     },
     "eilers_marx1996": {
@@ -2276,13 +2312,25 @@
     "fine_gray1999": {
       "note": {
         "ja": "競合リスクの部分分布ハザードに対する比例ハザードモデルを提示した原著論文。Fine–Grayモデルは共変量と累積発生率の関係を評価するために用いられ、原因別ハザードモデルとは推定対象が異なる。",
-        "en": "The original paper introducing a proportional-hazards model for the subdistribution hazard of a competing risk. The Fine–Gray model assesses covariate relationships with cumulative incidence and has a different estimand from a cause-specific hazard model."
+        "en": "The original paper introducing a proportional-hazards model for the subdistribution hazard of a competing risk. The Fine–Gray model assesses covariate relationships with cumulative incidence and has a different estimand from a cause-specific hazard model.",
+        "de": "Die Originalarbeit führt ein Proportional-Hazards-Modell für die Subdistribution-Hazard eines konkurrierenden Ereignisses ein. Das Fine-Gray-Modell untersucht den Zusammenhang zwischen Kovariaten und kumulativer Inzidenz und hat einen anderen Zielparameter als ein ursachenspezifisches Hazard-Modell.",
+        "es": "El artículo original introduce un modelo de riesgos proporcionales para el riesgo de subdistribución de un evento competitivo. El modelo de Fine–Gray evalúa la relación entre covariables e incidencia acumulada y tiene un estimando distinto del modelo de riesgo específico por causa.",
+        "fr": "L'article original introduit un modèle à risques proportionnels pour le risque de sous-distribution d'un événement concurrent. Le modèle de Fine–Gray évalue la relation entre les covariables et l'incidence cumulée et cible un paramètre différent de celui d'un modèle de risque spécifique à la cause.",
+        "ko": "이 논문은 경쟁위험의 부분분포 위험에 대한 비례위험 모형을 처음 제시한다. Fine–Gray 모형은 공변량과 누적발생률의 관계를 평가하며 원인별 위험 모형과는 추정대상이 다르다.",
+        "pt": "O artigo original introduz um modelo de riscos proporcionais para o risco de subdistribuição de um evento competitivo. O modelo de Fine–Gray avalia a relação entre covariáveis e incidência cumulativa e tem um estimando diferente do modelo de risco específico por causa.",
+        "zh": "该论文首次提出竞争风险的亚分布风险比例风险模型。Fine–Gray模型用于评估协变量与累积发生率之间的关系，其估计目标不同于原因别风险模型。"
       }
     },
     "fine1999": {
       "note": {
-        "ja": "競合リスクの部分分布ハザードに対する比例ハザードモデルを提示した原著論文。Fine–Grayモデルは共変量と累積発生率の関係を評価するために用いられ、原因別ハザードモデルとは推定対象が異なる。このIDはfine_gray1999と同一論文の重複候補である。",
-        "en": "The original paper introducing a proportional-hazards model for the subdistribution hazard of a competing risk. The Fine–Gray model assesses covariate relationships with cumulative incidence and has a different estimand from a cause-specific hazard model. This ID is a duplicate candidate for the same article represented by fine_gray1999."
+        "ja": "競合リスクの部分分布ハザードに対する比例ハザードモデルを提示した原著論文。Fine–Grayモデルは共変量と累積発生率の関係を評価するために用いられ、原因別ハザードモデルとは推定対象が異なる。",
+        "en": "The original paper introducing a proportional-hazards model for the subdistribution hazard of a competing risk. The Fine–Gray model assesses covariate relationships with cumulative incidence and has a different estimand from a cause-specific hazard model.",
+        "de": "Die Originalarbeit führt ein Proportional-Hazards-Modell für die Subdistribution-Hazard eines konkurrierenden Ereignisses ein. Das Fine-Gray-Modell untersucht den Zusammenhang zwischen Kovariaten und kumulativer Inzidenz und hat einen anderen Zielparameter als ein ursachenspezifisches Hazard-Modell.",
+        "es": "El artículo original introduce un modelo de riesgos proporcionales para el riesgo de subdistribución de un evento competitivo. El modelo de Fine–Gray evalúa la relación entre covariables e incidencia acumulada y tiene un estimando distinto del modelo de riesgo específico por causa.",
+        "fr": "L'article original introduit un modèle à risques proportionnels pour le risque de sous-distribution d'un événement concurrent. Le modèle de Fine–Gray évalue la relation entre les covariables et l'incidence cumulée et cible un paramètre différent de celui d'un modèle de risque spécifique à la cause.",
+        "ko": "이 논문은 경쟁위험의 부분분포 위험에 대한 비례위험 모형을 처음 제시한다. Fine–Gray 모형은 공변량과 누적발생률의 관계를 평가하며 원인별 위험 모형과는 추정대상이 다르다.",
+        "pt": "O artigo original introduz um modelo de riscos proporcionais para o risco de subdistribuição de um evento competitivo. O modelo de Fine–Gray avalia a relação entre covariáveis e incidência cumulativa e tem um estimando diferente do modelo de risco específico por causa.",
+        "zh": "该论文首次提出竞争风险的亚分布风险比例风险模型。Fine–Gray模型用于评估协变量与累积发生率之间的关系，其估计目标不同于原因别风险模型。"
       }
     },
     "firth_menezes2004": {
