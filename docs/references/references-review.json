@@ -21461,45 +21461,8 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
-        "issues": [
-          {
-            "field": "Linked 1999 correction text not inspected",
-            "existingValue": "PubMed links an ErratumIn record for Statistics in Medicine 1999 May 30;18(10):1293, but the correction text has not been obtained.",
-            "proposedValue": "Use the revised annotation based on the inspected 1998 article, and record the 1999 correction's exact metadata and DOI without inferring its contents. Keep the annotation status `verified_with_issues` until the correction text can be inspected and its effect on any formula or result determined.",
-            "explanation": "The full 1998 article is now available and has been checked directly: the fixed-m,n unconditional comparison, method numbering, Wilson-combination methods 10–11, and the distinct conditional m+n setup in Appendix I are all confirmed. PubMed confirms the linked correction; the ResearchGate correction record confirms its title, author, issue, page and DOI, but explicitly has no full text. A Wiley-hosted citing article also gives the publisher DOI. It is therefore no longer appropriate to describe the original article's contents as unverified, but it would be equally inappropriate to claim that the correction is merely typographical or leaves the methods unchanged.",
-            "evidence": [
-              {
-                "source": "PubMed / MEDLINE",
-                "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
-                "checkedOn": "2026-12-21",
-                "supports": "Matching article metadata and the linked ErratumIn record: Statistics in Medicine 1999 May 30;18(10):1293.",
-                "notes": "The record confirms that a correction exists but does not provide its text."
-              },
-              {
-                "source": "ResearchGate publication record for Newcombe's 1999 correction",
-                "url": "https://www.researchgate.net/publication/299150179_Interval_estimation_for_the_difference_between_independent_proportions_comparison_of_eleven_methods_vol_17_pg_873_1998",
-                "checkedOn": "2026-12-21",
-                "supports": "Correction title, author Robert G. Newcombe, Statistics in Medicine 18(10), page 1293, and DOI 10.1002/(SICI)1097-0258(19990530)18:10<1293::AID-SIM175>3.0.CO;2-7.",
-                "notes": "The record explicitly states that no full text is available; it confirms bibliographic metadata only."
-              },
-              {
-                "source": "Wiley Online Library citing article",
-                "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/sim.1827",
-                "checkedOn": "2026-12-21",
-                "supports": "The official Wiley reference list cites Newcombe's 1999 correction and gives the full DOI 10.1002/(SICI)1097-0258(19990530)18:10<1293::AID-SIM175>3.0.CO;2-7.",
-                "notes": "This is a later Wiley-hosted article citing the correction, not the correction's own full text."
-              },
-              {
-                "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
-                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
-                "checkedOn": "2026-12-21",
-                "supports": "The standalone article scan identifies the article as Statistics in Medicine 17, 873–890 (1998). Its introduction states that the main comparison fixes m and n and is unconditional, while Appendix I uses a different conditional setup with m+n fixed. Section 2 identifies method 4 as Jeffreys–Perks and methods 10–11 as Wilson-score combinations, with method 11 continuity-corrected. The conclusion reports their coverage and computational properties.",
-                "notes": "The full article text was inspected, including the method definitions, evaluation, conclusion, and Appendix I. This is a hosted copy of the article, not the publisher's platform."
-              }
-            ]
-          }
-        ],
+        "status": "verified",
+        "issues": [],
         "evidence": [
           {
             "source": "ResearchGate-hosted full-text copy of Newcombe (1998)",
@@ -21521,18 +21484,25 @@
             "checkedOn": "2026-12-21",
             "supports": "Matching article metadata and the linked ErratumIn record: Statistics in Medicine 1999 May 30;18(10):1293.",
             "notes": "The record confirms that a correction exists but does not provide its text."
+          },
+          {
+            "source": "Newcombe (1999), Correction (publisher PDF supplied in this conversation)",
+            "url": "https://doi.org/10.1002/%28SICI%291097-0258%2819990530%2918%3A10%3C1293%3A%3AAID-SIM175%3E3.0.CO%3B2-7",
+            "checkedOn": "2026-12-21",
+            "supports": "The correction to method 11 on page 876 of the 1998 article: only the first expression for each of δ and ε is to be used; it gives L=ĥ−δ and U=ĥ+ε, with δ=√{(a/m−l₁)²+(u₂−b/n)²} and ε=√{(u₁−a/m)²+(b/n−l₂)²}.",
+            "notes": "The complete one-page correction PDF was supplied in the conversation and visually inspected at high resolution; the symbols and subscripts in both formulas were checked against the rendered page."
           }
         ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "needs_review",
-        "es": "needs_review",
-        "fr": "needs_review",
-        "ko": "needs_review",
-        "pt": "needs_review",
-        "zh": "needs_review"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       },
       "apiReference": {
         "status": "verified_with_issues",
