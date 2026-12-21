@@ -15,3 +15,10 @@ for (const k of [0, -900, 900, -1000, 1000]) {
   const dfb = res.error ?? (res as number[][])[0]!.slice(0, 3).map((v: number, j: number) => (j === 1 ? v * 2 ** k : v));
   console.log(`k ${k}: coef ${fit.coefficients.map((v: number, j: number) => (j === 1 ? v * 2 ** k : v).toPrecision(12)).join(" ")} | se.fit ${JSON.stringify(se)} | dfbeta[0] (x unscaled) ${JSON.stringify(dfb)}`);
 }
+// the response times 2^40 too (tobit divides it by 2^e inside): se.fit / 2^40 and dfbeta of the intercept / 2^40
+for (const k of [0, -900, 900]) {
+  const xs = x.map((v) => v * 2 ** k); const yy = y.map((v) => v * 2 ** 40);
+  const fit = tobit("yy ~ xs + z", { yy, xs, z } as never);
+  const pr: any = survregPredict(fit as never, { seFit: true } as never);
+  console.log(`y times 2^40, k ${k}: se.fit / 2^40 ${JSON.stringify([pr.seFit].flat().slice(0, 3).map((v: number) => v / 2 ** 40))}`);
+}

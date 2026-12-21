@@ -5,7 +5,7 @@
 
 // generated: na-normalize.mjs (import)
 import { naNumbers, naOptions } from "../internal/missing.js";
-import { arimaFields, minRootModulus } from "./arima.js";
+import { arimaFields, minRootModulus, registerScaledArima, scaledArima } from "./arima.js";
 import { boxCoxLambda, forecastArima, forecastArimaFixed, ndiffs, type ForecastArimaResult } from "./forecastArima.js";
 import { nsdiffs } from "./stl.js";
 import { tsInput } from "./input.js";
@@ -311,6 +311,11 @@ export function autoArima(y: readonly number[], options: AutoArimaOptions = {}):
     if (!chosen) throw new Error("auto.arima: no suitable ARIMA model found");
   } else chosen = fitted.get(key(best))!.fit!;
   // (the warnings of the chosen model's fit; R's auto.arima gave none on the series of experiments/check134-C-log.md, 3)
-  // (without the chosen fit's scaled fit: auto.arima's result forecasts from itself, as before the scaled fit was a field)
-  return reported("autoArima", { ...arimaFields(chosen), warnings: [...warnings, ...chosen.warnings], trace });
+  // (with the chosen fit's scaled fit: the result's fields are the chosen fit's, so that its forecasts come from the fit of
+  // the series divided by a power of two, as the chosen fit's; 1.48.0 A1: without it the intervals of a series times
+  // 2^1000 were infinite and times 2^-1000 wrong, experiments/w148/a1/c17-arima-scaled.mts)
+  const out = reported("autoArima", { ...arimaFields(chosen), warnings: [...warnings, ...chosen.warnings], trace });
+  const sc = scaledArima(chosen);
+  if (sc !== undefined) registerScaledArima(out, sc.fit, sc.c);
+  return out;
 }

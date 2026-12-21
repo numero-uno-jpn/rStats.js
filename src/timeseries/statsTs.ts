@@ -8,7 +8,7 @@ import { naNumber, naNumbers, naOptions } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { lm } from "../models/lm.js";
 import { reported, unreported } from "../internal/warnings.js";
-import { arima, arimaFields, expandArma, minRootModulus, stationaryCovariance, type ArimaResult } from "./arima.js";
+import { arima, arimaFields, expandArma, minRootModulus, stationaryCovariance, unscaleArima, type ArimaResult } from "./arima.js";
 import { optim } from "../optim/optim.js";
 import { centred, powerOfTwoScale, standardise } from "./scale.js";
 import { tsInput } from "./input.js";
@@ -551,6 +551,14 @@ export function arima0(x: readonly number[], options: Arima0Options = {}): Arima
   for (let k = 0; k < order[1]; k++) w = w.slice(1).map((v, i) => v - w[i]!);
   for (let k = 0; k < seasonal[1]; k++) w = w.slice(s).map((v, i) => v - w[i]!);
   const includeMean = (options.includeMean ?? true) && order[1] + seasonal[1] === 0;
+  // a series far from unit scale (its largest value beyond 2^+-30) is fitted divided by a power of two c and mapped back
+  // (unscaleArima, with the fit of w / c as its scaledFit for the forecasts), so that the sums of squares stay in range
+  // and the Nelder-Mead runs stop as at unit scale; the other series as before, bit for bit (1.48.0 A1: at 2^+-500 the
+  // forecasts moved by 1e-8 relative, at 2^+-1000 by 1e-3 with infinite or wrong standard errors,
+  // experiments/w148/a1/c17-arima-scaled.mts)
+  const c0 = powerOfTwoScale(w); const c = Math.abs(Math.log2(c0)) > 30 ? c0 : 1;
+  const wOriginal = w;
+  if (c !== 1) w = w.map((v) => v / c);
   // the exact fit (arima's) as the start, then the arima0 likelihood optimised from there
   const fit = unreported(() => arima(w, { order: [order[0], 0, order[2]], seasonal: { order: [seasonal[0], 0, seasonal[2]], period: s }, frequency: s, includeMean, method: "ML" }));
   const [p, q, P, Q] = [order[0], order[2], seasonal[0], seasonal[2]];
@@ -580,5 +588,6 @@ export function arima0(x: readonly number[], options: Arima0Options = {}): Arima
   const f = arima0Filter(w.map((v) => v - mu), phi, theta, delta);
   const sigma2 = f.ssq / f.n; const loglik = -0.5 * (f.n * Math.log(2 * Math.PI * sigma2) + f.sumlog + f.n);
   // (not the scaled fit of arima's: arima0's result forecasts from itself, as before the scaled fit was a field)
-  return reported("arima0", { ...arimaFields(fit), coef, sigma2, loglik, aic: -2 * loglik + 2 * (coef.length + 1), residuals: f.resid, arma: [p, q, P, Q, s, order[1], seasonal[1]], warnings });
+  const out: ArimaResult = { ...arimaFields(fit), coef, sigma2, loglik, aic: -2 * loglik + 2 * (coef.length + 1), residuals: f.resid, arma: [p, q, P, Q, s, order[1], seasonal[1]], warnings };
+  return reported("arima0", c === 1 ? out : unscaleArima(out, c, wOriginal));
 }

@@ -99,3 +99,17 @@
   分けた (D1558・D1559・UNRESOLVED-mv-2)。
 - 気づいたこと (残り): R の mjca(lambda = "adjusted") は 09 の 3 変数の表で全体の分析でも "non-conformable arguments" で止まる
   (rStats.js は返す)。D1215 (r-fails) の種類かもしれないが確かめていない。
+
+## 項目 7 (一部) tobit の numericState、arima0・autoArima の scaledFit (判断して直した)
+
+- 1.41.0 で「数値を変えない」として落とした状態の中身を見た (R なし、尺度の不変性で):
+  - tobit (c16-tobit-state.mts): 内側の survreg の numericState がないと、共変量 ×2^-900 で se.fit が NaN、×2^900 で誤り (0.3398 対
+    0.4397)、dfbeta も NaN か誤り。**残すことにした**: tobit の結果に内側の numericState を持たせ、応答を 2^e で割った場合は指数を
+    e だけずらす (共分散は同じ)。src/models/tobit.ts。係数・要約は前と同じ。
+  - autoArima (c17-arima-scaled.mts): 平均は 1e-12 で不変だが、×2^1000 で区間が Infinity、×2^-1000 で誤り。結果の欄は選んだ当てはめ
+    そのものなので **scaledFit を残した** (src/timeseries/autoArima.ts)。
+  - arima0: 内側の arima の scaledFit は arima0 の係数と合わない。arima0 自身の推定 (Nelder-Mead) が元の尺度で動くので、
+    ×2^±500 で予測が 1e-8、×2^±1000 で 1e-3 ずれ標準誤差が Infinity・誤り。**系列の最大が 2^±30 の外のときだけ** 2 の冪で割って
+    当てはめ、unscaleArima で戻す (scaledFit もつく) ように直した (src/timeseries/statsTs.ts)。ふつうの系列はビットまで前と同じ。
+    遠い尺度どうしは 1e-12 で一致、ふつうの尺度の当てはめとは Nelder-Mead の止まり方で 2.4e-8 違う (標準化しない前と同じ精度)。
+- 試験 test/scaleState148.test.ts (5 件)。arima・autoArima・tobit・survreg の関係する 15 ファイル 565 件通過。
