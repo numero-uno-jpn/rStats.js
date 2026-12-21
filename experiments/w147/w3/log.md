@@ -767,3 +767,24 @@ From 4d1396a10. Each item is given at most three R experiments; past that it is 
   where R's starting glm does not converge and its Wald test reports df 0 (#674, #700; D1268's kind).
 - The KNOWN checks the kind on rStats.js's fit (alpha at +-0.99, the separation or maxit warning, or R's warning with
   the offset axis) besides the equivariance; D1270's text extended. R experiments: 1 (44, run twice).
+
+## Where batch 4 stopped (2026-12-21)
+
+- Settled: plot-3 (b: D1549, D1550, D1551; D0840, D1111, D1109's kind; a test fix for the separation warning), reg-1
+  (b: D1261; a: rlm's criterion and weighted least squares over powers of 2), reg-2 (b: D1552, D1553), reg-3 (b:
+  D1303, D1299), reg-4 (a: survreg's cut-back trial; the rest b with reg-3), reg-6 (b: D1270, D0104, D1262, D1268),
+  forecast 9.1.0 (D0801 and D1442 agree; R008, R044 fixed).
+- Narrowed, still UNRESOLVED: mv-2 (a part fixed: the Burt subset's sv, inertias and column results; its row
+  coordinates, the indicator subset (R's values those of the full analysis) and the adjusted subset inertias not
+  found), plot-2 (19 of its 38 cases: D1279 and D1554 took the other 19).
+- New differences: D1549 (r-bug, suspected), D1550 (design-choice), D1551 (note), D1552 (r-inaccurate), D1553
+  (unsupported), D1554 (r-fails). Texts extended: D0801, D1442, D1261, D1270, D1279 (evidence), D1303.
+- No new or changed warning or error text in rStats.js. One error no longer raised: mjca's "empty active category"
+  for a row without a category of the subset (subsetcat). forecast 9.1.0's restyled texts (not rStats.js's): see the
+  forecast section.
+
+## The whole suite (Node 24, batch 4, at 5aa27c2d3)
+
+- 1161 files (1 skipped), 13639 tests (36 skipped), 629 s: all pass (experiments/w147/w3/suite-batch4.log). tsc
+  --noEmit clean; differences check ok (1554 entries, 79 reports). No TSDoc changed (r-index and api-ja-extract not
+  run: nothing for them).
