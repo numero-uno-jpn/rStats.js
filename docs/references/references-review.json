@@ -4232,13 +4232,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "issues": [
           {
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The annotation overstates the conclusions about Fisher's exact test and Cochran's expected-count rule. Verify the exact decision rule and qualify the interpretation against the full paper.",
+            "explanation": "Resolved: the annotation now follows the publisher abstract's scoped recommendation (N−1 chi-square for minimum expected count ≥1; otherwise Fisher–Irwin by Irwin's rule) and no longer overstates Fisher-test conservatism or the role of Cochran's threshold.",
             "evidence": [
               {
                 "source": "Wiley (official journal publisher)",
@@ -4259,14 +4259,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "carkeet2015": {
@@ -10857,13 +10857,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "issues": [
           {
             "field": "API attribution",
             "existingValue": "The annotation attributes rank-inversion confidence intervals in rqSummary to this 1993 paper.",
             "proposedValue": null,
-            "explanation": "The article's abstract supports regression-rank-score tests of linear hypotheses, but the retrieved evidence does not establish that it is the direct source for the specific rank-inversion interval implementation. The annotation must distinguish the general theoretical background from the specific interval procedure.",
+            "explanation": "Resolved: the annotation now describes the paper's asymptotically distribution-free linear-hypothesis tests based on regression rank scores and explicitly distinguishes this theoretical background from a specific rank-inversion confidence interval.",
             "evidence": [
               {
                 "source": "Taylor & Francis (official journal publisher)",
@@ -10891,14 +10891,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "guttman1945": {
@@ -13881,13 +13881,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "issues": [
           {
             "field": "published erratum",
             "existingValue": "The note refers to analytical prediction-interval formulas without mentioning the article's erratum.",
             "proposedValue": "Add a warning that the page 26 equation and two subscripts must follow the published erratum.",
-            "explanation": "The authors' official publication page lists corrections to the first equation on page 26 and two subscripts. Formula-specific descriptions or implementations must use the corrected expressions.",
+            "explanation": "Resolved: the annotation now describes the state-space prediction-interval contribution and explicitly requires formula use to follow the authors' published erratum.",
             "evidence": [
               {
                 "source": "Wiley (official journal publisher)",
@@ -13908,14 +13908,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "hyndman_koehler2006": {
@@ -18770,13 +18770,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "issues": [
           {
             "field": "Japanese annotation",
             "existingValue": "Protected references.yaml note_ja",
             "proposedValue": null,
-            "explanation": "The Boschloo-specific universal power claim is not supported by the abstract-level evidence reviewed. Avoid saying it is uniquely or invariably most powerful.",
+            "explanation": "Resolved: the annotation now reflects the abstract's general recommendation for unconditional and mid-p methods and no longer claims that Boschloo's test is uniquely or universally most powerful.",
             "evidence": [
               {
                 "source": "Wiley (official journal publisher)",
@@ -18797,14 +18797,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "mackinnon_lockwood_williams2004": {
@@ -20950,13 +20950,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "issues": [
           {
             "field": "published correction",
             "existingValue": "The note describes the original Nelder–Mead algorithm without citing the published correction.",
             "proposedValue": "Add a brief correction notice and ensure any implementation-specific claims are checked against the 1965 correction.",
-            "explanation": "The official Oxford Academic article page links a correction in Computer Journal 8(1), page 27. The correction is relevant to exact historical/formula attribution.",
+            "explanation": "Resolved: the annotation now describes the simplex optimization method and notes the published correction affecting appendix information-matrix and variance-covariance expressions.",
             "evidence": [
               {
                 "source": "Oxford Academic (official journal publisher)",
@@ -20977,14 +20977,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "nelson1972": {
@@ -24907,13 +24907,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "verified",
         "issues": [
           {
             "field": "published correction",
             "existingValue": "The note describes Scheffé's all-contrasts procedure without noting the 1969 correction.",
             "proposedValue": "Add a brief reference to the published correction and ensure exact formulas are checked against it.",
-            "explanation": "The official publisher page for the 1953 paper links a correction in Biometrika 56(1), page 229 (1969).",
+            "explanation": "Resolved: the annotation now describes simultaneous inference for arbitrary contrasts and notes the existence of a subsequent correction without asserting unverified details of its contents.",
             "evidence": [
               {
                 "source": "Oxford Academic (official journal publisher)",
@@ -24934,14 +24934,14 @@
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "schmid_leiman1957": {
