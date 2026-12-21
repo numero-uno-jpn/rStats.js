@@ -1,0 +1,28 @@
+[
+ {
+  "id": "G1",
+  "file": "src/format/report.ts",
+  "line": 0,
+  "severity": "medium",
+  "summary": "regression() filters the coefficient names to the finite coefficients but does not filter the estimate, SE, statistic, p-value or CI arrays, so any regression with an aliased (NA) coefficient fails the length check and throws 'result shape is not supported' instead of reporting the estimable rows.",
+  "expected": "Rows whose coefficient is NA should be skipped and the other coefficients reported, with each row's values taken from the same index. The filtered names and the full arrays must be aligned, or the arrays must be filtered the same way.",
+  "repro": "const r = { coefNames: [\"a\", \"b\", \"c\"], coefficients: [1, NaN, 2], coefTable: { estimate: [1, NaN, 2], stdError: [0.5, NaN, 0.4], tValue: [2, NaN, 5], pValue: [0.04, NaN, 0.001] }, dfResidual: 10 };\nreturn T.report(r);",
+  "r": "",
+  "output": "THROWN TypeError The result shape is not supported by report().\n",
+  "verdict": "confirmed",
+  "reason": "With an NA coefficient, report() throws a TypeError with the 'result shape is not supported' message instead of reporting the estimable rows, which is the failure the finding describes."
+ },
+ {
+  "id": "H1",
+  "file": "src/format/walk.ts",
+  "line": 44,
+  "severity": "medium",
+  "summary": "The new `tableInput` drops every LIST_KEYS property (warnings, messages, notes, ...) before table detection, not only the string lists. A table column that happens to carry one of those names, such as a numeric `notes` column, is removed from the table and never shown.",
+  "expected": "Only the warning/message/note text arrays should be kept out of table recognition. A genuine data column with a list-key name should stay a table column, so its values are shown.",
+  "repro": "return T.format({ x: [1, 2, 3], notes: [4, 5, 6] });",
+  "r": "",
+  "output": "\"   x\\n1  1\\n2  2\\n3  3\"\n",
+  "verdict": "confirmed",
+  "reason": "The formatted output shows only the x column; the numeric notes column is dropped entirely, as the finding claims."
+ }
+]

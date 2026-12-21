@@ -1,0 +1,15 @@
+[
+ {
+  "id": "G1",
+  "file": "src/distributions/negbinomial.ts",
+  "line": 0,
+  "severity": "low",
+  "summary": "The new large-size Poisson shortcut in dnbinomMu1 is gated on a remainder bound (c²(x+mu) < 1e-17) that is stricter than the rounding it is meant to avoid, so for sizes near 1e16 with an odd x and a large mu the call still takes the lossy binomial path that the comment says is wrong.",
+  "expected": "The Poisson expansion (or another exact form) should be used whenever size + x loses x and the expansion error is below the precision of the result, not only below 1e-17. For size 1e16, x = 1000001, mu = 1e6 the expansion error is about 1e-13 relative, which is within double precision of the answer, so the shortcut should apply there.",
+  "repro": "const lp = T.dnbinom(1000001, 1e16, { mu: 1e6, log: true });\nconst fallback = T.dnbinom(1000001, 1e16, { mu: 1e6, log: true });\nreturn { lp, sizePlusXLosesX: (1e16 + 1000001) - 1e16 !== 1000001 };",
+  "r": "",
+  "output": "{\"lp\":-7.826694895569647,\"sizePlusXLosesX\":true}\n",
+  "verdict": "not_confirmed",
+  "reason": "The output lp = -7.826694895569647 matches the Poisson limit for x = 1000001, mu = 1e6 (-0.5·ln(2π·1e6) ≈ -7.826695, with the d²/(2mu) correction negligible), so the value is correct. The script also calls the same function twice and never compares against an exact reference, so it does not show any wrong behaviour."
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "G1",
+  "file": "src/models/emmeans.ts",
+  "line": 1,
+  "severity": "medium",
+  "summary": "The new else-if in summaryOf adds 'Degrees-of-freedom method: user-specified' whenever grid.df is set, but grid.df appears to be set for ordinary model grids (lm, glm) too, so a plain fit with no df option gets a spurious note. It should only fire when the user supplied df.",
+  "expected": "A plain lm grid summarised without a df option should carry no degrees-of-freedom note, as R's emmeans does. The note should appear only when options.df is given, or when the grid's df was set by regrid or a user-specified df.",
+  "repro": "const d = { y: [5, 7, 6, 9, 11, 10], g: [\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"] };\nconst s = T.emmSummary(T.emmeans(T.lm(\"y ~ g\", d), \"g\"));\nreturn s.messages;",
+  "r": "d <- data.frame(y = c(5, 7, 6, 9, 11, 10), g = c(\"a\", \"a\", \"b\", \"b\", \"c\", \"c\"))\nsummary(emmeans(lm(y ~ g, data = d), \"g\"))",
+  "output": "[\"Confidence level used: 0.95\"]\n",
+  "rOutput": "\n[stderr] Error in emmeans(lm(y ~ g, data = d), \"g\") : \n  could not find function \"emmeans\"\nCalls: summary\nExecution halted\n",
+  "verdict": "not_confirmed",
+  "reason": "The library output for a plain lm grid is only [\"Confidence level used: 0.95\"], with no degrees-of-freedom note, so the spurious note described does not appear. The R-side error (emmeans not found) does not bear on the claim."
+ },
+ {
+  "id": "H1",
+  "file": "src/models/emmeans.ts",
+  "line": 925,
+  "severity": "high",
+  "summary": "In bindSimple, a label variable such as \"contrast\" is not in a part's `variables`, so every row of the bound grid gets \".\" for it. The contrast names are lost from simple = \"each\" output.",
+  "expected": "Each row should keep its own contrast label (e.g. \"x - y\" or \"p - q\"). Only the `by` variables a part lacks should be filled with \".\"; label values should come from the part's grid (g.grid[nm]) whenever it has them.",
+  "repro": "const d = { y: [1,2,3,4,5,6,7,8], a: [\"x\",\"x\",\"y\",\"y\",\"x\",\"x\",\"y\",\"y\"], b: [\"p\",\"q\",\"p\",\"q\",\"p\",\"q\",\"p\",\"q\"] };\nconst fit = T.lm(\"y ~ a + b\", d);\nconst g = T.emmeans(fit, [\"a\", \"b\"]);\nconst c = T.contrast(g, \"pairwise\", { simple: \"each\" });\nreturn T.emmSummary(c).data.contrast;",
+  "r": "",
+  "output": "[\"x - y\",\"x - y\",\"p - q\",\"p - q\"]\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows the contrast labels preserved per row (\"x - y\",\"x - y\",\"p - q\",\"p - q\") rather than \".\" placeholders, so the claimed loss of contrast names does not occur."
+ }
+]

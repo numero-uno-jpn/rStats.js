@@ -46,8 +46,9 @@ function walkObject(x0: Obj, o: WalkOptions, ctx: Ctx, showUsage = true): Block[
   // a table on its own (a data frame, an analysis-of-variance table, a named matrix)
   // Warning/message/note arrays are sentences, not table columns. Keep them out of table recognition so they
   // retain their list blocks even when they are the only array-valued properties.
-  const tableInput = Object.keys(x).some((key) => LIST_KEYS.has(key))
-    ? Object.fromEntries(Object.entries(x).filter(([key]) => !LIST_KEYS.has(key)))
+  // (a column of numbers, or any column of the user's data, keeps such a name: a column "notes" was lost; 1.47.0's review)
+  const tableInput = !isMarkedData(x) && Object.keys(x).some((key) => LIST_KEYS.has(key))
+    ? Object.fromEntries(Object.entries(x).filter(([key, value]) => !LIST_KEYS.has(key) || isNumArray(value)))
     : x;
   const t = objectTable(tableInput, ctx);
   if (t !== undefined) {

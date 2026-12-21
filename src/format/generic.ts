@@ -393,10 +393,12 @@ export function objectTable(v: Obj, ctx: Ctx, title?: string): TableBlock | unde
     const names = isMarkedData(v) ? undefined : namesByLength(v).get(cols.n);
     const namedKeys = names !== undefined ? cols.keys.filter((k) => k !== names.key) : cols.keys;
     // Public result aliases (for example TukeyHSD's pAdjusted of pAdj) are one value, not two table columns.
-    // Keep both when they differ; omit only the declared alias when its primary column is present and identical.
+    // Keep both when they differ; omit only the declared alias when its primary column is present and identical
+    // (of a pair declared both ways, stdError and stdErr, the later column: both were omitted; 1.47.0's review)
     const keys = namedKeys.filter((k) => {
       const primary = ALIASES[k];
       return primary === undefined || !namedKeys.includes(primary) ||
+        (ALIASES[primary] === k && namedKeys.indexOf(primary) > namedKeys.indexOf(k)) ||
         !isNumArray(v[k]) || !isNumArray(v[primary]) || !sameArray(v[k] as ArrayLike<number>, v[primary] as ArrayLike<number>);
     });
     if (keys.length === 0) return undefined;

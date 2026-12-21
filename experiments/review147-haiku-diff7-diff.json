@@ -1,0 +1,41 @@
+[
+ {
+  "id": "G1",
+  "file": "src/internal/dataUsage.ts",
+  "line": 1,
+  "severity": "low",
+  "summary": "withStudies drops a study once per input vector that is missing there, without checking whether the row is already dropped (the TE/seTE loop does check u.has(i)), so one study can be recorded as dropped several times.",
+  "expected": "Each study is recorded once in the usage counts, with one reason. The input loop should skip rows already dropped, as the TE loop does, so that k and k.all stay consistent.",
+  "repro": "const r = T.metagen([0.5, NaN, 0.3], [0.1, 0.2, 0.1]);\nreturn { dropped: r.dataUsage?.dropped ?? r.usage?.dropped ?? null, k: r.k };",
+  "r": "",
+  "output": "{\"dropped\":[{\"reason\":\"missing\",\"variable\":\"TE\",\"count\":1,\"rows\":[1]}],\"k\":2}\n",
+  "verdict": "not_confirmed",
+  "reason": "The repro has only one missing input (TE), so the output shows a single drop entry with count 1 and k=2, which is correct. It does not exercise a row missing in several vectors, so the claimed duplicate recording never appears."
+ },
+ {
+  "id": "H1",
+  "file": "src/htest/rankTests.ts",
+  "line": 240,
+  "severity": "medium",
+  "summary": "The formula form of pageTest is said to rank a missing response last in its block, as the long form does, but it may not get that result. The formula path may drop rows with a missing response before blockData sees them, so the two forms could disagree.",
+  "expected": "pageTest(\"y ~ t | b\", data) with a missing y should give the same statistic as the long form with that y set to NaN, since the comment says the two forms match.",
+  "repro": "const y = [1, 2, 3, 2, NaN, 1, 3, 2, 1];\nconst t = [\"a\", \"b\", \"c\\\"a\\\"\".slice(0,0) + \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"];\nconst tt = [\"a\", \"b\", \"c\", \"a\", \"b\", \"c\", \"a\", \"b\", \"c\"];\nconst bb = [\"1\", \"1\", \"1\", \"2\", \"2\", \"2\", \"3\", \"3\", \"3\"];\nconst formula = T.pageTest(\"y ~ t | b\", { y, t: tt, b: bb });\nconst longForm = T.pageTest(y, tt, bb);\nreturn { formula: formula.statistic, longForm: longForm.statistic, formulaP: formula.pValue, longP: longForm.pValue };",
+  "r": "",
+  "output": "{\"formula\":-0.6123724356957946,\"longForm\":-0.6123724356957946,\"formulaP\":0.5402913746074198,\"longP\":0.5402913746074198}\n",
+  "verdict": "not_confirmed",
+  "reason": "The formula form and the long form both return statistic -0.6123724356957946 and p-value 0.5402913746074198 with the same NaN response, so they agree and the claimed mismatch is not shown."
+ },
+ {
+  "id": "H2",
+  "file": "src/htest/mcreg.ts",
+  "line": 1063,
+  "severity": "medium",
+  "summary": "The errorRatio check now runs for every method, so a finite-but-invalid ratio (0 or negative) makes Passing-Bablok and Theil-Sen throw. The code comment says mcr ignores errorRatio for these methods, so the new check rejects input R accepts.",
+  "expected": "For methodReg PB, PBequi or TS, errorRatio should be ignored, as the comment says mcr does, so no error is raised. Only Deming, WDeming and LinReg should be checked.",
+  "repro": "const x = [1, 2, 3, 4, 5, 6];\nconst y = [1.1, 2.3, 2.9, 4.2, 5.1, 6.3];\ntry {\n  const r = await T.mcreg(x, y, { methodReg: \"PB\", methodCi: \"analytical\", errorRatio: 0 });\n  return { ok: true, slope: r.slope };\n} catch (e) {\n  return { ok: false, message: String(e.message) };\n}",
+  "r": "",
+  "output": "{\"ok\":false,\"message\":\"'errorRatio' must be a positive finite number\"}\n",
+  "verdict": "confirmed",
+  "reason": "With methodReg \"PB\" and errorRatio 0, the call throws \"'errorRatio' must be a positive finite number\", even though errorRatio should be ignored for PB, so this is a wrong error."
+ }
+]

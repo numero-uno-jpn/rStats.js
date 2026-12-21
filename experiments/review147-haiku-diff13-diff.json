@@ -1,0 +1,17 @@
+[
+ {
+  "id": "G1",
+  "file": "src/multivariate/mjca.ts",
+  "line": 0,
+  "severity": "medium",
+  "summary": "The adjusted-lambda column correlation for active categories divides by (Q-1)*mass, but the comment added in this change (and its R check, 0.275/6/(4/15) = 0.171875) says the inertia is divided by Q(Q-1) before the mass, so the code is short by a factor of Q.",
+  "expected": "colcor for an active category under lambda = \"adjusted\" should be share / (Q*(Q-1)) / mass, as the comment states and as R's value 0.171875 for case 519 implies; the code's denominator omits the factor Q.",
+  "repro": "const d = { v1: [\"a\",\"a\",\"b\",\"b\",\"b\",\"a\"], v2: [\"x\",\"y\",\"x\",\"y\",\"x\",\"x\"] };\nconst r = T.mjca(d, { lambda: \"adjusted\" });\nreturn r.colcor ?? r;",
+  "r": "library(ca)\nd <- data.frame(v1=factor(c(\"a\",\"a\",\"b\",\"b\",\"b\",\"a\")), v2=factor(c(\"x\",\"y\",\"x\",\"y\",\"x\",\"x\")))\nm <- mjca(d, lambda=\"adjusted\")\nprint(m$colcor)",
+  "output": "THROWN TypeError x must be a categorical data frame\n",
+  "rOutput": "\n[stderr] Error in col.sc %*% diag(evd.S.null$values[1:K0]) : \n  non-conformable arguments\nCalls: mjca -> mjca.data.frame -> mjca.default\nExecution halted\n",
+  "verdict": "script_error (twice)",
+  "reason": "The script threw a TypeError about the input not being a categorical data frame, before any colcor value was produced, so the output says nothing about the adjusted-lambda denominator. R also failed (non-conformable arguments), so the claimed 0.171875 was never shown. The likely cause is that the columns were plain string arrays rather than factors, so the repro below passes factors.",
+  "fixedRepro": "const d = { v1: [\"a\",\"a\",\"b\",\"b\",\"b\",\"a\"], v2: [\"x\",\"y\",\"x\",\"y\",\"x\",\"x\"] };\nconst r = T.mjca(d, { lambda: \"adjusted\" });\nreturn r.colcor ?? r;"
+ }
+]

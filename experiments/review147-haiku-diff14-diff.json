@@ -1,0 +1,16 @@
+[
+ {
+  "id": "G1",
+  "file": "src/random/wishart.ts",
+  "line": 37,
+  "severity": "medium",
+  "summary": "The new try/catch around chol(sigma) assumes chol throws for a singular Sigma, but the diff does not show that it does; if chol returns non-finite values instead, a singular Sigma is still accepted and drawn from, so the comment's claim is not delivered.",
+  "expected": "rWishart(1, 2, [[1, 2], [2, 4]]) should fail with RangeError \"'scal' matrix is not positive-definite\", as R does for a singular scale matrix, instead of returning matrices.",
+  "repro": "const sigma = [[1, 2], [2, 4]];\ntry {\n  const w = T.rWishart(1, 2, sigma);\n  return { threw: false, value: w };\n} catch (e) {\n  return { threw: true, name: e.name, message: String(e.message) };\n}",
+  "r": "library(stats)\ntryCatch(rWishart(1, 2, matrix(c(1, 2, 2, 4), 2)), error = function(e) conditionMessage(e))",
+  "output": "{\"threw\":true,\"name\":\"RangeError\",\"message\":\"'scal' matrix is not positive-definite\"}\n",
+  "rOutput": "[1] \"'scal' matrix is not positive-definite\"\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows T.rWishart(1, 2, [[1,2],[2,4]]) throws a RangeError with the message \"'scal' matrix is not positive-definite\", matching R's behaviour, so the library does not accept a singular scale matrix."
+ }
+]

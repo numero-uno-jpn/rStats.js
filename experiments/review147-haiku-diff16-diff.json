@@ -1,0 +1,42 @@
+[
+ {
+  "id": "G1",
+  "file": "src/timeseries/stl.ts",
+  "line": 586,
+  "severity": "medium",
+  "summary": "nsdiffs now passes the NaN-containing series straight to centred()/standardise() instead of the observed values. If centred() takes a plain mean, one missing value turns every element of y into NaN, so the seasonal test sees an all-NaN series and silently returns 0 for a clearly seasonal series.",
+  "expected": "A seasonal series with one interior missing value should give the same nsdiffs as the complete series (1 here), since the change's comment says the missing values are interpolated and the strength is taken over the observed positions.",
+  "repro": "const m = 12, n = 60;\nconst base = [];\nfor (let i = 0; i < n; i++) base.push(10 * Math.sin((2 * Math.PI * i) / m) + 0.1 * Math.sin(i * 1.7));\nconst withNA = base.slice();\nwithNA[30] = NaN;\nreturn { clean: T.nsdiffs(base, { frequency: m }), withMissing: T.nsdiffs(withNA, { frequency: m }) };",
+  "r": "library(forecast)\nset.seed(1)\nm <- 12; n <- 60\nbase <- 10 * sin(2 * pi * (1:n - 1) / m) + 0.1 * sin((1:n - 1) * 1.7)\nx <- ts(base, frequency = m)\nx[31] <- NA\nprint(nsdiffs(ts(base, frequency = m)))\nprint(nsdiffs(x))",
+  "output": "{\"clean\":1,\"withMissing\":1}\n",
+  "rOutput": "[1] 1\n[1] 1\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows nsdiffs returning 1 both for the complete series and for the series with a missing value at index 30, so the seas test does not silently return 0 with one NA."
+ },
+ {
+  "id": "H1",
+  "file": "src/timeseries/tseries.ts",
+  "line": 205,
+  "severity": "medium",
+  "summary": "ppTest now feeds a NaN in the last position into centred()/standardise(); if they take a plain mean, every element of y becomes NaN, so the statistic is NaN and ppTest throws 'series is too short' for a series that R accepts with a trailing NA.",
+  "expected": "A series with one trailing NA should give a finite statistic, equal to the result on the series with that row left out of the regression (the change's own comment says equal to 1e-13). The NaN must not reach centred()/standardise(), or those must skip it.",
+  "repro": "const x = [1, 3, 2, 5, 4, 6, 5, 8, 7, 9, 8, 10, NaN];\ntry { const r = T.ppTest(x); return { statistic: r.statistic, pValue: r.pValue }; } catch (e) { return { error: String(e) }; }",
+  "r": "",
+  "output": "{\"statistic\":-22.29736425870629,\"pValue\":0.011169052353617566}\n",
+  "verdict": "not_confirmed",
+  "reason": "ppTest with a trailing NaN returned a finite statistic (-22.30) and p-value rather than throwing 'series is too short', so the claimed failure does not occur. The claim that the result matches the NA-dropped series was not tested."
+ },
+ {
+  "id": "H2",
+  "file": "src/timeseries/stl.ts",
+  "line": 603,
+  "severity": "medium",
+  "summary": "The missing-value handling in nsdiffs is applied only to the 'seas' test. With test 'ocsb' the NaN-containing series goes straight into ocsbTest, which fails, and tryDiff turns that failure into 'no differencing', so a missing value silently gives 0 where the same series without the NA gives 1.",
+  "expected": "Either the ocsb branch also handles missing values (as the seas branch now does) or it is an explicit error. It should not silently return 0 when the observed data are seasonal.",
+  "repro": "const full = [];\nfor (let i = 0; i < 48; i++) full.push(10 + i * 0.1 + [0, 5, 2, -3][i % 4] + ((i * 37) % 11) / 10);\nconst withNa = full.slice(); withNa[20] = NaN;\nconst a = T.nsdiffs(full, { frequency: 4, test: \"ocsb\" });\nlet b; try { b = T.nsdiffs(withNa, { frequency: 4, test: \"ocsb\" }); } catch (e) { b = String(e); }\nreturn { complete: a, withMissing: b };",
+  "r": "",
+  "output": "{\"complete\":1,\"withMissing\":0}\n",
+  "verdict": "confirmed",
+  "reason": "The output is {\"complete\":1,\"withMissing\":0}: with ocsb and one NaN, nsdiffs returns 0 where the complete seasonal series gives 1, which is the silent wrong value described."
+ }
+]

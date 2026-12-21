@@ -441,7 +441,9 @@ function weightedLeastSquares(x: readonly (readonly number[])[], y: readonly num
  // (the weighted columns and the response scaled by powers of 2, exact, so that the decomposition neither overflows
  // nor underflows: a column near 1e300 with a case weight of 1e8 made it "singular" where the same rows times 2^-1005
  // are not; the rank decisions are relative to each column's norm and unchanged; 1.47.0, W3 reg-1)
- const pow2 = (m: number): number => (m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1);
+ // (the exponent at most 1023 here and below: log2 of a maximum above about 1.27e308 rounds to 1024, and 2^1024 is
+ // Infinity, which made such a column 0 and the fit "singular"; 1.47.0's review)
+ const pow2 = (m: number): number => (m > 0 && Number.isFinite(m) ? 2 ** Math.min(1023, Math.round(Math.log2(m))) : 1);
  const p = x[0]?.length ?? 0;
  const scales = Array.from({ length: p }, (_, j) => pow2(rows.reduce((m, row) => Math.max(m, Math.abs(row[j]!)), 0)));
  const ys = pow2(response.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
@@ -476,7 +478,7 @@ function unscaledCovariance(x: readonly (readonly number[])[], weights: readonly
  const scales = Array.from({ length: p }, (_, j) => {
    let m = 0;
    for (let i = 0; i < x.length; i++) if (weights[i]! !== 0) m = Math.max(m, Math.abs(x[i]![j]!));
-   return m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1;
+   return m > 0 && Number.isFinite(m) ? 2 ** Math.min(1023, Math.round(Math.log2(m))) : 1;
  });
  const scaled = x.map((row) => row.map((v, j) => v / scales[j]!));
  const inverse = chol2inv(chol(crossProduct(scaled, weights)));
@@ -863,7 +865,7 @@ function rlmFit(formula: string, data: DataFrame, options: RlmOptions = {}): Rlm
  let iterations = 0;
  const columnScales = Array.from({ length: p }, (_, j) => {
    const m = x.reduce((acc, row) => Math.max(acc, Math.abs(row[j]!)), 0);
-   return m > 0 && Number.isFinite(m) ? 2 ** Math.round(Math.log2(m)) : 1;
+   return m > 0 && Number.isFinite(m) ? 2 ** Math.min(1023, Math.round(Math.log2(m))) : 1;
  });
  const effectiveObsWeights = (residuals: readonly number[], s: number): number[] => {
    const u = residuals.map((r, i) => (wtMethod === "inv" ? Math.sqrt(observationWeights[i]!) * r : r) / s);

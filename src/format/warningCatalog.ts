@@ -1092,6 +1092,10 @@ function translatePatternWithPatterns(
   if (match === null) return message;
   let translated = dictionary[pattern.id];
   if (translated === undefined) return message;
+  // (filled in one pass, so that a value is never scanned for a later placeholder: a column named "a{lines}"; and a
+  // wrapper whose inner warning is not translated is left unchanged as a whole, as an unknown message: "2 warning(s):
+  // <an uncatalogued message>" was half translated; 1.47.0's review)
+  const values = new Map<string, string>();
   for (let i = 0; i < pattern.placeholders.length; i++) {
     const placeholder = pattern.placeholders[i]!;
     const value = match[i + 1]!;
@@ -1099,10 +1103,11 @@ function translatePatternWithPatterns(
     if (placeholder.kind === "numeric-text" && !/^[ \t]*[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|Inf(?:inity)?|NaN)[ \t]*$/.test(value)) return message;
     if ((placeholder.kind === "identifier" || placeholder.kind === "cell-location" || placeholder.kind === "list" || placeholder.kind === "encoding" || placeholder.kind === "warning") && value.length === 0) return message;
     const replacement = placeholder.kind === "warning" ? translatePatternWithPatterns(value, dictionary, patterns) : value;
-    if (pattern.id === "models.warning.prefixed" && placeholder.kind === "warning" && replacement === value) return message;
-    translated = translated.split(`{${placeholder.name}}`).join(replacement);
+    // (the wrappers only: the rounding note inside the Fisher warning is numbers, kept as they are)
+    if ((pattern.id === "models.warning.prefixed" || pattern.id === "models.warning.counted") && placeholder.kind === "warning" && replacement === value) return message;
+    values.set(placeholder.name, replacement);
   }
-  return translated;
+  return translated.replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g, (whole, name: string) => values.get(name) ?? whole);
 }
 
 function translatePattern(message: string, dictionary: Readonly<Record<string, string>> | undefined): string {
