@@ -8525,13 +8525,13 @@
         ]
       },
       "annotation": {
-        "status": "verified_with_issues",
+        "status": "in_progress",
         "issues": [
           {
             "field": "annotation attribution",
             "existingValue": "The note describes this paper as discussing the fixed-margin exact probability for a 2×2 table and as an origin of the Fisher–Irwin test.",
-            "proposedValue": null,
-            "explanation": "The publisher record establishes the paper's title and bibliographic identity but does not substantiate the note's specific Fisher exact-test attribution. The claim must not be retained as verified without checking the full article text and the historical source for the test.",
+            "proposedValue": "Keep the note provisional until the full text is checked. The paper is a general discussion of inductive inference; the specific claim that it presents the fixed-margin exact probability for a 2×2 table and is an origin of the Fisher–Irwin test must be verified from the article itself. The earlier contingency-table paper is the separately indexed primary source for Fisher's exact test.",
+            "explanation": "The publisher record establishes the paper's identity and scope but does not substantiate the exact-test claim. The index separately contains the primary contingency-table paper for Fisher's exact test. The full text of this article has not yet been inspected, so the note cannot be approved or translated.",
             "evidence": [
               {
                 "source": "Oxford Academic (official journal publisher)",
@@ -8553,6 +8553,40 @@
         "ko": "pending",
         "pt": "pending",
         "zh": "pending"
+      },
+      "apiReference": {
+        "status": "in_progress",
+        "issues": [
+          {
+            "field": "Fisher 1935 exact-test and odds-ratio scope",
+            "existingValue": "The crosswalk assigns this paper the `algorithm-or-method-source` role for `fisherTest`, `chisqTest`, and `oddsRatio`, with scope describing fixed-margin exact inference.",
+            "proposedValue": "Keep the crosswalk attribution provisional pending full-text inspection. Use the earlier contingency-table paper as the direct method source for `fisherTest` and the relevant chi-square interpretation. Retain this paper only as theoretical background if its full text supports that role; do not attribute the odds-ratio estimator or conditional MLE interval to it without a specific passage.",
+            "explanation": "The official publisher record identifies this paper as a broad discussion of inductive inference but does not substantiate the exact 2×2 conditional test or odds-ratio claims. A separate, indexed contingency-table paper is the established primary source for Fisher's exact test. The `oddsRatio` map entry itself limits the connection to the Fisher p-value rather than the conditional MLE interval, but the source attribution still needs full-text verification.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2397-2335.1935.tb04208.x",
+                "checkedOn": "2026-12-21",
+                "supports": "The article's title and publication identity; the abstract/metadata do not establish the exact-test attribution.",
+                "notes": ""
+              },
+              {
+                "source": "Royal Society Publishing (official journal publisher)",
+                "url": "https://royalsocietypublishing.org/doi/10.1098/rsta.1922.0009",
+                "checkedOn": "2026-12-21",
+                "supports": "The separately indexed contingency-table paper is the primary source for interpreting chi-square in contingency tables and calculating P.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The current crosswalk assigns this 1935 paper to `fisherTest`, `chisqTest`, and `oddsRatio`.",
+                "notes": "The crosswalk remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "fisher1936": {
