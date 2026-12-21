@@ -571,8 +571,8 @@
     },
     "bates_watts1988_book": {
       "note": {
-        "ja": "非線形回帰分析の理論と実践を体系的に扱う教科書。反復推定、局所線形化、初期値、収束、モデル評価、推論などを解説し、非線形最小二乗法の方法論的背景となる。",
-        "en": "A comprehensive textbook on the theory and practice of nonlinear regression. It discusses iterative estimation, local linearization, starting values, convergence, model assessment, and inference, providing methodological background for nonlinear least squares.",
+        "ja": "非線形回帰分析の理論と実践を体系的に扱う教科書。反復推定、局所線形化、初期値、収束、曲率、モデル評価、推論などを解説し、非線形最小二乗法の方法論的背景となる。",
+        "en": "A comprehensive textbook on the theory and practice of nonlinear regression. It discusses iterative estimation, local linearization, starting values, convergence, curvature, model assessment, and inference, providing methodological background for nonlinear least squares.",
         "de": "Ein umfassendes Lehrbuch zur Theorie und Praxis der nichtlinearen Regression. Es behandelt iterative Schätzung, lokale Linearisierung, Startwerte, Konvergenz, Modellbewertung und Inferenz und bietet damit den methodischen Hintergrund für nichtlineare kleinste Quadrate.",
         "es": "Libro de referencia sobre la teoría y la práctica de la regresión no lineal. Trata la estimación iterativa, la linealización local, los valores iniciales, la convergencia, la evaluación de modelos y la inferencia, y proporciona el fundamento metodológico de los mínimos cuadrados no lineales.",
         "fr": "Ouvrage de référence sur la théorie et la pratique de la régression non linéaire. Il traite de l'estimation itérative, de la linéarisation locale, des valeurs initiales, de la convergence, de l'évaluation des modèles et de l'inférence, et fournit le cadre méthodologique des moindres carrés non linéaires.",
@@ -595,8 +595,8 @@
     },
     "bauer_curran2005": {
       "note": {
-        "ja": "固定効果・マルチレベル回帰における交互作用の解釈方法を整理した論文。単純傾斜検定とJohnson–Neyman法を説明し、条件付き効果が有意となる予測変数の範囲を評価する方法を扱う。",
-        "en": "This paper reviews methods for interpreting interactions in fixed-effects and multilevel regression. It explains simple-slope tests and the Johnson–Neyman technique for identifying ranges of a predictor over which conditional effects are statistically significant.",
+        "ja": "固定効果・マルチレベル回帰における交互作用の解釈方法を整理した論文。単純傾斜検定に加え、Johnson–Neyman法を固定効果モデルからランダム効果を含むマルチレベルモデルへ拡張し、条件付き効果が有意となる予測変数の範囲を評価する。",
+        "en": "This paper reviews methods for interpreting interactions in fixed-effects and multilevel regression. In addition to simple-slope tests, it extends the Johnson–Neyman technique from fixed-effects models to multilevel models with random effects, identifying ranges of a predictor over which conditional effects are statistically significant.",
         "de": "Diese Arbeit ordnet Verfahren zur Interpretation von Interaktionen in Regressionen mit festen Effekten und in Mehrebenenmodellen ein. Sie erläutert Tests einfacher Steigungen und das Johnson-Neyman-Verfahren zur Bestimmung der Wertebereiche eines Prädiktors, in denen bedingte Effekte statistisch signifikant sind.",
         "es": "Este artículo revisa métodos para interpretar interacciones en regresiones de efectos fijos y modelos multinivel. Explica las pruebas de pendientes simples y el método de Johnson-Neyman para identificar los intervalos de valores de un predictor en los que los efectos condicionales son estadísticamente significativos.",
         "fr": "Cet article passe en revue les méthodes d'interprétation des interactions dans les régressions à effets fixes et les modèles multiniveaux. Il explique les tests de pentes simples et la méthode de Johnson-Neyman, qui permet de déterminer les valeurs d'un prédicteur pour lesquelles les effets conditionnels sont statistiquement significatifs.",
@@ -607,8 +607,8 @@
     },
     "baujat2002": {
       "note": {
-        "ja": "メタ解析の異質性に寄与する研究を探索するBaujatプロットを提案した論文。横軸にCochranのQ統計量への各研究の寄与、縦軸に当該研究を除いた場合の統合効果への影響をとり、異質性の原因候補を視覚的に調べる。",
-        "en": "This paper introduces the Baujat plot for exploring studies that contribute to meta-analysis heterogeneity. The horizontal axis represents each study's contribution to Cochran's Q statistic, and the vertical axis represents its influence on the pooled effect when the study is omitted.",
+        "ja": "メタ解析の異質性に寄与する研究を探索するBaujatプロットを提案した論文。横軸は各研究のCochran Q統計量への寄与、縦軸は当該研究を除いた場合と含めた場合の統合効果の差を標準化した二乗値であり、異質性への寄与と全体結果への影響を同時に可視化する。",
+        "en": "This paper introduces the Baujat plot for exploring studies that contribute to meta-analysis heterogeneity. The horizontal axis represents each study's contribution to Cochran's Q statistic; the vertical axis is the squared standardized difference between the pooled effects estimated with and without that study. The plot displays both contribution to heterogeneity and influence on the overall result.",
         "de": "Diese Arbeit führt den Baujat-Plot ein, mit dem Studien untersucht werden können, die zur Heterogenität einer Metaanalyse beitragen. Die horizontale Achse zeigt den Beitrag jeder Studie zur Cochran-Q-Statistik; die vertikale Achse zeigt ihren Einfluss auf den gepoolten Effekt, wenn die betreffende Studie weggelassen wird.",
         "es": "Este artículo introduce el gráfico de Baujat para explorar qué estudios contribuyen a la heterogeneidad de un metanálisis. El eje horizontal representa la contribución de cada estudio al estadístico Q de Cochran, y el eje vertical representa su influencia en el efecto combinado al excluir dicho estudio.",
         "fr": "Cet article introduit le graphique de Baujat, qui permet d'explorer les études contribuant à l'hétérogénéité d'une méta-analyse. L'axe horizontal représente la contribution de chaque étude à la statistique Q de Cochran, et l'axe vertical son influence sur l'effet combiné lorsque l'étude est exclue.",
@@ -637,8 +637,8 @@
     },
     "belisle1992": {
       "note": {
-        "ja": "適応的な冷却スケジュールを含むシミュレーテッド・アニーリング法の収束定理を示した論文。一定の条件の下で、生成される状態列が目的関数の大域的最小値へ収束する性質を論じる。",
-        "en": "This paper establishes convergence theorems for simulated annealing algorithms, including algorithms with adaptive cooling schedules. Under specified conditions, it studies convergence of the generated states toward a global minimum of the objective function.",
+        "ja": "適応的な冷却スケジュールを含むシミュレーテッド・アニーリング法の収束定理を示した論文。一定の正則条件の下で、生成される状態列が目的関数の大域的最小値へ確率収束することを論じ、決定論的な冷却スケジュールに限らない理論を与える。",
+        "en": "This paper establishes convergence theorems for simulated-annealing algorithms, including algorithms with adaptive cooling schedules. Under specified regularity conditions, it proves convergence in probability of the generated states toward a global minimum of the objective function, extending theory beyond deterministic cooling schedules.",
         "de": "Diese Arbeit beweist Konvergenzsätze für Simulated-Annealing-Algorithmen, einschließlich Verfahren mit adaptiven Abkühlungsplänen. Unter bestimmten Voraussetzungen untersucht sie die Konvergenz der erzeugten Zustände zu einem globalen Minimum der Zielfunktion.",
         "es": "Este artículo establece teoremas de convergencia para algoritmos de recocido simulado, incluidos los que utilizan calendarios de enfriamiento adaptativos. Bajo determinadas condiciones, estudia la convergencia de los estados generados hacia un mínimo global de la función objetivo.",
         "fr": "Cet article établit des théorèmes de convergence pour les algorithmes de recuit simulé, y compris ceux utilisant des calendriers de refroidissement adaptatifs. Sous certaines conditions, il étudie la convergence des états générés vers un minimum global de la fonction objectif.",
@@ -655,8 +655,8 @@
     },
     "belsley_kuh_welsch1980_book": {
       "note": {
-        "ja": "線形回帰における影響点、レバレッジ、残差、共線性などの診断方法を体系化した専門書。回帰モデルの適合結果を評価し、個々の観測値や説明変数が推定に与える影響を調べるための標準的資料である。",
-        "en": "A specialized textbook systematizing diagnostic methods for influential observations, leverage, residuals, and collinearity in linear regression. It is a standard reference for assessing regression fits and examining how individual observations or predictors affect estimates.",
+        "ja": "線形回帰における影響点、レバレッジ、残差、共線性などの診断方法を体系化した専門書。個々の観測値が推定結果に与える影響と、説明変数間の近似的線形従属が係数推定を不安定にする程度を調べるための標準的資料である。",
+        "en": "A specialized textbook systematizing diagnostic methods for influential observations, leverage, residuals, and collinearity in linear regression. It is a standard reference for assessing the influence of individual observations on estimates and the extent to which near-linear dependencies among predictors destabilize coefficient estimation.",
         "de": "Dieses Fachbuch systematisiert Diagnoseverfahren für einflussreiche Beobachtungen, Leverage, Residuen und Multikollinearität in der linearen Regression. Es ist eine Standardreferenz zur Beurteilung angepasster Regressionsmodelle und dazu, den Einfluss einzelner Beobachtungen oder Prädiktoren auf die Schätzungen zu untersuchen.",
         "es": "Este libro especializado sistematiza métodos de diagnóstico de observaciones influyentes, apalancamiento, residuos y colinealidad en la regresión lineal. Es una referencia estándar para evaluar el ajuste de modelos de regresión y examinar cómo las observaciones individuales o los predictores afectan a las estimaciones.",
         "fr": "Cet ouvrage spécialisé systématise les méthodes de diagnostic des observations influentes, du levier, des résidus et de la colinéarité en régression linéaire. Il constitue une référence classique pour évaluer l'ajustement des modèles de régression et examiner l'influence des observations ou des prédicteurs individuels sur les estimations.",
@@ -667,8 +667,8 @@
     },
     "benjamini_hochberg1995": {
       "note": {
-        "ja": "独立な検定統計量の下でfalse discovery rate（FDR）を制御するBenjamini–Hochberg法を提案した原著論文。FWER制御と比べ、FDRを基準とすることで検出力を高め得る逐次手順を示す。依存する検定への保証を本論文だけから一般化しない。",
-        "en": "The original paper introducing the Benjamini–Hochberg procedure for controlling the false discovery rate (FDR) under independence of test statistics. It presents a step-up procedure that can increase power relative to familywise-error-rate control when FDR is the target. Its guarantees should not be generalized to dependent tests based on this paper alone.",
+        "ja": "独立な検定統計量の下でfalse discovery rate（FDR）を制御するBenjamini–Hochberg法を提案した原著論文。p値を昇順に並べて閾値を段階的に適用するstep-up手順を示し、FWER制御よりもFDR制御を目的とする場合に検出力を高め得ることを説明する。",
+        "en": "The original paper introducing the Benjamini–Hochberg procedure for controlling the false discovery rate (FDR) under independence of test statistics. It presents a step-up procedure that orders p-values and applies increasing thresholds, explaining the potential power gain when FDR rather than familywise error rate control is the target.",
         "de": "Der Originalartikel führt das Benjamini-Hochberg-Verfahren zur Kontrolle der False Discovery Rate (FDR) unter unabhängigen Teststatistiken ein. Er beschreibt ein Step-up-Verfahren, das gegenüber der Kontrolle der familienweisen Fehlerrate (FWER) die Teststärke erhöhen kann, wenn die FDR das Zielkriterium ist. Die Garantien sollten nicht allein auf Grundlage dieses Artikels auf abhängige Tests übertragen werden.",
         "es": "Artículo original que introduce el procedimiento de Benjamini–Hochberg para controlar la tasa de falsos descubrimientos (FDR) bajo independencia de los estadísticos de prueba. Presenta un procedimiento step-up que puede aumentar la potencia respecto al control de la tasa de error familiar (FWER) cuando el objetivo es controlar la FDR. Sus garantías no deben generalizarse a pruebas dependientes basándose únicamente en este artículo.",
         "fr": "Article original introduisant la procédure de Benjamini-Hochberg pour contrôler le taux de fausses découvertes (FDR) lorsque les statistiques de test sont indépendantes. Il présente une procédure ascendante susceptible d'accroître la puissance par rapport au contrôle du risque d'erreur familial (FWER) lorsque la FDR est le critère visé. Les garanties ne doivent pas être étendues aux tests dépendants sur la seule base de cet article.",
@@ -679,8 +679,8 @@
     },
     "benjamini_yekutieli2001": {
       "note": {
-        "ja": "依存関係のある複数検定におけるFDR制御を扱う論文。正の回帰依存条件下ではBenjamini–Hochberg法の制御を示し、より一般的な依存構造に対しては保守的な修正手順を提示する。",
-        "en": "This paper addresses FDR control under dependence among multiple tests. It establishes control of the Benjamini–Hochberg procedure under positive regression dependence and provides a more conservative modified procedure for more general dependence structures.",
+        "ja": "依存関係のある複数検定におけるFDR制御を扱う論文。真の帰無仮説に対応する検定統計量への正の回帰依存（PRDS）の下でBenjamini–Hochberg手順の制御を証明し、その他の一般的な依存構造に対しては調和級数による係数を加えた保守的修正手順を提示する。",
+        "en": "This paper addresses FDR control under dependence among multiple tests. It proves control of the Benjamini–Hochberg procedure under positive regression dependency on a subset (PRDS) of test statistics corresponding to true null hypotheses, and provides a more conservative modification using a harmonic-sum factor for general dependence structures.",
         "de": "Diese Arbeit behandelt die Kontrolle der FDR bei Abhängigkeit zwischen mehreren Tests. Sie zeigt die Kontrolle des Benjamini-Hochberg-Verfahrens unter positiver Regressionsabhängigkeit und stellt für allgemeinere Abhängigkeitsstrukturen ein konservativeres modifiziertes Verfahren vor.",
         "es": "Este artículo aborda el control de la FDR cuando existe dependencia entre múltiples pruebas. Establece el control del procedimiento de Benjamini–Hochberg bajo dependencia positiva de regresión y propone un procedimiento modificado más conservador para estructuras de dependencia más generales.",
         "fr": "Cet article traite du contrôle de la FDR en présence de dépendance entre plusieurs tests. Il établit le contrôle de la procédure de Benjamini-Hochberg sous dépendance positive de régression et propose une procédure modifiée plus conservatrice pour des structures de dépendance plus générales.",
