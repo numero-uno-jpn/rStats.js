@@ -93,3 +93,26 @@
 
 - 13821 件のうち失敗 11: 新しい試験 fuzz1351-mixed-w148* (fixture がまだない) と fuzzCoverage (todo の未記入)。ほかの計算の
   試験の失敗は 0 (lmer・glmer・mixedSubset・lmerStep・lmerTest の直しでの退行なし)。
+
+## 2026-12-22 — 本番の実行と仕分けの仕上げ
+
+- 全体の実行 (24 分、2658 件) → fuzz-array --check で全関数・全種の組がそろう。網羅の数 (一時の場所の tools/newitems.sh、
+  --from-experiments) で新しい組の残り: lmer 4 (offset × weights × optionsCombined no: 2 つ与えれば optionsCombined)、
+  lmerStep 8 (alphaFixed × reduceFixed × optionsCombined no: 同じ)、bootMer 24 (type × useU の数の水準: 配列が useU を
+  true/false に絞っていた)、lmerPredict 4 (newoffset × reForm true/false)。
+  → factors の forbidden に「2 つの選択肢は optionsCombined」を足し、bootMer の useU を全部の水準に、predict の reForm に
+  false (R の NA) を足した (fn-map の re.form の値 NA → false)。lmerPredict の reForm true は型にない (false か文字列か null)
+  ので error の水準 (edited)。predict と bootMer だけ R で流し直して出力に差し込んだ (配列の作りは決まっているので全体の
+  実行と同じ。差し込みは一時の場所の full2.json)。
+- 値の残り: check.conv.singular を文字列で与える形 (lmer・glmer の ignore・message・stop・warning) → 実験の最後に各 1 件
+  (計 8 件) を足して流し、出力の後ろに足した。
+- 網羅: B3 の関数の新しい組はすべて 0。B3 の前からの未網羅も大きく減った (lmer 304 → 35、glmer 5438 → 388、
+  lmerPredict 419 → 42、bootMer 188 → 43 など)。options・values・functions の残りは 0、problems 0。
+- 仕分けの続き (本番の出力で): lmerTest の ls_means が x = 1e8 + x で全部 NA → D1579 (r-fails)。random.only と se.fit で
+  newdata なしのとき lme4 の se.fit が欠けた行も含む長さ → D1580 (r-bug)。nAGQ > 1 の glmer は D0557 (基準を比べない)。
+  ブートストラップの当て直しが rStats.js で推定なし (D1108 の型)。応答や重みが極端な glmer の "not positive definite" も
+  未解明 1 に。未解明 2 (新しい水準の se.fit) は predict の配列の作り直しで出なくなったので規則を外した (記録 04 は残す)。
+- 既知の差異の規則は使われる関数だけに絞った (ON: 古い規則で使われないものが stale になるため)。4 つの部分の試験が
+  FUZZ_FROM_EXPERIMENTS=1 で通る (lmer 3 秒、glmer 34 秒、post 5 秒、post-large 73 秒)。
+- 道具の変更: scripts/fuzz-coverage.mjs に exempt.json の options の "combinations": true (その因子の組と三つ組も外す)。
+  lme4 の最適化の control のキー 28 件 (lmer 14・glmer 14) に使った。ほかの分野の todo は変わらない (既存の項目は使わない)。
