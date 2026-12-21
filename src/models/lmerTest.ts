@@ -542,9 +542,9 @@ export interface LmerContestF extends DataUsageResult {
   meanSq: number[];
   /** R's `NumDF`: the rank of the hypothesis. */
   numDF: number[];
-  /** R's `DenDF`: Satterthwaite's denominator degrees of freedom. */
+  /** R's `DenDF`: Satterthwaite's (or Kenward and Roger's) denominator degrees of freedom. */
   denDF: number[];
-  /** R's `F value`. */
+  /** R's `F value` (with `ddf: "Kenward-Roger"`, the Wald F of the adjusted covariance times Kenward and Roger's scaling). */
   F: number[];
   /** R's `Pr(>F)`. */
   pValue: number[];
@@ -566,7 +566,7 @@ export interface LmerContestT extends DataUsageResult {
   estimate: number[];
   /** R's `Std. Error`. */
   stdError: number[];
-  /** R's `df`: Satterthwaite's degrees of freedom. */
+  /** R's `df`: Satterthwaite's (or Kenward and Roger's) degrees of freedom. */
   df: number[];
   /** R's `t value`: (estimate − rhs) / stdError. */
   tValue: number[];
@@ -599,7 +599,8 @@ function contrastRows(L: readonly number[] | readonly (readonly number[])[], p: 
 
 /**
  * Tests of contrasts L β = rhs of the fixed effects of a linear mixed model fitted by {@link lmer}, with Satterthwaite's
- * degrees of freedom. Equivalent to `lmerTest::contest()` in R.
+ * degrees of freedom, or with `ddf: "Kenward-Roger"` Kenward and Roger's (REML fits only). Equivalent to
+ * `lmerTest::contest()` in R.
  *
  * `L` is one contrast (a vector, one value per fixed effect) or several (an array of rows). By default the rows are
  * tested jointly: an F-test of the hypothesis, rotated to its eigenvectors (rows that are linearly dependent count
@@ -609,7 +610,7 @@ function contrastRows(L: readonly number[] | readonly (readonly number[])[], p: 
  *
  * @param fit A result of {@link lmer} (the object it returned, not a copy).
  * @param L A contrast, or an array of contrasts (rows).
- * @param options `rhs`, `joint`, `confint`, `level`.
+ * @param options `rhs`, `joint`, `confint`, `level`, `ddf`.
  *
  * @example
  * ```ts

@@ -430,8 +430,8 @@ function metricFactor(m: readonly (readonly number[])[], phi: number): Float64Ar
  *
  * @param formula A formula such as `"cbind(inc, notinc) ~ period + (1 | herd)"` or `"y ~ x + (1 | g)"`.
  * @param data The data frame: an object of columns.
- * @param options `family`, `link`, `weights`, `offset`, `nAGQ`, `start`, and `contrasts` and `levels` as in
- *   {@link lmer} (see {@link GlmerOptions} for the keys accepted).
+ * @param options `family`, `link`, `weights`, `offset`, `nAGQ`, `start`, `mustart`, `etastart`, `subset`, `control`,
+ *   `naAction`, and `contrasts` and `levels` as in {@link lmer} (see {@link GlmerOptions} for the keys accepted).
  *
  * @example
  * ```ts

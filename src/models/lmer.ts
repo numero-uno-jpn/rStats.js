@@ -201,9 +201,12 @@ export interface LmerResult extends NaActionResult {
   formula: string;
   /** Whether the REML criterion was minimised (otherwise the ML deviance). */
   REML: boolean;
-  /** Number of rows used. */
+  /** Number of rows used (rows of prior weight 0 not counted). */
   nObs: number;
-  /** 0-based indices of the rows of `data` used (rows with a missing value in a variable of the formula dropped). */
+  /**
+   * 0-based indices of the rows of `data` used (rows with a missing value in a variable of the formula dropped; rows of
+   * weight 0 kept). With `subset`, of the rows of the restricted data.
+   */
   rows: number[];
   /** The estimate of the covariance parameters θ (R's `getME(fit, "theta")`): the lower triangles of the relative covariance factors, by term, column-major. */
   theta: number[];
@@ -230,7 +233,7 @@ export interface LmerResult extends NaActionResult {
   ranef: LmerRanef[];
   /** Fitted values Xβ̂ + Zb̂ (plus the offset), one per row used (R's `fitted()`). */
   fitted: number[];
-  /** Residuals y − fitted (R's `residuals()`). */
+  /** Residuals y − fitted (R's `residuals()`, the response residuals also for a weighted fit). */
   residuals: number[];
   /** The log-likelihood, or the REML log-likelihood for a REML fit (R's `logLik()`). */
   logLik: number;
@@ -457,7 +460,12 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  * The formula has random-effects terms `(lhs | group)` (correlated effects of the columns of `lhs` within each level
  * of `group`) or `(lhs || group)` (uncorrelated); `group` may be `a:b` (the combinations), `a/b` (nested: `b:a` and
  * `a`) and so on, as in lme4. The fixed-effects part is coded as in {@link lm}; aliased columns are dropped (with a
- * message). Rows with a missing value in a variable of the formula are dropped (`rows` lists those used).
+ * message). Rows with a missing value in a variable of the formula (or in `weights` or `offset`) are dropped (`rows`
+ * lists those used; see `naAction`), and `subset` restricts the data first. Prior `weights` make the residual variance
+ * of row i σ² / w_i, an `offset` (or `offset()` terms of the formula) is added to the linear predictor, as in lme4; a
+ * row of weight 0 is left out of the likelihood (D1567). `control` takes lme4's lmerControl() as an object (its
+ * checks change what stops the fit or is warned about; the options of lme4's optimiser change nothing), and `start`
+ * the starting θ.
  *
  * The covariance parameters θ are the lower triangles of the relative covariance factors of the terms; the estimate
  * is the exact minimiser of the profiled criterion (lme4's optimiser stops close to it, so lme4's values typically
@@ -475,7 +483,8 @@ const LMER_UNSUPPORTED = ["na.action", "verbose", "devFunOnly"];
  *
  * @param formula A formula such as `"Reaction ~ Days + (Days | Subject)"`.
  * @param data The data frame: an object of columns.
- * @param options `REML`, and `contrasts` and `levels` as in {@link lm} (see {@link LmerOptions} for the keys accepted).
+ * @param options `REML`, `weights`, `offset`, `subset`, `control`, `start`, `naAction`, and `contrasts` and `levels`
+ *   as in {@link lm} (see {@link LmerOptions} for the keys accepted).
  *
  * @example
  * ```ts

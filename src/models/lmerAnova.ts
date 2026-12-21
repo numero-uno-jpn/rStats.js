@@ -371,7 +371,8 @@ function compareFits(fits: readonly LmerResult[], options: LmerCompareOptions): 
  * `anova()` of several fits). Equivalent to `lmerTest::anova()` in R.
  *
  * For one fit: each term of the fixed effects is tested jointly (an F-test of its hypothesis matrix, of Type III by
- * default, II or I as in lmerTest; see {@link lmerContest} for the test). Type III with an empty cell of an
+ * default, II or I as in lmerTest; see {@link lmerContest} for the test), with Satterthwaite's denominator df or, with
+ * `ddf: "Kenward-Roger"`, Kenward and Roger's (REML fits only). Type III with an empty cell of an
  * interaction gives the message `Missing cells for: ...`. A term without a test is listed last, with NaN.
  *
  * For several fits (fitted to the same data object, with the same rows): REML fits are first refitted by maximum
@@ -380,7 +381,7 @@ function compareFits(fits: readonly LmerResult[], options: LmerCompareOptions): 
  *
  * @param fit A result of {@link lmer} (the object it returned, not a copy), or an array of at least two.
  * @param fits An array of at least two original results of {@link lmer}, fitted to the same data object and rows. Fixed effects and random-effects terms must be nested for the likelihood-ratio test.
- * @param options For one fit `type`; for several `refit` and `names`.
+ * @param options For one fit `type` and `ddf`; for several `refit` and `names`.
  *
  * @example
  * ```ts

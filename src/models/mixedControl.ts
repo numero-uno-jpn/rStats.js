@@ -7,7 +7,11 @@
 // Written for rStats.js (no ported code) from lme4's help page of lmerControl (experiments/w148/b3/08-control-help.txt)
 // and its outputs (experiments/w148/b3/09-control-checks.txt, 10-control-checks2.txt).
 
-/** The action of a check of lme4's control: R's values. */
+/**
+ * The action of a check of lme4's control: R's values.
+ *
+ * @category Mixed models
+ */
 export type MixedCheckAction = "ignore" | "warning" | "message" | "stop";
 
 /**
