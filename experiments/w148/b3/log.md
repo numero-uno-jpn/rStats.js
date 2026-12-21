@@ -89,6 +89,39 @@
   試験 test/lmerItem8148.test.ts。もとの未解明 (emmeans の joint_tests の (confounded) の df2 が R の SVD の零空間の基底による、
   experiments/feat135-emmfix-log.md の Choice 35) は emmeans の側の問題で、この塊の範囲の外 (B5 の候補)。
 
+## 2026-12-22 — 項目 7: bootMer の semiparametric
+
+- 15-bootmer-semiparametric.R: lme4 の複製は fitted (変量効果を含む) + residuals[sample(n, replace = TRUE)] (種 7 の sample() と一致、
+  複製ごとに続きの乱数)。use.u = FALSE は R もエラー ("not yet implemented")。重みつきでも生の残差を引く。glmer は警告
+  ("questionable for GLMMs") のうえ当て直しが失敗 (NA)。
+- 実装: bootMerLmer の type "semiparametric" (useU: true が要る、R と同じ文のエラー)。R の unifIndex で同じ複製 (1e-9)。重みつきは
+  ピアソン残差を引いて行き先の √w で割る (重み 0 の行は NaN) → D1573。bootMerGlmer は RangeError。試験 test/mixedBootSemi148.test.ts。
+
+## 2026-12-22 — 項目 6: glmer の分散の profile (基準だけ。実装は残り)
+
+- 16-glmer-sigma-basis.R: lme4 は分散のある GLMM のプロファイルを断る ("can't (yet) profile GLMMs with non-fixed scale parameters"、
+  profile() も confint(method = "profile") も)。sigma(fit)² は Pearson の Σ/(n − p) でも逸脱度の Σ/(n − p) でもない (0.2104 に対し
+  0.2073・0.2185)。logLik(fit) (−44.57) は φ = σ² での条件つきの Gamma の対数尤度 (−41.55) から 3.02 小さい (Laplace の項)。
+- 基準の判断: lme4 の基準 (PIRLS と Laplace の基準は φ = 1) は φ の関数としての尤度を持たないので、R の出力からは .sigma の
+  プロファイルの基準が決まらない。案は (a) 今のまま (.sigma の行は NaN と警告、D0674)、(b) φ を条件つき密度に入れた Laplace 近似の
+  尤度で θ・β を当て直すプロファイル (その最大点は lme4 の σ̂ にならず、ほかのパラメータの区間も変わる)、(c) lme4 の logLik を
+  θ・β を推定値に固定して φ の関数として見る (プロファイルではない)。(b) は新しい尤度の設計と R 以外での確かめが要り、1〜2 日。
+  → 「残り」に回した (ユーザーの判断が要る)。
+
+## 2026-12-22 — 網羅の配列と記録の仕上げ
+
+- 新しい選択肢 (lmer の weights・offset・subset・control.*・start、glmer の subset・control.*・mustart・etastart、lmerSummary・
+  lmerAnova・lmerContest の ddf、lmerPredict の newoffset、bootMer の type、ranova・lsMeans・lmerStep の選択肢) は fixture の照合
+  (lmerWeights・lmerTestMore と 4 つの試験) で R と比べたが、網羅の配列 (fuzz1351) にはまだ載せていない: factors/mixed.json を
+  --write-factors で作り直し (ほかの分野の factors の変化は戻した。glmerPredict の 1.44.3 M4 の注記は残した)、`--write-todo` で
+  todo.json に options 73・values 95 を入れた (fuzzCoverage の試験は通る)。→「残り」。
+- D0617・D0618 を書き直し (残る未対応だけ)。D1000 を「未対応」から「意図的な違い / 混合モデル」(D0545 の後) に移した (分類は
+  r-inaccurate のまま)。
+- TSDoc: r-index.mjs で docs/r-functions.md を作り直した (ranova・lsMeans・lmerStep の行、contest の説明)。api-ja-extract:
+  全体で未訳 114・stale 47 (うち mixed-models 88・28、estimated-marginal-means 1・1)。docs/ja/api の変更は戻した (訳は Claude が後で)。
+- 全体の試験 1 回目 (Node 24、項目 3 の後の 7a224b501 + ログ): 13780 件のうち失敗 8 (differences の review 1 と fuzzCoverage 7、どちらも
+  記録の未記入。直した)。計算の試験の失敗は 0。
+
 ## 判断待ち
 
 - (項目 1) 重み 0 の行を尤度から除いた (lme4 は数える)。ほかの案: lme4 に合わせる (logLik -Inf)。理由: 情報のない行で推定値が変わるのは
@@ -108,4 +141,13 @@
 
 ## 残り
 
-(下に順に足す)
+- **項目 6 (glmer の .sigma の profile):** 基準が R の出力から決まらない (上の項目 6)。案 (a)〜(c) からユーザーが選ぶ。(b) なら 1〜2 日
+  (φ を入れた Laplace の尤度の実装、その導関数、R の外での確かめ: たとえば gaussian の対数リンクの φ の数値積分)。
+- **網羅の配列:** todo.json の options 73・values 95 (すべて B3 の新しい選択肢)。仕様の案: briefs/check-1.35.1/arrays/
+  fuzz1351-mixed-w148.json に lmer (weights・offset・subset・start・control の check の水準、軸 na・ties・weights0・weightsFrac・
+  smallN・scale)、glmer (subset・mustart・etastart・control)、lmerSummary/lmerAnova/lmerContest の ddf、ranova の reduceTerms、
+  lsMeans の which・pairwise・ddf・level、lmerStep の alpha・reduce・keep、bootMerLmer の type。最適化の手法の control のキー
+  (optimizer・optCtrl・restart_edge・boundary.tol・use.last.params・sparseX・standardize.X・autoscale・check.conv.grad・hess・
+  tolPwrss・compDev・nAGQ0initStep・mod.type) は効果がないので exempt.json に理由つきで入れる案。R の実行と仕分けで半日〜1 日。
+- 気づいたこと (この塊の外): 02 の offset だけの例で confint profile の sig01 の下限が R 0.1387・rStats.js 0.1153 (D0672 より大きい差)。
+  emmeans の joint_tests の (confounded) の df2 が R の SVD の零空間の基底による件 (Choice 35) は emmeans の塊 (B5) の候補。
