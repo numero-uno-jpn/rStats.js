@@ -20,7 +20,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (134)
+- [R の誤り](#r-bug) (136)
 - [R が失敗し、rStats.js は値を返す場合](#r-fails) (407)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (235)
 - [意図的な違い](#design-choice) (648)
@@ -235,6 +235,8 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1400 | 1.38.0 | 1e300 や 1e-300 付近での classInt の bclust | (`classIntervals`、1.38.0): 1e300 付近では hclust が無限大の距離で 2 回止まり、R のメモリが壊れたまま残ります。後の `gc()` で R が abort します (x86_64 の R 4.6.2、classInt 0.4.11、e1071 1.7.17。classInt が渡す jitter した111 個の値では、e1071 の `bclust` 単独でも起きます。報告 R070)。1e-300 付近では距離が 0 になり、"bclust failed after jittering" で失敗します。rStats.js は区切りを返します。 | R: classInt, e1071; R の誤り: 確定; 報告: R070 |
 | D1449 | 1.43.0 | 行列に na.omit・na.exclude を渡した MASS の lda | (`lda`、1.43.0): x かグループに欠測があると、`lda(x, grouping, na.action = na.omit)` と `na.exclude` は ("groups p q are empty" の警告の後に) "non-conformable arrays" で止まり、predict を通しても同じです。`na.fail` は "missing values in object"、既定は "infinite, NA or NaN values in 'x'" です。rStats.js の行列の形は "omit" と"exclude" で欠けた行を除き ("exclude" では埋め)、naAction なしと "fail" では R と同じエラーです。experiments/na143-review-probe2.R。 | R: MASS; R の誤り: 疑い; 報告: R076 |
 | D1529 | 1.47.0 | 能動変数より前にある mjca の補助変数 | (`mjca` の `supcol` と `lambda` "adjusted" または "Burt"; 1.47.0): ca パッケージは補助カテゴリの座標を、Burt 行列のその行の最初の J 列を J 個の能動カテゴリとの交差度数とみなして計算します。補助変数が能動変数より前にあると、その列には補助カテゴリ (自分自身も含む) が入るため、座標が誤ります (case 522: v2:b1 が (−0.211, 0.936)。同じデータで v2 を最後に置くと (−0.211, 0.120))。補助変数が最後にある場合と、`lambda` "indicator" ではどの順序でも、R の座標は rStats.js と一致します。rStats.js は順序によらず能動カテゴリの列を使います。experiments/w147/w3/30-mjca-supcol.R。 | R: ca; R の誤り: 疑い |
+| D1558 | 1.48.0 | カテゴリの部分集合の mjca の indicator 分析 | (`lambda` "indicator" と `subsetcat` の `mjca`; 1.48.0): ca パッケージは全体の分析の特異値と慣性 (どの部分集合でも同じ) と、部分集合の分析の行の座標 (Greenacre と Pardo, 2006 の部分集合の行列の標準座標) を並べて返すので、出力が 1 つの分析になっていません。rStats.js はすべて部分集合の分析を返します (部分集合の行列の特異値と慣性)。experiments/w148/a1/09-mjca-subset.txt、c10-mjca-subset.mts。 | R: ca; R の誤り: 疑い |
+| D1559 | 1.48.0 | カテゴリの部分集合の mjca の Burt 分析: 行 | (`lambda` "Burt" と `subsetcat` の `mjca`; 1.48.0): ca パッケージの行の座標は、部分集合のカテゴリについての sum_k z_ik a_k / (Q sv_d) です (a_k はその標準座標、sv_d は Burt の特異値。部分集合のカテゴリを持たない行は 0)。これは推移式から部分集合の中心化の項 sum_k c_k a_k / (Q sv_d) を除いたもので、その項は変数をまるごと選んだときだけ 0 です。部分集合の行列の標準の行の座標を各次元で定数だけずらした (中心化されていない) ものになり、同じ部分集合の indicator 分析の行とも違います。rStats.js は部分集合の行列の (中心化された) 行の座標を返します。特異値・慣性・列の結果は R と同じです。experiments/w148/a1/09-mjca-subset.txt (R の行を sum_k z_ik a_k / Q で割ると、すべての行と次元で 1 / sv_d)。 | R: ca; R の誤り: 疑い |
 
 <a id="r-bug-time-series"></a>
 

@@ -1044,6 +1044,108 @@
       ]
     },
     {
+      "id": "D1558",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **mjca's indicator analysis of a subset of categories** (`mjca` with `lambda` \"indicator\" and `subsetcat`; 1.48.0):\n  the ca package gives the full analysis's singular values and inertias (the same for every subset) beside the subset\n  analysis's row coordinates (the standard coordinates of the subset matrix of Greenacre and Pardo, 2006), so that its\n  output is not one analysis. rStats.js gives the subset analysis throughout (the subset matrix's singular values and\n  inertias). experiments/w148/a1/09-mjca-subset.txt, c10-mjca-subset.mts.",
+        "ja": "- **カテゴリの部分集合の mjca の indicator 分析** (`lambda` \"indicator\" と `subsetcat` の `mjca`; 1.48.0): ca パッケージは全体の分析の\n  特異値と慣性 (どの部分集合でも同じ) と、部分集合の分析の行の座標 (Greenacre と Pardo, 2006 の部分集合の行列の標準座標) を並べて\n  返すので、出力が 1 つの分析になっていません。rStats.js はすべて部分集合の分析を返します (部分集合の行列の特異値と慣性)。\n  experiments/w148/a1/09-mjca-subset.txt、c10-mjca-subset.mts。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/09-mjca-subset.txt",
+        "experiments/w148/a1/c10-mjca-subset.mts",
+        "test/fuzz1351-multivariate-ca.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1559",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Autocorrelation, correspondence analysis and non-metric scaling (1.11.0)",
+          "`mjca`"
+        ],
+        "ja": [
+          "自己相関・対応分析・非計量の尺度法 (1.11.0)",
+          "`mjca`"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **mjca's Burt analysis of a subset of categories: the rows** (`mjca` with `lambda` \"Burt\" and `subsetcat`; 1.48.0):\n  the ca package's row coordinates are sum_k z_ik a_k / (Q sv_d) over the subset's categories (a_k their standard\n  coordinates, sv_d the Burt singular value; a row without a category of the subset at 0): the transition formula\n  without the term of the subset's centring, sum_k c_k a_k / (Q sv_d), which is 0 only for whole variables. They are the\n  subset matrix's standard row coordinates moved by a constant in each dimension (and not centred), unlike its own\n  indicator subset rows. rStats.js gives the subset matrix's (centred) row coordinates; the singular values, inertias\n  and column results are R's. experiments/w148/a1/09-mjca-subset.txt (the ratio of R's rows to sum_k z_ik a_k / Q is 1 /\n  sv_d in every row and dimension).",
+        "ja": "- **カテゴリの部分集合の mjca の Burt 分析: 行** (`lambda` \"Burt\" と `subsetcat` の `mjca`; 1.48.0): ca パッケージの行の座標は、\n  部分集合のカテゴリについての sum_k z_ik a_k / (Q sv_d) です (a_k はその標準座標、sv_d は Burt の特異値。部分集合のカテゴリを持たない\n  行は 0)。これは推移式から部分集合の中心化の項 sum_k c_k a_k / (Q sv_d) を除いたもので、その項は変数をまるごと選んだときだけ 0 です。\n  部分集合の行列の標準の行の座標を各次元で定数だけずらした (中心化されていない) ものになり、同じ部分集合の indicator 分析の行とも\n  違います。rStats.js は部分集合の行列の (中心化された) 行の座標を返します。特異値・慣性・列の結果は R と同じです。\n  experiments/w148/a1/09-mjca-subset.txt (R の行を sum_k z_ik a_k / Q で割ると、すべての行と次元で 1 / sv_d)。"
+      },
+      "functions": [
+        "mjca"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/09-mjca-subset.txt",
+        "experiments/w148/a1/c10-mjca-subset.mts",
+        "test/fuzz1351-multivariate-ca.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:multivariate-analysis",
+        "pkg:ca",
+        "topic:degenerate"
+      ]
+    },
+    {
       "id": "D1529",
       "kind": "item",
       "section": {

@@ -335,8 +335,21 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
   const adjusted = corrected.map((v) => Math.sqrt(v));
   const positive = adjusted.filter((v) => v > 0);
   const burtInertia = sum(eig.map((v) => v * v));
-  const adjustedTotal =
-    activeQ > 1 ? (activeQ / (activeQ - 1)) * (burtInertia - (activeJ - tableQ) / (activeQ * activeQ)) : 0;
+  // the adjusted total inertia: Q/(Q-1) times the inertia of the Burt matrix less that of its diagonal blocks, (J - Q) /
+  // Q^2 for whole variables. For a subset of categories the diagonal blocks of S'S are 1/Q - c_k on the diagonal and
+  // -sqrt(c_k c_k') between two categories of a variable, whose squares sum to sum_q [sum_k (1/Q - c_k)^2 + (sum_k
+  // c_k)^2 - sum_k c_k^2] over the subset's categories of each variable (the ca package's adjusted inertia of a subset;
+  // (J_sub - Q_sub) / Q^2 only where the subset keeps whole variables). 1.48.0 A1, W3 mv-2:
+  // experiments/w148/a1/09b-mjca-adjusted-subset.txt, c11-mjca-adjusted-subset.mts
+  let diagonalBlocks = (activeJ - tableQ) / (activeQ * activeQ);
+  if (selectedSet !== null) {
+    diagonalBlocks = 0;
+    for (const f of activeVars) {
+      const cs = activeCats.map((c, i) => (c.factor === f ? activeMass[i]! : NaN)).filter((v) => !Number.isNaN(v));
+      diagonalBlocks += sum(cs.map((v) => (1 / activeQ - v) ** 2)) + sum(cs) ** 2 - sum(cs.map((v) => v * v));
+    }
+  }
+  const adjustedTotal = activeQ > 1 ? (activeQ / (activeQ - 1)) * (burtInertia - diagonalBlocks) : 0;
   const modeSv = lambda === "indicator" ? singular : lambda === "Burt" ? eig : positive;
   const inertiaT = lambda === "adjusted" ? adjustedTotal : lambda === "indicator" ? sum(eig) : burtInertia;
   const inertiaE = modeSv.map((v) => (inertiaT === 0 ? 0 : (v * v) / inertiaT));

@@ -81,3 +81,21 @@
 - 見つけたが手をつけていないもの (残り): AAN で alpha を固定したときの rStats.js の最適化が R より悪い点で止まる
   (欠測なしでも: -53.74 対 R の推定値で -52.81)、stlm に季節の etsModel ("AAA"・"ZZZ") を渡したとき R は警告して季節を外すが
   rStats.js はエラーか黙って外す。
+
+## 項目 2 W3 の残り: mv-2 (mjca の部分集合) (直した 1 つ・記録した 2 つ・未解明 1 つ)
+
+- 09-mjca-subset.R (3 変数 2・3・2 カテゴリ 12 行、部分集合 2 つ、3 つの lambda)、09b (4 変数 16 行: 3 変数の表では adjusted が
+  全体でも "non-conformable arguments" で止まったため)。c10・c11 で候補の規則を試した。
+- indicator の部分集合: R の sv と慣性は全体の分析のもの (どの部分集合でも同じ) で、行の座標は部分集合の行列 S の u/sqrt(r)
+  (rStats.js と符号を除いて一致)。R の出力は 1 つの分析になっていない → D1558 (r-bug、suspected)。
+- Burt の部分集合の行: R の行 = sum_k z_ik a_k / (Q sv_d) (部分集合のカテゴリについて。比が全行・全次元で 1/sv_d)。推移式から
+  部分集合の中心化の項を除いた形で、rStats.js (S の標準の行の座標、中心化されている) と各次元で定数だけ違う → D1559
+  (r-bug、suspected)。sv・慣性・列は一致。
+- adjusted の部分集合: **総慣性は R の規則が分かったので直した**: Q/(Q-1) × (部分集合の Burt 行列の慣性 − その対角ブロックの慣性)、
+  対角ブロックの慣性 = sum_q [sum_k (1/Q − c_k)^2 + (sum_k c_k)^2 − sum_k c_k^2] (変数をまるごと選ぶと (J_sub − Q_sub)/Q^2 で、
+  rStats.js の前の式と wg93 の fixture はこの場合)。src/multivariate/mjca.ts。sv (と inertia.e) は未解明: (Q/(Q-1))(lambda^2 − 1/Q)、
+  次元ごとに対角ブロックの分を引くもの、Burt 行列から対角ブロックを引いた固有値のどれでもない (R の実験 3 回: 45a・09・09b)。
+- oracle/mjcaSubset.R → test/fixtures/mjcaSubset.json、test/mjcaSubset.test.ts (11 件)。網羅の配列の KNOWN を lambda ごとに 3 つに
+  分けた (D1558・D1559・UNRESOLVED-mv-2)。
+- 気づいたこと (残り): R の mjca(lambda = "adjusted") は 09 の 3 変数の表で全体の分析でも "non-conformable arguments" で止まる
+  (rStats.js は返す)。D1215 (r-fails) の種類かもしれないが確かめていない。
