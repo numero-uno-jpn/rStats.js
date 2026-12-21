@@ -733,8 +733,8 @@
     },
     "birch1964": {
       "note": {
-        "ja": "層別化された2×2分割表における部分関連を検出する方法を扱う論文。条件付き独立性の帰無仮説を検定し、層を通じた関連が一定であるという対立仮説の下での性質を導く。",
-        "en": "This paper develops a method for detecting partial association in stratified 2×2 tables. It tests conditional independence and derives properties under an alternative in which the association is constant across strata.",
+        "ja": "層別化された2×2分割表における部分関連を検出する方法を導いた論文。2つの二値変数の条件付き独立性を検定し、条件付き分布における関連が層を通じて一定である対立仮説の下で最適性を持つ基準を示す。",
+        "en": "This paper derives a method for detecting partial association in stratified 2×2 tables. It tests conditional independence between two dichotomous variables and gives a criterion with optimal properties under an alternative in which the association in the conditional distribution is constant across strata.",
         "de": "Diese Arbeit entwickelt ein Verfahren zum Nachweis partieller Assoziation in geschichteten 2×2-Kontingenztafeln. Sie prüft die Nullhypothese bedingter Unabhängigkeit und leitet Eigenschaften unter einer Alternative her, bei der die Assoziation über die Schichten hinweg konstant ist.",
         "es": "Este artículo desarrolla un método para detectar asociación parcial en tablas de contingencia 2×2 estratificadas. Contrasta la hipótesis nula de independencia condicional y deriva propiedades bajo una alternativa en la que la asociación es constante entre los estratos.",
         "fr": "Cet article développe une méthode de détection de l'association partielle dans des tableaux de contingence 2×2 stratifiés. Il teste l'hypothèse nulle d'indépendance conditionnelle et établit des propriétés sous une hypothèse alternative où l'association est constante d'une strate à l'autre.",
@@ -763,8 +763,8 @@
     },
     "bland_altman2007": {
       "note": {
-        "ja": "同一個人から複数回得られた測定値を含む測定法比較で、一致限界を解析する方法を扱う論文。真の測定対象が時間とともに変化する場合と一定の場合を区別し、クラスター化・反復測定データへの拡張を示す。",
-        "en": "This paper addresses limits-of-agreement analysis when method-comparison data include multiple observations per individual. It distinguishes settings in which the underlying true value changes over time from those in which it remains constant and develops methods for clustered and repeated measurements.",
+        "ja": "同一個人から複数回得られた測定値を含む測定法比較で、一致限界を解析する方法を扱う論文。真の測定対象が時間とともに変化する反復ペアと、真値が一定の対象に対する複数測定を区別し、クラスター化データに対応する分散成分と一致限界の推定法を示す。",
+        "en": "This paper develops limits-of-agreement methods for method-comparison data with multiple observations per individual. It distinguishes repeated pairs for which the true value may change over time from multiple measurements of an unchanged underlying quantity, and gives variance-component and limits-of-agreement estimators for clustered data.",
         "de": "Diese Arbeit behandelt die Analyse der Übereinstimmungsgrenzen, wenn der Methodenvergleich mehrere Beobachtungen je Person umfasst. Sie unterscheidet Situationen, in denen sich der zugrunde liegende wahre Wert im Zeitverlauf ändert, von solchen mit konstantem wahrem Wert, und entwickelt Verfahren für geclusterte Daten und Messwiederholungen.",
         "es": "Este artículo aborda el análisis de los límites de concordancia cuando los datos de comparación de métodos incluyen varias observaciones por individuo. Distingue entre situaciones en las que el valor verdadero subyacente cambia con el tiempo y aquellas en las que permanece constante, y desarrolla métodos para datos agrupados y medidas repetidas.",
         "fr": "Cet article traite de l'analyse des limites d'accord lorsque les données de comparaison de méthodes comprennent plusieurs observations par individu. Il distingue les situations où la valeur vraie sous-jacente évolue au cours du temps de celles où elle reste constante, et développe des méthodes pour les données groupées et les mesures répétées.",
@@ -787,8 +787,8 @@
     },
     "bland1999": {
       "note": {
-        "ja": "測定法比較研究における一致限界の方法を整理した総説。差と測定値の大きさの関係、対数変換や回帰による比例誤差への対応、信頼区間、反復測定データへの拡張を扱う。",
-        "en": "A review of limits-of-agreement methods in method-comparison studies. It discusses relationships between differences and measurement magnitude, proportional bias addressed through logarithmic transformations or regression, confidence intervals, and extensions to repeated-measures data.",
+        "ja": "測定法比較研究におけるBland–Altman一致限界の方法を整理した総説。平均差±1.96×差の標準偏差による基本的な一致限界に加え、差と測定値の大きさの関係、対数変換・回帰による比例誤差への対応、信頼区間、反復測定データへの拡張を扱う。",
+        "en": "A review of Bland–Altman limits-of-agreement methods in method-comparison studies. In addition to the basic limits defined by the mean difference ±1.96 times the standard deviation of differences, it discusses relationships between differences and measurement magnitude, proportional bias addressed through logarithmic transformations or regression, confidence intervals, and extensions to repeated-measures data.",
         "de": "Ein Überblick über Verfahren zu Übereinstimmungsgrenzen in Methodenvergleichsstudien. Behandelt werden der Zusammenhang zwischen Differenzen und Messwertgröße, der Umgang mit proportionalem Bias durch logarithmische Transformationen oder Regression, Konfidenzintervalle und Erweiterungen für Messwiederholungsdaten.",
         "es": "Revisión de los métodos de límites de concordancia en estudios de comparación de métodos. Examina la relación entre las diferencias y la magnitud de las mediciones, el tratamiento del sesgo proporcional mediante transformaciones logarítmicas o regresión, los intervalos de confianza y las extensiones para datos de medidas repetidas.",
         "fr": "Revue des méthodes des limites d'accord dans les études de comparaison de méthodes. Elle examine la relation entre les différences et l'amplitude des mesures, le traitement du biais proportionnel au moyen de transformations logarithmiques ou de la régression, les intervalles de confiance et les extensions aux données de mesures répétées.",
@@ -847,8 +847,8 @@
     },
     "borenstein_hedges_higgins_rothstein2009_corr": {
       "note": {
-        "ja": "相関係数をメタ解析の効果量として統合する方法を扱う『Introduction to Meta-Analysis』第6章。相関係数の計算、Fisherのz尺度への変換、研究間で相関を統合する際の考え方を説明する。",
-        "en": "Chapter 6 of Introduction to Meta-Analysis on synthesizing correlation coefficients as effect sizes. It discusses computing correlations, transforming them to Fisher's z scale, and the rationale for pooling correlations across studies.",
+        "ja": "相関係数を効果量としてメタ解析する方法を説明する資料。研究ごとの相関係数をFisherのz尺度に変換して分散を安定化し、z尺度で統合した後に相関尺度へ戻す手順と、その解釈上の注意を扱う。",
+        "en": "This reference explains meta-analysis using correlation coefficients as effect sizes. It describes transforming study-specific correlations to Fisher's z scale to stabilize their variances, pooling them on the z scale, and transforming the pooled result back to the correlation scale, with related interpretive cautions.",
         "de": "Kapitel 6 von *Introduction to Meta-Analysis* behandelt die Zusammenführung von Korrelationskoeffizienten als Effektstärken. Es erläutert die Berechnung von Korrelationen, ihre Transformation auf die Fisher-z-Skala und die Gründe für die gepoolte Schätzung von Korrelationen über mehrere Studien hinweg.",
         "es": "El capítulo 6 de *Introduction to Meta-Analysis* trata la síntesis de coeficientes de correlación como tamaños del efecto. Explica el cálculo de correlaciones, su transformación a la escala z de Fisher y los fundamentos para combinar correlaciones de distintos estudios.",
         "fr": "Le chapitre 6 de *Introduction to Meta-Analysis* traite de la synthèse des coefficients de corrélation en tant que tailles d'effet. Il explique le calcul des corrélations, leur transformation sur l'échelle z de Fisher et les principes qui sous-tendent leur combinaison entre études.",
@@ -859,8 +859,8 @@
     },
     "bowker1948": {
       "note": {
-        "ja": "正方分割表において、対称な位置にあるセル確率が等しいという対称性を検定するBowker検定の原著論文。McNemar検定を多カテゴリの対応データへ拡張した方法として用いられる。",
-        "en": "The original paper on Bowker's test for symmetry in square contingency tables, testing whether probabilities in symmetrically placed cells are equal. It extends the McNemar approach to paired data with multiple categories.",
+        "ja": "正方分割表において、対称な位置にあるセル確率が等しいという対称性を検定するBowker検定の原著論文。McNemar検定を多カテゴリの対応データへ拡張し、各カテゴリ対について不一致方向の度数が対称であるかを評価する。",
+        "en": "The original paper on Bowker's test for symmetry in square contingency tables, testing whether probabilities in symmetrically placed cells are equal. It extends the McNemar approach to paired data with multiple categories by assessing symmetry in the discordant counts for each category pair.",
         "de": "Der Originalartikel zu Bowkers Symmetrietest für quadratische Kontingenztafeln. Geprüft wird, ob die Wahrscheinlichkeiten in symmetrisch angeordneten Zellen gleich sind. Das Verfahren erweitert den McNemar-Ansatz auf gepaarte Daten mit mehreren Kategorien.",
         "es": "Artículo original de la prueba de simetría de Bowker para tablas de contingencia cuadradas. Contrasta si son iguales las probabilidades de las celdas situadas en posiciones simétricas. El procedimiento extiende el enfoque de McNemar a datos apareados con múltiples categorías.",
         "fr": "Article original du test de symétrie de Bowker pour les tableaux de contingence carrés. Il teste l'égalité des probabilités des cellules situées en positions symétriques. La méthode étend l'approche de McNemar aux données appariées comportant plusieurs catégories.",
@@ -883,8 +883,8 @@
     },
     "box_pierce1970": {
       "note": {
-        "ja": "ARIMAモデルの残差自己相関の分布を導き、残差診断のためのBox–Pierce portmanteau検定を提示した原著論文。適合モデルの残差が白色雑音に近いかを複数ラグの自己相関から評価する。",
-        "en": "The original paper deriving the distribution of residual autocorrelations in ARIMA models and presenting the Box–Pierce portmanteau test for residual diagnostics. It assesses whether model residuals are consistent with white noise using autocorrelations across multiple lags.",
+        "ja": "ARIMAモデルの残差自己相関の分布を導き、残差診断のためのBox–Pierce portmanteau検定を提示した原著論文。複数ラグの残差自己相関をまとめて評価し、適合モデルの残差が白色雑音と整合するかを検討する。推定パラメータ数に応じた自由度調整を伴う残差診断の基礎資料である。",
+        "en": "The original paper deriving the distribution of residual autocorrelations in ARIMA models and presenting the Box–Pierce portmanteau test for residual diagnostics. It jointly assesses residual autocorrelations over multiple lags to examine whether residuals from a fitted model are consistent with white noise. It provides the basis for residual diagnostics with degrees-of-freedom adjustments for estimated parameters.",
         "de": "Der Originalartikel leitet die Verteilung der Residuenautokorrelationen in ARIMA-Modellen her und stellt den Box-Pierce-Portmanteau-Test zur Residualdiagnostik vor. Anhand der Autokorrelationen über mehrere Verzögerungen wird beurteilt, ob die Modellresiduen mit weißem Rauschen vereinbar sind.",
         "es": "Artículo original que deriva la distribución de las autocorrelaciones residuales en modelos ARIMA y presenta la prueba portmanteau de Box–Pierce para el diagnóstico de residuos. Evalúa si los residuos del modelo son compatibles con ruido blanco mediante las autocorrelaciones en varios retardos.",
         "fr": "Article original qui établit la distribution des autocorrélations des résidus dans les modèles ARIMA et présente le test portemanteau de Box-Pierce pour le diagnostic des résidus. Il évalue, à partir des autocorrélations sur plusieurs retards, si les résidus du modèle sont compatibles avec un bruit blanc.",
@@ -901,8 +901,8 @@
     },
     "bradley_terry1952": {
       "note": {
-        "ja": "不完全ブロック計画のペア比較データからBradley–Terryモデルを導入した原著論文。対象間の勝敗確率を、能力パラメータの差に基づくロジスティック関数で表す。",
-        "en": "The original paper introducing the Bradley–Terry model for paired-comparison data from incomplete block designs. It represents the probability that one item defeats another by a logistic function of the difference in their ability parameters.",
+        "ja": "不完全ブロック計画のペア比較データからBradley–Terryモデルを導入した原著論文。対象iが対象jに勝つ確率を、各対象の正の強さパラメータの比で表し、対数強さの差を説明変数とするロジスティック形式でモデル化する。",
+        "en": "The original paper introducing the Bradley–Terry model for paired-comparison data from incomplete block designs. It represents the probability that item i defeats item j by the ratio of their positive strength parameters, yielding a logistic model in the difference between log-strengths.",
         "de": "Der Originalartikel führt das Bradley-Terry-Modell für Paarvergleichsdaten aus unvollständigen Blockplänen ein. Die Wahrscheinlichkeit, dass ein Objekt ein anderes besiegt, wird durch eine logistische Funktion der Differenz ihrer Fähigkeitsparameter dargestellt.",
         "es": "Artículo original que introduce el modelo de Bradley–Terry para datos de comparaciones por pares procedentes de diseños de bloques incompletos. Representa la probabilidad de que un elemento venza a otro mediante una función logística de la diferencia entre sus parámetros de habilidad.",
         "fr": "Article original introduisant le modèle de Bradley-Terry pour les données de comparaisons par paires issues de plans en blocs incomplets. Il représente la probabilité qu'un élément en batte un autre par une fonction logistique de la différence entre leurs paramètres de capacité.",
@@ -913,8 +913,8 @@
     },
     "brannick_potter_benitez_morris2019_hsk": {
       "note": {
-        "ja": "メタ解析における異質性推定量のバイアスと精度を比較した研究。Schmidt–Hunter法、研究数kの補正を加えた方法、Hedgesのランダム効果推定量、Bonettの等重み推定量を比較し、新しいMorris推定量を提案する。Morris推定量と既存のHSk推定量を混同しない。",
-        "en": "This study compares bias and precision of heterogeneity estimators in meta-analysis. It compares Schmidt–Hunter, its k-corrected version, Hedges' random-effects estimator, and Bonett's unit-weights estimator, and proposes a new Morris estimator. The Morris estimator should not be confused with the existing HSk estimator.",
+        "ja": "メタ解析における異質性推定量のバイアスと精度を比較した研究。Schmidt–Hunter法、研究数に対する分散補正を加えた方法、Hedgesのランダム効果推定量、Bonettの等重み推定量をシミュレーションで比較し、Schmidt–HunterとHedgesの要素を組み合わせたMorris推定量を提案する。Morris推定量と既存のHSk推定量を混同しない。",
+        "en": "This study compares the bias and precision of heterogeneity estimators in meta-analysis. It uses simulation to compare the Schmidt–Hunter estimator, its variance correction for the number of studies, Hedges' random-effects estimator, and Bonett's unit-weights estimator, and proposes the Morris estimator, which combines elements of Schmidt–Hunter and Hedges. The Morris estimator should not be confused with the existing HSk estimator.",
         "de": "Diese Studie vergleicht Verzerrung und Präzision von Heterogenitätsschätzern in Metaanalysen. Verglichen werden das Schmidt-Hunter-Verfahren, dessen um k korrigierte Variante, Hedges' Random-Effects-Schätzer und Bonetts Schätzer mit gleichen Gewichten; außerdem wird ein neuer Morris-Schätzer vorgeschlagen. Dieser ist nicht mit dem bereits bestehenden HSk-Schätzer zu verwechseln.",
         "es": "Este estudio compara el sesgo y la precisión de estimadores de heterogeneidad en metanálisis. Compara el método de Schmidt–Hunter, su versión corregida por k, el estimador de efectos aleatorios de Hedges y el estimador de pesos iguales de Bonett, y propone un nuevo estimador de Morris. Este último no debe confundirse con el estimador HSk ya existente.",
         "fr": "Cette étude compare le biais et la précision d'estimateurs de l'hétérogénéité en méta-analyse. Elle compare la méthode de Schmidt-Hunter, sa version corrigée en fonction de k, l'estimateur à effets aléatoires de Hedges et l'estimateur à poids égaux de Bonett, puis propose un nouvel estimateur de Morris. Celui-ci ne doit pas être confondu avec l'estimateur HSk déjà existant.",
@@ -925,8 +925,8 @@
     },
     "brant1990": {
       "note": {
-        "ja": "順序ロジスティック回帰の比例オッズ仮定を評価するBrant検定を提示した論文。累積二値ロジスティックモデルを個別に適合した結果を比較し、比例性を評価する適合度検定を構成する。",
-        "en": "This paper presents the Brant test for assessing the proportional-odds assumption in ordinal logistic regression. It compares separately fitted cumulative binary logistic models and constructs goodness-of-fit tests for evaluating proportionality.",
+        "ja": "順序ロジスティック回帰の比例オッズ仮定を評価するBrant検定を提示した論文。累積二値ロジスティックモデルを個別に適合した結果を比較し、その相関を考慮した漸近理論に基づく適合度検定を構成する。単なる係数の有意差比較ではなく、比例性の仮定を検討する検定である。",
+        "en": "This paper presents the Brant test for assessing the proportional-odds assumption in ordinal logistic regression. It compares separately fitted cumulative binary logistic models and constructs goodness-of-fit tests based on asymptotic results that account for the correlation among those fits. It tests the proportionality assumption rather than merely comparing coefficient significance.",
         "de": "Diese Arbeit stellt den Brant-Test zur Prüfung der Proportional-Odds-Annahme in der ordinalen logistischen Regression vor. Dazu werden separat angepasste kumulative binäre logistische Modelle verglichen und Anpassungstests zur Beurteilung der Proportionalität konstruiert.",
         "es": "Este artículo presenta la prueba de Brant para evaluar el supuesto de odds proporcionales en la regresión logística ordinal. Compara modelos logísticos binarios acumulativos ajustados por separado y construye pruebas de bondad de ajuste para evaluar la proporcionalidad.",
         "fr": "Cet article présente le test de Brant pour évaluer l'hypothèse des rapports de cotes proportionnels en régression logistique ordinale. Il compare des modèles logistiques binaires cumulatifs ajustés séparément et construit des tests d'adéquation pour évaluer la proportionnalité.",
