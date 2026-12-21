@@ -14194,6 +14194,57 @@
       ]
     },
     {
+      "id": "D1573",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **The semiparametric bootstrap of a weighted lmer** (`bootMerLmer` with `type: \"semiparametric\"`; 1.48.0): rStats.js draws the Pearson residuals √w r of the rows of positive weight and divides each by √w of the row it goes to, so that row i's residual has variance σ² / w_i as in the model; a row of weight 0 gets NaN (its refit leaves it out). lme4 2.0.6 draws the raw residuals for every row, whatever the weights (experiments/w148/b3/15-bootmer-semiparametric.txt). Without weights the replicates are R's for the same seed.",
+        "ja": "- **重みつき lmer のセミパラメトリック・ブートストラップ** (`type: \"semiparametric\"` の `bootMerLmer`; 1.48.0): rStats.js は正の重みの行のピアソン残差 √w r を引き、行き先の行の √w で割ります。こうすると行 i の残差の分散はモデルのとおり σ² / w_i になります。重み 0 の行は NaN です (当て直しはその行を除きます)。lme4 2.0.6 は重みによらずすべての行で生の残差を引きます (experiments/w148/b3/15-bootmer-semiparametric.txt)。重みがなければ、同じ種で R と同じ複製になります。"
+      },
+      "functions": [
+        "bootMerLmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "confirmed",
+        "basis": "From the outputs: the replicates of a weighted fit are the fitted values plus raw residuals at R's sample(), whatever the weights (experiments/w148/b3/15-bootmer-semiparametric.txt)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/15-bootmer-semiparametric.txt",
+        "test/mixedBootSemi148.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:random",
+        "topic:weights"
+      ]
+    },
+    {
       "id": "D0549",
       "kind": "item",
       "section": {

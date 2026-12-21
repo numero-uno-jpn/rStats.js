@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1572 entries (1130 list items, 442 table rows) and 84 reports.
+1573 entries (1131 list items, 442 table rows) and 84 reports.
 
 ## By class
 
@@ -10,7 +10,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `r-inaccurate` | 236 | R's value is numerically inaccurate; rStats.js is closer to the truth (checked against a high-precision reference) |
 | `r-fails` | 407 | R stops, returns NA/NaN/Inf or hangs where a value exists; rStats.js returns it |
-| `r-bug` | 141 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
+| `r-bug` | 142 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 652 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 64 | rStats.js deliberately matches R, including R's quirks |
 | `unsupported` | 35 | a feature of R that rStats.js does not offer |
@@ -22,13 +22,13 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|
 | `n/a` | 1416 | not a question of a bug in R |
 | `suspected` | 91 | an error in R is suspected (from the output; not yet confirmed) |
-| `confirmed` | 58 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
+| `confirmed` | 59 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
 | `undecided` | 0 | under investigation |
 
 ## Review
 
-1572 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1573 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 316 | 13 | 28 | 20 | 237 | 6 | 1 | 11 |
+| Deliberate differences | 317 | 13 | 28 | 21 | 237 | 6 | 1 | 11 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -92,7 +92,7 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Generalized linear models (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 6 | 1 | 3 |
 | Model selection (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | Regression (`regression`) | 142 | 15 | 31 | 4 | 77 | 7 | 1 | 7 |
-| Mixed models (`mixed-models`) | 85 | 7 | 19 | 9 | 45 |  | 2 | 3 |
+| Mixed models (`mixed-models`) | 86 | 7 | 19 | 10 | 45 |  | 2 | 3 |
 | Survival analysis (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | Meta-analysis (`meta-analysis`) | 81 | 14 | 14 | 5 | 37 | 5 | 3 | 3 |
 | Estimated marginal means (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
@@ -113,7 +113,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 457 | 60 | 112 | 39 | 218 | 13 | 7 | 8 |
-| `lme4` | 60 | 8 | 10 | 6 | 33 |  | 1 | 2 |
+| `lme4` | 61 | 8 | 10 | 7 | 33 |  | 1 | 2 |
 | `emmeans` | 43 | 7 | 10 | 4 | 17 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
@@ -209,7 +209,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 215 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 3 | 1 |
 | `convergence` | 242 | iterations and optimisers: where they stop, maxima, starting values | 49 | 51 | 17 | 96 | 11 | 3 | 15 |
-| `random` | 122 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 13 | 69 | 3 | 5 | 2 |
+| `random` | 123 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 14 | 69 | 3 | 5 | 2 |
 | `exact` | 50 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 4 |  | 1 |
 | `large` | 72 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  | 1 |
 | `interface` | 113 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 74 | 4 | 5 |  |
@@ -219,7 +219,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `r-version` | 73 | depends on the version of R or of the package | 26 | 11 | 17 | 13 | 4 |  | 2 |
 | `platform` | 9 | depends on the platform (FMA, libm, x86_64 against arm64, BLAS) |  |  | 1 | 6 | 1 |  | 1 |
 | `lookup-table` | 1 | tables of constants or critical values |  |  |  | 1 |  |  |  |
-| `weights` | 159 | weights (case, frequency, sampling) | 11 | 39 | 15 | 77 | 9 | 5 | 3 |
+| `weights` | 160 | weights (case, frequency, sampling) | 11 | 39 | 16 | 77 | 9 | 5 | 3 |
 | `dates-calendar` | 4 | dates and calendars |  | 1 | 1 | 2 |  |  |  |
 
 ## By version
@@ -270,7 +270,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 74 | 9 | 13 | 17 | 20 | 9 | 1 | 5 |
+| 1.47.0 | 75 | 9 | 13 | 18 | 20 | 9 | 1 | 5 |
 | 1.48.0 | 12 | 2 | 1 | 4 | 2 | 1 | 1 | 1 |
 
 ## Reports to R and package authors
@@ -416,6 +416,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | D1568 | confirmed | lme4 |  | simulate of a weighted lmer (simulateLmer; 1.48.0): rStats.js draws the residual of row i with standard … |
 | D1569 | confirmed | lme4 |  | The profile of a weighted lmer (confintLmer, method profile; 1.48.0): lme4 2.0.6's profile intervals of the … |
 | D1570 | suspected | emmeans, lmerTest |  | Kenward-Roger of a weighted lmer (lmerSummary, lmerAnova and lmerContest with ddf: "Kenward-Roger" … |
+| D1573 | confirmed | lme4 |  | The semiparametric bootstrap of a weighted lmer (bootMerLmer with type: "semiparametric"; 1.48.0): rStats.js … |
 | D1093 | suspected | lmerTest |  | lmerTest's contest with a rank-deficient L and a right-hand side not 0 (lmerContest, 1.35.1): lmerTest … |
 | D0574 | suspected |  | R011 | Third derivative of a cubic Hermite spline (splinefunH, and splinefun with method: "monoH.FC", deriv = 3) … |
 | D1505 | suspected | base-r |  | integrate's message where QUADPACK stops early (integrate; 1.47.0): with the same subintervals, value, error … |
@@ -612,6 +613,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 - D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
 - D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
 - D1570 r-bug (suspected) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
+- D1573 r-bug (confirmed) without a report: - **The semiparametric bootstrap of a weighted lmer** (`bootMerLmer` with `type:
 - D1093 r-bug (suspected) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
 - D1505 r-bug (suspected) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
