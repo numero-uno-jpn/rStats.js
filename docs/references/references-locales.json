@@ -1231,8 +1231,8 @@
     },
     "chou_owen_borrego1990": {
       "note": {
-        "ja": "正規工程からの標本に基づき、Cp、CPL、CPU、Cpkなどの工程能力指数の下側信頼限界を導いた論文。工程能力を点推定だけで判断せず、推定の不確実性を考慮するための方法論資料である。",
-        "en": "This paper derives lower confidence limits for process capability indices such as Cp, CPL, CPU, and Cpk based on samples from a normally distributed process. It provides methods for accounting for estimation uncertainty rather than relying only on point estimates.",
+        "ja": "正規工程から得た標本に基づき、Cp、CPL、CPU、Cpkなどの工程能力指数の下側信頼限界を導いた論文。工程能力を点推定だけで判断せず、標本変動を反映した不確実性の評価を可能にする。",
+        "en": "This paper derives lower confidence limits for process capability indices such as Cp, CPL, CPU, and Cpk from samples drawn from a normally distributed process. It allows process capability to be assessed with uncertainty reflecting sampling variation rather than by point estimates alone.",
         "de": "Diese Arbeit leitet unter Annahme einer Stichprobe aus einem normalverteilten Prozess untere Konfidenzgrenzen für Prozessfähigkeitsindizes wie Cp, CPL, CPU und Cpk her. Sie bietet Methoden, um die Schätzunsicherheit zu berücksichtigen, statt die Prozessfähigkeit allein anhand von Punktschätzungen zu beurteilen.",
         "es": "Este artículo deriva límites inferiores de confianza para índices de capacidad del proceso como Cp, CPL, CPU y Cpk a partir de muestras de un proceso con distribución normal. Proporciona métodos para tener en cuenta la incertidumbre de estimación, en lugar de basarse únicamente en estimaciones puntuales.",
         "fr": "Cet article établit des bornes inférieures de confiance pour des indices de capabilité du procédé tels que Cp, CPL, CPU et Cpk, à partir d'échantillons issus d'un procédé normalement distribué. Il propose des méthodes tenant compte de l'incertitude d'estimation plutôt que de s'appuyer uniquement sur des estimations ponctuelles.",
@@ -1267,8 +1267,8 @@
     },
     "chow2008_book": {
       "note": {
-        "ja": "臨床研究における標本数計算の第2版。平均値、比率、生存時間、群逐次法、同等性、用量反応、マイクロアレイ、ベイズ的設計などを扱う。初版（2003年）と区別して引用する。",
-        "en": "The second edition of a textbook on sample-size calculations in clinical research. It covers means, proportions, survival outcomes, group-sequential methods, equivalence, dose-response, microarrays, and Bayesian designs. Cite it distinctly from the first edition (2003).",
+        "ja": "臨床研究の標本数計算を幅広く扱う教科書。平均値、比率、適合度・分割表、生存時間、群逐次法、変動性、同等性、用量反応、マイクロアレイ、ベイズ的設計、ノンパラメトリック手法などを対象とし、研究デザインに応じた標本数設計の実務的背景を提供する。",
+        "en": "A textbook covering a broad range of sample-size calculations in clinical research. Topics include means, proportions, goodness-of-fit and contingency tables, survival outcomes, group-sequential methods, variability, equivalence, dose-response, microarrays, Bayesian designs, and nonparametric methods. It provides practical background for sample-size planning across study designs.",
         "de": "Die zweite Auflage eines Lehrbuchs zur Fallzahlplanung in der klinischen Forschung. Behandelt werden Mittelwerte, Anteile, Überlebensendpunkte, gruppensequenzielle Verfahren, Äquivalenz, Dosis-Wirkungs-Beziehungen, Microarrays und Bayes'sche Designs. Sie ist von der ersten Auflage aus dem Jahr 2003 zu unterscheiden.",
         "es": "Segunda edición de un libro sobre el cálculo del tamaño muestral en investigación clínica. Abarca medias, proporciones, resultados de supervivencia, métodos secuenciales por grupos, equivalencia, relaciones dosis-respuesta, microarrays y diseños bayesianos. Debe distinguirse de la primera edición de 2003.",
         "fr": "Deuxième édition d'un ouvrage sur le calcul de la taille d'échantillon en recherche clinique. Il traite des moyennes, des proportions, des critères de survie, des méthodes séquentielles par groupes, de l'équivalence, des relations dose-réponse, des puces à ADN et des plans bayésiens. À distinguer de la première édition de 2003.",
@@ -1279,8 +1279,8 @@
     },
     "christensen2019_ordinal": {
       "note": {
-        "ja": "Rのordinalパッケージversion 2019.12-10に付属する累積リンクモデルの公式vignette。clmの閾値構造、名義効果、scale効果、リンク関数、プロファイル尤度、検定、予測など、パッケージ固有のモデル仕様を説明する。累積リンクモデルの理論原著とは区別する。",
-        "en": "The official cumulative-link-model vignette distributed with version 2019.12-10 of the ordinal package for R. It documents package-specific model features, including threshold structures, nominal and scale effects, link functions, profile likelihood, tests, and prediction. It should be distinguished from original theoretical papers on cumulative link models.",
+        "ja": "Rのordinalパッケージにおける累積リンクモデルの公式解説資料。閾値構造、名義効果による部分比例オッズ、scale効果、リンク関数、プロファイル尤度、検定、予測など、ソフトウェア固有のモデル仕様と推定手順を説明する。累積リンクモデルの理論そのものの原著とは区別する。",
+        "en": "The official documentation for cumulative link models in R's ordinal package. It describes software-specific model features and estimation procedures, including threshold structures, partial proportional-odds models through nominal effects, scale effects, link functions, profile likelihood, tests, and prediction. It should be distinguished from original theoretical papers on cumulative link models.",
         "de": "Die offizielle Vignette zu kumulativen Link-Modellen, die mit Version 2019.12-10 des R-Pakets ordinal ausgeliefert wird. Sie dokumentiert paketspezifische Modelleigenschaften, darunter Schwellenstrukturen, nominale und Skaleneffekte, Linkfunktionen, Profil-Likelihood, Tests und Vorhersagen. Sie ist von theoretischen Originalarbeiten zu kumulativen Link-Modellen zu unterscheiden.",
         "es": "Viñeta oficial sobre modelos de enlace acumulativo incluida en la versión 2019.12-10 del paquete ordinal para R. Documenta características específicas del paquete, como estructuras de umbrales, efectos nominales y de escala, funciones de enlace, verosimilitud perfilada, pruebas y predicción. Debe distinguirse de los trabajos teóricos originales sobre modelos de enlace acumulativo.",
         "fr": "Vignette officielle sur les modèles à lien cumulatif fournie avec la version 2019.12-10 du package R ordinal. Elle documente les caractéristiques propres au package, notamment les structures de seuils, les effets nominaux et d'échelle, les fonctions de lien, la vraisemblance profilée, les tests et la prédiction. À distinguer des travaux théoriques fondateurs sur les modèles à lien cumulatif.",
@@ -1291,8 +1291,8 @@
     },
     "ckmeans_manual_2026": {
       "note": {
-        "ja": "CRANが公開するCkmeans.1d.dp version 4.3.6の公式リファレンスマニュアル。関数の引数・返却値、重み付き一次元クラスタリング、BICなど、特定バージョンのAPI仕様を確認する資料。基礎アルゴリズムの原著Wang & Song (2011)や高速化手法の論文を置き換えるものではない。",
-        "en": "The official CRAN reference manual for Ckmeans.1d.dp version 4.3.6. It documents version-specific API behavior, including function arguments and return values, weighted univariate clustering, and BIC. It does not replace the original algorithm paper by Wang and Song (2011) or later papers on acceleration.",
+        "ja": "RのCkmeans.1d.dpパッケージの公式リファレンスマニュアル。関数の引数・返却値、重み付き一次元クラスタリング、BICなど、ソフトウェアの利用方法とAPI仕様を確認する資料である。動的計画法による最適一次元k-meansアルゴリズムの方法論的原著とは役割が異なる。",
+        "en": "The official reference manual for the Ckmeans.1d.dp package for R. It documents software usage and API behavior, including function arguments and return values, weighted one-dimensional clustering, and BIC. Its role differs from the methodological paper that introduces the optimal one-dimensional k-means algorithm using dynamic programming.",
         "de": "Das offizielle CRAN-Referenzhandbuch für Ckmeans.1d.dp Version 4.3.6. Es dokumentiert versionsspezifisches API-Verhalten, darunter Funktionsargumente und Rückgabewerte, gewichtete eindimensionale Clusteranalyse und BIC. Es ersetzt weder die Originalarbeit zum Algorithmus von Wang und Song (2011) noch spätere Arbeiten zur Beschleunigung.",
         "es": "Manual oficial de referencia de CRAN para Ckmeans.1d.dp versión 4.3.6. Documenta el comportamiento de la API específico de esa versión, incluidos los argumentos y valores devueltos de las funciones, el agrupamiento unidimensional ponderado y el BIC. No sustituye el artículo original del algoritmo de Wang y Song (2011) ni los trabajos posteriores sobre su aceleración.",
         "fr": "Manuel de référence officiel de CRAN pour Ckmeans.1d.dp version 4.3.6. Il documente le comportement de l'API propre à cette version, notamment les arguments et valeurs de retour des fonctions, le clustering unidimensionnel pondéré et le BIC. Il ne remplace ni l'article original de Wang et Song (2011) ni les travaux ultérieurs sur l'accélération de l'algorithme.",
@@ -1303,8 +1303,8 @@
     },
     "ckmeans2011": {
       "note": {
-        "ja": "一次元k-meansクラスタリングの最適解を動的計画法で求めるアルゴリズムを提示した論文。反復型k-meansのように局所解に依存せず、クラスタ内平方和を最小化する連続区間への分割を保証する。",
-        "en": "This paper presents a dynamic-programming algorithm for optimal one-dimensional k-means clustering. Unlike iterative k-means, it does not depend on a local solution and guarantees a partition into contiguous clusters that minimizes within-cluster sum of squares.",
+        "ja": "一次元k-meansクラスタリングの最適解を動的計画法で求めるアルゴリズムを提示した論文。データを昇順に並べた上で連続区間に分割し、クラスタ内平方和を最小化する厳密解を保証する。計算量はO(n²k)であり、多次元k-means一般の最適解を与えるものではない。",
+        "en": "This paper presents a dynamic-programming algorithm for optimal one-dimensional k-means clustering. After sorting the data, it partitions the observations into contiguous intervals and guarantees the exact solution minimizing within-cluster sum of squares. Its computational complexity is O(n²k); it does not solve the general multidimensional k-means problem optimally.",
         "de": "Diese Arbeit stellt einen dynamischen Programmieralgorithmus für das optimale eindimensionale k-Means-Clustering vor. Anders als iteratives k-Means hängt er nicht von einem lokalen Optimum ab und garantiert eine Zerlegung in zusammenhängende Cluster, welche die Summe der quadrierten Abweichungen innerhalb der Cluster minimiert.",
         "es": "Este artículo presenta un algoritmo de programación dinámica para el agrupamiento k-means óptimo en una dimensión. A diferencia del k-means iterativo, no depende de una solución local y garantiza una partición en conglomerados contiguos que minimiza la suma de cuadrados intragrupo.",
         "fr": "Cet article présente un algorithme de programmation dynamique pour le clustering k-means optimal en une dimension. Contrairement au k-means itératif, il ne dépend pas d'une solution locale et garantit une partition en groupes contigus qui minimise la somme des carrés intra-groupes.",
@@ -1315,8 +1315,8 @@
     },
     "classint_manual_2025": {
       "note": {
-        "ja": "RのclassInt version 0.4-11の公式リファレンスマニュアル。地図やグラフのための一変量階級区分について、style名、引数、区間の境界処理、各方式の出力を説明するソフトウェア資料。各階級化アルゴリズムの原著とは区別する。",
-        "en": "The official reference manual for classInt version 0.4-11 for R. It documents software behavior for univariate class intervals used in maps and graphics, including style names, arguments, boundary handling, and output rules. It should be distinguished from original papers on the individual classification algorithms.",
+        "ja": "RのclassIntパッケージの公式リファレンスマニュアル。地図やグラフで連続変数を階級区分するためのインターフェースを説明し、等間隔、分位点、標準偏差、k-means、階層クラスタリング、Fisher–Jenksなど複数の方式と境界処理を記載する。各分類アルゴリズムの原著ではなく、ソフトウェアの仕様資料である。",
+        "en": "The official reference manual for R's classInt package. It documents an interface for classifying continuous variables in maps and graphics, including equal-width, quantile, standard-deviation, k-means, hierarchical-clustering, and Fisher–Jenks methods, as well as interval-boundary handling. It is software documentation, not the original source of each classification algorithm.",
         "de": "Das offizielle Referenzhandbuch für classInt Version 0.4-11 für R. Es dokumentiert das Softwareverhalten für univariate Klassenintervalle in Karten und Grafiken, darunter Stilnamen, Argumente, Intervallgrenzen und Ausgaberegeln. Es ist von den Originalarbeiten zu den einzelnen Klassifikationsalgorithmen zu unterscheiden.",
         "es": "Manual oficial de referencia de classInt versión 0.4-11 para R. Documenta el comportamiento del software para intervalos de clase univariados utilizados en mapas y gráficos, incluidos los nombres de los estilos, los argumentos, el tratamiento de los límites de los intervalos y las reglas de salida. Debe distinguirse de los artículos originales de cada algoritmo de clasificación.",
         "fr": "Manuel de référence officiel de classInt version 0.4-11 pour R. Il documente le comportement du logiciel pour les intervalles de classes univariés utilisés dans les cartes et les graphiques, notamment les noms des styles, les arguments, le traitement des bornes et les règles de sortie. À distinguer des articles originaux consacrés à chaque algorithme de classification.",
@@ -1327,8 +1327,8 @@
     },
     "cleveland_devlin1988": {
       "note": {
-        "ja": "多変量の局所重み付き回帰（loess）を回帰分析に適用する方法を提示した論文。局所適合によるデータ探索、パラメトリックモデルの診断、ノンパラメトリックな回帰曲面の推定を扱う。",
-        "en": "This paper develops locally weighted regression (loess) for multivariate regression analysis. It discusses local fitting for data exploration, diagnostics of parametric models, and estimation of nonparametric regression surfaces.",
+        "ja": "多変量の局所重み付き回帰（loess）を回帰分析へ拡張した論文。独立変数空間の近傍で局所的に回帰曲面を適合し、データ探索、パラメトリックモデルの診断、ノンパラメトリック回帰曲面の推定に用いる。平滑化量の選択に使うM plotも紹介する。",
+        "en": "This paper extends locally weighted regression (loess) to multivariate regression analysis. It fits a regression surface locally in neighborhoods of the predictor space and develops applications for data exploration, diagnostics of parametric models, and nonparametric regression-surface estimation. It also introduces the M plot for selecting the amount of smoothing.",
         "de": "Diese Arbeit entwickelt lokal gewichtete Regression (loess) für die multivariate Regressionsanalyse. Sie behandelt lokale Anpassungen zur Datenexploration, Diagnostik parametrischer Modelle und die Schätzung nichtparametrischer Regressionsflächen.",
         "es": "Este artículo desarrolla la regresión localmente ponderada (loess) para el análisis de regresión multivariante. Trata el ajuste local para la exploración de datos, el diagnóstico de modelos paramétricos y la estimación de superficies de regresión no paramétricas.",
         "fr": "Cet article développe la régression localement pondérée (loess) pour l'analyse de régression multivariée. Il traite de l'ajustement local pour l'exploration des données, du diagnostic des modèles paramétriques et de l'estimation de surfaces de régression non paramétriques.",
@@ -1339,8 +1339,8 @@
     },
     "cleveland_grosse_shyu1992": {
       "note": {
-        "ja": "Statistical Models in Sの「Local Regression Models」章。loessのS実装、モデル適合、計算、推論、診断などをまとめ、局所回帰のソフトウェア仕様と計算方法を確認する資料となる。",
-        "en": "The “Local Regression Models” chapter in Statistical Models in S. It describes the S implementation of loess, model fitting, computation, inference, and diagnostics, and serves as a reference for software specifications and computational methods in local regression.",
+        "ja": "局所回帰モデルのソフトウェア実装と計算を扱う資料。局所多項式適合、平滑化パラメータ、推定と推論、診断などを整理し、統計ソフトウェアで局所回帰を利用する際のモデル仕様と計算手順を確認できる。局所回帰法そのものの原著ではない。",
+        "en": "A reference on the software implementation and computation of local regression models. It documents local polynomial fitting, smoothing parameters, estimation and inference, and diagnostics, providing model specifications and computational procedures for using local regression in statistical software. It is not the original source of the local-regression method itself.",
         "de": "Das Kapitel „Local Regression Models“ in *Statistical Models in S*. Es beschreibt die S-Implementierung von loess, die Modellanpassung, Berechnung, Inferenz und Diagnostik und dient als Referenz für Softwarespezifikationen und Berechnungsverfahren der lokalen Regression.",
         "es": "Capítulo «Local Regression Models» de *Statistical Models in S*. Describe la implementación de loess en S, el ajuste de modelos, los cálculos, la inferencia y el diagnóstico, y sirve como referencia para las especificaciones del software y los métodos computacionales de regresión local.",
         "fr": "Chapitre « Local Regression Models » de *Statistical Models in S*. Il décrit l'implémentation de loess dans S, l'ajustement des modèles, les calculs, l'inférence et le diagnostic ; il sert de référence pour les spécifications logicielles et les méthodes de calcul de la régression locale.",
@@ -1363,8 +1363,8 @@
     },
     "cleveland1979": {
       "note": {
-        "ja": "散布図の平滑化に用いるロバスト局所重み付き回帰を提示した原著論文。近傍点に大きな重みを与える局所多項式適合と、外れ値の影響を抑えるロバスト再重み付けを説明する。",
-        "en": "The original paper presenting robust locally weighted regression for scatterplot smoothing. It describes local polynomial fitting that gives greater weight to nearby points and robust reweighting that limits the influence of outliers.",
+        "ja": "散布図を平滑化するロバスト局所重み付き回帰（LOWESS）の原著論文。評価点の近傍に大きな重みを与える局所多項式の加重最小二乗適合と、外れ値の影響を抑える反復的なロバスト再重み付けを示す。",
+        "en": "The original paper on robust locally weighted regression (LOWESS) for smoothing scatterplots. It describes local polynomial weighted least squares that gives greater weight to observations near each evaluation point, together with iterative robust reweighting to reduce the influence of outliers.",
         "de": "Der Originalartikel zur robusten lokal gewichteten Regression für die Glättung von Streudiagrammen. Er beschreibt lokale Polynomapproximationen mit höherer Gewichtung benachbarter Punkte sowie robuste Neugewichtungen, die den Einfluss von Ausreißern begrenzen.",
         "es": "Artículo original que presenta la regresión localmente ponderada robusta para suavizar diagramas de dispersión. Describe el ajuste de polinomios locales que asigna mayor peso a los puntos cercanos y una reponderación robusta que limita la influencia de los valores atípicos.",
         "fr": "Article original présentant la régression localement pondérée robuste pour le lissage des nuages de points. Il décrit l'ajustement de polynômes locaux donnant davantage de poids aux points voisins, ainsi qu'une repondération robuste qui limite l'influence des valeurs aberrantes.",
