@@ -4597,8 +4597,14 @@
     },
     "kendall1939": {
       "note": {
-        "ja": "このIDは`kendall_babington_smith1939`と同一論文を指す重複レコードである。DOI、題名、雑誌、巻号、頁は一致し、著者第2名の表記だけが「Smith B」と省略されている。独立した別文献・別手法として数えず、正しい著者表記を持つ`kendall_babington_smith1939`を正規レコードとして参照する。",
-        "en": "This ID is a duplicate record for the same paper as `kendall_babington_smith1939`. The DOI, title, journal, volume, issue, and pages are identical; only the second author's name is abbreviated incorrectly as “Smith B.” It should not be counted as a separate work or method. Use `kendall_babington_smith1939` as the canonical record with the correct author form."
+        "ja": "この項目は、すでに登録されている順位相関に関する文献と重複する書誌レコードであり、独立した別の研究や手法を表すものではない。関連する方法論の説明は正規の文献レコードに集約し、この項目を別個の方法論的根拠として数えない。",
+        "en": "This entry is a duplicate bibliographic record for a rank-correlation paper already represented elsewhere in the catalogue; it does not describe a separate study or method. The methodological description should be consolidated under the canonical record, and this entry should not be counted as an independent methodological source.",
+        "de": "Dieser Eintrag ist ein doppelter bibliografischer Datensatz zu einer bereits an anderer Stelle im Katalog erfassten Arbeit zur Rangkorrelation und beschreibt keine eigenständige Studie oder Methode. Die methodische Beschreibung sollte im kanonischen Datensatz zusammengeführt werden; dieser Eintrag sollte nicht als unabhängige methodische Quelle gezählt werden.",
+        "es": "Esta entrada es un registro bibliográfico duplicado de un trabajo sobre correlación de rangos ya representado en otra parte del catálogo; no describe un estudio ni un método independiente. La descripción metodológica debe consolidarse en el registro canónico y esta entrada no debe contarse como una fuente metodológica independiente.",
+        "fr": "Cette entrée est un doublon bibliographique d’un travail sur la corrélation de rang déjà représenté ailleurs dans le catalogue ; elle ne décrit ni une étude ni une méthode distincte. La description méthodologique doit être regroupée dans la notice canonique, et cette entrée ne doit pas être comptée comme une source méthodologique indépendante.",
+        "ko": "이 항목은 목록의 다른 곳에 이미 등록된 순위상관 문헌의 중복 서지 레코드이며 별도의 연구나 방법을 나타내지 않는다. 방법론 설명은 정규 레코드에 통합하고 이 항목을 독립적인 방법론적 출처로 계산해서는 안 된다.",
+        "pt": "Esta entrada é um registro bibliográfico duplicado de um trabalho sobre correlação de postos já representado em outra parte do catálogo; não descreve um estudo nem um método independente. A descrição metodológica deve ser consolidada no registro canônico, e esta entrada não deve ser contada como fonte metodológica independente.",
+        "zh": "该条目是目录中已收录的秩相关文献的重复书目记录，并不代表另一项独立研究或方法。相关方法学说明应集中在规范记录中，不应将此条目计作独立的方法学来源。"
       }
     },
     "kendall1970_book": {
