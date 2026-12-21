@@ -27216,18 +27216,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "survival_survreg_manual2026": {
@@ -27261,18 +27261,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "sweeting_sutton_lambert2004": {
@@ -27308,18 +27308,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "syntetos_boylan2005": {
@@ -27354,18 +27354,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "tamhane1979": {
@@ -27400,18 +27400,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "tarone1985": {
@@ -27439,18 +27439,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "temme1975_bessel": {
@@ -27485,18 +27485,48 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API/source attribution",
+            "existingValue": "The protected crosswalk maps this paper as a direct method source for both `besselI` and `besselK`; `src/special/besselIK.ts` attributes `temmeIK` to Temme, Journal of Computational Physics 21, 343 (1976).",
+            "proposedValue": "Attribute the Temme series directly to the modified Bessel K function Kν and Kν+1, citing Temme (1975), Journal of Computational Physics 19, 324–337. Describe Iν as obtained indirectly through the continued fraction and Wronskian relation. Correct the source comment that currently cites the 1976 ordinary-Bessel-Y paper.",
+            "explanation": "The verified 1975 article is specifically about the modified Bessel function of the third kind K. In the implementation, `temmeIK` returns Kν and Kν+1; I is subsequently recovered through a continued fraction and Wronskian. The code's 1976 citation instead identifies the separate ordinary Bessel Y paper.",
+            "evidence": [
+              {
+                "source": "Temme (1975), official Elsevier publisher record",
+                "url": "https://www.sciencedirect.com/science/article/pii/0021999175900820",
+                "checkedOn": "2026-12-21",
+                "supports": "The title and abstract identify numerical evaluation of the modified Bessel function of the third kind.",
+                "notes": "This is the appropriate direct reference for the K-series."
+              },
+              {
+                "source": "Temme (1976), official Elsevier publisher record",
+                "url": "https://www.sciencedirect.com/science/article/abs/pii/0021999176900322",
+                "checkedOn": "2026-12-21",
+                "supports": "The title identifies the ordinary Bessel function of the second kind Y, not the modified K function.",
+                "notes": "This is the separate Y-function paper."
+              },
+              {
+                "source": "rStats.js modified Bessel implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/special/besselIK.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The source comment cites Temme JCP volume 21 (1976), while `temmeIK` returns Kν and Kν+1; I is later recovered using a continued fraction and Wronskian.",
+                "notes": "This is a source-citation mismatch and an indirect dependency for I."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "temme1976_bessel": {
@@ -27531,18 +27561,41 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API/source attribution",
+            "existingValue": "The protected crosswalk maps this paper as a direct method source for both `besselJ` and `besselY`.",
+            "proposedValue": "Attribute the Temme series directly to Yν and Yν+1. Describe Jν as recovered by normalization using the continued fraction and Wronskian relation, rather than as a direct J-series formula from this paper.",
+            "explanation": "The verified 1976 article is specifically about the ordinary Bessel function of the second kind Y. In `besselJY.ts`, `temmeJY` computes Yν and Yν+1; J is obtained later through a Wronskian normalization. The same 1976 citation is mistakenly used in `besselIK.ts` for modified K, which is covered by Temme (1975).",
+            "evidence": [
+              {
+                "source": "Temme (1976), official Elsevier publisher record",
+                "url": "https://www.sciencedirect.com/science/article/abs/pii/0021999176900322",
+                "checkedOn": "2026-12-21",
+                "supports": "The title and abstract identify numerical evaluation of the ordinary Bessel function of the second kind.",
+                "notes": "This is the direct source for the Y-series."
+              },
+              {
+                "source": "rStats.js ordinary Bessel implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/special/besselJY.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "`temmeJY` computes Yν and Yν+1, while J is subsequently normalized using a continued fraction and Wronskian relation.",
+                "notes": "This supports direct attribution to Y and indirect dependency for J."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "temme1987": {
@@ -27577,18 +27630,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "temme1996_book": {
@@ -27625,18 +27678,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "terasvirta_lin_granger1993": {
