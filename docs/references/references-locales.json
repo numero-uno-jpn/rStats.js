@@ -1093,14 +1093,26 @@
     },
     "chatfield_yar1991": {
       "note": {
-        "ja": "乗法型Holt–Winters法の予測区間を導いた論文。予測区間の幅が予測起点や季節位置に依存し、リードタイムとともに必ず拡大するとは限らないことを示す。既存レコードのDOI末尾は数字の2ではなく大文字Yである。",
-        "en": "This paper derives prediction intervals for multiplicative Holt–Winters forecasting. It shows that interval width depends on the forecast origin and seasonal position and need not always increase with lead time. The DOI suffix in the existing record should be uppercase Y, not the digit 2."
+        "ja": "乗法型Holt–Winters法の予測区間を導いた論文。予測区間の幅が予測起点や季節位置に依存し、リードタイムとともに必ず拡大するとは限らないことを示す。",
+        "en": "This paper derives prediction intervals for multiplicative Holt–Winters forecasting. It shows that interval width depends on the forecast origin and seasonal position and need not always increase with lead time.",
+        "de": "Die Arbeit leitet Prognoseintervalle für das multiplikative Holt-Winters-Verfahren her. Sie zeigt, dass die Intervallbreite vom Prognoseursprung und der saisonalen Position abhängt und mit dem Prognosehorizont nicht zwangsläufig zunimmt.",
+        "es": "El artículo deriva intervalos de predicción para el procedimiento Holt–Winters multiplicativo. Muestra que la amplitud del intervalo depende del origen del pronóstico y de la posición estacional, y que no necesariamente aumenta con el horizonte de predicción.",
+        "fr": "L’article établit des intervalles de prédiction pour la méthode de Holt–Winters multiplicative. Il montre que leur largeur dépend de l’origine de la prévision et de la position saisonnière, et qu’elle n’augmente pas nécessairement avec l’horizon de prévision.",
+        "ko": "승법형 Holt–Winters 예측법의 예측구간을 유도한 논문이다. 구간 너비가 예측 시작 시점과 계절적 위치에 따라 달라지며 예측 기간이 길어질수록 반드시 증가하는 것은 아님을 보인다.",
+        "pt": "O artigo deriva intervalos de predição para o procedimento Holt–Winters multiplicativo. Mostra que a largura do intervalo depende da origem da previsão e da posição sazonal e não precisa aumentar com o horizonte de previsão.",
+        "zh": "本文推导了乘法型 Holt–Winters 预测法的预测区间。文章指出，区间宽度取决于预测起点和季节位置，并不一定随预测步长增加而扩大。"
       }
     },
     "cheng1978": {
       "note": {
-        "ja": "非整数の形状母数を持つベータ分布の乱数生成法BB・BCを提示した原著論文。棄却法に基づく効率的な生成アルゴリズムを扱う。DOIは10.1145/359460.359482。",
-        "en": "The original paper presenting the BB and BC methods for generating beta random variates with nonintegral shape parameters. It describes efficient rejection-based generation algorithms. The DOI is 10.1145/359460.359482."
+        "ja": "非整数の形状母数を持つベータ分布の乱数生成法BB・BCを提示した原著論文。棄却法に基づく効率的な生成アルゴリズムを扱う。",
+        "en": "The original paper presenting the BB and BC methods for generating beta random variates with nonintegral shape parameters. It describes efficient rejection-based generation algorithms.",
+        "de": "Die Originalarbeit stellt die BB- und BC-Verfahren zur Erzeugung von Zufallsvariablen aus Betaverteilungen mit nicht ganzzahligen Formparametern vor. Sie beschreibt effiziente, auf Zurückweisung beruhende Erzeugungsalgorithmen.",
+        "es": "Artículo original que presenta los métodos BB y BC para generar variables aleatorias beta con parámetros de forma no enteros. Describe algoritmos eficientes de generación basados en rechazo.",
+        "fr": "Article original présentant les méthodes BB et BC pour générer des variables aléatoires bêta avec des paramètres de forme non entiers. Il décrit des algorithmes de génération efficaces fondés sur le rejet.",
+        "ko": "비정수 형태 모수를 갖는 베타분포의 난수를 생성하는 BB 및 BC 방법을 제시한 원저 논문이다. 기각법에 기반한 효율적인 생성 알고리즘을 다룬다.",
+        "pt": "Artigo original que apresenta os métodos BB e BC para gerar variáveis aleatórias beta com parâmetros de forma não inteiros. Descreve algoritmos eficientes de geração baseados em rejeição.",
+        "zh": "本文提出 BB 和 BC 方法，用于生成形状参数为非整数的 Beta 分布随机变量。文章介绍了基于拒绝抽样的高效生成算法。"
       }
     },
     "choi2011_lordif": {
@@ -1129,14 +1141,26 @@
     },
     "chow_shao_wang2003_book": {
       "note": {
-        "ja": "臨床研究の標本数計算を体系的に扱う初版の教科書。平均値、比率、生存時間、群逐次法、同等性・非劣性試験などの設計を扱う。このレコードは同じ初版を指す別IDと重複し、著者順も誤っている可能性がある。書名・版の同定と著者順の確認が必要。",
-        "en": "The first edition of a textbook on sample-size calculations in clinical research. It covers designs for means, proportions, survival outcomes, group-sequential methods, and equivalence/non-inferiority trials. This record duplicates another ID for the same first edition and may have the author order wrong; the record identity and author order need reconciliation."
+        "ja": "臨床研究の標本数計算を体系的に扱う初版の教科書。平均値、比率、生存時間、群逐次法、同等性・非劣性試験などの設計を扱う。",
+        "en": "The first edition of a textbook on sample-size calculations in clinical research. It covers designs for means, proportions, survival outcomes, group-sequential methods, and equivalence/non-inferiority trials.",
+        "de": "Lehrbuch zur Berechnung von Stichprobenumfängen in der klinischen Forschung in der ersten Auflage. Es behandelt Studiendesigns für Mittelwerte, Anteile, Überlebenszeiten, gruppensequenzielle Verfahren sowie Äquivalenz- und Nichtunterlegenheitsstudien.",
+        "es": "Primera edición de un manual sobre el cálculo del tamaño muestral en investigación clínica. Abarca diseños para medias, proporciones, resultados de supervivencia, métodos secuenciales por grupos y ensayos de equivalencia y no inferioridad.",
+        "fr": "Première édition d’un ouvrage consacré au calcul de la taille d’échantillon en recherche clinique. Il traite des plans portant sur les moyennes, les proportions, la survie, les méthodes séquentielles par groupes et les essais d’équivalence et de non-infériorité.",
+        "ko": "임상연구의 표본수 계산을 체계적으로 다루는 초판 교과서이다. 평균, 비율, 생존 결과, 군순차 방법, 동등성 및 비열등성 시험의 설계를 다룬다.",
+        "pt": "Primeira edição de um livro sobre cálculo do tamanho amostral em pesquisa clínica. Abrange delineamentos para médias, proporções, desfechos de sobrevivência, métodos sequenciais por grupos e ensaios de equivalência e não inferioridade.",
+        "zh": "系统介绍临床研究样本量计算的第一版教材，涵盖均值、比例、生存结局、组序贯方法以及等效性和非劣效性试验的设计。"
       }
     },
     "chow_wang_shao2003_book": {
       "note": {
-        "ja": "臨床研究の標本数計算を体系的に扱う初版の教科書。平均値、比率、生存時間、群逐次法、同等性・非劣性試験などの設計を扱う。Google Booksの書誌情報では著者順はShein-Chung Chow、Hansheng Wang、Jun Shaoである。同じ初版を指す別IDがあるため、重複候補として管理する。",
-        "en": "The first edition of a textbook on sample-size calculations in clinical research. It covers designs for means, proportions, survival outcomes, group-sequential methods, and equivalence/non-inferiority trials. Google Books lists the author order as Shein-Chung Chow, Hansheng Wang, and Jun Shao. Another ID refers to the same first edition, so this record is tracked as a duplicate candidate."
+        "ja": "臨床研究の標本数計算を体系的に扱う初版の教科書。平均値、比率、生存時間、群逐次法、同等性・非劣性試験などの設計を扱う。",
+        "en": "The first edition of a textbook on sample-size calculations in clinical research. It covers designs for means, proportions, survival outcomes, group-sequential methods, and equivalence/non-inferiority trials.",
+        "de": "Lehrbuch zur Berechnung von Stichprobenumfängen in der klinischen Forschung in der ersten Auflage. Es behandelt Studiendesigns für Mittelwerte, Anteile, Überlebenszeiten, gruppensequenzielle Verfahren sowie Äquivalenz- und Nichtunterlegenheitsstudien.",
+        "es": "Primera edición de un manual sobre el cálculo del tamaño muestral en investigación clínica. Abarca diseños para medias, proporciones, resultados de supervivencia, métodos secuenciales por grupos y ensayos de equivalencia y no inferioridad.",
+        "fr": "Première édition d’un ouvrage consacré au calcul de la taille d’échantillon en recherche clinique. Il traite des plans portant sur les moyennes, les proportions, la survie, les méthodes séquentielles par groupes et les essais d’équivalence et de non-infériorité.",
+        "ko": "임상연구의 표본수 계산을 체계적으로 다루는 초판 교과서이다. 평균, 비율, 생존 결과, 군순차 방법, 동등성 및 비열등성 시험의 설계를 다룬다.",
+        "pt": "Primeira edição de um livro sobre cálculo do tamanho amostral em pesquisa clínica. Abrange delineamentos para médias, proporções, desfechos de sobrevivência, métodos sequenciais por grupos e ensaios de equivalência e não inferioridade.",
+        "zh": "系统介绍临床研究样本量计算的第一版教材，涵盖均值、比例、生存结局、组序贯方法以及等效性和非劣效性试验的设计。"
       }
     },
     "chow2008_book": {
@@ -1651,8 +1675,12 @@
     },
     "dieter_ahrens1974": {
       "note": {
-        "ja": "ガンマ、ベータ、ポアソン、二項、負の二項分布からの乱数生成法を比較・提示した論文。パラメータが大きい場合にも効率よく生成できるアルゴリズムを扱い、正規乱数を中間的に用いる方法も説明する。",
-        "en": "This paper evaluates and presents random-variate generation methods for gamma, beta, Poisson, binomial, and negative-binomial distributions. It covers algorithms designed to remain efficient for large parameter values, including methods that use normal variates as an intermediate step."
+        "de": "Die Arbeit vergleicht und beschreibt Verfahren zur Erzeugung von Zufallsvariablen aus Gamma-, Beta-, Poisson-, Binomial- und negativ-binomialen Verteilungen. Sie behandelt Algorithmen, die auch bei großen Parameterwerten effizient bleiben, darunter Verfahren mit normalverteilten Zufallsvariablen als Zwischenschritt.",
+        "es": "El artículo compara y presenta métodos para generar variables aleatorias de distribuciones gamma, beta, Poisson, binomial y binomial negativa. Trata algoritmos que siguen siendo eficientes para valores grandes de los parámetros, incluidos métodos que utilizan variables normales como paso intermedio.",
+        "fr": "L’article compare et présente des méthodes de génération de variables aléatoires selon les lois gamma, bêta, de Poisson, binomiale et binomiale négative. Il traite d’algorithmes qui restent efficaces pour de grandes valeurs des paramètres, y compris des méthodes utilisant des variables normales comme étape intermédiaire.",
+        "ko": "감마, 베타, 포아송, 이항 및 음이항분포에서 난수를 생성하는 방법을 비교하고 제시한 논문이다. 모수값이 큰 경우에도 효율적인 알고리즘을 다루며 정규 난수를 중간 단계로 사용하는 방법도 설명한다.",
+        "pt": "O artigo compara e apresenta métodos para gerar variáveis aleatórias das distribuições gama, beta, Poisson, binomial e binomial negativa. Aborda algoritmos que permanecem eficientes para valores grandes dos parâmetros, incluindo métodos que usam variáveis normais como etapa intermediária.",
+        "zh": "本文比较并介绍从 Gamma、Beta、Poisson、二项和负二项分布生成随机变量的方法。文章讨论了在参数较大时仍能保持效率的算法，包括将正态随机变量作为中间步骤的方法。"
       }
     },
     "domingos_pazzani1997": {
@@ -2911,20 +2939,32 @@
     },
     "zou_hall_shapiro1997": {
       "note": {
-        "ja": "連続診断検査のROC曲線を、カーネル密度推定に基づいて平滑化するノンパラメトリック法を提案した原著論文。閾値ごとの真陽性率・偽陽性率の推定に加え、ROC曲線下面積とその標準誤差も扱う。rStats.jsの`smoothRoc`におけるカーネル平滑化の方法論的出典である。",
-        "en": "This paper proposes a nonparametric method for smoothing ROC curves for continuous diagnostic tests using kernel-density estimation. In addition to estimating the true- and false-positive rates across thresholds, it addresses the area under the ROC curve and its standard error. It is the methodological source for kernel smoothing in rStats.js's `smoothRoc`."
+        "de": "Die Arbeit schlägt ein nichtparametrisches, auf Kerndichteschätzung beruhendes Verfahren zur Glättung von ROC-Kurven kontinuierlicher Diagnosetests vor. Neben der Schätzung von Sensitivität und Falsch-Positiv-Rate für verschiedene Schwellenwerte behandelt sie auch die Fläche unter der ROC-Kurve und deren Standardfehler. Sie ist die methodische Quelle der Kernglättung in rStats.js's smoothRoc.",
+        "es": "El artículo propone un método no paramétrico basado en la estimación de densidad por kernel para suavizar curvas ROC de pruebas diagnósticas continuas. Además de estimar las tasas de verdaderos y falsos positivos para distintos umbrales, aborda el área bajo la curva ROC y su error estándar. Es la fuente metodológica del suavizado por kernel en smoothRoc de rStats.js.",
+        "fr": "L’article propose une méthode non paramétrique fondée sur l’estimation de densité par noyau pour lisser les courbes ROC de tests diagnostiques continus. Outre l’estimation des taux de vrais positifs et de faux positifs selon les seuils, il traite de l’aire sous la courbe ROC et de son erreur-type. Il constitue la source méthodologique du lissage par noyau dans smoothRoc de rStats.js.",
+        "ko": "연속형 진단검사의 ROC 곡선을 커널 밀도 추정에 기반해 평활화하는 비모수 방법을 제안한 원저 논문이다. 임계값별 진양성률과 위양성률의 추정뿐 아니라 ROC 곡선 아래 면적과 그 표준오차도 다룬다. rStats.js smoothRoc의 커널 평활화 방법론적 출처이다.",
+        "pt": "O artigo propõe um método não paramétrico baseado em estimação de densidade por kernel para suavizar curvas ROC de testes diagnósticos contínuos. Além de estimar as taxas de verdadeiros e falsos positivos para diferentes limiares, aborda a área sob a curva ROC e seu erro-padrão. É a fonte metodológica da suavização por kernel em smoothRoc do rStats.js.",
+        "zh": "本文提出一种基于核密度估计的非参数方法，用于平滑连续型诊断试验的 ROC 曲线。除估计不同阈值下的真阳性率和假阳性率外，还讨论 ROC 曲线下面积及其标准误。该文是 rStats.js 的 smoothRoc 中核平滑方法的方法学来源。"
       }
     },
     "zou2013": {
       "note": {
-        "ja": "同一個人を複数回測定する方法比較研究に対し、Bland–Altman一致限界の信頼区間を構成する方法を提案した論文。真の測定値が個人内で変動する場合と安定している場合を分け、反復数が個人間で不均衡でも使える。分散成分とMOVER型の区間構成に関する方法論的出典である。",
-        "en": "This paper proposes confidence intervals for Bland–Altman limits of agreement when each individual has multiple measurements. It distinguishes settings in which the underlying true value changes within individuals from those in which it is stable, and does not require the same number of replicates for every individual. It is a methodological source for variance-component and MOVER-style interval construction."
+        "de": "Die Arbeit schlägt Konfidenzintervalle für Bland-Altman-Übereinstimmungsgrenzen vor, wenn bei jeder Person mehrere Messungen vorliegen. Sie unterscheidet Fälle, in denen sich der wahre Messwert innerhalb einer Person verändert, von Fällen mit stabilem wahrem Wert, und setzt keine gleiche Anzahl von Wiederholungsmessungen pro Person voraus. Sie bietet methodischen Hintergrund für Varianzkomponenten und MOVER-artige Intervallkonstruktionen.",
+        "es": "El artículo propone intervalos de confianza para los límites de concordancia de Bland–Altman cuando se realizan varias mediciones por individuo. Distingue los casos en que el valor verdadero subyacente cambia dentro de cada individuo de aquellos en que permanece estable, y no exige el mismo número de réplicas por individuo. Aporta fundamentos metodológicos para componentes de varianza y construcción de intervalos de tipo MOVER.",
+        "fr": "L’article propose des intervalles de confiance pour les limites d’accord de Bland–Altman lorsque plusieurs mesures sont effectuées chez chaque individu. Il distingue les situations où la vraie valeur sous-jacente varie au sein d’un individu de celles où elle reste stable, sans exiger le même nombre de répétitions pour chaque individu. Il fournit un fondement méthodologique pour les composantes de variance et la construction d’intervalles de type MOVER.",
+        "ko": "개인마다 여러 번 측정한 경우 Bland–Altman 일치한계의 신뢰구간을 구성하는 방법을 제안한 논문이다. 개인 내 참값이 변하는 경우와 안정적인 경우를 구분하며 개인별 반복 측정 횟수가 같을 필요는 없다. 분산 성분 및 MOVER형 구간 구성의 방법론적 배경을 제공한다.",
+        "pt": "O artigo propõe intervalos de confiança para os limites de concordância de Bland–Altman quando cada indivíduo tem várias medições. Distingue situações em que o valor verdadeiro subjacente varia dentro do indivíduo daquelas em que permanece estável, sem exigir o mesmo número de réplicas por indivíduo. Fornece fundamentos metodológicos para componentes de variância e construção de intervalos do tipo MOVER.",
+        "zh": "本文提出在每位受试者有多次测量时，Bland–Altman 一致性界限的置信区间构造方法。文章区分个体内真实测量值发生变化与保持稳定的情形，并不要求每位受试者的重复测量次数相同。该文为方差成分和 MOVER 型区间构造提供方法学依据。"
       }
     },
     "zweig_campbell1993": {
       "note": {
-        "ja": "ROC曲線を診断検査の精度評価に用いる理論と実務を概説したレビュー論文。ROC曲線による識別能の評価、検査間比較、尤度比による事後確率の更新、判定閾値の選択などを整理する。Youden指数そのものの原著ではなく、rStats.jsのROC解析や有病率・費用を考慮した閾値選択の背景資料である。",
-        "en": "This review explains the theory and practice of using ROC plots to evaluate diagnostic-test accuracy. It covers discrimination, comparisons between tests, updating disease probabilities with likelihood ratios, and selecting decision thresholds. It is not the original source of the Youden index; it provides background for ROC analysis and threshold selection that may account for prevalence and costs in rStats.js."
+        "de": "Diese Übersichtsarbeit erläutert Theorie und Praxis der ROC-Kurven zur Beurteilung der Genauigkeit diagnostischer Tests. Sie behandelt Diskriminationsfähigkeit, Vergleiche zwischen Tests, die Aktualisierung von Krankheitswahrscheinlichkeiten anhand von Likelihood Ratios und die Wahl von Entscheidungsschwellen. Sie ist nicht die Originalquelle des Youden-Index, sondern bietet Hintergrund für ROC-Analysen und die Schwellenwahl unter Berücksichtigung von Prävalenz und Kosten in rStats.js.",
+        "es": "Esta revisión explica la teoría y la práctica del uso de curvas ROC para evaluar la precisión de las pruebas diagnósticas. Trata la capacidad de discriminación, las comparaciones entre pruebas, la actualización de probabilidades de enfermedad mediante razones de verosimilitud y la selección de umbrales de decisión. No es la fuente original del índice de Youden; aporta contexto para el análisis ROC y la selección de umbrales que puede considerar prevalencia y costes en rStats.js.",
+        "fr": "Cette revue présente la théorie et la pratique de l’utilisation des courbes ROC pour évaluer la précision des tests diagnostiques. Elle traite du pouvoir discriminant, de la comparaison des tests, de la mise à jour des probabilités de maladie à l’aide des rapports de vraisemblance et du choix des seuils de décision. Elle n’est pas la source originale de l’indice de Youden ; elle apporte un contexte pour l’analyse ROC et le choix de seuils tenant compte de la prévalence et des coûts dans rStats.js.",
+        "ko": "ROC 곡선을 이용한 진단검사 정확도 평가의 이론과 실제를 개관한 종설 논문이다. 판별력 평가, 검사 간 비교, 우도비를 이용한 질병 사후확률 갱신 및 판정 임계값 선택을 다룬다. Youden 지수 자체의 원전은 아니며 rStats.js의 ROC 분석과 유병률 및 비용을 고려한 임계값 선택의 배경 자료이다.",
+        "pt": "Esta revisão explica a teoria e a prática do uso de curvas ROC para avaliar a acurácia de testes diagnósticos. Aborda discriminação, comparação entre testes, atualização de probabilidades de doença por razões de verossimilhança e seleção de limiares de decisão. Não é a fonte original do índice de Youden; oferece contexto para análise ROC e seleção de limiares que pode considerar prevalência e custos no rStats.js.",
+        "zh": "本文综述利用 ROC 曲线评价诊断试验准确性的理论与实践，涵盖判别能力、试验间比较、利用似然比更新疾病概率以及决策阈值的选择。该文并非 Youden 指数的原始出处，而是 rStats.js 中 ROC 分析以及考虑患病率和成本的阈值选择的背景文献。"
       }
     },
     "agresti2002": {
