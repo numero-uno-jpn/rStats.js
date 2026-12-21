@@ -1,0 +1,92 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-mixed-w148.R (1.48.0 B3b: the options of the mixed models that B3 added, experiments/w148/b3b/log.md). lmer: weights, offset (an array or a column name), subset (logical or R's 1-based indices), start, the checks of control and the singular-fit check's action and tolerance; glmer's keys of lmerControl are errors there (error levels of the factors file). glmer: subset, mustart, etastart, the checks of control with calc.derivs, check.conv.nobsmax and check.conv.nparmax, with the families and links (the groups' triples). lmerTest's summary, anova and contest with ddf Kenward-Roger, predict of an lmer fit with newoffset (R: the prediction with offset 0 plus newoffset), bootMer's type, ranova, ls_means and step. The options of lme4's optimiser are exempt (briefs/check-1.35.1/exempt.json). Extra factors: form (lmer: default y ~ x + A + (1 | S); slope y ~ x + A + (x | S); the downstream functions: their model forms), family and reml where the function takes a fit of either, offset (predict: the fit's offset, none, an array or a column). The axes act on the covariate x, the responses and n (smallN: 3 groups of 2 rows); single (one row) and largeN (n = 10000 in 50 groups) are rows of their own after the arrays (each level of each factor once, fz_oneway of the experiment), as fz_alone gives each level alone (optionsCombined no).",
+  "seeds": [1481001, 1481002, 1481003],
+  "functions": {
+    "lmer.w148": {
+      "export": "lmer",
+      "factors": ["REML", "contrasts", "levels", "weights", "offset", "subset", "naAction", "control.check.nobs.vs.rankZ", "control.check.nobs.vs.nlev", "control.check.nlev.gtreq.5", "control.check.nlev.gtr.1", "control.check.nobs.vs.nRE", "control.check.rankX", "control.check.scaleX", "control.check.formula.LHS", "control.check.conv.singular.action", "control.check.conv.singular.tol", "control.tolPwrss", "control.compDev", "control.nAGQ0initStep", "control.check.response.not.const", "start.theta", "form", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@singular"],
+      "custom": ["contrasts", "levels", "weights", "offset", "subset", "start.theta"],
+      "r": {"naAction": "na.action"},
+      "extra": {"form": ["default", "slope"]}
+    },
+    "glmer.w148": {
+      "export": "glmer",
+      "factors": ["family", "link", "nAGQ", "weights", "offset", "contrasts", "levels", "subset", "mustart", "etastart", "naAction", "start.theta", "start.fixef", "control.calc.derivs", "control.check.nobs.vs.rankZ", "control.check.nobs.vs.nlev", "control.check.nlev.gtreq.5", "control.check.nlev.gtr.1", "control.check.nobs.vs.nRE", "control.check.rankX", "control.check.scaleX", "control.check.formula.LHS", "control.check.conv.nobsmax", "control.check.conv.nparmax", "control.check.response.not.const", "control.check.conv.singular.action", "control.check.conv.singular.tol", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier", "@weights0", "@weightsExtreme", "@weightsFrac", "@separation", "@singular"],
+      "custom": ["weights", "offset", "contrasts", "levels", "subset", "mustart", "etastart", "start.theta", "start.fixef"],
+      "r": {"naAction": "na.action"},
+      "forbidden": [
+        {"levels": {"family": "default", "@separation": "yes"}, "reason": "separation is of a binary or count response (binomial, poisson)"},
+        {"levels": {"family": "gaussian", "@separation": "yes"}, "reason": "separation is of a binary or count response (binomial, poisson)"},
+        {"levels": {"family": "Gamma", "@separation": "yes"}, "reason": "separation is of a binary or count response (binomial, poisson)"},
+        {"levels": {"family": "inverse.gaussian", "@separation": "yes"}, "reason": "separation is of a binary or count response (binomial, poisson)"}
+      ]
+    },
+    "summary.lmer.w148": {
+      "export": "lmerSummary",
+      "factors": ["ddf", "reml", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "levels": {"ddf": ["default", "Kenward-Roger"]},
+      "extra": {"reml": ["default", "ml"]}
+    },
+    "anova.lmer.w148": {
+      "export": "lmerAnova",
+      "factors": ["ddf", "type", "reml", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "extra": {"reml": ["default", "ml"]}
+    },
+    "contest.lmer.w148": {
+      "export": "lmerContest",
+      "factors": ["ddf", "rhs", "joint", "confint", "level", "form", "L", "reml", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["rhs"],
+      "extra": {"form": ["default", "ax", "slope"], "L": ["default", "rows", "dependent"], "reml": ["default", "ml"]}
+    },
+    "predict.lmer.w148": {
+      "export": "lmerPredict",
+      "factors": ["newoffset", "newdata", "reForm", "allowNewLevels", "randomOnly", "type", "seFit", "offset", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["newoffset", "newdata", "reForm"],
+      "levels": {"reForm": ["default", "string"]},
+      "r": {"reForm": "re.form", "allowNewLevels": "allow.new.levels", "randomOnly": "random.only", "seFit": "se.fit"},
+      "extra": {"offset": ["default", "none", "column"]},
+      "forbidden": [
+        {"levels": {"newoffset": "given", "offset": "column"}, "reason": "a fit's offset given as a column is read from newdata (newoffset is an error)"}
+      ]
+    },
+    "bootMer.lmer.w148": {
+      "export": "bootMerLmer",
+      "factors": ["type", "nsim", "seed", "useU", "reForm", "form", "reml", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["nsim", "seed", "reForm"],
+      "levels": {"useU": ["default", "true", "false"]},
+      "r": {"useU": "use.u", "reForm": "re.form"},
+      "extra": {"form": ["default", "ax", "slope"], "reml": ["default", "ml"]}
+    },
+    "bootMer.glmer.w148": {
+      "export": "bootMerGlmer",
+      "factors": ["type", "nsim", "seed", "useU", "reForm", "family", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["nsim", "seed", "reForm"],
+      "levels": {"useU": ["default", "true", "false"]},
+      "r": {"useU": "use.u", "reForm": "re.form"},
+      "extra": {"family": ["default", "cbind", "poisson"]}
+    },
+    "ranova.w148": {
+      "export": "ranova",
+      "factors": ["reduceTerms", "form", "reml", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "r": {"reduceTerms": "reduce.terms"},
+      "extra": {"form": ["default", "slope", "two", "nested", "uncorr"], "reml": ["default", "ml"]}
+    },
+    "ls_means.w148": {
+      "export": "lsMeans",
+      "factors": ["which", "pairwise", "ddf", "level", "form", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["which"],
+      "extra": {"form": ["default", "inter", "cov"]},
+      "forbidden": [
+        {"levels": {"which": "given", "form": "default"}, "reason": "which given is two terms: the form inter (A * B) has them"},
+        {"levels": {"which": "given", "form": "cov"}, "reason": "which given is two terms: the form inter (A * B) has them"}
+      ]
+    },
+    "step.w148": {
+      "export": "lmerStep",
+      "factors": ["alphaRandom", "alphaFixed", "reduceRandom", "reduceFixed", "keep", "form", "@na", "@ties", "@constant", "@smallN", "@scaleHuge", "@scaleTiny", "@pow2", "@offset", "@outlier"],
+      "custom": ["keep"],
+      "r": {"alphaRandom": "alpha.random", "alphaFixed": "alpha.fixed", "reduceRandom": "reduce.random", "reduceFixed": "reduce.fixed"},
+      "extra": {"form": ["default", "inter", "two"]}
+    }
+  }
+}

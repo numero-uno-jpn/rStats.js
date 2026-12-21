@@ -4,6 +4,7 @@
     "lmer": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","singular","optionsCombined"],
       "groups": [["offset","weights"]],
+      "forbidden": [{"levels":{"@weights0":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsExtreme":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsFrac":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@single":"yes","@weightsExtreme":"yes"},"reason":"one row has one weight: no ratio of weights"}],
       "factors": {
         "REML": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
         "contrasts": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
@@ -34,10 +35,10 @@
         "control.check.conv.hess": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "control.optCtrl": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "control.mod.type": {"levels":[{"level":"default","absent":true},{"level":"glmer","eq":["glmer"]},{"level":"lmer","eq":["lmer"]}]},
-        "control.tolPwrss": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
-        "control.compDev": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
-        "control.nAGQ0initStep": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
-        "control.check.response.not.const": {"levels":[{"level":"default","absent":true},{"level":"ignore","eq":["ignore"]},{"level":"stop","eq":["stop"]},{"level":"warning","eq":["warning"]}]},
+        "control.tolPwrss": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1,"error":true},{"level":"0","eq":[0],"rep":0,"error":true},{"level":"(0,1)","range":[0,1],"rep":0.5,"error":true},{"level":">=1","range":[1,null],"rep":2,"error":true}],"edited":true},
+        "control.compDev": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true],"error":true},{"level":"false","eq":[false],"error":true}],"edited":true},
+        "control.nAGQ0initStep": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true],"error":true},{"level":"false","eq":[false],"error":true}],"edited":true},
+        "control.check.response.not.const": {"levels":[{"level":"default","absent":true},{"level":"ignore","eq":["ignore"],"error":true},{"level":"stop","eq":["stop"],"error":true},{"level":"warning","eq":["warning"],"error":true}],"edited":true},
         "control.check.conv.singular.action": {"levels":[{"level":"default","absent":true},{"level":"ignore","eq":["ignore"]},{"level":"message","eq":["message"]},{"level":"stop","eq":["stop"]},{"level":"warning","eq":["warning"]}]},
         "control.check.conv.singular.tol": {"levels":[{"level":"default","absent":true},{"level":"<1e-8","range":[0,1e-8],"rep":1e-10},{"level":">=1e-8","range":[1e-8,null],"rep":0.0001}]},
         "start.theta": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
@@ -64,6 +65,7 @@
     "lmerAnova": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [],
+      "forbidden": [{"levels":{"ddf":"Kenward-Roger","refit":"true"},"reason":"ddf is of one fit's table: with several fits lme4's comparison ignores it (experiments/w148/b3b/01-probes.txt) and rStats.js refuses it"},{"levels":{"ddf":"Kenward-Roger","refit":"false"},"reason":"ddf is of one fit's table: with several fits lme4's comparison ignores it (experiments/w148/b3b/01-probes.txt) and rStats.js refuses it"},{"levels":{"ddf":"Kenward-Roger","names":"given"},"reason":"ddf is of one fit's table: with several fits lme4's comparison ignores it (experiments/w148/b3b/01-probes.txt) and rStats.js refuses it"},{"levels":{"ddf":"Satterthwaite","refit":"true"},"reason":"ddf is of one fit's table: with several fits lme4's comparison ignores it (experiments/w148/b3b/01-probes.txt) and rStats.js refuses it"},{"levels":{"ddf":"Satterthwaite","refit":"false"},"reason":"ddf is of one fit's table: with several fits lme4's comparison ignores it (experiments/w148/b3b/01-probes.txt) and rStats.js refuses it"},{"levels":{"ddf":"Satterthwaite","names":"given"},"reason":"ddf is of one fit's table: with several fits lme4's comparison ignores it (experiments/w148/b3b/01-probes.txt) and rStats.js refuses it"}],
       "factors": {
         "type": {"levels":[{"level":"default","absent":true},{"level":"I","eq":["I"]},{"level":"II","eq":["II"]},{"level":"III","eq":["III"]},{"level":"1","eq":["1"]},{"level":"2","eq":["2"]},{"level":"3","eq":["3"]}]},
         "ddf": {"levels":[{"level":"default","absent":true},{"level":"Kenward-Roger","eq":["Kenward-Roger"]},{"level":"Satterthwaite","eq":["Satterthwaite"]}]},
@@ -74,6 +76,7 @@
     "lmerStep": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [["alphaFixed","reduceFixed"]],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 to 5 rows"},{"levels":{"@single":"yes","@largeN":"yes"},"reason":"one row is not 10000 rows"},{"levels":{"@smallN":"yes","@largeN":"yes"},"reason":"a few rows are not 10000 rows"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"one row has no repeated value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is not a constant vector of 2 or more"},{"levels":{"@single":"yes","@offset":"yes"},"reason":"one row has no location far from its spread"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"one row has no outlier"}],
       "factors": {
         "alphaRandom": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
         "alphaFixed": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
@@ -85,6 +88,7 @@
     "lsMeans": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 to 5 rows"},{"levels":{"@single":"yes","@largeN":"yes"},"reason":"one row is not 10000 rows"},{"levels":{"@smallN":"yes","@largeN":"yes"},"reason":"a few rows are not 10000 rows"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"one row has no repeated value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is not a constant vector of 2 or more"},{"levels":{"@single":"yes","@offset":"yes"},"reason":"one row has no location far from its spread"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"one row has no outlier"}],
       "factors": {
         "which": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
         "pairwise": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
@@ -95,6 +99,7 @@
     "ranova": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
       "groups": [],
+      "forbidden": [{"levels":{"@single":"yes","@smallN":"yes"},"reason":"one row is not 2 to 5 rows"},{"levels":{"@single":"yes","@largeN":"yes"},"reason":"one row is not 10000 rows"},{"levels":{"@smallN":"yes","@largeN":"yes"},"reason":"a few rows are not 10000 rows"},{"levels":{"@single":"yes","@ties":"yes"},"reason":"one row has no repeated value"},{"levels":{"@single":"yes","@constant":"yes"},"reason":"one row is not a constant vector of 2 or more"},{"levels":{"@single":"yes","@offset":"yes"},"reason":"one row has no location far from its spread"},{"levels":{"@single":"yes","@outlier":"yes"},"reason":"one row has no outlier"}],
       "factors": {
         "reduceTerms": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
       }
@@ -102,6 +107,7 @@
     "glmer": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","separation","singular","optionsCombined"],
       "groups": [["family","nAGQ"],["family","link"]],
+      "forbidden": [{"levels":{"@weights0":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsExtreme":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@weightsFrac":"yes","weights":"default"},"reason":"a weight axis needs the weights given"},{"levels":{"@single":"yes","@weightsExtreme":"yes"},"reason":"one row has one weight: no ratio of weights"}],
       "factors": {
         "family": {"levels":[{"level":"default","absent":true},{"level":"Gamma","eq":["Gamma"]},{"level":"binomial","eq":["binomial"]},{"level":"gaussian","eq":["gaussian"]},{"level":"inverse.gaussian","eq":["inverse.gaussian"]},{"level":"poisson","eq":["poisson"]}]},
         "link": {"levels":[{"level":"default","absent":true},{"level":"1/mu^2","eq":["1/mu^2"]},{"level":"cauchit","eq":["cauchit"]},{"level":"cloglog","eq":["cloglog"]},{"level":"identity","eq":["identity"]},{"level":"inverse","eq":["inverse"]},{"level":"log","eq":["log"]},{"level":"logit","eq":["logit"]},{"level":"probit","eq":["probit"]},{"level":"sqrt","eq":["sqrt"]}]},
@@ -176,6 +182,7 @@
     "lmerPredict": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
       "groups": [],
+      "forbidden": [{"levels":{"newoffset":"given","newdata":"default"},"reason":"newoffset is the offset of newdata's rows: without newdata it is an error (the fit's own offset is used), and R has no newoffset"}],
       "factors": {
         "newdata": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]},
         "reForm": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]},{"level":"string","type":"string"}]},
