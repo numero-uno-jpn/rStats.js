@@ -30,8 +30,11 @@ rStats.js 1.47.0 を読み、フォーム 14、エラー 0)。
    D1242 の正規表現に "No model could be fitted.")、D1551 の警告 (lmer の REML で残差の df 1)、nsdiffs の ocsb で検定が失敗したときの R の警告
    (log 107 から出していない)、W5 の警告の欄 86・zTest の conditional 1。
 3. 道具: api-ja-extract がファイルをまたぐ重複キーを見つけない (今回 Pages が止まった)。
-4. 片づけ (消す前にユーザーに聞く): rStats.js の chatgpt/w147-*・dev/w147-num・worktree w147num・dev/w-1.47 (archive/w-1.47 に push してから)、
-   rstats-ui の chatgpt/ui-147・chatgpt/ui-030・release/0.3.0 (archive/ui-0.3.0 に)、briefs/fit-state-fields。
+4. 片づけは済み (2026-12-21、ユーザーの指示): rStats.js の chatgpt/w147-* (リモート 8・手元 4)・dev/w147-num と worktree w147num (scratch/ は
+   job の一時フォルダへ)・dev/w-1.47 (archive/w-1.47 に残る、worktree w147 は detached で残した)・briefs/fit-state-fields、rstats-ui の
+   chatgpt/ui-147・chatgpt/ui-030・release/0.3.0 と確認用の worktree。中身が archive になかった 2 つは archive に移した:
+   archive/briefs-fit-state-fields (1.41.0 の指示書、main にない) と archive/chatgpt-w147-c1 (取り込みの後の 3 コミット: aggregate と naOmit の
+   TSDoc の重複した @param を消す直し。main にはまだ重複が残っている → 1.47.x で取り込む)。
 5. Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md、欠測の研究と照合の 2 項目を足した) はユーザーが渡す。
 
 ## 前の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-20、セッション 89)
