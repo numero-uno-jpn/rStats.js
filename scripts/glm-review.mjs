@@ -15,7 +15,10 @@ import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
-const MODEL = "z-ai/glm-5.3-flash"; // the only model allowed (the user's decision)
+const MODEL = process.argv.includes("--model") ? process.argv[process.argv.indexOf("--model") + 1] : "z-ai/glm-5.3-flash";
+// (--model: GLM-5.3 Flash was the only model allowed from 1.44.3; anthropic/claude-haiku-5.5 for 1.47.0, the user's decision of
+// 2026-12-20. --report <prefix>: the report's name experiments/<prefix>-<part>.md, default review1443-glm)
+const REPORT = process.argv.includes("--report") ? process.argv[process.argv.indexOf("--report") + 1] : "review1443-glm";
 const ROOT = resolve(import.meta.dirname, "..");
 const PARTS = JSON.parse(readFileSync(join(ROOT, "briefs/debug/glm-parts.json"), "utf8"));
 const args = process.argv.slice(2);
@@ -46,7 +49,7 @@ const diffPart = /^diff(\d+)$/.exec(part);
 const spec = diffPart ? (() => { const c = diffChunks()[Number(diffPart[1]) - 1]; if (!c) throw new Error(`no diff chunk ${diffPart[1]}`); return { title: `the change from origin/main, chunk ${diffPart[1]}`, files: c.map((x) => x.f), diff: c.map((x) => x.d).join("\n") }; })() : PARTS.parts[part];
 if (spec === undefined) throw new Error(`unknown part ${part}`);
 if (args.includes("--count-diff")) { console.log(diffChunks().length); process.exit(0); }
-const WORK = join(homedir(), ".claude/jobs/e76da9c2/tmp/glm", tag);
+const WORK = join(process.env.CLAUDE_JOB_DIR ? join(process.env.CLAUDE_JOB_DIR, "tmp") : join(homedir(), ".claude/jobs/e76da9c2/tmp"), "glm", REPORT, tag);
 mkdirSync(WORK, { recursive: true });
 const LOG = join(WORK, "calls.log");
 // (the file has comment lines starting with #; the key is the other line)
@@ -59,7 +62,7 @@ process.on("unhandledRejection", (e) => { console.error(redact(e?.stack ?? e)); 
 
 // the model's largest output (131072, OpenRouter's top_provider.max_completion_tokens): an answer cut at the limit is
 // wasted, so the limit is the largest (the user's instruction)
-const MAX_OUT = 131072;
+const MAX_OUT = MODEL.startsWith("anthropic/claude-haiku") ? 128000 : 131072;
 // (the provider ignores reasoning.max_tokens: an effort level instead, GLM_EFFORT, default "medium")
 const REASONING = { effort: process.env.GLM_EFFORT ?? "medium" };
 async function glm(system, user, maxTokens = MAX_OUT) {
@@ -80,7 +83,7 @@ async function glm(system, user, maxTokens = MAX_OUT) {
     });
     const body = await res.json().catch(() => ({}));
     appendFileSync(LOG, `${new Date().toISOString()} ${res.status} model=${body.model ?? "?"} finish=${body.choices?.[0]?.finish_reason ?? "?"} usage=${JSON.stringify(body.usage ?? {})}\n`);
-    if (body.model !== undefined && !String(body.model).startsWith("z-ai/glm-5.3-flash")) throw new Error(`answered by ${body.model}, not ${MODEL}`);
+    if (body.model !== undefined && !String(body.model).startsWith(MODEL)) throw new Error(`answered by ${body.model}, not ${MODEL}`);
     const text = body.choices?.[0]?.message?.content;
     if (res.ok && typeof text === "string") {
       const json = parseJson(text);
@@ -143,7 +146,7 @@ function runR(id, code) {
 console.log(`${part}: ${spec.files.length} files, asking ${MODEL}`);
 // two rounds: the second asks for findings other than those of the first
 // (--reuse: the findings of the last run, their scripts run and judged again)
-const JSON_OUT = join(ROOT, `experiments/review1443-glm-${tag}.json`);
+const JSON_OUT = join(ROOT, `experiments/${REPORT}-${tag}.json`);
 let findings;
 if (args.includes("--reuse")) {
   findings = JSON.parse(readFileSync(JSON_OUT, "utf8")).map(({ id, file, line, severity, summary, expected, repro, r }) => ({ id, file, line, severity, summary, expected, repro, r }));
@@ -185,13 +188,13 @@ if (retry.length > 0) {
 }
 
 const ok = findings.filter((f) => f.verdict === "confirmed");
-const md = [`# Review 1.44.3 (GLM-5.3 Flash): ${part}`, "", `${spec.title}. Model ${MODEL} via OpenRouter; scripts run by scripts/glm-review.mjs (confined), R in the oracle image after the checker. Work files: ${WORK}.`, "",
+const md = [`# Review (${MODEL}): ${part}`, "", `${spec.title}. Model ${MODEL} via OpenRouter; scripts run by scripts/glm-review.mjs (confined), R in the oracle image after the checker. Work files: ${WORK}.`, "",
   "| id | file:line | summary | severity | verdict |", "|---|---|---|---|---|",
   ...findings.map((f) => `| ${f.id} | ${f.file}:${f.line} | ${String(f.summary).replace(/\|/g, "\\|")} | ${f.severity} | ${f.verdict ?? "?"} |`), "",
   "## Confirmed by the model (to be checked before fixing)", "",
   ...ok.flatMap((f) => [`### ${f.id}`, `${f.summary}`, "", `Expected: ${f.expected}`, "", "```js", f.repro, "```", "Output:", "```", f.output.trim(), "```",
     ...(f.rOutput ? ["R:", "```r", f.r.trim(), "```", "```", f.rOutput.trim(), "```"] : []), `Verdict: ${f.reason}`, ""]),
   `Confirmed by the model: ${ok.length} of ${findings.length}`, ""].join("\n");
-writeFileSync(join(ROOT, `experiments/review1443-glm-${tag}.md`), md);
+writeFileSync(join(ROOT, `experiments/${REPORT}-${tag}.md`), md);
 writeFileSync(JSON_OUT, JSON.stringify(findings, null, 1));
-console.log(`confirmed ${ok.length} of ${findings.length}: experiments/review1443-glm-${tag}.md`);
+console.log(`confirmed ${ok.length} of ${findings.length}: experiments/${REPORT}-${tag}.md`);
