@@ -11,7 +11,8 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 1 体ずつ。rstats-ui 0.4.0 を同じ日に公開。emmeans の報告 D1548・D1549・D1554 の裏取りは ChatGPT (送るのはユーザー)。
 計画 **briefs/w148/plan.ja.md** (塊 A0・A1・B1〜B8・C・P9)、記録 **experiments/w148-log.md**、Issue #597。
 
-- 作業ブランチ **dev/1.48** (手元だけ、worktree `.claude/worktrees/w148`)。エージェント用の worktree `.claude/worktrees/w148a` (塊ごとのブランチ
+- 作業ブランチ **dev/1.48** (worktree `.claude/worktrees/w148`。2026-12-22 から origin にも push: rStats Studio が決定を読めるように、ユーザーの指示。
+  dev/** の push では Actions は動かない)。エージェント用の worktree `.claude/worktrees/w148a` (塊ごとのブランチ
   dev/w148-<塊> を dev/1.48 の先端から)。node_modules は本体への symlink。
 - 依頼文: 共通の雛形 experiments/w148/request-agent-template.ja.md + 塊ごとの experiments/w148/request-agent-<塊>.ja.md (ブランチ・土台・差異の
   ID の始まりは起動のときに書く)。順序 A1 → B9 (Studio の 1.47.0 への意見、12-21 に追加) → B3 → B4 → B7 → B5 → B2 → B6 → B1 → B8、同時に 1 体。
