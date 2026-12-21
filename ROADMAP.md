@@ -29,6 +29,13 @@ against R and are not a priority.
 
 ## Status
 
+1.47.0: the finished release for now (briefs/w147/completion-plan.ja.md): warnings in eight languages
+(`translateWarning`, and the warning lists of `format`) and APA-style result sentences (`report`); the faults and
+differences of numbers that the comparisons with R had left open; the UNRESOLVED differences of the randomized
+comparisons, each fixed, recorded with its reason or narrowed; every option and option value of the comparisons' list
+compared with R in a new area, `gaps`; the descriptions of rStats-CS complete. Differences D1495-D1554.
+experiments/w147-log.md.
+
 1.46.0: for applications (rStats Studio and rstats-ui 0.2.0). `levels` names the coding of binary and multi-level
 inputs by their values ("dead"/"alive", the control group, the order of an ordinal response) in 64 functions;
 `dataUsage` reports in every test, fit and result made from a fit what was counted, used and left out, by reason and

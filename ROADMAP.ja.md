@@ -29,6 +29,11 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.47.0: 当面の完成版 (briefs/w147/completion-plan.ja.md)。警告の 8 言語の訳 (`translateWarning`、`format` の警告の一覧) と
+APA 形式の結果の文 (`report`)。R との照合で残っていた誤りと数の違いを直し、乱数の照合の UNRESOLVED の差は、直すか理由つきで
+記録するか絞り込んだ。照合の一覧のすべての選択肢と値を新しい分野 `gaps` で R と照合し、rStats-CS の説明を埋めた。差異 D1495〜D1554。
+experiments/w147-log.md。
+
 1.46.0: アプリ (rStats Studio・rstats-ui 0.2.0) のための版。`levels` で、2 値・多値の入力の符号を値で指定する ("dead"/"alive"、対照群、
 順序のある応答の並び。64 関数)。`dataUsage` で、すべての検定・当てはめ・当てはめから作る結果が、数えた単位・使った数・除いた数を
 理由と行ごとに報告する。rStats-CS に、データの入力の役割と受けられる尺度と、2597 のエラーの条件ごとの実行前の検査の規則
