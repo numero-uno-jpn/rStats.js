@@ -28531,6 +28531,13 @@
                 "checkedOn": "2026-12-21",
                 "supports": "The file contains an implemented `robustRma` function with CR1/CR2 variance estimation, Satterthwaite degrees of freedom, and HTZ joint tests.",
                 "notes": "The source header attributes the small-sample tests to Tipton and Pustejovsky and the CR2 estimator to separate sources."
+              },
+              {
+                "source": "SAGE Journals (official publisher)",
+                "url": "https://journals.sagepub.com/doi/10.3102/1076998615606098",
+                "checkedOn": "2026-12-21",
+                "supports": "The article's title and abstract identify its contribution as small-sample adjustments for tests of moderators and model fit in robust-variance meta-regression.",
+                "notes": ""
               }
             ]
           }
