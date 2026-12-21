@@ -5,7 +5,8 @@
 
 ## 判断待ち
 
-(なし)
+- 項目 5 の「本物の残り 2 件」の読み方: 102 関数の調査の本物 4 関数 (直したのは 2 件) と、セッション 71 の候補 2 件 (glmConfint・dnbinom)
+  のどちらも直っていた。推奨: 項目 5 は閉じる。ほかの案: 別の 2 件を指していたなら、その名前を教えてもらって調べる。
 
 ## 残り
 
@@ -25,3 +26,14 @@
 - oracle/forecastFromArimaStats.R → test/fixtures/forecastFromArimaStats.json (イメージ 4.6.2-w147b)。test/forecastFromArimaStats.test.ts に
   「R の 17 桁の係数で固定した当てはめで 1e-12 (相対)」の試験を足した (sigma2・平均・区間)。既存の許容 0.0051 の試験は当てはめの差の
   試験としてそのまま。R の実験 1 回。
+
+## 項目 5 極端な尺度で黙って NaN の「本物の残り 2 件」(既に直っていた: 記録)
+
+- HANDOFF-until-1.42.1 の節「極端な尺度で黙る 102 関数の調査と 2 件の修正」: 本物 (W) は 4 関数 (coxme・predict.coxme・anova.coxme と
+  summary.tobit) で、直したのは 2 件 (coxme の時刻のまとめ、tobit の Log(scale) の z と p)。4 関数とも 1.41.1 で直っている
+  (test/scalesilent.test.ts 3 件、今も通過)。節の中に「未対応 2 件」に当たるものはない。
+- 同じ頃の「この版の外の候補」(セッション 71) の 2 件、(a) glmConfint の重み ×1e-10・×1e100 で NaN と (b) dnbinom(1e100, 1e300, mu 1e100, log)
+  の −3.6e34 は 1.47.0 の W1 で直っている: c01-silent-candidates.mts で (b) は −116.048 (正しい)、(a) は重み ×1e100 で推定値そのもの
+  (正しい: 必要な逸脱度の変化が 3.8e-100)、×1e-10 で NaN は当てはめが倍精度で計算できない所の NaN として D1495 (r-fails、R はエラー) と
+  glmConfint の TSDoc に書いてある。
+- 結末: 残りなし (どちらの読み方でも直っている)。判断待ちに書いた (読み方の確認)。
