@@ -438,8 +438,8 @@ t(9) = -4.06, p = .003, 95% CI for mean difference [-2.46, -0.70], d = -1.28, 95
 | `digits` | 1 から 22 までの整数 | `4` | 数の有効桁数 |
 | `full` | `true` または `false` | `false` | 長いベクトル、内部の部分、長い表のすべての行も出す |
 | `explain` | `true` または `false` | `false` | 検定の各部分の意味を出す |
-| `exponentiate` | `"auto"`・`"always"`・`"never"` | `"auto"` | メタ分析の推定値と区間を指数の尺度で出す: `"auto"` は比の指標 (OR・RR・HR・IRR・ROM) だけ (1.47.0) |
-| `backtransf` | `true` または `false` | | 以前の名前: `true` は `"auto"`、`false` は `"never"`。`exponentiate` と一緒には使えない |
+| `exponentiate` | `"auto"`・`"always"`・`"never"` | `"auto"` | メタ分析の推定値と区間を指数の尺度で出す: `"auto"` は比の指標 (OR・RR・HR・IRR・ROM) だけ (1.47.0)。効くのは meta の結果・`metacum`・`metainf`・サブグループ・`trimfill` と、`netmeta`・`netsplit` (1.48.0、その `sm`)。ほかの結果 (`metareg`・`metabias`・検定・モデル、独自の `exponentiate` を持つ `netleague` の表) に `"always"` か `"never"` を渡すと RangeError (1.48.0) |
+| `backtransf` | `true` または `false` | | 以前の名前: `true` は `"auto"`、`false` は `"never"` (`"never"` がエラーになる所ではエラー)。`exponentiate` と一緒には使えない |
 
 `digits` が 1〜22 の外か整数でなければ RangeError、`locale` を文字列 (`"ja"`) で渡すと TypeError になります。
 `localeJa()` を渡してください。

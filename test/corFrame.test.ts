@@ -7,6 +7,7 @@ import { cor, cov } from "../src/descriptive/cov.js";
 import { covWt, cov2cor } from "../src/multivariate/princomp.js";
 import { format } from "../src/format/index.js";
 import type { NamedMatrix } from "../src/models/aovTables.js";
+import type { DataFrame } from "../src/models/modelFrame.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Any = any;
@@ -19,7 +20,7 @@ const dl = { a: [1, 2, 3, 4], l: [true, false, true, true] };
 const dc = { a: [1, 2, 3], s: ["x", "y", "z"] };
 const dk = { "x 1": [1, 2, 3, 4], "2y": [4, 3, 3, 1] };
 const wt = [1, 2, 1, 2, 4];
-const first3 = (f: Record<string, readonly unknown[]>): Any => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.slice(0, 3)]));
+const first3 = (f: Record<string, readonly (number | string | boolean | null)[]>): DataFrame => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.slice(0, 3)]));
 
 const num = (s: string): number => (s === "NA" || s === "NaN" ? NaN : Number(s));
 /** 1e-14 relative (2e-16 absolute near 0): the double-double Pearson sums of rStats.js and R's long double differ in the last bits */

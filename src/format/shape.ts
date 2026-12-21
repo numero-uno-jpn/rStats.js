@@ -15,6 +15,11 @@ export interface WalkOptions {
   explain: boolean;
   /** How logarithmic meta-analysis measures are exponentiated for display. */
   exponentiate: "auto" | "always" | "never";
+  /**
+   * `exponentiate` was given as "always" or "never" (or `backtransf: false`): a result whose layout does not use it is
+   * an error (1.48.0), not shown as if it had been
+   */
+  exponentiateExplicit?: boolean;
 }
 
 /** What the layouts and the generic walk share: the options, the number formats and the objects already visited */
@@ -23,6 +28,8 @@ export interface Ctx {
   num: (v: number) => string;
   pval: (p: number) => Text;
   seen: WeakSet<object>;
+  /** A layout read `exponentiate` (an effect of a meta-analysis shown on its scale; 1.48.0) */
+  exponentiateUsed?: boolean;
 }
 
 export function makeCtx(o: WalkOptions): Ctx {
