@@ -100,6 +100,10 @@ Use a structure along these lines:
         "status": "pending",
         "issues": []
       },
+      "apiReference": {
+        "status": "pending",
+        "issues": []
+      },
       "translations": {
         "ja": "pending",
         "en": "pending",
@@ -129,6 +133,8 @@ Allowed translation statuses:
 - `in_progress`
 - `completed`
 - `needs_review`
+
+The optional `apiReference` object is a separate assessment of whether the existing API crosswalk cites the right source for the exact implementation or option. It uses the same review statuses and issue format as bibliography/annotation review. Add it when an API relationship is assessed; do not treat an API-scope issue as an annotation-text error. Omit it when no API relationship is present or assessed.
 
 Each evidence item should identify the source and what it establishes. Include, where available:
 
@@ -190,7 +196,7 @@ Check whether the annotation:
 - uses statistical terminology correctly;
 - avoids attributing claims to a publication that it does not support.
 
-API-reference appropriateness is a separate assessment. A valid publication may still be an inappropriate citation for a particular API or option. Do not change `api-reference-map.json`; record suspected mismatches as review issues with evidence.
+API-reference appropriateness is a separate assessment. A valid publication may still be an inappropriate citation for a particular API or option. Do not change `api-reference-map.json`; record suspected mismatches in the optional `apiReference.issues` array with evidence. Keep annotation-content issues in `annotation.issues`; do not conflate the two review dimensions.
 
 Do not mark an annotation verified merely because its cited publication exists.
 
