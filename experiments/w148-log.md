@@ -21,3 +21,4 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
   W5 の残りは P9 へ。haiku の費用はここまで $0.0118 (訳 2 回)。
 - 見つけたもの (experiments/w148/found.md): ocsbTest の短い系列 (B8)、lmer の ML で残差の df 1 (B3)。
 - 残りの塊の依頼文を用意した (B3・B4・B7・B5・B2・B6・B1・B8)。
+- 全体の試験 (Node 24、dev/1.48 の 56f6ff54a、A0 の後): 13657 件のうち通過 13621・失敗 0 (残りは skip・todo・it.fails)。
