@@ -21311,7 +21311,7 @@
     },
     "newcombe1998": {
       "bibliography": {
-        "status": "verified",
+        "status": "verified_with_issues",
         "checkedFields": [
           "title",
           "author list and order",
@@ -21323,7 +21323,30 @@
           "DOI",
           "PMID"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "Possible duplicate publication",
+            "existingValue": "`newcombe1998_independent_proportions` is a separate reference ID with the same title, author, year, journal, volume, issue, pages, DOI, and PMID.",
+            "proposedValue": "Record `newcombe1998` and `newcombe1998_independent_proportions` as a suspected duplicate pair; retain both IDs without merging or deleting either record until an explicit canonical-ID decision.",
+            "explanation": "The two records identify the same Newcombe article. Differences are limited to capitalization and formatting; DOI and PMID are identical.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+                "checkedOn": "2026-12-21",
+                "supports": "The publisher citation gives the exact title, author, journal, volume, issue, pages, and DOI shared by both IDs.",
+                "notes": "The only differences between the two YAML records are capitalization and formatting."
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+                "checkedOn": "2026-12-21",
+                "supports": "The PMID 9595617 and DOI identify the same article represented by both reference IDs.",
+                "notes": ""
+              }
+            ]
+          }
+        ],
         "evidence": [
           {
             "source": "Wiley (official journal publisher)",
@@ -21365,28 +21388,6 @@
                 "notes": ""
               }
             ]
-          },
-          {
-            "field": "API reference-map scope / ratio interval",
-            "existingValue": "The protected API map links this difference-of-proportions paper to `binomRatioCI` with an appliesTo label describing a difference interval.",
-            "proposedValue": "Retain the association with proportion-difference procedures; remove the direct source association with `binomRatioCI` or replace it with a ratio-interval source in a separately authorized crosswalk update.",
-            "explanation": "The article is specifically about the difference between independent proportions. It does not derive a confidence interval for the ratio of two proportions. The API map is protected and remains unchanged in this audit.",
-            "evidence": [
-              {
-                "source": "PubMed / MEDLINE (original article abstract)",
-                "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
-                "checkedOn": "2026-12-21",
-                "supports": "The abstract explicitly limits the paper to confidence intervals for the difference between binomial proportions.",
-                "notes": ""
-              },
-              {
-                "source": "rStats.js API reference map",
-                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
-                "checkedOn": "2026-12-21",
-                "supports": "The protected crosswalk currently links the article to binomRatioCI as well as difference procedures.",
-                "notes": ""
-              }
-            ]
           }
         ]
       },
@@ -21399,6 +21400,91 @@
         "ko": "completed",
         "pt": "completed",
         "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "binomRatioCI scope and evidence",
+            "existingValue": "The crosswalk assigns this article to `binomRatioCI` with an `appliesTo` label describing an independent-proportion difference interval; its evidence points to `src/htest/propTest.ts`.",
+            "proposedValue": "Retain the article as a source for `binomRatioCI` only if that API implements the conditional ratio-of-proportions construction in Appendix I, and state explicitly that the combined denominator `m+n` is fixed. If the API targets fixed group denominators, use a source for that different model. Replace `propTest.ts` as evidence for the scaffold ratio API.",
+            "explanation": "The article's main text treats the difference with fixed m and n, but Appendix I does explicitly derive ratio intervals under a distinct conditional setup with m+n fixed. Thus the source is relevant to a narrowly specified conditional ratio method, not a generic fixed-denominator ratio interval. The current crosswalk description is wrong, and `propTest.ts` implements `propTest`, not `binomRatioCI`.",
+            "evidence": [
+              {
+                "source": "Author-uploaded full text of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The main text compares difference intervals under fixed group denominators m and n; Appendix I separately describes conditional ratio intervals when the combined denominator m+n is fixed, and methods 10–11 combine Wilson score intervals.",
+                "notes": "The original article text, including pages 874–876 and Appendix I on page 887."
+              },
+              {
+                "source": "rStats.js propTest implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The source comment states that propTest uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for a two-group difference; it does not implement Newcombe methods 10–11.",
+                "notes": "The same source cites Newcombe (1998), method 4, for the one-proportion Wilson interval, but method 4 in the independent-difference paper is Jeffreys–Perks."
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The map links this article to binomDiffCI, binomRatioCI, propTest, equality/equivalence APIs, and uses src/htest/propTest.ts as evidence for several scaffold APIs.",
+                "notes": "The crosswalk is protected and is not changed in this audit."
+              }
+            ]
+          },
+          {
+            "field": "propTest algorithm-source attribution",
+            "existingValue": "The crosswalk cites this paper as an algorithm-or-method source for `propTest` and its independent-proportion difference interval / score-based inference; the source comment cites Newcombe (1998), method 4, for the one-proportion Wilson interval.",
+            "proposedValue": "Remove the direct method-source attribution to this paper for the current `propTest` confidence intervals, or classify it only as background for proportion-difference inference. Cite the separate single-proportion interval source for the Wilson interval if that method remains in scope.",
+            "explanation": "In this paper, method 4 is the Jeffreys–Perks method; methods 10 and 11 are the Wilson-score combinations for the difference between two independent proportions. The current `propTest.ts` code instead uses a continuity-corrected Wald interval for the two-group difference and a Wilson interval for a single proportion. It does not implement methods 10 or 11, and this paper is not the source for its single-proportion Wilson interval. The code's method-4 attribution is therefore inconsistent with the cited article.",
+            "evidence": [
+              {
+                "source": "Author-uploaded full text of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The main text compares difference intervals under fixed group denominators m and n; Appendix I separately describes conditional ratio intervals when the combined denominator m+n is fixed, and methods 10–11 combine Wilson score intervals.",
+                "notes": "The original article text, including pages 874–876 and Appendix I on page 887."
+              },
+              {
+                "source": "rStats.js propTest implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The source comment states that propTest uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for a two-group difference; it does not implement Newcombe methods 10–11.",
+                "notes": "The same source cites Newcombe (1998), method 4, for the one-proportion Wilson interval, but method 4 in the independent-difference paper is Jeffreys–Perks."
+              }
+            ]
+          },
+          {
+            "field": "scaffold API roles and implementation evidence",
+            "existingValue": "The crosswalk assigns this article an algorithm-or-method-source role for equality/equivalence APIs and uses `src/htest/propTest.ts` as evidence for multiple APIs whose status is `scaffold`.",
+            "proposedValue": "Keep the article as the direct interval-method source for `binomDiffCI`; classify it as theoretical background for equality/equivalence APIs only if those APIs make decisions by inverting the cited intervals. Do not use `propTest.ts` as implementation evidence for scaffold APIs that it does not implement.",
+            "explanation": "The article compares confidence-interval procedures; it does not introduce the Pearson equality test or an equivalence-testing procedure. The API map marks the affected APIs as scaffold, while the cited source file contains only `propTest`. The method-source role and evidence paths should distinguish interval construction from the test algorithms and from future, unimplemented APIs.",
+            "evidence": [
+              {
+                "source": "Author-uploaded full text of Newcombe (1998)",
+                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The main text compares difference intervals under fixed group denominators m and n; Appendix I separately describes conditional ratio intervals when the combined denominator m+n is fixed, and methods 10–11 combine Wilson score intervals.",
+                "notes": "The original article text, including pages 874–876 and Appendix I on page 887."
+              },
+              {
+                "source": "rStats.js propTest implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/propTest.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The source comment states that propTest uses a continuity-corrected Wilson interval for one proportion and a continuity-corrected Wald interval for a two-group difference; it does not implement Newcombe methods 10–11.",
+                "notes": "The same source cites Newcombe (1998), method 4, for the one-proportion Wilson interval, but method 4 in the independent-difference paper is Jeffreys–Perks."
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The map links this article to binomDiffCI, binomRatioCI, propTest, equality/equivalence APIs, and uses src/htest/propTest.ts as evidence for several scaffold APIs.",
+                "notes": "The crosswalk is protected and is not changed in this audit."
+              }
+            ]
+          }
+        ]
       }
     },
     "newcombe1998_independent_proportions": {
