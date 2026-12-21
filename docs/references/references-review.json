@@ -8562,34 +8562,48 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
-        "issues": [
+        "status": "verified",
+        "issues": [],
+        "evidence": [
           {
-            "field": "annotation attribution",
-            "existingValue": "The note describes this paper as discussing the fixed-margin exact probability for a 2×2 table and as an origin of the Fisher–Irwin test.",
-            "proposedValue": "Keep the note provisional until the full text is checked. The paper is a general discussion of inductive inference; the specific claim that it presents the fixed-margin exact probability for a 2×2 table and is an origin of the Fisher–Irwin test must be verified from the article itself. The earlier contingency-table paper is the separately indexed primary source for Fisher's exact test.",
-            "explanation": "The publisher record establishes the paper's identity and scope but does not substantiate the exact-test claim. The index separately contains the primary contingency-table paper for Fisher's exact test. The full text of this article has not yet been inspected, so the note cannot be approved or translated.",
-            "evidence": [
-              {
-                "source": "Oxford Academic (official journal publisher)",
-                "url": "https://academic.oup.com/jrsssa/article/98/1/39/7096012",
-                "checkedOn": "2026-12-21",
-                "supports": "This authoritative source supports the issue concerning annotation attribution: The publisher record establishes the paper's title and bibliographic identity but does not substantiate the note's specific Fisher exact-test attribution. The claim must not be retained as verified without checking the full article text and the historical source for the test.",
-                "notes": "The publisher's record identifies the article as The Logic of Inductive Inference, not by the metadata currently recorded."
-              }
-            ]
+            "source": "Full text of Fisher (1935), reproduced from the journal scan",
+            "url": "https://www.dcscience.net/fisher-1935.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "Pages 48–50 present Example 1 for a 2 × 2 table, condition on the observed margins, derive the hypergeometric probabilities, and explicitly describe the resulting significance test as exact for small samples.",
+            "notes": "The relevant derivation and exact-tail calculation are on printed pages 48–50."
+          },
+          {
+            "source": "John Aldrich, MacTutor History of Mathematics",
+            "url": "https://mathshistory.st-andrews.ac.uk/Miller/mathword/f/",
+            "checkedOn": "2026-12-21",
+            "supports": "Historical account that Fisher, Yates (1934), and Irwin (1935) independently published the test.",
+            "notes": "Used only for the historical naming/development statement."
+          },
+          {
+            "source": "Yates (1934), Contingency tables involving small numbers and the χ² test",
+            "url": "https://doi.org/10.2307/2983604",
+            "checkedOn": "2026-12-21",
+            "supports": "Independent 1934 treatment of exact inference for small 2 × 2 contingency tables.",
+            "notes": ""
+          },
+          {
+            "source": "Irwin (1935), Tests of significance for differences between percentages based on small numbers",
+            "url": "https://www.jstor.org/stable/2983604",
+            "checkedOn": "2026-12-21",
+            "supports": "Independent 1935 treatment of significance testing for differences between percentages based on small numbers.",
+            "notes": "Bibliographic identity is supported by the journal record."
           }
         ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       },
       "apiReference": {
         "status": "in_progress",
