@@ -28514,18 +28514,52 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Tukey–Kramer API-reference attribution",
+            "existingValue": "The API crosswalk cites `tukey1949` for `Tukey HSD / Tukey–Kramer studentized-range familywise comparisons`.",
+            "proposedValue": "Limit `tukey1949` to the original equal-sample-size Tukey HSD procedure. Add and verify a separate source for the unequal-sample-size Tukey–Kramer extension (Kramer, 1956), or remove that extension from the crosswalk scope.",
+            "explanation": "Tukey (1949) is the original all-pairs procedure based on the studentized-range distribution. The unequal-sample-size Tukey–Kramer modification is a later extension associated with Kramer (1956) (and sometimes Tukey's 1953 unpublished manuscript), not a method established by the 1949 paper alone. The implementation comment names Tukey (1953), but the protected crosswalk currently cites only `tukey1949`, and no Kramer (1956) record is present in the protected index. The API crosswalk must remain unchanged in this task.",
+            "evidence": [
+              {
+                "source": "SciPy official documentation",
+                "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.tukey_hsd.html",
+                "checkedOn": "2026-12-21",
+                "supports": "The original Tukey HSD formulation is for equal-sized samples; unequal sample sizes use the Tukey-Kramer method, and the documentation cites Kramer (1956) separately from Tukey (1949).",
+                "notes": "This distinguishes the original 1949 HSD procedure from the unequal-sample-size extension."
+              },
+              {
+                "source": "SAS/STAT official documentation",
+                "url": "https://support.sas.com/documentation/cdl/en/statug/66859/HTML/default/statug_glm_details29.htm",
+                "checkedOn": "2026-12-21",
+                "supports": "Tukey (1953) and Kramer (1956) are identified as independent sources for the modification of Tukey's method to unequal cell sizes.",
+                "notes": "The crosswalk currently does not identify a Kramer (1956) record."
+              },
+              {
+                "source": "rStats.js multiple-comparison implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/htest/multipleComparisons.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The source comment attributes the Tukey-Kramer unequal-sample-size method to Tukey (1953), while the protected API crosswalk links only tukey1949.",
+                "notes": "The implementation source supports identifying the attribution gap; the protected source files remain unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "tukey1977_book": {
