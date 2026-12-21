@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/references-review.schema.json",
-  "title": "rStats.js bibliographic and annotation review ledger",
+  "title": "rStats.js bibliographic, annotation, and API-reference review ledger",
   "type": "object",
   "required": [
     "version",
@@ -126,6 +126,25 @@
                   "completed",
                   "needs_review"
                 ]
+              }
+            }
+          },
+          "apiReference": {
+            "type": "object",
+            "required": [
+              "status",
+              "issues"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "status": {
+                "$ref": "#/$defs/reviewStatus"
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/issue"
+                }
               }
             }
           }
