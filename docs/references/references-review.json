@@ -28120,18 +28120,45 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "API-reference role for metaSubgroup and metareg",
+            "existingValue": "The protected API crosswalk assigns `thompson_higgins2002` the role `algorithm-or-method-source` for `metaSubgroup` and `metareg`.",
+            "proposedValue": "Change the role to `theoretical-background` for both API entries; retain the scopes for interpretation of meta-regression and residual heterogeneity.",
+            "explanation": "The publisher describes the article as a summary of recent research and published examples, emphasizing recommended weighting, residual heterogeneity, observational interpretation, and prespecification. It does not introduce the `metareg` estimator or the subgroup-comparison algorithm. The existing method-specific estimator sources in the crosswalk should remain the algorithm sources; this paper is interpretive background.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/sim.1187",
+                "checkedOn": "2026-12-21",
+                "supports": "The article summarizes prior research and discusses recommended weighting and interpretation of meta-regression, including residual between-study heterogeneity and observational limitations; it is a methodological review rather than the original source of a particular estimator.",
+                "notes": "The publisher abstract characterizes the paper as a summary of recent research and three published examples."
+              },
+              {
+                "source": "rStats.js protected API crosswalk",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The `metaSubgroup` and `metareg` entries currently assign `thompson_higgins2002` the role `algorithm-or-method-source`.",
+                "notes": "The crosswalk is protected and is not changed in this audit."
+              }
+            ]
+          }
+        ]
       }
     },
     "thompson_sharp1999": {
@@ -28167,18 +28194,45 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Thompson method tau-squared estimator scope",
+            "existingValue": "The protected crosswalk describes `metabias(method=\"Thompson\")` as a REML meta-regression of study effects on standard errors.",
+            "proposedValue": "Describe it as a random-effects meta-regression of TE on seTE using the tau-squared estimator inherited from the input meta-analysis (REML by default and recommended by the paper), with a t-based coefficient test on k−2 degrees of freedom.",
+            "explanation": "The paper recommends REML for its weighted-regression method, but the rStats.js implementation passes `m.methodTau ?? \"REML\"` to `rma`. Thus REML is the default, not a hard-coded restriction; an input meta-analysis configured with another tau-squared estimator carries that estimator into the Thompson test.",
+            "evidence": [
+              {
+                "source": "Original Thompson and Sharp article PDF",
+                "url": "https://www.rama.mahidol.ac.th/ceb/sites/default/files/public/pdf/course/2014/618/Appendix%204.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The article's second example regresses treatment-effect estimates on their standard errors to assess publication bias, includes additive residual between-study variance, and recommends REML for weighted regression.",
+                "notes": "The original article, especially printed pages 2702–2705."
+              },
+              {
+                "source": "rStats.js meta-analysis implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/meta/metaextra.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "The Thompson branch calls `rma` with the input meta-analysis's `methodTau` (defaulting to REML) and uses standard errors as the moderator; the coefficient test uses t degrees of freedom k−2.",
+                "notes": "This shows that the implementation does not hard-code REML when the input meta-analysis uses another tau-squared estimator."
+              }
+            ]
+          }
+        ]
       }
     },
     "thomson1938": {
