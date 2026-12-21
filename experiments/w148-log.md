@@ -22,3 +22,9 @@ worktree .claude/worktrees/w148a (detached、毎回 dev/1.48 に合わせる)。
 - 見つけたもの (experiments/w148/found.md): ocsbTest の短い系列 (B8)、lmer の ML で残差の df 1 (B3)。
 - 残りの塊の依頼文を用意した (B3・B4・B7・B5・B2・B6・B1・B8)。
 - 全体の試験 (Node 24、dev/1.48 の 56f6ff54a、A0 の後): 13657 件のうち通過 13621・失敗 0 (残りは skip・todo・it.fails)。
+- C (ChatGPT): 区切り A を R で確かめ (emmeans 2.0.6 のイメージ 4.6.2-emm206)、報告 R080〜R083 の下書き。D1549 は設計の違いに (ユーザーの決定)。
+  **R080〜R083 は送らない、送るのはユーザーが後日** (ユーザーの決定)。区切り B の 5 件は各塊に (found.md)。記録 experiments/w148/c/log.md。
+- **rStats Studio の 1.47.0 への意見** (rStats-Studio の work/vue3-dashboard-foundation の docs/rstats-ui/FEEDBACK_1.47.0.ja.md、写しは
+  experiments/w148/studio/): 1 grubbsTest の両側の p (R の outliers も p = 0: R の誤り)、2 cor・cov に列の名前、3 netmeta の format() と exponentiate。
+  **ユーザーの決定: 3 つとも 1.48.0 に、2 はデータフレームを渡す形** → 新しい塊 B9 (依頼文 experiments/w148/request-agent-b9.ja.md)、A1 の次に起動。
+

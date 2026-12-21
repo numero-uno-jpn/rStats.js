@@ -14,7 +14,7 @@ ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 - 作業ブランチ **dev/1.48** (手元だけ、worktree `.claude/worktrees/w148`)。エージェント用の worktree `.claude/worktrees/w148a` (塊ごとのブランチ
   dev/w148-<塊> を dev/1.48 の先端から)。node_modules は本体への symlink。
 - 依頼文: 共通の雛形 experiments/w148/request-agent-template.ja.md + 塊ごとの experiments/w148/request-agent-<塊>.ja.md (ブランチ・土台・差異の
-  ID の始まりは起動のときに書く)。順序 A1 → B3 → B4 → B7 → B5 → B2 → B6 → B1 → B8、同時に 1 体。
+  ID の始まりは起動のときに書く)。順序 A1 → B9 (Studio の 1.47.0 への意見、12-21 に追加) → B3 → B4 → B7 → B5 → B2 → B6 → B1 → B8、同時に 1 体。
 - **A0 (Claude) は済み** (experiments/w148/a0/): c1 の TSDoc、api-ja-extract (移った鍵の訳を保つ・使われないファイルを消す・重複で止まる)、
   D1551 の警告、nsdiffs の警告 (forecast と同じ)、デモの 30 秒のタイムアウトで一つ前の版へ、report の Error 層 (RB2)。W5 の残りは P9 へ。
   A0 の差異 1 件は A1 の取り込みの後に番号を付ける (experiments/w148/a0/pending-differences.md の D-A0-1、コードと試験のコメントも)。
