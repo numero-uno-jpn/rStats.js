@@ -1988,43 +1988,85 @@
     "fisher1924_fdistribution": {
       "note": {
         "ja": "よく知られた複数の統計量の誤差関数を与える分布を扱った会議録論文。F分布を含む統計量の分布論的背景を示し、分散比に基づく推測の歴史的資料となる。",
-        "en": "A conference-proceedings paper on a distribution yielding the error functions of several well-known statistics. It provides historical distributional background for statistics including the F distribution and inference based on variance ratios."
+        "en": "A conference-proceedings paper on a distribution yielding the error functions of several well-known statistics. It provides historical distributional background for statistics including the F distribution and inference based on variance ratios.",
+        "de": "Konferenzbeitrag über eine Verteilung, die die Fehlerfunktionen mehrerer bekannter Statistiken liefert. Er bietet den historischen verteilungstheoretischen Hintergrund für Statistiken wie die F-Verteilung und für Inferenz auf Grundlage von Varianzquotienten.",
+        "es": "Artículo de actas de congreso sobre una distribución que proporciona las funciones de error de varias estadísticas conocidas. Aporta antecedentes históricos sobre la distribución de estadísticas como la F y sobre la inferencia basada en cocientes de varianzas.",
+        "fr": "Communication publiée dans des actes de congrès consacrée à une loi fournissant les fonctions d’erreur de plusieurs statistiques bien connues. Elle apporte un éclairage historique sur la théorie des distributions, notamment celle de la loi F, et sur l’inférence fondée sur des rapports de variances.",
+        "ko": "널리 알려진 여러 통계량의 오차함수를 산출하는 분포를 다룬 학술대회 논문이다. F분포를 비롯한 통계량의 분포론적 배경과 분산비에 기초한 추론의 역사적 자료를 제공한다.",
+        "pt": "Artigo publicado em anais de congresso sobre uma distribuição que fornece as funções de erro de várias estatísticas conhecidas. Oferece contexto histórico sobre a teoria das distribuições de estatísticas como a F e sobre a inferência baseada em razões de variâncias.",
+        "zh": "发表于会议论文集的文章，讨论一种能够给出多个著名统计量误差函数的分布。该文为包括 F 分布在内的统计量分布理论，以及基于方差比的推断，提供历史背景。"
       }
     },
     "fisher1936": {
       "note": {
         "ja": "分類学的問題において複数の測定値を組み合わせる方法を提示した論文。群間分離を最大化する線形判別関数を導入し、Fisherの線形判別分析の原著として引用される。",
-        "en": "This paper presents methods for combining multiple measurements in taxonomic problems. It introduces a linear discriminant function that maximizes separation between groups and is cited as the original source for Fisher's linear discriminant analysis."
+        "en": "This paper presents methods for combining multiple measurements in taxonomic problems. It introduces a linear discriminant function that maximizes separation between groups and is cited as the original source for Fisher's linear discriminant analysis.",
+        "de": "Die Arbeit stellt Verfahren zur Kombination mehrerer Messwerte in taxonomischen Fragestellungen vor. Sie führt eine lineare Diskriminanzfunktion ein, die die Trennung zwischen Gruppen maximiert, und gilt als Originalquelle der linearen Diskriminanzanalyse nach Fisher.",
+        "es": "El artículo presenta métodos para combinar varias mediciones en problemas taxonómicos. Introduce una función discriminante lineal que maximiza la separación entre grupos y se cita como fuente original del análisis discriminante lineal de Fisher.",
+        "fr": "L’article présente des méthodes permettant de combiner plusieurs mesures dans des problèmes taxonomiques. Il introduit une fonction discriminante linéaire qui maximise la séparation entre groupes et constitue la source originale de l’analyse discriminante linéaire de Fisher.",
+        "ko": "분류학적 문제에서 여러 측정값을 결합하는 방법을 제시한 논문이다. 집단 간 분리를 최대화하는 선형 판별함수를 도입했으며 Fisher 선형판별분석의 원전으로 인용된다.",
+        "pt": "O artigo apresenta métodos para combinar várias medições em problemas taxonômicos. Introduz uma função discriminante linear que maximiza a separação entre grupos e é citado como fonte original da análise discriminante linear de Fisher.",
+        "zh": "本文提出在分类学问题中组合多个测量值的方法，引入使组间分离度最大化的线性判别函数，是 Fisher 线性判别分析的原始文献。"
       }
     },
     "fisher1958": {
       "note": {
         "ja": "与えられた数値を、群内分散が最小となるように複数群へ分割する実用的な方法と自動計算手順を提示した論文。Fisher–Jenks自然分類や一次元の最適区間分割の歴史的背景となる。",
-        "en": "This paper presents a practical method and automatic computational procedure for grouping a set of numbers so that within-group variance is minimized. It is historical background for Fisher–Jenks natural breaks and optimal one-dimensional interval partitioning."
+        "en": "This paper presents a practical method and automatic computational procedure for grouping a set of numbers so that within-group variance is minimized. It is historical background for Fisher–Jenks natural breaks and optimal one-dimensional interval partitioning.",
+        "de": "Die Arbeit stellt ein praktisches Verfahren samt automatischem Rechenablauf vor, mit dem Zahlen so in Gruppen eingeteilt werden, dass die Varianz innerhalb der Gruppen minimiert wird. Sie bildet einen historischen Hintergrund für die Fisher-Jenks-Klassifikation und die optimale eindimensionale Intervallpartitionierung.",
+        "es": "El artículo presenta un método práctico y un procedimiento de cálculo automático para agrupar valores numéricos de modo que se minimice la varianza dentro de los grupos. Constituye un antecedente histórico de la clasificación de cortes naturales de Fisher–Jenks y de la partición óptima de intervalos unidimensionales.",
+        "fr": "L’article présente une méthode pratique et une procédure de calcul automatique permettant de regrouper des valeurs numériques de façon à minimiser la variance intra-groupe. Il constitue un antécédent historique de la classification des seuils naturels de Fisher–Jenks et de la partition optimale d’intervalles en une dimension.",
+        "ko": "주어진 수치들을 집단 내 분산이 최소가 되도록 여러 집단으로 나누는 실용적인 방법과 자동 계산 절차를 제시한 논문이다. Fisher–Jenks 자연 구분법과 1차원 최적 구간 분할의 역사적 배경이 된다.",
+        "pt": "O artigo apresenta um método prático e um procedimento computacional automático para agrupar valores numéricos de modo a minimizar a variância dentro dos grupos. Constitui um antecedente histórico das quebras naturais de Fisher–Jenks e da partição ótima de intervalos unidimensionais.",
+        "zh": "本文提出一种实用方法及自动计算程序，将一组数值划分为若干组，使组内方差最小。该文是 Fisher–Jenks 自然断点分类和一维最优区间划分的历史背景文献。"
       }
     },
     "fleiss_tytun_ury1980": {
       "note": {
         "ja": "独立2群の二項比率を比較する標本数の近似式を、不均等割付にも適用できるよう拡張した論文。Casagrande–Pike–Smithの等標本数の式を一般化し、指定した有意水準と検出力に必要な標本数を近似する。",
-        "en": "This paper extends an approximate sample-size formula for comparing two independent binomial proportions to unequal allocation. It generalizes the equal-sample-size formula of Casagrande, Pike, and Smith and approximates the sample sizes required for a specified significance level and power."
+        "en": "This paper extends an approximate sample-size formula for comparing two independent binomial proportions to unequal allocation. It generalizes the equal-sample-size formula of Casagrande, Pike, and Smith and approximates the sample sizes required for a specified significance level and power.",
+        "de": "Die Arbeit erweitert eine approximative Formel zur Stichprobenumfangsplanung für den Vergleich zweier unabhängiger Binomialanteile auf ungleiche Gruppenzuteilung. Sie verallgemeinert die Formel von Casagrande, Pike und Smith für gleiche Stichprobenumfänge und approximiert die für ein vorgegebenes Signifikanzniveau und eine bestimmte Teststärke erforderlichen Stichprobenumfänge.",
+        "es": "El artículo amplía a asignaciones desiguales una fórmula aproximada para calcular el tamaño muestral al comparar dos proporciones binomiales independientes. Generaliza la fórmula de Casagrande, Pike y Smith para tamaños iguales y aproxima los tamaños necesarios para un nivel de significación y una potencia especificados.",
+        "fr": "L’article étend aux allocations inégales une formule approchée de calcul de la taille d’échantillon pour comparer deux proportions binomiales indépendantes. Il généralise la formule de Casagrande, Pike et Smith pour des effectifs égaux et approche les effectifs nécessaires pour un niveau de signification et une puissance spécifiés.",
+        "ko": "독립된 두 이항 비율을 비교하기 위한 표본수 근사식을 불균등 배정에도 적용할 수 있도록 확장한 논문이다. Casagrande, Pike, Smith의 동일 표본수 공식을 일반화하여 지정된 유의수준과 검정력에 필요한 표본수를 근사한다.",
+        "pt": "O artigo estende a alocação desigual uma fórmula aproximada para calcular o tamanho da amostra na comparação de duas proporções binomiais independentes. Generaliza a fórmula de Casagrande, Pike e Smith para tamanhos iguais e aproxima os tamanhos necessários para níveis de significância e poder especificados.",
+        "zh": "本文将比较两个独立二项比例的样本量近似公式扩展到不等比例分配情形。该公式推广了 Casagrande、Pike 和 Smith 的等样本量公式，可近似计算给定显著性水平和检验效能所需的样本量。"
       }
     },
     "fleiss1969": {
       "note": {
         "ja": "Cohenのκ係数と重み付きκ係数の大標本分散・標準誤差を正しく計算する式を提示した論文。従来文献にあった過大評価方向の誤りを指摘し、信頼区間や検定で用いる近似分散を導く。",
-        "en": "This paper provides correct large-sample variance and standard-error formulas for Cohen's kappa and weighted kappa. It identifies overestimation errors in earlier formulas and derives approximate variances for confidence intervals and tests."
+        "en": "This paper provides correct large-sample variance and standard-error formulas for Cohen's kappa and weighted kappa. It identifies overestimation errors in earlier formulas and derives approximate variances for confidence intervals and tests.",
+        "de": "Die Arbeit liefert korrekte Großstichprobenformeln für Varianz und Standardfehler von Cohen-Kappa und gewichteter Kappa-Statistik. Sie weist auf Überschätzungsfehler in früheren Formeln hin und leitet approximative Varianzen für Konfidenzintervalle und Tests her.",
+        "es": "El artículo proporciona fórmulas correctas de varianza y error estándar en muestras grandes para la kappa de Cohen y la kappa ponderada. Señala errores de sobreestimación en fórmulas anteriores y deriva varianzas aproximadas para intervalos de confianza y pruebas.",
+        "fr": "L’article fournit des formules correctes de variance et d’erreur-type en grand échantillon pour le kappa de Cohen et le kappa pondéré. Il signale des erreurs de surestimation dans des formules antérieures et établit des variances approchées pour les intervalles de confiance et les tests.",
+        "ko": "Cohen의 카파와 가중 카파에 대한 대규모 표본 분산 및 표준오차의 올바른 공식을 제시한 논문이다. 기존 공식의 과대추정 오류를 지적하고 신뢰구간과 검정에 사용할 근사 분산을 유도한다.",
+        "pt": "O artigo fornece fórmulas corretas de variância e erro-padrão em grandes amostras para o kappa de Cohen e o kappa ponderado. Identifica erros de superestimação em fórmulas anteriores e deriva variâncias aproximadas para intervalos de confiança e testes.",
+        "zh": "本文给出了 Cohen κ 和加权 κ 的正确大样本方差与标准误公式，指出早期公式中的高估错误，并推导了用于置信区间和检验的近似方差。"
       }
     },
     "fleiss1971": {
       "note": {
         "ja": "同じ数の評価者が各対象を評価する場合に、名義尺度の一致度κを複数評価者へ一般化した論文。対象ごとに評価者の顔ぶれが異なっていても適用できる一致度係数を提示する。",
-        "en": "This paper generalizes nominal-scale kappa agreement to multiple raters when the same number of raters evaluate each subject. It provides an agreement coefficient that can be applied even when the particular raters differ across subjects."
+        "en": "This paper generalizes nominal-scale kappa agreement to multiple raters when the same number of raters evaluate each subject. It provides an agreement coefficient that can be applied even when the particular raters differ across subjects.",
+        "de": "Die Arbeit verallgemeinert Kappa zur Messung nominalskalierter Übereinstimmung auf mehrere Beurteiler, wenn jede Versuchseinheit von derselben Anzahl von Beurteilern bewertet wird. Der Übereinstimmungskoeffizient ist auch anwendbar, wenn die konkreten Beurteiler zwischen den Versuchseinheiten wechseln.",
+        "es": "El artículo generaliza la kappa de concordancia para escalas nominales a múltiples evaluadores, cuando cada sujeto es evaluado por el mismo número de evaluadores. El coeficiente también puede aplicarse aunque los evaluadores concretos varíen entre sujetos.",
+        "fr": "L’article généralise le kappa d’accord sur échelle nominale à plusieurs évaluateurs, lorsque chaque sujet est évalué par le même nombre d’évaluateurs. Le coefficient peut s’appliquer même si l’identité des évaluateurs varie d’un sujet à l’autre.",
+        "ko": "각 대상이 동일한 수의 평가자에게 평가되는 상황에서 명목척도 일치도 카파를 여러 평가자로 일반화한 논문이다. 대상마다 실제 평가자 구성이 달라도 적용할 수 있는 일치도 계수를 제시한다.",
+        "pt": "O artigo generaliza o kappa de concordância em escala nominal para vários avaliadores, quando cada sujeito é avaliado pelo mesmo número de avaliadores. O coeficiente pode ser aplicado mesmo que os avaliadores específicos variem entre os sujeitos.",
+        "zh": "本文将名义尺度的一致性 κ 推广到多名评定者的情形，其中每个对象均由相同数量的评定者评价。即使不同对象对应的具体评定者有所不同，该一致性系数仍可适用。"
       }
     },
     "fleiss1973": {
       "note": {
         "ja": "二乗重みを用いる重み付きκ係数と級内相関係数（ICC）が、特定の信頼性評価の設定で等価となることを示した論文。順序カテゴリの重み付き一致度と連続的な信頼性指標の関係を説明する。",
-        "en": "This paper shows that weighted kappa with quadratic weights is equivalent to the intraclass correlation coefficient (ICC) under the specified reliability setting. It explains the relationship between weighted agreement for ordinal categories and a continuous reliability measure."
+        "en": "This paper shows that weighted kappa with quadratic weights is equivalent to the intraclass correlation coefficient (ICC) under the specified reliability setting. It explains the relationship between weighted agreement for ordinal categories and a continuous reliability measure.",
+        "de": "Die Arbeit zeigt, dass gewichtetes Kappa mit quadratischen Gewichten unter einer bestimmten Reliabilitätskonstellation dem Intraklassenkorrelationskoeffizienten (ICC) entspricht. Sie erläutert den Zusammenhang zwischen gewichteter Übereinstimmung für ordinale Kategorien und einem stetigen Reliabilitätsmaß.",
+        "es": "El artículo demuestra que la kappa ponderada con pesos cuadráticos equivale al coeficiente de correlación intraclase (CCI) bajo la configuración de fiabilidad especificada. Explica la relación entre la concordancia ponderada para categorías ordinales y una medida continua de fiabilidad.",
+        "fr": "L’article montre que le kappa pondéré avec des poids quadratiques équivaut au coefficient de corrélation intraclasse (CCI) dans le cadre de fiabilité spécifié. Il explique le lien entre l’accord pondéré pour des catégories ordinales et une mesure continue de la fiabilité.",
+        "ko": "특정 신뢰도 평가 설정에서 제곱 가중치를 사용한 가중 카파가 급내상관계수(ICC)와 동등함을 보인 논문이다. 순서형 범주의 가중 일치도와 연속형 신뢰도 지표 사이의 관계를 설명한다.",
+        "pt": "O artigo mostra que o kappa ponderado com pesos quadráticos equivale ao coeficiente de correlação intraclasse (CCI) na configuração de confiabilidade especificada. Explica a relação entre a concordância ponderada para categorias ordinais e uma medida contínua de confiabilidade.",
+        "zh": "本文证明，在特定的信度评价设定下，采用平方权重的加权 κ 与组内相关系数（ICC）等价。文章解释了有序类别的加权一致性与连续型信度指标之间的关系。"
       }
     },
     "fleiss2003": {
@@ -2036,19 +2078,37 @@
     "fleming1982": {
       "note": {
         "ja": "単群第II相臨床試験において、最終段階の単群検定のサイズと検出力を概ね保ちながら、途中の極端な結果に基づいて早期中止できる多段階検定手順を提示した論文。",
-        "en": "This paper presents a multiple-testing procedure for single-arm phase II clinical trials that permits early termination for extreme interim results while essentially preserving the size and power of the standard single-stage test at the final analysis."
+        "en": "This paper presents a multiple-testing procedure for single-arm phase II clinical trials that permits early termination for extreme interim results while essentially preserving the size and power of the standard single-stage test at the final analysis.",
+        "de": "Die Arbeit stellt ein Mehrfachtestverfahren für einarmige Phase-II-Studien vor. Es ermöglicht einen vorzeitigen Abbruch bei extremen Zwischenergebnissen und erhält dabei im Wesentlichen das Signifikanzniveau und die Teststärke des üblichen einstufigen Tests bei der abschließenden Analyse.",
+        "es": "El artículo presenta un procedimiento de pruebas múltiples para ensayos clínicos de fase II de un solo brazo. Permite detener el estudio anticipadamente ante resultados intermedios extremos y conserva, en esencia, el nivel de significación y la potencia de la prueba estándar de una sola etapa en el análisis final.",
+        "fr": "L’article présente une procédure de tests multiples pour les essais cliniques de phase II à un seul bras. Elle permet un arrêt anticipé en présence de résultats intermédiaires extrêmes tout en préservant, dans l’ensemble, le niveau et la puissance du test standard à une seule étape lors de l’analyse finale.",
+        "ko": "단일군 제2상 임상시험을 위한 다중검정 절차를 제시한 논문이다. 중간 결과가 극단적일 때 조기 중단을 허용하면서 최종 분석에서 표준 단일단계 검정의 유의수준과 검정력을 대체로 유지한다.",
+        "pt": "O artigo apresenta um procedimento de testes múltiplos para ensaios clínicos de fase II de braço único. Permite a interrupção precoce diante de resultados intermediários extremos, preservando essencialmente o nível de significância e o poder do teste padrão de estágio único na análise final.",
+        "zh": "本文提出适用于单臂 II 期临床试验的多重检验程序。该程序允许根据极端的中期结果提前终止试验，同时基本保持最终分析中标准单阶段检验的显著性水平和检验效能。"
       }
     },
     "fletcher_reeves1964": {
       "note": {
         "ja": "非制約最小化問題に対するFletcher–Reeves共役勾配法を提示した原著論文。勾配情報を用いて共役方向を構成し、少ない記憶領域で多変数関数の局所最小値を求める方法を示す。",
-        "en": "The original paper presenting the Fletcher–Reeves conjugate-gradient method for unconstrained minimization. It constructs conjugate search directions from gradient information and finds local minima of multivariable functions with modest storage requirements."
+        "en": "The original paper presenting the Fletcher–Reeves conjugate-gradient method for unconstrained minimization. It constructs conjugate search directions from gradient information and finds local minima of multivariable functions with modest storage requirements.",
+        "de": "Originalarbeit zur Fletcher-Reeves-Konjugierten-Gradienten-Methode für unbeschränkte Minimierungsprobleme. Aus Gradienteninformationen werden konjugierte Suchrichtungen konstruiert, um lokale Minima multivariater Funktionen mit geringem Speicherbedarf zu finden.",
+        "es": "Artículo original sobre el método de gradiente conjugado de Fletcher–Reeves para problemas de minimización sin restricciones. Construye direcciones de búsqueda conjugadas a partir de información del gradiente y encuentra mínimos locales de funciones multivariantes con requisitos modestos de memoria.",
+        "fr": "Article original sur la méthode du gradient conjugué de Fletcher–Reeves pour les problèmes de minimisation sans contraintes. Il construit des directions de recherche conjuguées à partir des gradients et recherche des minima locaux de fonctions multivariées avec des besoins mémoire limités.",
+        "ko": "제약 없는 최소화 문제를 위한 Fletcher–Reeves 공액기울기법을 제시한 원저 논문이다. 기울기 정보를 이용해 공액 탐색 방향을 구성하고 적은 메모리로 다변수 함수의 국소 최솟값을 구한다.",
+        "pt": "Artigo original sobre o método do gradiente conjugado de Fletcher–Reeves para problemas de minimização sem restrições. Constrói direções de busca conjugadas a partir das informações do gradiente e encontra mínimos locais de funções multivariadas com requisitos modestos de memória.",
+        "zh": "本文提出用于无约束最小化问题的 Fletcher–Reeves 共轭梯度法。该方法利用梯度信息构造共轭搜索方向，以较少的存储需求求取多变量函数的局部极小值。"
       }
     },
     "fletcher1970": {
       "note": {
         "ja": "変数計量法における更新公式の凸クラスを提示し、近似逆Hessian行列の固有値を単調に改善する性質を論じた論文。BFGSを含む準Newton更新の理論的背景となる。",
-        "en": "This paper presents a convex class of update formulas for variable-metric methods and studies monotonic improvement of the eigenvalues of the approximate inverse-Hessian matrix. It provides theoretical background for quasi-Newton updates, including BFGS."
+        "en": "This paper presents a convex class of update formulas for variable-metric methods and studies monotonic improvement of the eigenvalues of the approximate inverse-Hessian matrix. It provides theoretical background for quasi-Newton updates, including BFGS.",
+        "de": "Die Arbeit stellt eine konvexe Klasse von Aktualisierungsformeln für variable-Metrik-Verfahren vor und untersucht die monotone Verbesserung der Eigenwerte der approximierten inversen Hesse-Matrix. Sie bietet eine theoretische Grundlage für Quasi-Newton-Aktualisierungen einschließlich BFGS.",
+        "es": "El artículo presenta una clase convexa de fórmulas de actualización para métodos de métrica variable y estudia la mejora monótona de los valores propios de la matriz hessiana inversa aproximada. Proporciona fundamentos teóricos para las actualizaciones cuasi-Newton, incluido BFGS.",
+        "fr": "L’article présente une classe convexe de formules de mise à jour pour les méthodes à métrique variable et étudie l’amélioration monotone des valeurs propres de la matrice hessienne inverse approchée. Il fournit un fondement théorique aux mises à jour quasi-Newton, notamment BFGS.",
+        "ko": "변수 계량법을 위한 갱신 공식의 볼록한 계열을 제시하고 근사 역헤세 행렬의 고유값이 단조롭게 개선되는 성질을 연구한 논문이다. BFGS를 포함한 준뉴턴 갱신법의 이론적 배경을 제공한다.",
+        "pt": "O artigo apresenta uma classe convexa de fórmulas de atualização para métodos de métrica variável e estuda a melhoria monótona dos autovalores da matriz hessiana inversa aproximada. Fornece fundamentos teóricos para atualizações quase-Newton, incluindo BFGS.",
+        "zh": "本文提出变量度量法的一类凸更新公式，并研究近似逆 Hessian 矩阵的特征值单调改善性质。该文为包括 BFGS 在内的拟牛顿更新方法提供理论基础。"
       }
     },
     "fligner_killeen1976": {
