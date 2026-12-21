@@ -95,9 +95,9 @@
     "ja": "統計量、推定値、信頼限界の小数点以下の桁数です (1〜8、既定は 2)。"
   },
   "ReportOptions.effectSize#summary": {
-    "hash": "6c29b386a0ec",
-    "en": "An effect-size result explicitly associated by the caller with the primary result.",
-    "ja": "呼び出し側が主結果に明示的に関連付けた効果量の結果です。"
+    "hash": "21e4a53d1734",
+    "en": "An effect-size result explicitly associated by the caller with the primary result. For the summary of a fit with\n`Error()` strata, an effect-size table of the same fit is matched by its rows' strata (`groups`).",
+    "ja": "呼び出し側が主な結果に明示的に関連付けた効果量の結果です。\n`Error()` の層を持つ当てはめの要約では、同じ当てはめの効果量の表が、その行の層 (`groups`) によって対応付けられます。"
   },
   "ReportOptions.exponentiate#summary": {
     "hash": "af051f17358c",
@@ -270,9 +270,9 @@
     "ja": "結果の形式がサポートされていない場合、または正確なレポートに必要なフィールドが不足している場合に TypeError を投げます。"
   },
   "report#summary": {
-    "hash": "dbd1c7baae97",
-    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
-    "ja": "対応する統計の結果を、APA の書式の 1 文にします。結果が持つ値を整えるだけで、検定の推定値から効果量を推し量ったり、統計量を計算し直したりはしません。\nR の関数ではありません。\n使い方: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+    "hash": "d55c87eb4f8a",
+    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic. The summary of a fit with `Error()` strata\n({@link aovSummary}) gives the F tests of each stratum, the terms named with their stratum (1.48.0).\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "対応している統計結果を APA 形式の文に変換します。この関数は保存された結果を整形するだけで、検定の推定値から効果量を推定したり、統計量を再計算したりすることは\nありません。`Error()` の層を持つ当てはめの要約 ({@link aovSummary}) は、各層の F 検定を、層の名前を付けた項として示します (1.48.0)。\nR の関数ではありません。\n使い方は、分析ガイドの第 12 章 (docs/guide/12-printing-results.md) を参照してください。"
   },
   "resolveText#@example": {
     "hash": "f2167be5edf2",

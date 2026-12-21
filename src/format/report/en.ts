@@ -7,6 +7,7 @@ export const messages = {
   meanDiffCiNoLevel:"CI for mean difference [{lower}, {upper}]", meanDiffCi: "{level}% CI for mean difference [{lower}, {upper}]",
   ciNoLevel: "CI [{lower}, {upper}]",
   forTerm: "For {term}, ",
+  forTermInStratum: "For {term} in the {stratum} stratum, ",
   welch: "Welch's {symbol}",
   logrank: "Log-rank test: ",
   d: "{name} = {value}",

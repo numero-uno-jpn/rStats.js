@@ -1,5 +1,8 @@
 # A0 (Claude): CHANGELOG lines
 
+## Added
+- `report` takes the summary of a fit with `Error()` strata (`aovSummary`): the F tests of every stratum, each term named with its stratum ("For time in the id:time stratum, F(2, 8) = ..."), and an effect-size table of the same fit matched by its rows' strata (`groups`), so a term in two strata gets its own effect in each (RB2 of 1.47.0's review). The phrase in the eight locales.
+
 ## Changed
 - `lmer` warns "REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, so they, sigma and the fixed effects are not uniquely determined" when n − p = 1 under REML (D1551; lme4 warns "Hessian is numerically singular" on such fits).
 
