@@ -14130,6 +14130,57 @@
       ]
     },
     {
+      "id": "D1572",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **A grouping factor with one level** (`lmer` with `control: { \"check.nlev.gtr.1\": \"warning\" }` or `\"ignore\"`; 1.48.0): the random intercept of the one level is the fixed intercept, so the REML criterion does not depend on θ (log(1 + nθ²) and log det R_X'R_X cancel). lme4 ends at θ 0 with the singular-fit message, rStats.js at its start 1, without it; the fixed effects, σ and the criterion are the same (experiments/w148/b3/09-control-checks.txt). Under ML the criterion increases with θ and both end at 0.",
+        "ja": "- **水準が 1 つのグループ化因子** (`control: { \"check.nlev.gtr.1\": \"warning\" }` または `\"ignore\"` の `lmer`; 1.48.0): その水準のランダム切片は固定効果の切片と同じなので、REML の基準は θ によりません (log(1 + nθ²) と log det R_X'R_X が打ち消し合う)。lme4 は特異な当てはめのメッセージとともに θ 0 で止まり、rStats.js はメッセージなしで初期値 1 で止まります。固定効果・σ・基準は同じです (experiments/w148/b3/09-control-checks.txt)。ML では基準が θ とともに増えるので、どちらも 0 で止まります。"
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/b3/09-control-checks.txt",
+        "test/mixedControl148.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "unreviewed"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:cancellation",
+        "topic:degenerate",
+        "topic:output",
+        "topic:random"
+      ]
+    },
+    {
       "id": "D0549",
       "kind": "item",
       "section": {

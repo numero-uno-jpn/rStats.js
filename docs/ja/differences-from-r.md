@@ -26,7 +26,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [意図的な違い](#design-choice) (652)
 - [R に合わせた挙動](#matched) (64)
 - [対応していないもの](#unsupported) (35)
-- [補足](#note) (36)
+- [補足](#note) (37)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
 
@@ -2553,6 +2553,7 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D1090 | 1.35.1 | coxme で無限大に向かう係数 | (部分尤度が固定効果について単調な場合。たとえば 1 の対象者が全員ほかより先にイベントを起こす 2 値の共変量; 1.35.1): どちらも警告 "Loglik converged before variable j ; coefficient may be infinite." つきで当てはめを返し、積分部分尤度は一致しますが、その係数を別の点で止める (R は対数尤度の相対変化が 1e-8 を下回ったところ) ので、係数、その分散、線形予測子、罰則付き尤度は異なります。どちらも推定値ではありません。1.35.1 より前は `coxme` はそこで "the penalized information is numerically singular" で停止しました。 | R: coxme |
 | D1551 | 1.47.0 | 残差の自由度が 1 の REML | (`lmer`; 1.47.0): n − p = 1 では sigma について最大化した REML の基準が theta によりません (1 つの残差の対比の分散 sigma^2 (1 + theta^2 ...) を 2 つのパラメータが分け合う) ので、どの theta も最適で、theta・sigma・固定効果は定まりません。固定効果 6 個の 7 行 (乱数入力の照合の case 269) では theta 0 から 100 まで基準は5.232278068816875 です。lme4 は "Hessian is numerically singular: parameters are not uniquely determined" とともにtheta 1.93 で止まり、rStats.js は 1 (初期値) で止まり、1.48.0 からは警告 "REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, ..." を出します (前は警告なし)。どちらの当てはめも同じく正当で、そこから計算した平均と対比が違います。experiments/w147/w3/40-lmer-269-ridge.R。 | R: lme4 |
+| D1572 | 1.47.0 | 水準が 1 つのグループ化因子 | (`control: { "check.nlev.gtr.1": "warning" }` または `"ignore"` の `lmer`; 1.48.0): その水準のランダム切片は固定効果の切片と同じなので、REML の基準は θ によりません (log(1 + nθ²) と log det R_X'R_X が打ち消し合う)。lme4 は特異な当てはめのメッセージとともに θ 0 で止まり、rStats.js はメッセージなしで初期値 1 で止まります。固定効果・σ・基準は同じです (experiments/w148/b3/09-control-checks.txt)。ML では基準が θ とともに増えるので、どちらも 0 で止まります。 | R: lme4 |
 
 <a id="note-survival-analysis"></a>
 

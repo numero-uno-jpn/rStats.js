@@ -136,52 +136,53 @@ describe("lmer and lmerTest's functions: option checks (section 3)", () => {
   });
 
   it("keys of R that are not supported: an Error naming the first", () => {
-    for (const key of ["weights", "offset", "subset", "na.action", "control", "start", "verbose", "devFunOnly"]) {
+    for (const key of ["na.action", "verbose", "devFunOnly"]) {
       expect(() => lmer("y ~ x + (1 | g)", data, any({ [key]: 1 }))).toThrow(new Error(`lmer: argument '${key}' is not supported`));
     }
-    for (const key of ["collect", "checkEstimability", "check_estimability", "ddf"]) {
+    for (const key of ["collect", "checkEstimability", "check_estimability"]) {
       expect(() => lmerContest(fit, [0, 1], any({ [key]: 1 }))).toThrow(new Error(`lmerContest: argument '${key}' is not supported`));
     }
-    expect(() => lmerAnova(fit, any({ ddf: "Kenward-Roger" }))).toThrow(new Error("lmerAnova: argument 'ddf' is not supported"));
+    // (1.48.0: ddf "Kenward-Roger" is supported; "lme4" is not, a RangeError)
+    expect(() => lmerAnova(fit, any({ ddf: "lme4" }))).toThrow(RangeError);
     for (const key of ["modelNames", "model.names"]) {
       expect(() => lmerAnova([fit0, fit], any({ [key]: ["a", "b"] }))).toThrow(new Error(`lmerAnova: argument '${key}' is not supported`));
     }
     // the first in key order; a key not supported comes before unknown keys wherever it is
-    expect(() => lmer("y ~ x + (1 | g)", data, any({ reml: false, offset: 1, weights: 1 }))).toThrow(new Error("lmer: argument 'offset' is not supported"));
+    expect(() => lmer("y ~ x + (1 | g)", data, any({ reml: false, verbose: 1, devFunOnly: 1 }))).toThrow(new Error("lmer: argument 'verbose' is not supported"));
     // a value of undefined counts as given
-    expect(() => lmer("y ~ x + (1 | g)", data, any({ weights: undefined }))).toThrow(new Error("lmer: argument 'weights' is not supported"));
+    expect(() => lmer("y ~ x + (1 | g)", data, any({ verbose: undefined }))).toThrow(new Error("lmer: argument 'verbose' is not supported"));
   });
 
   it("unknown keys: a RangeError naming the first in key order, as in every function", () => {
     expect(() => lmer("y ~ x + (1 | g)", data, any({ reml: false }))).toThrow(
-      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels, naAction)"),
+      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels, weights, offset, subset, control, start, naAction)"),
     );
     expect(() => lmer("y ~ x + (1 | g)", data, any({ REML: true, reml: false, foo: undefined }))).toThrow(
-      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels, naAction)"),
+      new RangeError("unknown option 'reml' for lmer (known: REML, contrasts, levels, weights, offset, subset, control, start, naAction)"),
     );
     // a value of undefined counts as given
-    expect(() => lmer("y ~ x + (1 | g)", data, any({ foo: undefined }))).toThrow(new RangeError("unknown option 'foo' for lmer (known: REML, contrasts, levels, naAction)"));
+    expect(() => lmer("y ~ x + (1 | g)", data, any({ foo: undefined }))).toThrow(new RangeError("unknown option 'foo' for lmer (known: REML, contrasts, levels, weights, offset, subset, control, start, naAction)"));
     expect(() => lmerSummary(fit, any({ ddf: "lme4", type: "III" }))).toThrow(new RangeError("unknown option 'type' for lmerSummary (known: ddf)"));
     expect(() => lmerSummary(fit, any({ x: 1, y: 2 }))).toThrow(new RangeError("unknown option 'x' for lmerSummary (known: ddf)"));
     expect(() => lmerContest(fit, [0, 1], any({ type: "III" }))).toThrow(
-      new RangeError("unknown option 'type' for lmerContest (known: rhs, joint, confint, level)"),
+      new RangeError("unknown option 'type' for lmerContest (known: rhs, joint, confint, level, ddf)"),
     );
     // the keys of the other form of lmerAnova are unknown
-    expect(() => lmerAnova(fit, any({ refit: false }))).toThrow(new RangeError("unknown option 'refit' for lmerAnova (known: type)"));
-    expect(() => lmerAnova(fit, any({ names: ["a"], type: "I" }))).toThrow(new RangeError("unknown option 'names' for lmerAnova (known: type)"));
+    expect(() => lmerAnova(fit, any({ refit: false }))).toThrow(new RangeError("unknown option 'refit' for lmerAnova (known: type, ddf)"));
+    expect(() => lmerAnova(fit, any({ names: ["a"], type: "I" }))).toThrow(new RangeError("unknown option 'names' for lmerAnova (known: type, ddf)"));
     expect(() => lmerAnova([fit0, fit], any({ type: "I" }))).toThrow(new RangeError("unknown option 'type' for lmerAnova (known: refit, names)"));
   });
 
   it("the options are checked before everything else", () => {
     // before the formula and the data are read
-    expect(() => lmer("y ~ x", any(null), any({ weights: 1 }))).toThrow(new Error("lmer: argument 'weights' is not supported"));
+    expect(() => lmer("y ~ x", any(null), any({ verbose: 1 }))).toThrow(new Error("lmer: argument 'verbose' is not supported"));
     expect(() => lmer("y ~ x", data, any({ foo: 1 }))).toThrow(RangeError);
     expect(() => lmer("y ~ x + (1 | g)", data, any({ REML: "no" }))).toThrow(new TypeError("argument is not interpretable as logical"));
     // before the fit and the contrast
     expect(() => lmerSummary(any({}), any({ foo: 1 }))).toThrow(RangeError);
-    expect(() => lmerContest(any({}), any("L"), any({ ddf: "lme4" }))).toThrow(new Error("lmerContest: argument 'ddf' is not supported"));
+    expect(() => lmerContest(any({}), any("L"), any({ collect: 1 }))).toThrow(new Error("lmerContest: argument 'collect' is not supported"));
     expect(() => lmerContest(any({}), any("L"), any({ joint: null }))).toThrow(new TypeError("argument is of length zero"));
-    expect(() => lmerAnova(any({}), any({ ddf: "lme4" }))).toThrow(new Error("lmerAnova: argument 'ddf' is not supported"));
+    expect(() => lmerAnova(any({}), any({ ddf: "lme4" }))).toThrow(RangeError);
     expect(() => lmerAnova([fit], any({ refit: "yes" }))).toThrow(new TypeError("argument is not interpretable as logical"));
   });
 

@@ -1,0 +1,5 @@
+# B3 item 3: lmerControl's and glmerControl's arguments, from the objects they return (public)
+suppressPackageStartupMessages(library(lme4))
+str(lmerControl())
+str(glmerControl())
+print(help("lmerControl", package = "lme4"))

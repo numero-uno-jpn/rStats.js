@@ -25,7 +25,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Deliberate differences](#design-choice) (652)
 - [Behaviour matched to R](#matched) (64)
 - [Not supported](#unsupported) (35)
-- [Notes](#note) (36)
+- [Notes](#note) (37)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
 
@@ -2552,6 +2552,7 @@ Background, not a difference by itself.
 |---|---|---|---|---|
 | D1090 | 1.35.1 | A coefficient that tends to infinity in coxme | (a partial likelihood monotone in a fixed effect, such as a binary covariate whose subjects with 1 all fail first; 1.35.1): both return the fit with the warning "Loglik converged before variable j ; coefficient may be infinite." and agree on the integrated partial likelihood, but stop that coefficient at other points (R where the relative change of its log-likelihood falls below 1e-8), so the coefficient, its variance, the linear predictors and the penalized likelihood differ. Neither is an estimate. Before 1.35.1 `coxme` stopped there with "the penalized information is numerically singular". | R: coxme |
 | D1551 | 1.47.0 | REML with one residual degree of freedom | (`lmer`; 1.47.0): with n − p = 1 the REML criterion profiled over sigma does not depend on theta (one residual contrast has one variance, sigma^2 (1 + theta^2 ...), which the two parameters share), so every theta is an optimum and theta, sigma and the fixed effects are not determined. On 7 rows with 6 fixed effects (case 269 of the random comparisons) the criterion is 5.232278068816875 from theta 0 to 100; lme4 ends at theta 1.93 with "Hessian is numerically singular: parameters are not uniquely determined", rStats.js at 1 (its starting value), since 1.48.0 with the warning "REML with one residual degree of freedom: the criterion does not depend on the random-effect parameters, ..." (before, without one). Both fits are equally valid; the means and contrasts computed from them differ. experiments/w147/w3/40-lmer-269-ridge.R. | R: lme4 |
+| D1572 | 1.47.0 | A grouping factor with one level | (`lmer` with `control: { "check.nlev.gtr.1": "warning" }` or `"ignore"`; 1.48.0): the random intercept of the one level is the fixed intercept, so the REML criterion does not depend on θ (log(1 + nθ²) and log det R_X'R_X cancel). lme4 ends at θ 0 with the singular-fit message, rStats.js at its start 1, without it; the fixed effects, σ and the criterion are the same (experiments/w148/b3/09-control-checks.txt). Under ML the criterion increases with θ and both end at 0. | R: lme4 |
 
 <a id="note-survival-analysis"></a>
 
