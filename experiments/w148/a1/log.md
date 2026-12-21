@@ -176,3 +176,10 @@
 - 2 つの曲線 (当てはめ) の比較の dataUsage は、すべての当てはめの比較と同じ形 (U7: parts "1"・"2" に各曲線、上の段は最初の曲線の
   数) で、数は正しい。形を rocTest だけ変えるとほかの比較と食い違うので、形は変えず、rocTest の TSDoc に読み方を書いた
   (parts "1"・"2" に各曲線の controls・cases、上の段の dropped は最初の曲線の観測の番号)。判断待ちに書いた。
+
+## 項目 3 W4 の残り: UNRESOLVED-W4-7 (trimfill の n.iter.max = 1) (直した)
+
+- 27 件の違いは k0 は同じで、埋めた研究 (2 theta − TE) が一定だけずれていた。rStats.js は最後の繰り返しの後で k0 を更新してから
+  theta を出し直していた。最後の繰り返しの theta (k − prev 件の推定) を使うようにすると 19 件が完全に一致し、残り 8 件は反復の
+  推定量 (PM・REML・EB・ML) の tau2 の 1e-5 の差だけ (既存の ITERATIVE の KNOWN)。src/meta/metaextra.ts、TSDoc にも書いた。
+  KNOWN の W4-7 を消し、ITERATIVE を n.iter.max の条件なしにした。R の実験なし (設計した入力でなく既存の網羅の配列の 27 件で確かめた)。

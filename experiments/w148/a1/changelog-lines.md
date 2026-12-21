@@ -36,13 +36,26 @@
   forecast intervals were infinite or wrong for a series times 2^+-1000); `arima0` fits a series beyond 2^+-30 divided by
   a power of two (its forecasts moved by up to 1e-3 and its standard errors were infinite at 2^+-1000).
 
+- `trimfill` stopped by `maxiter` before the number of missing studies settles mirrors the filled studies about the
+  last iteration's estimate, as meta's `n.iter.max` (it re-estimated after the last update of k0).
+- `emmeans` (and `refGrid`, `emmipData`) with `regrid`, `biasAdjust` and `sigma` in the same call: a given sigma is kept
+  for the summaries where the regrid made no bias adjustment (an ordinal grid's latent mode: the summary adjusts, as
+  R's; it warned "Bias adjustment skipped: No valid 'sigma' provided"), and a regrid that adjusted is not adjusted
+  again in the summaries (R's is: D1560).
+- `rqSummary` with `se: "rank"` on a response fitted exactly by every row with one residual degree of freedom: the
+  estimates as both endpoints, as quantreg's (it stopped with "rank inversion: no feasible restricted basis at the
+  estimate"; D1553).
+
 ## Differences
 
 - New: D1555 (forecast 9.1.0's ocsb.test stops on a short series with lag selection, r-fails), D1556 (auto.arima's
   CSS-ML candidate fit stopping at a saddle point, LakeHuron's ARIMA(1,1,1), r-inaccurate), D1557 (ets's
   multiplicative log-likelihood with missing values, now as R's, matched), D1558 (mjca's indicator subset analysis mixes
   the full analysis's singular values with the subset's rows, r-bug suspected), D1559 (mjca's Burt subset rows without
-  the subset's centring, r-bug suspected).
+  the subset's centring, r-bug suspected), D1560 (emmeans adjusts twice with regrid, bias.adjust and sigma, r-bug
+  suspected), D1561 (clm's convergence messages on aliased fits, note), D1562 (R's gamma, lgamma, pgamma, qgamma at hard
+  points, r-inaccurate). D0135's verdict confirmed (psych's minres stops above its objective's minimum); D1553 matched;
+  D1549 extended to the ordinal probability modes; D0079 (R-devel's new exact intervals with ties: not followed yet).
 - forecast 9.1.0 agrees with rStats.js where 9.0.2 did not: croston's forecast and easter (D0805; R009, R040), meanf
   (D0807; R014), dm.test with a missing end (D1442) and two differences (D1257), stlm's bias adjustment (D1247), the
   OCSB lag selection (D0804; R007), auto.arima's stepwise search (D0803), the ets forecasts and amse of D0801 (now

@@ -565,7 +565,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @param options Common meta-analysis settings plus the side to fill and maximum iteration count.
  * @category Meta-analysis
  */
-export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. */ maxiter?: number } = {}): TrimfillResult {
+export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. Stopped there before the number of missing studies settles, the filled studies mirror the last iteration's estimate, as meta's `n.iter.max`. */ maxiter?: number } = {}): TrimfillResult {
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
   // studies mapped back (log 110)
@@ -595,7 +595,9 @@ export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studla
     const L0 = (4 * Tn - k * (k + 1)) / (2 * k - 1);
     k0 = Math.max(0, Math.round(L0));
   }
-  theta = fe(k - k0);
+  // (stopped by maxiter before k0 settles: the filled studies mirror the last iteration's theta, that of the k - prev
+  // studies it trimmed, as meta's trimfill with n.iter.max; 1.48.0 A1, UNRESOLVED-W4-7. Settled, the two are the same)
+  theta = k0 === prev ? fe(k - k0) : theta;
   const filledY = ys.slice(k - k0).map((v) => 2 * theta - v); const filledS = ss.slice(k - k0);
   const TE = [...te0, ...filledY.map((v) => sgn * v)].map((v) => v * cs), seTE = [...se0, ...filledS].map((v) => v * cs);
   // 1.44.3 (K3): the interval method and levelMa of m too, as meta's trimfill (it was classic at 0.95)
