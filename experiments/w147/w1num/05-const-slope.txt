@@ -1,0 +1,54 @@
+== x = 1 
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+WARNING: unable to evaluate scaled gradient 
+WARNING: Model failed to converge: degenerate  Hessian with 1 negative eigenvalues
+  See ?lme4::convergence and ?lme4::troubleshooting. 
+$theta
+    S.(Intercept)   S.x.(Intercept)               S.x 
+1.195644094356511 0.850151278960369 1.343825559205552 
+
+$reml
+[1] 19.908996679513
+
+$fixef
+     (Intercept) 
+1.80833333333333 
+
+== x = 9.33263618503219e-302 
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+WARNING: unable to evaluate scaled gradient 
+WARNING:  Hessian is numerically singular: parameters are not uniquely determined 
+$theta
+   S.(Intercept)  S.x.(Intercept)              S.x 
+2.44770110659905 0.14460757690587 1.01018859291881 
+
+$reml
+[1] 19.9090075883086
+
+$fixef
+     (Intercept) 
+1.80833333333333 
+
+== x = 4e-306 
+fixed-effect model matrix is rank deficient so dropping 1 column / coefficient
+WARNING: unable to evaluate scaled gradient 
+WARNING:  Hessian is numerically singular: parameters are not uniquely determined 
+$theta
+   S.(Intercept)  S.x.(Intercept)              S.x 
+2.44770110659905 0.14460757690587 1.01018859291881 
+
+$reml
+[1] 19.9090075883086
+
+$fixef
+     (Intercept) 
+1.80833333333333 
+
+== intercept only 
+$theta
+   S.(Intercept) 
+2.44768667593716 
+
+$reml
+[1] 19.9089994646857
+

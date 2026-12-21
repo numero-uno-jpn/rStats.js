@@ -266,14 +266,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "y",
+        "type": "label-vector",
+        "tsType": "(number | string)[]",
+        "description": "The outcomes: numbers, or the class labels \"Y1\", \"Y2\", ... when `prob` is given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "groups",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The group of each outcome: \"Control\", \"B\", \"C\", ...",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "blocks",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The block of each outcome (\"block1\", ...); present only with several blocks.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -383,10 +423,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

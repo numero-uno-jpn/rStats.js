@@ -632,6 +632,8 @@ export function breadWarnings(fit: RobustFit): string[] {
  *
  * @param fit The result of {@link lm} or {@link glm}.
  *
+ * @param options See {@link VcovHCOptions}.
+ *
  * @example
  * ```ts
  * const fit = lm([1, 2, 3, 4, 5, 6], [1.1, 2.3, 2.8, 4.5, 4.9, 6.4]);
@@ -1032,6 +1034,7 @@ function scaledMeat(S: ScaledParts, Ms: number[][]): { mant: number[][]; exp: nu
  * that coefficients whose scale is about 2^537 or more below it then get variance 0. See docs/differences-from-r.md.
  *
  * @param fit The result of {@link lm} or {@link glm}.
+ * @param options See {@link VcovCLOptions}.
  *
  * @example
  * ```ts

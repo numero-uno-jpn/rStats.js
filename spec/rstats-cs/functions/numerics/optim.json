@@ -23,17 +23,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The initial parameter vector.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "fn",
@@ -43,17 +42,16 @@
             "tsType": "(par: number[]) => number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The objective function to minimize or maximize.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -121,7 +119,9 @@
                 "description": "Lower bounds (L-BFGS-B and Brent), recycled. Default `-Infinity`.",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "conditional": "method == \"L-BFGS-B\" or method == \"Brent\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -129,10 +129,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "upper",
@@ -143,7 +140,9 @@
                 "description": "Upper bounds (L-BFGS-B and Brent), recycled. Default `Infinity`.",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "conditional": "method == \"L-BFGS-B\" or method == \"Brent\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "defaultExpression": "tsdoc",
                   "description": "tsdoc",
@@ -151,10 +150,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "hessian",
@@ -189,7 +185,6 @@
                     "type": "number",
                     "required": false,
                     "tsType": "number",
-                    "default": 500,
                     "description": "Maximum number of iterations. Default 500 for Nelder-Mead, 10000 for SANN, 100 otherwise.",
                     "conditional": "always",
                     "llmModel": "anthropic/claude-haiku-5.5",
@@ -220,7 +215,6 @@
                     "provenance": {
                       "conditional": "llm",
                       "constraints": "verified",
-                      "default": "tsdoc",
                       "description": "tsdoc",
                       "id": "typescript",
                       "required": "typescript",
@@ -606,18 +600,17 @@
                 }
               }
             ],
+            "description": "Optimization method, bounds, gradient, Hessian, and control settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(par: readonly number[], fn: (par: number[]) => number, options?: OptimOptions): OptimResult",
@@ -646,14 +639,110 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "par",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The best parameters found.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "value",
+        "type": "number",
+        "tsType": "number",
+        "description": "fn at `par`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "counts",
+        "type": "number-pair",
+        "tsType": "[number, number]",
+        "description": "Evaluations of fn and gr (NaN where R has NA)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "convergence",
+        "type": "number",
+        "tsType": "number",
+        "description": "0 success, 1 iteration limit reached, 10 Nelder-Mead simplex degenerate, 51 / 52 L-BFGS-B warning / error",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "message",
+        "type": "typescript-type",
+        "tsType": "null | string",
+        "description": "L-BFGS-B's final message; null for the other methods",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "hessian",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The numerically differentiated Hessian at `par`, when `hessian` is true (array of rows).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -942,15 +1031,117 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "the function returns positive infinity during the search",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "the function returns NaN or missing during the search",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "the function returns negative infinity during the search",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.bounds-method",
+        "when": "finite bounds are given with a method other than L-BFGS-B or Brent",
+        "message": "bounds can only be used with method L-BFGS-B (or Brent)",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.integer-range-na",
+        "when": "the lmm control value lies outside the integer range",
+        "message": "NAs introduced by coercion to integer range",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.lbfgsb-control-ignored",
+        "when": "L-BFGS-B is used with reltol or abstol given, which it does not use",
+        "message": "method L-BFGS-B uses 'factr' (and 'pgtol') instead of 'reltol' and 'abstol'",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.optim.nelder-mead-1d",
+        "when": "Nelder-Mead is applied to a one-dimensional problem",
+        "message": "one-dimensional optimization by Nelder-Mead is unreliable:\nuse \"Brent\" or optimize() directly",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -196,7 +196,7 @@
     ]
   },
   "semantics": {
-    "summary": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated). Equivalent to `mvtnorm::pmvt()` in R.",
+    "summary": "The multivariate t probability of a rectangle, P(lower ≤ T ≤ upper) for T with `df` degrees of freedom and\ncorrelation `corr` (or scale matrix `sigma`), as mvtnorm's `pmvt(lower, upper, df = df, corr = corr)` (central, no\n`delta`). Infinite limits are allowed; a singular matrix is allowed. The result is deterministic (a randomised\nlattice rule with fixed shifts) and has an absolute error below `abseps` (estimated); in two dimensions (a\ncorrelation inside (−1, 1)) it is a one-dimensional quadrature accurate to about 1e-13 relative, whatever `abseps`\nand `maxpts`. Equivalent to `mvtnorm::pmvt()` in R.",
     "details": [
       "The result is deterministic, computed with a randomised lattice rule that uses fixed shifts, and reports an estimated absolute error.",
       "Infinite lower or upper limits are allowed, and a singular correlation matrix is accepted.",
@@ -212,14 +212,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "value",
+        "type": "number",
+        "tsType": "number",
+        "description": "The probability.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "error",
+        "type": "number",
+        "tsType": "number",
+        "description": "The estimated absolute error (3.5 standard errors over the random shifts).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -296,15 +322,28 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "distributions.multivariate.corr-and-sigma",
+        "when": "both a correlation matrix and a covariance matrix are supplied",
+        "message": "both '{first}' and '{second}' specified: ignoring '{ignored}'",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -491,7 +530,7 @@
         "Distributions"
       ],
       "examples": [
-        "```ts\npmvt([-2, -2], [2, 2], 10, { corr: [[1, 0.5], [0.5, 1]] }).value; // ≈ 0.8807\n```"
+        "```ts\npmvt([-2, -2], [2, 2], 10, { corr: [[1, 0.5], [0.5, 1]] }).value; // 0.87281\n```"
       ],
       "returns": [
         "The probability and the estimated error."

@@ -120,7 +120,6 @@ const complete = (c: FuzzCase): In => {
 const same = (a: Fields, b: Fields): boolean => JSON.stringify(a) === JSON.stringify(b);
 const allMissing = (c: FuzzCase): boolean => c.r.error !== undefined || nums((c.r.value as Any)?.p).every(Number.isNaN);
 const KNOWN: KnownFuzz[] = [
-  { fn: "pageTest", when: (c) => c.r.error === undefined && throwsWith(c, /missing or non-finite/), reason: "D0678, D1325: PMCMRplus ranks a missing value last in its block (or drops the block); rStats.js stops on a missing value" },
   {
     fn: "JonckheereTerpstraTest",
     // the criterion: R's p-value below 0, and rStats.js's result that of the complete pairs

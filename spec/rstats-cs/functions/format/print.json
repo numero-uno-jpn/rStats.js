@@ -23,17 +23,16 @@
             "tsType": "unknown",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Statistical result or other value to print.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -175,38 +174,62 @@
                 }
               },
               {
+                "id": "exponentiate",
+                "type": "string",
+                "required": false,
+                "tsType": "\"always\" | \"auto\" | \"never\"",
+                "description": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+                "acceptedValues": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
                 "id": "backtransf",
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "default": true,
-                "description": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
                 "provenance": {
-                  "default": "tsdoc",
-                  "description": "tsdoc",
+                  "conditional": "llm",
+                  "constraints": "llm",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
                 },
                 "pending": [
-                  "conditional",
-                  "constraints"
+                  "description"
                 ]
               }
             ],
+            "description": "Output format, locale, numeric precision, detail, and effect-scale settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(x: unknown, options?: FormatOptions): void",
@@ -402,15 +425,27 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -571,6 +606,89 @@
           "widget": "scaffold"
         },
         "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exponentiate",
+        "widget": "select",
+        "order": 7,
+        "label": "Exponentiate effects",
+        "help": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+        "localized": {
+          "ja": {
+            "label": "効果の指数変換",
+            "help": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "auto",
+            "help": "Exponentiate known ratio measures only",
+            "localized": {
+              "ja": {
+                "help": "既知の比率尺度のみ指数変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "always",
+            "help": "Exponentiate all TE and CI",
+            "localized": {
+              "ja": {
+                "help": "すべての TE と CI を指数変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "never",
+            "help": "Keep the original scale",
+            "localized": {
+              "ja": {
+                "help": "元の尺度を維持"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.backtransf",
+        "widget": "checkbox",
+        "order": 8,
+        "label": "Back-transform",
+        "localized": {
+          "ja": {
+            "label": "逆変換"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
       }
     ],
     "llmModel": "anthropic/claude-haiku-5.5",
@@ -606,7 +724,9 @@
   },
   "verification": {
     "tests": [
-      "test/format.test.ts"
+      "test/format.test.ts",
+      "test/formatWarnings.test.ts",
+      "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],
     "oracle": [],

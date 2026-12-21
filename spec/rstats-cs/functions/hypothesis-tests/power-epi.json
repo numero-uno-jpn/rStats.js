@@ -224,14 +224,13 @@
           }
         ],
         "tsSignature": "(n: number, theta: number, p: number, psi: number, rho2: number, options?: SurvivalOptions): number",
+        "description": "Schoenfeld/Latouche Cox-model power. Equivalent to `powerSurvEpi::powerEpi.default()` and `powerSurvEpi::powerEpi()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -411,15 +410,14 @@
         ],
         "resultType": "typescript-type",
         "tsSignature": "(pilot: EpiPilot, n: number, theta: number, options?: SurvivalPilotOptions): PowerEpiPilotResult",
+        "description": "Schoenfeld/Latouche Cox-model power with p, rho² and psi estimated from a pilot data set: the proportion with\nx1 = 1, the squared Pearson correlation of x1 and x2, and the proportion of failures.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -438,14 +436,92 @@
   },
   "result": {
     "type": "number",
-    "fields": [],
+    "fields": [
+      {
+        "id": "power",
+        "type": "number",
+        "tsType": "number",
+        "description": "The normal-approximation power.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings: always an empty array.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "p",
+        "type": "number",
+        "tsType": "number",
+        "description": "The proportion of subjects with x1 = 1.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rho2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The squared Pearson correlation of x1 and x2.",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "psi",
+        "type": "number",
+        "tsType": "number",
+        "description": "The proportion of failures (NaN for numDEpi, which has none).",
+        "required": true,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -692,10 +768,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

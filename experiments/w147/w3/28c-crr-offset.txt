@@ -1,0 +1,25 @@
+as recorded maxiter 1 groups 2 : coef -0.4042624469 3.282983713 loglik -2.530026266 
+as recorded maxiter 1 groups 1 : coef -0.4042624469 3.282983713 loglik -2.530026266 
+as recorded maxiter 2 groups 2 : coef -0.5403938993 4.486253634 loglik -2.393890889 
+as recorded maxiter 2 groups 1 : coef -0.5403938993 4.486253634 loglik -2.393890889 
+as recorded maxiter 3 groups 2 : coef -0.5470591462 5.524856287 loglik -2.351596056 
+as recorded maxiter 3 groups 1 : coef -0.5470591462 5.524856287 loglik -2.351596056 
+as recorded maxiter default groups 2 : coef -0.5470810047 12.54364351 loglik -2.327886591 
+as recorded maxiter default groups 1 : coef -0.5470810047 12.54364351 loglik -2.327886591 
+less 1e8 maxiter 1 groups 2 : coef -0.2608739843 3.182611789 loglik -2.902574792 
+less 1e8 maxiter 1 groups 1 : coef -0.2608739843 3.182611789 loglik -2.902574792 
+less 1e8 maxiter 2 groups 2 : coef -0.3407009777 4.341901218 loglik -2.773666343 
+less 1e8 maxiter 2 groups 1 : coef -0.3407009777 4.341901218 loglik -2.773666343 
+less 1e8 maxiter 3 groups 2 : coef -0.3438262649 5.377585021 loglik -2.731647591 
+less 1e8 maxiter 3 groups 1 : coef -0.3438262649 5.377585021 loglik -2.731647591 
+less 1e8 maxiter default groups 2 : coef -0.3438442493 12.39625781 loglik -2.708078628 
+less 1e8 maxiter default groups 1 : coef -0.3438442493 12.39625781 loglik -2.708078628 
+all 1e8 maxiter 1 groups 2 : coef -0.1277647473 1.980505056 loglik -4.911504428 
+all 1e8 maxiter 1 groups 1 : coef -0.1277647473 1.980505056 loglik -4.911504428 
+all 1e8 maxiter 2 groups 2 : coef -0.1627813022 1.743563647 loglik -4.88979442 
+all 1e8 maxiter 2 groups 1 : coef -0.1627813022 1.743563647 loglik -4.88979442 
+all 1e8 maxiter 3 groups 2 : coef -0.1621534761 1.756777375 loglik -4.889730379 
+all 1e8 maxiter 3 groups 1 : coef -0.1621534761 1.756777375 loglik -4.889730379 
+all 1e8 maxiter default groups 2 : coef -0.1621527149 1.756808123 loglik -4.889730378 
+all 1e8 maxiter default groups 1 : coef -0.1621527149 1.756808123 loglik -4.889730378 
+distinct recorded times: 100000000 100000000 100000000 100000000 100000000 ; less 1e8: 0 1.907348633e-06 3.814697266e-06 5.722045898e-06 9.536743164e-06 

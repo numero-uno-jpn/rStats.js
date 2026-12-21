@@ -146,7 +146,7 @@
     ]
   },
   "semantics": {
-    "summary": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p.\nEquivalent to `tseries::pp.test()` in R.",
+    "summary": "The Phillips-Perron test (tseries' `pp.test()`): y_t on 1, t, y_{t-1}; Phillips and Perron's closed forms with\ndet(X'X) (log 8), type \"Z(alpha)\" (default, as R) or \"Z(t_alpha)\", truncation lag trunc(4 (n/100)^0.25) (`lshort`)\nor trunc(12 (n/100)^0.25); p from Fuller's n(rho - 1) or tau_tau table at n - 1; \"explosive\" gives 1 - p. One missing\nvalue at the end is accepted, as tseries': its regression row is left out and n is the length (1.47.0); other\nmissing values are an error, as R's.\nEquivalent to `tseries::pp.test()` in R.",
     "details": [
       "The regression is y_t on an intercept, a time trend and y_{t-1}; the Phillips-Perron correction uses the closed forms with det(X'X) and log 8.",
       "The default truncation lag is trunc(4 (n/100)^0.25) when lshort is true, and trunc(12 (n/100)^0.25) when it is false.",
@@ -163,14 +163,86 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "statistic",
+        "type": "number",
+        "tsType": "number",
+        "description": "The test statistic.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "parameter",
+        "type": "numeric-scalar-or-vector",
+        "tsType": "number | number[]",
+        "description": "The parameter of the test: a lag order, or the degrees of freedom (two for an F test; empty for the runs test).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "method",
+        "type": "string",
+        "tsType": "string",
+        "description": "The name of the test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -178,10 +250,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -213,15 +282,168 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.perfect-fit",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
+        "message": "essentially perfect fit: summary may be unreliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "timeseries.pvalue-greater-than-printed",
+        "when": "the test statistic falls beyond the table bound giving a larger p-value",
+        "message": "p-value greater than printed p-value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "timeseries.pvalue-smaller-than-printed",
+        "when": "the test statistic falls beyond the table bound giving a smaller p-value",
+        "message": "p-value smaller than printed p-value",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -402,6 +624,7 @@
   "verification": {
     "tests": [
       "test/degenerate134-ts.test.ts",
+      "test/endMissing147.test.ts",
       "test/fuzz1351-timeseries-urtest.test.ts",
       "test/resultWarnings134.test.ts",
       "test/tsEdge120.test.ts",

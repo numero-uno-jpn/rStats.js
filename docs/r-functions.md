@@ -49,8 +49,10 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | (not in R) | `localeEn` | The English words of `format` and `print`: for a renderer of one's own with `toBlocks` and `resolveText`, or as the start of a locale of one's own. |
 | (not in R) | `localeJa` | The Japanese words of `format` and `print`: pass `{ locale: localeJa() }`. |
 | (not in R) | `print` | Writes `format`'s text to the console, then the hints for the programmer in English, which are not part of the text. |
+| (not in R) | `report` | Turn a supported statistical result into an APA-style sentence. |
 | (not in R) | `resolveText` | A text of `toBlocks`' blocks in the words of a locale, as `format` writes it: a label, a term, a message with its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English. |
-| (not in R) | `toBlocks` | The language-neutral blocks of a result, for a renderer of your own. |
+| (not in R) | `toBlocks` | The blocks of a result, for a renderer of your own. |
+| (not in R) | `translateWarning` | Translates a complete warning from the built-in catalogue; unknown text is returned unchanged. |
 
 ## Reading data files (`rStats.js/io`)
 
@@ -161,7 +163,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `MASS::anova.negbin()` | `glmNbAnova` | Likelihood ratio tests between nested negative binomial fits, each with its own estimate of theta. |
 | `anova.nls()` | `nlsAnova` | Analysis of variance for nested nonlinear least-squares fits. |
 | `anova.polr()` | `polrAnova` | Equivalent to R's `anova.polr()`. |
-| `anova.rq()` | `rqAnova` | Wald comparisons for nested models or slopes across multiple quantiles. |
+| `anova.rq()` | `rqAnova` | Test equality of slopes across quantiles in a multiple-tau fit. |
 | `anova()` | `geeAnova` | Compare GEE terms or nested models using Wald tests. |
 | `betareg::betareg()` | `betareg` | Beta regression for rates and proportions in (0, 1): the mean linked to a linear predictor, the precision phi constant (`y ~ x`) or linked to its own regressors (`y ~ x \| z`), fitted by maximum likelihood, or bias-corrected or bias-reduced. |
 | `BradleyTerry2::BTabilities()` | `btAbilities` | The abilities of the players of a Bradley-Terry model. |
@@ -317,7 +319,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::findfrequency()` | `findfrequency` | The dominant period of a series (forecast's `findfrequency()`): 1 unless the maximum of the AR spectrum of the detrended series exceeds 10; then round(1 / f) at the maximum, or, when the maximum is at the lowest frequency, at the largest value after the spectrum first rises. |
 | `forecast::forecast()` | `forecast` | Forecasts from a series or a fitted model (forecast's `forecast()`): - a series: ets, or stlf when the period is 13 or more and the series is longer than two periods, and `meanf` for a series of at most three values (as R's); - an `ets` fit, a `forecastArima` / `autoArima` fit, a stats `arima` fit, an `stlm` fit, a `holtWinters` fit or an `ar` fit. |
 | `forecast::forecast()` | `forecastEts` | Point forecasts and prediction intervals from an `ets` fit (forecast's `forecast.ets()`): the analytic variances of classes 1 and 2, the exact moments of class 3, and simulation otherwise (npaths paths with rStats.js's R-compatible generator, seeded by `seed`: the same draws as R after `set.seed(seed)`, and the intervals the type 8 quantiles of the paths, as forecast). |
-| `forecast::forecast()` | `forecastFromArima` | Point forecasts and prediction intervals from a `forecastArima` fit (forecast's `forecast.Arima()`). |
+| `forecast::forecast()` | `forecastFromArima` | Point forecasts and prediction intervals from a `forecastArima` or stats `arima` fit. |
 | `forecast::forecast()` | `forecastStlm` | Forecasts from an `stlm` fit (forecast's `forecast.stlm()`): the model's forecasts of the seasonally adjusted series plus the last cycle of the seasonal component, back-transformed with the fit's lambda. |
 | `forecast::fourier()` | `fourier` | Fourier terms (forecast's `fourier()`). |
 | `forecast::holt()` | `holt` | Holt's linear trend method (forecast's `holt()`): ets AAN; `initial: "simple"` starts at l = y_1, b = y_2 - y_1. |
@@ -338,7 +340,7 @@ each function in detail: [the API reference](https://numero-uno-jpn.github.io/rS
 | `forecast::monthdays()` | `monthdays` | Days in each month or quarter (forecast's `monthdays()`). |
 | `forecast::mstl()` | `mstl` | forecast's `mstl()` for one seasonal period: stl(x, s.window = 11); for a non-seasonal series the trend is supsmu(1:n, x). |
 | `mvfft()` | `mvfft` | The transform of each column. |
-| `forecast::na.interp()` | `naInterp` | Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series; for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, floor(n/10))), the seasonally adjusted series interpolated linearly. |
+| `forecast::na.interp()` | `naInterp` | Interpolation of missing values (forecast's `na.interp()`): linear for non-seasonal series, the ends constant; for seasonal series the seasonal component of a robust mstl of a first filling (lm on Fourier terms K = min(5, floor(m/2)) and a polynomial of degree min(6, max(1, floor(n/10))); a term the observed values do not determine counts 0, as R's prediction from a rank-deficient fit), the seasonally adjusted series interpolated linearly; when that leaves [min - r/2, max + r/2] of the observed values the linear interpolation instead. |
 | `forecast::naive()` | `naive` | Naive forecasts (forecast's `naive()`). |
 | `forecast::ndiffs()` | `ndiffs` | The number of first differences needed for stationarity by a unit root test. |
 | `nextn()` | `nextn` | The smallest integer not less than n that is a product of powers of the factors. |

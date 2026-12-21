@@ -14,7 +14,7 @@ R-compatible statistical functions for JavaScript and the browser, written in Ty
 - **Runs anywhere.** ESM only, no dependencies, no Node-specific APIs, tree-shakable
   (`pnorm` alone is 1.6 KB gzipped).
 
-Status: **1.46.0.** The goal is to cover the numerical core of R's
+Status: **1.47.0.** The goal is to cover the numerical core of R's
 `stats` package (distributions, descriptive statistics, hypothesis tests, linear models, special
 functions, numerical methods and the basics of linear algebra) with R-compatible results, and beyond it the analyses of medical and psychological research (regression models, survival, meta-analysis, multivariate analysis, time series, causal inference, plot data); see [ROADMAP.md](ROADMAP.md) for what has been done and what is left out. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -246,7 +246,7 @@ Only in their own subpath (`@numero-uno-jpn/rstats/<area>`, `dist/<area>.js` on 
 | Mixed models (`/mixed`) | `lmer` (lme4: REML and ML, correlated and uncorrelated random effects, crossed and nested grouping factors; `fixef`, `vcov`, `VarCorr`, `ranef`, `logLik`, `AIC`, `BIC`, `REMLcrit`, `isSingular`), `lmerSummary`, `lmerContest` and `lmerAnova` (lmerTest: Satterthwaite's t- and F-tests, Type I/II/III ANOVA tables; likelihood-ratio comparison of fits), `glmer` (lme4: all glm families, Laplace approximation and adaptive Gauss-Hermite quadrature), `glmerSummary`, `glmerAnova`, `glmerPredict`, `lmerPredict`, `confintLmer`, `confintGlmer` (profile, Wald and parametric bootstrap), `simulateLmer` and `simulateGlmer` (with `newdata` and `newparams`), `bootMerLmer` and `bootMerGlmer` (lme4's `bootMer`); `clmm`, `clmmSummary`, `clmmVcov`, `clmmPredict`, `clmmAnova` (ordinal: cumulative link mixed models by the Laplace approximation or Gauss-Hermite quadrature, random slopes, crossed and nested terms); `coxme`, `coxmePredict`, `coxmeAnova` (coxme: Cox models with random intercepts and slopes, nested and crossed terms, the Laplace approximation of the integrated partial likelihood, R's sparse approximation) |
 | Estimated marginal means (`/emmeans`) | `emmeans`, `refGrid`, `contrast`, `pairs`, `emtrends`, `jointTests`, `regrid`, `emmSummary`, `emmConfint`, `emmTest` (emmeans: marginal means with weights, `at`, `by`, the contrast methods with tukey, scheffe, sidak, bonferroni, dunnettx, mvt and p.adjust's adjustments, the response scale of glm and transformed responses, joint tests with R's "(confounded)" rows, trends, multivariate responses of manova fits with `mult.levs`, bias-adjusted back-transformations, two-sided formulas such as `pairwise ~ A`, counterfactual (G-computation) grids) for lm, aov, glm, lmer (Kenward-Roger, Satterthwaite or asymptotic df: `kenwardRoger`) and glmer, and clm, clmm and polr (the modes latent, linear.predictor, cum.prob, exc.prob, prob, mean.class and scale), and coxph and coxme (the log hazard-ratio scale, hazard ratios), and metafor's fits with `emmprep` |
 | Data files (`/io`) | `readSas`, `readXpt`, `readSav`, `readPor`, `readDta`, `asFactor` (haven: SAS `.sas7bdat`, SAS transport `.xpt` V5 and V8, SPSS `.sav`, `.zsav` and `.por`, Stata `.dta` of Stata 4 to 19 (formats 104 to 121; 1.37.0), with variable and value labels, user-defined and Stata's extended missing values, and dates as R holds them) `readCsv`, `readCsv2`, `readDelim`, `readDelim2`, `readTable` (base R's read.csv family: CSV, TSV and other delimited text with type.convert) and `readXlsx`, `excelSheets` (readxl: Excel `.xlsx`, with readxl's guess of the column types, `range`, `skip`, `na` and its warnings); from the file's bytes, synchronously, in browsers and Node; Japanese text in UTF-8, Shift_JIS (CP932) or EUC-JP, found automatically when the file does not declare it (a few broken bytes do not spoil the rest); broken CSV read as far as it goes, with warnings naming the lines (`strict: true` for R's behaviour) |
-| Readable output (`/format`) | `format`, `print` (any result as text or Markdown, as easily as R's `print`: tests and fitted models in their own layout, everything else field by field), `toBlocks` (the language-neutral blocks for a renderer of your own, with `resolveText` for their words); English (`localeEn`, the default) and Japanese (`localeJa`), or a locale of your own; how they differ from R's print: [analysis guide 12](docs/guide/12-printing-results.md) |
+| Readable output (`/format`) | `format`, `print` (any result as text or Markdown, as easily as R's `print`: tests and fitted models in their own layout, everything else field by field), `toBlocks` (the language-neutral blocks for a renderer of your own, with `resolveText` for their words); English (`localeEn`, the default) and Japanese (`localeJa`), or a locale of your own; the results' warnings in the locale's language, and `translateWarning` for one warning (1.47.0); `report` (a result as a sentence in the APA style, for a paper, in the eight languages; 1.47.0); how they differ from R's print: [analysis guide 12](docs/guide/12-printing-results.md) |
 | More languages for `format` (`/locales`) | `localeZh`, `localeKo`, `localeEs`, `localeDe`, `localeFr`, `localePt`: the words of `format` and `print` in Chinese (Simplified), Korean, Spanish, German, French and Portuguese (Brazil) (1.40.0; machine-translated and checked against jamovi's translations) |
 | Multivariate analysis (`/multivariate`) | `mahalanobis`, `covWt` (`cov.wt`), `cov2cor`; `princomp` with `princompPredict` and `princompSummary`, `varimax` and `promax`; `manova`, `manovaSummary` (sequential MANOVA: Pillai, Wilks, Hotelling-Lawley and Roy); `lda`, `ldaPredict` (linear discriminant analysis); `cancor` (canonical correlation); `dist`, `asDist`, `hclust`, `cutree`, `kmeans` (cluster analysis); `silhouette` (cluster); `ckmeans` (Ckmeans.1d.dp: optimal one-dimensional k-means, 1.38.0); `classIntervals` (classInt: class intervals in all 14 styles, 1.38.0); `naiveBayes`, `naiveBayesPredict` (e1071: naive Bayes classifier, 1.38.0); `cmdscale` (classical multidimensional scaling); `ca`, `caSummary`, `caCoord` (correspondence analysis); `mjca` (multiple correspondence analysis); `sammon` and `isoMDS` (non-metric multidimensional scaling) |
 | Time series (`/timeseries`) | `acf`, `pacf`, `ccf`; `arima`, `predictArima`, `arima0`, `ar`, `specAr` (`spec.ar`), `holtWinters`, `stl`, `decompose`, `tsFilter` (`filter`), `diffinv`, `boxTest` (`Box.test`), `supsmu` (stats); `forecastArima` (`Arima`), `autoArima` (`auto.arima`), `ets`, `forecast`, `meanf`, `naive`, `snaive`, `rwf`, `ses`, `holt`, `hw`, `thetaf`, `croston`, `stlf`, `stlm`, `mstl`, `tslm`, `cvLm` (`CV`), `boxCox`, `boxCoxLambda`, `ndiffs`, `nsdiffs`, `ocsbTest`, `accuracy`, `dmTest`, `tsCV`, `naInterp`, `tsoutliers`, `tsclean`, `fourier`, `easter`, `bizdays` and the other helpers (forecast); `adfTest`, `kpssTest`, `ppTest`, `poTest`, `jarqueBeraTest`, `runsTest`, `terasvirtaTest`, `whiteTest` (tseries); `fft`, `mvfft`, `nextn`, `convolve`, `kernel`, `kernapply`, `dfKernel`, `bandwidthKernel`, `specTaper`, `specPgram`, `spectrum`, `cpgram`, `armaAcf`, `armaToMa`, `acf2Ar`, `arimaSim`, `makeArima`, `kalmanLike`, `kalmanRun`, `kalmanSmooth`, `kalmanForecast`, `structTS`, `tsSmooth`, `tsdiag` |
@@ -332,23 +332,23 @@ removed. Approximate sizes after minification and gzip:
 | `pnorm` | 4.3 KB |
 | `setSeed`, `rnorm` | 4.6 KB |
 | `solve` / `svd` / `eigen` | 4.8 / 4.8 / 7.6 KB |
-| `wilcoxTest` / `fisherTest` / `tTest` | 32.1 / 32.1 / 45.4 KB |
-| `qbeta` / `pt` and `qt` | 46.9 / 43.5 KB |
-| `glm` and `glmSummary` / `glm` with all its methods | 56.4 / 74.4 KB |
-| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 33.4 / 83.6 KB |
-| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 62.3 / 81.8 KB |
-| `polr` / `rlm` / `nls` (from `/regression`) | 65.1 / 28.0 / 16.3 KB |
-| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 35.0 / 72.8; 79.9 KB |
-| `coxme` with all its methods (from `/mixed`) | 63.0 KB |
-| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 36.7 / 81.1 / 117.3 KB |
-| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 57.9 / 21.6 KB |
-| the influence diagnostics of lm and glm (from `/tests`) | 52.1 KB |
-| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 52.1 / 7.1 KB |
-| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 20.1 / 28.8 KB |
-| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 6.8 / 18.1 KB |
-| `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 6.8 / 64.3 KB |
-| everything in the main entry point (`dist/rstats.js`) | 536.8 KB |
-| everything in `/emmeans` | 129.9 KB |
+| `wilcoxTest` / `fisherTest` / `tTest` | 32.2 / 32.4 / 45.8 KB |
+| `qbeta` / `pt` and `qt` | 47.0 / 43.6 KB |
+| `glm` and `glmSummary` / `glm` with all its methods | 56.7 / 75.1 KB |
+| `lmer` (from `/mixed`) / with `lmerSummary`, `lmerContest`, `lmerAnova` | 33.8 / 84.1 KB |
+| `glmer` (from `/mixed`) / with `glmerSummary`, `glmerAnova`, `glmerPredict` | 62.6 / 82.2 KB |
+| `polr` / `rlm` / `nls` (from `/regression`) | 65.3 / 28.3 / 16.5 KB |
+| `clm` (from `/regression`) / with all its methods; `clmm` with all its methods (from `/mixed`) | 35.2 / 73.0; 80.1 KB |
+| `coxme` with all its methods (from `/mixed`) | 63.3 KB |
+| `rmaMh` and `rmaPeto` / `rmaMv` with its methods / `rmaGlmm` (from `/tests`) | 36.8 / 81.5 / 117.8 KB |
+| the Conover and Nemenyi tests / `varRoc`, `covRoc` and `powerRocTest` (from `/tests`) | 58.1 / 21.7 KB |
+| the influence diagnostics of lm and glm (from `/tests`) | 52.2 KB |
+| `loess` with its methods / `smoothSpline` with its predictions (from `/smoothing`) | 52.2 / 7.2 KB |
+| `nlm`, `nlminb` and `constrOptim` (from `/numerics`) / `mle` with its methods (from `/regression`) | 20.3 / 28.9 KB |
+| `fft` and `specPgram` / `structTS` with `tsSmooth` (from `/timeseries`) | 6.8 / 18.2 KB |
+| `bs`, `ns` and `interpSpline` (from `/smoothing`) / `free1way` with its summary, intervals and power (from `/tests`) | 6.9 / 64.5 KB |
+| everything in the main entry point (`dist/rstats.js`) | 541.1 KB |
+| everything in `/emmeans` | 135.3 KB |
 
 (`npm run size` measures these.)
 
@@ -366,7 +366,7 @@ function of the main entry point, that is, all but those of `/mixed`, `/regressi
 
 ```html
 <script type="module">
-  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.46.0/dist/rstats.js";
+  import { pnorm } from "https://cdn.jsdelivr.net/npm/@numero-uno-jpn/rstats@1.47.0/dist/rstats.js";
   console.log(pnorm(1.96)); // ≈ 0.9750021049
 </script>
 ```

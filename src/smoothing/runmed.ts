@@ -62,6 +62,8 @@ function interior(x: readonly number[], k: number): number[] {
  *
  * @throws RangeError for a k that is not odd and positive.
  * @category Smoothing
+ * @param y Running-median-smoothed sequence whose end values are to be replaced.
+ * @param k Largest odd window used for smoothing the ends.
  */
 export function smoothEnds(y: readonly number[], k = 3): number[] {
   y = naNumbers(y); // generated: na-normalize.mjs
@@ -130,6 +132,9 @@ export interface RunmedResult {
  *
  * @throws RangeError for a negative k, or a missing value with `naAction: "fail"`.
  * @category Smoothing
+ * @param x Numeric sequence to smooth with running medians.
+ * @param k Span of the running-median window; an even value is increased to the next odd value.
+ * @param options End-rule and missing-value handling settings.
  */
 export function runmed(x: readonly number[], k: number, options: RunmedOptions = {}): RunmedResult {
   checkOptions(options, RUNMED_KEYS, "runmed"); // generated: option-keys.mjs

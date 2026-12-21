@@ -1820,8 +1820,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference\n  out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample\n  correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with\n  k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **端の誤差が欠測の dm.test** (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と\n  小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し\n  4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **dm.test with a missing error at an end** (`dmTest`, 1.43.0): forecast's `dm.test` leaves the missing difference\n  out of the autocovariances but uses the length that includes it (n) to divide their sum and in the small-sample\n  correction, so that its statistic is sqrt(k / (k - 1)) times that of the k observed differences (4.98 for 4.93 with\n  k = 47); rStats.js uses the observed ones, as D0807 for meanf. experiments/fuzz1351-na-ts.R (1.43.0).\n  forecast 9.1.0 (CRAN, 2026-12-10, #1342) uses the observed ones: its statistics are rStats.js's in all the cases\n  (experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json; the fixture is of 9.0.2).",
+        "ja": "- **端の誤差が欠測の dm.test** (`dmTest`、1.43.0): forecast の `dm.test` は欠測の差を自己共分散から除きますが、その和を割る数と\n  小標本の補正に欠測を含む長さ (n) を使い、統計量は観測された k 個の差のものの sqrt(k / (k - 1)) 倍になります (k = 47 で 4.93 に対し\n  4.98)。rStats.js は観測された差を使います (meanf の D0807 と同じ)。experiments/fuzz1351-na-ts.R (1.43.0)。\n  forecast 9.1.0 (CRAN、2026-12-10、#1342) は観測された差を使い、統計量はすべての場合で rStats.js のものと一致します\n  (experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json。fixture は 9.0.2 のもの)。"
       },
       "functions": [
         "dmTest"
@@ -1841,15 +1841,16 @@
       "evidence": [
         "experiments/na143-chatgpt-answer.md",
         "experiments/na143-chatgpt-check.R",
-        "experiments/na143-chatgpt-check.txt"
+        "experiments/na143-chatgpt-check.txt",
+        "experiments/w147/w3/f91/na-ts-dmtest-9.1.0.json"
       ],
       "followUp": [
-        "Fixed in forecast 9.1.0 (NEWS: dm.test() now excludes missing forecast errors from the sample size, #1342); the oracle image has 9.0.2. Compare again when the snapshot has 9.1.0: no report (the outside reader read 8.24.0)."
+        "Compared with forecast 9.1.0 on 2026-12-21: agrees (the 10 dm.test cases of fuzz1351-na-ts). The fixture (9.0.2) is not made again yet (a decision of the maintainer, W3 batch 4); 9.1.0 also changes forecast's message \"No model able to be fitted\" to \"No model could be fitted.\" (the D1242 KNOWN of test/fuzz1351-na-ts.test.ts matches the old text)"
       ],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
@@ -2072,8 +2073,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318e-14).",
-        "ja": "- **df が大きいときの上側の裾の奥での 2 次元 t 分布** (`pmvt`, 1.35.1): df が 89651、下限が 5.658 と 6.889、rho が 0.5 のとき、mvtnorm は 3.54e-14 (誤差 1e-15) を返しますが、正規分布の確率は 1.9151e-14 で、この df での t 分布の確率はそれより数パーミル大きいだけのはずです (rStats.js は 1.9318e-14)。"
+        "en": "- **A two-dimensional t far in the upper tail with a large df** (`pmvt`, 1.35.1): for df 89651, lower limits 5.658 and 6.889 and rho 0.5 mvtnorm gives 3.54e-14 (error 1e-15), where the normal's probability is 1.9151e-14 and the t's can be only a few per mille above it at that df (rStats.js 1.9318277558821670e-14, mpmath 1.9318277558821732e-14: experiments/w147/w1num/c5-bvt.txt).",
+        "ja": "- **df が大きいときの上側の裾の奥での 2 次元 t 分布** (`pmvt`, 1.35.1): df が 89651、下限が 5.658 と 6.889、rho が 0.5 のとき、mvtnorm は 3.54e-14 (誤差 1e-15) を返しますが、正規分布の確率は 1.9151e-14 で、この df での t 分布の確率はそれより数パーミル大きいだけのはずです (rStats.js は 1.9318277558821670e-14、mpmath は 1.9318277558821732e-14: experiments/w147/w1num/c5-bvt.txt)。"
       },
       "functions": [
         "pmvt"
@@ -2091,7 +2092,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-distributions-misc.json"
+        "experiments/fuzz1351-distributions-misc.json",
+        "experiments/w147/w1num/c5-bvt.txt"
       ],
       "followUp": [],
       "review": {
@@ -4821,7 +4823,9 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w3/c10-besselj.py"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",

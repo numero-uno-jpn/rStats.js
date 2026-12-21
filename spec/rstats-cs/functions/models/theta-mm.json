@@ -23,28 +23,26 @@
             "tsType": "GlmResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "A fitted `glm` whose response, means, and prior weights are used.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaResult",
+        "description": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -57,17 +55,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The observed counts.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "mu",
@@ -77,17 +74,16 @@
             "tsType": "Sample",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The corresponding fitted means.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "dfr",
@@ -97,17 +93,16 @@
             "tsType": "number",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The residual degrees of freedom.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -157,33 +152,31 @@
                 }
               }
             ],
+            "description": "See {@link ThetaOptions}; may supply observation weights.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, dfr: number, options?: ThetaOptions): ThetaResult",
+        "description": "Estimate theta by matching the Pearson statistic to the residual degrees of freedom.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
   "semantics": {
-    "summary": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.",
+    "summary": "The moment estimate of theta: the value at which the Pearson statistic, the sum of w (y - mu)^2 / V with the\nvariance V = mu + mu^2 / theta, equals the residual degrees of freedom. Equivalent to R's `MASS::theta.mm(y, mu, dfr, weights = )`. A fitted `glm`\nin place of the data is `theta.mm(fit)`, with the fit's prior weights (R's takes the weights as 1 there). `Infinity` when the Poisson statistic does not exceed `dfr`, as R.\nEstimate theta by matching the Pearson statistic to the residual degrees of freedom.",
     "details": [
       "The overload thetaMm(fit) takes the response, fitted means and prior weights from the fitted glm, whereas R's theta.mm treats the weights as 1 in that case.",
       "The estimate is the value of theta at which the Pearson statistic sum of w (y - mu)^2 / V, with V = mu + mu^2 / theta, equals dfr.",
@@ -198,14 +191,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "theta",
+        "type": "number",
+        "tsType": "number",
+        "description": "The estimate of theta; `Infinity` where the data show no overdispersion (the Poisson limit), and 0 with the warning\n\"estimate truncated at zero\" where it is below 1e-300 (R's words for an estimate at that end).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -332,15 +351,98 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.glm-nb.truncated-at-zero",
+        "when": "the theta estimate falls below the smallest positive normal number and is set to zero",
+        "message": "estimate truncated at zero",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "the function returns positive infinity during the search",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "the function returns NaN or missing during the search",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "the function returns negative infinity during the search",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-iterations",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
+        "message": "_NOT_ converged in {count} iterations",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-one-iteration",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
+        "message": "_NOT_ converged in {count} iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -23,6 +23,7 @@ import { eigen } from "../linalg/eigen.js";
  * coefficients) comes as equal copies, as R gives its centre: `polyroot([1, -1.8, 0.81])` is 1/0.9 twice, and two
  * roots closer than about 2e-7 of their size are such a double root.
  *
+ * @param z The polynomial coefficients in increasing order of power, from the constant term through the highest-degree term.
  * @example
  * ```ts
  * polyroot([6, -5, 1]); // { re: [2, 3], im: [0, 0] }

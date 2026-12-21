@@ -1,0 +1,42 @@
+[
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates multinomial, model-selection, causal, clustering, and smoothing templates",
+  "message": "AssertionError: expected 'group ‘case’ is empty' not to be 'group ‘case’ is empty' // Object.is equality"
+ },
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates a catalogued warning in every built-in locale",
+  "message": "AssertionError: expected [ 'glm.fit: アルゴリズムが収束しませんでした', …(6) ] to deeply equal [ 'glm.fit: アルゴリズムが収束しませんでした', …(6) ]"
+ },
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates WA6 runtime warnings with exact dynamic-value preservation",
+  "message": "AssertionError: expected '\\'x\\' を整数に丸めました: Mean relative differ…' not to contain 'Mean relative difference'"
+ },
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates counted warning wrappers and their nested warning text",
+  "message": "AssertionError: expected '1 件の警告: 有限差分ヘッセ行列から計算した分散共分散行列が\\n正定値で…' to contain '(g)lmerControl'"
+ },
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates parameterized warning labels and preserves their names",
+  "message": "AssertionError: expected '引数 \\'model\\' はこのアウトカム指標では関係ありません' to contain 'measure'"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) requires every typed warning template to match exactly one pattern with one capture per placeholder",
+  "message": "AssertionError: expected 'models.warning.prefixed' to be 'optim.glm-fit.non-convergence' // Object.is equality"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) limits intentional English-only warning templates to the arbitrary CLM optimizer message",
+  "message": "AssertionError: expected [ Array(3) ] to deeply equal [ 'models.clm.iteration-warning' ]"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) accounts for every catalog ID in the baseline ledger or its audited supplement",
+  "message": "AssertionError: expected [ 'models.warning.counted', …(97) ] to deeply equal []"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) translates every catalog entry in all eight locales and preserves every placeholder value",
+  "message": "AssertionError: expected 'models.warning.prefixed' to be 'optim.glm-fit.non-convergence' // Object.is equality"
+ },
+ {
+  "test": "test/warningJapaneseSpacing.test.ts > Japanese warning typography uses glossary spacing and half-width parentheses in every translation",
+  "message": "Error: descriptive.omega.one-factor-not-meaningful: missing Japanese/ASCII space near _asymptotic は1因子の場合、意味を持ちま"
+ }
+]

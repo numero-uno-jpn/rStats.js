@@ -109,18 +109,17 @@
                 }
               }
             ],
+            "description": "See {@link ExtractAicOptions}.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: StepModel, options?: ExtractAicOptions): [number, number]",
@@ -346,10 +345,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

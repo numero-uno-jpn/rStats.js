@@ -1,0 +1,41 @@
+[
+ {
+  "id": "G1",
+  "file": "src/format/warningCatalog.ts",
+  "line": 1010,
+  "severity": "low",
+  "summary": "translatePatternWithPatterns fills placeholders with sequential split/join, so a value inserted earlier (such as a column name) that contains a later placeholder token like {lines} gets rewritten by that later substitution, changing the text the user sees.",
+  "expected": "Each placeholder should be filled in one pass over the template, so captured text is inserted verbatim and never re-scanned. For the input below the result should equal the input, since an English translation of a catalogued warning should reproduce it.",
+  "repro": "const msg = \"column a{lines}: 1 value is not numeric (3): read as NA\";\nreturn T.translateWarning(msg);",
+  "r": "",
+  "output": "\"column a3: 1 value is not numeric (3): read as NA\"\n",
+  "verdict": "confirmed",
+  "reason": "The output is \"column a3: ...\" rather than the input \"column a{lines}: ...\", so the later {lines} placeholder rewrote text captured earlier in the message."
+ },
+ {
+  "id": "H1",
+  "file": "src/format/warningCatalog.ts",
+  "line": 1,
+  "severity": "medium",
+  "summary": "Two catalogue keys (multivariate.class-intervals.n-exceeds-distinct and n-equals-distinct) use the escape \\\\n, a literal backslash followed by n, where the real warning text contains a newline. The exact-match lookup therefore never matches the English message, and those warnings are never translated.",
+  "expected": "The R message contains a real newline, as the other multi-line keys in this catalogue (for example ckmeans and htest.trend) do. The key should use \\n so that translateWarning returns the German text for these messages.",
+  "repro": "const msg = \"n greater than number of different finite values\\nn reset to number of different finite values\";\nreturn T.translateWarning(msg, { tag: \"de\" });",
+  "r": "",
+  "output": "\"n greater than number of different finite values\\nn reset to number of different finite values\"\n",
+  "verdict": "confirmed",
+  "reason": "With tag \"de\" the two-line message comes back unchanged in English, so the lookup missed the catalogue key, which is what the finding predicts."
+ },
+ {
+  "id": "H2",
+  "file": "src/format/warningCatalog.ts",
+  "line": 1,
+  "severity": "low",
+  "summary": "models.warning.counted substitutes the inner message through a recursive translation without the unchanged-check that models.warning.prefixed has. An uncatalogued inner message therefore comes back half-translated (wrapper in German, inner text in English), which contradicts the documented rule that unknown text is returned unchanged.",
+  "expected": "When the inner message is not catalogued, the whole warning should be returned unchanged, as the prefixed pattern does.",
+  "repro": "return T.translateWarning(\"2 warning(s): some unknown text\", { tag: \"de\" });",
+  "r": "",
+  "output": "\"2 Warnung(en): some unknown text\"\n",
+  "verdict": "confirmed",
+  "reason": "The output \"2 Warnung(en): some unknown text\" has a German wrapper around untranslated English inner text, instead of returning the whole warning unchanged."
+ }
+]

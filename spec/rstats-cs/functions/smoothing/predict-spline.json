@@ -103,18 +103,17 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "description": "Derivative order to evaluate: 0 (default) for the spline itself, or 1 to 3.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "verified",
                   "default": "typescript",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -153,14 +152,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "x",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The points the spline was evaluated at (the input `x`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "y",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The values of the spline (or of its derivative) at `x`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -287,10 +312,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

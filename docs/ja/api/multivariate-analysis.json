@@ -539,6 +539,16 @@
     "en": "The breaks, increasing",
     "ja": "区切りです。小さい順です"
   },
+  "ClassIntervalsResult.dataPrecision#summary": {
+    "hash": "1008a78722fc",
+    "en": "The number of decimals of the data given (classInt's `dataPrecision`), or null; the breaks are not rounded",
+    "ja": "与えられたデータの小数点以下の桁数 (classInt の `dataPrecision`)、または null。区切り点は丸められません。"
+  },
+  "ClassIntervalsResult.intervalClosure#summary": {
+    "hash": "2f435e72b09f",
+    "en": "Whether the intervals are closed on the left (\"[a, b)\") or the right (\"(a, b]\"); jenks gives \"right\"",
+    "ja": "区間が左側で閉じている (\"[a, b)\") か、右側で閉じている (\"(a, b]\") かを示します。jenks では \"right\" です。"
+  },
   "ClassIntervalsResult.nobs#summary": {
     "hash": "afdcc014cd20",
     "en": "The number of distinct values",
@@ -549,10 +559,20 @@
     "en": "style \"sd\": the mean and standard deviation",
     "ja": "style \"sd\": 平均と標準偏差です"
   },
+  "ClassIntervalsResult.style#summary": {
+    "hash": "51ca65c8e167",
+    "en": "The style used (classInt's `style`)",
+    "ja": "使用されたスタイル (classInt の `style`)。"
+  },
   "ClassIntervalsResult.var#summary": {
     "hash": "31dbbf359c9a",
     "en": "The values (missing values dropped)",
     "ja": "値です (欠測値を除いたもの)"
+  },
+  "ClassIntervalsResult.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告。"
   },
   "CmdscaleInputTable.cols#summary": {
     "hash": "3b457c8626c6",
@@ -1649,6 +1669,16 @@
     "en": "The predictors in order, each with its table",
     "ja": "予測変数を順に並べたもので、それぞれに表があります"
   },
+  "NaiveBayesFit.tables#summary": {
+    "hash": "a56302d9caae",
+    "en": "Each predictor's table by name (e1071's `tables`): its mean and standard deviation within each class, or its levels' proportions within each class",
+    "ja": "各説明変数の表を名前で示したもの (e1071 の `tables`)。各クラス内での平均と標準偏差、または各クラス内での水準ごとの比率です。"
+  },
+  "NaiveBayesFit.warnings#summary": {
+    "hash": "3db2080f70ed",
+    "en": "R's warnings.",
+    "ja": "R の警告。"
+  },
   "NaiveBayesOptions#summary": {
     "hash": "e6b0b17a405c",
     "en": "Options of {@link naiveBayes}.",
@@ -2019,6 +2049,11 @@
     "en": "the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)",
     "ja": "クラスタの数、または選ぶ範囲 `[kmin, kmax]` (既定 `[1, 9]`)"
   },
+  "ckmeans#@param options": {
+    "hash": "6b09ebb40d7f",
+    "en": "optional observation weights for weighted one-dimensional clustering",
+    "ja": "重み付き 1 次元クラスタリングに使う、任意の観測重みです。"
+  },
   "ckmeans#@param x": {
     "hash": "c5ae90b90b1c",
     "en": "the values",
@@ -2038,6 +2073,11 @@
     "hash": "672b51fea48e",
     "en": "the number of classes (default: Sturges' rule); styles \"fixed\", \"headtails\" and \"box\" do not use it",
     "ja": "階級の数 (既定: Sturges の規則)。style \"fixed\"、\"headtails\"、\"box\" は使いません"
+  },
+  "classIntervals#@param options": {
+    "hash": "aaf46b33e87c",
+    "en": "classing method and method-specific settings, such as fixed breakpoints",
+    "ja": "階級区分の方法と、固定境界値などの方法別設定です。"
   },
   "classIntervals#@param x": {
     "hash": "c5ae90b90b1c",
@@ -2379,10 +2419,30 @@
     "en": "`\"y ~ .\"` or `\"y ~ x1 + x2\"` (no transformations)",
     "ja": "`\"y ~ .\"` または `\"y ~ x1 + x2\"` (変換は使えません)"
   },
+  "naiveBayes(0)#@param options": {
+    "hash": "aa654197b123",
+    "en": "smoothing and prior-probability settings for the classifier",
+    "ja": "分類器の平滑化と事前確率の設定です。"
+  },
   "naiveBayes(0)#summary": {
     "hash": "f29d60e9813f",
     "en": "A naive Bayes classifier: class priors from the class counts, a normal density within each class for each numeric\npredictor (its mean and standard deviation) and the proportions of the levels within each class for each\ncategorical one (strings, logicals; smoothed by `laplace`). Missing values are left out per predictor. Use\n{@link naiveBayesPredict} for the classes or posterior probabilities of new rows. Equivalent to `e1071::naiveBayes()`\nin R.",
     "ja": "単純ベイズ分類器です。級の事前確率は級の度数から、数値の予測変数は級ごとの正規密度 (平均と標準偏差)、\nカテゴリの予測変数 (文字列、論理値) は級ごとの水準の割合 (`laplace` で平滑化) から求めます。欠測値は\n予測変数ごとに除きます。新しい行の級や事後確率には\n{@link naiveBayesPredict} を使います。R の `e1071::naiveBayes()`\nと同等です。"
+  },
+  "naiveBayes(1)#@param options": {
+    "hash": "2c13ba5c433a",
+    "en": "Smoothing and prior-probability settings, with optional names for matrix columns.",
+    "ja": "平滑化と事前確率の設定、および行列列名の任意指定です。"
+  },
+  "naiveBayes(1)#@param x": {
+    "hash": "f26055bbd91d",
+    "en": "Training predictor columns, or a numeric matrix with predictors in columns.",
+    "ja": "学習用の予測変数列、または予測変数を列に持つ数値行列です。"
+  },
+  "naiveBayes(1)#@param y": {
+    "hash": "70332e7f6bb5",
+    "en": "Class label for each training row.",
+    "ja": "学習データの各行に対応するクラスラベルです。"
   },
   "naiveBayes(1)#summary": {
     "hash": "906c45090b5f",
@@ -2399,25 +2459,35 @@
     "en": "the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
     "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)"
   },
+  "naiveBayesPredict(0)#@param options": {
+    "hash": "8ede79540623",
+    "en": "prediction settings; `type: \"raw\"` requests posterior probabilities instead of class labels",
+    "ja": "予測の設定です。`type: \"raw\"` ではクラスラベルの代わりに事後確率を返します。"
+  },
   "naiveBayesPredict(0)#summary": {
     "hash": "607bbb7d6ef3",
     "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
     "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
   },
   "naiveBayesPredict(1)#@param fit": {
-    "hash": "8ad1db9a9cf5",
-    "en": "a result of {@link naiveBayes}",
-    "ja": "{@link naiveBayes} の結果"
+    "hash": "e3e9b4aec3df",
+    "en": "Naive Bayes classifier fit returned by {@link naiveBayes}.",
+    "ja": "{@link naiveBayes} が返したナイーブベイズ分類器の当てはめ結果です。"
   },
   "naiveBayesPredict(1)#@param newdata": {
-    "hash": "c55cedc04e2c",
-    "en": "the new rows: a column per predictor (or rows of a matrix in the order of the predictors)",
-    "ja": "新しい行: 予測変数ごとの列 (または予測変数の順の行列の行)"
+    "hash": "76b244d52014",
+    "en": "New rows as predictor columns or a matrix in predictor order.",
+    "ja": "予測変数ごとの列、または予測変数の順に並べた行列として与える新しい行です。"
+  },
+  "naiveBayesPredict(1)#@param options": {
+    "hash": "e775a3a45456",
+    "en": "Prediction settings, including whether to return posterior probabilities.",
+    "ja": "事後確率を返すかどうかなど、予測の設定です。"
   },
   "naiveBayesPredict(1)#summary": {
-    "hash": "607bbb7d6ef3",
-    "en": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
-    "ja": "{@link naiveBayes} の分類器による新しい行の級 (`type: \"raw\"` のときは級の事後確率) です。\n欠測値や、学習で現れなかった水準は、その予測変数を除きます。\n`eps` 以下の確率 (と標準偏差) は `threshold` に置き換えます。\nR の `e1071::predict.naiveBayes()` と同等です。"
+    "hash": "95c5fa6eefb0",
+    "en": "Predicts class labels for new rows using a fitted naive Bayes classifier.",
+    "ja": "当てはめ済みのナイーブベイズ分類器を使って、新しい行のクラスラベルを予測します。"
   },
   "princomp#@example": {
     "hash": "f2167be5edf2",

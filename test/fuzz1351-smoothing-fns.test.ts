@@ -67,22 +67,7 @@ const has = (c: FuzzCase, axis: string): boolean => c.factors?.[`@${axis}`] === 
 const anyNaN = (v: unknown): boolean => nums(v).some((x) => Number.isNaN(x));
 const rWarns = (c: FuzzCase, re: RegExp): boolean => c.r.warnings.some((w) => re.test(w));
 const KNOWN: KnownFuzz[] = [
-  {
-    fn: "ksmooth",
-    when: (c) => {
-      // checked: rStats.js's values are those of the pairs without a missing x or y
-      const x = nums(c.input.x), y = nums(c.input.y), o = optsOf(camelOptions(c.opts));
-      const keep = x.map((v, i) => !Number.isNaN(v) && !Number.isNaN(y[i]!));
-      if (!keep.includes(false)) return false;
-      try {
-        const a = ksmooth(x, y, o), b = ksmooth(x.filter((_, i) => keep[i]), y.filter((_, i) => keep[i]), { rangeX: [Math.min(...x.filter((v) => !Number.isNaN(v))), Math.max(...x.filter((v) => !Number.isNaN(v)))], ...o });
-        return a.y.every((v, i) => Object.is(v, b.y[i]));
-      } catch {
-        return false;
-      }
-    },
-    reason: "D1429 (design, 1.43.0): R's ksmooth is NA from some evaluation point on when a value is missing (the NA sorted last); rStats.js leaves out the pairs with a missing x or y",
-  },
+  // (ksmooth: the cases with a missing y agree with R from 1.47.0, D1429; the fixture has no missing x)
   {
     fn: "lowess", when: (c) => anyNaN(c.input.x) || anyNaN(c.input.y),
     reason: "D1217 (NEW-smooth-1, design): lowess stops on a missing value; R returns the input with its NA unsmoothed (experiments/check1351-p2c-smooth-probe1.R)",
@@ -115,16 +100,12 @@ const KNOWN: KnownFuzz[] = [
   },
   { fn: "loess.smooth", when: (c) => has(c, "ties"), reason: "D0906: loess's interpolated surface with small cells dominated by ties" },
   {
-    fn: "supsmu", when: (c) => c.opts.periodic === true && ["smallN", "scaleHuge", "scaleTiny"].some((a) => has(c, a)),
-    reason: "UNRESOLVED-smooth-1: the periodic super smoother on 2 to 5 points or on y near 1e±300 differs from R (up to a factor 10; not examined)",
+    fn: "supsmu", when: (c) => c.opts.periodic === true && nums(c.input.x).filter((v, i) => Number.isFinite(v) && Number.isFinite(nums(c.input.y)[i]!)).length < 5,
+    reason: "D1511 (r-bug, suspected; was UNRESOLVED-smooth-1): the periodic super smoother on fewer than 5 points, where its window of 5 would hold a point twice: R's smoother matrix is not a local smoother (n 2: the second fitted value 0 for constant y; n 3, 4: no weight on a point's own or its neighbour's y), rStats.js's window is the n points (from 5 points on its matrices equal R's to 1e-16; experiments/w147/w3/06-supsmu-periodic.R)",
   },
   {
     fn: "supsmu", when: (c) => has(c, "largeN") || (has(c, "ties") && (c.opts.span === undefined || c.opts.span === "cv" || Number(c.opts.span) === 0 || c.opts.wt !== undefined)),
     reason: "D0909: supsmu over tied x with the cross-validated span (\"cv\", or 0) or with weights: R's rule there was not found (n = 10000, x of two decimals: 3e-6 relative; 30 points of integer x: up to a factor 4)",
-  },
-  {
-    fn: "lowess", when: (c) => has(c, "largeN"),
-    reason: "UNRESOLVED-smooth-2: lowess on n = 10000 with x of two decimals (many ties) differs from R by 5.5e-5 relative (not examined: the interpolation of delta = 0.01 range over ties?)",
   },
 ];
 

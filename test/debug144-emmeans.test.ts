@@ -86,9 +86,22 @@ describe("E4, E5, E11, E12: emtrends", () => {
     d.y.push(Math.round(Math.exp((0.1 * i) / 3 + (i % 2) * 0.3) + (i % 3)));
   }
   const f = glm("y ~ g * x", d, { family: "poisson" });
-  it("E4: regrid other than \"response\" is an error (it was ignored: the link-scale trend)", () => {
-    for (const rg of ["log", "logit", "probit", "identity"] as const) expect(() => emtrends(f, "~ g", { var: "x", regrid: rg })).toThrow(/'regrid' must be "response"/);
-    expect(emmSummary(emtrends(f, "~ g", { var: "x", regrid: "response" })).data["x.trend"]).toHaveLength(2);
+  it("E4: regrid other than \"response\" gives the trends of the regridded values (an error from E4 to 1.47.0 W4, ignored before: the link-scale trend; R's values in fuzz1351-gaps-emm)", () => {
+    const resp = emmSummary(emtrends(f, "~ g", { var: "x", regrid: "response" })).data["x.trend"] as number[];
+    expect(resp).toHaveLength(2);
+    // ("identity" is "response", as regrid's: D1540)
+    expect(emmSummary(emtrends(f, "~ g", { var: "x", regrid: "identity" })).data["x.trend"]).toEqual(resp);
+    const link = emmSummary(emtrends(f, "~ g", { var: "x" })).data["x.trend"] as number[];
+    for (const rg of ["log", "sqrt"] as const) {
+      const t = emmSummary(emtrends(f, "~ g", { var: "x", regrid: rg })).data["x.trend"] as number[];
+      expect(t.every(Number.isFinite)).toBe(true);
+      // (the log of the means is the poisson fit's link: the link-scale trends; the square root's, half the trend of
+      // the means over the square root of the mean)
+      if (rg === "log") t.forEach((v, i) => expect(v).toBeCloseTo(link[i]!, 6));
+      else expect(t.every((v, i) => Math.sign(v) === Math.sign(resp[i]!))).toBe(true);
+    }
+    // (the logit of counts above 1: NaN, as R's)
+    expect((emmSummary(emtrends(f, "~ g", { var: "x", regrid: "logit" })).data["x.trend"] as number[]).every(Number.isNaN)).toBe(true);
   });
   it("E5: regrid \"response\" with maxDegree 2 is an error (it gave NaN)", () => {
     expect(() => emtrends(f, "~ g", { var: "x", regrid: "response", maxDegree: 2 })).toThrow(/not supported with 'maxDegree'/);

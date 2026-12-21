@@ -1,0 +1,13 @@
+case 305 as recorded: coef 0.3421003257 0.2947467465 loglik -49.81149015 var 0.05749292067 -0.01032708941 -0.01032708941 0.2473632093 
+case 305 less 1e8: coef 0.3412978594 0.2910392826 loglik -49.84674152 var 0.05757854384 -0.01046494951 -0.01046494951 0.2475218672 
+case 305 zeros at a tenth of the smallest: coef 0.3421003257 0.2947467465 loglik -49.81149015 var 0.05749292067 -0.01032708941 -0.01032708941 0.2473632093 
+case 305 zeros moved, times 2^k: coef 0.3421003257 0.2947467465 loglik -49.81149015 var 0.05749292067 -0.01032708941 -0.01032708941 0.2473632093 
+Warning message:
+In regularize.values(x, y, ties, missing(ties), na.rm = na.rm) :
+  collapsing to unique 'x' values
+case 333 as recorded: coef 0 0 loglik -44.11339866 var 0.1580928466 -0.008924220102 -0.008924220102 0.3346903187 
+case 333 times 2^988: coef 0 0 loglik -43.60981697 var 0.1541485625 -0.01362688633 -0.01362688633 0.3319609031 
+Error in if (max(abs(z[[2]]) * pmax(abs(b), 1)) < max(abs(z[[1]]), 1) *  : 
+  missing value where TRUE/FALSE needed
+Calls: capture.output -> withVisible -> crr
+Execution halted

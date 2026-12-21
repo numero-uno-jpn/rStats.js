@@ -1,0 +1,28 @@
+quad ndigit=-2 | code 1 iter 2 est 1 2 min 1.972152263e-31 
+quad ndigit=-1 | code 1 iter 10 est 0.9999999602 2.000000065 min 5.867853869e-15 
+quad ndigit=0 | code 1 iter 8 est 0.9999999919 2.000000004 min 7.928196371e-17 
+quad ndigit=1 | code 1 iter 7 est 1.000000001 2.000000002 min 5.274422505e-18 
+quad ndigit=2 | code 1 iter 5 est 0.9999999195 2.000000064 min 1.059689692e-14 
+quad ndigit=3 | code 1 iter 4 est 1.000000346 1.999999895 min 1.306571544e-13 
+rosen ndigit=-2 | code 3 iter 2 est -0.873247208 1.001903366 min 9.237546918 
+rosen ndigit=-1 | code 3 iter 2 est -0.8754063204 1.008342687 min 9.373861587 
+rosen ndigit=0 | code 3 iter 2 est -0.8673804185 1.032278918 min 11.32319728 
+rosen ndigit=1 | code 3 iter 4 est -1.094577158 1.216580437 min 4.421409247 
+rosen ndigit=2 | code 3 iter 24 est 0.1019843468 0.004250024397 min 0.810215326 
+rosen ndigit=3 | code 3 iter 32 est 0.3334865352 0.1110930478 min 0.444241644 
+quad steptol=-1 gradtol=0 | code 4 iter 100 est 0.999999691 1.999999 min 1.095522427e-12 
+quad steptol=-1 gradtol=1e-06 | code 1 iter 3 est 1 2 min 5.553429164e-26 
+quad steptol=0 gradtol=0 | code 2 iter 3 est 0.999999691 1.999999 min 1.095522427e-12 
+quad steptol=0 gradtol=1e-06 | code 1 iter 3 est 1 2 min 5.553429164e-26 
+quad steptol=1e-300 gradtol=0 | code 2 iter 3 est 0.999999691 1.999999 min 1.095522427e-12 
+quad steptol=1e-300 gradtol=1e-06 | code 1 iter 3 est 1 2 min 5.553429164e-26 
+quad steptol=0.000001 gradtol=0 | code 2 iter 3 est 1 2 min 5.553429164e-26 
+quad steptol=0.000001 gradtol=1e-06 | code 1 iter 3 est 1 2 min 5.553429164e-26 
+rosen steptol=-1 gradtol=0 | code 4 iter 100 est 0.9996996564 0.9993989026 min 9.023131727e-8 
+rosen steptol=-1 gradtol=1e-06 | code 1 iter 42 est 0.9999979957 0.9999959921 min 4.017121246e-12 
+rosen steptol=0 gradtol=0 | code 2 iter 41 est 0.9996996564 0.9993989026 min 9.023131727e-8 
+rosen steptol=0 gradtol=1e-06 | code 1 iter 42 est 0.9999979957 0.9999959921 min 4.017121246e-12 
+rosen steptol=1e-300 gradtol=0 | code 2 iter 41 est 0.9996996564 0.9993989026 min 9.023131727e-8 
+rosen steptol=1e-300 gradtol=1e-06 | code 1 iter 42 est 0.9999979957 0.9999959921 min 4.017121246e-12 
+rosen steptol=0.000001 gradtol=0 | code 2 iter 42 est 0.9999979957 0.9999959921 min 4.017121246e-12 
+rosen steptol=0.000001 gradtol=1e-06 | code 1 iter 42 est 0.9999979957 0.9999959921 min 4.017121246e-12 

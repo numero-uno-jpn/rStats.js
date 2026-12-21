@@ -233,6 +233,37 @@ function withinBound(c: FuzzCase): boolean {
   return true;
 }
 
+/**
+ * D1529: ca's mjca (adjusted or Burt lambda) takes the first J columns of a supplementary category's Burt row as its
+ * cross-counts with the J active categories. Whether R's supplementary standard coordinates are, up to the columns'
+ * signs, that rule's from rStats.js's active coordinates and singular values (and R's active ones rStats.js's).
+ */
+function supFromFirstColumns(c: FuzzCase): boolean {
+  if (!given(c, "supcol") || given(c, "subsetcat") || !["adjusted", "Burt"].includes(String(c.opts.lambda ?? "adjusted")) || c.r.error !== undefined) return false;
+  const j = js(c);
+  if (j === undefined) return false;
+  const d = c.input.data as Record<string, unknown>, names = Object.keys(d);
+  const col = (k: string): string[] => [d[k]].flat().map((v) => (v === null ? "NA" : String(v)));
+  if (names.some((k) => col(k).includes("NA"))) return false;
+  const sup = new Set(nums(c.opts.supcol).map((v) => v - 1));
+  if (!names.some((_, q) => !sup.has(q) && [...sup].some((s) => s < q))) return false;
+  const cats = names.flatMap((k, q) => [...new Set(col(k))].sort().map((level) => ({ q, level })));
+  const active = cats.map((x, i) => (sup.has(x.q) ? -1 : i)).filter((i) => i >= 0);
+  const ncol = nums(j.colcoordNcol)[0]!, ours = asRows(j.colcoord, ncol), sv = nums(j.sv);
+  const theirs = asRows((rv(c).colcoord as { values: unknown }).values, nums((rv(c).colcoord as { ncol: unknown }).ncol)[0]!);
+  if (theirs.length !== cats.length || theirs[0]!.length !== ncol) return false;
+  const n = col(names[0]!).length, has = (i: number, x: { q: number; level: string }): boolean => col(names[x.q]!)[i] === x.level;
+  const sign = Array.from({ length: ncol }, (_, k) => Math.sign(active.reduce((t, i) => t + theirs[i]![k]! * ours[i]![k]!, 0)) || 1);
+  const close = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+  if (!active.every((i) => ours[i]!.every((v, k) => close(theirs[i]![k]! * sign[k]!, v)))) return false;
+  return cats.every((x, s) => {
+    if (!sup.has(x.q)) return true;
+    const prof = active.map((_, k) => Array.from({ length: n }, (_, i) => (has(i, x) && has(i, cats[k]!) ? 1 : 0)).reduce((a: number, b: number) => a + b, 0));
+    const total = prof.reduce((a, b) => a + b, 0);
+    return Array.from({ length: ncol }, (_, k) => prof.reduce((t, p, m) => t + p * ours[active[m]!]![k]!, 0) / total / sv[k]!).every((v, k) => close(theirs[s]![k]! * sign[k]!, v));
+  });
+}
+
 const KNOWN: KnownFuzz[] = [
   ...(["ca", "cacoord", "summary.ca"] as const).map((fn): KnownFuzz => ({
     fn,
@@ -247,7 +278,7 @@ const KNOWN: KnownFuzz[] = [
       const scale = Math.max(0, ...b.map(Math.abs));
       return a.length === b.length && a.length > 0 && a.every((x, i) => Math.abs(x - b[i]!) <= 1e-6 * scale);
     },
-    reason: "UNRESOLVED-mv-4: supplementary rows and columns of a table on an offset of 1e8: the singular values agree to 1e-6, but the supplementary points' coordinates, distances and inertias differ by up to 14 % (and R's NaN or -Inf where rStats.js has 0 for a supplementary point of zero spread), beyond the 1e-8 the conditioning explains (not checked in higher precision)",
+    reason: "UNRESOLVED-mv-4: tables of entries 1e8 (or 1e-292) apart by 1e-7 to 1e-5 of themselves: the deviations from independence are 1e-9 to 1e-6 of the entries (the singular values), so the supplementary points' coordinates, distances and inertias rest on 7 to 9 digits; they differ by 1e-9 relative mostly and up to 2e-4 (case 26: four singular values 5.9e-7, 7.6e-9, 4.4e-9, 2.7e-9) or 14 %, and where the table is independent (sv 0, case 5) R gives NaN or -Inf where rStats.js has 0; which side is nearer the exact values is not checked (a reference in higher precision would be needed)",
   },
   {
     fn: "ca",
@@ -302,12 +333,12 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "mjca",
     when: (c) => given(c, "subsetcat") && c.r.error === undefined && (js(c) !== undefined || /empty active category/.test(thrownBy(c))),
-    reason: "UNRESOLVED-mv-2: mjca with subsetcat: rStats.js's dimensions and inertias of the subset analysis differ from the ca package's (R keeps J - Q dimensions of the full table where rStats.js has J_sub - Q_sub; the adjusted inertias differ, 0.093 against 0.141; rStats.js stops with \"empty active category\" on a subset whose category has no row where R fits)",
+    reason: "UNRESOLVED-mv-2 (narrowed in 1.47.0; 1 R experiment, the help, experiments/w147/w3/45a-help-mjca.txt): mjca with subsetcat. Since 1.47.0 rStats.js keeps rows without a category of the subset and up to min(J_sub, J - Q) dimensions (the subset matrix is centred with the full masses): the Burt subset analysis (#566) then has the ca package's singular values (the squares of the subset matrix's), inertias and column results, but not its row coordinates (R puts a row without a subset category at 0; for the others neither the barycentre of the categories' standard or principal coordinates nor rStats.js's u / sqrt(r) gives R's; experiments/w147/w3/c66-mjca-subset.mts). With lambda indicator (#513) R's singular values are those of the full analysis (the subset not used; rStats.js 3 dimensions of the subset matrix); with adjusted (#577) R's subset inertias (0.14125, 0.04254) are not (Q / (Q - 1)) (lambda - 1 / Q) of the subset's or the full analysis's lambda (0.0932, 0.0423 of the subset's)",
   },
   {
     fn: "mjca",
-    when: (c) => ((c.opts.lambda ?? "adjusted") === "adjusted" || given(c, "supcol")) && js(c) !== undefined && c.r.error === undefined && !given(c, "subsetcat"),
-    reason: "UNRESOLVED-mv-3: mjca's adjusted lambda on small data and the supplementary categories (any lambda): rStats.js's colcor (above 1: 1.427 where R has 0.908) and the supplementary categories' coordinates (Burt: 2.10 where R has 0.35) differ from the ca package's",
+    when: (c) => supFromFirstColumns(c),
+    reason: "D1529 (r-bug, suspected; UNRESOLVED-mv-3 until 1.47.0): ca's mjca with the adjusted or Burt lambda and a supplementary variable before an active one: R's supplementary categories' coordinates are those of the first J columns of their Burt rows (the categories in the table's order, supplementary ones among them) taken as the J active categories' (checked: R's coordinates by that rule from rStats.js's active ones); the same data with the supplementary variables last gives rStats.js's (experiments/w147/w3/30-mjca-supcol.R)",
   },
 ];
 

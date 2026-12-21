@@ -76,6 +76,7 @@ interface Split {
  *
  * @param x - the values
  * @param k - the number of clusters, or the range `[kmin, kmax]` to choose from (default `[1, 9]`)
+ * @param options - optional observation weights for weighted one-dimensional clustering
  * @category Multivariate analysis
  * @example
  * ```ts

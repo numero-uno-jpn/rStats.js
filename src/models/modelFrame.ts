@@ -52,6 +52,11 @@ export interface ModelFrameOptions {
   dropUnusedLevels?: boolean;
   /** Variables of several columns (the calls poly(), ns(), bs() of a formula), by name; a row is missing when any column is NaN */
   matrices?: Record<string, { cols: readonly (readonly number[])[]; names: readonly string[] }>;
+  /**
+   * Rows of variables made from a column with levels given (the survival formulas' Surv event, strata(), cluster(),
+   * frailty()) that are missing because the value is not among those levels: dataUsage records them as "notInLevels"
+   */
+  notInLevels?: Readonly<Record<string, readonly boolean[]>>;
 }
 
 /** Comparison of strings by code point (not by UTF-16 code unit) */
@@ -181,7 +186,9 @@ export function modelFrame(data: DataFrame, names: readonly string[], options: M
       const missing = Array.from({ length: n }, (_, r) => m.cols.some((c) => Number.isNaN(c[r]!)));
       return { v: { kind: "matrix", colNames: [...m.names], columns: m.cols.map((c) => Array.from(c)) } as FrameVariable, missing };
     }
-    return convert(v, cols[i]!, levels !== undefined && Object.hasOwn(levels, v) ? levels[v] : undefined);
+    const c = convert(v, cols[i]!, levels !== undefined && Object.hasOwn(levels, v) ? levels[v] : undefined);
+    const given = options.notInLevels !== undefined && Object.hasOwn(options.notInLevels, v) ? options.notInLevels[v] : undefined;
+    return given === undefined ? c : { ...c, notInLevels: c.missing.map((m, r) => m && (c.notInLevels?.[r] === true || given[r] === true)) };
   });
   let weights: number[] | undefined;
   if (w !== undefined) {

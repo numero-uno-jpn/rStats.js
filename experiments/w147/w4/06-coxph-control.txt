@@ -1,0 +1,25 @@
+eps 1e-09      toler.chol default    : -
+eps 1e-09      toler.chol 1e-13      : -
+eps 1e-09      toler.chol 1.818989e-12 : -
+eps 1e-09      toler.chol 1e-11      : -
+eps 1e-09      toler.chol 1e-06      : For numerical accuracy, tolerance should be < eps
+eps 1e-11      toler.chol default    : -
+eps 1e-11      toler.chol 1e-13      : -
+eps 1e-11      toler.chol 1.818989e-12 : -
+eps 1e-11      toler.chol 1e-11      : For numerical accuracy, tolerance should be < eps
+eps 1e-11      toler.chol 1e-06      : For numerical accuracy, tolerance should be < eps
+eps 1.81899e-12 toler.chol default    : For numerical accuracy, tolerance should be < eps
+eps 1.81899e-12 toler.chol 1e-13      : -
+eps 1.81899e-12 toler.chol 1.818989e-12 : For numerical accuracy, tolerance should be < eps
+eps 1.81899e-12 toler.chol 1e-11      : For numerical accuracy, tolerance should be < eps
+eps 1.81899e-12 toler.chol 1e-06      : For numerical accuracy, tolerance should be < eps
+eps 1e-12      toler.chol default    : For numerical accuracy, tolerance should be < eps
+eps 1e-12      toler.chol 1e-13      : -
+eps 1e-12      toler.chol 1.818989e-12 : For numerical accuracy, tolerance should be < eps
+eps 1e-12      toler.chol 1e-11      : For numerical accuracy, tolerance should be < eps
+eps 1e-12      toler.chol 1e-06      : For numerical accuracy, tolerance should be < eps
+toler.inf only: - 
+iter.max 0: - 
+summary std.err      : 0.06364729581 0.08848138264 0.1074317752 
+curve std.err * surv : 0.06364729581 0.08848138264 0.1074317752 
+curve std.err        : 0.07367410219 0.1294765042 0.2450377359 

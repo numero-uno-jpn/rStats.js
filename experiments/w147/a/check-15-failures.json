@@ -1,0 +1,18 @@
+[
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates a catalogued warning in every built-in locale",
+  "message": "AssertionError: expected [ 'glm.fit: アルゴリズムが収束しませんでした', …(6) ] to deeply equal [ 'glm.fit: アルゴリズムが収束しませんでした', …(6) ]"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) requires every typed warning template to match exactly one pattern with one capture per placeholder",
+  "message": "AssertionError: expected +0 to be 1 // Object.is equality"
+ },
+ {
+  "test": "test/warningInventory.test.ts > warning inventory baseline (WA6) translates every catalog entry in all eight locales and preserves every placeholder value",
+  "message": "AssertionError: expected 'a' not to be 'a' // Object.is equality"
+ },
+ {
+  "test": "test/warningJapaneseSpacing.test.ts > Japanese warning typography uses glossary spacing and half-width parentheses in every translation",
+  "message": "Error: htest.cronbach.items-negatively-correlated: missing Japanese/ASCII space near 一部の項目は第1主成分と負に相関している"
+ }
+]

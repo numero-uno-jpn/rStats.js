@@ -144,7 +144,7 @@ export interface RmaControl {
   stepadj?: number;
   /** The relative tolerance of the root search of the PM and PMM estimators (default 1e-14). */
   tol?: number;
-  /** The upper end of the root search for tau^2 of the EB, PM and PMM estimators. */
+  /** The upper end of the root search for tau^2 of the PM and PMM estimators (not EB's, as metafor). */
   tau2Max?: number;
 }
 /** A moderator matrix with optional column and row names.
@@ -682,7 +682,10 @@ function tauEstimate(
   // (before 1.20.0 the root search returned NaN here)
   if ((method === "EB" || method === "PM") && qFunction(0) <= 0) return 0;
   if (method === "EB") {
-    const hi = control.tau2Max ?? Math.max(100, (10 * raw) / k);
+    // (tau2Max bounds the search of PM, PMM and GENQM only, as metafor's (its EB is a Fisher scoring): the interval
+    // is widened as PM's; 1.47.0 W4, fuzz1351-gaps-meta: EB's root beyond a given tau2Max was NaN)
+    let hi = Math.max(100, (10 * raw) / k);
+    while (qFunction(hi) > 0 && hi < Number.MAX_VALUE / 4) hi *= 2;
     return Math.max(0, root(qFunction, 0, hi, 1e-14));
   }
   if (method === "PM") {
@@ -952,7 +955,9 @@ function hedgesCorrection(df: number): number {
 }
 
 /**
- * Computes study-level effect sizes and sampling variances. Equivalent to `metafor::escalc()` in R.
+ * Computes study-level effect sizes and sampling variances. A missing value (NaN) gives NaN in the yi and vi it enters,
+ * as metafor's NA (before 1.47.0 the measures MD and SMD stopped on it).
+ * Equivalent to `metafor::escalc()` in R.
  *
  * @param measure One of RR, OR, RD, MD, SMD or ZCOR.
  * @param options Study-level counts, means, standard deviations, sample sizes or correlations.
@@ -1012,7 +1017,8 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
       const r = data[0]![i]!,
         size = data[1]![i]!;
       if (Math.abs(r) > 1) throw new RangeError("One or more correlations are > 1 or < -1.");
-      if (!(size > 3)) {
+      // (a missing ni: vi NA without metafor's warning, experiments/w147/w1num2/01-meta-missing.txt)
+      if (!(size > 3) && !Number.isNaN(size)) {
         warnings.push("Cannot estimate the sampling variance when ni <= 3.");
         y = Math.atanh(r);
         v = NaN;
@@ -1027,7 +1033,10 @@ export function escalc(measure: EscalcMeasure, options: EscalcOptions): EscalcRe
         m2 = data[3]![i]!,
         sd2 = data[4]![i]!,
         n2 = data[5]![i]!;
-      if (!(n1 > 1 && n2 > 1 && sd1 >= 0 && sd2 >= 0))
+      // a missing value (NaN) gives NaN where it enters, as metafor's NA (1.47.0, D1425: before, an error); the values
+      // given are checked as before
+      const given = (x: number, ok: boolean): boolean => Number.isNaN(x) || ok;
+      if (!(given(n1, n1 > 1) && given(n2, n2 > 1) && given(sd1, sd1 >= 0) && given(sd2, sd2 >= 0)))
         throw new RangeError("invalid means, standard deviations, or sample sizes");
       if (measure === "MD") {
         y = m1 - m2;
@@ -1227,7 +1236,17 @@ function escalcCounts(measure: "IRR" | "IRD" | "PLO" | "PLN" | "PR" | "IRLN", op
       y = a === 0 ? NaN : Math.log(a) - Math.log(t);
       v = 1 / a;
     }
-    if (!Number.isFinite(v) || Number.isNaN(y)) {
+    // (a study with a missing count or time keeps the vi its other values give, as metafor: IRR with a missing time,
+    // IRLN with a missing ti; experiments/w147/w1num2/01-meta-missing.txt)
+    const missingInput = [x1[i]!, t1[i]!, ...(two ? [x2[i]!, t2[i]!] : [])].some(Number.isNaN);
+    if (missingInput) {
+      // (its yi is NA; an infinite vi, a zero count without a correction, is recoded with the warning)
+      if (!Number.isFinite(y)) y = NaN;
+      if (Math.abs(v) === Infinity) {
+        infinite = true;
+        v = NaN;
+      }
+    } else if (!Number.isFinite(v) || Number.isNaN(y)) {
       if (y === -Infinity || y === Infinity || v === Infinity) infinite = true;
       y = NaN;
       v = NaN;

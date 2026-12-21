@@ -1041,3 +1041,96 @@
 | per-row output | 行ごとの出力 | 1.43.0 |
 | extractor function | 取り出しの関数 | 1.43.0。残差・当てはめ値・影響の指標など |
 | incomplete row | 不完全な行 | 1.43.0 以前から |
+
+
+### 1.47.0 の API 説明で追加した語
+
+既存の訳語に合わせ、同じ候補の重複は統合しました。「(要確認)」は意味または日本語の定着度に確認が残る語です。
+
+| 英語 | 日本語 | 注記 |
+|---|---|---|
+| tail / log-probability convention | 裾・対数確率の指定 | 1.47.0。分布関数の tail と log.p の指定 |
+| support endpoints | 台の端点 | 1.47.0。分布の台の両端 |
+| operating characteristics | 動作特性 | 1.47.0。選択計画の評価 |
+| estimated-marginal-means grid | 推定周辺平均のグリッド | 1.47.0。emmeans |
+| reference grid | 参照グリッド | 1.47.0。emmeans |
+| marginal trend | 周辺傾向 | 1.47.0。emtrends |
+| plotting position | プロット位置 | 1.47.0。確率プロット |
+| control limits | 管理限界 | 1.47.0。管理図 |
+| run (in control charts) | 連 | 1.47.0。管理図の連の規則 |
+| normal scores | 正規スコア | 1.47.0。正規確率プロット |
+| overdispersion | 過分散 | 1.47.0。計数データの管理図 |
+| endpoint (of an interval) | 端点 | 1.47.0。区間の端 |
+| column-oriented | 列指向 | 1.47.0。列を中心とするデータフレーム形式 |
+| records (rows) | レコード | 1.47.0。行オブジェクト |
+| operand (scalar, vector, or matrix operand) | 演算対象 | 1.47.0。算術関数の入力 |
+| conformable (dimensions) | 整合する (次元) | 1.47.0。行列演算の次元条件 |
+| fill value (scalar) | 埋め値 | 1.47.0。行列の初期値 |
+| study-level | 研究単位 | 1.47.0。研究ごとの効果推定値 |
+| person-time | 人時間 (要確認) | 1.47.0。発生率メタ分析。単位 (人年・人月など) に応じた表記は要確認 |
+| inactive component | 非活性成分 (要確認) | 1.47.0。ネットワークメタ分析の discomb。意味の確認が必要 |
+| generalized Q statistic | 一般化 Q 統計量 | 1.47.0。メタ分析 |
+| Harbord/Peters test | Harbord/Peters 検定 | 1.47.0。人名は英字のまま |
+| design matrix | 計画行列 | 1.47.0。回帰モデルの説明変数行列 |
+| pooled estimate | 統合推定値 | 1.47.0。メタ分析 |
+| common effect(s) | 共通効果 | 1.47.0。メタ分析のモデル |
+| outcome | アウトカム | 1.47.0。評価する結果変数 |
+| null proportion / null rate | 帰無比率 / 帰無率 | 1.47.0。比率・率の帰無仮説 |
+| funnel plot | ファンネルプロット | 1.47.0。出版バイアスの評価 |
+| arm (of a study) | 試験群 | 1.47.0。研究内の群。一般的な group の「群」と区別 |
+| inactive treatments | 非活性な処理 (要確認) | 1.47.0。ネットワークメタ分析。表示上の意味は要確認 |
+| fill (trim-and-fill) | 補填 | 1.47.0。trim-and-fill 法 |
+| prespecified | 事前規定された | 1.47.0。解析前に指定した値 |
+| Kaiser normalisation | Kaiser の正規化 | 1.47.0。因子分析 |
+| dissimilarity | 非類似度 | 1.47.0。非類似度行列。距離と区別 |
+| labeled observation table | ラベル付き観測値表 | 1.47.0。Sammon 写像の入力 |
+| stress (minimization) | ストレス最小化 | 1.47.0。Sammon 写像の目的関数 |
+| target pattern (promax) | 目標パターン | 1.47.0。promax 回転 |
+| scale matrix | 尺度行列 | 1.47.0。Wishart 分布 |
+| horizontal asymptote | 水平漸近線 | 1.47.0。自己開始モデル |
+| log rate constant | 対数率定数 | 1.47.0。薬物動態モデル |
+| amplitude | 振幅 | 1.47.0。指数成分 |
+| administered dose | 投与量 | 1.47.0。薬物動態モデル |
+| clearance | クリアランス | 1.47.0。薬物動態 |
+| absorption rate constant | 吸収速度定数 | 1.47.0。薬物動態 |
+| elimination rate constant | 消失速度定数 | 1.47.0。薬物動態 |
+| transition (width, midpoint) | 移行幅・中点 (要確認) | 1.47.0。4 パラメータロジスティックモデルのパラメータ表記は要確認 |
+| class (in discriminant analysis) | クラス | 1.47.0。判別分析。群と区別 |
+| supplementary points | 補助点 | 1.47.0。対応分析 |
+| additive correction | 加法補正 | 1.47.0。多次元尺度構成法 |
+| cut height | カット高 | 1.47.0。樹形図の切断高 |
+| linkage method | 連結法 | 1.47.0。階層的クラスタリング |
+| initial configuration | 初期配置 | 1.47.0。多次元尺度構成法 |
+| target dimension | 目標次元 | 1.47.0。多次元尺度構成法 |
+| labeled table | ラベル付き表 | 1.47.0。対応分析などの入力 |
+| nonnegative contingency table | 非負の分割表 | 1.47.0。対応分析の入力 |
+| overload | オーバーロード | 1.47.0。JavaScript の関数シグネチャ |
+| paired / unpaired (test) | 対応のある / 対応のない検定 | 1.47.0。標本の対応 |
+| upper asymptote | 上側漸近値 | 1.47.0。成長曲線 |
+| Michaelis constant | ミカエリス定数 | 1.47.0。Michaelis-Menten モデル |
+| precision (parameter of beta regression) | 精度パラメータ | 1.47.0。ベータ回帰。分散と区別 |
+| working correlation | 作業相関 | 1.47.0。GEE |
+| wave (column) | 時点 (要確認) | 1.47.0。縦断データの列。wave の意味はデータ設計により異なる |
+| log-linear model | 対数線形モデル | 1.47.0。対数線形分析 |
+| negative log-likelihood | 負の対数尤度 | 1.47.0。最尤推定 |
+| fixed parameters (in mle) | 固定パラメータ | 1.47.0。最尤推定 |
+| quasi-variance | 準分散 | 1.47.0。準分散法 |
+| multinomial model | 多項モデル | 1.47.0。多項分布のモデル |
+| latent response | 潜在応答変数 | 1.47.0。Tobit モデル |
+| innovations | イノベーション | 1.47.0。時系列モデルの innovation |
+| burn-in | バーンイン期間 | 1.47.0。初期値の影響を除く期間 |
+| matched set | マッチ集合 (要確認) | 1.47.0。条件付きロジスティック回帰。日本語の定着語は要確認 |
+| event indicator | イベント指示変数 | 1.47.0。生存時間解析 |
+| forecast horizon | 予測期間 | 1.47.0。時系列予測 |
+| diffuse initialization | 拡散初期化 | 1.47.0。状態空間モデル |
+| Box-Cox bias adjustment | Box-Cox バイアス補正 | 1.47.0。予測値のバイアス補正 |
+| seasonal period / seasonal frequency | 季節周期 | 1.47.0。季節性の周期。重複候補を統合 |
+| centered (moving average) | 中心化 (移動平均) | 1.47.0。移動平均の中心化 |
+| innovation (variance) | イノベーション (分散) | 1.47.0。時系列モデル |
+| runs test | 連検定 | 1.47.0。Wald-Wolfowitz の検定 |
+| training prefix | 訓練用の先頭部分 (要確認) | 1.47.0。時系列交差検証。用語としての定着は要確認 |
+| seasonal unit root | 季節単位根 | 1.47.0。時系列 |
+| unit root | 単位根 | 1.47.0。時系列 |
+| stationarity test | 定常性検定 | 1.47.0。時系列 |
+| seasonal adjustment | 季節調整 | 1.47.0。時系列 |
+| hidden unit | 隠れユニット | 1.47.0。ニューラルネットワーク |

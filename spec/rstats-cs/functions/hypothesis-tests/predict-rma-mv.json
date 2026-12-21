@@ -154,17 +154,28 @@
                 "description": "Confidence level in percent (default: the fit's); as metafor, a value in (0.5, 1) is a proportion and one in (0, 0.5] an alpha.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value > 0",
+                    "message": "options.level must be > 0",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
                 "provenance": {
                   "conditional": "llm",
+                  "constraints": "llm",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "constraints"
-                ]
+                }
               },
               {
                 "id": "robust",
@@ -226,14 +237,142 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "pred",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The predicted values.",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The standard errors of the predicted values.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.lb",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The lower bounds of the confidence intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.ub",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The upper bounds of the confidence intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pi.lb",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The lower bounds of the prediction intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pi.ub",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The upper bounds of the prediction intervals.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tau2.level",
+        "type": "typescript-type",
+        "tsType": "(null | string)[]",
+        "description": "The inner level whose tau^2 entered each prediction interval (null when there is no level).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "gamma2.level",
+        "type": "typescript-type",
+        "tsType": "(null | string)[]",
+        "description": "The inner level whose gamma^2 entered each prediction interval (null when there is no level).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit. metafor gives none\nof its own here (experiments/check134-C2-rma.json).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -241,23 +380,143 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
-    "conditions": [],
-    "warnings": [],
+    "conditions": [
+      {
+        "when": "tau2Levels and gamma2Levels are given for a fit with both tau² and gamma² terms, but only one of them is given",
+        "message": "Either specify both of 'tau2.levels' and 'gamma2.levels' or neither.",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  -0.1,
+                  0,
+                  0.1,
+                  0.5,
+                  0.4
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04,
+                  0.02,
+                  0.03,
+                  0.05,
+                  0.02
+                ],
+                {
+                  "random": "~ 1 | district/school",
+                  "data": {
+                    "district": [
+                      1,
+                      1,
+                      1,
+                      2,
+                      2,
+                      2,
+                      3,
+                      3
+                    ],
+                    "school": [
+                      1,
+                      2,
+                      3,
+                      1,
+                      2,
+                      3,
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "tau2Levels": [
+                1
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "newmods is given with rows for an intercept-only model, so its length does not match the number of moderator coefficients (zero)",
+        "message": "Dimensions of 'newmods' (1) do not match the number of coefficients (0).",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {
+              "$call": "rmaMv",
+              "args": [
+                [
+                  0.1,
+                  0.3,
+                  0.2,
+                  -0.1
+                ],
+                [
+                  0.02,
+                  0.03,
+                  0.02,
+                  0.04
+                ]
+              ]
+            },
+            {
+              "newmods": [
+                [
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "meta.rma-robust.levels-ignored",
+        "when": "tau2.levels or gamma2.levels are given but fitted values rather than predictions for new moderators are requested",
+        "message": "Arguments 'tau2.levels' and 'gamma2.levels' ignored when obtaining fitted values.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
-      "conditions": "scaffold",
+      "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "conditions",
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

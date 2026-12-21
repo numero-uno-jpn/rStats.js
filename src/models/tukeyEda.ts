@@ -153,7 +153,10 @@ export interface LineResult {
  * @param options Controls the number of robust fitting iterations (`iter`).
  * @category Regression
  */
-export function line(x: readonly number[], y?: readonly number[], options: { /** The number of fits: 1 is the resistant line itself, each further one corrects the slope by the residuals' medians. Default `1`. A positive integer. */ iter?: number } = {}): LineResult {
+export function line(x: readonly number[], y?: readonly number[], options: {
+  /** The number of fits: 1 is the resistant line itself, each further one corrects the slope by the residuals' medians. Default `1`. A positive integer. */
+  iter?: number;
+} = {}): LineResult {
   checkOptions(options, LINE_KEYS, "line"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   y = naNumbers(y); // generated: na-normalize.mjs

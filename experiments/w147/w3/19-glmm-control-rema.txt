@@ -1,0 +1,32 @@
+== 1: case 395
+epsilon 1e-08 : QE.Wld 6.86458746776 
+epsilon 1e-10 : QE.Wld 6.86443913383 
+epsilon 1e-12 : QE.Wld 6.84882636439 
+epsilon 1e-14 : QE.Wld 7.41051829825 
+== 1: case 580
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+default control: QE.Wld 28.9220901018 QE.LRT 132.002173151 
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+  warning: Cannot invert the Hessian for the saturated model. 
+the experiment's control: QE.Wld            NA QE.LRT 132.002173152 
+  warning: Cannot invert the Hessian for the saturated model. 
+the experiment's control, add 1/2 only0: QE.Wld            NA 
+== 2: two double-zero tables, drop00
+  warning: 2 studies with NAs omitted from model fitting. 
+  warning: Some yi/vi values are NA. 
+== 3: case 18 (rma, REML, no intercept)
+default: tau2 1716.33689473 iter logLik REML -46.7145633534 
+tau2 fixed 1716.337 : REML logLik -46.7145633534 
+tau2 fixed 1879.667 : REML logLik -46.695395913 
+tau2 fixed 1500 : REML logLik -46.8190557517 
+tau2 fixed 1800 : REML logLik -46.6996772637 
+tau2 fixed 2000 : REML logLik -46.7038827312 
+tau2 fixed 2500 : REML logLik -46.8621714785 
+init 1 : tau2 1716.33689473 iter logLik -46.7145633534 
+init 100 : tau2 1716.33689473 iter logLik -46.7145633534 
+init 1879 : tau2 1716.33689473 iter logLik -46.7145633534 
+init 5000 : tau2 1716.33689473 iter logLik -46.7145633534 
+optim BFGS: tau2 1716.33689473 logLik -46.7145633534 
+ML: tau2 1544.70174733 

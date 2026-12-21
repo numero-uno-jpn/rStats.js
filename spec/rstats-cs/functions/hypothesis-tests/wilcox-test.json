@@ -749,6 +749,12 @@
     ],
     "fuzz": [
       {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "wilcox.test",
+        "cases": 108
+      },
+      {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-group",
         "rFunction": "wilcox.test",

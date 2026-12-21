@@ -31,6 +31,7 @@ const RWEIBULL_KEYS = ["scale"] as const;
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param options.min Lower limit. Default `0`.
  * @param options.max Upper limit. Default `1`.
+ * @param options Lower and upper limits of the interval.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -42,7 +43,7 @@ const RWEIBULL_KEYS = ["scale"] as const;
  *
  * @category Random numbers
  */
-export function runif(n: number, options: { min?: number; max?: number } = {}): number[] {
+export function runif(n: number, options: { /** Lower limit. Default `0`. */ min?: number; /** Upper limit. Default `1`. */ max?: number } = {}): number[] {
   checkOptions(options, RUNIF_KEYS, "runif"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["min", "max"]); // generated: na-normalize.mjs
@@ -74,6 +75,7 @@ export function rnorm1(mean: number, sd: number): number {
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param options.mean Mean. Default `0`.
  * @param options.sd Standard deviation. Default `1`.
+ * @param options Mean and standard deviation settings.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -85,7 +87,7 @@ export function rnorm1(mean: number, sd: number): number {
  *
  * @category Random numbers
  */
-export function rnorm(n: number, options: { mean?: number; sd?: number } = {}): number[] {
+export function rnorm(n: number, options: { /** Mean. Default `0`. */ mean?: number; /** Standard deviation. Default `1`. */ sd?: number } = {}): number[] {
   checkOptions(options, RNORM_KEYS, "rnorm"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mean", "sd"]); // generated: na-normalize.mjs
@@ -98,6 +100,7 @@ export function rnorm(n: number, options: { mean?: number; sd?: number } = {}): 
  *
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param options.rate Rate. Default `1`.
+ * @param options Rate parameter settings.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -108,7 +111,7 @@ export function rnorm(n: number, options: { mean?: number; sd?: number } = {}): 
  *
  * @category Random numbers
  */
-export function rexp(n: number, options: { rate?: number } = {}): number[] {
+export function rexp(n: number, options: { /** Rate parameter. Default `1`. */ rate?: number } = {}): number[] {
   checkOptions(options, REXP_KEYS, "rexp"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["rate"]); // generated: na-normalize.mjs
@@ -129,6 +132,7 @@ export function rexp(n: number, options: { rate?: number } = {}): number[] {
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param options.meanlog Mean on the log scale. Default `0`.
  * @param options.sdlog Standard deviation on the log scale. Default `1`.
+ * @param options Mean and standard deviation on the log scale.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -139,7 +143,7 @@ export function rexp(n: number, options: { rate?: number } = {}): number[] {
  *
  * @category Random numbers
  */
-export function rlnorm(n: number, options: { meanlog?: number; sdlog?: number } = {}): number[] {
+export function rlnorm(n: number, options: { /** Mean on the log scale. Default `0`. */ meanlog?: number; /** Standard deviation on the log scale. Default `1`. */ sdlog?: number } = {}): number[] {
   checkOptions(options, RLNORM_KEYS, "rlnorm"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["meanlog", "sdlog"]); // generated: na-normalize.mjs
@@ -156,6 +160,7 @@ export function rlnorm(n: number, options: { meanlog?: number; sdlog?: number } 
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param options.location Location. Default `0`.
  * @param options.scale Scale. Default `1`.
+ * @param options Location and scale settings.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -166,7 +171,7 @@ export function rlnorm(n: number, options: { meanlog?: number; sdlog?: number } 
  *
  * @category Random numbers
  */
-export function rlogis(n: number, options: { location?: number; scale?: number } = {}): number[] {
+export function rlogis(n: number, options: { /** Location parameter. Default `0`. */ location?: number; /** Scale parameter. Default `1`. */ scale?: number } = {}): number[] {
   checkOptions(options, RLOGIS_KEYS, "rlogis"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
@@ -191,6 +196,7 @@ export function rlogis(n: number, options: { location?: number; scale?: number }
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param options.location Location. Default `0`.
  * @param options.scale Scale. Default `1`.
+ * @param options Location and scale settings.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -201,7 +207,7 @@ export function rlogis(n: number, options: { location?: number; scale?: number }
  *
  * @category Random numbers
  */
-export function rcauchy(n: number, options: { location?: number; scale?: number } = {}): number[] {
+export function rcauchy(n: number, options: { /** Location parameter. Default `0`. */ location?: number; /** Scale parameter. Default `1`. */ scale?: number } = {}): number[] {
   checkOptions(options, RCAUCHY_KEYS, "rcauchy"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["location", "scale"]); // generated: na-normalize.mjs
@@ -219,6 +225,7 @@ export function rcauchy(n: number, options: { location?: number; scale?: number 
  * @param n Number of values to generate (fractions are truncated, as in R).
  * @param shape Shape parameter (required, as in R).
  * @param options.scale Scale. Default `1`.
+ * @param options Scale parameter settings.
  * @returns An array of `n` values; `NaN` for invalid parameters.
  *
  * @example
@@ -229,7 +236,7 @@ export function rcauchy(n: number, options: { location?: number; scale?: number 
  *
  * @category Random numbers
  */
-export function rweibull(n: number, shape: number, options: { scale?: number } = {}): number[] {
+export function rweibull(n: number, shape: number, options: { /** Scale parameter. Default `1`. */ scale?: number } = {}): number[] {
   checkOptions(options, RWEIBULL_KEYS, "rweibull"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   shape = naNumber(shape); // generated: na-normalize.mjs

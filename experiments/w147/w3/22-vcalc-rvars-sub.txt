@@ -1,0 +1,79 @@
+A clusters 1 1 2 2 3 3, sub 1 2 1 2 1 2, 2 rvars : error There are 2 variables specified via 'rvars', but no cluster with this many rows. 
+B the same, sub all 1 :
+
+     1    2    3    4    5    6 
+1 0.50 0.15    .    .    .    . 
+2 0.15 0.50    .    .    .    . 
+3    .    . 0.50 0.15    .    . 
+4    .    . 0.15 0.50    .    . 
+5    .    .    .    . 0.50 0.15 
+6    .    .    .    . 0.15 0.50 
+
+C no subgroup :
+
+     1    2    3    4    5    6 
+1 0.50 0.15    .    .    .    . 
+2 0.15 0.50    .    .    .    . 
+3    .    . 0.50 0.15    .    . 
+4    .    . 0.15 0.50    .    . 
+5    .    .    .    . 0.50 0.15 
+6    .    .    .    . 0.15 0.50 
+
+D sub 1 1 1 1 1 2 (one cluster split) :
+
+     1    2    3    4    5    6 
+1 0.50 0.15    .    .    .    . 
+2 0.15 0.50    .    .    .    . 
+3    .    . 0.50 0.15    .    . 
+4    .    . 0.15 0.50    .    . 
+5    .    .    .    . 0.50    . 
+6    .    .    .    .    . 0.15 
+
+E sizes 2 1 4, no subgroup, 4 rvars :
+
+      1     2     3     4     5     6     7 
+1 0.100 0.085     .     .     .     .     . 
+2 0.085 0.200     .     .     .     .     . 
+3     .     . 0.300     .     .     .     . 
+4     .     .     . 0.100 0.113 0.087 0.100 
+5     .     .     . 0.113 0.200 0.122 0.141 
+6     .     .     . 0.087 0.122 0.300 0.277 
+7     .     .     . 0.100 0.141 0.277 0.400 
+
+F sizes 2 1 4, sub 1 1 1 1 1 2 2, 4 rvars : error There are 4 variables specified via 'rvars', but no cluster with this many rows. 
+  warning: The var-cov matrix appears to be not positive definite in cluster 3.2. 
+G sizes 2 1 4, sub 1 1 1 1 1 2 2, 2 rvars :
+
+      1     2     3     4     5     6     7 
+1 0.100 0.085     .     .     .     .     . 
+2 0.085 0.200     .     .     .     .     . 
+3     .     . 0.300     .     .     .     . 
+4     .     .     . 0.100 0.113     .     . 
+5     .     .     . 0.113 0.200     .     . 
+6     .     .     .     .     . 0.150 0.173 
+7     .     .     .     .     . 0.173 0.200 
+
+H sizes 2 1 4, sub 1 2 1 1 2 1 2, 2 rvars :
+
+      1     2     3     4     5     6     7 
+1 0.100     .     .     .     .     .     . 
+2     . 0.120     .     .     .     .     . 
+3     .     . 0.300     .     .     .     . 
+4     .     .     . 0.100 0.071     .     . 
+5     .     .     . 0.071 0.100     .     . 
+6     .     .     .     .     . 0.240 0.173 
+7     .     .     .     .     . 0.173 0.200 
+
+I sizes 2 1 4, sub 1 2 1 1 2 1 2, 4 rvars : error There are 4 variables specified via 'rvars', but no cluster with this many rows. 
+J sizes 2 1 4, sub 1 1 1 1 1 1 2, 4 rvars : error There are 4 variables specified via 'rvars', but no cluster with this many rows. 
+K sizes 2 1 4, sub 1 1 1 1 1 1 2, 3 rvars :
+
+      1     2     3     4     5     6     7 
+1 0.100 0.085     .     .     .     .     . 
+2 0.085 0.200     .     .     .     .     . 
+3     .     . 0.300     .     .     .     . 
+4     .     .     . 0.100 0.113 0.087     . 
+5     .     .     . 0.113 0.200 0.122     . 
+6     .     .     . 0.087 0.122 0.300     . 
+7     .     .     .     .     .     . 0.200 
+

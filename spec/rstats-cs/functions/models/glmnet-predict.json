@@ -23,17 +23,16 @@
             "tsType": "GlmnetScalarResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Fitted penalized model returned by {@link glmnet}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newx",
@@ -43,17 +42,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix for the new observations, with one row per observation.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -141,28 +139,26 @@
                 }
               }
             ],
+            "description": "See {@link GlmnetPredictOptions}; selects the penalty value and prediction type.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmnetScalarResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions): number[][]",
+        "description": "Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -175,17 +171,16 @@
             "tsType": "GlmnetMultinomialResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Fitted multinomial model returned by {@link glmnet}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newx",
@@ -195,17 +190,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix for the new observations, with one row per observation.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -266,10 +260,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "default"
-                ]
+                }
               },
               {
                 "id": "offset",
@@ -291,30 +282,28 @@
                 }
               }
             ],
+            "description": "See {@link GlmnetPredictOptions}; `type` is `\"class\"`.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",
         "tsSignature": "(fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options: GlmnetPredictOptions & { type: \"class\"; }): string[][]",
+        "description": "Predict class labels from a multinomial penalized model.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -327,17 +316,16 @@
             "tsType": "GlmnetMultinomialResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Fitted multinomial model returned by {@link glmnet}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newx",
@@ -347,17 +335,16 @@
             "tsType": "readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Predictor matrix for the new observations, with one row per observation.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -444,35 +431,33 @@
                 }
               }
             ],
+            "description": "See {@link GlmnetPredictOptions}; `type` selects the returned values.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",
         "tsSignature": "(fit: GlmnetMultinomialResult, newx: readonly (readonly number[])[], options?: GlmnetPredictOptions & { type?: \"link\" | \"nonzero\" | \"response\"; }): number[][][]",
+        "description": "Predict links, responses, or nonzero coefficients for a multinomial penalized model.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
   "semantics": {
-    "summary": "Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.",
+    "summary": "Predict from a penalized generalized linear model. Equivalent to R's `predict.glmnet()`.\nPredict class labels from a multinomial penalized model.\nPredict links, responses, or nonzero coefficients for a multinomial penalized model.",
     "details": [
       "Each row of newx must have as many entries as the columns used to fit the model, and all entries must be finite.",
       "type = \"class\" is accepted only for binomial and multinomial fits; other families throw.",
@@ -492,10 +477,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -904,10 +886,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

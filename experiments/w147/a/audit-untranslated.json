@@ -1,0 +1,1311 @@
+{
+ "$comment": "Warnings that the runtime audit (npm run warning:audit: the full Vitest run and the TSDoc examples, 1.47.0, dev/w-1.47 500a90c1) captured and translateWarning(message, localeJa()) returned unchanged. 'shape' replaces quoted parts with … and numbers with #; 'messages' are up to six of the exact captured texts; 'sources' are the reporting functions.",
+ "distinctCaptured": 2921,
+ "untranslatedMessages": 227,
+ "shapes": 115,
+ "groups": [
+  {
+   "shape": "x#: Model failed to converge with max|grad| = # (tol = #)",
+   "sources": [
+    "clmScaleTest"
+   ],
+   "messages": [
+    "x1: Model failed to converge with max|grad| = 0.012549 (tol = 1e-06)",
+    "x1: Model failed to converge with max|grad| = 0.0135822 (tol = 1e-06)",
+    "x1: Model failed to converge with max|grad| = 0.0158143 (tol = 1e-06)",
+    "x1: Model failed to converge with max|grad| = 0.0221507 (tol = 1e-06)",
+    "x1: Model failed to converge with max|grad| = 0.0270073 (tol = 1e-06)",
+    "x1: Model failed to converge with max|grad| = 0.0323094 (tol = 1e-06)"
+   ],
+   "count": 22
+  },
+  {
+   "shape": "some bootstrap runs failed (#/#)",
+   "sources": [
+    "bootMerGlmer",
+    "bootMerLmer",
+    "confintGlmer",
+    "confintLmer"
+   ],
+   "messages": [
+    "some bootstrap runs failed (1/10)",
+    "some bootstrap runs failed (1/2)",
+    "some bootstrap runs failed (1/4)",
+    "some bootstrap runs failed (1/5)",
+    "some bootstrap runs failed (2/10)",
+    "some bootstrap runs failed (2/4)"
+   ],
+   "count": 13
+  },
+  {
+   "shape": "data length [#] is not a sub-multiple or multiple of the number of rows [#]",
+   "sources": [
+    "matrix"
+   ],
+   "messages": [
+    "data length [14] is not a sub-multiple or multiple of the number of rows [4]",
+    "data length [2] is not a sub-multiple or multiple of the number of rows [3]",
+    "data length [3] is not a sub-multiple or multiple of the number of rows [2]",
+    "data length [3] is not a sub-multiple or multiple of the number of rows [4]",
+    "data length [5] is not a sub-multiple or multiple of the number of rows [2]",
+    "data length [5] is not a sub-multiple or multiple of the number of rows [3]"
+   ],
+   "count": 12
+  },
+  {
+   "shape": "variable '…' is absent, its contrast will be ignored",
+   "sources": [
+    "aov",
+    "clmm",
+    "coxme",
+    "lm",
+    "modelMatrix",
+    "step"
+   ],
+   "messages": [
+    "variable 'B' is absent, its contrast will be ignored",
+    "variable 'K' is absent, its contrast will be ignored",
+    "variable 'P' is absent, its contrast will be ignored",
+    "variable 'Q' is absent, its contrast will be ignored",
+    "variable 'id' is absent, its contrast will be ignored",
+    "variable 'A' is absent, its contrast will be ignored"
+   ],
+   "count": 10
+  },
+  {
+   "shape": "data length differs from size of matrix: [# != # x #]",
+   "sources": [
+    "matrix"
+   ],
+   "messages": [
+    "data length differs from size of matrix: [11 != 1 x 1]",
+    "data length differs from size of matrix: [2 != 1 x 1]",
+    "data length differs from size of matrix: [3 != 1 x 1]",
+    "data length differs from size of matrix: [4 != 1 x 1]",
+    "data length differs from size of matrix: [4 != 1 x 2]",
+    "data length differs from size of matrix: [5 != 1 x 1]"
+   ],
+   "count": 8
+  },
+  {
+   "shape": "# warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+   "sources": [
+    "bootMerGlmer",
+    "bootMerLmer"
+   ],
+   "messages": [
+    "1 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+    "10 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+    "2 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+    "3 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+    "4 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+    "8 warning(s): Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability."
+   ],
+   "count": 6
+  },
+  {
+   "shape": "norm=\"…\" not available here; using norm=\"…\"",
+   "sources": [
+    "kappa"
+   ],
+   "messages": [
+    "norm=\"E\" not available here; using norm=\"1\"",
+    "norm=\"F\" not available here; using norm=\"1\"",
+    "norm=\"M\" not available here; using norm=\"1\"",
+    "norm=\"e\" not available here; using norm=\"1\"",
+    "norm=\"f\" not available here; using norm=\"1\"",
+    "norm=\"m\" not available here; using norm=\"1\""
+   ],
+   "count": 6
+  },
+  {
+   "shape": "data length [#] is not a sub-multiple or multiple of the number of columns [#]",
+   "sources": [
+    "matrix"
+   ],
+   "messages": [
+    "data length [15] is not a sub-multiple or multiple of the number of columns [4]",
+    "data length [2] is not a sub-multiple or multiple of the number of columns [3]",
+    "data length [3] is not a sub-multiple or multiple of the number of columns [2]",
+    "data length [3] is not a sub-multiple or multiple of the number of columns [4]",
+    "data length [4] is not a sub-multiple or multiple of the number of columns [3]",
+    "data length [5] is not a sub-multiple or multiple of the number of columns [3]"
+   ],
+   "count": 6
+  },
+  {
+   "shape": "# observation(s) dropped due to missing values",
+   "sources": [
+    "metabias",
+    "trimfill"
+   ],
+   "messages": [
+    "1 observation(s) dropped due to missing values",
+    "2 observation(s) dropped due to missing values",
+    "3 observation(s) dropped due to missing values",
+    "4 observation(s) dropped due to missing values",
+    "6 observation(s) dropped due to missing values"
+   ],
+   "count": 5
+  },
+  {
+   "shape": "_NOT_ converged in # iterations",
+   "sources": [
+    "uniroot"
+   ],
+   "messages": [
+    "_NOT_ converged in 1000 iterations",
+    "_NOT_ converged in 2 iterations",
+    "_NOT_ converged in 3 iterations",
+    "_NOT_ converged in 4 iterations",
+    "_NOT_ converged in 5 iterations"
+   ],
+   "count": 5
+  },
+  {
+   "shape": "HC# covariances become (close to) singular if hat values are (close to) # as for observation(s) #",
+   "sources": [
+    "vcovHC"
+   ],
+   "messages": [
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 12",
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 3",
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 7",
+    "HC1 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 12",
+    "HC1 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 7"
+   ],
+   "count": 5
+  },
+  {
+   "shape": "levels has the key '…', which is not a column of the data (nor a variable of the formula): it is not used",
+   "sources": [
+    "aggregate",
+    "ansariTest",
+    "aov",
+    "clm",
+    "clmm",
+    "coxme",
+    "coxph",
+    "geeglm",
+    "glm",
+    "glmNb",
+    "glmer",
+    "ksTest",
+    "lda",
+    "lm",
+    "lmer",
+    "loglm",
+    "modelMatrix",
+    "moodTest",
+    "multinom",
+    "polr",
+    "rq",
+    "survSplit",
+    "survfit",
+    "tTest",
+    "varTest",
+    "wilcoxTest",
+    "xtabs"
+   ],
+   "messages": [
+    "levels has the key 'zz', which is not a column of the data (nor a variable of the formula): it is not used",
+    "levels has the key 'A', which is not a column of the data (nor a variable of the formula): it is not used",
+    "levels has the key 'k', which is not a column of the data (nor a variable of the formula): it is not used",
+    "levels has the key 'o', which is not a column of the data (nor a variable of the formula): it is not used"
+   ],
+   "count": 4
+  },
+  {
+   "shape": "Model may not have converged with # eigenvalues close to zero: # #",
+   "sources": [
+    "lmerContest",
+    "lmerSummary"
+   ],
+   "messages": [
+    "Model may not have converged with 2 eigenvalues close to zero: 0.0e+00 -7.4e-14",
+    "Model may not have converged with 2 eigenvalues close to zero: 1.2e-15 -1.1e-13",
+    "Model may not have converged with 2 eigenvalues close to zero: 9.8e-14 4.8e-15",
+    "Model may not have converged with 2 eigenvalues close to zero: 0.0e+00 -2.2e-15"
+   ],
+   "count": 4
+  },
+  {
+   "shape": "LAPACK routine '…': matrix is exactly singular, U[i,i]=#, i=#",
+   "sources": [
+    "lu"
+   ],
+   "messages": [
+    "LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=1",
+    "LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=2",
+    "LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=3",
+    "LAPACK routine 'dgetrf': matrix is exactly singular, U[i,i]=0, i=4"
+   ],
+   "count": 4
+  },
+  {
+   "shape": "# non-positive fis",
+   "sources": [
+    "rqAnova",
+    "rqSummary"
+   ],
+   "messages": [
+    "1 non-positive fis",
+    "2 non-positive fis",
+    "4 non-positive fis",
+    "3 non-positive fis"
+   ],
+   "count": 4
+  },
+  {
+   "shape": "medpolish() did not converge in # iterations",
+   "sources": [
+    "medpolish"
+   ],
+   "messages": [
+    "medpolish() did not converge in 0 iterations",
+    "medpolish() did not converge in 10 iterations",
+    "medpolish() did not converge in 3 iterations"
+   ],
+   "count": 3
+  },
+  {
+   "shape": "deterministic S search examined # of # elemental subsets; a high-breakdown start is not certified",
+   "sources": [
+    "rlm"
+   ],
+   "messages": [
+    "deterministic S search examined 10000 of 30876 elemental subsets; a high-breakdown start is not certified",
+    "deterministic S search examined 10000 of 31125 elemental subsets; a high-breakdown start is not certified",
+    "deterministic S search examined 9960 of 31375 elemental subsets; a high-breakdown start is not certified"
+   ],
+   "count": 3
+  },
+  {
+   "shape": "# warning(s): glmer: fitted means numerically # or # occurred: the data may be separated (no finite maximum likelihood estimates)",
+   "sources": [
+    "bootMerGlmer"
+   ],
+   "messages": [
+    "1 warning(s): glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)",
+    "2 warning(s): glmer: fitted means numerically 0 or 1 occurred: the data may be separated (no finite maximum likelihood estimates)"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "number of rows of result is not a multiple of vector length (arg #)",
+   "sources": [
+    "cbind"
+   ],
+   "messages": [
+    "number of rows of result is not a multiple of vector length (arg 1)",
+    "number of rows of result is not a multiple of vector length (arg 2)"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "only # of the first # eigenvalues are > #",
+   "sources": [
+    "cmdscale"
+   ],
+   "messages": [
+    "only 0 of the first 2 eigenvalues are > 0",
+    "only 2 of the first 3 eigenvalues are > 0"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "The following components are not uniquely identifiable: '…', '…'",
+   "sources": [
+    "discomb"
+   ],
+   "messages": [
+    "The following components are not uniquely identifiable: 'A', 'P'",
+    "The following components are not uniquely identifiable: 'C', 'D'"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "Model may not have converged with # eigenvalue close to zero: #",
+   "sources": [
+    "lmerContest",
+    "lmerSummary"
+   ],
+   "messages": [
+    "Model may not have converged with 1 eigenvalue close to zero: -8.9e-16",
+    "Model may not have converged with 1 eigenvalue close to zero: 2.3e-15"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "number of columns of result is not a multiple of vector length (arg #)",
+   "sources": [
+    "rbind"
+   ],
+   "messages": [
+    "number of columns of result is not a multiple of vector length (arg 1)",
+    "number of columns of result is not a multiple of vector length (arg 2)"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "# observations with NAs, NaNs and/or Infs deleted",
+   "sources": [
+    "supsmu"
+   ],
+   "messages": [
+    "10 observations with NAs, NaNs and/or Infs deleted",
+    "2 observations with NAs, NaNs and/or Infs deleted"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "HC# covariances become (close to) singular if hat values are (close to) # as for observation(s) #, #",
+   "sources": [
+    "vcovHC"
+   ],
+   "messages": [
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 1, 2",
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 4, 6"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "HC# covariances become (close to) singular if hat values are (close to) # as for observation(s) #, #, #",
+   "sources": [
+    "vcovHC"
+   ],
+   "messages": [
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 1, 2, 6",
+    "HC0 covariances become (close to) singular if hat values are (close to) 1 as for observation(s) 2, 3, 5"
+   ],
+   "count": 2
+  },
+  {
+   "shape": "p-value greater than printed p-value",
+   "sources": [
+    "adfTest",
+    "kpssTest",
+    "poTest"
+   ],
+   "messages": [
+    "p-value greater than printed p-value"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "p-value smaller than printed p-value",
+   "sources": [
+    "adfTest",
+    "kpssTest",
+    "poTest",
+    "ppTest"
+   ],
+   "messages": [
+    "p-value smaller than printed p-value"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "ANOVA F-tests on an essentially perfect fit are unreliable",
+   "sources": [
+    "anova"
+   ],
+   "messages": [
+    "ANOVA F-tests on an essentially perfect fit are unreliable"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly.",
+   "sources": [
+    "aovEz"
+   ],
+   "messages": [
+    "More than one observation per design cell, aggregating data using `fun_aggregate = mean`.\nTo turn off this warning, pass `fun_aggregate = mean` explicitly."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "The error SSP matrix of W is # (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+   "sources": [
+    "aovEz"
+   ],
+   "messages": [
+    "The error SSP matrix of W is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "The error SSP matrix of W:V is # (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+   "sources": [
+    "aovEz"
+   ],
+   "messages": [
+    "The error SSP matrix of W:V is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "The error SSP matrix of cond is # (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)",
+   "sources": [
+    "aovEz"
+   ],
+   "messages": [
+    "The error SSP matrix of cond is 0 (or at the rounding level of the data): no sphericity corrections (the p-values are uncorrected)"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "NAs present: setting '…' to #",
+   "sources": [
+    "arima0"
+   ],
+   "messages": [
+    "NAs present: setting 'delta' to -1"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "# warning(s): variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX",
+   "sources": [
+    "bootMerGlmer"
+   ],
+   "messages": [
+    "1 warning(s): variance-covariance matrix computed from finite-difference Hessian is\nnot positive definite or contains NA values: falling back to var-cov estimated from RX"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Chi-squared approximation may be incorrect",
+   "sources": [
+    "chisqTest",
+    "oddsRatio",
+    "pairwisePropTest",
+    "propTest"
+   ],
+   "messages": [
+    "Chi-squared approximation may be incorrect"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "the matrix is either rank-deficient or not positive definite",
+   "sources": [
+    "chol"
+   ],
+   "messages": [
+    "the matrix is either rank-deficient or not positive definite"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "jittering in bclust",
+   "sources": [
+    "classIntervals"
+   ],
+   "messages": [
+    "jittering in bclust"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "g: Not all thresholds are increasing: fit is invalid",
+   "sources": [
+    "clmNominalTest"
+   ],
+   "messages": [
+    "g: Not all thresholds are increasing: fit is invalid"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "x#: Not all thresholds are increasing: fit is invalid",
+   "sources": [
+    "clmNominalTest"
+   ],
+   "messages": [
+    "x1: Not all thresholds are increasing: fit is invalid"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "g: Model failed to converge: degenerate Hessian with negative eigenvalues",
+   "sources": [
+    "clmScaleTest"
+   ],
+   "messages": [
+    "g: Model failed to converge: degenerate Hessian with negative eigenvalues"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "x#: Model failed to converge: degenerate Hessian with negative eigenvalues",
+   "sources": [
+    "clmScaleTest"
+   ],
+   "messages": [
+    "x1: Model failed to converge: degenerate Hessian with negative eigenvalues"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability.",
+   "sources": [
+    "clmm",
+    "glmer",
+    "lmer"
+   ],
+   "messages": [
+    "Some predictor variables are on very different scales: consider rescaling. \nYou may also use (g)lmerControl(autoscale = TRUE) to improve numerical stability."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "diag(V) had non-positive or NA entries; the non-finite result may be dubious",
+   "sources": [
+    "cov2cor"
+   ],
+   "messages": [
+    "diag(V) had non-positive or NA entries; the non-finite result may be dubious"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "the true difference is on the null side: no sample size reaches the power",
+   "sources": [
+    "coxEquivalence",
+    "coxNis",
+    "twoSampleMeanEquivalence",
+    "twoSampleMeanNis",
+    "twoSampleProportionEquivalence",
+    "twoSampleProportionNis",
+    "twoSampleSurvivalEquivalence",
+    "twoSampleSurvivalNis"
+   ],
+   "messages": [
+    "the true difference is on the null side: no sample size reaches the power"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the '…' option",
+   "sources": [
+    "cronbachAlpha"
+   ],
+   "messages": [
+    "Some items were negatively correlated with the first principal component and probably \nshould be reversed.  \nTo do this, run the function again with the 'check.keys=TRUE' option"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis.",
+   "sources": [
+    "discomb",
+    "netmeta"
+   ],
+   "messages": [
+    "Comparison with missing TE / seTE or zero seTE not considered in network meta-analysis."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "NAs introduced by coercion",
+   "sources": [
+    "dist"
+   ],
+   "messages": [
+    "NAs introduced by coercion"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "One or more SMD values are unusually large (i.e., abs(yi) > #).\nMaybe SEs were used in place of SDs to compute them?",
+   "sources": [
+    "escalc"
+   ],
+   "messages": [
+    "One or more SMD values are unusually large (i.e., abs(yi) > 2).\nMaybe SEs were used in place of SDs to compute them?"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "I can't handle data with frequency greater than #. Seasonality will be ignored. Try stlf() if you need seasonal forecasts.",
+   "sources": [
+    "ets",
+    "forecast"
+   ],
+   "messages": [
+    "I can't handle data with frequency greater than 24. Seasonality will be ignored. Try stlf() if you need seasonal forecasts."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Not enough data to use damping",
+   "sources": [
+    "ets",
+    "holt"
+   ],
+   "messages": [
+    "Not enough data to use damping"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "failed to compute confidence interval in confint.free#way",
+   "sources": [
+    "free1wayConfint"
+   ],
+   "messages": [
+    "failed to compute confidence interval in confint.free1way"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "observations with zero weight not used for calculating dispersion",
+   "sources": [
+    "glmAnova",
+    "glmSummary",
+    "step"
+   ],
+   "messages": [
+    "observations with zero weight not used for calculating dispersion"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Damped Holt's method requires optimal initialization",
+   "sources": [
+    "holt"
+   ],
+   "messages": [
+    "Damped Holt's method requires optimal initialization"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "using #-norm approximation for approximate #-norm",
+   "sources": [
+    "kappa"
+   ],
+   "messages": [
+    "using 1-norm approximation for approximate 2-norm"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Coefficient may be incorrect due to ties",
+   "sources": [
+    "kendallW"
+   ],
+   "messages": [
+    "Coefficient may be incorrect due to ties"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "essentially perfect fit: test may be unreliable",
+   "sources": [
+    "kpssTest"
+   ],
+   "messages": [
+    "essentially perfect fit: test may be unreliable"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "p-value will be approximate in the presence of ties",
+   "sources": [
+    "ksTest"
+   ],
+   "messages": [
+    "p-value will be approximate in the presence of ties"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "ties should not be present for the one-sample Kolmogorov-Smirnov test",
+   "sources": [
+    "ksTest"
+   ],
+   "messages": [
+    "ties should not be present for the one-sample Kolmogorov-Smirnov test"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Ties are present. Quantiles were corrected for ties.",
+   "sources": [
+    "kwAllPairsConoverTest",
+    "kwManyOneConoverTest"
+   ],
+   "messages": [
+    "Ties are present. Quantiles were corrected for ties."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Ties are present. z-quantiles were corrected for ties.",
+   "sources": [
+    "kwAllPairsDunnTest",
+    "kwManyOneDunnTest"
+   ],
+   "messages": [
+    "Ties are present. z-quantiles were corrected for ties."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Ties are present, p-values are not corrected.",
+   "sources": [
+    "kwAllPairsNemenyiTest"
+   ],
+   "messages": [
+    "Ties are present, p-values are not corrected."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Ties are present. Chi-sq was corrected for ties.",
+   "sources": [
+    "kwAllPairsNemenyiTest"
+   ],
+   "messages": [
+    "Ties are present. Chi-sq was corrected for ties."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "group none is empty",
+   "sources": [
+    "lda"
+   ],
+   "messages": [
+    "group none is empty"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "group z is empty",
+   "sources": [
+    "lda"
+   ],
+   "messages": [
+    "group z is empty"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "probable complete loss of accuracy in modulus",
+   "sources": [
+    "lm"
+   ],
+   "messages": [
+    "probable complete loss of accuracy in modulus"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Equivalence interval does not include #.",
+   "sources": [
+    "logTOST"
+   ],
+   "messages": [
+    "Equivalence interval does not include 1."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant",
+   "sources": [
+    "logTOST",
+    "tTOST"
+   ],
+   "messages": [
+    "the standard error and interval of the standardised difference are NaN: the correlation of the pairs is undefined where x or y is constant"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "algorithm did not converge",
+   "sources": [
+    "loglin",
+    "loglm"
+   ],
+   "messages": [
+    "algorithm did not converge"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "non-empty data for zero-extent matrix",
+   "sources": [
+    "matrix"
+   ],
+   "messages": [
+    "non-empty data for zero-extent matrix"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Resampling Deming regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "Resampling Deming regression: all x coordinates in subsample identical - regression coefficients undetermined!"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Resampling LinReg regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "Resampling LinReg regression: all x coordinates in subsample identical - regression coefficients undetermined!"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Resampling PBequi regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "Resampling PBequi regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Resampling PaBa regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "Resampling PaBa regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Resampling TS regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "Resampling TS regression: x or y coordinates of all data points in subsample identical - regression coefficients undetermined!"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Resampling WLinReg regression: all x coordinates in subsample identical - regression coefficients undetermined!",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "Resampling WLinReg regression: all x coordinates in subsample identical - regression coefficients undetermined!"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "the analytical interval of the intercept is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf",
+   "sources": [
+    "mcreg"
+   ],
+   "messages": [
+    "the analytical interval of the slope is not defined for these data (too few distinct points or slopes): its limits are -Inf and Inf"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "medpolish() did not converge in # iteration",
+   "sources": [
+    "medpolish"
+   ],
+   "messages": [
+    "medpolish() did not converge in 1 iteration"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Zero values in seTE replaced by NAs.",
+   "sources": [
+    "metagen"
+   ],
+   "messages": [
+    "Zero values in seTE replaced by NAs."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Redundant predictors dropped from the model.",
+   "sources": [
+    "metareg",
+    "rma"
+   ],
+   "messages": [
+    "Redundant predictors dropped from the model."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "NA/NaN function evaluation",
+   "sources": [
+    "nlminb"
+   ],
+   "messages": [
+    "NA/NaN function evaluation"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "number of iterations exceeded; nonlinear fit did not converge",
+   "sources": [
+    "nls"
+   ],
+   "messages": [
+    "number of iterations exceeded; nonlinear fit did not converge"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "step factor reduced below minFactor",
+   "sources": [
+    "nls"
+   ],
+   "messages": [
+    "step factor reduced below minFactor"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "I can't handle data with frequency less than #. Seasonality will be ignored.",
+   "sources": [
+    "nsdiffs"
+   ],
+   "messages": [
+    "I can't handle data with frequency less than 1. Seasonality will be ignored."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "An ultra-Heywood case was detected.  Examine the results carefully",
+   "sources": [
+    "omega"
+   ],
+   "messages": [
+    "An ultra-Heywood case was detected.  Examine the results carefully"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Omega_h and Omega_asymptotic are not meaningful with one factor",
+   "sources": [
+    "omega"
+   ],
+   "messages": [
+    "Omega_h and Omega_asymptotic are not meaningful with one factor"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "-Inf replaced by maximally negative value",
+   "sources": [
+    "optim",
+    "optimize",
+    "uniroot"
+   ],
+   "messages": [
+    "-Inf replaced by maximally negative value"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Inf replaced by maximum positive value",
+   "sources": [
+    "optim",
+    "optimize",
+    "uniroot"
+   ],
+   "messages": [
+    "Inf replaced by maximum positive value"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "NA/NaN replaced by maximum positive value",
+   "sources": [
+    "optimize",
+    "uniroot"
+   ],
+   "messages": [
+    "NA/NaN replaced by maximum positive value"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "both '…' and '…' specified: ignoring '…'",
+   "sources": [
+    "pmvnorm",
+    "pmvt",
+    "qmvnorm",
+    "qmvt"
+   ],
+   "messages": [
+    "both 'corr' and 'sigma' specified: ignoring 'sigma'"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "design appears to be rank-deficient, so dropping some coefs",
+   "sources": [
+    "polr"
+   ],
+   "messages": [
+    "design appears to be rank-deficient, so dropping some coefs"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "y has fewer than # levels",
+   "sources": [
+    "polyserial"
+   ],
+   "messages": [
+    "y has fewer than 2 levels"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "both '…' and '…' were supplied: '…' will be ignored",
+   "sources": [
+    "princomp"
+   ],
+   "messages": [
+    "both 'x' and 'covmat' were supplied: 'x' will be ignored"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding",
+   "sources": [
+    "readXpt"
+   ],
+   "messages": [
+    "the blanks at the end of the file could be padding or rows of blank strings; they were read as padding"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "'…' must be at least # and has been ignored",
+   "sources": [
+    "rlm"
+   ],
+   "messages": [
+    "'c' must be at least 1.548 and has been ignored"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model.",
+   "sources": [
+    "rma",
+    "rmaGlmm",
+    "rmaMv"
+   ],
+   "messages": [
+    "Must either include an intercept and/or moderators in the model.\nCoerced an intercept into the model."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Argument '…' not relevant for this outcome measure.",
+   "sources": [
+    "rmaGlmm"
+   ],
+   "messages": [
+    "Argument 'model' not relevant for this outcome measure."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "The use of this '…' is experimental - treat results with caution.",
+   "sources": [
+    "rmaGlmm"
+   ],
+   "messages": [
+    "The use of this 'measure' is experimental - treat results with caution."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "'…' appears to be not positive definite.",
+   "sources": [
+    "rmaMv"
+   ],
+   "messages": [
+    "'V' appears to be not positive definite."
+   ],
+   "count": 1
+  },
+  {
+   "shape": "no non-missing arguments to max; returning -Inf",
+   "sources": [
+    "seSpPPVNPV"
+   ],
+   "messages": [
+    "no non-missing arguments to max; returning -Inf"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "a",
+   "sources": [
+    "someTest"
+   ],
+   "messages": [
+    "a"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "b",
+   "sources": [
+    "someTest"
+   ],
+   "messages": [
+    "b"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "c",
+   "sources": [
+    "someTest"
+   ],
+   "messages": [
+    "c"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "spline: first and last y values differ - using y[#] for both",
+   "sources": [
+    "spline"
+   ],
+   "messages": [
+    "spline: first and last y values differ - using y[1] for both"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "spline: first and last y values differ - using y[#L] for both",
+   "sources": [
+    "splinefun"
+   ],
+   "messages": [
+    "spline: first and last y values differ - using y[1L] for both"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "possible convergence problem: '…' gave code = # and message ‘NEW_X’",
+   "sources": [
+    "structTS"
+   ],
+   "messages": [
+    "possible convergence problem: 'optim' gave code = 1 and message ‘NEW_X’"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "possible convergence problem: '…' gave code = # and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’",
+   "sources": [
+    "structTS"
+   ],
+   "messages": [
+    "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: ABNORMAL_TERMINATION_IN_LNSRCH’"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "possible convergence problem: '…' gave code = # and message ‘ERROR: FACTR .LT. #’",
+   "sources": [
+    "structTS"
+   ],
+   "messages": [
+    "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: FACTR .LT. 0’"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "possible convergence problem: '…' gave code = # and message ‘ERROR: M .LE. #’",
+   "sources": [
+    "structTS"
+   ],
+   "messages": [
+    "possible convergence problem: 'optim' gave code = 52 and message ‘ERROR: M .LE. 0’"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "# observation with NA, NaN or Inf deleted",
+   "sources": [
+    "supsmu"
+   ],
+   "messages": [
+    "1 observation with NA, NaN or Inf deleted"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "Exponential has a fixed scale, user specified value ignored",
+   "sources": [
+    "survreg"
+   ],
+   "messages": [
+    "Exponential has a fixed scale, user specified value ignored"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "_NOT_ converged in # iteration",
+   "sources": [
+    "uniroot"
+   ],
+   "messages": [
+    "_NOT_ converged in 1 iteration"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "HC# covariances are numerically unstable for hat values close to # (and undefined if exactly #) as for observation(s) #",
+   "sources": [
+    "vcovHC"
+   ],
+   "messages": [
+    "HC3 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 8"
+   ],
+   "count": 1
+  },
+  {
+   "shape": "HC# covariances are numerically unstable for hat values close to # (and undefined if exactly #) as for observation(s) #, #, #",
+   "sources": [
+    "vcovHC"
+   ],
+   "messages": [
+    "HC5 covariances are numerically unstable for hat values close to 1 (and undefined if exactly 1) as for observation(s) 3, 4, 5"
+   ],
+   "count": 1
+  }
+ ]
+}

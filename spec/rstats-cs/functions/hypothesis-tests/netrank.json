@@ -51,17 +51,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "default": true,
+                "description": "Use random-effects estimates; default `true` (set `false` for common effects).",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               },
               {
                 "id": "smallValues",
@@ -76,19 +77,18 @@
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
+                "description": "Whether smaller or larger treatment values are desirable; default `\"desirable\"`.",
                 "provenance": {
                   "acceptedValues": "typescript",
                   "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -132,10 +132,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -200,10 +197,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

@@ -40,14 +40,82 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "tag",
+        "type": "string",
+        "tsType": "string",
+        "description": "The language's tag (BCP 47), e.g. `\"en\"`, `\"ja\"`",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "labels",
+        "type": "typescript-type",
+        "tsType": "Readonly<Record<string, string>>",
+        "description": "Labels of result properties by their names (`pValue` -> `\"p-value\"`)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "typescript-type",
+        "tsType": "Readonly<Record<string, string>>",
+        "description": "Messages with `{name}` placeholders",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "terms",
+        "type": "typescript-type",
+        "tsType": "Readonly<Record<string, string>>",
+        "description": "Translations of English strings carried by results (methods, names of estimates and null values). A key may have\nplaceholders in braces for the parts R builds from the data (`\"mean in group {a}\": \"群 {a} の平均\"`): the text\nthey match is kept as it is.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "explain",
+        "type": "typescript-type",
+        "tsType": "Readonly<Record<string, Readonly<Record<string, string>>>>",
+        "description": "Explanations of the properties a family's layout shows (`{ htest: { pValue: \"...\" } }`), for `explain: true`",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],
@@ -56,10 +124,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [],

@@ -7,7 +7,8 @@
 import { naNumber } from "../internal/missing.js";
 import { EULER, LOGPI, LS2PI, MACHEP, MAXGAM } from "./constants.js";
 import { p1evl, polevl } from "./polevl.js";
-import { ddAdd, ddLog, ddMulNum } from "./dd.js";
+import { ddAdd, ddDiv, ddLog, ddMul, ddMulNum, twoProd, twoSum, type DD } from "./dd.js";
+import { ddExp } from "../internal/ddexp.js";
 
 const GAMMA_P = [
   1.60119522476751861407e-4, 1.19135147006586384913e-3, 1.04213797561761569935e-2,
@@ -40,11 +41,31 @@ export function sinpi(x: number): number {
 function stirf(x: number): number {
   // MAXGAM rounds to the largest double whose Gamma is finite, so only beyond it is the result Infinity
   if (x > MAXGAM) return Infinity;
+  return stirfDD(x)[0];
+}
+
+/** 2 pi and pi as double-double */
+const TWO_PI_DD: DD = [6.283185307179586, 2.4492935982947064e-16];
+const PI_DD: DD = [3.141592653589793, 1.2246467991473532e-16];
+
+/** sqrt(a) as double-double (a > 0): one Newton correction of the double square root */
+function ddSqrt(a: DD): DD {
+  const s = Math.sqrt(a[0]);
+  const [p, e] = twoProd(s, s);
+  return twoSum(s, (a[0] - p - e + a[1]) / (2 * s));
+}
+
+/**
+ * stirf in double-double (x in (33, MAXGAM]): the exponent n log n - n + stirlerr(n) (n = x - 1, exact), its exp and
+ * sqrt(2 pi n) all in double-double, so that only the final rounding remains. -n and stirlerr(n) in double-double:
+ * their sum rounded in double lost up to half an ulp of n in the exponent, a relative error of 1.4e-14 at x = 160 (1.35.1
+ * P2, experiments/check1351-p2-log.md); exp, sqrt and the products in double left up to 2 ulp (1.47.0, 4 ulp for
+ * negative x; experiments/w147/w1num/c6-gamma)
+ */
+function stirfDD(x: number): DD {
   const n = x - 1;
-  // -n and stirlerr(n) are added in double-double: their sum rounded in double lost up to half an ulp of n in the
-  // exponent, a relative error of 1.4e-14 in the result at x = 160 (1.35.1 P2, experiments/check1351-p2-log.md)
   const e = ddAdd(ddAdd(ddMulNum(ddLog([n, 0]), n), [-n, 0]), [stirlerrForGamma(n), 0]);
-  return Math.sqrt(2 * Math.PI * n) * Math.exp(e[0]) * (1 + e[1]);
+  return ddMul(ddSqrt(ddMulNum(TWO_PI_DD, n)), ddExp(e));
 }
 
 /**
@@ -76,8 +97,14 @@ export function gamma(x: number): number {
         p += 1;
         z = q - p;
       }
-      z = q * sinpi(z);
+      const sz = Math.abs(sinpi(z));
+      z = q * sz;
       if (z === 0) return sgngam * Infinity;
+      // pi / (q |sin(pi z)| Gamma(q)) in double-double: only sinpi's rounding and the final one remain (1.47.0)
+      if (q <= MAXGAM) {
+        const denom = ddMul(twoProd(q, sz), stirfDD(q));
+        if (Number.isFinite(denom[0])) return sgngam * ddDiv(PI_DD, denom)[0];
+      }
       const denom = Math.abs(z) * stirf(q);
       if (Number.isFinite(denom)) return (sgngam * Math.PI) / denom;
       // The denominator overflows (q beyond 171.6, or near it) while the result is a subnormal down to q = 177.5:

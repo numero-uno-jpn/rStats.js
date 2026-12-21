@@ -1,0 +1,18 @@
+[
+ {
+  "test": "test/format.test.ts > format fitted models and an analysis-of-variance table",
+  "message": "Error: Snapshot `format > fitted models and an analysis-of-variance table 4` mismatched"
+ },
+ {
+  "test": "test/format.test.ts > families metagen",
+  "message": "Error: Snapshot `families > metagen 2` mismatched"
+ },
+ {
+  "test": "test/guide12.test.ts > analysis guide 12: printing results the outputs of the English chapter are format's",
+  "message": "AssertionError: expected [ …(17) ] to deeply equal [ …(17) ]"
+ },
+ {
+  "test": "test/guide12.test.ts > analysis guide 12: printing results the outputs of the Japanese chapter are format's",
+  "message": "AssertionError: expected [ …(17) ] to deeply equal [ …(17) ]"
+ }
+]

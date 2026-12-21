@@ -1,0 +1,947 @@
+---- pairs each 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.0382
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0001
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0001
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- pairs each, adjust holm 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0148
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810 <0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759 <0.0001
+
+P value adjustment: holm method for 3 tests 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.0148
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810 <0.0001
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759 <0.0001
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: holm method for 3 tests 
+mesg: 
+---- pairs each combine 
+class: emmGrid  length: 1 
+summary class: summary_emm data.frame 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202  0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.1330
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0004
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0004
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.6455
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  1.0000
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0090
+
+P value adjustment: bonferroni method for 9 tests 
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast  estimate        SE df t.ratio p.value
+ b1 .  a1 - a2  -3.015332 0.5795946 30  -5.202  0.0001
+ b1 .  a1 - a3  -4.514610 0.5795946 30  -7.789 <0.0001
+ b1 .  a2 - a3  -1.499278 0.5795946 30  -2.587  0.1330
+ b2 .  a1 - a2  -2.787744 0.5795946 30  -4.810  0.0004
+ b2 .  a1 - a3  -5.546070 0.5795946 30  -9.569 <0.0001
+ b2 .  a2 - a3  -2.758326 0.5795946 30  -4.759  0.0004
+ .  a1 b1 - b2  -1.082026 0.5795946 30  -1.867  0.6455
+ .  a2 b1 - b2  -0.854438 0.5795946 30  -1.474  1.0000
+ .  a3 b1 - b2  -2.113486 0.5795946 30  -3.646  0.0090
+
+P value adjustment: bonferroni method for 9 tests 
+mesg: P value adjustment: bonferroni method for 9 tests 
+---- pairs each combine, adjust tukey 
+class: emmGrid  length: 1 
+Note: adjust = "tukey" was changed to "sidak"
+because "tukey" is only appropriate for one set of pairwise comparisons
+summary class: summary_emm data.frame 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202  0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.1254
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0004
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0004
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.4882
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.7704
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0090
+
+P value adjustment: sidak method for 9 tests 
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast  estimate        SE df t.ratio p.value
+ b1 .  a1 - a2  -3.015332 0.5795946 30  -5.202  0.0001
+ b1 .  a1 - a3  -4.514610 0.5795946 30  -7.789 <0.0001
+ b1 .  a2 - a3  -1.499278 0.5795946 30  -2.587  0.1254
+ b2 .  a1 - a2  -2.787744 0.5795946 30  -4.810  0.0004
+ b2 .  a1 - a3  -5.546070 0.5795946 30  -9.569 <0.0001
+ b2 .  a2 - a3  -2.758326 0.5795946 30  -4.759  0.0004
+ .  a1 b1 - b2  -1.082026 0.5795946 30  -1.867  0.4882
+ .  a2 b1 - b2  -0.854438 0.5795946 30  -1.474  0.7704
+ .  a3 b1 - b2  -2.113486 0.5795946 30  -3.646  0.0090
+
+P value adjustment: sidak method for 9 tests 
+mesg: P value adjustment: sidak method for 9 tests 
+---- contrast eff each 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast  estimate    SE df t.ratio p.value
+ a1 effect -2.50998 0.335 30  -7.501 <0.0001
+ a2 effect  0.50535 0.335 30   1.510  0.1415
+ a3 effect  2.00463 0.335 30   5.991 <0.0001
+
+B = b2:
+ contrast  estimate    SE df t.ratio p.value
+ a1 effect -2.77794 0.335 30  -8.302 <0.0001
+ a2 effect  0.00981 0.335 30   0.029  0.9768
+ a3 effect  2.76813 0.335 30   8.272 <0.0001
+
+P value adjustment: fdr method for 3 tests 
+
+$`simple contrasts for B`
+A = a1:
+ contrast  estimate   SE df t.ratio p.value
+ b1 effect   -0.541 0.29 30  -1.867  0.0717
+ b2 effect    0.541 0.29 30   1.867  0.0717
+
+A = a2:
+ contrast  estimate   SE df t.ratio p.value
+ b1 effect   -0.427 0.29 30  -1.474  0.1508
+ b2 effect    0.427 0.29 30   1.474  0.1508
+
+A = a3:
+ contrast  estimate   SE df t.ratio p.value
+ b1 effect   -1.057 0.29 30  -3.646  0.0010
+ b2 effect    1.057 0.29 30   3.646  0.0010
+
+P value adjustment: fdr method for 2 tests 
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast  estimate    SE df t.ratio p.value
+ b1 .  a1 effect -2.50998 0.335 30  -7.501 <0.0001
+ b1 .  a2 effect  0.50535 0.335 30   1.510  0.1415
+ b1 .  a3 effect  2.00463 0.335 30   5.991 <0.0001
+ b2 .  a1 effect -2.77794 0.335 30  -8.302 <0.0001
+ b2 .  a2 effect  0.00981 0.335 30   0.029  0.9768
+ b2 .  a3 effect  2.76813 0.335 30   8.272 <0.0001
+ .  a1 b1 effect -0.54101 0.290 30  -1.867  0.0717
+ .  a1 b2 effect  0.54101 0.290 30   1.867  0.0717
+ .  a2 b1 effect -0.42722 0.290 30  -1.474  0.1508
+ .  a2 b2 effect  0.42722 0.290 30   1.474  0.1508
+ .  a3 b1 effect -1.05674 0.290 30  -3.646  0.0010
+ .  a3 b2 effect  1.05674 0.290 30   3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: fdr method for 3 tests 
+* P value adjustment: fdr method for 2 tests 
+mesg: 
+---- contrast trt.vs.ctrl each 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a2 - a1      3.02 0.58 30   5.202 <0.0001
+ a3 - a1      4.51 0.58 30   7.789 <0.0001
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a2 - a1      2.79 0.58 30   4.810 <0.0001
+ a3 - a1      5.55 0.58 30   9.569 <0.0001
+
+P value adjustment: dunnettx method for 2 tests 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b2 - b1     1.082 0.58 30   1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b2 - b1     0.854 0.58 30   1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b2 - b1     2.113 0.58 30   3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a2 - a1     3.015 0.58 30   5.202 <0.0001
+ b1 .  a3 - a1     4.515 0.58 30   7.789 <0.0001
+ b2 .  a2 - a1     2.788 0.58 30   4.810 <0.0001
+ b2 .  a3 - a1     5.546 0.58 30   9.569 <0.0001
+ .  a1 b2 - b1     1.082 0.58 30   1.867  0.0717
+ .  a2 b2 - b1     0.854 0.58 30   1.474  0.1508
+ .  a3 b2 - b1     2.113 0.58 30   3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: dunnettx method for 2 tests 
+mesg: 
+---- pairs all 
+class: emmGrid  length: 1 
+summary class: summary_emm data.frame 
+A = a1, B = b1:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a2, B = b1:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a3, B = b1:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a1, B = b2:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a2, B = b2:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a3, B = b2:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+as.data.frame cols: contrast A B estimate SE df z.ratio p.value 
+A = a1, B = b1:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a2, B = b1:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a3, B = b1:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a1, B = b2:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a2, B = b2:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+A = a3, B = b2:
+ contrast  estimate SE df z.ratio p.value
+ (nothing)   nonEst NA NA      NA      NA
+
+mesg: 
+---- pairs list(A, B) 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.0382
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0001
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0001
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- pairs list(B, A) 
+class: emm_list list  length: 2 
+names: simple contrasts for B simple contrasts for A 
+summary class: summary_eml list 
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+as.data.frame cols: A B contrast estimate SE df t.ratio p.value 
+ A  B  contrast estimate   SE df t.ratio p.value
+ a1 .  b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ a2 .  b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ a3 .  b1 - b2    -2.113 0.58 30  -3.646  0.0010
+ .  b1 a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ .  b1 a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ .  b1 a2 - a3    -1.499 0.58 30  -2.587  0.0382
+ .  b2 a1 - a2    -2.788 0.58 30  -4.810  0.0001
+ .  b2 a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ .  b2 a2 - a3    -2.758 0.58 30  -4.759  0.0001
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- pairs c(A, B) 
+class: emmGrid  length: 1 
+summary class: summary_emm data.frame 
+ contrast      estimate   SE df t.ratio p.value
+ a1 b1 - a2 b1   -3.015 0.58 30  -5.202  0.0002
+ a1 b1 - a3 b1   -4.515 0.58 30  -7.789 <0.0001
+ a1 b1 - a1 b2   -1.082 0.58 30  -1.867  0.4409
+ a1 b1 - a2 b2   -3.870 0.58 30  -6.677 <0.0001
+ a1 b1 - a3 b2   -6.628 0.58 30 -11.436 <0.0001
+ a2 b1 - a3 b1   -1.499 0.58 30  -2.587  0.1319
+ a2 b1 - a1 b2    1.933 0.58 30   3.336  0.0251
+ a2 b1 - a2 b2   -0.854 0.58 30  -1.474  0.6826
+ a2 b1 - a3 b2   -3.613 0.58 30  -6.233 <0.0001
+ a3 b1 - a1 b2    3.433 0.58 30   5.922 <0.0001
+ a3 b1 - a2 b2    0.645 0.58 30   1.113  0.8723
+ a3 b1 - a3 b2   -2.113 0.58 30  -3.646  0.0116
+ a1 b2 - a2 b2   -2.788 0.58 30  -4.810  0.0005
+ a1 b2 - a3 b2   -5.546 0.58 30  -9.569 <0.0001
+ a2 b2 - a3 b2   -2.758 0.58 30  -4.759  0.0006
+
+P value adjustment: tukey method for comparing a family of 6 estimates 
+as.data.frame cols: contrast estimate SE df t.ratio p.value 
+ contrast       estimate        SE df t.ratio p.value
+ a1 b1 - a2 b1 -3.015332 0.5795946 30  -5.202  0.0002
+ a1 b1 - a3 b1 -4.514610 0.5795946 30  -7.789 <0.0001
+ a1 b1 - a1 b2 -1.082026 0.5795946 30  -1.867  0.4409
+ a1 b1 - a2 b2 -3.869770 0.5795946 30  -6.677 <0.0001
+ a1 b1 - a3 b2 -6.628096 0.5795946 30 -11.436 <0.0001
+ a2 b1 - a3 b1 -1.499278 0.5795946 30  -2.587  0.1319
+ a2 b1 - a1 b2  1.933306 0.5795946 30   3.336  0.0251
+ a2 b1 - a2 b2 -0.854438 0.5795946 30  -1.474  0.6826
+ a2 b1 - a3 b2 -3.612764 0.5795946 30  -6.233 <0.0001
+ a3 b1 - a1 b2  3.432584 0.5795946 30   5.922 <0.0001
+ a3 b1 - a2 b2  0.644840 0.5795946 30   1.113  0.8723
+ a3 b1 - a3 b2 -2.113486 0.5795946 30  -3.646  0.0116
+ a1 b2 - a2 b2 -2.787744 0.5795946 30  -4.810  0.0005
+ a1 b2 - a3 b2 -5.546070 0.5795946 30  -9.569 <0.0001
+ a2 b2 - a3 b2 -2.758326 0.5795946 30  -4.759  0.0006
+
+P value adjustment: tukey method for comparing a family of 6 estimates 
+mesg: P value adjustment: tukey method for comparing a family of 6 estimates 
+---- pairs each by A (by ignored) 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.0382
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0001
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0001
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- pairs A 
+class: emmGrid  length: 1 
+summary class: summary_emm data.frame 
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+as.data.frame cols: contrast B estimate SE df t.ratio p.value 
+B = b1:
+ contrast  estimate        SE df t.ratio p.value
+ a1 - a2  -3.015332 0.5795946 30  -5.202 <0.0001
+ a1 - a3  -4.514610 0.5795946 30  -7.789 <0.0001
+ a2 - a3  -1.499278 0.5795946 30  -2.587  0.0382
+
+B = b2:
+ contrast  estimate        SE df t.ratio p.value
+ a1 - a2  -2.787744 0.5795946 30  -4.810  0.0001
+ a1 - a3  -5.546070 0.5795946 30  -9.569 <0.0001
+ a2 - a3  -2.758326 0.5795946 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: P value adjustment: tukey method for comparing a family of 3 estimates 
+---- confint each 
+class: summary_eml list  length: 2 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df lower.CL upper.CL
+ a1 - a2     -3.02 0.58 30    -4.44  -1.5865
+ a1 - a3     -4.51 0.58 30    -5.94  -3.0858
+ a2 - a3     -1.50 0.58 30    -2.93  -0.0704
+
+B = b2:
+ contrast estimate   SE df lower.CL upper.CL
+ a1 - a2     -2.79 0.58 30    -4.22  -1.3589
+ a1 - a3     -5.55 0.58 30    -6.97  -4.1172
+ a2 - a3     -2.76 0.58 30    -4.19  -1.3295
+
+Confidence level used: 0.95 
+Conf-level adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df lower.CL upper.CL
+ b1 - b2    -1.082 0.58 30    -2.27    0.102
+
+A = a2:
+ contrast estimate   SE df lower.CL upper.CL
+ b1 - b2    -0.854 0.58 30    -2.04    0.329
+
+A = a3:
+ contrast estimate   SE df lower.CL upper.CL
+ b1 - b2    -2.113 0.58 30    -3.30   -0.930
+
+Confidence level used: 0.95 
+
+as.data.frame cols: B A contrast estimate SE df lower.CL upper.CL 
+ B  A  contrast estimate   SE df lower.CL upper.CL
+ b1 .  a1 - a2    -3.015 0.58 30    -4.44  -1.5865
+ b1 .  a1 - a3    -4.515 0.58 30    -5.94  -3.0858
+ b1 .  a2 - a3    -1.499 0.58 30    -2.93  -0.0704
+ b2 .  a1 - a2    -2.788 0.58 30    -4.22  -1.3589
+ b2 .  a1 - a3    -5.546 0.58 30    -6.97  -4.1172
+ b2 .  a2 - a3    -2.758 0.58 30    -4.19  -1.3295
+ .  a1 b1 - b2    -1.082 0.58 30    -2.27   0.1017
+ .  a2 b1 - b2    -0.854 0.58 30    -2.04   0.3293
+ .  a3 b1 - b2    -2.113 0.58 30    -3.30  -0.9298
+
+Confidence level used: 0.95 
+The following messages apply only to some rows: 
+* Conf-level adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- test each 
+class: summary_eml list  length: 2 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.0382
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0001
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0001
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- 3 pairs each 
+class: emm_list list  length: 3 
+names: simple contrasts for A simple contrasts for B simple contrasts for C 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -3.74 0.764 24  -4.887  0.0002
+ a1 - a3     -5.06 0.764 24  -6.618 <0.0001
+ a2 - a3     -1.32 0.764 24  -1.731  0.2145
+
+B = b2, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -3.18 0.764 24  -4.155  0.0010
+ a1 - a3     -6.44 0.764 24  -8.426 <0.0001
+ a2 - a3     -3.26 0.764 24  -4.271  0.0007
+
+B = b1, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -2.29 0.764 24  -3.002  0.0164
+ a1 - a3     -3.97 0.764 24  -5.194 <0.0001
+ a2 - a3     -1.68 0.764 24  -2.192  0.0931
+
+B = b2, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -2.40 0.764 24  -3.138  0.0119
+ a1 - a3     -4.65 0.764 24  -6.085 <0.0001
+ a2 - a3     -2.25 0.764 24  -2.946  0.0186
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ b1 - b2    -1.298 0.764 24  -1.698  0.1025
+
+A = a2, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ b1 - b2    -0.738 0.764 24  -0.966  0.3437
+
+A = a3, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ b1 - b2    -2.680 0.764 24  -3.505  0.0018
+
+A = a1, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ b1 - b2    -0.866 0.764 24  -1.133  0.2682
+
+A = a2, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ b1 - b2    -0.970 0.764 24  -1.270  0.2164
+
+A = a3, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ b1 - b2    -1.547 0.764 24  -2.024  0.0542
+
+
+$`simple contrasts for C`
+A = a1, B = b1:
+ contrast estimate    SE df t.ratio p.value
+ c1 - c2    -1.784 0.764 24  -2.333  0.0283
+
+A = a2, B = b1:
+ contrast estimate    SE df t.ratio p.value
+ c1 - c2    -0.343 0.764 24  -0.449  0.6577
+
+A = a3, B = b1:
+ contrast estimate    SE df t.ratio p.value
+ c1 - c2    -0.695 0.764 24  -0.909  0.3724
+
+A = a1, B = b2:
+ contrast estimate    SE df t.ratio p.value
+ c1 - c2    -1.352 0.764 24  -1.769  0.0896
+
+A = a2, B = b2:
+ contrast estimate    SE df t.ratio p.value
+ c1 - c2    -0.575 0.764 24  -0.752  0.4593
+
+A = a3, B = b2:
+ contrast estimate    SE df t.ratio p.value
+ c1 - c2     0.437 0.764 24   0.572  0.5726
+
+
+as.data.frame cols: B C A contrast estimate SE df t.ratio p.value 
+ B  C  A  contrast estimate    SE df t.ratio p.value
+ b1 c1 .  a1 - a2    -3.736 0.764 24  -4.887  0.0002
+ b1 c1 .  a1 - a3    -5.059 0.764 24  -6.618 <0.0001
+ b1 c1 .  a2 - a3    -1.323 0.764 24  -1.731  0.2145
+ b2 c1 .  a1 - a2    -3.176 0.764 24  -4.155  0.0010
+ b2 c1 .  a1 - a3    -6.441 0.764 24  -8.426 <0.0001
+ b2 c1 .  a2 - a3    -3.264 0.764 24  -4.271  0.0007
+ b1 c2 .  a1 - a2    -2.295 0.764 24  -3.002  0.0164
+ b1 c2 .  a1 - a3    -3.970 0.764 24  -5.194 <0.0001
+ b1 c2 .  a2 - a3    -1.675 0.764 24  -2.192  0.0931
+ b2 c2 .  a1 - a2    -2.399 0.764 24  -3.138  0.0119
+ b2 c2 .  a1 - a3    -4.651 0.764 24  -6.085 <0.0001
+ b2 c2 .  a2 - a3    -2.252 0.764 24  -2.946  0.0186
+ .  c1 a1 b1 - b2    -1.298 0.764 24  -1.698  0.1025
+ .  c1 a2 b1 - b2    -0.738 0.764 24  -0.966  0.3437
+ .  c1 a3 b1 - b2    -2.680 0.764 24  -3.505  0.0018
+ .  c2 a1 b1 - b2    -0.866 0.764 24  -1.133  0.2682
+ .  c2 a2 b1 - b2    -0.970 0.764 24  -1.270  0.2164
+ .  c2 a3 b1 - b2    -1.547 0.764 24  -2.024  0.0542
+ b1 .  a1 c1 - c2    -1.784 0.764 24  -2.333  0.0283
+ b1 .  a2 c1 - c2    -0.343 0.764 24  -0.449  0.6577
+ b1 .  a3 c1 - c2    -0.695 0.764 24  -0.909  0.3724
+ b2 .  a1 c1 - c2    -1.352 0.764 24  -1.769  0.0896
+ b2 .  a2 c1 - c2    -0.575 0.764 24  -0.752  0.4593
+ b2 .  a3 c1 - c2     0.437 0.764 24   0.572  0.5726
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+---- 3 pairs list(A, c(B, C)) 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B*C 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -3.74 0.764 24  -4.887  0.0002
+ a1 - a3     -5.06 0.764 24  -6.618 <0.0001
+ a2 - a3     -1.32 0.764 24  -1.731  0.2145
+
+B = b2, C = c1:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -3.18 0.764 24  -4.155  0.0010
+ a1 - a3     -6.44 0.764 24  -8.426 <0.0001
+ a2 - a3     -3.26 0.764 24  -4.271  0.0007
+
+B = b1, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -2.29 0.764 24  -3.002  0.0164
+ a1 - a3     -3.97 0.764 24  -5.194 <0.0001
+ a2 - a3     -1.68 0.764 24  -2.192  0.0931
+
+B = b2, C = c2:
+ contrast estimate    SE df t.ratio p.value
+ a1 - a2     -2.40 0.764 24  -3.138  0.0119
+ a1 - a3     -4.65 0.764 24  -6.085 <0.0001
+ a2 - a3     -2.25 0.764 24  -2.946  0.0186
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B*C`
+A = a1:
+ contrast      estimate    SE df t.ratio p.value
+ b1 c1 - b2 c1   -1.298 0.764 24  -1.698  0.3468
+ b1 c1 - b1 c2   -1.784 0.764 24  -2.333  0.1184
+ b1 c1 - b2 c2   -2.650 0.764 24  -3.467  0.0101
+ b2 c1 - b1 c2   -0.486 0.764 24  -0.636  0.9194
+ b2 c1 - b2 c2   -1.352 0.764 24  -1.769  0.3121
+ b1 c2 - b2 c2   -0.866 0.764 24  -1.133  0.6730
+
+A = a2:
+ contrast      estimate    SE df t.ratio p.value
+ b1 c1 - b2 c1   -0.738 0.764 24  -0.966  0.7697
+ b1 c1 - b1 c2   -0.343 0.764 24  -0.449  0.9693
+ b1 c1 - b2 c2   -1.313 0.764 24  -1.718  0.3366
+ b2 c1 - b1 c2    0.396 0.764 24   0.517  0.9541
+ b2 c1 - b2 c2   -0.575 0.764 24  -0.752  0.8749
+ b1 c2 - b2 c2   -0.970 0.764 24  -1.270  0.5904
+
+A = a3:
+ contrast      estimate    SE df t.ratio p.value
+ b1 c1 - b2 c1   -2.680 0.764 24  -3.505  0.0092
+ b1 c1 - b1 c2   -0.695 0.764 24  -0.909  0.8003
+ b1 c1 - b2 c2   -2.242 0.764 24  -2.933  0.0342
+ b2 c1 - b1 c2    1.985 0.764 24   2.596  0.0702
+ b2 c1 - b2 c2    0.437 0.764 24   0.572  0.9395
+ b1 c2 - b2 c2   -1.547 0.764 24  -2.024  0.2072
+
+P value adjustment: tukey method for comparing a family of 4 estimates 
+
+as.data.frame cols: B C A contrast estimate SE df t.ratio p.value 
+ B  C  A  contrast      estimate    SE df t.ratio p.value
+ b1 c1 .  a1 - a2         -3.736 0.764 24  -4.887  0.0002
+ b1 c1 .  a1 - a3         -5.059 0.764 24  -6.618 <0.0001
+ b1 c1 .  a2 - a3         -1.323 0.764 24  -1.731  0.2145
+ b2 c1 .  a1 - a2         -3.176 0.764 24  -4.155  0.0010
+ b2 c1 .  a1 - a3         -6.441 0.764 24  -8.426 <0.0001
+ b2 c1 .  a2 - a3         -3.264 0.764 24  -4.271  0.0007
+ b1 c2 .  a1 - a2         -2.295 0.764 24  -3.002  0.0164
+ b1 c2 .  a1 - a3         -3.970 0.764 24  -5.194 <0.0001
+ b1 c2 .  a2 - a3         -1.675 0.764 24  -2.192  0.0931
+ b2 c2 .  a1 - a2         -2.399 0.764 24  -3.138  0.0119
+ b2 c2 .  a1 - a3         -4.651 0.764 24  -6.085 <0.0001
+ b2 c2 .  a2 - a3         -2.252 0.764 24  -2.946  0.0186
+ .  .  a1 b1 c1 - b2 c1   -1.298 0.764 24  -1.698  0.3468
+ .  .  a1 b1 c1 - b1 c2   -1.784 0.764 24  -2.333  0.1184
+ .  .  a1 b1 c1 - b2 c2   -2.650 0.764 24  -3.467  0.0101
+ .  .  a1 b2 c1 - b1 c2   -0.486 0.764 24  -0.636  0.9194
+ .  .  a1 b2 c1 - b2 c2   -1.352 0.764 24  -1.769  0.3121
+ .  .  a1 b1 c2 - b2 c2   -0.866 0.764 24  -1.133  0.6730
+ .  .  a2 b1 c1 - b2 c1   -0.738 0.764 24  -0.966  0.7697
+ .  .  a2 b1 c1 - b1 c2   -0.343 0.764 24  -0.449  0.9693
+ .  .  a2 b1 c1 - b2 c2   -1.313 0.764 24  -1.718  0.3366
+ .  .  a2 b2 c1 - b1 c2    0.396 0.764 24   0.517  0.9541
+ .  .  a2 b2 c1 - b2 c2   -0.575 0.764 24  -0.752  0.8749
+ .  .  a2 b1 c2 - b2 c2   -0.970 0.764 24  -1.270  0.5904
+ .  .  a3 b1 c1 - b2 c1   -2.680 0.764 24  -3.505  0.0092
+ .  .  a3 b1 c1 - b1 c2   -0.695 0.764 24  -0.909  0.8003
+ .  .  a3 b1 c1 - b2 c2   -2.242 0.764 24  -2.933  0.0342
+ .  .  a3 b2 c1 - b1 c2    1.985 0.764 24   2.596  0.0702
+ .  .  a3 b2 c1 - b2 c2    0.437 0.764 24   0.572  0.9395
+ .  .  a3 b1 c2 - b2 c2   -1.547 0.764 24  -2.024  0.2072
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+* P value adjustment: tukey method for comparing a family of 4 estimates 
+mesg: 
+---- 3 contrast interaction each 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ A_pairwise estimate   SE df t.ratio p.value
+ a1 - a2       -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3       -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3       -1.50 0.58 30  -2.587  0.0148
+
+B = b2:
+ A_pairwise estimate   SE df t.ratio p.value
+ a1 - a2       -2.79 0.58 30  -4.810 <0.0001
+ a1 - a3       -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3       -2.76 0.58 30  -4.759 <0.0001
+
+
+$`simple contrasts for B`
+A = a1:
+ B_pairwise estimate   SE df t.ratio p.value
+ b1 - b2      -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ B_pairwise estimate   SE df t.ratio p.value
+ b1 - b2      -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ B_pairwise estimate   SE df t.ratio p.value
+ b1 - b2      -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A A_pairwise B_pairwise estimate SE df t.ratio p.value 
+ B  A  A_pairwise B_pairwise estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    .            -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    .            -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    .            -1.499 0.58 30  -2.587  0.0148
+ b2 .  a1 - a2    .            -2.788 0.58 30  -4.810 <0.0001
+ b2 .  a1 - a3    .            -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    .            -2.758 0.58 30  -4.759 <0.0001
+ .  a1 .          b1 - b2      -1.082 0.58 30  -1.867  0.0717
+ .  a2 .          b1 - b2      -0.854 0.58 30  -1.474  0.1508
+ .  a3 .          b1 - b2      -2.113 0.58 30  -3.646  0.0010
+
+mesg: 
+---- emm A|B pairs each 
+class: emm_list list  length: 2 
+names: simple contrasts for A simple contrasts for B 
+summary class: summary_eml list 
+$`simple contrasts for A`
+B = b1:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -3.02 0.58 30  -5.202 <0.0001
+ a1 - a3     -4.51 0.58 30  -7.789 <0.0001
+ a2 - a3     -1.50 0.58 30  -2.587  0.0382
+
+B = b2:
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.79 0.58 30  -4.810  0.0001
+ a1 - a3     -5.55 0.58 30  -9.569 <0.0001
+ a2 - a3     -2.76 0.58 30  -4.759  0.0001
+
+P value adjustment: tukey method for comparing a family of 3 estimates 
+
+$`simple contrasts for B`
+A = a1:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -1.082 0.58 30  -1.867  0.0717
+
+A = a2:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -0.854 0.58 30  -1.474  0.1508
+
+A = a3:
+ contrast estimate   SE df t.ratio p.value
+ b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+
+as.data.frame cols: B A contrast estimate SE df t.ratio p.value 
+ B  A  contrast estimate   SE df t.ratio p.value
+ b1 .  a1 - a2    -3.015 0.58 30  -5.202 <0.0001
+ b1 .  a1 - a3    -4.515 0.58 30  -7.789 <0.0001
+ b1 .  a2 - a3    -1.499 0.58 30  -2.587  0.0382
+ b2 .  a1 - a2    -2.788 0.58 30  -4.810  0.0001
+ b2 .  a1 - a3    -5.546 0.58 30  -9.569 <0.0001
+ b2 .  a2 - a3    -2.758 0.58 30  -4.759  0.0001
+ .  a1 b1 - b2    -1.082 0.58 30  -1.867  0.0717
+ .  a2 b1 - b2    -0.854 0.58 30  -1.474  0.1508
+ .  a3 b1 - b2    -2.113 0.58 30  -3.646  0.0010
+
+The following messages apply only to some rows: 
+* P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: 
+NOTE: Results may be misleading due to involvement in interactions
+---- emm A pairs each 
+class: emm_list list  length: 1 
+names: simple contrasts for A 
+summary class: summary_emm data.frame 
+ contrast estimate   SE df t.ratio p.value
+ a1 - a2     -2.90 0.41 30  -7.080 <0.0001
+ a1 - a3     -5.03 0.41 30 -12.274 <0.0001
+ a2 - a3     -2.13 0.41 30  -5.194 <0.0001
+
+Results are averaged over the levels of: B 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+as.data.frame cols: contrast estimate SE df t.ratio p.value 
+ contrast  estimate        SE df t.ratio p.value
+ a1 - a2  -2.901538 0.4098353 30  -7.080 <0.0001
+ a1 - a3  -5.030340 0.4098353 30 -12.274 <0.0001
+ a2 - a3  -2.128802 0.4098353 30  -5.194 <0.0001
+
+Results are averaged over the levels of: B 
+P value adjustment: tukey method for comparing a family of 3 estimates 
+mesg: Results are averaged over the levels of: B P value adjustment: tukey method for comparing a family of 3 estimates 

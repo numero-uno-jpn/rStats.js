@@ -131,6 +131,11 @@ function canonAtom(text) {
   return out;
 }
 
+/** The canonical texts of the top-level union members of a type (one member for a type that is not a union). */
+export function unionMembers(input) {
+  return splitTop(canonType(input), "|").map((part) => part.trim()).filter((part) => part !== "");
+}
+
 /** Canonical text of a call signature `<T extends X>(a: A, b?: B): R`. */
 export function canonSignature(input) {
   const text = input.trim();

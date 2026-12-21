@@ -177,8 +177,10 @@
                 "notes": [
                   "Semantic evidence: Further covariates of the censoring model (one row per subject), for `\"cox\"` and `\"aalen\"`."
                 ],
+                "conditional": "weighting == \"cox\" or weighting == \"aalen\"",
                 "provenance": {
                   "acceptedScales": "llm",
+                  "conditional": "llm",
                   "constraints": "llm",
                   "dataRole": "llm",
                   "description": "tsdoc",
@@ -186,10 +188,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "iid",
@@ -200,7 +199,9 @@
                 "description": "Compute the iid representation and the standard errors (marginal weights only). Default false.",
                 "constraints": [],
                 "llmModel": "anthropic/claude-haiku-5.5",
+                "conditional": "weighting == \"marginal\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "typescript",
                   "description": "tsdoc",
@@ -208,10 +209,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "roc",
@@ -274,25 +272,262 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "competingRisks",
+        "type": "boolean",
+        "description": "No event other than the cause in `delta`.",
+        "required": true,
+        "tsType": "false | true",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "auc",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The cumulative/dynamic AUC at each time.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fp",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "False positive rates per time (controls: T > t).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "inference",
+        "type": "typescript-type",
+        "description": "With `iid`: the iid representation (per time, subjects in the order of the sorted times) and the standard errors.",
+        "required": false,
+        "tsType": "{ iid1: number[][]; sd1: number[]; iid2: number[][]; sd2: number[]; } | { iid: number[][]; sd: number[]; }",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "times",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The evaluation times.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "n",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of subjects.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cumulativeIncidence",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Cumulative incidence of the cause at each time (the cases' weights over n).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "survProb",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Probability of no event of any kind at each time: the survivors' weighted mass (with the marginal weights exactly\nthe Kaplan-Meier, as R).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stats",
+        "type": "typescript-type",
+        "tsType": "TimeROCStats[]",
+        "description": "Counts per time.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weights",
+        "type": "typescript-type",
+        "tsType": "TimeROCWeights",
+        "description": "The censoring weights.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tp",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "True positive rates per time, one per distinct marker value from the largest (\"marker > value\") and a last 1.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings: always an empty array (timeROC gives none; experiments/tdroc119-edge.json, check134-C2-roc.json).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "timeRocData",
+        "type": "typescript-type",
+        "tsType": "{ time: readonly number[]; delta: readonly number[]; kept?: readonly number[]; }",
+        "description": "The times and event indicators of the subjects and the rows kept (their indices in the input): `timeROCCompare` checks that two fits come from the same subjects. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "auc1",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "AUC with definition (i) of the controls at each time.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "auc2",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "AUC with definition (ii) of the controls at each time.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fp1",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "False positive rates per time, definition (i).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fp2",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "False positive rates per time, definition (ii).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -397,15 +632,307 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.coxph.cluster-ignored-robust-false",
+        "when": "a cluster is given but the fit is forced to model-based variance with robust set to false",
+        "message": "cluster specified with robust=FALSE, cluster ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.coxph.infinite-coefficient-kind",
+        "when": "the partial likelihood converges while a coefficient diverges to infinity under start or iteration checks",
+        "message": "Loglik converged before variable  {variables} ; beta may be infinite. ",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.coxph.infinite-coefficients",
+        "when": "the Cox fit runs out of iterations or has a gradient-based sign of possibly infinite coefficients",
+        "message": "one or more coefficients may be infinite",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.coxph.tolerance-eps",
+        "when": "control.tolerChol is not below control.eps (the fit goes on)",
+        "message": "For numerical accuracy, tolerance should be < eps",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.newton-raphson.non-convergence",
+        "when": "the Newton-Raphson iterations stop without converging or a coefficient diverges",
+        "message": "the Newton-Raphson iterations did not converge: a coefficient may be infinite",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.survival.iteration-nonconvergence",
+        "when": "an iterative survival fit reaches its iteration limit without converging",
+        "message": "Ran out of iterations and did not converge",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.survreg.invalid-status-na",
+        "when": "a survival event status code is not one the coding defines",
+        "message": "Invalid status value, converted to NA",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "the function returns positive infinity during the search",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "the function returns NaN or missing during the search",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "the function returns negative infinity during the search",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-iterations",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
+        "message": "_NOT_ converged in {count} iterations",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-one-iteration",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
+        "message": "_NOT_ converged in {count} iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -690,7 +1217,8 @@
       "test/resultWarnings134b.test.ts",
       "test/tdroc119Edge.test.ts",
       "test/tests1443d.test.ts",
-      "test/timeROC.test.ts"
+      "test/timeROC.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/tests.json",

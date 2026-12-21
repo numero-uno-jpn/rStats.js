@@ -1,0 +1,8 @@
+forecast 9.0.2 
+full ocsb -> 1 
+full seas -> 1 
+  warning: The chosen seasonal unit root test encountered an error when testing for the first difference.
+From na.omit.ts(): time series contains internal NAs
+0 seasonal differences will be used. Consider using a different unit root test. 
+withNa ocsb -> 0 
+withNa seas -> 1 

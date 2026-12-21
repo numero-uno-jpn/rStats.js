@@ -2,7 +2,7 @@
 // experiments/na143-review-probe1.txt; values copied here, 10 digits).
 import { describe, expect, it } from "vitest";
 import { rq } from "../src/models/rq.js";
-import { nls } from "../src/models/nls.js";
+import { nls, nlsConfint } from "../src/models/nls.js";
 import { geeglm, geePredict } from "../src/models/gee.js";
 import { glm, glmPredict, glmResiduals } from "../src/models/glm.js";
 import { lda } from "../src/multivariate/lda.js";
@@ -48,11 +48,13 @@ describe("rows of weight 0 are not rows left out for a missing value (rq, nls, g
     const opts = { start: { a: 1, b: 1 }, weights: w };
     expect(nls("y ~ a + b * x", { x: xn, y }, { ...opts, naAction: "exclude" }).naAction).toEqual({ type: "exclude", omitted: [2], nInput: 10 });
     expect(nls("y ~ a + b * x", { x, y }, opts).naAction).toBeUndefined();
-    // the residuals leave out the row of weight 0 (R keeps it, D1447): naResid pads it with NaN too, one value per
-    // input row (the re-review of the 1.43.0 fixes); the other rows are R's
+    // the residuals and fitted values keep the row of weight 0 (its fitted value at its x), as R's (1.47.0, D1447;
+    // before, it was left out and padded with NaN); naResid pads the row with a missing value only
     const ex = nls("y ~ a + b * x", { x: xn, y }, { ...opts, naAction: "exclude" });
-    close(naResid(ex, ex.residuals) as number[], [0.10667265106, -0.1597047677, NaN, 0.13167763796, NaN, 0.10495711123, -0.24935168593, -0.02176341549, -0.06400359107, 0.15151605778], 1e-6);
-    close(naResid(ex, ex.fitted) as number[], [1.893327349, 3.059704768, NaN, 4.968322362, NaN, 7.195042889, 8.149351686, 9.421763415, 10.164003591, 11.648483942], 1e-6);
+    close(naResid(ex, ex.residuals) as number[], [0.10667265106, -0.1597047677, NaN, 0.13167763796, 0.47736884079, 0.10495711123, -0.24935168593, -0.02176341549, -0.06400359107, 0.15151605778], 1e-6);
+    close(naResid(ex, ex.fitted) as number[], [1.893327349, 3.059704768, NaN, 4.968322362, 5.922631159, 7.195042889, 8.149351686, 9.421763415, 10.164003591, 11.648483942], 1e-6);
+    expect(ex.weights).toEqual([1, 1, 1, 0, 1, 1, 1, 1, 1]);
+    expect(ex.nobs).toBe(8);
     expect(JSON.stringify(ex)).toBe(JSON.stringify({ ...ex }));
     close(Object.values(nls("y ~ a + b * x", { x, y }, { ...opts, naAction: "fail" }).coefficients), [0.7067686868, 1.05104607], 1e-6);
   });
@@ -60,6 +62,41 @@ describe("rows of weight 0 are not rows left out for a missing value (rq, nls, g
     expect(geeglm("y ~ x", { x: xn, y, id }, { id: "id", weights: w, naAction: "exclude" }).naAction).toEqual({ type: "exclude", omitted: [2], nInput: 10 });
     expect(geeglm("y ~ x", { x, y, id }, { id: "id", weights: w }).naAction).toBeUndefined();
     expect(() => geeglm("y ~ x", { x, y, id }, { id: "id", weights: w, naAction: "fail" })).not.toThrow();
+  });
+  it("geeglm: the row of weight 0 has its fitted value and residual, Pearson residual 0, as geepack's (1.47.0, D1448)", () => {
+    // experiments/w147/w1num/02-zero-weights.txt
+    const x2 = [1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4];
+    const y2 = [2.0, 2.9, 4.2, 5.1, 6.4, 7.3, 7.9, 9.4, 10.1, 11.8];
+    const w2 = [1, 1, 1, 1, 0, 1, 1, 1, 1, 2];
+    const g = geeglm("y ~ x", { x: x2, y: y2, id }, { id: "id", weights: w2 });
+    close(g.fittedValues, [1.95103198822256, 3.11447805867270, 3.96062065536371, 5.01829890122747, 5.97020932250485, 7.23942321754136, 8.19133363881875, 9.46054753385526, 10.20092230595989, 11.68167185016915], 1e-12);
+    close(g.residuals, [0.0489680117774376, -0.2144780586726980, 0.2393793446362942, 0.0817010987725340, 0.4297906774951503, 0.0605767824586376, -0.2913336388187453, -0.0605475338552584, -0.1009223059598909, 0.1183281498308464], 1e-12);
+    close(g.pearsonResiduals, [0.0489680117774376, -0.2144780586726980, 0.2393793446362942, 0.0817010987725340, 0, 0.0605767824586376, -0.2913336388187453, -0.0605475338552584, -0.1009223059598909, 0.1673412743012986], 1e-12);
+    close(geePredict(g), g.linearPredictors, 0);
+    const p = geeglm("y ~ x", { x: x2, y: y2.map(Math.round), id }, { id: "id", weights: w2, family: "poisson" });
+    close([p.fittedValues[4]!, p.linearPredictors[4]!, p.residuals[4]!, p.pearsonResiduals[4]!], [5.19194859721977, 1.64710907897138, 0.8080514027802321, 0], 1e-12);
+  });
+  it("nls: the row of weight 0 in residuals and fitted (all algorithms), nobs and df without it, as R's (1.47.0, D1447)", () => {
+    // experiments/w147/w1num/02-zero-weights.txt (R's estimates are converged to about 1e-7)
+    const x2 = [1.2, 2.3, 3.1, 4.1, 5.0, 6.2, 7.1, 8.3, 9.0, 10.4];
+    const y2 = [2.0, 2.9, 4.2, 5.1, 6.4, 7.3, 7.9, 9.4, 10.1, 11.8];
+    const w2 = [1, 1, 1, 1, 0, 1, 1, 1, 1, 2];
+    const d2 = { x: x2, y: y2 };
+    const port = nls("y ~ a + b * x^c", d2, { start: { a: 0.5, b: 1, c: 1 }, weights: w2, algorithm: "port" });
+    close(port.residuals, [-0.0156156291521885, -0.2231879872033153, 0.2558700097364115, 0.1170430072938329, 0.4726799176487075, 0.1023769404389174, -0.2573831392501003, -0.0450526928315984, -0.0999412243551419, 0.0829453401669795], 1e-6);
+    close(port.fitted, [2.01561562915219, 3.12318798720332, 3.94412999026359, 4.98295699270617, 5.92732008235129, 7.19762305956108, 8.15738313925010, 9.44505269283160, 10.19994122435514, 11.71705465983302], 1e-6);
+    expect([port.nobs, port.dfResidual, port.rows.length, port.weights[4]]).toEqual([9, 6, 10, 0]);
+    const def = nls("y ~ a + b * x^c", d2, { start: { a: 0.5, b: 1, c: 1 }, weights: w2 });
+    close(def.residuals, port.residuals, 1e-6);
+    close([def.deviance, def.sigma], [0.231730223619445, 0.196524054345961], 1e-9);
+    // plinear: .lin times the basis at the row of weight 0 too (the same fit as b * x^c)
+    const pl = nls("y ~ x^c", d2, { start: { c: 1 }, weights: w2, algorithm: "plinear" });
+    close(pl.fitted, nls("y ~ b * x^c", d2, { start: { b: 1, c: 1 }, weights: w2 }).fitted, 1e-6);
+    expect(pl.fitted.length).toBe(10);
+    // the profile intervals are those of the rows of positive weight (unchanged by the row of weight 0)
+    const removed = nls("y ~ a + b * x^c", { x: x2.filter((_, i) => i !== 4), y: y2.filter((_, i) => i !== 4) }, { start: { a: 0.5, b: 1, c: 1 }, weights: w2.filter((_, i) => i !== 4) });
+    const ci = nlsConfint(def), ci0 = nlsConfint(removed);
+    close(ci.values.flat(), ci0.values.flat(), 1e-8);
   });
 });
 

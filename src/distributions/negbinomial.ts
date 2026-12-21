@@ -358,6 +358,18 @@ export function dnbinomMu1(x: number, size: number, mu: number, log: boolean): n
   if (mu === Infinity) return d0(log);
   if (size === Infinity) return dpoisRaw(n, mu, log);
   if (mu === 0) return n === 0 ? (log ? 0 : 1) : d0(log);
+  // A size so large that size + x loses x (dnbinom(1e100, 1e300, { mu: 1e100, log: true }) was -3.6e34; R gives
+  // +5e-101, impossible for a log probability): the binomial form below needs size + x trials. There the distribution
+  // is the Poisson's to O(1/size): log f = log dpois(x, mu) + ((x - mu)^2 - x) / (2 size) + O((x + mu)^3 / size^2),
+  // used while the remainder is below the last digit (-116.04819318290696 there, dpois's value)
+  if (size + n - size !== n) {
+    const c = (n + mu) / size;
+    if (c * c * (n + mu) < 1e-17) {
+      const dx = n - mu;
+      const lp = dpoisRaw(n, mu, true) + (dx * dx - n) / (2 * size);
+      return log ? lp : Math.exp(lp);
+    }
+  }
   return dnbinomRaw(n, fromMuDensity(size, mu), log);
 }
 

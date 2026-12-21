@@ -1,0 +1,11 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-gaps-mixed.R (1.47.0 W4: the options and values of briefs/check-1.35.1/todo.json not reached before): lmerTest's lmer with contrasts and levels; lme4's glmer of the families Gamma, inverse.gaussian, gaussian, binomial and poisson with named links, weights and offset (arrays or columns), start (theta, fixef), contrasts and levels; lmerTest's anova with type as a number and lme4's comparison with model.names; predict of an lmer fit with random.only and type.",
+  "seeds": [1351477, 1351478, 1351479],
+  "functions": {
+    "lmer.w4": { "export": "lmer", "factors": ["contrasts", "levels", "REML", "@optionsCombined"], "custom": ["contrasts", "levels"] },
+    "glmer.w4": { "export": "glmer", "factors": ["weights", "offset", "start.theta", "start.fixef", "contrasts", "levels", "@optionsCombined", "famlink"], "custom": ["weights", "offset", "start.theta", "start.fixef", "contrasts", "levels"], "extra": {"famlink": ["default", "binomial/cauchit", "poisson/sqrt", "poisson/identity", "Gamma/log", "Gamma/inverse", "Gamma/identity", "inverse.gaussian/1/mu^2", "inverse.gaussian/log", "gaussian/log", "gaussian/inverse"]} },
+    "anova.lmer.w4": { "export": "lmerAnova", "factors": ["type", "model"], "custom": ["type"], "levels": {"type": ["default", "1", "2", "3"]}, "extra": {"model": ["default", "noInteraction"]} },
+    "anova.lmer2.w4": { "export": "lmerAnova", "factors": ["names", "refit"], "custom": ["names"] },
+    "predict.lmer.w4": { "export": "lmerPredict", "factors": ["randomOnly", "type", "newdata", "model"], "r": {"randomOnly": "random.only"}, "custom": ["newdata"], "extra": {"model": ["default", "slope"]} }
+  }
+}

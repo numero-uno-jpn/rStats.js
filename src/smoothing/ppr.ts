@@ -92,7 +92,7 @@ export interface PprResult extends DataUsageResult {
   ml: number;
   /** R's warnings. */
   warnings: string[];
-  /** @internal each term's ridge function as sorted (z, value) for predictions */
+  /** Each term's ridge function as sorted (z, value) for predictions @internal */
   ridge: { z: number[]; f: number[] }[];
 }
 
@@ -336,6 +336,8 @@ export function ppr(xIn: string | readonly (readonly number[])[], yIn: readonly 
  * ```
  *
  * @category Smoothing
+ * @param fit Projection-pursuit regression fit returned by {@link ppr}.
+ * @param newx New rows of predictor values at which to calculate predictions.
  */
 export function pprPredict(fit: PprResult, newx: readonly (readonly number[])[]): number[] {
   newx = naNumbers(newx); // generated: na-normalize.mjs

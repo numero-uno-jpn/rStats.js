@@ -391,14 +391,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "V",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The k x k variance-covariance matrix as an array of rows.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings for clusters whose block is not positive definite.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -737,15 +763,58 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.vcalc.missing-rvals-cluster",
+        "when": "a cluster's correlation values in rvars contain missing entries",
+        "message": "There are missing values in 'rvals' for cluster {cluster}.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.vcalc.nonpositive-definite-cluster",
+        "when": "a cluster's constructed var-cov matrix fails the positive definiteness check",
+        "message": "The var-cov matrix appears to be not positive definite in cluster {cluster}.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.vcalc.rvars-ignored-arguments",
+        "when": "rvars is given together with other correlation or time-related arguments that are then unused",
+        "message": "Arguments '{arguments}' ignored for when 'rvars' is specified.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -1108,7 +1177,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "vcalc([0.1, 0.2, 0.3], { cluster: [1, 1, 2], obs: [1, 2, 1], rho: 0.6 }).V[0][1]; // 0.6 * sqrt(0.1 * 0.2)"
+        "```ts\nvcalc([0.1, 0.2, 0.3], { cluster: [1, 1, 2], obs: [1, 2, 1], rho: 0.6 }).V[0][1]; // 0.08485281374238572 (0.6 * sqrt(0.1 * 0.2))\n```"
       ],
       "returns": [
         "The matrix and the warnings for blocks that are not positive definite."

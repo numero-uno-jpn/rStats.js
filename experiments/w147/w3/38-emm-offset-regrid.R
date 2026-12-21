@@ -1,0 +1,36 @@
+# W3 batch 4, plot-3 (the offset kind, case 264): emmeans' offset argument with regrid, on ordinary designed data.
+# Hypothesis from the fuzz cases: after regrid the grid's offset is added again on the new scale (case 264: logit, offset
+# 2, regrid "log": e^2 = 7.389 where the probability is 1). Public calls only (summaries and the grid's .offset. column).
+suppressPackageStartupMessages(library(emmeans))
+options(digits = 15, width = 200)
+d <- data.frame(A = factor(rep(c("a1", "a2", "a3"), 4)), x = (1:12) / 2,
+  cnt = c(2, 5, 3, 4, 7, 2, 6, 8, 5, 3, 9, 4), yb = c(0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1),
+  y = c(2.1, 3.5, 1.8, 2.9, 4.2, 2.2, 3.1, 5.0, 2.6, 3.3, 4.8, 2.7), t = c(1, 2, 1, 3, 2, 1, 2, 3, 1, 2, 3, 2))
+e <- function(expr) tryCatch(expr, error = function(err) paste("ERROR", conditionMessage(err)))
+show <- function(lab, v) { cat("==", lab, "\n"); print(v) }
+pois <- glm(cnt ~ A + x, poisson, d)
+show("P0 poisson emmeans response, no offset", summary(emmeans(pois, ~ A), type = "response"))
+show("P1 poisson emmeans offset 0.5 (link)", summary(emmeans(pois, ~ A, offset = 0.5)))
+show("P2 poisson emmeans offset 0.5, regrid response", summary(emmeans(pois, ~ A, offset = 0.5, regrid = "response")))
+show("P3 poisson regrid(emmeans offset 0.5) afterwards", summary(regrid(emmeans(pois, ~ A, offset = 0.5))))
+show("P4 poisson ref_grid offset 0.5 regrid response: .offset. column", e(ref_grid(pois, offset = 0.5, regrid = "response")@grid))
+show("P5 poisson emmeans offset 0.5, regrid log, type response", summary(emmeans(pois, ~ A, offset = 0.5, regrid = "log"), type = "response"))
+show("P6 poisson emmeans offset 0.5, regrid log (log scale)", summary(emmeans(pois, ~ A, offset = 0.5, regrid = "log")))
+show("P7 poisson emmip offset 0.5 regrid response", e(emmip(pois, ~ A, offset = 0.5, regrid = "response", plotit = FALSE)))
+show("P8 poisson emmip offset 0 regrid response", e(emmip(pois, ~ A, offset = 0, regrid = "response", plotit = FALSE)))
+show("P9 poisson emmip offset -1 regrid sqrt, type response", e(emmip(pois, ~ A, offset = -1, regrid = "sqrt", type = "response", plotit = FALSE)))
+logit <- glm(yb ~ A + x, binomial, d)
+show("L1 logit emmeans offset 2, response by hand plogis", summary(emmeans(logit, ~ A, offset = 2), type = "response"))
+show("L2 logit emmip offset 2 regrid log type response", e(emmip(logit, ~ A, offset = 2, regrid = "log", type = "response", plotit = FALSE)))
+show("L3 logit emmip offset 2 regrid logit type response", e(emmip(logit, ~ A, offset = 2, regrid = "logit", type = "response", plotit = FALSE)))
+show("L4 logit emmip offset 2 regrid response", e(emmip(logit, ~ A, offset = 2, regrid = "response", plotit = FALSE)))
+lmlog <- lm(log(y) ~ A + x, d)
+show("M1 log(y) emmeans offset 2, type response", summary(emmeans(lmlog, ~ A, offset = 2), type = "response"))
+show("M2 log(y) emmip offset 2 regrid response", e(emmip(lmlog, ~ A, offset = 2, regrid = "response", plotit = FALSE)))
+show("M3 log(y) emmip offset 2 regrid response bias.adjust", e(emmip(lmlog, ~ A, offset = 2, regrid = "response", bias.adjust = TRUE, plotit = FALSE)))
+show("M4 log(y) emmip no offset regrid response bias.adjust", e(emmip(lmlog, ~ A, regrid = "response", bias.adjust = TRUE, plotit = FALSE)))
+poff <- glm(cnt ~ A + x + offset(log(t)), poisson, d)
+show("O1 model offset: emmeans response", summary(emmeans(poff, ~ A), type = "response"))
+show("O2 model offset: emmeans regrid response", summary(emmeans(poff, ~ A, regrid = "response")))
+show("O3 model offset: emmeans regrid log type response", summary(emmeans(poff, ~ A, regrid = "log"), type = "response"))
+show("O4 model offset: grid .offset. after regrid", e(ref_grid(poff, regrid = "response")@grid))

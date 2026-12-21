@@ -1,0 +1,154 @@
+rStats-CS bootstrap validation passed (925 function spec).
+PASS canonical registry
+PASS unknown record field type
+PASS semantic variant reference cycle
+PASS malformed record field descriptor
+PASS duplicate record field ID
+PASS invalid fixed vector length
+PASS invalid vector element reference
+PASS invalid vector item reference
+PASS invalid map value reference
+PASS unknown semantic variant
+PASS option accepted-value domain mismatch
+PASS option is absent from shared record
+PASS option type differs from shared record
+PASS option requiredness differs from shared record
+PASS option accepted values differ from shared domain
+PASS unknown overload result type
+PASS level-list meaning outside its domain
+PASS binary level list without two values
+PASS level-list values from an unknown input
+PASS map of level lists without keys
+PASS level-list without its parameters
+PASS provenance names an absent field
+PASS pending field holds an LLM value
+PASS fallback type without TypeScript text
+PASS missing fuzz fixture
+rStats-CS bootstrap mutation tests passed.
+1 of 1 documents valid against spec/rstats-cs/schema/catalog.schema.json
+1 of 1 documents valid against spec/rstats-cs/schema/common-types.schema.json
+925 of 925 documents valid against spec/rstats-cs/schema/function.schema.json
+PASS catalog: accepts canonical data and rejects unknown properties
+PASS common-types: accepts canonical data and rejects unknown properties
+PASS common-types: rejects a numeric vector without its scalar elementType
+PASS common-types: rejects non-positive fixed vector lengths
+PASS common-types: rejects maps without valueType
+PASS common-types: rejects non-string vector itemType
+PASS common-types: rejects empty record fields lists
+PASS common-types: rejects record fields without a type reference
+PASS common-types: rejects invalid record field metadata
+PASS common-types: rejects record fields on non-record types
+PASS common-types: rejects fixed lengths on non-vector types
+PASS common-types: rejects elementType on non-vector/matrix types
+PASS common-types: rejects empty semantic acceptedValues
+PASS common-types: rejects acceptedValues on non-semantic types
+PASS common-types: rejects semantic variants with fewer than two members
+PASS function: accepts canonical data and rejects unknown properties
+PASS function: rejects unknown option-descriptor properties
+PASS function: rejects invalid option required-flag types
+PASS function: rejects a levels key with both key and keysFrom
+PASS function: rejects a levels key with neither key nor keysFrom
+PASS function: rejects a level-list count below 1
+PASS function: rejects non-string overload resultType
+PASS function: rejects non-string accepted-value entries
+PASS function: rejects undocumented error-condition properties
+PASS function: rejects legacy properties-map representation
+PASS function: rejects non-boolean result-field required flags
+PASS function: rejects duplicate acceptedValues
+PASS function: rejects unsupported error condition kinds
+PASS function: rejects non-array verification categories
+PASS function: rejects duplicate verification paths
+PASS function: rejects unknown verification categories
+PASS function: accepts valid overload-level constraints
+PASS function: rejects unknown overload-constraint properties
+rStats-CS Ajv regression checks passed (3 schemas).
+PASS rstats.hypothesis.t-test: tTest from .; 2 overload(s), arguments/options/results checked
+PASS rstats.distribution.dnorm: dnorm from .; 1 overload(s), arguments/options/results checked
+PASS rstats.models.glm: glm from .; 2 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.p-adjust: pAdjust from .; 1 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.shapiro-test: shapiroTest from .; 1 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.binom-test: binomTest from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.sum: sum from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.mean: mean from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.variance: variance from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.sd: sd from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.median: median from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.range: range from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.prod: prod from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.cumsum: cumsum from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.diff: diff from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.quantile: quantile from .; 2 overload(s), arguments/options/results checked
+PASS rstats.descriptive.iqr: IQR from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.fivenum: fivenum from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.rank: rank from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.geometric-mean: geometricMean from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.modes: modes from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.mean-ad: meanAD from .; 1 overload(s), arguments/options/results checked
+PASS rstats.descriptive.cov: cov from .; 2 overload(s), arguments/options/results checked
+PASS rstats.descriptive.cor: cor from .; 2 overload(s), arguments/options/results checked
+PASS rstats.distribution.pnorm: pnorm from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qnorm: qnorm from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pt: pt from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qt: qt from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dt: dt from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dgamma: dgamma from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pgamma: pgamma from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qgamma: qgamma from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dexp: dexp from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pexp: pexp from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qexp: qexp from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dunif: dunif from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.punif: punif from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qunif: qunif from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dbinom: dbinom from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pbinom: pbinom from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qbinom: qbinom from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dpois: dpois from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.ppois: ppois from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qpois: qpois from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dbeta: dbeta from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pbeta: pbeta from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qbeta: qbeta from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dchisq: dchisq from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pchisq: pchisq from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qchisq: qchisq from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dcauchy: dcauchy from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pcauchy: pcauchy from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qcauchy: qcauchy from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dlnorm: dlnorm from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.plnorm: plnorm from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qlnorm: qlnorm from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dweibull: dweibull from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pweibull: pweibull from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qweibull: qweibull from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dpareto: dpareto from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.ppareto: ppareto from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qpareto: qpareto from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dtriang: dtriang from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.ptriang: ptriang from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qtriang: qtriang from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dlaplace: dlaplace from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.plaplace: plaplace from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qlaplace: qlaplace from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.df: df from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pf: pf from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qf: qf from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dlogis: dlogis from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.plogis: plogis from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qlogis: qlogis from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.darcsine: darcsine from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.parcsine: parcsine from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qarcsine: qarcsine from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dinvgamma: dinvgamma from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pinvgamma: pinvgamma from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qinvgamma: qinvgamma from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.dkumar: dkumar from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.pkumar: pkumar from .; 1 overload(s), arguments/options/results checked
+PASS rstats.distribution.qkumar: qkumar from .; 1 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.cor-test: corTest from .; 2 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.fisher-test: fisherTest from .; 1 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.chisq-test: chisqTest from .; 2 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.ks-test: ksTest from .; 2 overload(s), arguments/options/results checked
+PASS rstats.hypothesis.wilcox-test: wilcoxTest from .; 2 overload(s), arguments/options/results checked
+rStats-CS TypeScript API check passed (925 functions, every public function; 837 scaffold contract(s) passed without a PASS line (--verbose prints them); 18 public entry points; arguments, options, and object-result fields checked; 7058 TypeScript type/signature text(s) compared; 7 option default(s) pending; 84 shape check(s) not statically expressible; 1727 ms).
+rStats-CS constraint-expression validation passed (4518 expression(s); parse only, no evaluation).

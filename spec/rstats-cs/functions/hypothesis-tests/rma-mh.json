@@ -268,7 +268,6 @@
                 "type": "numeric-scalar-or-vector",
                 "required": false,
                 "tsType": "number | readonly number[]",
-                "default": 1,
                 "description": "The amount added to the cells: one value (the study estimates only) or two (the estimates, then the method). Default 1/2.",
                 "conditional": "measure == \"OR\" or measure == \"RR\" or measure == \"RD\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -276,7 +275,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -430,14 +428,520 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "model",
+        "type": "string",
+        "tsType": "\"rma.mh\" | \"rma.peto\"",
+        "description": "The method that produced the fit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "measure",
+        "type": "string",
+        "tsType": "\"PETO\" | RmaMhMeasure",
+        "description": "The effect-size measure.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "beta",
+        "type": "number",
+        "tsType": "number",
+        "description": "The pooled estimate (log scale for OR, RR, IRR and PETO).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "se",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "zval",
+        "type": "number",
+        "tsType": "number",
+        "description": "The z statistic of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "pval",
+        "type": "number",
+        "tsType": "number",
+        "description": "The two-sided p-value of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.lb",
+        "type": "number",
+        "tsType": "number",
+        "description": "The lower bound of the confidence interval of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "ci.ub",
+        "type": "number",
+        "tsType": "number",
+        "description": "The upper bound of the confidence interval of the pooled estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "QE",
+        "type": "number",
+        "tsType": "number",
+        "description": "The test of heterogeneity: Cochran's Q about the pooled estimate (Peto: about the sums of O - E).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "QEp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the heterogeneity test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "I2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The I^2 statistic in percent.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "H2",
+        "type": "number",
+        "tsType": "number",
+        "description": "The H^2 statistic (QE divided by its degrees of freedom).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "MH",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cochran-Mantel-Haenszel (OR, with the continuity correction when `correct`) or Mantel-Haenszel (IRR) test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "MHp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the MH test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TA",
+        "type": "number",
+        "tsType": "number",
+        "description": "Tarone's test of heterogeneity (OR).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "TAp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of Tarone's test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BD",
+        "type": "number",
+        "tsType": "number",
+        "description": "The Breslow-Day statistic (OR).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "BDp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of the Breslow-Day test.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "CO",
+        "type": "number",
+        "tsType": "number",
+        "description": "Cochran's statistic (OR: the CMH statistic with the variances' N^3 denominator).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "COp",
+        "type": "number",
+        "tsType": "number",
+        "description": "The p-value of Cochran's statistic.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of tables used by the method.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k.yi",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of finite study estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "k.all",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of tables given.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "yi",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The finite study estimates (of the tables kept).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vi",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The variances of the finite study estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "yi.f",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The study estimates of all the tables (NaN where not finite).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vi.f",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The variances of the study estimates of all the tables (NaN where not finite).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "slab",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The study labels.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fit.stats",
+        "type": "typescript-type",
+        "tsType": "RmaFitStats",
+        "description": "The fit statistics of the equal-effects model.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "level",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level in percent.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "add",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The amounts added to the cells (for the study estimates, then the method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "to",
+        "type": "typescript-type",
+        "tsType": "RmaCorrectionTo[]",
+        "description": "When `add` was added (for the study estimates, then the method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "drop00",
+        "type": "boolean-vector",
+        "tsType": "boolean[]",
+        "description": "Whether tables with no events (or only events) in both groups were dropped (for the study estimates, then the method).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "correct",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the continuity correction of the MH test was used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The warnings of the call.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "mhTables",
+        "type": "typescript-type",
+        "tsType": "RmaTables",
+        "description": "The 2 × 2 tables and options as given (for `labbePlotData` and `baujatPlotData`). R has no such element.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -445,10 +949,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -527,15 +1028,101 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.escalc.large-smd",
+        "when": "some standardized mean difference has absolute value above 2",
+        "message": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mh.one-study-na-omitted",
+        "when": "one study is omitted from the Mantel-Haenszel fit because of missing values",
+        "message": "1 study with NAs omitted from model fitting.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mh.some-yi-vi-na",
+        "when": "some study estimates or variances are missing and not used in the fit",
+        "message": "Some yi/vi values are NA.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.rma-mh.studies-na-omitted",
+        "when": "several studies are omitted from the Mantel-Haenszel fit because of missing values",
+        "message": "{count} studies with NAs omitted from model fitting.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.meta-analysis.infinite-yi-vi-recoded",
+        "when": "some yi or vi input values are infinite and get replaced with NA",
+        "message": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.meta-analysis.variance-ni-small",
+        "when": "a sample size ni is 3 or smaller so the sampling variance cannot be estimated",
+        "message": "Cannot estimate the sampling variance when ni <= 3.",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -1010,7 +1597,7 @@
         "Meta-analysis"
       ],
       "examples": [
-        "const f = rmaMh({ measure: \"OR\", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // the pooled odds ratio"
+        "```ts\nconst f = rmaMh({ measure: \"OR\", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });\nMath.exp(f.beta); // the pooled odds ratio\n```"
       ],
       "returns": [
         "The pooled estimate (on the log scale for ratios), its test and interval, Q, I², H² and the tests."
@@ -1024,12 +1611,14 @@
     "tests": [
       "test/fix135-meta.test.ts",
       "test/fuzz135-meta.test.ts",
+      "test/fuzz1351-gaps-meta.test.ts",
       "test/guide05.test.ts",
       "test/meta127.test.ts",
       "test/meta127edge.test.ts",
       "test/options134.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/guide05.json"
     ],
     "oracle": [],
@@ -1039,9 +1628,18 @@
         "fixture": "test/fixtures/guide05.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-meta",
+        "rFunction": "rma.mh.n",
+        "cases": 27
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

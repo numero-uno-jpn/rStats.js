@@ -114,12 +114,15 @@ export function contrastCrossprod(S: DDMatrix, mcols: number[][], xcols: number[
   return idx.map((i) => idx.map((j) => b[i]![j]!));
 }
 
+
 /**
  * Mauchly's test of sphericity of the measurements of each subject (a row of `y`), on the contrasts spanned by `M`
  * and orthogonal to `X` (both formulas over `idata`). Equivalent to R's `mauchly.test()`. As R's
  * `mauchly.test(lm(y ~ 1), X = ~1)` and its variants (`group` for `lm(y ~ group)`, `M`, `X`, `idata`).
  *
  * @param y One row per subject, one column per measurement.
+ *
+ * @param options See {@link MauchlyTestOptions}.
  *
  * @example
  * ```ts

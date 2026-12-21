@@ -10,7 +10,8 @@
 import { describe, expect, it } from "vitest";
 import { setWarningHandler } from "../src/index.js";
 import { approx, polyroot, spline, splinefun, splinefunH } from "../src/entries/numerics.js";
-import { checkFuzz, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
+import { readFileSync } from "node:fs";
+import { camelOptions, checkFuzz, fuzzCases, nums, type FuzzCall, type FuzzCase, type KnownFuzz } from "./helpers/fuzz.js";
 
 const EXP = "fuzz1351-numerics-interp";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -84,6 +85,26 @@ function knots(c: FuzzCase): { x: number[]; ymax: number } {
   const y = nums(c.input.y);
   return { x: [...new Set(pairsX(c))].sort((a, b) => a - b), ymax: Math.max(0, ...y.filter(Number.isFinite).map(Math.abs)) };
 }
+/**
+ * R's values of the cases whose knots are about 1e+-300 apart on the data rescaled by 2^-k (x, xout, xmin, xmax; the
+ * result brought back), by the x of the case: experiments/w147/w3/01-spline-scaled.R (1.47.0, UNRESOLVED-num-2)
+ */
+const SCALED = (() => {
+  const m = new Map<string, number[]>();
+  const cs = fuzzCases(EXP);
+  let at = -1;
+  for (const line of readFileSync(new URL("../experiments/w147/w3/01-spline-scaled.txt", import.meta.url), "utf8").split("\n")) {
+    const k = /^case (\d+) /.exec(line);
+    if (k !== null) at = Number(k[1]);
+    else if (line.startsWith("scaled ")) m.set(cs[at]!.input.x.join(","), line.trim().split(/\s+/).slice(1).map((v) => (v === "Inf" ? Infinity : v === "-Inf" ? -Infinity : Number(v))));
+  }
+  return m;
+})();
+/** Equal within 1e-12 of the largest finite |r| (the infinities and NaN in the same places) */
+function sameNormwise(js: number[], r: number[]): boolean {
+  const scale = Math.max(0, ...r.filter(Number.isFinite).map(Math.abs));
+  return js.length === r.length && r.every((v, k) => (Number.isFinite(v) ? Math.abs(js[k]! - v) <= 1e-12 * scale : Object.is(v, js[k]) || (Number.isNaN(v) && Number.isNaN(js[k]!))));
+}
 const rv = (c: FuzzCase, k: string): number[] => nums((c.r.value as Record<string, unknown> | undefined)?.[k]);
 
 const KNOWN: KnownFuzz[] = [
@@ -108,14 +129,17 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1160 (NEW-num-2, r-fails): the periodic spline with knots more than about 1.3e154 apart (the square of a spacing overflows): R gives Inf, -Inf or NaN, rStats.js finite values",
   })),
-  {
-    fn: "spline",
-    when: (c) => {
-      const x = knots(c).x;
-      return c.opts.method === "hyman" && x.length >= 2 && x[x.length - 1]! - x[0]! > 2 ** 100;
+  ...["spline", "splinefun"].map((fn) => ({
+    fn,
+    when: (c: FuzzCase) => {
+      const r = SCALED.get(c.input.x.join(","));
+      if (r === undefined) return false;
+      const o = opts(camelOptions(c.opts));
+      const js = fn === "spline" ? spline(nums(c.input.x), nums(c.input.y), o).y : splinefun(nums(c.input.x), nums(c.input.y), o)(nums(c.input.xq), Number(c.input.deriv));
+      return sameNormwise(js, r);
     },
-    reason: "UNRESOLVED-num-2 (both wrong, one experiment): the hyman spline of knots about 1e300 apart: the cubes of the spacings overflow and both R and rStats.js give wrong values (the knot value 9.67e299 comes out 2.947e300; the data times 2^-996 give the right ones on both sides, experiments/check1351-numerics-hyman1.R); they differ beyond the last knot (R -5.68e300, rStats.js -4.63e300). Building the spline in x / 2^k for ranges outside [2^-100, 2^100] (knotScale) fixed rStats.js but moved 20 cases at 1e+-300 away from R, each to be checked against R on scaled data: not done",
-  },
+    reason: "D1504 (r-fails, was UNRESOLVED-num-2): knots about 1e+-300 apart (a range outside [2^-100, 2^100]): the squares and cubes of the spacings overflow or underflow in R's coefficients, which gives NaN, infinities or wrong values (the hyman spline 2.947e300 at a knot whose value is 9.67e299); rStats.js builds the spline in x / 2^k and gives R's values on the data rescaled by that power of 2 (checked: experiments/w147/w3/01-spline-scaled.txt)",
+  })),
   {
     fn: "splinefun",
     when: (c) => {

@@ -1,0 +1,28 @@
+quad ndigit=-2 | code 1 iter 1 est 1.00000001 1.999999978 min 5.769370894e-16 
+quad ndigit=-1 | code 1 iter 1 est 1.00000001 1.999999978 min 5.769370894e-16 
+quad ndigit=0 | ERROR minimization function has no good digits in nlm 
+quad ndigit=1 | code 1 iter 9 est 0.9999999763 1.999999962 min 1.997171896e-15 
+quad ndigit=2 | code 1 iter 6 est 0.9499999793 1.904761899 min 0.01157029803 
+quad ndigit=3 | code 1 iter 5 est 0.9841886022 1.968869443 min 0.001219111854 
+rosen ndigit=-2 | code 1 iter 24 est 0.9999999898 0.9999999788 min 1.856280671e-16 
+rosen ndigit=-1 | code 1 iter 24 est 0.9999999898 0.9999999788 min 1.856280671e-16 
+rosen ndigit=0 | ERROR minimization function has no good digits in nlm 
+rosen ndigit=1 | code 3 iter 4 est -1.095825404 1.219647102 min 4.427879978 
+rosen ndigit=2 | code 3 iter 14 est -0.438665726 0.1633512133 min 2.154302809 
+rosen ndigit=3 | code 3 iter 32 est 0.3333387623 0.1111057369 min 0.4444372139 
+quad steptol=-1 gradtol=0 | code 4 iter 100 est 1.000000086 1.999999812 min 4.284628275e-14 
+quad steptol=-1 gradtol=1e-06 | code 4 iter 100 est 1.000000086 1.999999812 min 4.284628275e-14 
+quad steptol=0 gradtol=0 | code 2 iter 2 est 1.000000086 1.999999812 min 4.284628275e-14 
+quad steptol=0 gradtol=1e-06 | code 2 iter 2 est 1.000000086 1.999999812 min 4.284628275e-14 
+quad steptol=1e-300 gradtol=0 | code 2 iter 2 est 1.000000086 1.999999812 min 4.284628275e-14 
+quad steptol=1e-300 gradtol=1e-06 | code 2 iter 2 est 1.000000086 1.999999812 min 4.284628275e-14 
+quad steptol=1e-06 gradtol=0 | code 2 iter 2 est 1 2 min 1.00678373e-28 
+quad steptol=1e-06 gradtol=1e-06 | code 1 iter 2 est 1 2 min 1.00678373e-28 
+rosen steptol=-1 gradtol=0 | code 4 iter 100 est 0.9998702164 0.9997331374 min 2.219066658e-08 
+rosen steptol=-1 gradtol=1e-06 | code 4 iter 100 est 0.9998702164 0.9997331374 min 2.219066658e-08 
+rosen steptol=0 gradtol=0 | code 2 iter 22 est 0.9998702164 0.9997331374 min 2.219066658e-08 
+rosen steptol=0 gradtol=1e-06 | code 2 iter 22 est 0.9998702164 0.9997331374 min 2.219066658e-08 
+rosen steptol=1e-300 gradtol=0 | code 2 iter 22 est 0.9998702164 0.9997331374 min 2.219066658e-08 
+rosen steptol=1e-300 gradtol=1e-06 | code 2 iter 22 est 0.9998702164 0.9997331374 min 2.219066658e-08 
+rosen steptol=1e-06 gradtol=0 | code 3 iter 24 est 0.9999980066 0.999996015 min 3.973765556e-12 
+rosen steptol=1e-06 gradtol=1e-06 | code 1 iter 23 est 0.9999980066 0.999996015 min 3.973765556e-12 

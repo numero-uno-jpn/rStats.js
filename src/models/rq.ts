@@ -790,6 +790,8 @@ function newdataMatrix(fit: RqResult, newdata: DataFrame): number[][] {
 /**
  * Predict conditional quantiles for new observations. Equivalent to `quantreg::predict.rq()` in R.
  *
+ * @param fit A fitted quantile-regression model returned by {@link rq}.
+ * @param newdata Data frame of predictor values for the observations to predict.
  * @category Regression
  */
 export function rqPredict(fit: RqResult, newdata: DataFrame): number[] | number[][] {
@@ -1181,6 +1183,8 @@ function rqRankIntervals(model: RqModel, beta: readonly number[], tau: number, l
 
 /** Coefficient summary with Hall–Sheather bandwidth and the nid sandwich covariance. Equivalent to R's `summary.rq()`.
  *
+ * @param fit A fitted quantile-regression model returned by {@link rq}.
+ * @param options See {@link RqSummaryOptions}; selects the standard-error method and confidence level.
  * @category Regression
  */
 export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSummaryResult {
@@ -1232,6 +1236,9 @@ export function rqSummary(fit: RqResult, options: RqSummaryOptions = {}): RqSumm
 
 /** Confidence intervals for conditional quantile predictions using nid or direct quantile refits. Equivalent to R's `predict.rq()`.
  *
+ * @param fit A fitted quantile-regression model returned by {@link rq}.
+ * @param newdata Data frame of predictor values for the observations to predict.
+ * @param options See {@link RqPredictOptions}; controls interval type and confidence level.
  * @category Regression
  */
 export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: RqPredictOptions = {}): RqPredictResult {
@@ -1278,18 +1285,30 @@ export function rqPredictInterval(fit: RqResult, newdata: DataFrame, options: Rq
   return inheritUsage({ fit: predicted, lower, upper, level, type }, [fit]);
 }
 
-/** Wald test of equality of slopes across the quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.
- *
- * @category Regression
- */
-/** Wald comparisons for nested models or slopes across multiple quantiles. Equivalent to R's `anova.rq()`.
- *
+/** Test equality of slopes across quantiles in a multiple-tau fit. Equivalent to R's `anova.rq()`.
+ * @param fit A fitted quantile-regression model returned by {@link rq}.
  * @category Regression
  */
 export function rqAnova(fit: RqResult): RqWaldResult;
+/** Return the joint Wald test of equality of slopes across quantiles.
+ * @param fit A fitted multiple-tau quantile-regression model returned by {@link rq}.
+ * @param joint Set to `true` to request the joint test.
+ */
 export function rqAnova(fit: RqResult, joint: true): RqWaldResult;
+/** Return a separate Wald test for each quantile slope.
+ * @param fit A fitted multiple-tau quantile-regression model returned by {@link rq}.
+ * @param joint Set to `false` to request separate tests.
+ */
 export function rqAnova(fit: RqResult, joint: false): RqWaldResult[];
+/** Select joint or separate Wald tests at runtime.
+ * @param fit A fitted multiple-tau quantile-regression model returned by {@link rq}.
+ * @param joint Whether to test the slopes jointly or separately.
+ */
 export function rqAnova(fit: RqResult, joint: boolean): RqWaldResult | RqWaldResult[];
+/** Compare nested single-quantile models with a Wald test.
+ * @param fit The larger fitted quantile-regression model returned by {@link rq}.
+ * @param reduced The nested reduced model, fitted to the same observations and weights.
+ */
 export function rqAnova(fit: RqResult, reduced: RqResult): RqWaldResult;
 export function rqAnova(fit: RqResult, reducedOrJoint?: RqResult | boolean): RqWaldResult | RqWaldResult[] {
   if (typeof reducedOrJoint === "object" && reducedOrJoint !== null) {

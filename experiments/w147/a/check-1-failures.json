@@ -1,0 +1,10 @@
+[
+ {
+  "test": "test/forecastFromArimaStats.test.ts > forecastFromArima with stats arima fits matches the 17-digit stats arima AR(1) reference",
+  "message": "AssertionError: expected 0.000019222632801074724 to be less than or equal to 1e-7"
+ },
+ {
+  "test": "test/forecastFromArimaStats.test.ts > forecastFromArima with stats arima fits matches the differenced ARIMA(2,1,1) means and 80/95 percent intervals",
+  "message": "AssertionError: expected 0.00038484880772671204 to be less than or equal to 2e-8"
+ }
+]

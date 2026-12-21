@@ -307,6 +307,10 @@ export function outer(x: Sample, y: Sample, fun?: OuterFun): number[][];
 /**
  * Outer product of two vectors, with the operation in the options: `outer(x, y, { fun: "+" })`.
  *
+ * @param x First numeric vector.
+ * @param y Second numeric vector.
+ * @param options Operation applied to each pair, supplied through the options object.
+ *
  * @example
  * ```ts
  * outer([1, 2], [1, 2, 3], { fun: "+" }); // [[2, 3, 4], [3, 4, 5]]
@@ -484,6 +488,11 @@ function framesOf(args: readonly (Operand | DataFrame)[]): DataFrame[] | undefin
  * @category Linear algebra
  */
 export function cbind(...args: Operand[]): number[][];
+/**
+ * Combines data frames side by side, preserving their column names.
+ *
+ * @param frames Data frames with the same number of rows to combine as columns.
+ */
 export function cbind(...frames: DataFrame[]): DataFrame;
 export function cbind(...args: (Operand | DataFrame)[]): number[][] | DataFrame {
   const frames = framesOf(args);
@@ -505,6 +514,11 @@ export function cbind(...args: (Operand | DataFrame)[]): number[][] | DataFrame 
  * @category Linear algebra
  */
 export function rbind(...args: Operand[]): number[][];
+/**
+ * Stacks data frames row-wise, matching columns by name.
+ *
+ * @param frames Data frames with the same column names to combine as rows.
+ */
 export function rbind(...frames: DataFrame[]): DataFrame;
 export function rbind(...args: (Operand | DataFrame)[]): number[][] | DataFrame
  {

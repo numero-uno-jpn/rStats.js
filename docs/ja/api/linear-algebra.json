@@ -614,15 +614,15 @@
     "en": "Combine vectors and matrices as columns. Equivalent to R's `cbind()`. Vectors are recycled to the number of rows.\nGiven data frames (objects of columns), puts their columns side by side, as R's `cbind()` of data frames: all must\nhave the same number of rows, and a column name may occur only once.",
     "ja": "ベクトルと行列を列として結合します。R の `cbind()` と同等です。ベクトルは行数にリサイクルされます。\nデータフレーム (列のオブジェクト) が与えられた場合は、\nその列を並べて結合します (R の `cbind()` をデータフレームに使う場合と同じです)。すべて同じ行数でなければならず、列名は重複してはなりません。"
   },
-  "cbind(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+  "cbind(1)#@param frames": {
+    "hash": "bb091633f12a",
+    "en": "Data frames with the same number of rows to combine as columns.",
+    "ja": "列として結合する、行数が同じデータフレームです。"
   },
   "cbind(1)#summary": {
-    "hash": "57166f0b04f6",
-    "en": "Combine vectors and matrices as columns. Equivalent to R's `cbind()`. Vectors are recycled to the number of rows.\nGiven data frames (objects of columns), puts their columns side by side, as R's `cbind()` of data frames: all must\nhave the same number of rows, and a column name may occur only once.",
-    "ja": "ベクトルと行列を列として結合します。R の `cbind()` と同等です。ベクトルは行数にリサイクルされます。\nデータフレーム (列のオブジェクト) が与えられた場合は、\nその列を並べて結合します (R の `cbind()` をデータフレームに使う場合と同じです)。すべて同じ行数でなければならず、列名は重複してはなりません。"
+    "hash": "b5822845e020",
+    "en": "Combines data frames side by side, preserving their column names.",
+    "ja": "データフレームを横に並べて結合し、列名を保持します。"
   },
   "chol(0)#@example": {
     "hash": "f2167be5edf2",
@@ -1159,6 +1159,21 @@
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
   },
+  "outer(1)#@param options": {
+    "hash": "611dd79629c6",
+    "en": "Operation applied to each pair, supplied through the options object.",
+    "ja": "options オブジェクトで指定する、各ペアに適用する演算です。"
+  },
+  "outer(1)#@param x": {
+    "hash": "fc1baf4b5ad5",
+    "en": "First numeric vector.",
+    "ja": "1 つ目の数値ベクトルです。"
+  },
+  "outer(1)#@param y": {
+    "hash": "73c46df4593f",
+    "en": "Second numeric vector.",
+    "ja": "2 つ目の数値ベクトルです。"
+  },
   "outer(1)#summary": {
     "hash": "be9d46afdaef",
     "en": "Outer product of two vectors, with the operation in the options: `outer(x, y, { fun: \"+\" })`.",
@@ -1669,15 +1684,15 @@
     "en": "Combine vectors and matrices as rows. Equivalent to R's `rbind()`. Given data frames (objects of columns), stacks\ntheir rows, as R's `rbind()` of data frames: all must have the same column names, matched by name (the result has\nthe first frame's column order).",
     "ja": "ベクトルと行列を行として結合します。R の `rbind()` と同等です。列を並べたオブジェクトとしてデータフレームが与えられた場合は、R の `rbind()` をデータフレームに対して行うのと同じく、行を積み重ねます。すべての列名が同じでなければならず、列名で対応づけられます (結果は最初のデータフレームの列の順序になります)。"
   },
-  "rbind(1)#@example": {
-    "hash": "f2167be5edf2",
-    "en": "⟦code1⟧",
-    "ja": "⟦code1⟧"
+  "rbind(1)#@param frames": {
+    "hash": "1ab06f03f966",
+    "en": "Data frames with the same column names to combine as rows.",
+    "ja": "行として結合する、列名が同じデータフレームです。"
   },
   "rbind(1)#summary": {
-    "hash": "5d9c1ad0e05d",
-    "en": "Combine vectors and matrices as rows. Equivalent to R's `rbind()`. Given data frames (objects of columns), stacks\ntheir rows, as R's `rbind()` of data frames: all must have the same column names, matched by name (the result has\nthe first frame's column order).",
-    "ja": "ベクトルと行列を行として結合します。R の `rbind()` と同等です。列を並べたオブジェクトとしてデータフレームが与えられた場合は、R の `rbind()` をデータフレームに対して行うのと同じく、行を積み重ねます。すべての列名が同じでなければならず、列名で対応づけられます (結果は最初のデータフレームの列の順序になります)。"
+    "hash": "38008fab2d5c",
+    "en": "Stacks data frames row-wise, matching columns by name.",
+    "ja": "データフレームを行方向に積み重ね、列名で列を対応づけます。"
   },
   "rcond#@example": {
     "hash": "f2167be5edf2",

@@ -198,7 +198,9 @@ export interface PageTestOptions extends TestNaActionOptions {
 }
 
 /**
- * Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`.
+ * Page's ordered aligned rank-sum test. Equivalent to R's `PMCMRplus::pageTest()`. A missing value (NaN) is ranked after
+ * the observed values of its block, several in their order, as PMCMRplus (R's `rank(na.last = TRUE)`; 1.47.0, before an
+ * error); an infinite value is an error. One block gives the test of its ranks, as R's.
  *
  * @param y A blocks-by-treatments matrix in the hypothesised treatment order.
  * @param options Alternative hypothesis.
@@ -216,10 +218,10 @@ export function pageTest(y: readonly (readonly number[])[], options?: PageTestOp
  */
 export function pageTest(x: Sample, groups: readonly GroupLabel[], blocks: readonly GroupLabel[], options?: PageTestOptions): HTest;
 /**
- * Page's test from a formula and data frame: `"y ~ treatment | block"`. As the formula forms of `friedmanTest` and
- * `quadeTest` (PMCMRplus's `pageTest` has no formula form): the rows where `y`, the treatment or the block is missing
- * are dropped first (`naAction: "fail"` makes them an error); then every combination of treatment and block must occur
- * exactly once.
+ * Page's test from a formula and data frame: `"y ~ treatment | block"` (PMCMRplus's `pageTest` has no formula form).
+ * The rows where the treatment or the block is missing are dropped first; then every combination of treatment and
+ * block must occur exactly once, and a missing `y` is ranked last in its block, as the long form (1.47.0; before, its
+ * row was dropped). `naAction: "fail"` makes any missing value an error.
  *
  * @param formula Formula with one treatment and one block variable.
  * @param data Data frame.
@@ -244,7 +246,8 @@ export function pageTest(
     const f = y;
     options = (blocks as PageTestOptions | undefined) ?? {};
     // naAction as the other formula forms of the blocked tests (1.46.0; before, the option was refused)
-    const { value, usage } = testFormulaData(f, groupsOrOptions as DataFrame, options.naAction, "pageTest", () => blockData(f, groupsOrOptions as DataFrame));
+    // (a missing response stays in its cell, ranked largest in its block as the other forms, 1.47.0)
+    const { value, usage } = testFormulaData(f, groupsOrOptions as DataFrame, options.naAction, "pageTest", () => blockData(f, groupsOrOptions as DataFrame, true));
     matrix = value;
     dataRows = usage;
   } else if (Array.isArray(blocks)) {
@@ -254,7 +257,8 @@ export function pageTest(
     if (x.length !== groups.length || x.length !== blockLabelsInput.length) {
       throw new RangeError("'x', 'groups' and 'blocks' must have the same length");
     }
-    if (!x.every(Number.isFinite)) throw new RangeError("missing or non-finite values are not allowed");
+    // a missing value is ranked largest in its block, as PMCMRplus's (1.47.0, D0678); an infinite one is an error
+    if (x.some((v) => v === Infinity || v === -Infinity)) throw new RangeError("missing or non-finite values are not allowed");
     // (the treatments in the order of levels.groups, 1.46.0)
     const lv = groupLevels(groups, maybeOptions.levels, "pageTest", "groups");
     const treatmentLabels = factorLabels(lv.g);
@@ -269,13 +273,15 @@ export function pageTest(
     const ti = new Map(ts.map((v, i) => [v, i]));
     const bi = new Map(bs.map((v, i) => [v, i]));
     matrix = bs.map(() => new Array<number>(ts.length).fill(NaN));
+    const filled = bs.map(() => new Array<boolean>(ts.length).fill(false));
     for (let i = 0; i < x.length; i++) {
       const r = bi.get(blockLabels[i]!)!;
       const col = ti.get(treatmentLabels[i]!)!;
-      if (!Number.isNaN(matrix[r]![col]!)) throw new RangeError("not an unreplicated complete block design");
+      if (filled[r]![col]) throw new RangeError("not an unreplicated complete block design");
+      filled[r]![col] = true;
       matrix[r]![col] = x[i]!;
     }
-    if (matrix.some((row) => row.some((v) => Number.isNaN(v)))) {
+    if (filled.some((row) => row.some((v) => !v))) {
       throw new RangeError("not an unreplicated complete block design");
     }
     options = maybeOptions;
@@ -289,13 +295,19 @@ export function pageTest(
   if (n < 1 || k < 2 || matrix.some((row) => row.length !== k)) {
     throw new RangeError("'y' must be a non-empty matrix with at least two columns");
   }
-  if (matrix.some((row) => row.some((v) => !Number.isFinite(v)))) {
+  // a missing value (NaN) is ranked after the observed values of its block, the missing ones in their order (R's
+  // rank(na.last = TRUE), as PMCMRplus's pageTest: experiments/w147/w1num2/06-pagetest.R; 1.47.0, D0678 and D1325:
+  // before, an error); an infinite value is an error
+  if (matrix.some((row) => row.some((v) => v === Infinity || v === -Infinity))) {
     throw new RangeError("missing or non-finite values are not allowed in a block");
   }
   const alternative = matchAlternative(options.alternative);
   const sums = new Array<number>(k).fill(0);
   for (const row of matrix) {
-    const ranks = rank(row);
+    const observed = row.filter((v) => !Number.isNaN(v));
+    const r0 = rank(observed);
+    let o = 0, m = observed.length;
+    const ranks = row.map((v) => (Number.isNaN(v) ? ++m : r0[o++]!));
     for (let j = 0; j < k; j++) sums[j]! += ranks[j]!;
   }
   let estimate = 0;

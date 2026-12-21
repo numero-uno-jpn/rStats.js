@@ -9,6 +9,7 @@
 import { readFile, access, realpath, stat } from "node:fs/promises";
 import { resolve, dirname, join, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { existsSync } from "node:fs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../spec/rstats-cs");
 const repoRoot = resolve(root, "../..");
@@ -128,6 +129,8 @@ try {
   }
 
   const sharedTypes = await readJson("common-types.json");
+  // The warning catalogue as the evidence file records it (build-warning-evidence.mjs): warning IDs must be its keys.
+  const warningCatalogue = existsSync(join(root, "warning-evidence.json")) ? (await readJson("warning-evidence.json")).catalogue : null;
   if (sharedTypes.formatVersion !== catalog.formatVersion || !Array.isArray(sharedTypes.types)) {
     throw new Error("common-types.json must declare the catalogue formatVersion and a types array");
   }
@@ -541,6 +544,16 @@ try {
             break;
           }
         }
+      }
+    }
+
+    const warningKeys = new Set();
+    for (const warning of spec.errors?.warnings ?? []) {
+      const key = warning.id ?? `message:${warning.message}`;
+      if (warningKeys.has(key)) fail(`${entry.spec}: duplicate warning: ${key}`);
+      warningKeys.add(key);
+      if (warning.id !== undefined && warningCatalogue && !Object.hasOwn(warningCatalogue, warning.id)) {
+        fail(`${entry.spec}: warning ID ${warning.id} is not in the warning catalogue`);
       }
     }
 

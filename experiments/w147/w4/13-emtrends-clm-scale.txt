@@ -1,0 +1,151 @@
+x0 5.550791666666667 h 0.0085050000000000004 
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+scaled latent           A    trend: -0.003919159  0.390540330  1.771948847
+scaled latent           A    SE:    0.1198727 0.4686695 1.7063930
+scaled latent           A    FD:    -0.006189769  0.616804404  2.798547983
+scaled latent           A    mesg:  Results are averaged over the levels of: B | Confidence level used: 0.95
+scaled latent           A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+scaled latent           A*B  trend: -0.003919159  0.390540330  1.771948847 -0.003919159  0.390540330  1.771948847
+scaled latent           A*B  SE:    0.1198727 0.4686695 1.7063930 0.1198727 0.4686695 1.7063930
+scaled latent           A*B  FD:    -0.006189769  0.616804404  2.798547983 -0.006189769  0.616804404  2.798547983
+scaled latent           A*B  mesg:  Confidence level used: 0.95
+scaled latent           A*B  cols:  A B x.trend SE df asymp.LCL asymp.UCL
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+scaled linear.predictor A    trend:  0.003919159 -0.390540330 -1.771948847
+scaled linear.predictor A    SE:    0.1198727 0.4686695 1.7063930
+scaled linear.predictor A    FD:     0.006189769 -0.616804404 -2.798547983
+scaled linear.predictor A    mesg:  Results are averaged over the levels of: B, cut | Confidence level used: 0.95
+scaled linear.predictor A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+scaled linear.predictor A*B  trend:  0.003919159 -0.390540330 -1.771948847  0.003919159 -0.390540330 -1.771948847
+scaled linear.predictor A*B  SE:    0.1198727 0.4686695 1.7063930 0.1198727 0.4686695 1.7063930
+scaled linear.predictor A*B  FD:     0.003919159 -0.390540330 -1.771948847  0.009775884 -0.974157197 -4.419919246
+scaled linear.predictor A*B  mesg:  Results are averaged over the levels of: cut | Confidence level used: 0.95
+scaled linear.predictor A*B  cols:  A B x.trend SE df asymp.LCL asymp.UCL
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+scaled cum.prob         A    trend:  0.001105674 -0.113779309 -0.078001723
+scaled cum.prob         A    SE:    0.03369382 0.13181876 0.16025066
+scaled cum.prob         A    FD:     0.001105674 -0.113779309 -0.078001723
+scaled cum.prob         A    mesg:  Results are averaged over the levels of: B, cut | Confidence level used: 0.95
+scaled cum.prob         A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+scaled cum.prob         A*B  trend:  0.0008623679 -0.0830614724 -0.1334298490  0.0013489796 -0.1444971464 -0.0225735976
+scaled cum.prob         A*B  SE:    0.02634165 0.09478461 0.18567423 0.04104728 0.17218354 0.14144052
+scaled cum.prob         A*B  FD:     0.0008623679 -0.0830614724 -0.1334298490  0.0013489796 -0.1444971464 -0.0225735976
+scaled cum.prob         A*B  mesg:  Results are averaged over the levels of: cut | Confidence level used: 0.95
+scaled cum.prob         A*B  cols:  A B x.trend SE df asymp.LCL asymp.UCL
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+scaled exc.prob         A    trend: -0.001105674  0.113779309  0.078001723
+scaled exc.prob         A    SE:    0.03369382 0.13181876 0.16025066
+scaled exc.prob         A    FD:    -0.001105674  0.113779309  0.078001723
+scaled exc.prob         A    mesg:  Results are averaged over the levels of: B, cut | Confidence level used: 0.95
+scaled exc.prob         A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+scaled exc.prob         A*B  trend: -0.0008623679  0.0830614724  0.1334298490 -0.0013489796  0.1444971464  0.0225735976
+scaled exc.prob         A*B  SE:    0.02634165 0.09478461 0.18567423 0.04104728 0.17218354 0.14144052
+scaled exc.prob         A*B  FD:    -0.0008623679  0.0830614724  0.1334298490 -0.0013489796  0.1444971464  0.0225735976
+scaled exc.prob         A*B  mesg:  Results are averaged over the levels of: cut | Confidence level used: 0.95
+scaled exc.prob         A*B  cols:  A B x.trend SE df asymp.LCL asymp.UCL
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+scaled prob             A    trend: 0 0 0
+scaled prob             A    SE:    0 0 0
+scaled prob             A    FD:    0 0 0
+scaled prob             A    mesg:  Results are averaged over the levels of: ord, x | Confidence level used: 0.95
+scaled prob             A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+scaled prob             A*B  trend: 0 0 0
+scaled prob             A*B  SE:    0 0 0
+scaled prob             A*B  FD:    0 0 0 0 0 0
+scaled prob             A*B  mesg:  Results are averaged over the levels of: ord, x | Confidence level used: 0.95
+scaled prob             A*B  cols:  A B x.trend SE df asymp.LCL asymp.UCL
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+scaled mean.class       A    trend: -22.74649  32.39919 -28.16104
+scaled mean.class       A    SE:    17.81557 39.02418 65.12785
+scaled mean.class       A    FD:    -0.003317021  0.341337928  0.234005170
+scaled mean.class       A    mesg:  Results are averaged over the levels of: x | Confidence level used: 0.95
+scaled mean.class       A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+scaled mean.class       A*B  trend: -22.74649  32.39919 -28.16104
+scaled mean.class       A*B  SE:    17.81557 39.02418 65.12785
+scaled mean.class       A*B  FD:    -0.002587104  0.249184417  0.400289547 -0.004046939  0.433491439  0.067720793
+scaled mean.class       A*B  mesg:  Results are averaged over the levels of: x | Confidence level used: 0.95
+scaled mean.class       A*B  cols:  A B x.trend SE df asymp.LCL asymp.UCL
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+plain  latent           A    trend: -0.1388247  0.2699741  2.6142745
+plain  latent           A    SE:    0.2199631 0.5463693 2.0122399
+plain  latent           A    FD:    -0.1388247  0.2699741  2.6142745
+plain  latent           A    mesg:  Confidence level used: 0.95
+plain  latent           A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+plain  latent           A*B  ERROR No variable named B in the reference grid
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+plain  linear.predictor A    trend:  0.1388247 -0.2699741 -2.6142745
+plain  linear.predictor A    SE:    0.2199631 0.5463693 2.0122399
+plain  linear.predictor A    FD:     0.1388247 -0.2699741 -2.6142745
+plain  linear.predictor A    mesg:  Results are averaged over the levels of: cut | Confidence level used: 0.95
+plain  linear.predictor A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+plain  linear.predictor A*B  ERROR No variable named B in the reference grid
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+plain  cum.prob         A    trend:  0.02457228 -0.04994995 -0.09218814
+plain  cum.prob         A    SE:    0.03830180 0.09951952 0.19952832
+plain  cum.prob         A    FD:     0.02457228 -0.04994995 -0.09218814
+plain  cum.prob         A    mesg:  Results are averaged over the levels of: cut | Confidence level used: 0.95
+plain  cum.prob         A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+plain  cum.prob         A*B  ERROR No variable named B in the reference grid
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+plain  exc.prob         A    trend: -0.02457228  0.04994995  0.09218814
+plain  exc.prob         A    SE:    0.03830180 0.09951952 0.19952832
+plain  exc.prob         A    FD:    -0.02457228  0.04994995  0.09218814
+plain  exc.prob         A    mesg:  Results are averaged over the levels of: cut | Confidence level used: 0.95
+plain  exc.prob         A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+plain  exc.prob         A*B  ERROR No variable named B in the reference grid
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+plain  prob             A    trend: 0 0 0
+plain  prob             A    SE:    0 0 0
+plain  prob             A    FD:    0 0 0
+plain  prob             A    mesg:  Results are averaged over the levels of: ord | Confidence level used: 0.95
+plain  prob             A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+plain  prob             A*B  ERROR No variable named B in the reference grid
+NOTE: Results may be misleading due to involvement in interactions
+NOTE: Results may be misleading due to involvement in interactions
+plain  mean.class       A    trend: -0.07371685  0.14984986  0.27656443
+plain  mean.class       A    SE:    0.1149054 0.2985586 0.5985850
+plain  mean.class       A    FD:    -0.07371685  0.14984986  0.27656443
+plain  mean.class       A    mesg:  Confidence level used: 0.95
+plain  mean.class       A    cols:  A x.trend SE df asymp.LCL asymp.UCL
+plain  mean.class       A*B  ERROR No variable named B in the reference grid
+ref_grid scaled mean.class levels:
+$A
+[1] a1 a2 a3
+Levels: a1 a2 a3
+
+$x
+[1] 5.550792
+
+$B
+[1] b1 b2
+Levels: b1 b2
+
+ref_grid scaled latent levels:
+$A
+[1] "a1" "a2" "a3"
+
+$x
+[1] 5.550792
+
+$B
+[1] "b1" "b2"
+
+ A     x B  prediction    SE  df
+ a1 5.55 b1     -0.587 0.503 Inf
+ a2 5.55 b1      0.965 0.766 Inf
+ a3 5.55 b1     -4.037 4.530 Inf
+ a1 5.55 b2     -0.587 0.503 Inf
+ a2 5.55 b2      0.965 0.766 Inf
+ a3 5.55 b2     -4.037 4.530 Inf
+

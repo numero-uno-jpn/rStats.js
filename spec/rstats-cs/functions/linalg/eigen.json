@@ -122,14 +122,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "values",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The eigenvalues (their real parts if complex). Sorted in decreasing order for a symmetric matrix, and by\ndecreasing modulus otherwise (within a complex conjugate pair, the one with positive imaginary part comes first).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "valuesIm",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The imaginary parts of the eigenvalues. Present only for a non-symmetric matrix with complex eigenvalues.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vectors",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The eigenvectors as columns (array of rows; real parts if complex), each of unit length. Omitted with `onlyValues: true`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vectorsIm",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The imaginary parts of the eigenvectors. Present only when `valuesIm` is present (and vectors were computed).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -271,10 +325,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

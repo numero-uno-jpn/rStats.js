@@ -1,0 +1,58 @@
+== A: QE.Wld of case 395 as add/to vary
+add 1 to only0 : QE.Wld 6.864587468 QE.LRT 60.51008025 beta -4.320655015 -0.3356872716 
+add 0.5 to only0 : QE.Wld 6.864587468 QE.LRT 60.51008025 beta -4.320655015 -0.3356872716 
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+add 0 to only0 : QE.Wld 6.864587468 QE.LRT 60.51008025 beta -4.320655015 -0.3356872716 
+add 0.5 to all : QE.Wld 6.864587468 QE.LRT 60.51008025 beta -4.320655015 -0.3356872716 
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+add 0 to none : QE.Wld 6.864587468 QE.LRT 60.51008025 beta -4.320655015 -0.3356872716 
+== B: the saturated glm by hand (X then the study dummies; aliased ones dropped)
+epsilon 1e-08 iter 21 : Wald of the dummies 6.864582652  the zero studies' eta -23.30258509 -23.30258509 
+epsilon 1e-12 iter 30 : Wald of the dummies 6.798053931  the zero studies' eta -32.30258516 -32.30258509 
+== C: intercept only, counts 10, 20, 0 (times 100, 100, t0)
+t0 100 : QE.Wld 3.203018408 QE.LRT 27.72588722 
+t0 1000 : QE.Wld 3.203018476 QE.LRT 110.9035489 
+t0 10000 : QE.Wld  3.20301855 QE.LRT 239.3075187 
+without the zero study: QE.Wld 3.203020095 QE.LRT 3.397980736 
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+add 0 to all: QE.Wld 3.203018408 QE.LRT 27.72588722 
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+add 0 to only0: QE.Wld 3.203018408 QE.LRT 27.72588722 
+== D: AICc with few studies (fit.stats: ll dev AIC BIC AICc)
+k 2 p 1 EE : -6.198523001 3.397980736   14.397046 13.09019318   18.397046 
+k 3 p 2 EE : -7.666278991 1.088862918 19.33255798 17.52978256 31.33255798 
+k 4 p 2 EE :  -11.074141   3.3475502   26.148282 24.92087072   38.148282 
+k 3 p 1 ML : -7.596474723 0.9492543829 19.19294945 17.39017402 31.19294945 
+k 4 p 2 ML :  -11.074141   3.3475502   28.148282 26.30716508   52.148282 
+rma.mv, 3 studies, one moderator, ~ 1 | study:
+  ML/REML fit.stats: 0.7423310202  5.71860503  4.51533796 1.811174826 28.51533796 -0.0994098684 0.1988197368 6.198819737 0.1988197368 30.19881974 
+  ML fit.stats (ML column): 1.505835532 4.191596007 2.988328937 0.2841658027 26.98832894 
+== E: the note on NA estimates
+IRLN zero, add 0, to all:
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+IRLN zero, add 0, to only0:
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+PLO zero, add 0:
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+OR one zero cell, add 0:
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+OR double zero, drop00 TRUE:
+  warning: 1 study with NAs omitted from model fitting. 
+  warning: Some yi/vi values are NA. 
+OR double zero, drop00 FALSE, add 0:
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 
+OR double zero, drop00 TRUE, add 0:
+  warning: 1 study with NAs omitted from model fitting. 
+  warning: Some yi/vi values are NA. 
+IRR one zero, add 0:
+  warning: Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs. 
+  warning: Some yi/vi values are NA. 

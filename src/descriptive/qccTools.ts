@@ -74,6 +74,7 @@ const uniq = (xs: readonly number[]): number[] => xs.filter((v, i) => xs.indexOf
  *
  * @param chart a result of {@link qcc}
  * @category Descriptive statistics
+ * @param options Operating-characteristic curve settings, including the shift range and number of points.
  */
 export function ocCurves(chart: QccResult, options: OcCurvesOptions = {}): OcCurvesResult {
   checkOptions(options, OC_CURVES_KEYS, "ocCurves"); // generated: option-keys.mjs
@@ -192,6 +193,7 @@ export interface ProcessCapabilityResult {
  * @param chart an xbar or xbar.one chart ({@link qcc})
  * @param specLimits [LSL, USL]; NaN for a one-sided specification
  * @category Descriptive statistics
+ * @param options Confidence level and other settings for process-capability indices.
  */
 export function processCapability(chart: QccResult, specLimits: readonly [number, number] | readonly number[],
   options: ProcessCapabilityOptions = {}): ProcessCapabilityResult {
@@ -585,6 +587,9 @@ export function qccGroups(data: readonly number[], sample: readonly (number | st
   // NaN label was a group, review of 1.44.1 D2)
   const missing = (v: number | string | null | undefined): boolean => v === null || v === undefined || (typeof v === "number" && Number.isNaN(v));
   const kept = sample.map((_, i) => i).filter((i) => !missing(sample[i]));
+  // every label missing: an error, as R's (whose message is an accident of its code: "invalid 'type' (list) of
+  // argument", 04-qcc-groups.txt); before 1.47.0 an empty result that the charts then failed on
+  if (kept.length === 0 && sample.length > 0) throw new RangeError("qccGroups: every sample label is missing");
   const keys = [...new Set(kept.map((i) => sample[i]!))];
   keys.sort((a, b) => (typeof a === "number" && typeof b === "number" ? a - b : String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
   const rows = keys.map((k) => kept.filter((i) => sample[i] === k).map((i) => data[i]!));

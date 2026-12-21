@@ -353,14 +353,6 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => (has(c, "smallN") || SCALES.some((a) => has(c, a))) && /^(residual df = 0|there are aliased coefficients in the model)/.test(c.r.error ?? "") && thrownBy(c) === "",
     reason: "D1301 (NEW-reg-72, r-fails): AER's summary.tobit fails in its Wald test where a coefficient is NA (\"there are aliased coefficients in the model\": a level of g absent from a few rows, or x of extreme units dropped by survreg, D0654) or on a few rows (\"residual df = 0\"); rStats.js's tobitSummary gives the table (and the Wald test of the estimable coefficients)",
   },
-  {
-    fn: "tobit",
-    when: (c) => has(c, "smallN") && c.opts.contrasts !== undefined && (raw = c.opts, levelsUsed(c) < 3) && (() => {
-      const k = (c.opts.control ?? {}) as In;
-      return (k.maxiter !== undefined && nums(k.maxiter)[0] === 2) || (k["toler.chol"] !== undefined && nums(k["toler.chol"])[0] === 0);
-    })(),
-    reason: "UNRESOLVED-reg-3 (was NEW-reg-73): four rows with a level of g absent, contr.sum (ignored by R: NEW-reg-67) and maxit 2 or toler.chol 0: #287 is the same fit in another parameterization stopped at different points (maxiter 2; x 1310785 against R's 1309613); in #259 R's survreg also takes gc as aliased (its fit has 2 coefficients, rStats.js's 3 with a higher log-likelihood); in the request to the outside reader",
-  },
   ...["betareg", "summary.betareg", "confint.betareg", "predict.betareg", "residuals.betareg"].map((fn): KnownFuzz => ({
     fn,
     when: (c) => /^(non-finite value supplied by optim|the leading minor of order \d+ is not positive|missing value where TRUE\/FALSE needed)/.test(c.r.error ?? "") && betaFit(c) !== undefined
@@ -430,10 +422,15 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "tobit",
     when: (c) => {
-      const k = (c.opts.control ?? {}) as In;
-      return k["rel.tolerance"] !== undefined && nums(k["rel.tolerance"])[0]! >= 0.5 && c.opts.weights !== undefined && c.r.error === undefined && tobitFit(c) !== undefined;
+      if (!has(c, "offset")) return false;
+      const f = tobitFit(c);
+      const v = rv(c);
+      if (f === undefined || v.coefficients === undefined) return false;
+      const rc = nums(v.coefficients), rl = nums(v.loglik);
+      return f.loglik.every((l, j) => Math.abs(l - rl[j]!) <= 1e-7 * Math.abs(rl[j]!))
+        && f.coefficients.every((b, j) => (Number.isNaN(b) && Number.isNaN(rc[j]!)) || Math.abs(b - rc[j]!) <= 1e-5 * Math.max(1, Math.abs(rc[j]!)));
     },
-    reason: "UNRESOLVED-reg-4 (was NEW-reg-77): rel.tolerance 0.5 with weights given: both stop after one or two iterations (|1 - loglik_old / loglik_new| <= 0.5) at different points of their paths, the null fit too in two of the four cases (seed 1351007: #998, #1007, #1027, #1041; the log-likelihoods either side, e.g. R -80.89 and rStats.js -92.77 for a maximum of -80.05); with the default rel.tolerance the fits converge. Where rStats.js's first iterations leave R's path is not settled (seeds 1351001-06 had no such case)",
+    reason: "D1110's kind (UNRESOLVED-reg-4 until 1.47.0, #998): a response of 1e8 plus small differences fitted with rel.tolerance 0.5: since 1.47.0 rStats.js's path is R's (a trial cut back from a worse one that improves on the last accepted point is taken without the convergence test, as R: experiments/w147/w3/c62-tobit-reltol.mts, at maxiter 1, 2, 3 and rel.tolerance 0.5, 0.1, 0.01 beside 36-tobit-iter.R); the weighted least-squares start keeps 7 digits of 1e8 plus small differences, so the stopped fits agree to 1e-5 (checked, the log-likelihoods to 1e-7)",
   },
   {
     fn: "tobit",
@@ -472,6 +469,17 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => /^'names' attribute \[\d+\] must be the same length as the vector/.test(c.r.error ?? "") && SCALES.some((a) => has(c, a)) && thrownBy(c) === "",
     reason: "D0654 (r-fails): survreg on a predictor of extreme units (x times 1e-300 or 2^-20 with the other axes) does not converge and fails with \"'names' attribute [k] must be the same length as the vector [2]\"; rStats.js scales the columns",
   })),
+  // (last: it takes only the cases that no entry above explains)
+  {
+    fn: "tobit",
+    when: (c) => {
+      const k = (c.opts.control ?? {}) as In;
+      const early = (k.maxiter !== undefined && nums(k.maxiter)[0]! <= 2) || (k["rel.tolerance"] !== undefined && nums(k["rel.tolerance"])[0]! >= 0.5);
+      const chol = k["toler.chol"] !== undefined;
+      return (c.opts.contrasts !== undefined || chol) && (early || (chol && nums(k["toler.chol"])[0] === 0 && has(c, "smallN")));
+    },
+    reason: "D1303, D1299 (design; UNRESOLVED-reg-3 and the rest of UNRESOLVED-reg-4 until 1.47.0): fits whose controls stop the iterations early (maxiter 2, rel.tolerance 0.5 or 2: the first trial within it) or with toler.chol 0, 0.5 or 2 (whose aliasing is on another scale in R, D1303) and contr.sum (which R's tobit ignores, D1299): another parameterization or another set of aliased columns gives another start and other steps, so the fits stop at other points (#287, #632, #886, #1041), or R aliases a column more on four rows with toler.chol 0 (#259: R's 2 coefficients, rStats.js's 3 with a higher log-likelihood). With R's settings (treatment contrasts, the default toler.chol) rStats.js's paths are R's (#287: 1309581 for R's 1309613 after one more iteration; experiments/w147/w3/c63-tobit-left.mts)",
+  },
 ];
 
 describe("tobit, betareg and their follow-up functions on covering arrays against R (fuzz1351-regression-tobit)", () => {

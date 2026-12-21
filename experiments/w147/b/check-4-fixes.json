@@ -1,0 +1,27 @@
+{
+  "base": "f4b688c2f48233dc22512f4d619053c6c20c671e",
+  "testFailures": [
+    {
+      "test": "test/report-w147.test.ts > 1.47.0 APA report attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown",
+      "resolution": "Added parameterName: df to the paired t-test fixture; the fixture now explicitly identifies parameter=9 as degrees of freedom."
+    }
+  ],
+  "translations": {
+    "total": 24,
+    "byFile": {
+      "docs/ja/api/output.json": 14,
+      "docs/ja/api/generalized-linear-models.json": 6,
+      "docs/ja/api/meta-analysis.json": 1,
+      "docs/ja/api/survival-analysis.json": 1,
+      "docs/ja/api/other.json": 2
+    }
+  },
+  "verification": {
+    "translatedEntries": 24,
+    "untranslatedEntries": 0,
+    "staleEntries": 0,
+    "placeholderAndInlineCodeChecks": "passed for all 24 changed entries",
+    "typecheck": "not run in connector session",
+    "vitest": "not run in connector session"
+  }
+}

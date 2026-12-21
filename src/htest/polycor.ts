@@ -642,6 +642,11 @@ function polyserialChisq(codes: readonly number[], z: readonly number[], cuts: r
  * @category Agreement, reliability and factor analysis
  */
 export function polyserial(x: readonly number[], y: readonly number[], options: PolycorOptions & { stdErr: true }): PolyserialStdErrResult;
+/** Polyserial correlation without requesting standard errors.
+ * @param x The numeric variable.
+ * @param y Categories of the ordinal variable, the same length as `x`.
+ * @param options See {@link PolycorOptions}; `ML` requests joint maximum likelihood.
+ */
 export function polyserial(x: readonly number[], y: readonly number[], options?: PolycorOptions): PolycorResult;
 export function polyserial(x: readonly number[], y: readonly number[], options: PolycorOptions = {}): PolycorResult | PolyserialStdErrResult {
   checkOptions(options, POLYSERIAL_KEYS, "polyserial"); // generated: option-keys.mjs

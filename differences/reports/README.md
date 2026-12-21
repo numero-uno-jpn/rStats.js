@@ -72,7 +72,7 @@ sent; no answer yet
 | Report | Package | Component | Send to | Submitted | Entries |
 |---|---|---|---|---|---|
 | [R001](R001.md) | R (stats) | predict.HoltWinters | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0799 |
-| [R002](R002.md) | R (stats) | stl (stlrwt) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0800 |
+| [R002](R002.md) | R (stats) | stl (stlrwt) | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-11-27 | D0800, D1444 |
 | [R004](R004.md) | coxme | sparse trace (penalized df) | e-mail: the maintainer of coxme (Terry Therneau, address in DESCRIPTION) | 2026-11-29 | D0866 |
 | [R006](R006.md) | urca | ur.pp (use.lag = 0, the lagged level) | e-mail: the maintainer of urca (Bernhard Pfaff, address in DESCRIPTION) | 2026-11-27 | D0804 |
 | [R011](R011.md) | R (stats) | splinefunH / splinefun(method = "monoH.FC") | R Bugzilla (https://bugs.r-project.org), product R, component Analyses | 2026-12-01 | D0574 |

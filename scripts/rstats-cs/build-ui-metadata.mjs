@@ -917,6 +917,7 @@ const functions = [...unique.values()].sort((a, b) =>
       !excludedPaths.some((path) => control.path === path || control.path.startsWith(path + ".")));
     return {
       id: signature.id,
+      ...(signature.description ? { description: signature.description } : {}),
       parameters: signature.parameters.map(makeParameter),
       returnType: signature.returnType,
       signature: signature.text,

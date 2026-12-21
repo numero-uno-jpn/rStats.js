@@ -92,3 +92,26 @@ describe("Bessel functions: special values and identities", () => {
     }
   });
 });
+
+// 1.47.0 (W1 numerics 6c): below the turning point a result out of the double range is decided at once (Kapteyn's
+// inequality for J, Debye's expansion for Y), where the recurrence took nu steps (besselY(0.9e8, 1e8) 2.1 s, besselJ
+// 0.5 s). Near the switch the results are those of the recurrence (experiments/w147/w1num/c6-bessel3.mts: the same
+// output before and after for nu 1500 to 1e6).
+describe("besselJ and besselY of a large order below the turning point", () => {
+  it("are 0 and -Infinity at once where they leave the double range", () => {
+    const t0 = performance.now();
+    for (const [x, nu] of [[0.9e8, 1e8], [0.9e6, 1e6], [0.99e6, 1e6], [5e5, 1e6]]) {
+      expect(besselJ(x!, nu!)).toBe(0);
+      expect(besselY(x!, nu!)).toBe(-Infinity);
+      expect(besselJ(x!, -(nu! + 0.5))).toBe(Infinity);
+    }
+    // (the recurrence took 2.6 s for the first pair alone)
+    expect(performance.now() - t0).toBeLessThan(500);
+  });
+  it("keep the recurrence's values where they are representable", () => {
+    // v (a - tanh a) = 740 and 700 at nu 1500: J 5e-324 (subnormal), 1.088e-306
+    expect(besselJ(714.434915083127, 1500)).toBe(5e-324);
+    expect(besselJ(736.5365600387463, 1500) / 1.0880077921020024e-306).toBeCloseTo(1, 12);
+    expect(besselY(736.5365600387463, 1500) / -2.2389070028220096e302).toBeCloseTo(1, 12);
+  });
+});

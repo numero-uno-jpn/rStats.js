@@ -77,14 +77,13 @@
           }
         ],
         "tsSignature": "(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): LmFormulaResult",
+        "description": "Analysis of variance. Equivalent to R's `aov()`. From samples, one way: the fit of the model `y ~ g` (as\n`aov(\"y ~ g\", data)`), with the values in a column `y` and the groups as a factor `g`; {@link aovSummary } gives the\ntable of R's `summary(aov(y ~ g))`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -243,17 +242,16 @@
                 }
               }
             ],
+            "description": "See {@link LmFormulaOptions}.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(formula: string, data: DataFrame, options?: LmFormulaOptions): AovStrataFit | LmFormulaResult",
@@ -284,14 +282,13 @@
             "provenance": "llm"
           }
         ],
+        "description": "Analysis of variance from a model formula, as R's `aov(formula, data)` (with `weights` and\n`contrasts`): the same fit as {@link lm } with a formula; {@link aovSummary } gives the table of R's\n`summary(aov(...))`. With one `Error()` term (`y ~ W + Error(id/W)`) the fit has error strata: the result is an\n{@link AovStrataFit} whose tables {@link aovSummary } returns, one per stratum.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -314,25 +311,532 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "formula",
+        "type": "string",
+        "tsType": "string",
+        "description": "The formula.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "response",
+        "type": "string",
+        "tsType": "string",
+        "description": "The response's name.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefNames",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Names of the coefficients (the model matrix's column names).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "assign",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The term of each coefficient (0 for the intercept).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "termLabels",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Labels of the terms.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "order",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Degree of each term.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variables",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The variables of the formula, the response first.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "factors",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "R's factors attribute of the terms (one array per variable, one code per term).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rows",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "0-based indices of the rows of `data` used.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "x",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The model matrix (rows used).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "y",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The response (rows used).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The weights (rows used), if any.",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "effects",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The effects Q'y of the (weighted) fit, one per row of non-zero weight.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rss",
+        "type": "number",
+        "tsType": "number",
+        "description": "The weighted residual sum of squares.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nObs",
+        "type": "number",
+        "tsType": "number",
+        "description": "Number of rows of non-zero weight.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "aov",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether this is an `aov` fit.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings (from the model matrix and from `summary()`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "formulaInfo",
+        "type": "typescript-type",
+        "tsType": "FormulaModelInfo",
+        "description": "What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as\n`poly()`, the data and the rows used): `predict`, `emmeans` and the analyses of variance use it. Plain data, so a\ncopy of the fit (a spread or JSON) works as the fit. R keeps the like in `terms`, `xlevels` and `contrasts`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fitOptions",
+        "type": "typescript-type",
+        "tsType": "Readonly<LmFormulaOptions>",
+        "description": "The options given to `lm` (a frozen shallow copy), for the refits of `step`, `drop1`, `add1` and `mediate`. R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefficients",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Coefficients (intercept first); NaN for aliased columns.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "residuals",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Residuals y - fitted (rows with a missing value dropped; rows of weight 0 included).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fittedValues",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Fitted values, one per residual (R's `fitted.values`).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rank",
+        "type": "number",
+        "tsType": "number",
+        "description": "Numerical rank of the model matrix.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dfResidual",
+        "type": "number",
+        "tsType": "number",
+        "description": "Residual degrees of freedom, n - rank (n counts the rows of non-zero weight).",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "coefTable",
+        "type": "typescript-type",
+        "tsType": "{ estimate: number[]; stdError: number[]; tValue: number[]; pValue: number[]; }",
+        "description": "The coefficient table of the columns that are not aliased, in their order.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sigma",
+        "type": "number",
+        "tsType": "number",
+        "description": "Residual standard error.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rSquared",
+        "type": "number",
+        "tsType": "number",
+        "description": "R^2; 0 for a model with nothing beyond the intercept, as in R.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "adjRSquared",
+        "type": "number",
+        "tsType": "number",
+        "description": "Adjusted R^2; 0 for a model with nothing beyond the intercept, as in R.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fStatistic",
+        "type": "typescript-type",
+        "tsType": "{ value: number; numdf: number; dendf: number; }",
+        "description": "Overall F statistic with its degrees of freedom. Absent (as is `fPValue`) when the model has nothing beyond the\nintercept, where R's `summary(lm)` has no `fstatistic`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "fPValue",
+        "type": "number",
+        "tsType": "number",
+        "description": "p-value of the overall F test; absent with `fStatistic`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "intercept",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the model has an intercept.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "qr",
+        "type": "typescript-type",
+        "tsType": "QR",
+        "description": "The QR decomposition of the (weighted) model matrix.",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "inputRowCount",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of input rows given, before the rows with a missing value were dropped (`vcovCL` uses it for a cluster\ngiven per input row). R has no such element.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "naAction",
+        "type": "typescript-type",
+        "tsType": "NaActionInfo",
+        "description": "The input rows left out for a missing value and the action (absent when none was left out). R's `na.action`.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
+        }
+      },
+      {
+        "id": "multistratum",
+        "type": "boolean",
+        "tsType": "true",
+        "description": "Always true: the fit has error strata (pass it to {@link aovSummary }).",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strata",
+        "type": "typescript-type",
+        "tsType": "AovStratum[]",
+        "description": "The tables of the strata, in order (the intercept stratum included when the model has one).",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "scaledTable",
+        "type": "typescript-type",
+        "tsType": "ScaledTable[]",
+        "description": "The tables of the strata with their sums of squares in the units of the fit: the effect sizes use them. R has no such element.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "strataState",
+        "type": "typescript-type",
+        "tsType": "StrataState",
+        "description": "The treatment design and the bases of the strata, from which `proj`, `modelTables` and `seContrast` compute. R has no such element.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "summaryWarnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The warnings of `summary()` that `aovSummary` gives (on a stratum fitted essentially perfectly). R has no such element.",
+        "required": false,
+        "conditional": "overload == \"sig-02\"",
+        "provenance": {
+          "conditional": "typescript",
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
         }
       }
     ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -591,15 +1095,170 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "htest.icc.perfect-fit",
+        "when": "the residual sum of squares is zero, so the fit is essentially perfect",
+        "message": "essentially perfect fit for ‘1’: summary may be unreliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.aov-strata.singular-error-model",
+        "when": "the Error() model matrix is rank deficient",
+        "message": "Error() model is singular",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.contrasts.variable-absent",
+        "when": "a contrast is named for a variable that is not in the model formula",
+        "message": "variable '{parameter}' is absent, its contrast will be ignored",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula-expr.df-too-small",
+        "when": "the requested spline df is smaller than the minimum implied by degree or intercept",
+        "message": "'df' was too small; have used {df}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.response-dropped",
+        "when": "the response variable also occurs in the right-hand side of the formula",
+        "message": "the response appeared on the right-hand side and was dropped",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.formula.term-no-columns",
+        "when": "a model term is assigned no columns, such as a term equal to the response",
+        "message": "problem with term {term} in model.matrix: no columns are assigned",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.levels.unknown-key",
+        "when": "a levels key is neither a data column nor a formula variable",
+        "message": "levels has the key '{parameter}', which is not a column of the data (nor a variable of the formula): it is not used",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.complete-loss-accuracy-modulus",
+        "when": "a modulus operation has so large a quotient that the remainder has no significant digits",
+        "message": "probable complete loss of accuracy in modulus",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.lm.perfect-fit",
+        "when": "the least squares fit has residuals essentially zero so the summary may be unreliable",
+        "message": "essentially perfect fit: summary may be unreliable",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.splines.outside-boundary-knots",
+        "when": "bs evaluation points lie beyond the boundary knots",
+        "message": "some 'x' values beyond boundary knots may cause ill-conditioned bases",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -869,6 +1528,7 @@
       "test/degenerate134b-followups.test.ts",
       "test/etaSquaredRm.test.ts",
       "test/formula122.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/fuzz1351-regression-aovtools.test.ts",
       "test/fuzz1351-tests-Banova.test.ts",
       "test/fuzz1351-tests-Bes.test.ts",
@@ -892,6 +1552,7 @@
     ],
     "fixtures": [
       "test/fixtures/anovaLm.json",
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/fuzz1351/na.json",
       "test/fixtures/fuzz1351/tests.json"
     ],
@@ -903,6 +1564,12 @@
       }
     ],
     "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "aov.w4",
+        "cases": 33
+      },
       {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-group",

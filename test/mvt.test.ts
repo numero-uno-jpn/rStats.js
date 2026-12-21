@@ -113,3 +113,28 @@ describe("qmvnorm and qmvt: the default tail", () => {
     expect(Math.abs(qmvt(0.95, 20, { corr: mat(t.corr!) }) - num(t.reference))).toBeLessThanOrEqual(1e-4 * num(t.reference));
   });
 });
+
+// 1.47.0 (D1120): the two-dimensional t by a one-dimensional quadrature over log S. Expected: mpmath (40 digits,
+// experiments/w147/w1num/c5-bvt.{py,txt}). The lattice rule with 64 to 100 points a shift gave 3.2e-13 (error 7.7e-13)
+// for 3.94e-11; mvtnorm's exact two-dimensional t is 5e-7 off there, 1e-13 to 6e-12 off with df of 1e5 to 1e6, and
+// 2.29e-16 for 2.19e-16 with a negative correlation (experiments/w147/w1num/06-pmvt.txt).
+describe("pmvt in two dimensions: the quadrature", () => {
+  const I: number[][] = [[1, 0], [0, 1]];
+  const rel = (a: number, b: number): number => Math.abs(a / b - 1);
+  it.each([
+    [[7.923, 7.412], [Infinity, Infinity], 21, I, 3.9397708655912436276e-11, 1e-13],
+    [[6.679, 7.655], [Infinity, Infinity], 30, [[1, 0.999], [0.999, 1]], 7.7122088535987000296e-9, 1e-13],
+    [[7.948, 6.833], [Infinity, Infinity], 5, I, 0.000019513066417620134024, 1e-13],
+    [[-2, -2], [2, 2], 10, [[1, 0.5], [0.5, 1]], 0.87281046510826733867, 1e-14],
+    [[5.6, 6.6], [Infinity, Infinity], 21, [[1, -0.8], [-0.8, 1]], 2.1884053639227925636e-16, 1e-7],
+    [[5.658, 6.889], [Infinity, Infinity], 89651, [[1, 0.5], [0.5, 1]], 1.9318277558821732386e-14, 1e-13],
+    [[-Infinity, -Infinity], [-0.713, 0.957], 95602, I, 0.19764658692184025488, 1e-14],
+    [[-0.771, -0.752], [0.459, 0.82], 880597, I, 0.2592476589439323349, 1e-14],
+  ])("pmvt(%j, %j, %d)", (lower, upper, df, corr, expected, tol) => {
+    for (const maxpts of [64, 100, undefined]) {
+      const r = pmvt(lower, upper, df, { corr, ...(maxpts === undefined ? {} : { maxpts }) });
+      expect(rel(r.value, expected)).toBeLessThan(tol);
+      expect(r.error).toBeLessThan(1e-12 * Math.max(expected, 1e-300) + 1e-20);
+    }
+  });
+});

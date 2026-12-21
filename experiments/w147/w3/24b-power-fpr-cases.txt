@@ -1,0 +1,15 @@
+444 : given FPR12=0.2,FPR21=0  R 0.2668710794 0.5 1 0.1  matches: full AUCs | incomplete pairs dropped 
+451 : given FPR12=0,FPR21=0,FPR22=0.2  R 0.9781120056 0.5 0.5 0.05  matches: incomplete pairs dropped 
+499 : given FPR11=0,FPR12=0,FPR21=0  R 0.5 20 40 0.1  matches: FPR22=one | incomplete pairs dropped 
+521 : given FPR11=0,FPR21=0,FPR22=0.2  R 0.6547114349 0.25 0.5 0.1  matches: incomplete pairs dropped 
+529 : given FPR12=0,FPR21=0,FPR22=0.2  R 0.8 7.771109354 15.54221871 0.05  matches: incomplete pairs dropped 
+567 : given FPR21=0.2  R 0.5414316927 0.5 0.25 0.1  matches: full AUCs | incomplete pairs dropped 
+578 : given FPR11=0,FPR21=0.2,FPR22=0.2  R 0.8 30 40 0  matches: FPR12=zero | FPR12=one | FPR12=other | FPR12=same | full AUCs | incomplete pairs dropped 
+579 : given FPR21=0  R 0.1674845354 0.5 40 0.1  matches: FPR11=one,FPR12=zero,FPR22=one | FPR11=zero,FPR12=one,FPR22=one | FPR11=other,FPR12=one,FPR22=one | full AUCs | incomplete pairs dropped 
+622 : given FPR11=0,FPR12=0.2,FPR21=0  R 0.7679096474 0.5 1 0.1  matches: FPR22=one | incomplete pairs dropped 
+630 : given FPR11=0.2,FPR12=0,FPR22=0.2  R 0.6609079712 0.5 0.5 0.1  matches: incomplete pairs dropped 
+638 : given FPR11=0.2,FPR21=0.2,FPR22=0.2  R 0.04119189755 0.5 0.5 0.1  matches: incomplete pairs dropped 
+650 : given FPR12=0,FPR21=0.2,FPR22=0.2  R 0.8 0.5 40 0.1035133556  matches: incomplete pairs dropped 
+703 : given FPR12=0.2,FPR22=0.2  R 0.5839755682 0.5 0.5 0.05  matches: full AUCs | incomplete pairs dropped 
+707 : given FPR11=0.2,FPR21=0.2  R 0.8 30 0.5 0.0001912418075  matches: full AUCs | incomplete pairs dropped 
+781 : given FPR12=0.2,FPR21=0.2,FPR22=0.2  R 0.004866251886 0.5 40 0.05  matches: incomplete pairs dropped 

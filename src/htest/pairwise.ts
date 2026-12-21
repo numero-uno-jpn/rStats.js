@@ -146,6 +146,7 @@ export interface PairwiseTTestOptions extends PairwiseOptions {
  *
  * @param x Response values.
  * @param g Group labels, parallel to `x`.
+ * @param options See {@link PairwiseTTestOptions}.
  *
  * @example
  * ```ts
@@ -270,6 +271,7 @@ export interface PairwisePropTestOptions {
  * @param x Numbers of successes per group.
  * @param n Numbers of trials per group. Groups with `NaN` in `x` or `n` are dropped (the rows and columns are then
  *   numbered over the groups kept, as in R).
+ * @param options See {@link PairwisePropTestOptions}.
  *
  * @example
  * ```ts

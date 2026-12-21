@@ -47,6 +47,14 @@ function pairedE(r: Int32Array, s: Int32Array, isCase: readonly boolean[]): numb
 }
 
 /**
+ * A permutation's E at least the observed one, ties up to rounding included (1.47.0, W3, UNRESOLVED-roc-5: E is a sum
+ * of steps of the curves, so a permutation can tie the observed E exactly, and the order of the sums put such ties a
+ * bit either side: pROC counted one of two exact ties of case 222 and missed one of 185's;
+ * experiments/w147/w3/c28-venk-mp.mts). A tie is as extreme as the observed statistic.
+ */
+const atLeast = (ep: number, e: number): boolean => ep >= e - 64 * Number.EPSILON * Math.abs(e);
+
+/**
  * Venkatraman and Begg's paired test: E of the ranks of the two predictors, and the number of the `bootN`
  * permutations (each rank jittered by a uniform − ½, then exchanged between the predictors with probability ½) whose E
  * is at least E
@@ -78,7 +86,7 @@ export function venkatramanPaired(
       r2[i] = q === 1 ? rj[i]! : s[i]!;
       s2[i] = q === 1 ? sj[i]! : r[i]!;
     }
-    if (pairedE(ranksFirst(r2), ranksFirst(s2), isCase) >= e) exceed++;
+    if (atLeast(pairedE(ranksFirst(r2), ranksFirst(s2), isCase), e)) exceed++;
   }
   return { statistic: e, exceed };
 }
@@ -194,7 +202,7 @@ export function venkatramanUnpaired(
     ctrl2.forEach((i, k) => (p2[i] = controls[ctrl1.length + k]!));
     case1.forEach((i, k) => (p1[i] = cases[k]!));
     case2.forEach((i, k) => (p2[i] = cases[case1.length + k]!));
-    if (unpairedE(ranksFirst(p1), isCase1, ranksFirst(p2), isCase2, mp) >= e) exceed++;
+    if (atLeast(unpairedE(ranksFirst(p1), isCase1, ranksFirst(p2), isCase2, mp), e)) exceed++;
   }
   return { statistic: e, exceed };
 }

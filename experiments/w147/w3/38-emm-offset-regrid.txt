@@ -1,0 +1,149 @@
+== P0 poisson emmeans response, no offset 
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 3.90 1.010 Inf      2.35      6.47
+ a2 7.13 1.330 Inf      4.94     10.29
+ a3 3.25 0.894 Inf      1.90      5.58
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+== P1 poisson emmeans offset 0.5 (link) 
+ A  emmean    SE  df asymp.LCL asymp.UCL
+ a1   1.86 0.259 Inf      1.35      2.37
+ a2   2.46 0.187 Inf      2.10      2.83
+ a3   1.68 0.275 Inf      1.14      2.22
+
+Results are given on the log (not the response) scale. 
+Confidence level used: 0.95 
+== P2 poisson emmeans offset 0.5, regrid response 
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 4.40 1.010 Inf      2.42      6.37
+ a2 7.63 1.330 Inf      5.01     10.24
+ a3 3.75 0.894 Inf      2.00      5.51
+
+Confidence level used: 0.95 
+== P3 poisson regrid(emmeans offset 0.5) afterwards 
+ A   rate   SE  df asymp.LCL asymp.UCL
+ a1  6.42 1.66 Inf      3.17      9.68
+ a2 11.75 2.20 Inf      7.43     16.06
+ a3  5.36 1.47 Inf      2.47      8.25
+
+Confidence level used: 0.95 
+== P4 poisson ref_grid offset 0.5 regrid response: .offset. column 
+   A    x .wgt.
+1 a1 3.25     4
+2 a2 3.25     4
+3 a3 3.25     4
+== P5 poisson emmeans offset 0.5, regrid log, type response 
+ A  response   SE  df asymp.LCL asymp.UCL
+ a1     6.42 1.66 Inf      3.87     10.66
+ a2    11.75 2.20 Inf      8.14     16.96
+ a3     5.36 1.47 Inf      3.13      9.19
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+== P6 poisson emmeans offset 0.5, regrid log (log scale) 
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 1.86 0.259 Inf      1.35      2.37
+ a2 2.46 0.187 Inf      2.10      2.83
+ a3 1.68 0.275 Inf      1.14      2.22
+
+Results are given on the log (not the response) scale. 
+Confidence level used: 0.95 
+== P7 poisson emmip offset 0.5 regrid response 
+ A  yvar    SE  df tvar xvar
+ a1 4.40 1.010 Inf 1    a1  
+ a2 7.63 1.330 Inf 1    a2  
+ a3 3.75 0.894 Inf 1    a3  
+
+== P8 poisson emmip offset 0 regrid response 
+ A  yvar    SE  df tvar xvar
+ a1 3.90 1.010 Inf 1    a1  
+ a2 7.13 1.330 Inf 1    a2  
+ a3 3.25 0.894 Inf 1    a3  
+
+== P9 poisson emmip offset -1 regrid sqrt, type response 
+ A   yvar    SE  df tvar xvar
+ a1 0.949 0.497 Inf 1    a1  
+ a2 2.787 0.835 Inf 1    a2  
+ a3 0.646 0.399 Inf 1    a3  
+
+== L1 logit emmeans offset 2, response by hand plogis 
+ A   prob     SE  df asymp.LCL asymp.UCL
+ a1 0.896 0.0979 Inf     0.524     0.985
+ a2 0.959 0.0465 Inf     0.695     0.996
+ a3 0.864 0.1230 Inf     0.449     0.980
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the logit scale 
+== L2 logit emmip offset 2 regrid log type response 
+ A  yvar   SE  df tvar xvar
+ a1 3.97 1.93 Inf 1    a1  
+ a2 5.63 1.60 Inf 1    a2  
+ a3 3.42 1.93 Inf 1    a3  
+
+== L3 logit emmip offset 2 regrid logit type response 
+ A   yvar     SE  df tvar xvar
+ a1 0.896 0.0979 Inf 1    a1  
+ a2 0.959 0.0465 Inf 1    a2  
+ a3 0.864 0.1230 Inf 1    a3  
+
+== L4 logit emmip offset 2 regrid response 
+ A  yvar    SE  df tvar xvar
+ a1 2.54 0.261 Inf 1    a1  
+ a2 2.76 0.216 Inf 1    a2  
+ a3 2.46 0.261 Inf 1    a3  
+
+== M1 log(y) emmeans offset 2, type response 
+ A  response    SE df lower.CL upper.CL
+ a1     21.7 0.820  8     19.9     23.7
+ a2     32.0 1.190  8     29.4     34.9
+ a3     16.2 0.614  8     14.9     17.7
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+== M2 log(y) emmip offset 2 regrid response 
+ A  yvar     SE df tvar xvar
+ a1 4.93 0.1110  8 1    a1  
+ a2 6.33 0.1620  8 1    a2  
+ a3 4.20 0.0831  8 1    a3  
+
+== M3 log(y) emmip offset 2 regrid response bias.adjust 
+ A  yvar     SE df tvar xvar
+ a1 4.94 0.1110  8 1    a1  
+ a2 6.35 0.1620  8 1    a2  
+ a3 4.20 0.0834  8 1    a3  
+
+== M4 log(y) emmip no offset regrid response bias.adjust 
+ A  yvar     SE df tvar xvar
+ a1 2.94 0.1110  8 1    a1  
+ a2 4.35 0.1620  8 1    a2  
+ a3 2.20 0.0834  8 1    a3  
+
+== O1 model offset: emmeans response 
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 3.60 0.933 Inf      2.16      5.98
+ a2 5.56 1.040 Inf      3.85      8.02
+ a3 5.36 1.490 Inf      3.11      9.24
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+== O2 model offset: emmeans regrid response 
+ A  rate    SE  df asymp.LCL asymp.UCL
+ a1 3.60 0.933 Inf      1.77      5.42
+ a2 5.56 1.040 Inf      3.52      7.60
+ a3 5.36 1.490 Inf      2.44      8.28
+
+Confidence level used: 0.95 
+== O3 model offset: emmeans regrid log type response 
+ A  response    SE  df asymp.LCL asymp.UCL
+ a1     3.60 0.933 Inf      2.16      5.98
+ a2     5.56 1.040 Inf      3.85      8.02
+ a3     5.36 1.490 Inf      3.11      9.24
+
+Confidence level used: 0.95 
+Intervals are back-transformed from the log scale 
+== O4 model offset: grid .offset. after regrid 
+   A    x                t .wgt.
+1 a1 3.25 1.91666666666667     4
+2 a2 3.25 1.91666666666667     4
+3 a3 3.25 1.91666666666667     4

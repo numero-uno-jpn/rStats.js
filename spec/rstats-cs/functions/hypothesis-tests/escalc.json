@@ -742,7 +742,7 @@
     ]
   },
   "semantics": {
-    "summary": "Computes study-level effect sizes and sampling variances. Equivalent to `metafor::escalc()` in R.",
+    "summary": "Computes study-level effect sizes and sampling variances. A missing value (NaN) gives NaN in the yi and vi it enters,\nas metafor's NA (before 1.47.0 the measures MD and SMD stopped on it).\nEquivalent to `metafor::escalc()` in R.",
     "details": [
       "The function returns the estimates yi and their sampling variances vi for each study, computed from the arguments required by the chosen measure.",
       "The TSDoc text for measure names six measures (RR, OR, RD, MD, SMD, ZCOR); the choices list also includes PETO, IRR, IRD, PLO, PLN, PR and IRLN, and the stated constraint follows the TSDoc text.",
@@ -758,14 +758,68 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "yi",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The study estimates (on the log scale for ratio measures).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "vi",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The sampling variances of the estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "measure",
+        "type": "string",
+        "tsType": "EscalcMeasure",
+        "description": "The measure that was computed.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The warnings of the call.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -1010,15 +1064,58 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.escalc.large-smd",
+        "when": "some standardized mean difference has absolute value above 2",
+        "message": "One or more SMD values are unusually large (i.e., abs(yi) > {value}).\nMaybe SEs were used in place of SDs to compute them?",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.meta-analysis.infinite-yi-vi-recoded",
+        "when": "some yi or vi input values are infinite and get replaced with NA",
+        "message": "Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.meta-analysis.variance-ni-small",
+        "when": "a sample size ni is 3 or smaller so the sampling variance cannot be estimated",
+        "message": "Cannot estimate the sampling variance when ni <= 3.",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -1802,6 +1899,7 @@
       "test/meta127.test.ts",
       "test/meta127edge.test.ts",
       "test/metaAnalysis.test.ts",
+      "test/metaMissing147.test.ts",
       "test/metafor135.test.ts",
       "test/numerics15.test.ts"
     ],

@@ -1,0 +1,40 @@
+== complete 
+statistic 3.6406043454349719 p 0.00027199884555094037 estimate 149 names z L 
+== NA in block 2 col 1 
+statistic 2.7110883423451919 p 0.0067062756078055778 estimate 143 names z L 
+== NA in block 2 col 4 
+statistic 3.6406043454349719 p 0.00027199884555094037 estimate 149 names z L 
+== NA in block 2 col 2 
+statistic 3.3307656777383787 p 0.00086607473053334084 estimate 147 names z L 
+== two NA in block 3 (cols 1, 2) 
+statistic 2.4012496746485987 p 0.016339183962101128 estimate 141 names z L 
+== two NA in block 3 (cols 4, 2) 
+statistic 3.4856850115866753 p 0.00049087864484028483 estimate 148 names z L 
+== NA in blocks 1 and 4 
+statistic 2.5561690084968953 p 0.010583170238765123 estimate 142 names z L 
+== NaN in block 2 col 1 
+statistic 2.7110883423451919 p 0.0067062756078055778 estimate 143 names z L 
+== whole block NA 
+statistic 3.7955236792832689 p 0.00014733213124318648 estimate 150 names z L 
+== alternative less, NA 
+statistic 2.7110883423451919 p 0.99664686219609722 estimate 143 names z L 
+== alternative two.sided, NA 
+statistic 2.7110883423451919 p 0.0067062756078055778 estimate 143 names z L 
+== one block 
+statistic 1.5588457268119895 p 0.11903289845700787 estimate 30 names z L 
+== one block vector 
+statistic 1.5588457268119895 p 0.11903289845700787 estimate 30 names z L 
+== long complete 
+statistic 3.6406043454349719 p 0.00027199884555094037 estimate 149 names z L 
+== long NA x[5] (block 2, treatment 1) 
+statistic 2.7110883423451919 p 0.0067062756078055778 estimate 143 names z L 
+== long NA x[8] (block 2, treatment 4) 
+statistic 3.6406043454349719 p 0.00027199884555094037 estimate 149 names z L 
+== long NA x[9], x[10] 
+statistic 2.4012496746485987 p 0.016339183962101128 estimate 141 names z L 
+== long NA group label 
+ERROR: NA's are not allowed in groups or blocks 
+== long NA block label 
+ERROR: NA's are not allowed in groups or blocks 
+== long one block 
+statistic 1.5588457268119895 p 0.11903289845700787 estimate 30 names z L 

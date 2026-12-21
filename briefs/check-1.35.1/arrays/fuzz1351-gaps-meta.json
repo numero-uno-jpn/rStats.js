@@ -1,0 +1,21 @@
+{
+  "$comment": "The covering arrays of experiments/fuzz1351-gaps-meta.R (1.47.0 W4: the options and values of briefs/check-1.35.1/todo.json not reached before): meta's metainf and metacum of a metagen fit with method.tau (every estimator), method.random.ci, method.tau.ci and the levels (rStats.js's options of the steps, R's of the fit they use); trimfill's default method with those and n.iter.max; metabias of a metabin fit with the counts (Harbord, Peters); metaprop's, metamean's and metarate's null.effect; netmeta's reference.group; metafor's rma with control (tau2.init, stepadj, tol, tau2.max), rma.mh and rma.peto with n1i, n2i and slab, rma.mv with two inner | outer terms (gamma2, phi), btt, slab and control's starting values and iter.max, predict.rma with predtype default, ranktest with sei, regtest with predictor ni, sqrtni, sqrtninv, ret.fit and level.",
+  "seeds": [1351483, 1351484, 1351485],
+  "functions": {
+    "metainf.w4": { "export": "metainf", "factors": ["tau", "rci", "tci", "levels", "pooled"], "extra": {"tau": ["default", "DL", "EB", "HE", "HS", "ML", "PM", "REML", "SJ"], "rci": ["default", "HK", "classic"], "tci": ["default", "BJ", "J", "QP"], "levels": ["default", "all"], "pooled": ["default", "common", "random"]} },
+    "metacum.w4": { "export": "metacum", "factors": ["tau", "rci", "tci", "levels", "pooled"], "extra": {"tau": ["default", "DL", "EB", "HE", "HS", "ML", "PM", "REML", "SJ"], "rci": ["default", "HK", "classic"], "tci": ["default", "BJ", "J", "QP"], "levels": ["default", "all"], "pooled": ["default", "common", "random"]} },
+    "trimfill.w4": { "export": "trimfill", "factors": ["tau", "rci", "tci", "levels", "iter"], "extra": {"tau": ["default", "DL", "EB", "HS", "ML", "REML", "PM"], "rci": ["default", "HK", "classic"], "tci": ["default", "BJ", "J", "QP"], "levels": ["default", "all"], "iter": ["default", "one", "many"]} },
+    "metabias.counts": { "export": "metabias", "factors": ["bias", "sm"], "extra": {"bias": ["default", "Harbord", "Peters", "Egger"], "sm": ["default", "RR"]} },
+    "metaprop.null": { "export": "metaprop", "factors": ["null", "sm"], "extra": {"null": ["default", "given"], "sm": ["default", "PFT", "PRAW"]} },
+    "metamean.null": { "export": "metamean", "factors": ["null", "sm"], "extra": {"null": ["default", "given"], "sm": ["default", "MLN"]} },
+    "metarate.null": { "export": "metarate", "factors": ["null", "sm"], "extra": {"null": ["default", "given"], "sm": ["default", "IR"]} },
+    "netmeta.ref": { "export": "netmeta", "factors": ["ref", "design"], "extra": {"ref": ["default", "B", "lower", "C", "none", "unknown"], "design": ["default", "small"]} },
+    "rma.control": { "export": "rma", "factors": ["method", "tau2init", "stepadj", "tol", "tau2max"], "extra": {"method": ["default", "ML", "EB", "PM"], "tau2init": ["default", "given"], "stepadj": ["default", "half"], "tol": ["default", "given"], "tau2max": ["default", "given"]} },
+    "rma.mh.n": { "export": "rmaMh", "factors": ["form", "slab", "measure"], "extra": {"form": ["default", "n2", "both"], "slab": ["default", "given"], "measure": ["default", "RR", "RD"]} },
+    "rma.peto.n": { "export": "rmaPeto", "factors": ["form", "slab"], "extra": {"form": ["default", "n2", "both"], "slab": ["default", "given"]} },
+    "rma.mv.w4": { "export": "rmaMv", "factors": ["gamma2", "phi", "btt", "slab", "init", "itermax"], "extra": {"gamma2": ["default", "fixed"], "phi": ["default", "fixed"], "btt": ["default", "given"], "slab": ["default", "given"], "init": ["default", "given"], "itermax": ["default", "given"]} },
+    "predict.rma.w4": { "export": "predictRma", "factors": ["predtype", "mods"], "extra": {"predtype": ["default", "given"], "mods": ["default", "given"]} },
+    "ranktest.sei": { "export": "ranktest", "factors": ["form", "size"], "extra": {"form": ["default", "sei"], "size": ["default", "small"]} },
+    "regtest.w4": { "export": "regtest", "factors": ["predictor", "retfit", "level", "model"], "extra": {"predictor": ["default", "ni", "sqrtni", "sqrtninv"], "retfit": ["default", "true", "false"], "level": ["default", "90"], "model": ["default", "lm"]} }
+  }
+}

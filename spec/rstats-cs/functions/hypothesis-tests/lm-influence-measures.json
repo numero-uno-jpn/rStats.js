@@ -61,14 +61,114 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "dfbetas",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "dfbetas, one column per coefficient that is not aliased (R's `dfb.*` columns).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "names",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The names of the coefficients, in the order of the columns of `dfbetas`.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dffit",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "DFFITS (R's `dffit`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "covRatio",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "COVRATIO (R's `cov.r`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cookD",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Cook's distances (R's `cook.d`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "hat",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The leverages (R's `hat`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "isInfluential",
+        "type": "typescript-type",
+        "tsType": "{ dfbetas: boolean[][]; dffit: (boolean | null)[]; covRatio: (boolean | null)[]; cookD: (boolean | null)[]; hat: boolean[]; }",
+        "description": "Which values are influential (R's `is.inf`), by R's rules: |dfbetas| > 1, |dffit| > 3 sqrt(p / (n - p)),\n|1 - cov.r| > 3 p / (n - p), the F(p, n - p) distribution function at cook.d > 0.5, hat > 3 p / n. `null` where the\nvalue is NaN (R: NA).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -76,10 +176,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],
@@ -88,10 +185,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

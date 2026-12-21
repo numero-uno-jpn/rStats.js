@@ -68,6 +68,7 @@ export function aov(x: Sample | readonly Sample[], g?: readonly GroupLabel[]): L
  *
  * @param formula A formula such as `"y ~ A * B"`.
  * @param data The data frame: an object of columns.
+ * @param options See {@link LmFormulaOptions}.
  *
  * @example
  * ```ts
@@ -203,6 +204,8 @@ export interface TukeyHSDResult extends DataUsageResult {
  * sizes). Equivalent to R's `TukeyHSD(aov(y ~ g))`.
  *
  * @param x An array of samples (groups), or one sample with group labels `g` (then `options` comes third).
+ * @param g Group labels parallel to `x`, or {@link TukeyHSDOptions} in the second position when `x` is an array of samples.
+ * @param options See {@link TukeyHSDOptions}.
  *
  * @example
  * ```ts

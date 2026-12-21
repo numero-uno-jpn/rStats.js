@@ -113,18 +113,17 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "description": "Number of consecutive points on one side of the centre that constitute a run. Default `7`.",
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "verified",
                   "default": "typescript",
+                  "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "description"
-                ]
+                }
               }
             ],
             "provenance": {
@@ -164,14 +163,40 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "beyondLimits",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The points above the upper limit, in order, then those below the lower limit (as qcc).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "violatingRuns",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The points that are the `runLength`-th or a later point of a run strictly on one side of the center: those above\nthe center first, then those below, each in order (as qcc).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -373,10 +398,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

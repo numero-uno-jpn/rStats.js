@@ -23,17 +23,16 @@
             "tsType": "(x: number[]) => FnValue",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The objective function; it returns a value or a value with its analytic gradient.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "p",
@@ -43,17 +42,16 @@
             "tsType": "readonly number[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The initial parameter vector.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -110,7 +108,6 @@
                 "type": "number",
                 "required": false,
                 "tsType": "number",
-                "default": 1,
                 "description": "The typical size of f at the minimum. Default: 1, or |f| at the start when that is smaller (R: 1).",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
@@ -118,7 +115,6 @@
                 "provenance": {
                   "conditional": "llm",
                   "constraints": "llm",
-                  "default": "tsdoc",
                   "description": "tsdoc",
                   "id": "typescript",
                   "required": "typescript",
@@ -132,7 +128,7 @@
                 "required": false,
                 "tsType": "number",
                 "default": 12,
-                "description": "The number of significant digits of f. Default `12`.",
+                "description": "The number of significant digits of f, an integer (a fraction is truncated toward 0, as R): a negative value means\n15 (the digits of a double), 0 is an error (\"minimization function has no good digits in nlm\"). Default `12`.",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -254,18 +250,17 @@
                 }
               }
             ],
+            "description": "Convergence tolerances, parameter and objective scales, and iteration settings.",
             "provenance": {
               "default": "typescript",
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(f: (x: number[]) => FnValue, p: readonly number[], options?: NlmOptions): NlmResult",
@@ -294,14 +289,110 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "minimum",
+        "type": "number",
+        "tsType": "number",
+        "description": "The value of f at the estimate.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estimate",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The point found.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "gradient",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The gradient there (analytic, or the last finite differences).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "hessian",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The hessian there (with `hessian: true`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "code",
+        "type": "number",
+        "tsType": "number",
+        "description": "R's codes: 1 and 2 a solution, 3 the last step failed, 4 the iteration limit, 5 the step limit exceeded five times.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "iterations",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of iterations.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -483,15 +574,27 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "optim.nlm.gradient-ignored",
+        "when": "a supplied gradient has a length different from the parameter count",
+        "message": "gradient supplied is of the wrong length or mode, so ignored",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -755,7 +858,8 @@
       "test/guide09.test.ts",
       "test/optim131edge.test.ts",
       "test/optim131nlm.test.ts",
-      "test/options134.test.ts"
+      "test/options134.test.ts",
+      "test/unresolved147.test.ts"
     ],
     "fixtures": [
       "test/fixtures/fuzz1351/na.json",

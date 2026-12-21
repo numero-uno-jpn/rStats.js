@@ -93,10 +93,7 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "default"
-                ]
+                }
               },
               {
                 "id": "threshold",
@@ -141,28 +138,26 @@
                 }
               }
             ],
+            "description": "- prediction settings; `type: \"raw\"` requests posterior probabilities instead of class labels",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options: NaiveBayesPredictOptions & { type: \"raw\"; }): number[][]",
+        "description": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -175,17 +170,16 @@
             "tsType": "NaiveBayesFit",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Naive Bayes classifier fit returned by {@link naiveBayes}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "newdata",
@@ -195,17 +189,16 @@
             "tsType": "DataFrame | readonly (readonly number[])[]",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "New rows as predictor columns or a matrix in predictor order.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -295,35 +288,33 @@
                 }
               }
             ],
+            "description": "Prediction settings, including whether to return posterior probabilities.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",
         "tsSignature": "(fit: NaiveBayesFit, newdata: DataFrame | readonly (readonly number[])[], options?: NaiveBayesPredictOptions): (null | string)[]",
+        "description": "Predicts class labels for new rows using a fitted naive Bayes classifier.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
   "semantics": {
-    "summary": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.",
+    "summary": "The classes (or, with `type: \"raw\"`, the posterior probabilities of the classes) of new rows from a\n{@link naiveBayes} classifier. A missing value, or a level that training did not see, leaves its predictor out;\nprobabilities (and standard deviations) at most `eps` are replaced by `threshold`. Equivalent to\n`e1071::predict.naiveBayes()` in R.\nPredicts class labels for new rows using a fitted naive Bayes classifier.",
     "details": [
       "The default type is \"class\", which returns the most probable class of each row; \"raw\" returns the posterior probabilities instead.",
       "A missing value, or a factor level unseen in training, leaves that predictor out of the computation for the row.",
@@ -342,10 +333,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -484,15 +472,28 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "multivariate.naive-bayes.type-mismatch",
+        "when": "a predictor used in training is missing from the new data",
+        "message": "Type mismatch between training and new data for variable '{variable}'. Did you use factors with numeric labels for training, and numeric values for new data?",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

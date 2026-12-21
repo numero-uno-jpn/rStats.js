@@ -82,13 +82,13 @@ export interface NlsModel {
   parameterNames: string[];
   /** Named parameter estimates. */
   coefficients: Record<string, number>;
-  /** Fitted response values. */
+  /** Fitted response values, one per row of `rows` (the rows of weight 0 included, as R's). */
   fitted: number[];
-  /** Observed minus fitted response values. */
+  /** Observed minus fitted response values, one per row of `rows` (the rows of weight 0 included, as R's). */
   residuals: number[];
-  /** Response values used in fitting. */
+  /** Response values, one per row of `rows`. */
   y: number[];
-  /** Observation weights used in fitting. */
+  /** Observation weights, one per row of `rows` (0 for the rows left out of the estimation). */
   weights: number[];
   /** Original row indices retained after missing-value handling. */
   rows: number[];
@@ -754,7 +754,7 @@ export function nls(formula: string, data: DataFrame, options: NlsOptions = {}):
   // value, 1.43.0 review)
   const frame: { rows?: readonly number[]; used?: readonly number[] } = {};
   const fit = withNaAction(() => nlsFit(formula, data, withoutNaAction(options), frame), options, data, "nls", () => frame.rows, (u) => formulaMissing(formula, data, u, options.weights));
-  // the rows of weight 0 are out of residuals and fitted: naResid pads them with NaN under "exclude" (D1447)
+  // the rows of weight 0, recorded in dataUsage as left out of the estimation (they stay in residuals and fitted)
   const used = new Set(frame.used);
   const zero = (frame.rows ?? []).filter((i) => !used.has(i));
   if (zero.length > 0) Object.defineProperty(fit, ZERO_WEIGHT_ROWS, { value: zero, enumerable: false });
@@ -939,9 +939,31 @@ function nlsFit(formula: string, data: DataFrame, options: NlsOptions = {}, fram
   const covariance = exactFit ? coefficientNames.map(() => coefficientNames.map(() => Number.NaN))
     : covarianceFromJacobian(fullJacobian, weights, sigma * sigma);
   const warnings = fitted.converged ? [] : [fitted.failureReason ?? "number of iterations exceeded; nonlinear fit did not converge"];
+  // The rows of weight 0 are left out of the fit but not of its per-row values: their fitted values at their x and
+  // their residuals, with the response and the weight 0, in the order of the rows of the model frame, as R's nls
+  // (D1447; before 1.47.0 they were left out of fitted and residuals). nobs and the degrees of freedom count the rows
+  // of positive weight, as R's
+  const all = { fitted: [] as number[], residuals: [] as number[], y: [] as number[], weights: [] as number[] };
+  let k = 0;
+  for (const i of frameRowsNa) {
+    if (rows[k] === i) {
+      all.fitted.push(fitted.fitted[k]!); all.residuals.push(fitted.residuals[k]!); all.y.push(y[k]!); all.weights.push(weights[k]!);
+      k++;
+      continue;
+    }
+    const row = Object.fromEntries(predictorNames.map(name => [name, dataColumns[name]![i]!])) as Record<string, number>;
+    let value: number;
+    try {
+      value = evaluateNlsExpression(parsed.expression, row, coefficients);
+      if (algorithm === "plinear") value *= coefficients[".lin"]!;
+    } catch {
+      value = Number.NaN;
+    }
+    all.fitted.push(value); all.residuals.push(rawY[i]! - value); all.y.push(rawY[i]!); all.weights.push(0);
+  }
   return reported("nls", {
     formula, response: parsed.response, parameterNames: coefficientNames, coefficients,
-    fitted: fitted.fitted, residuals: fitted.residuals, y, weights, rows, data: dataColumns,
+    fitted: all.fitted, residuals: all.residuals, y: all.y, weights: all.weights, rows: frameRowsNa, data: dataColumns,
     expression: parsed.expression, deviance: fitted.objective, sigma, dfResidual, nobs: rows.length,
     covariance, correlation: corrFromCovariance(covariance), converged: fitted.converged,
     iterations: fitted.iterations, algorithm, warnings, exactFit,
@@ -1048,7 +1070,17 @@ interface ProfilePoint {
 }
 
 /** Refit nuisance parameters with one coefficient fixed, starting from the nearest profile point. */
+/** The rows of positive weight of a fit (those of its estimation): their data, responses, weights and residuals */
+function estimationRows(fit: NlsResult): { rows: Record<string, number>[]; y: number[]; weights: number[]; residuals: number[] } {
+  const keep = fit.weights.map((w, k) => (w > 0 ? k : -1)).filter(k => k >= 0);
+  return {
+    rows: keep.map(k => Object.fromEntries(Object.entries(fit.data).map(([name, col]) => [name, col[fit.rows[k]!]!]))),
+    y: keep.map(k => fit.y[k]!), weights: keep.map(k => fit.weights[k]!), residuals: keep.map(k => fit.residuals[k]!),
+  };
+}
+
 function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, initial: number[]): ProfilePoint {
+  const est = estimationRows(fit);
   const nonlinearNames = fit.parameterNames.filter(name => name !== ".lin");
   const nuisanceIndices = nonlinearNames.map((_, i) => i).filter(i => i !== fixedIndex);
   let nuisance = [...initial];
@@ -1061,14 +1093,14 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
   const calculate = () => {
     const vals = parameters();
     const evaluated = fit.algorithm === "plinear"
-      ? evaluateProfiled(fit.expression, fit.rows.map(i => Object.fromEntries(Object.entries(fit.data).map(([name, col]) => [name, col[i]!]))), fit.y, fit.weights, nonlinearNames, vals)
-      : evaluate(fit.expression, fit.rows.map(i => Object.fromEntries(Object.entries(fit.data).map(([name, col]) => [name, col[i]!]))), fit.y, fit.weights, nonlinearNames, vals, "default");
+      ? evaluateProfiled(fit.expression, est.rows, est.y, est.weights, nonlinearNames, vals)
+      : evaluate(fit.expression, est.rows, est.y, est.weights, nonlinearNames, vals, "default");
     const jacobian = evaluated.jacobian.map(row => nuisanceIndices.map(index => row[index]!));
     return { ...evaluated, jacobian };
   };
   let current = calculate();
   for (let iteration = 0; iteration < 200 && nuisance.length > 0; iteration++) {
-    const { matrix, rhs } = normalEquations(current.jacobian, current.residuals, fit.weights);
+    const { matrix, rhs } = normalEquations(current.jacobian, current.residuals, est.weights);
     const scales = matrix.map((row, i) => Math.sqrt(Math.max(row[i]!, Number.MIN_VALUE)));
     const scaled = matrix.map((row, i) => row.map((value, j) => value / (scales[i]! * scales[j]!)));
     const scaledRhs = rhs.map((value, i) => value / scales[i]!);
@@ -1106,8 +1138,8 @@ function profilePoint(fit: NlsResult, fixedIndex: number, fixedValue: number, in
   }
   const fullValues = parameters();
   const full = fit.algorithm === "plinear"
-    ? evaluateProfiled(fit.expression, fit.rows.map(i => Object.fromEntries(Object.entries(fit.data).map(([name, col]) => [name, col[i]!]))), fit.y, fit.weights, nonlinearNames, fullValues)
-    : evaluate(fit.expression, fit.rows.map(i => Object.fromEntries(Object.entries(fit.data).map(([name, col]) => [name, col[i]!]))), fit.y, fit.weights, nonlinearNames, fullValues, "default");
+    ? evaluateProfiled(fit.expression, est.rows, est.y, est.weights, nonlinearNames, fullValues)
+    : evaluate(fit.expression, est.rows, est.y, est.weights, nonlinearNames, fullValues, "default");
   return { value: fixedValue, objective: full.objective, nuisance, residuals: full.residuals, jacobian: full.jacobian.map(row => [row[fixedIndex]!]), };
 }
 
@@ -1120,7 +1152,8 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
   if (!(se > 0) || !Number.isFinite(se)) return Number.NaN;
   const nuisanceNames = names.filter((_, i) => i !== index);
   let warm = nuisanceNames.map(name => fit.coefficients[name]!);
-  const center: ProfilePoint = { value: estimate, objective: fit.deviance, nuisance: warm, residuals: fit.residuals, jacobian: [] };
+  const est = estimationRows(fit);
+  const center: ProfilePoint = { value: estimate, objective: fit.deviance, nuisance: warm, residuals: est.residuals, jacobian: [] };
   let inside = center, outside: ProfilePoint | undefined;
   let distance = Math.max(se, Math.abs(estimate) * 1e-4, 1e-8);
   const evaluateAt = (value: number, start: number[]) => profilePoint(fit, index, value, start);
@@ -1148,7 +1181,7 @@ function profileEndpoint(fit: NlsResult, index: number, direction: -1 | 1, targe
       break;
     }
     const derivative = current.residuals.reduce((sum, residual, i) =>
-      sum - 2 * fit.weights[i]! * residual * current.jacobian[i]![0]!, 0) * direction;
+      sum - 2 * est.weights[i]! * residual * current.jacobian[i]![0]!, 0) * direction;
     let nextT = t - f / derivative;
     if (!Number.isFinite(nextT) || !(nextT > innerT && nextT < outerT)) nextT = (innerT + outerT) / 2;
     const nextValue = estimate + direction * nextT;

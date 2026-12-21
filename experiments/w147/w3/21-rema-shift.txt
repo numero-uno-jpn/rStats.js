@@ -1,0 +1,20 @@
+EE shift             0 : no intercept QE 33.4735145844 tau2             0 beta -0.0956780298529 | weights given: QE 33.4735145844 tau2             0 | intercept: QE 31.8355685998 tau2             0 
+EE shift             5 : no intercept QE 33.4735145844 tau2             0 beta -3.7912051974 | weights given: QE 33.4735145844 tau2             0 | intercept: QE 31.8355685998 tau2             0 
+EE shift        -0.326 : no intercept QE 33.4735145844 tau2             0 beta 0.145270341471 | weights given: QE 33.4735145844 tau2             0 | intercept: QE 31.8355685998 tau2             0 
+DL shift             0 : no intercept QE 33.4735145844 tau2 0.17205170054 beta 0.00809511483639 | weights given: QE 33.4735145844 tau2 0.17205170054 | intercept: QE 31.8355685998 tau2 0.192241319954 
+DL shift             5 : no intercept QE 33.4735145844 tau2 0.17205170054 beta -1.98802009348 | weights given: QE 33.4735145844 tau2 0.17205170054 | intercept: QE 31.8355685998 tau2 0.192241319954 
+DL shift        -0.326 : no intercept QE 33.4735145844 tau2 0.17205170054 beta 0.138241826419 | weights given: QE 33.4735145844 tau2 0.17205170054 | intercept: QE 31.8355685998 tau2 0.192241319954 
+REML shift             0 : no intercept QE 33.4735145844 tau2 0.178148523594 beta 0.00890679224622 | weights given: QE 33.4735145844 tau2 0.178148523594 | intercept: QE 31.8355685998 tau2 0.200210361027 
+REML shift             5 : no intercept QE 33.4735145844 tau2 0.178148523594 beta -1.97266768681 | weights given: QE 33.4735145844 tau2 0.178148523594 | intercept: QE 31.8355685998 tau2 0.200210361027 
+REML shift        -0.326 : no intercept QE 33.4735145844 tau2 0.178148523594 beta 0.13810544828 | weights given: QE 33.4735145844 tau2 0.178148523594 | intercept: QE 31.8355685998 tau2 0.200210361027 
+ML shift             0 : no intercept QE 33.4735145844 tau2 0.155041082273 beta 0.00558679595115 | weights given: QE 33.4735145844 tau2 0.155041082273 | intercept: QE 31.8355685998 tau2 0.149295685266 
+ML shift             5 : no intercept QE 33.4735145844 tau2 0.155041082273 beta -2.03497806991 | weights given: QE 33.4735145844 tau2 0.155041082273 | intercept: QE 31.8355685998 tau2 0.149295685266 
+ML shift        -0.326 : no intercept QE 33.4735145844 tau2 0.155041082273 beta 0.138631625205 | weights given: QE 33.4735145844 tau2 0.155041082273 | intercept: QE 31.8355685998 tau2 0.149295685266 
+PM shift             0 : no intercept QE 33.4735145844 tau2 0.157634803584 beta 0.00599467590599 | weights given: QE 33.4735145844 tau2 0.157634803584 | intercept: QE 31.8355685998 tau2 0.18222096258 
+PM shift             5 : no intercept QE 33.4735145844 tau2 0.157634803584 beta -2.02739058383 | weights given: QE 33.4735145844 tau2 0.157634803584 | intercept: QE 31.8355685998 tau2 0.18222096258 
+PM shift        -0.326 : no intercept QE 33.4735145844 tau2 0.157634803584 beta 0.138571394841 | weights given: QE 33.4735145844 tau2 0.157634803584 | intercept: QE 31.8355685998 tau2 0.18222096258 
+SJ shift             0 : no intercept QE 33.4735145844 tau2 0.169347228619 beta 0.00772125044007 | weights given: QE 33.4735145844 tau2 0.169347228619 | intercept: QE 31.8355685998 tau2 0.188523503473 
+SJ shift             5 : no intercept QE 33.4735145844 tau2 0.169347228619 beta -1.99506509443 | weights given: QE 33.4735145844 tau2 0.169347228619 | intercept: QE 31.8355685998 tau2 0.188523503473 
+SJ shift        -0.326 : no intercept QE 33.4735145844 tau2 0.169347228619 beta 0.138302920126 | weights given: QE 33.4735145844 tau2 0.169347228619 | intercept: QE 31.8355685998 tau2 0.188523503473 
+lm of yi - mean(yi) on x: weighted RSS 33.4735145844 
+lm of yi on x: weighted RSS 55.8284085119 

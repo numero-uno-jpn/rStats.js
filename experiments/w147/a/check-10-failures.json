@@ -1,0 +1,38 @@
+[
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples en",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(18) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ja",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples zh-Hans",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ko",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples es",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples de",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples fr",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples pt-BR",
+  "message": "AssertionError: expected [ 'label alloc (emmprep)', …(23) ] to deeply equal []"
+ },
+ {
+  "test": "test/warningTSDoc.test.ts",
+  "message": "Transform failed with 1 error:\n\n[PARSE_ERROR] Expected a semicolon or an implicit semicolon after a statement, but found none\n    ╭─[ test/warningTSDoc.test.ts:36:19 ]\n    │\n 36 │   appendFileSync(`${auditPath}.${process.pid}.jsonl`, JSON.stringify({ message, source }) + \"\\n\", \"utf8\");\n    │                   │ \n    │                   ╰─ \n    │ \n    │ Help: Try inserting a semicolon here\n────╯\n"
+ }
+]

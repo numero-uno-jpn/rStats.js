@@ -1,0 +1,53 @@
+==== 109 (tol 1e-4) 
+initial  value 0.002999 
+final  value 0.001940 
+converged
+isoMDS stress 0.0019401678635110552 
+initial  value 0.002999 
+final  value 0.001940 
+converged
+optim value 0.001940167863511055 counts 2 1 convergence 0 
+==== 113 (tol 1e-10) 
+initial  value 0.266052 
+iter   5 value 0.207730
+iter  10 value 0.189383
+iter  15 value 0.167689
+iter  20 value 0.134872
+iter  25 value 0.093450
+iter  30 value 0.060590
+iter  35 value 0.033371
+iter  40 value 0.012763
+final  value 0.006269 
+converged
+isoMDS stress 0.0062692778072788238 
+initial  value 0.266052 
+iter   5 value 0.207730
+iter  10 value 0.189383
+iter  15 value 0.167689
+iter  20 value 0.134872
+iter  25 value 0.093450
+iter  30 value 0.060590
+iter  35 value 0.033371
+iter  40 value 0.012763
+final  value 0.006269 
+converged
+optim value 0.0062692776975036722 counts 49 41 convergence 0 
+==== 129 (tol 1e-10) 
+initial  value 0.175853 
+iter   5 value 0.095399
+iter  10 value 0.055773
+iter  15 value 0.053775
+iter  20 value 0.046989
+iter  25 value 0.015024
+final  value 0.005784 
+converged
+isoMDS stress 0.0057840785073752839 
+initial  value 0.175853 
+iter   5 value 0.095399
+iter  10 value 0.055773
+iter  15 value 0.053775
+iter  20 value 0.046989
+iter  25 value 0.015179
+final  value 0.006873 
+converged
+optim value 0.0068728430308460983 counts 343 26 convergence 0 

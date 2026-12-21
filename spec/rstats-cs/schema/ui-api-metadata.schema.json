@@ -341,6 +341,10 @@
         "id": {
           "type": "string"
         },
+        "description": {
+          "type": "string",
+          "description": "The TSDoc summary of this overload's own declaration (the first paragraph of its comment); absent when the overload has no comment of its own."
+        },
         "parameters": {
           "type": "array",
           "items": {

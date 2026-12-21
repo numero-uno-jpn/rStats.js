@@ -197,6 +197,8 @@ const toComplex = (z: readonly number[] | ComplexVector): [Float64Array, Float64
  * error for a length with a large prime factor is about 1e-13; rStats.js's stays about 1e-15). A missing value makes
  * every value NaN (R leaves some values finite).
  *
+ * @param z Real-valued input vector or complex vector to transform.
+ * @param options Whether to compute the unnormalised inverse transform.
  * @example
  * ```ts
  * fft([1, 2, 3, 4]); // { re: [10, -2, -2, -2], im: [0, 2, 0, -2] }
@@ -220,6 +222,8 @@ export function fft(z: readonly number[] | ComplexVector, options: FftOptions = 
 /**
  * The transform of each column (given as arrays, real or complex). Equivalent to R's `mvfft()`.
  *
+ * @param columns Input vectors, one per column, to transform.
+ * @param options Whether to compute the unnormalised inverse transform.
  * @example
  * ```ts
  * mvfft([[1, 4, 2], [8, 5, 7]]).map((c) => c.re[0]); // [7, 20]
@@ -248,6 +252,8 @@ export function mvfft(columns: readonly (readonly number[] | ComplexVector)[], o
  * ```
  *
  * @throws RangeError for a negative or non-integer n, or invalid factors.
+ * @param n Non-negative integer whose next admissible transform length is requested.
+ * @param factors Allowed integer factors (each at least 2) of the resulting length.
  * @category Time series
  */
 export function nextn(n: number, factors: readonly number[] = [2, 3, 5]): number {
@@ -295,6 +301,9 @@ export interface ConvolveOptions {
  * n - m + 1 values also for m = 1 and n = m (R drops values there) and is an error when y is longer than x (R returns an
  * empty vector).
  *
+ * @param x First input sequence.
+ * @param y Second input sequence.
+ * @param options Correlation or convolution mode and output type.
  * @example
  * ```ts
  * convolve([1, 2, 3, 4, 5], [1, 2, 0, 0, 3]); // [20, 11, 17, 23, 19]

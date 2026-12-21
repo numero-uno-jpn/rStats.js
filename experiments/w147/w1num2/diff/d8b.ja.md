@@ -1,0 +1,1 @@
+- **size が x と mu よりはるかに大きい `dnbinom`** (`dnbinom`、1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` は R では +4.9999999999999995e-101 で、確率の対数ではありません (正の値)。size が x の 1e200 倍の負の二項分布は O(x^2 / size) = 1e-100 まで Poisson 分布で、rStats.js は dpois の -116.04819318290696 を返します (1.47.0 より前は -3.6e34)。experiments/w147/w1/01-batch.R。

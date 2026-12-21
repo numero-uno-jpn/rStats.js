@@ -57,9 +57,9 @@ export function tabulate(bin: Sample, nbins?: number): number[];
  * ```ts
  * tabulate([1, 2, 2, 5], { nbins: 3 }); // [1, 2, 0]
  * ```
-  * @param bin Values whose integer frequencies are counted.
+ * @param bin Values whose integer frequencies are counted.
  * @param options See {@link TabulateOptions}; sets the number of bins.
-*/
+ */
 export function tabulate(bin: Sample, options: TabulateOptions): number[];
 export function tabulate(bin: Sample, ...args: unknown[]): number[]
  {
@@ -196,6 +196,8 @@ export interface CutOptions {
  * ```
  *
  * @category Descriptive statistics
+ * @param x Numeric or categorical values to assign to intervals.
+ * @param options Whether intervals are right-closed and whether endpoint labels are included.
  */
 export function cut(x: Sample, breaks: number | readonly number[], options: CutOptions = {}): number[]
  {

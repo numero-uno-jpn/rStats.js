@@ -232,7 +232,7 @@ class Scaled {
 }
 
 /** What a method returns, in the scaled parameters */
-interface MethodResult {
+export interface MethodResult {
   par: number[];
   value: number;
   fnEvals: number;
@@ -261,7 +261,7 @@ interface Backtrack {
  * step cut by REDUCTION until the value satisfies the sufficient-decrease test against `best` or the trial point no
  * longer moves any coordinate. `point` receives the last trial point.
  */
-function backtrack(s: Scaled, from: readonly number[], dir: readonly number[], slope: number, best: number, firstStep: number, point: number[], lastValue: number): Backtrack {
+function backtrack(s: Pick<Scaled, "f">, from: readonly number[], dir: readonly number[], slope: number, best: number, firstStep: number, point: number[], lastValue: number): Backtrack {
   const n = from.length;
   let step = firstStep;
   let value = lastValue;
@@ -386,8 +386,13 @@ function simplexSearch(s: Scaled, start: readonly number[], reflect: number, con
   return { par: vertex[low]!.slice(), value: value[low]!, fnEvals: evals, gradEvals: NaN, code };
 }
 
-/** Variable metric (BFGS; Nash's Algorithm 21, with R's details and order of arithmetic from the specification) */
-function variableMetric(s: Scaled, start: readonly number[], abstol: number, reltol: number, maxit: number): MethodResult {
+/**
+ * Variable metric (BFGS; Nash's Algorithm 21, with R's details and order of arithmetic from the specification). Also
+ * MASS's isoMDS's optimizer (1.47.0, W3: its trace is optim's BFGS's on Kruskal's stress, experiments/w147/w3/34-isomds-bfgs.R);
+ * `report(iter, value)` is called at the end of every pass, where R's trace prints "iter" lines (iter the gradients
+ * evaluated, value the best). @internal
+ */
+export function variableMetric(s: Pick<Scaled, "f" | "g">, start: readonly number[], abstol: number, reltol: number, maxit: number, report?: (iter: number, value: number) => void): MethodResult {
   const n = start.length;
   const point = start.slice();
   if (maxit <= 0) return { par: point, value: s.f(point), fnEvals: 0, gradEvals: 0, code: 0 };
@@ -468,6 +473,7 @@ function variableMetric(s: Scaled, start: readonly number[], abstol: number, rel
       stalled = lastReset === gradEvals;
       lastReset = gradEvals;
     }
+    report?.(gradEvals, best);
     if (gradEvals >= maxit) {
       limitReached = true;
       break;
@@ -598,6 +604,10 @@ function annealing(s: Scaled, start: readonly number[], maxit: number, perTemper
  * Numerically differentiated Hessian of fn at par, from central differences of the gradient (gr, or the numerical
  * gradient of fn). Equivalent to R's `optimHess()`. `control` uses `fnscale`, `parscale` and `ndeps`.
  *
+ * @param par The parameter vector at which to compute the Hessian.
+ * @param fn The objective function whose Hessian is computed.
+ * @param gr The gradient function; when omitted, the gradient is computed numerically.
+ * @param control Scaling and finite-difference step settings.
  * @example
  * ```ts
  * optimHess([1, 2], (x) => x[0] ** 2 + 3 * x[0] * x[1] + x[1] ** 2); // [[2, 3], [3, 2]]
@@ -673,6 +683,9 @@ const METHODS: readonly OptimMethod[] = ["Nelder-Mead", "BFGS", "CG", "L-BFGS-B"
  * the parabola through the start and the accepted point, where R's cgmin always tries the midpoint (so CG's path,
  * results and counts differ from R's).
  *
+ * @param par The initial parameter vector.
+ * @param fn The objective function to minimize or maximize.
+ * @param options Optimization method, bounds, gradient, Hessian, and control settings.
  * @example
  * ```ts
  * const rosen = (x: number[]) => 100 * (x[1] - x[0] ** 2) ** 2 + (1 - x[0]) ** 2;

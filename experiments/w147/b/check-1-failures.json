@@ -1,0 +1,26 @@
+[
+ {
+  "test": "test/format-w147.test.ts > 1.47.0 format display additions keeps timepoints result dimensions and sorted unique times from cuminc",
+  "message": "AssertionError: expected [ 'NA', 'NA', 'NA', 'NA', 'NA', …(7) ] to have a length of 8 but got 12"
+ },
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report formats a Welch test and keeps the exact p-value threshold",
+  "message": "AssertionError: expected 'Welch\\'s t(10.42) = 2.74, p = .021, 9…' to contain '95% CI (-∞, 1.63]'"
+ },
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report formats Fisher odds ratios and labels paired intervals as mean differences",
+  "message": "AssertionError: expected 't(9) = 2.74, p = .022, 95% CI for mea…' to contain '95% CI for mean difference (-∞, 1.63]'"
+ },
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report formats ANOVA terms and explicitly associated effect-size columns",
+  "message": "AssertionError: expected 'For group, F(2, 18) = 4.31, p = .030,…' to contain '95% CI for η²p [0.10, 0.55]'"
+ },
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report attaches only an explicitly supplied standardized effect size and italicizes APA symbols in Markdown",
+  "message": "AssertionError: expected 't = 2.74, p = .022, 95% CI for mean d…' to contain '95% CI for d (-∞, 1.50]'"
+ },
+ {
+  "test": "test/report-w147.test.ts > 1.47.0 APA report uses the dedicated dictionaries for all eight locales without changing decimal points",
+  "message": "AssertionError: expected 'Welch t(10.42) = 2.74，p = .021，95% 置信…' to contain '0.021'"
+ }
+]

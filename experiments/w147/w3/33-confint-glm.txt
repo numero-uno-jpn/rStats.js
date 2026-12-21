@@ -1,0 +1,169 @@
+1868 cauchit 
+  coef 0.6546059266 0.2328967568 0.4243515189  se 1.067903901 0.3236225931 1.08275004 
+  warning: glm.fit: algorithm did not converge 
+  default profile:
+    (Intercept) z from -3.1452538 to 1.689828719 in 16 points
+    x1 z from -3.098407119 to 1.724057445 in 16 points
+    x2 z from -3.065184144 to 1.739934407 in 17 points
+Waiting for profiling to be done...
+  warning: glm.fit: algorithm did not converge 
+  confint lower -1.93437164 -0.5760817754 -2.589835357 | upper NA NA NA 
+  warning: glm.fit: algorithm did not converge 
+  maxsteps 200:
+    (Intercept) z from -3.1452538 to 3.032117688 in 68 points
+    x1 z from -3.098407119 to 3.031100225 in 66 points
+    x2 z from -3.065184144 to 3.030933087 in 63 points
+  confint lower -1.933514189 -0.5762958718 -2.589600738 | upper 20.24746094 5.967434993 18.47899448 
+  z of the limits: -2.423551513 -2.500420694 -2.78360854 | 18.34702073 17.71983279 16.6748024 
+1893 logit 
+  coef -1.459180672 342749672.8 -6.456305794e+15  se 2.111720922 329215633.9 2.719371358e+16 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  default profile:
+    (Intercept) z from -1.990923918 to 2.846738848 in 16 points
+    x1 z from -3.247965554 to 1.551331077 in 13 points
+    I(x1^2) z from -2.027659474 to 2.616091911 in 17 points
+Waiting for profiling to be done...
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  confint lower -10.71980746 3865550.864 -1.223071231e+17 | upper 2.513843486 NA 5.732715052e+16 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  maxsteps 200:
+    (Intercept) z from -2.504922144 to 2.846738848 in 20 points
+    x1 z from -3.247965554 to 2.520001461 in 24 points
+    I(x1^2) z from -2.547603053 to 2.616091911 in 21 points
+  confint lower -10.71945693 3923574.793 -1.223014872e+17 | upper 2.514229381 2514970589 5.732469509e+16 
+  z of the limits: -4.385179955 -1.029192004 -4.259998587 | 1.88159809 6.598170599 2.345431811 
+1893 logit, x1 times 1e8 
+  coef -1.459180672 3.427496728 -0.6456305794  se 2.111720922 3.292156339 2.719371358 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  default profile:
+    (Intercept) z from -1.990923918 to 2.846738848 in 16 points
+    x1 z from -3.247965554 to 1.551331077 in 13 points
+    I(x1^2) z from -2.027659474 to 2.616091911 in 17 points
+Waiting for profiling to be done...
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  confint lower -10.71980746 0.03865550864 -12.23071231 | upper 2.513843486 NA 5.732715052 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  warning: glm.fit: fitted probabilities numerically 0 or 1 occurred 
+  maxsteps 200:
+    (Intercept) z from -2.504922144 to 2.846738848 in 20 points
+    x1 z from -3.247965554 to 2.520001461 in 24 points
+    I(x1^2) z from -2.547603053 to 2.616091911 in 21 points
+  confint lower -10.71945693 0.03923574793 -12.23014872 | upper 2.514229381 25.14970589 5.732469509 
+  z of the limits: -4.385179955 -1.029192004 -4.259998587 | 1.88159809 6.598170599 2.345431811 
+1875 inverse.gaussian log 
+  coef 18.47858674 1.042926048 0.6710506362 -0.7927482824  se 0.1570556384 0.5726795963 0.2773881268 0.6738962813 
+  default profile:
+    (Intercept) z from Inf to -Inf in 0 points
+    gb z from Inf to -Inf in 0 points
+    hq z from Inf to -Inf in 0 points
+    gb:hq z from Inf to -Inf in 0 points
+Waiting for profiling to be done...
+  confint lower 18.21029517 0.2150067321 0.1488503646 NA | upper 18.84654045 NA 1.317928428 0.3380851741 
+  maxsteps 200:
+    (Intercept) z from Inf to -Inf in 0 points
+    gb z from Inf to -Inf in 0 points
+    hq z from Inf to -Inf in 0 points
+    gb:hq z from Inf to -Inf in 0 points
+  warning: collapsing to unique 'x' values 
+  warning: collapsing to unique 'x' values 
+  confint lower 18.21029517 0.2151531844 0.1488503646 NA | upper 18.84654045 NA 1.317928428 0.3381033959 
+  z of the limits: -1.708258104 -1.445438023 -1.882561729 NA | 2.342823936 NA 2.332031294 1.678079713 
+There were 16 warnings (use warnings() to see them)
+1875 inverse.gaussian log, y / 1e8 
+  coef 0.05790599758 1.042926048 0.6710506357 -0.7976690128  se 0.1607296431 0.5860764851 0.2838740273 0.6842552557 
+  default profile:
+    (Intercept) z from Inf to -Inf in 0 points
+    gb z from Inf to -Inf in 0 points
+    hq z from Inf to -Inf in 0 points
+    gb:hq z from Inf to -Inf in 0 points
+Waiting for profiling to be done...
+  confint lower -0.2158624104 0.1991755633 0.1364175303 NA | upper 0.4362809485 NA 1.337240538 0.3742427257 
+  maxsteps 200:
+    (Intercept) z from Inf to -Inf in 0 points
+    gb z from Inf to -Inf in 0 points
+    hq z from Inf to -Inf in 0 points
+    gb:hq z from Inf to -Inf in 0 points
+  warning: collapsing to unique 'x' values 
+  warning: collapsing to unique 'x' values 
+  confint lower -0.2158624104 0.1993243051 0.1364175303 NA | upper 0.4362809485 NA 1.337240538 0.3741395649 
+There were 16 warnings (use warnings() to see them)
+  z of the limits: -1.703285111 -1.439405545 -1.883346323 NA | 2.354108076 NA 2.346780044 1.712531351 

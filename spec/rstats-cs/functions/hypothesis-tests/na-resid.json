@@ -83,10 +83,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [],
@@ -95,10 +92,7 @@
     "provenance": {
       "conditions": "llm",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -175,7 +169,7 @@
         "Linear models and ANOVA"
       ],
       "examples": [
-        "const fit = lm(\"y ~ x\", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: \"exclude\" });\nnaResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]"
+        "```ts\nconst fit = lm(\"y ~ x\", { x: [1, 2, 3, 4], y: [2, NaN, 5, 8] }, { naAction: \"exclude\" });\nnaResid(fit, [0.1, -0.2, 0.1]); // [0.1, NaN, -0.2, 0.1]\n\n```"
       ],
       "returns": [
         "One value per input row."
@@ -187,12 +181,14 @@
   },
   "verification": {
     "tests": [
+      "test/fuzz1351-gaps-models.test.ts",
       "test/guide.test.ts",
       "test/guide14.test.ts",
       "test/naaction143.test.ts",
       "test/naaction143review.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/naaction143.json"
     ],
     "oracle": [],
@@ -202,9 +198,18 @@
         "fixture": "test/fixtures/naaction143.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "naresid",
+        "cases": 29
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

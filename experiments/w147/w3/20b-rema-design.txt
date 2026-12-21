@@ -1,0 +1,17 @@
+rma EE: QE 302587.182008 beta -14.0389407128 
+       x
+1  -0.11
+2   0.25
+3  -0.50
+4  -0.43
+5  -0.14
+6   1.00
+7   0.40
+8  -0.67
+9   0.50
+10 -1.70
+lm: beta -14.0389407128 weighted RSS  329078.78632 
+rma EE mods vector: QE 302587.182008 
+rma EE with x * 10: QE 302587.182008 
+rma EE scaleX FALSE: QE 302587.182008 
+rma REML scaleX FALSE: tau2 1716.33689473 QE 302587.182008 

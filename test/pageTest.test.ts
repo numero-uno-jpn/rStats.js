@@ -145,10 +145,26 @@ describe("pageTest", () => {
     expect(factor.statistic).toBeCloseTo(-3.64060434543497, 12);
   });
 
-  it("rejects incomplete blocks as selected, and rejects non-finite data", () => {
-    const incomplete = m1.map((r) => [...r]);
-    incomplete[1]![2] = NaN;
-    expect(() => pageTest(incomplete)).toThrow(/missing or non-finite/);
+  it("ranks a missing value after the observed values of its block, as PMCMRplus (1.47.0, D0678); infinite data are an error", () => {
+    // experiments/w147/w1num2/06-pagetest.R: R's L 143 (z 2.7110883423451919) with NA at block 2, treatment 1; two NA in
+    // one block ranked in their order (L 141 and 148); a whole block NA (L 150)
+    const y = [[3.1, 4.2, 5.0, 6.3], [2.8, 4.9, 4.4, 6.0], [3.5, 3.9, 5.6, 5.8], [2.9, 4.1, 5.2, 6.6], [3.3, 4.6, 4.8, 5.9]];
+    const put = (cells: [number, number][]): number[][] => y.map((r, i) => r.map((v, j) => (cells.some(([a, c]) => a === i && c === j) ? NaN : v)));
+    const r = pageTest(put([[1, 0]]));
+    expect(r.estimate).toBe(143);
+    expect(Math.abs(r.statistic - 2.7110883423451919)).toBeLessThan(1e-14);
+    expect(Math.abs(r.pValue - 0.0067062756078055778)).toBeLessThan(1e-15);
+    expect(pageTest(put([[2, 0], [2, 1]])).estimate).toBe(141);
+    expect(pageTest(put([[2, 3], [2, 1]])).estimate).toBe(148);
+    expect(pageTest(put([[1, 0], [1, 1], [1, 2], [1, 3]])).estimate).toBe(150);
+    expect(r.dataUsage).toMatchObject({ unit: "block", nInput: 5, nUsed: 5 });
+    // the long form: the same (R's long form gives the same values)
+    const x = y.flat(), g = x.map((_, i) => (i % 4) + 1), b = x.map((_, i) => Math.floor(i / 4) + 1);
+    expect(pageTest(x.map((v, i) => (i === 4 ? NaN : v)), g, b).statistic).toBe(r.statistic);
+    // one block: R's value (z 1.5588457268119895, L 30)
+    const one = pageTest([y[0]!]);
+    expect(one.estimate).toBe(30);
+    expect(Math.abs(one.statistic - 1.5588457268119895)).toBeLessThan(1e-14);
     expect(() => pageTest([[1, 2], [3, Infinity]])).toThrow(/missing or non-finite/);
   });
 
@@ -173,23 +189,28 @@ describe("pageTest", () => {
   });
 });
 
-describe("pageTest formula form: naAction (1.46.0)", () => {
-  // experiments/levels146/09-fixes/01-pagetest.txt: PMCMRplus's pageTest has no formula form; the formula form follows
-  // friedmanTest's and quadeTest's (R's friedman.test: na.omit, then the design check; na.fail: "missing values in object")
+describe("pageTest formula form: naAction (1.46.0; a missing y ranked as the long form from 1.47.0)", () => {
+  // experiments/levels146/09-fixes/01-pagetest.txt: PMCMRplus's pageTest has no formula form; the formula form takes
+  // the rows of the long form: a missing y is ranked after the observed values of its block (as PMCMRplus's long form,
+  // 1.47.0, D0678), a row without a treatment or block is dropped ("omit"); "fail" stops on any missing value
   const g = Array.from({ length: 15 }, (_, i) => ["a", "b", "c"][i % 3]!);
   const b = Array.from({ length: 15 }, (_, i) => `B${Math.floor(i / 3) + 1}`);
   const withoutBlock = [1.2, 2.3, 3.1, NaN, NaN, NaN, 1.5, 1.9, 2.7, 1.1, 2.2, 3.9, 0.7, 2.5, 3.3];
   const oneMissing = [1.2, 2.3, 3.1, 0.9, NaN, 3.5, 1.5, 1.9, 2.7, 1.1, 2.2, 3.9, 0.7, 2.5, 3.3];
 
-  it("omit (default): the rows dropped, then the blocks checked; R's value without the block (2.65165042944955)", () => {
+  it("omit (default): a missing y ranked last in its block, as the long form; a row without a block dropped", () => {
+    const blocks = (v: number[]): number[][] => Array.from({ length: 5 }, (_, i) => v.slice(3 * i, 3 * i + 3));
     const r = pageTest("y ~ g | b", { y: withoutBlock, g, b });
-    expect(r.statistic).toBeCloseTo(2.65165042944955, 13);
+    expect(r.statistic).toBe(pageTest(blocks(withoutBlock)).statistic);
+    expect(r.statistic).toBe(pageTest(withoutBlock, g, b).statistic);
     expect(r.dataUsage).toEqual({
-      unit: "row", nInput: 15, nUsed: 12, dropped: [{ reason: "missing", variable: "y", count: 3, rows: [3, 4, 5] }],
-      parts: { block: { unit: "block", nInput: 4, nUsed: 4, dropped: [] } },
+      unit: "row", nInput: 15, nUsed: 15, dropped: [],
+      parts: { block: { unit: "block", nInput: 5, nUsed: 5, dropped: [] } },
     });
     expect(pageTest("y ~ g | b", { y: withoutBlock, g, b }, { naAction: "omit" }).statistic).toBe(r.statistic);
-    expect(() => pageTest("y ~ g | b", { y: oneMissing, g, b })).toThrow("not an unreplicated complete block design");
+    expect(pageTest("y ~ g | b", { y: oneMissing, g, b }).statistic).toBe(pageTest(blocks(oneMissing)).statistic);
+    // a row without its block label: dropped, and its block is then incomplete
+    expect(() => pageTest("y ~ g | b", { y: oneMissing.map((v) => (Number.isNaN(v) ? 2.8 : v)), g, b: b.map((v, i) => (i === 4 ? null : v)) as string[] })).toThrow("not an unreplicated complete block design");
   });
 
   it("fail: a missing value is an error, as R's na.fail; an unknown value is refused", () => {

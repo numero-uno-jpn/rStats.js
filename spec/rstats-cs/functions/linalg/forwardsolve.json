@@ -147,14 +147,13 @@
           }
         ],
         "tsSignature": "(l: MatrixInput, x: Float64Array | readonly number[], options?: BacksolveOptions): number[]",
+        "description": "Solves the triangular system `l y = x` with a vector right-hand side. Equivalent to R's `forwardsolve()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -292,15 +291,14 @@
         ],
         "resultType": "matrix",
         "tsSignature": "(l: MatrixInput, x: MatrixInput, options?: BacksolveOptions): number[][]",
+        "description": "Solves the triangular system `l y = x` with a matrix right-hand side.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -438,15 +436,14 @@
         ],
         "resultType": "numeric-vector-or-rows",
         "tsSignature": "(l: MatrixInput, x: VectorOrMatrix, options?: BacksolveOptions): number[] | number[][]",
+        "description": "Solves the triangular system `l y = x`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -556,10 +553,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

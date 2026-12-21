@@ -5,7 +5,78 @@
 grep で節を探し、全体を読まない)。版の中身は CHANGELOG.md、R との違いは differences/ (docs/differences-from-r.md)、計画は
 ROADMAP.md、作業の細かい記録は experiments/*-log.md。
 
-## 今の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
+## 今の状態: 1.47.0 を「当面の完成版」にする作業中 (2026-12-20、セッション 89。次のセッションはここから)
+
+**セッション 89 の決定 (ユーザー、2026-12-20): ChatGPT への依頼はやめ、OpenRouter の anthropic/claude-haiku-5.5 を積極的に (1 回 $1 以下は確認なし、
+費用は毎回報告)。順は ① c2 の置き換え (済み) → ② W9 の表 → ③ W3 の残り 8 件と forecast 9.1.0 (R、Claude のエージェント 1 体) → ④ 公開 (W10、
+独立レビューも haiku の glm-review.mjs)。W1 の外部の読み手が要る差・W4 の細かい残り・W7・W8 は次の版 1.47.x に回す。** 下の「セッション 88 の
+終わり」の ChatGPT 向けの項目 (c2・外部の読み手) はこの決定で置き換わった。記録は experiments/w147-log.md の「セッション 89」。
+
+**次のセッションはここから:**
+1. ② W9 の表は**済み** (experiments/w147/w9/table.ja.md、ユーザーが承認): **送る 14 件** (R045・R046・R047・R050・R052・R054・R055・R059・R060・R061・
+   R062・R070・R077・R078、文面は直して手元のファイルへの参照も外した)、送らない 5 件 (R048・R051・R053・R056・R058)。**送るのはユーザー**
+   (送ったら `report submit`)。R045 は CRAN の R-devel r91121 を arm64 でビルドして確かめた (イメージ rstats-rdevel-src-arm64)。
+2. **③ W3 の残り 8 件と forecast 9.1.0** (Claude のエージェント 1 体、依頼文 experiments/w147/request-agent-w3b.ja.md。先に
+   `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`)。12-20 はエージェントを使えない日だった。
+3. ④ 公開 (W10)。CHANGELOG に c2 の分 (結果の欄の説明・日本語 API) を足すのを忘れない。
+
+**セッション 88 の終わり (2026-12-18) の記録 (①・W9 の再現はセッション 89 で済み):**
+
+**計画 briefs/w147/completion-plan.ja.md (W0〜W10)**、見直しの表 briefs/w147/completion-triage.ja.md (推奨どおりに決定)、記録
+**experiments/w147-log.md** (時系列。決定もここ)。ユーザーの決定: 範囲は誤り・文書・訳 + 理由不明の差 (UNRESOLVED) + 照合の網羅の残り
+(todo.json のオプションと値) + spec の未記入の欄 + rstats-ui、決定済みの項目はすべて見直す (表のとおり)、小さな機能 (W8) と R への報告の
+仕上げ (W9) は入れ、大きな新分野 (nlme・boot・mgcv など) は入れない、**全部まとめて 1.47.0 と rstats-ui 0.3.0 を 1 回で公開**。
+
+**作業ブランチ dev/w-1.47** (手元だけ、worktree `.claude/worktrees/w147`、先端は git log で)。取り込み済み: A・B・C (1.47.0 の本体)、W0 (警告の
+カタログ: 監査で見つかった 227 種類)、W1 (誤り・数の違い: Claude と エージェント 2 回)、W2 (文書と訳、format の 6 言語の見直し、zh は半角)、
+W3 の 3 回 (UNRESOLVED 約 60 件のうち約 42 件を解決か記録、差異 D1495〜D1535)、W5 の一部 (TSDoc の説明 2 分野)。
+
+1. **W9 の再現の結果を見る:** 止めた時点で `node scripts/differences.mjs report repro R045 … R070` (19 件、R 4.6.2 と R-devel r91079) を後ろで流していた。
+   結果は differences/reports.json の bugReport.reproduction と experiments/repro/ (dev/w-1.47 の作業ツリーに**未コミット**)。終わっていなければ同じ
+   コマンドで流し直す。ChatGPT w9 の答え (experiments/w147/w9/precheck-answer.md: 送る 6・直して送る 6・送らない 7) と突き合わせて、送る・直して送る・
+   送らないの表をユーザーに出す (R045 は「R-devel で NaN に変わった」という答えの主張を確かめる)。D1548 (emmeans の emtrends) も報告の候補。
+2. **ChatGPT c2** (結果の欄の TSDoc 39 種類と日本語の API の訳、ブランチ chatgpt/w147-c2、依頼文 experiments/w147/request-c2.ja.md) をユーザーが送ったか確かめ、
+   SHA が来たら `zsh experiments/w147/tools/check-branch.sh chatgpt/w147-c2 experiments/w147/c2` で検査。
+3. **エージェント (W3 の残り 8 件と forecast 9.1.0) を起動し直す:** 依頼文 experiments/w147/request-agent-w3b.ja.md (起動してすぐ止めた。w147num に途中の
+   未追跡のファイルあり)。先に `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`。
+セッション 88 で済んだこと: W5 の llm-fill (haiku $0.1346) と警告の when (haiku $0.0296)、W4 (todo の網羅 0、エージェント 2 回、simple each と emtrends の
+順序のモードまで、全体の試験 13602 通過)、W6 (ChatGPT ui-030 完了)、往復の試験が見つけた抽出の誤り 2 種 (条件つき・式の既定値) の直し、D0616・D1547
+(#551 閉)・forecast 9.1.0 の記録、W9 の外部の読み手の答え。
+**ChatGPT の決まり (ユーザー、2026-12-18): 1 会話ずつ。依頼文の最初に「前の会話の記憶を使わない」と書く。** 渡す文には宛先とブランチを書く。
+
+**残りの作業 (W ごと):**
+- W1: 「R の規則が分からない差」(D1046・D0909 supsmu の cv・lmer の df2・mcr の TS の同順位・free1way の D0942) は外部の読み手への依頼が要る。
+  wilcox の同順位の区間 (R018: R-devel r91087。oracle/Dockerfile.rdevel で R-devel を作って照合するか、NEWS の記述から)。D0135 (omega の Heywood)、
+  tobit の numericState・arima0 の scaledFit (未判断)、rocTest の 2 曲線の dataUsage の読みやすさ、Node 24.19 の issue179・513。残したもの:
+  D1110 (設計の変更)、Bessel の振動域の遅さ、wilcox の m = n ≥ 510、glmConfint の cauchit・逆ガウスの本当の根。
+- W2 (私の分): 上流の追随: forecast 9.1.0 (CRAN 2026-12-10) で R008・R044 (D0801) と D1442 を照合し直す (R、次のエージェント。R-devel の R043・
+  R069・D0078・D0101 と emmeans の R003 は未公開)、todo.json の $comment。
+- W3: 未着手 6 件 (mv-2・plot-2・reg-1・reg-2・reg-3・reg-6) と未解明 2 件 (reg-4、plot-3 の offset #264)。experiments/w147/w3/log.md の続きで。
+- W4: 済み (todo の functions・options・values 0、gaps 分野)。残り: 交互作用の対比での exclude/include、リストの simple と combine、UNRESOLVED-W4-1〜7、
+  見直しの表の「網羅の配列に 1e±150 と多数の水準」。D1548 (emmeans の emtrends、報告の候補)。
+- W5: 道具の分・説明の TSDoc・llm-fill の判断の欄・警告の when (fill-warning-when.mjs → warning-when.json、401 ID) は済み。残り: 結果の欄の
+  説明 112 (src の TSDoc、ChatGPT か haiku)・警告の欄 86 (証拠が決めきれない関数)・zTest の y.sigmaY の conditional 1・カタログにない警告の when 2。
+- W5 の結果の欄の説明 112 (= 約 37 種類: EmmGrid の 15 欄 ×6 関数・lda の内部の欄 11 など) と api-ja (未訳 1・stale 5) は、次の ChatGPT (TSDoc の c2) に。
+- W6 (rstats-ui): ChatGPT ui-030 で完了 (rstats-ui のブランチ chatgpt/ui-030、check-6 = 2c503b0 で全部通過、ui-147 を含む)。0.3.0 の公開のときに Claude が
+  ui-030 を取り込み、版・依存 (^1.47.0)・メタデータ (1.47.0 から、説明のない 149 欄が埋まる) を作り直し、test/roundtrip.test.ts の KNOWN_FAILURES から
+  1.46.0 のメタデータの誤りの 9 関数を外す。
+- W7: special1b1 の深い点検、極端な尺度で黙って NaN の本物の残り 2 件、glm.nb の遅い交互の当てはめ、デモの読み込みのタイムアウト (一つ前の版へ)、
+  report の層の照合 (RB2)、RC4-1 (R の 17 桁の係数で厳しい照合)、D1418 (svyglm の負の二項)、D1493、「対応しない」35 件のうち入れる約 28 件 (表)。
+- W8: 決定で外した小さな機能 約 20 件 (表と計画。照合のイメージ rstats-oracle-amd64:4.6.2-w147 に statmod・sp・clubSandwich・logcondens を足した)。
+- W9: 下書き 48 件のうち 28 件は確認済み (#579 など)、20 件 (19 + 送信済み R057) は ChatGPT w9 の答えまで (上の (2) で R で確かめる)。報告のない
+  R の誤り 54 件と D1548 (emmeans) は、その後。送るのはユーザー。
+- W10: CHANGELOG (各エージェントの changelog-lines.md: experiments/w147/{w1num,w1num2,w3,w5}/ をまとめる)、最後の監査 (`npm run warning:audit`、
+  新しい警告: thetaf の "n missing value(s) deleted" など)、全体の試験 Node 24・22、Linux、独立レビュー、版上げ、公開 (rStats.js 1.47.0 と
+  rstats-ui 0.3.0)、Studio への返事 (~/.claude/plans/w147/reply-to-studio.ja.md を最終の内容に)、ブランチの片づけ (chatgpt/w147-*・dev/w147-num・
+  worktree w147num、briefs/fit-state-fields はユーザーに聞く)。
+
+**token の節約 (ユーザー、2026-12-18、12-20 に更新): ChatGPT は使わない。OpenRouter の claude-haiku-5.5 を積極的に (1 回 $1 以下は確認なし)、Claude のエージェントは R を流す・試験を回すなど Claude にしかできない所に絞る。** 注: scripts/translate-api-ja.mjs の --budget は job の台帳 ($CLAUDE_JOB_DIR/tmp/translate-api-ja/ledger.jsonl) の合計に効く。
+
+**道具と決まり:** 検査 `experiments/w147/tools/check-branch.sh` (rStats.js) と `check-ui-branch.sh` (rstats-ui)。エージェントは 1 体ずつ、worktree
+w147num で (始める前に `git -C .claude/worktrees/w147num merge --ff-only dev/w-1.47`)、終わったら dev/w-1.47 に merge。エージェントへの依頼は
+前回の依頼 (experiments/w147-log.md と各ログの冒頭) と同じ規則で。警告の台帳の行番号は目安 (前後 200 行)。
+
+## 前の状態 (2026-12-17、セッション 86 の終わり: 1.46.0・rstats-ui 0.2.0 公開済み)
 
 **1.46.0 を 2026-12-17 に公開** (main 6c927d8b、タグ v1.46.0、npm 承認済み (staged 9fad5e0c))。main の push はユーザーが `!` で、タグは私。
 CI 緑 (Node 24・22・browser)。公開後の確認: npm の latest 1.46.0、jsDelivr の入口 18 + 読まれるファイル 442、ブラウザ向けの入口 19 と
@@ -20,9 +91,9 @@ purge した: 公開の確認は承認の後に)、メタデータは rStats.js 
 
 **残したこと:**
 1. Studio への返事 (~/.claude/plans/levels-146/reply-to-studio-format.ja.md) はユーザーが渡す。
-2. 一時ブランチ: rStats.js の chatgpt/levels-146-{design,review,review2,spec,b2,review-b2}、rstats-ui の chatgpt/{ui-146,ui-146-review}、
-   手元の dev/levels-1.46 (worktree levels146)・rstats-ui の release/0.2.0。消すかはユーザーに聞く (archive は push 済み)。
-3. rstats-ui の zh-Hans 28・fr 33 のメッセージ (levels の説明文) は英語のまま (機械訳がインラインのコードの確かめに通らない)。
+2. 一時ブランチ: rStats.js の chatgpt/levels-146-*、rstats-ui の chatgpt/ui-146*、手元の dev/levels-1.46・rstats-ui の release/0.2.0 は、
+   2026-12-18 の時点ですでにない (archive/levels-1.46・archive/ui-0.2.0 は残っている)。
+3. rstats-ui の zh-Hans・fr の levels の説明文は 0.2.1 (2026-12-17、main 63e613f) で訳した (translate-locales.mjs --mask-code)。
 4. 範囲外の小さな所見 (levels146-log.md の 3 体目の節の 5 件) は未決。1.46.0 の後の候補は ROADMAP と計画
    (~/.claude/plans/expressive-splashing-quilt.md の「残りの提案」: 警告の多言語化・R のコードの生成・解析の保存・Web Worker・論文の書式・
    前処理・検定の案内)。

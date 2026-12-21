@@ -788,12 +788,21 @@ function fitCore(
       warn,
     };
   }
+  let afterCut = false;
   for (let it = 1; it <= maxiter; it++) {
     if (stalled) break;
     const next = evaluate(trial, true);
+    // a trial cut back from a worse one that improves on the last accepted point is taken without the convergence
+    // test (R's survreg goes on there: fuzz1351-regression-tobit case 998, whose cut-back trial was within rel.tolerance
+    // 0.5 of the last accepted point, where R's iterations and its results at every maxiter are those of this rule,
+    // experiments/w147/w3/36-tobit-iter.R and c62-tobit-reltol.mts; 1.47.0, W3 reg-4); one that does not improve is
+    // tested as before (at rel.tolerance 0 the fit ends where a cut-back trial repeats the last log-likelihood exactly,
+    // as R's 6 iterations of test/fixtures/survreg.json case 21)
+    const cutTrial = afterCut && Number.isFinite(next.ll) && next.ll > best;
+    afterCut = false;
     // (llShift: the log-likelihood of a response divided by 2^e differs from the response's by a constant, which is
     // added back so that the relative change, and with it where the iterations stop, is that of the response itself)
-    if (Number.isFinite(next.ll) && Math.abs(1 - (best + llShift) / (next.ll + llShift)) <= tol) {
+    if (!cutTrial && Number.isFinite(next.ll) && Math.abs(1 - (best + llShift) / (next.ll + llShift)) <= tol) {
       b.splice(0, b.length, ...trial);
       cur = next;
       best = next.ll;
@@ -807,6 +816,7 @@ function fitCore(
       for (let ss = 0; ss < k; ss++)
         if (fixed === undefined) trial[p + ss] = Math.max(trial[p + ss]!, b[p + ss]! - 1.1);
       iter = it;
+      afterCut = true;
       continue;
     }
     b.splice(0, b.length, ...trial);
@@ -1526,8 +1536,9 @@ function survregArraysAsIs(
     warnings: [
       ...dataWarnings,
       ...(model.warn || nullFit.warn ? ["Ran out of iterations and did not converge"] : []),
-      ...(d === "exponential" && options.scale !== undefined && options.scale > 0
-        ? ["Exponential has a fixed scale, user specified value ignored"]
+      // (R warns for rayleigh as for exponential: experiments/w147/w4/07-survreg-fixed-scale.txt, 1.47.0 W4)
+      ...((d === "exponential" || d === "rayleigh") && options.scale !== undefined && options.scale > 0
+        ? [`${d === "exponential" ? "Exponential" : "Rayleigh"} has a fixed scale, user specified value ignored`]
         : []),
     ],
   };

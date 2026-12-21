@@ -1,0 +1,10 @@
+import { readFileSync } from "node:fs";
+import { rma, rmaMh, rmaPeto, metabias, metabin } from "../../../src/entries/tests.js";
+const e = JSON.parse(readFileSync("experiments/fuzz1351-gaps-meta.json", "utf8"));
+const nums = (v: unknown) => [v].flat().map(Number);
+const c = e.cases[416]; const ctl: any = {}; for (const [k, v] of Object.entries(c.opts.control)) ctl[k.replace(/\.(\w)/g, (_: string, a: string) => a.toUpperCase())] = v;
+const f: any = rma(nums(c.input.yi), nums(c.input.vi), { method: c.opts.method, control: ctl }); console.log("rma EB", f.tau2, "R", c.r.value.tau2);
+const c2 = e.cases[434]; const d: any = Object.fromEntries(Object.entries(c2.input).map(([k, v]) => [k, nums(v)]));
+const m: any = rmaMh({ ...d, measure: c2.opts.measure }); console.log("rmaMh", m.beta, "R", c2.r.value.beta);
+const c3 = e.cases[304]; const k = c3.opts.counts; const cnt = { e1: nums(k.e1), n1: nums(k.n1), e2: nums(k.e2), n2: nums(k.n2) };
+const r: any = metabias(metabin(cnt.e1, cnt.n1, cnt.e2, cnt.n2, { sm: c3.input.sm, method: "Inverse", methodTau: "DL" }), { counts: cnt }); console.log("metabias", r.statistic, r.pValue, "R", c3.r.value.statistic, c3.r.value.pval);

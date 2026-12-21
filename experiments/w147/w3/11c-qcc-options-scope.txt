@@ -1,0 +1,6 @@
+literal inside: 7 8 9 10 11 12 
+variable inside: 7 8 9 10 11 12 
+option seen inside: 7 
+promise: 7 8 9 10 11 12 
+promise, forced value: 7 8 9 10 11 12 
+global 16:  

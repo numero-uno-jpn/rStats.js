@@ -1,0 +1,31 @@
+== verbose REML
+
+Iteration 0     tau^2 = 1716.25725125 
+Iteration 1     tau^2 = 1716.33689843 
+Iteration 2     tau^2 = 1716.33689473 
+Fisher scoring algorithm converged after 2 iterations.
+
+== scale: yi times c, vi times c^2 (tau2 / c^2)
+c 0.001 : tau2 / c^2 1716.33689843 
+c 0.01 : tau2 / c^2 1716.33689843 
+c 0.1 : tau2 / c^2 1716.33689473 
+c 1 : tau2 / c^2 1716.33689473 
+c 10 : tau2 / c^2 1716.33689473 
+== the outlier's size (REML tau2; logLik at it and at tau2 * 1.05)
+outlier 5 : tau2 2.37435277148 logLik at 0.95, 1, 1.05 times: -17.7491077008 -17.6954965587 -17.6571356188 
+outlier 13.2 : tau2  16.791928704 logLik at 0.95, 1, 1.05 times: -26.1050951981 -26.068185749 -26.0454341047 
+outlier 30 : tau2 87.5800019029 logLik at 0.95, 1, 1.05 times: -33.4177188186 -33.3861158258 -33.3682271262 
+outlier 60 : tau2 351.900453907 logLik at 0.95, 1, 1.05 times: -39.6342137372 -39.6045964257 -39.5885150439 
+outlier 132.3343 : tau2 1716.33689473 logLik at 0.95, 1, 1.05 times: -46.7431221576 -46.7145633534 -46.6994424712 
+== with intercept
+tau2 1929.60850874 
+== ML
+
+Iteration 0     tau^2 = 1716.25725125 
+Iteration 1     tau^2 = 1544.69377834 
+Iteration 2     tau^2 = 1544.70174774 
+Iteration 3     tau^2 = 1544.70174733 
+Fisher scoring algorithm converged after 3 iterations.
+
+ML logLik at 1544.702 -51.3782804509 
+ML logLik at 1691.699 -51.3569832615 

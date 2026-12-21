@@ -1,0 +1,19 @@
+{
+  "base": "40e9fddb594efb5e8f7798c0073c28b8095a53e0",
+  "scope": {
+    "C2": "Production algorithm and table formatter already present; regression coverage extended for all out-of-range cells.",
+    "C3": "Production k>=2 display rule already present; regression coverage now asserts exact dot cells.",
+    "C5": "Three exponentiation modes and deprecated alias handling already present; regression coverage now checks numeric transforms and each supported layout."
+  },
+  "verification": {
+    "staticReview": "passed",
+    "typecheck": "not run in connector session",
+    "vitest": "not run in connector session"
+  },
+  "files": [
+    "test/format-w147.test.ts",
+    "experiments/w147/b/chatgpt-report.md",
+    "experiments/w147/b/check-6.md",
+    "experiments/w147/b/check-6-fixes.json"
+  ]
+}

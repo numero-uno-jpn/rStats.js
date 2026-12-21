@@ -268,7 +268,7 @@ function asum(z: Float64Array): number {
  *
  * @category Linear algebra
  */
-export function ginv(x: MatrixInput, options: { tol?: number } = {}): number[][] {
+export function ginv(x: MatrixInput, options: { /** Relative threshold below which singular values are treated as zero. Default `sqrt(Number.EPSILON)`. */ tol?: number } = {}): number[][] {
   checkOptions(options, GINV_KEYS, "ginv"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const tol = options.tol ?? Math.sqrt(Number.EPSILON);

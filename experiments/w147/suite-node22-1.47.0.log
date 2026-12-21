@@ -1,0 +1,12 @@
+
+ RUN  v5.0.5 /Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/w147
+
+
+ Test Files  1159 passed | 2 skipped (1161)
+      Tests  13588 passed | 51 skipped (13639)
+   Start at  12:15:41
+   Duration  656.95s (tests 86%, import 10%, transform 3%)
+
+    Isolate  1161 workers spawned · ~92ms startup each (spawn + environment, per file)
+             at least ~15.14s faster with isolate: false — reuses workers across files instead of one per file
+

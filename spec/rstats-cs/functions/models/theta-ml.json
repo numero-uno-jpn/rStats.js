@@ -23,28 +23,26 @@
             "tsType": "GlmResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "A fitted `glm` whose response, means, and prior weights are used.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmResult): ThetaMlResult",
+        "description": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -69,17 +67,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The observed non-negative counts.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "mu",
@@ -101,17 +98,16 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "The positive fitted means, one per count.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "options",
@@ -161,33 +157,31 @@
                 }
               }
             ],
+            "description": "See {@link ThetaOptions}; may supply observation weights.",
             "provenance": {
+              "description": "tsdoc",
               "id": "typescript",
               "options": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(y: Sample, mu: Sample, options?: ThetaOptions): ThetaMlResult",
+        "description": "Estimate theta by maximum likelihood from counts and their fitted means.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
   "semantics": {
-    "summary": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).",
+    "summary": "The maximum likelihood estimate of the shape theta of a negative binomial for given means, with its standard\nerror. Equivalent to R's `MASS::theta.ml(y, mu, weights = )`. A fitted `glm` in place of the data is `theta.ml(fit)`, with the fit's prior weights (R's takes the weights as 1 there).\nThe root of the score is found to the last digits (R's iteration stops within its `eps`, and its standard error is\none step behind). Where the data show no overdispersion the likelihood increases to the Poisson limit: the estimate\nis `Infinity`, with a warning (R returns where its iteration limit stopped). With means that differ widely the\nlikelihood can have more than one local maximum, or one beside the Poisson limit: every one is found, and the one\nof the largest likelihood is returned (R returns the one its iteration reaches from its start).\nEstimate theta by maximum likelihood from counts and their fitted means.",
     "details": [
       "With the fitted-model overload, the response, fitted means and prior weights of the glm fit are used in place of y, mu and weights.",
       "Where the data show no overdispersion, the likelihood increases towards the Poisson limit, so theta is Infinity and a warning is returned.",
@@ -201,14 +195,54 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "se",
+        "type": "number",
+        "tsType": "number",
+        "description": "The standard error of theta: the inverse root of the observed information (R's attribute `SE`); NaN at the Poisson limit.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "theta",
+        "type": "number",
+        "tsType": "number",
+        "description": "The estimate of theta; `Infinity` where the data show no overdispersion (the Poisson limit), and 0 with the warning\n\"estimate truncated at zero\" where it is below 1e-300 (R's words for an estimate at that end).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "Warnings.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -414,15 +448,113 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "models.glm-nb.no-overdispersion",
+        "when": "the likelihood is maximised at the Poisson limit so theta is infinite",
+        "message": "no overdispersion: the likelihood increases to the Poisson limit, and the estimate of theta is infinite",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm-nb.truncated-at-zero",
+        "when": "the theta estimate falls below the smallest positive normal number and is set to zero",
+        "message": "estimate truncated at zero",
+        "evidence": [
+          "runtime",
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "the function returns positive infinity during the search",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "the function returns NaN or missing during the search",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "the function returns negative infinity during the search",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-iterations",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
+        "message": "_NOT_ converged in {count} iterations",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-one-iteration",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
+        "message": "_NOT_ converged in {count} iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

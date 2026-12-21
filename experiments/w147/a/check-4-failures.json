@@ -1,0 +1,38 @@
+[
+ {
+  "test": "test/format.test.ts > families TukeyHSD",
+  "message": "Error: Snapshot `families > TukeyHSD 1` mismatched"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples en",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ja",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples zh-Hans",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples ko",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples es",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples de",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples fr",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts > the dictionaries of format() cover the labels and terms of the doc examples pt-BR",
+  "message": "AssertionError: expected [ 'label colNames (coefci)' ] to deeply equal []"
+ }
+]

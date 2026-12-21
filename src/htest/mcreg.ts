@@ -109,7 +109,7 @@ export interface McregOptions {
   methodBootstrapCi?: McregBootstrapCiMethod | (string & {});
   /**
    * The ratio of the error variances σ²(x)/σ²(y), x the reference method (mcr's `error.ratio`; Deming and weighted
-   * Deming), positive and finite. Default `1`.
+   * Deming), positive and finite (an error otherwise, with every method). Default `1`.
    */
   errorRatio?: number;
   /** Level of the intervals, in (0, 1) (mcr's `1 - alpha`). Default `0.95`. */
@@ -1059,10 +1059,14 @@ export function mcreg(x: Sample, y: Sample, options: McregOptions = {}): McregRe
   const linreg = methodReg === "LinReg" || methodReg === "WLinReg";
   // the Passing-Bablok family and Theil-Sen work on slopes dy/dx: x and y are scaled by one power of 2
   const pabaLike = !deming && !linreg;
-  const errorRatio = deming ? (naNumber(options.errorRatio) ?? 1) : 1;
-  if (deming && !(typeof errorRatio === "number" && errorRatio > 0 && errorRatio < Infinity)) {
+  // A ratio of variances that is not positive and finite has no meaning: an error for every method when given (D0401's
+  // rule; 1.47.0, D1364). mcr stops for Deming, WDeming and LinReg ("error.ratio > 0 is not TRUE") and ignores it for
+  // the Passing-Bablok methods and Theil-Sen (experiments/w147/w1num/04-error-ratio.txt); only Deming and WDeming use it
+  const errorRatioGiven = naNumber(options.errorRatio);
+  if (errorRatioGiven !== undefined && !(typeof errorRatioGiven === "number" && errorRatioGiven > 0 && errorRatioGiven < Infinity)) {
     throw new RangeError("'errorRatio' must be a positive finite number");
   }
+  const errorRatio = deming ? (errorRatioGiven ?? 1) : 1;
   const nsamples = positiveInteger(naNumber(options.nsamples) ?? 999, "nsamples");
   const nnested = positiveInteger(naNumber(options.nnested) ?? 25, "nnested");
   const iterMax = positiveInteger(naNumber(options.iterMax) ?? 30, "iterMax");

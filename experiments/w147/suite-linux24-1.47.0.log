@@ -1,0 +1,602 @@
+v24.23.0
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/work[39m
+
+ [32m✓[39m test/formatWarnings.test.ts [2m([22m[2m74 tests[22m[2m)[22m[33m 1276[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-descriptive-qcc.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 78573[2mms[22m[39m
+   [32m✓[39m qcc's charts and tools on covering arrays against R (fuzz1351-descriptive-qcc) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 78541[2mms[22m[39m
+ [32m✓[39m test/warningInventory.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2428[2mms[22m[39m
+   [32m✓[39m warning inventory baseline (WA6) [2m(13)[22m
+     [33m[2m✓[22m[39m preserves every typed warning placeholder in all eight locale dictionaries[33m 409[2mms[22m[39m
+     [33m[2m✓[22m[39m accounts for every catalog ID in the baseline ledger or its audited supplement[33m 638[2mms[22m[39m
+     [33m[2m✓[22m[39m translates every catalog entry in all eight locales and preserves every placeholder value[33m 884[2mms[22m[39m
+ [32m✓[39m test/fuzz135-models.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 130253[2mms[22m[39m
+   [32m✓[39m R's lm and glm on random data, formulas and options (fuzz135-models) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R on every case but the known differences[33m 130222[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-linalg-fns.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3102[2mms[22m[39m
+   [32m✓[39m linear algebra on covering arrays against R (fuzz1351-linalg-fns) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 3087[2mms[22m[39m
+[90mstdout[2m | test/mcreg.test.ts[2m > [22m[2mmcreg[2m > [22m[2mmatches mcr (mcreg, R version 4.6.2 (2026-10-29))
+[22m[39mmcreg: 120 cases (17 errors), 8 closer to the reference than to R
+  max error: Intercept 1.9e-14, Slope 8.4e-14, xmean 1.9e-16, B0jack 9.0e-15, B1jack 8.0e-16, B0 1.6e-14, B1 8.8e-16, sigmaB0 9.5e-15, sigmaB1 5.3e-14, glob.sigma 2.1e-14, nsamples 0.0e+0, weight 6.2e-16, nPos 0.0e+0, nNeg 0.0e+0, max.cusum 0.0e+0
+  1: a Deming covariance of 0 is an error (mcr: NaN)
+  1: CUSUM for a slope of exactly 1: residuals 0 where mcr's tan(atan(1)) leaves them positive (choice 9)
+  1: CUSUM of data scaled by 2^1020: that of the unscaled data (mcr's intercept overflows)
+
+[90mstdout[2m | test/mcreg.test.ts[2m > [22m[2mmcreg[2m > [22m[2mmatches mcr (mcreg2, R version 4.6.2 (2026-10-29))
+[22m[39mmcreg: 159 cases (8 errors), 0 closer to the reference than to R
+  max error: Intercept 6.3e-14, Slope 5.2e-14, xmean 4.4e-16, B0jack 1.5e-14, B1jack 2.9e-15, B0 2.7e-14, B1 6.5e-15, sigmaB0 9.6e-15, sigmaB1 5.7e-14, glob.sigma 1.9e-15, nsamples 0.0e+0, nPos 0.0e+0, nNeg 0.0e+0, max.cusum 0.0e+0
+  2: PaBaLarge interval undefined (mcr reads past its counts): -Inf and Inf as PaBa
+  4: mcr fails inside its code (PBequi and TS with 2 points left, or a degenerate resample)
+  6: resamples' analytical SEs of PBequi/TS (repeated points): not compared
+
+[90mstdout[2m | test/mcreg.test.ts[2m > [22m[2mmcreg[2m > [22m[2mmatches mcr (mcregEqui, R version 4.6.2 (2026-10-29))
+[22m[39mmcreg: 100 cases (2 errors), 0 closer to the reference than to R
+  max error: Intercept 8.2e-16, Slope 7.8e-16, xmean 3.5e-15, B0 1.2e-15, B1 1.9e-16, glob.sigma 3.7e-16, nsamples 0.0e+0, sigmaB0 9.5e-17, sigmaB1 8.6e-16
+  15: many tied slopes or residuals, seen in part by mcr's rounding: estimates only
+  14: PBequi/TS slope SE 0 in mcr (and intercept NaN): no interval (-Inf, Inf) in rStats.js
+  2: an end of the slope's interval at a vertical pair (mcr: tan(π/2) as a slope): estimates only
+  2: PBequi/TS intercept SE NaN in mcr: no interval (-Inf, Inf) in rStats.js
+  1: resamples' analytical SEs of PBequi/TS (repeated points): not compared
+  2: bootstrap-t of PBequi/TS without nested resamples (the resamples' SEs with repeated points are not mcr's)
+  23: Theil-Sen with ties in x: estimates only (mcr's tie rule there is not consistent)
+  2: mcr's quasilinear Theil-Sen misses the median: the estimates of methodlarge = FALSE
+
+ [32m✓[39m test/mcreg.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 139493[2mms[22m[39m
+   [32m✓[39m mcreg [2m(11)[22m
+     [33m[2m✓[22m[39m matches mcr (mcreg, R version 4.6.2 (2026-10-29))[33m 2427[2mms[22m[39m
+     [33m[2m✓[22m[39m matches mcr (mcreg2, R version 4.6.2 (2026-10-29))[33m 2400[2mms[22m[39m
+     [33m[2m✓[22m[39m matches mcr (mcregEqui, R version 4.6.2 (2026-10-29))[33m 336[2mms[22m[39m
+     [33m[2m✓[22m[39m iterates weighted Deming to the fixed point with threshold 0 (the reference 'converged')[33m 133709[2mms[22m[39m
+     [33m[2m✓[22m[39m does not depend on the units of the data[33m 443[2mms[22m[39m
+ [32m✓[39m test/unresolved147.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 1744[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-multivariate-ca.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4396[2mms[22m[39m
+   [32m✓[39m ca, caSummary, caCoord and mjca on covering arrays against R (fuzz1351-multivariate-ca) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 4386[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-regression-gee.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 71976[2mms[22m[39m
+   [32m✓[39m geeglm and its follow-up functions on covering arrays against R (fuzz1351-regression-gee) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 71956[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-emmeans-new.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 156528[2mms[22m[39m
+   [32m✓[39m the emmeans options of 1.35.0 on covering arrays (fuzz1351-emmeans-new) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R on every case but the known differences[33m 156508[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-numerics-nlm.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 62695[2mms[22m[39m
+   [32m✓[39m nlm, nlminb and constrOptim on covering arrays against R (fuzz1351-numerics-nlm) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 62684[2mms[22m[39m
+ [32m✓[39m test/naInterp147.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 2380[2mms[22m[39m
+[90mstdout[2m | test/isoMDS.test.ts[2m > [22m[2misoMDS: swiss, eurodist and USArrests R fixtures[2m > [22m[2mtests all invalid-input cases
+[22m[39misoMDS fixture comparisons: 39/39; printed progress: 32; tight choice-12: 10/10; max tight absolute stress error=2.231e-9; max tight relative stress error=4.070e-10; max sign-aligned coordinate error=3.623e-6
+
+ [32m✓[39m test/isoMDS.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 8740[2mms[22m[39m
+   [32m✓[39m isoMDS: swiss, eurodist and USArrests R fixtures [2m(4)[22m
+     [33m[2m✓[22m[39m matches all public-data starts, dimensions, tolerances, Minkowski powers and printed progress[33m 8255[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-plot-emmip.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 11891[2mms[22m[39m
+   [32m✓[39m fuzz1351-plot-emmip: emmipData on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 11871[2mms[22m[39m
+ [32m✓[39m test/naaction143review.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 1145[2mms[22m[39m
+   [32m✓[39m rows of weight 0 are not rows left out for a missing value (rq, nls, geeglm) [2m(5)[22m
+     [33m[2m✓[22m[39m nls: the row of weight 0 in residuals and fitted (all algorithms), nobs and df without it, as R's (1.47.0, D1447)[33m 408[2mms[22m[39m
+ [32m✓[39m test/dataUsage146.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 2915[2mms[22m[39m
+   [32m✓[39m dataUsage: counting without R [2m(10)[22m
+     [33m[2m✓[22m[39m the findings of the contract audit (08-contract): replications, clmmAnova, emmeans' lists, regtest's vectors[33m 1798[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-Csurv.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 13884[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-Csurv: clogit, cuminc, timepoints, predict.crr, survSplit, tmerge and bland.altman.stats on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 13873[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-mixed-post.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 155293[2mms[22m[39m
+   [32m✓[39m fuzz1351-mixed-post: summary, anova and predict of glmer fits, contest of lmer fits, on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 155262[2mms[22m[39m
+ [32m✓[39m test/metaMissing147.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1840[2mms[22m[39m
+   [32m✓[39m meta functions with a missing study value (D1425) [2m(10)[22m
+     [33m[2m✓[22m[39m metagen leaves out a study with a missing TE or seTE (R's k 4 of 5, weights 0)[33m 307[2mms[22m[39m
+     [33m[2m✓[22m[39m metaprop and metapropGlmm leave out a study with a missing count (meta stops on a missing n)[33m 494[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-regression-rq.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 20943[2mms[22m[39m
+   [32m✓[39m rq and its follow-up functions on covering arrays against R (fuzz1351-regression-rq) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 20931[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-Ctdroc.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 20949[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-Ctdroc: timeROC, SeSpPPVNPV, confint, compare and plotAUCcurve on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 20937[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-na-vec.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 8160[2mms[22m[39m
+   [32m✓[39m missing values in the data vectors against R (fuzz1351-na-vec) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 8149[2mms[22m[39m
+ [31m❯[39m test/tsEdge120.test.ts [2m([22m[2m58 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 1732885[2mms[22m[39m
+   [32m✓[39m time series: forecasts equivariant from 1e-300 to 2^1000 [2m(16)[22m
+     [33m[2m✓[22m[39m ets AAA[33m 23246[2mms[22m[39m
+     [33m[2m✓[22m[39m ses[33m 448[2mms[22m[39m
+     [33m[2m✓[22m[39m holt[33m 1448[2mms[22m[39m
+     [33m[2m✓[22m[39m hw[33m 23626[2mms[22m[39m
+     [33m[2m✓[22m[39m thetaf[33m 626[2mms[22m[39m
+     [33m[2m✓[22m[39m stlf[33m 13659[2mms[22m[39m
+     [32m✓[39m holtWinters[32m 209[2mms[22m[39m
+     [33m[2m✓[22m[39m arima airline[33m 20177[2mms[22m[39m
+     [33m[2m✓[22m[39m arima airline se[33m 19453[2mms[22m[39m
+     [33m[2m✓[22m[39m arima AR with a mean[33m 18596[2mms[22m[39m
+     [33m[2m✓[22m[39m Arima and forecast[33m 22787[2mms[22m[39m
+     [32m✓[39m meanf upper[32m 116[2mms[22m[39m
+     [32m✓[39m rwf drift upper[32m 14[2mms[22m[39m
+     [33m[2m✓[22m[39m ets ZZZ: the same model and forecasts at 1e-300 and 2^1000 (R: SES and ETS(M,Ad,M))[33m 133248[2mms[22m[39m
+     [32m✓[39m ar: the same order and coefficients, the variance as a square where it is in range[32m 63[2mms[22m[39m
+     [33m[2m✓[22m[39m autoArima: the same model at 1e-300 and 2^1000[33m 499211[2mms[22m[39m
+   [32m✓[39m ets: the same optimum after exact changes of scale and, for additive models, a shift (log 105) [2m(5)[22m
+     [33m[2m✓[22m[39m AAA[33m 20228[2mms[22m[39m
+     [33m[2m✓[22m[39m ANA[33m 10398[2mms[22m[39m
+     [33m[2m✓[22m[39m AAA damped[33m 18266[2mms[22m[39m
+     [33m[2m✓[22m[39m MNM[33m 13900[2mms[22m[39m
+     [33m[2m✓[22m[39m MAM[33m 41447[2mms[22m[39m
+   [32m✓[39m time series: statistics and decisions invariant from 1e-300 to 2^1000 [2m(10)[22m
+     [32m✓[39m adfTest[32m 255[2mms[22m[39m
+     [32m✓[39m kpssTest[32m 57[2mms[22m[39m
+     [32m✓[39m ppTest[32m 91[2mms[22m[39m
+     [32m✓[39m jarqueBeraTest[32m 44[2mms[22m[39m
+     [32m✓[39m terasvirtaTest[32m 239[2mms[22m[39m
+     [33m[2m✓[22m[39m whiteTest[33m 545[2mms[22m[39m
+     [32m✓[39m boxTest[32m 49[2mms[22m[39m
+     [32m✓[39m ocsbTest[32m 113[2mms[22m[39m
+     [32m✓[39m poTest: each column on its own scale[32m 67[2mms[22m[39m
+     [33m[2m✓[22m[39m ndiffs and nsdiffs[33m 1009[2mms[22m[39m
+   [32m✓[39m time series: invalid and missing values (log 107) [2m(4)[22m
+     [32m✓[39m an infinite value is an error[32m 120[2mms[22m[39m
+     [32m✓[39m a missing value is an error where R's function fails too[32m 14[2mms[22m[39m
+     [32m✓[39m boxTest with a missing value: R's (the pairs both observed, n the number observed)[32m 24[2mms[22m[39m
+     [33m[2m✓[22m[39m boxCoxLambda with a missing value: R's (the groups and the trend keep their positions)[33m 679[2mms[22m[39m
+   [32m✓[39m time series: degenerate and short series (log 107) [2m(7)[22m
+     [32m✓[39m a constant series: ets and the methods on it forecast the constant (R likewise)[32m 92[2mms[22m[39m
+     [32m✓[39m stl with robustness weights on an exact fit: no NaN (6 median |R| = 0)[32m 195[2mms[22m[39m
+     [32m✓[39m too short for the method: errors as R's[32m 8[2mms[22m[39m
+     [33m[2m✓[22m[39m ets on 12 = m values: the seasonal component dropped, as R's[33m 1732[2mms[22m[39m
+     [32m✓[39m stlf on two periods or fewer: R's error (1.35.1 P2j)[32m 15[2mms[22m[39m
+     [32m✓[39m ndiffs and nsdiffs: a test that fails stops the differencing (R warns and does the same)[32m 19[2mms[22m[39m
+     [33m[2m✓[22m[39m autoArima on short series: R's models (seasonal orders at most n / 3m, the AIC below four values)[33m 33254[2mms[22m[39m
+   [32m✓[39m time series: missing values and exact fits as R's (log 108, the user's decisions 2026-11-28) [2m(5)[22m
+     [32m✓[39m naive / snaive / rwf: the step from the last observed value of the same season[32m 36[2mms[22m[39m
+     [32m✓[39m kpssTest: the residuals of the observed values, n the length[32m 30[2mms[22m[39m
+     [32m✓[39m mstl: the decomposition of naInterp(x), data and remainder missing there[32m 124[2mms[22m[39m
+     [33m[2m✓[22m[39m ets: missing values skipped by the filter; R's log-likelihood (n the length) or a higher one[33m 106866[2mms[22m[39m
+     [32m✓[39m autoArima on exact fits: ARIMA(0,d,0)(0,D,0) with the constant, sigma2 0[32m 98[2mms[22m[39m
+   [31m❯[39m ets on short series as R's (log 108, the user's decision 2026-11-28) [2m(1)[22m
+[31m     [31m×[31m the model and whether it has a likelihood (n <= npars + 4: none), for n = 2..10 and the seasonal limits[39m[33m 702025[2mms[22m[39m
+   [32m✓[39m tseries: short series and degenerate input (log 109) [2m(3)[22m
+     [32m✓[39m too short: errors where R fails or returns NaN[32m 56[2mms[22m[39m
+     [32m✓[39m poTest with collinear columns: an error (R's value is rounding noise)[32m 18[2mms[22m[39m
+     [32m✓[39m the options as R's[32m 167[2mms[22m[39m
+   [32m✓[39m time series: the rest of the function x axis matrix (log 110) [2m(7)[22m
+     [32m✓[39m tslm, predictAr, accuracy, dmTest, cvLm at 1e+-300: in range[32m 154[2mms[22m[39m
+     [32m✓[39m accuracy's RMSE and MAE scale, MAPE / MASE / ACF1 do not[32m 6[2mms[22m[39m
+     [32m✓[39m dmTest: errors of different lengths are an error[32m 2[2mms[22m[39m
+     [32m✓[39m supsmu: the same smooth for x times 1e+-300 (the span's threshold)[32m 18[2mms[22m[39m
+     [32m✓[39m statistics that do not depend on a common value: the same at + 1e15 (the sums passed 2^53)[32m 76[2mms[22m[39m
+     [33m[2m✓[22m[39m additive ets with a large common value: the same optimum as without it[33m 613[2mms[22m[39m
+     [33m[2m✓[22m[39m the new paths at extreme scales: ets with a missing value, the simple fits, the exact auto.arima fit, naInterp, tsclean[33m 2718[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-regression-tobit.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1848937[2mms[22m[39m
+   [32m✓[39m tobit, betareg and their follow-up functions on covering arrays against R (fuzz1351-regression-tobit) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 1848897[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-timeseries-expsmooth.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1031908[2mms[22m[39m
+   [32m✓[39m fuzz1351-timeseries-expsmooth: exponential smoothing on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 1031890[2mms[22m[39m
+ [32m✓[39m test/degenerate134b-models.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 4210[2mms[22m[39m
+   [32m✓[39m the owner's decisions on X3's findings against R (experiments/degenerate134b-models.R) [2m(2)[22m
+     [33m[2m✓[22m[39m every call: R's values and warnings, an error where R errors, the listed differences[33m 4125[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-gaps-emm.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 154264[2mms[22m[39m
+   [32m✓[39m fuzz1351-gaps-emm: the options of the estimated marginal means left unreached [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 154242[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-Cnet.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 7185[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-Cnet: network meta-analysis on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 7173[2mms[22m[39m
+ [32m✓[39m test/metaEdge120.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 3844[2mms[22m[39m
+   [32m✓[39m meta: scale [2m(3)[22m
+     [33m[2m✓[22m[39m metagen: invariant statistics and equivariant estimates from 1e-300 to 2^1000[33m 941[2mms[22m[39m
+   [32m✓[39m netmeta: special networks and scale as R (log 109) [2m(8)[22m
+     [33m[2m✓[22m[39m large[33m 491[2mms[22m[39m
+   [32m✓[39m meta: the rest of the function x axis matrix (log 110) [2m(6)[22m
+     [33m[2m✓[22m[39m metabias, trimfill, baujat and the subgroups' common tau2 at 1e+-300[33m 478[2mms[22m[39m
+     [33m[2m✓[22m[39m metaprop near 0 and 1 against R (zero cells, all events, rare events, large counts)[33m 349[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-Croc.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 28644[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-Croc: roc, auc, ci.auc, coords, var, cov and power.roc.test on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 28629[2mms[22m[39m
+ [32m✓[39m test/degenerate134-models.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 11948[2mms[22m[39m
+   [32m✓[39m lm and glm on degenerate data against R (experiments/degenerate134-lmglm.R) [2m(2)[22m
+     [33m[2m✓[22m[39m every call: R's values and warnings, an error where R errors, the listed differences[33m 11912[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-regression-robust.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 81123[2mms[22m[39m
+   [32m✓[39m rlm, its summary and vcov, and the psi functions on covering arrays against R (fuzz1351-regression-robust) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 81110[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-smoothing-splines.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1083[2mms[22m[39m
+   [32m✓[39m the splines on covering arrays against R (fuzz1351-smoothing-splines) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 1071[2mms[22m[39m
+ [32m✓[39m test/report-w147.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 960[2mms[22m[39m
+   [32m✓[39m 1.47.0 APA report [2m(16)[22m
+     [33m[2m✓[22m[39m formats actual ANOVA effect-size result columns from all three public functions[33m 683[2mms[22m[39m
+[90mstdout[2m | test/pageTest.test.ts[2m > [22m[2mpageTest[2m > [22m[2mhandles 100,000 two-treatment blocks
+[22m[39mpageTest 100,000 blocks: 1049.8 ms
+
+ [32m✓[39m test/pageTest.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3878[2mms[22m[39m
+   [32m✓[39m pageTest [2m(7)[22m
+     [33m[2m✓[22m[39m matches all 84 Page size and alternative fixture cases[33m 2569[2mms[22m[39m
+     [33m[2m✓[22m[39m handles 100,000 two-treatment blocks[33m 1125[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-gaps-models.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 46131[2mms[22m[39m
+   [32m✓[39m fuzz1351-gaps-models: the options of the models left unreached [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 46110[2mms[22m[39m
+ [32m✓[39m test/format-w147.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 614[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-descriptive-basic.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4240[2mms[22m[39m
+   [32m✓[39m descriptive statistics on covering arrays against R (fuzz1351-descriptive-basic) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 4228[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-roc.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 19595[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-roc: smooth, multiclass.roc, roc.test and epi.tests on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 19584[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-na-model.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 20174[2mms[22m[39m
+   [32m✓[39m missing values in the data frames of the models against R (fuzz1351-na-model) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 20155[2mms[22m[39m
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mrocTest[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mrocTest: 68 cases (exception verified for 10 inputs on which R raised an error)
+  max relative error vs R (passing values): statistic 3.6e-15, pValue 3.2e-15, confInt 8.0e-15, confLevel 0.0e+0, estimate 1.5e-16, nullValue 0.0e+0, parameter 0.0e+0
+  6 known differences: one case or one control is an error (pROC: an R error or NaN)
+  1 known differences: a level outside [0, 1] is an error also without 'method' (pROC: NaN limits)
+  3 known differences: unpaired curves with both variances 0 and equal AUCs: D = 0, p = 1 (pROC: NaN)
+
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mciAucBoot[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mciAucBoot: 28 cases (exception verified for 4 inputs on which R raised an error)
+  max relative error vs R (passing values): ci 1.8e-16, next 0.0e+0
+  22 known differences: the median of the bootstrap AUCs is not returned
+  2 known differences: a non-stratified resample without controls is dropped with the warning (pROC: an R error)
+  4 known differences: a stratified bootstrap with one case is an error (pROC resamples 1:x for a single value x >= 1)
+
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mrocTestBoot[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mrocTestBoot: 17 cases (exception verified for 1 inputs on which R raised an error)
+  max relative error vs R (passing values): statistic 6.8e-16, parameter 0.0e+0, pValue 2.7e-15, estimate 0.0e+0, nullValue 0.0e+0, next 0.0e+0
+  2 known differences: pROC's pooled proportion of cases (m1 + m2)/(2 N1) (D1067)
+
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mrocVenkatraman[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mrocVenkatraman: 17 cases (exception verified for 0 inputs on which R raised an error)
+  max relative error vs R (passing values): statistic 1.5e-16, parameter 0.0e+0, pValue 0.0e+0, nullValue 0.0e+0, next 0.0e+0
+  6 disagree with R but match the reference (more accurate than R): statistic 3.0e-16
+  1 known differences: D1523: an exact tie of E counted by rStats.js, not by pROC's rounding
+
+ [32m✓[39m test/rocTest.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 5704[2mms[22m[39m
+   [32m✓[39m rocTest [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 455[2mms[22m[39m
+   [32m✓[39m ciAucBoot [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 2018[2mms[22m[39m
+   [32m✓[39m rocTestBoot [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 1292[2mms[22m[39m
+   [32m✓[39m rocVenkatraman [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 1017[2mms[22m[39m
+   [32m✓[39m Venkatraman's unpaired test with pROC's pooled proportion [2m(1)[22m
+     [33m[2m✓[22m[39m reproduces R's statistic, p-value and random stream[33m 845[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-gaps-meta.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 92219[2mms[22m[39m
+   [32m✓[39m fuzz1351-gaps-meta: the options of the meta-analysis functions left unreached [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 92197[2mms[22m[39m
+ [32m✓[39m test/gee.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 735[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-special-fns.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1639[2mms[22m[39m
+   [32m✓[39m special functions on covering arrays against R (fuzz1351-special-fns) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 1628[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-Cmeta.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 21353[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-Cmeta: baujat, metareg and metaprop's GLMM on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 21317[2mms[22m[39m
+ [32m✓[39m test/endMissing147.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 616[2mms[22m[39m
+   [32m✓[39m thetaf with missing values (no seasonal period) [2m(2)[22m
+     [33m[2m✓[22m[39m the last one or two missing: R's forecasts (its optimiser to 1e-5) and warning[33m 455[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-surv.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6974[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-surv: survfit, coxphResiduals, crr and survivalROC on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 6962[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-meta.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 30178[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-meta: rma, confint.rma, robust, rma.glmm and escalc on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 30154[2mms[22m[39m
+ [31m❯[39m test/debug144-emmeans.test.ts [2m([22m[2m20 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 378813[2mms[22m[39m
+   [32m✓[39m E1: the grid's factor levels are the fit's, in the fit's order [2m(3)[22m
+     [33m[2m✓[22m[39m lm with `levels`: the grid, trt.vs.ctrl (control lo) and poly follow lo, mid, hi[33m 1565[2mms[22m[39m
+     [32m✓[39m without `levels` the order is unchanged (code points)[32m 11[2mms[22m[39m
+     [33m[2m✓[22m[39m glm, lmer, glmer, clm, clmm and polr with `levels`[33m 1782[2mms[22m[39m
+   [32m✓[39m E2, E3: a glmer offset as an array or a column name enters the grid as its mean, as glm's [2m(2)[22m
+     [32m✓[39m an array[32m 167[2mms[22m[39m
+     [32m✓[39m a column name (it was an error: object 'lt' not found)[32m 152[2mms[22m[39m
+   [32m✓[39m E4, E5, E11, E12: emtrends [2m(4)[22m
+     [32m✓[39m E4: regrid other than "response" gives the trends of the regridded values (an error from E4 to 1.47.0 W4, ignored before: the link-scale trend; R's values in fuzz1351-gaps-emm)[32m 83[2mms[22m[39m
+     [32m✓[39m E5: regrid "response" with maxDegree 2 is an error (it gave NaN)[32m 7[2mms[22m[39m
+     [32m✓[39m E11: a constant (aliased) covariate is an error that says so (R's too: fuzz1351-emmeans-new #572); with deltaVar, NA trends[32m 21[2mms[22m[39m
+     [32m✓[39m E12: counterfactuals is a clear error[32m 9[2mms[22m[39m
+   [32m✓[39m E6: an unknown adjust for intervals is the error of the tests [2m(1)[22m
+     [33m[2m✓[22m[39m Tukey, tukye[33m 1366[2mms[22m[39m
+   [32m✓[39m E7: emmeans on a grid rejects the grid's options [2m(2)[22m
+     [32m✓[39m at, offset, regrid, df, type, covReduce, lmerDf[32m 9[2mms[22m[39m
+     [32m✓[39m by, weights and adjust stay accepted[32m 15[2mms[22m[39m
+   [31m❯[39m E8, E10: contrasts in time linear in their number [2m(2)[22m
+[31m     [31m×[31m pairwise of 400 levels[39m[33m 98813[2mms[22m[39m
+[31m     [31m×[31m pairs by 320 groups[39m[33m 270547[2mms[22m[39m
+   [32m✓[39m E9: jointTests' "(confounded)" row [2m(2)[22m
+     [33m[2m✓[22m[39m 4 factors keep it[33m 620[2mms[22m[39m
+     [33m[2m✓[22m[39m 7 factors (16384 means, some not estimable) finish, the row left out with a note[33m 2369[2mms[22m[39m
+   [32m✓[39m E14: emtrends with regrid "response" and a transformed var (found while fixing E4/E5) [2m(1)[22m
+     [33m[2m✓[22m[39m var "log(x)" gives dμ/d log x = x dμ/dx (it gave dμ/dx, as var "x")[33m 868[2mms[22m[39m
+   [32m✓[39m E13: the interaction note also for the factors averaged before (nuisance, a previous emmeans), as R [2m(3)[22m
+     [32m✓[39m the means are R's (the data are the probe's)[32m 223[2mms[22m[39m
+     [32m✓[39m R's note in each case of the probe, once[32m 86[2mms[22m[39m
+     [32m✓[39m with by: the note although R leaves it out (B is averaged over all the same; the user's decision)[32m 16[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-numerics-interp.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 2510[2mms[22m[39m
+   [32m✓[39m interpolation and polyroot on covering arrays against R (fuzz1351-numerics-interp) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 2495[2mms[22m[39m
+ [32m✓[39m test/smooth130ksmooth.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 343[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-gaps-surv.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 17050[2mms[22m[39m
+   [32m✓[39m fuzz1351-gaps-surv: the options of the survival models left unreached [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 17038[2mms[22m[39m
+[90mstdout[2m | test/glmConfint.test.ts[2m > [22m[2mglmConfint[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mglmConfint: 30 cases (exception verified for 0 inputs on which R raised an error)
+  max relative error vs R (passing values): confLower 5.2e-15, confUpper 3.3e-15
+  29 disagree with R but match the reference (more accurate than R): confLower 1.1e-14, confUpper 1.0e-14
+
+ [32m✓[39m test/fuzz1351-distributions-random.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 34040[2mms[22m[39m
+   [32m✓[39m random numbers and the generator's state on covering arrays against R (fuzz1351-distributions-random) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 34027[2mms[22m[39m
+ [31m❯[39m test/glmConfint.test.ts [2m([22m[2m8 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 30386[2mms[22m[39m
+   [32m✓[39m glmConfint [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 7343[2mms[22m[39m
+   [31m❯[39m glmConfint with the prior weights scaled by a common factor [2m(3)[22m
+[31m     [31m×[31m gives the limits for weights far above 1 (were NaN)[39m[32m 62[2mms[22m[39m
+     [33m[2m✓[22m[39m gives the limits for weights far below 1 where the profile can be computed, NaN beyond[33m 20619[2mms[22m[39m
+     [32m✓[39m leaves the limits of an estimated dispersion unchanged[32m 143[2mms[22m[39m
+   [32m✓[39m glmConfint: every limit a root of the profile (1.47.0, D1500) [2m(4)[22m
+     [33m[2m✓[22m[39m a flat profile (separated data) gives an infinite limit; the other limits are roots as before[33m 480[2mms[22m[39m
+     [32m✓[39m an exact fit: the Wald limits (the deviance cannot resolve the profile)[32m 52[2mms[22m[39m
+     [32m✓[39m a profile that levels off before the cutoff gives an infinite limit (separated poisson data far out)[32m 219[2mms[22m[39m
+     [33m[2m✓[22m[39m a profile that levels off below the cutoff gives an infinite limit (inverse Gaussian, log link, a group)[33m 1451[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-metamv.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 31606[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-metamv: rma.mv and vcalc on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 31592[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-na-ts.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 8291[2mms[22m[39m
+   [32m✓[39m missing values in a time series against R (fuzz1351-na-ts) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 8279[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-gaps-mixed.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 114096[2mms[22m[39m
+   [32m✓[39m fuzz1351-gaps-mixed: the options of the mixed models left unreached [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 114075[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-multivariate-mds.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4876[2mms[22m[39m
+   [32m✓[39m sammon and isoMDS on covering arrays against R (fuzz1351-multivariate-mds) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 4864[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-na-group.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 198621[2mms[22m[39m
+   [32m✓[39m missing values in the data and the group labels against R (fuzz1351-na-group) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 198609[2mms[22m[39m
+ [2m[90m↓[39m[22m test/warningTSDoc.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m test/fuzz1351-numerics-roots.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1179[2mms[22m[39m
+   [32m✓[39m integrate, optimize and uniroot on covering arrays against R (fuzz1351-numerics-roots) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R except the known differences[33m 1166[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-cicoords.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 18351[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-cicoords: ci.coords on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 18338[2mms[22m[39m
+[90mstdout[2m | test/aovEz.test.ts[2m > [22m[2maovEz[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39maovEz: 29 cases (4 errors verified), 1381 numeric cells
+  max relative error vs R 8.65e-14 (by the rules 8.65e-14), vs the reference 1.37e-14 (by the rules 1.37e-14)
+  0 known differences
+  1 known difference(s): a within factor with one level is an error (afex returns an empty table)
+
+ [32m✓[39m test/aovEz.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 943[2mms[22m[39m
+   [32m✓[39m aovEz [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 779[2mms[22m[39m
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselI: 1288 cases, max relative error 4.38e-15, 35 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselK: 1288 cases, max relative error 3.02e-15, 5 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselJ[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselJ: 644 cases, max relative error 7.74e-14, 24 more accurate than R (match the high-precision value), 1 excluded as known differences (result much smaller than the cancelling terms; checked against mpmath relative to them)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselY[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselY: 644 cases, max relative error 2.01e-14, 66 more accurate than R (match the high-precision value), 1 excluded as known differences (result much smaller than the cancelling terms; checked against mpmath relative to them)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselI: 1056 cases, max relative error 8.69e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselK: 1056 cases, max relative error 8.76e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselJ[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselJ: 576 cases, max relative error 2.36e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselY[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselY: 576 cases, max relative error 6.03e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselI_random: 300 cases, max relative error 1.59e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselK_random: 299 cases, max relative error 1.68e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselJ_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselJ_random: 300 cases, max relative error 1.75e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK_regions[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselK_regions: 380 cases, max relative error 9.91e-16 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI_regions[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselI_regions: 380 cases, max relative error 1.30e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselY_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselY_random: 300 cases, max relative error 1.42e-15 (mpmath 1.4.1)
+
+ [32m✓[39m test/bessel.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 2704[2mms[22m[39m
+   [32m✓[39m besselI [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 333[2mms[22m[39m
+   [32m✓[39m besselJ [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 478[2mms[22m[39m
+   [32m✓[39m besselY [2m(1)[22m
+     [33m[2m✓[22m[39m matches the high-precision values (mpmath 1.4.1)[33m 327[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-boottost.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 25483[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-boottost: boot_t_TOST on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 25471[2mms[22m[39m
+ [32m✓[39m test/emmeansSimpleEach.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1952[2mms[22m[39m
+   [32m✓[39m contrast and pairs with simple = "each" [2m(10)[22m
+     [33m[2m✓[22m[39m pairs: the parts of A (by B) and of B (by A), "." in the other's columns; tukey within each part's families[33m 1422[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-agree.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 63901[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-agree: mcreg and ICC on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R on every case[33m 63883[2mms[22m[39m
+ [32m✓[39m test/forecastFromArimaStats.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1683[2mms[22m[39m
+   [32m✓[39m forecastFromArima with stats arima fits [2m(7)[22m
+     [33m[2m✓[22m[39m matches the differenced ARIMA(2,1,1) means and 80/95 percent intervals[33m 1082[2mms[22m[39m
+ [32m✓[39m test/formatB2146-stage4.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1256[2mms[22m[39m
+   [32m✓[39m format 1.46.0 b2, stage 4 [2m(3)[22m
+     [33m[2m✓[22m[39m translates meta, subgroup, influence, and trim-fill output in every non-English locale[33m 1118[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-gaps-htest.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 6670[2mms[22m[39m
+   [32m✓[39m fuzz1351-gaps-htest: the options of the tests left unreached [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 6658[2mms[22m[39m
+ [32m✓[39m test/lmerEdgeScale.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 755[2mms[22m[39m
+ [32m✓[39m test/emtrendsOrdinalModes.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 615[2mms[22m[39m
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mdnorm[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mdnorm: 1494 cases, max relative error 8.73e-16
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mgamma[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mgamma: 55 cases, max relative error 9.56e-15, 3 more accurate than R (match the high-precision value), 1 excluded as known differences (R underflows to 0 where Gamma is subnormal)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mlgamma[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mlgamma: 55 cases, max relative error 7.01e-15, 4 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mbeta[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbeta: 354 cases, max relative error 9.35e-15, 54 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mlbeta[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mlbeta: 354 cases, max relative error 7.38e-16, 2 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mbeta_regions[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbeta_regions: 28 cases, max relative error 1.95e-15 (mpmath 1.4.1)
+
+ [32m✓[39m test/special.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 366[2mms[22m[39m
+ [32m✓[39m test/warningAudit.validate.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m test/guide12.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [2m[90m↓[39m[22m test/precleanroomBits.test.ts [2m([22m[2m15 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m
+ [32m✓[39m test/completion147.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1204[2mms[22m[39m
+   [32m✓[39m glmnet's multinomial intercepts sum to 0, as R's (the 1.45.1 review's finding) [2m(1)[22m
+     [33m[2m✓[22m[39m the intercepts[33m 421[2mms[22m[39m
+   [32m✓[39m the alternative hypothesis in Japanese and Chinese: a space only where the name's edge is an ASCII letter or digit [2m(1)[22m
+     [33m[2m✓[22m[39m rho and a name in the language[33m 727[2mms[22m[39m
+ [32m✓[39m test/warningJapaneseSpacing.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 199[2mms[22m[39m
+ [32m✓[39m test/warningAuditCollector.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m test/fuzz1351-tests-htestAfrd.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 9358[2mms[22m[39m
+   [32m✓[39m fuzz1351-tests-htestAfrd: Friedman-type comparisons and Page on covering arrays [2m(1)[22m
+     [33m[2m✓[22m[39m matches R except the known differences[33m 9348[2mms[22m[39m
+ [32m✓[39m test/mvt.test.ts [2m([22m[2m73 tests[22m[2m)[22m[33m 609665[2mms[22m[39m
+   [32m✓[39m pmvnorm against R and high-precision references [2m(22)[22m
+     [33m[2m✓[22m[39m 2d rho 0.5[33m 5279[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho -0.7[33m 5019[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.99 lower tail[33m 956[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho -0.999[33m 4646[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d lower tail[33m 7059[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d lower tail 2[33m 3306[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d box[33m 9677[2mms[22m[39m
+     [33m[2m✓[22m[39m 5d box[33m 9514[2mms[22m[39m
+     [33m[2m✓[22m[39m 5d lower tail[33m 13155[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d equicorrelated 0.5[33m 19893[2mms[22m[39m
+     [33m[2m✓[22m[39m 10d equicorrelated 0.3[33m 60979[2mms[22m[39m
+     [33m[2m✓[22m[39m 6d equicorrelated 0.9 lower[33m 21905[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d sigma[33m 10498[2mms[22m[39m
+     [33m[2m✓[22m[39m maxpts 2000[33m 638[2mms[22m[39m
+     [33m[2m✓[22m[39m abseps 2e-7[33m 22430[2mms[22m[39m
+   [32m✓[39m pmvt against R and high-precision references [2m(15)[22m
+     [33m[2m✓[22m[39m 3d df 5 lower tail[33m 15370[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 4 lower tail 2[33m 12986[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d df 6 equicorrelated[33m 27416[2mms[22m[39m
+     [33m[2m✓[22m[39m 8d df 12 equicorrelated[33m 52595[2mms[22m[39m
+     [33m[2m✓[22m[39m 5d df 3 equicorrelated lower[33m 19321[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d df 7.3 (fractional)[33m 23853[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 4 singular[33m 4241[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 5 sigma[33m 10602[2mms[22m[39m
+   [32m✓[39m qmvnorm against R and high-precision references [2m(15)[22m
+     [33m[2m✓[22m[39m 2d rho 0.5 both[33m 3217[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.5 lower[33m 2102[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.5 upper[33m 2130[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0 both[33m 775[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho -0.6 lower 0.99[33m 7988[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.5 lower 0.1[33m 1748[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma lower[33m 534[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma both[33m 579[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma upper[33m 538[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma lower 0.2[33m 1786[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d sigma lower[33m 1076[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d equicorrelated both[33m 34203[2mms[22m[39m
+     [33m[2m✓[22m[39m 6d equicorrelated lower 0.99[33m 10077[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d equicorrelated upper 0.8[33m 13331[2mms[22m[39m
+   [32m✓[39m qmvt against R and high-precision references [2m(12)[22m
+     [33m[2m✓[22m[39m 2d df 20 both[33m 603[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 3 rho -0.5 both 0.99[33m 643[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 8 sigma both[33m 504[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 5 sigma lower[33m 35798[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d df 10 equicorrelated both[33m 84145[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 6 equicorrelated lower[33m 39663[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 12.5 both (fractional)[33m 558[2mms[22m[39m
+   [32m✓[39m qmvnorm and qmvt: the default tail [2m(1)[22m
+     [33m[2m✓[22m[39m is both.tails, where R's is lower.tail[33m 3727[2mms[22m[39m
+   [32m✓[39m pmvt in two dimensions: the quadrature [2m(8)[22m
+     [33m[2m✓[22m[39m pmvt([5.6,6.6], [null,null], 21)[33m 382[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 4 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/debug144-emmeans.test.ts[2m > [22mE8, E10: contrasts in time linear in their number[2m > [22mpairwise of 400 levels
+[31m[1mAssertionError[22m: expected 10669 to be less than 10000[39m
+[36m [2m❯[22m test/debug144-emmeans.test.ts:[2m165:28[22m[39m
+    [90m163|[39m     const t = Date.now();
+    [90m164|[39m     const c = contrast(e, "pairwise");
+    [90m165|[39m     expect(Date.now() - t).toBeLessThan(10000);
+    [90m   |[39m                            [31m^[39m
+    [90m166|[39m     expect(c.linfct).toHaveLength((k * (k - 1)) / 2);
+    [90m167|[39m     // (the row of L0001 - L0002, the 400th: the means' rows subtracte…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/debug144-emmeans.test.ts[2m > [22mE8, E10: contrasts in time linear in their number[2m > [22mpairs by 320 groups
+[31m[1mError[22m: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m test/debug144-emmeans.test.ts:[2m170:3[22m[39m
+    [90m168|[39m     expect(c.linfct[k - 1]).toEqual(e.linfct[1]!.map((v, j) => 0 + v -…
+    [90m169|[39m   }, 60000);
+    [90m170|[39m   it("pairs by 320 groups", () => {
+    [90m   |[39m   [31m^[39m
+    [90m171|[39m     const nB = 320;
+    [90m172|[39m     const d: { y: number[]; A: string[]; B: string[] } = { y: [], A: […
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/glmConfint.test.ts[2m > [22mglmConfint with the prior weights scaled by a common factor[2m > [22mgives the limits for weights far above 1 (were NaN)
+[31m[1mAssertionError[22m: expected 2.098321516541546e-14 to be less than 1.96e-14[39m
+[36m [2m❯[22m test/glmConfint.test.ts:[2m59:60[22m[39m
+    [90m 57|[39m     // (the interpolated inverse profile of a small cutoff, #179: to 1…
+    [90m 58|[39m     const r = pois(1e7);
+    [90m 59|[39m     expect(Math.abs(r.lower[0]! - 0.91609472907306054422)).toBeLessTha…
+    [90m   |[39m                                                            [31m^[39m
+    [90m 60|[39m     expect(Math.abs(r.upper[0]! - 0.91648672187038683957)).toBeLessTha…
+    [90m 61|[39m     const b = glmConfint(glm([[], [], [], []], [0, 1, 0, 1], { family:…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m test/tsEdge120.test.ts[2m > [22mets on short series as R's (log 108, the user's decision 2026-11-28)[2m > [22mthe model and whether it has a likelihood (n <= npars + 4: none), for n = 2..10 and the seasonal limits
+[31m[1mError[22m: Test timed out in 600000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m test/tsEdge120.test.ts:[2m236:3[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Errors [49m[22m[31m⎯⎯⎯⎯⎯⎯[39m
+[31m[1m
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Unhandled Error [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[31m[1mError[22m: [vitest-pool]: Worker forks emitted error.[39m
+[90m [2m❯[22m EventEmitter.onTaskError node_modules/vitest/dist/chunks/index.1TqnEahn.js:[2m5915:21[22m[39m
+[90m [2m❯[22m EventEmitter.emit node:events:[2m514:28[22m[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.1TqnEahn.js:[2m5390:22[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m514:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m324:12[22m[39m
+
+[31m[1mCaused by: Error[22m: Worker exited unexpectedly with signal SIGKILL during started state while running test file /work/test/fuzz1351-smoothing-fns.test.ts[39m
+[90m [2m❯[22m ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/index.1TqnEahn.js:[2m5388:33[22m[39m
+[90m [2m❯[22m ChildProcess.emit node:events:[2m514:28[22m[39m
+[90m [2m❯[22m ChildProcess._handle.onexit node:internal/child_process:[2m324:12[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m76 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (82)[39m
+[2m      Tests [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m630 passed[39m[22m[2m | [22m[33m17 skipped[39m[90m (652)[39m
+[2m     Errors [22m [1m[31m1 error[39m[22m
+[2m   Start at [22m 03:27:32
+[2m   Duration [22m 2950.61s[2m (tests 95%, import 3%, transform 1%)[22m
+
+[2m    Isolate [22m [33m82 workers spawned[39m[2m · ~1.34s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~35.42s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+vitest-exit 1

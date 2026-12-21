@@ -1,0 +1,1 @@
+src/format/warningCatalog.ts(59,7): error TS18048: 'dictionaries.en' is possibly 'undefined'.

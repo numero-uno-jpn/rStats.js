@@ -1,0 +1,14 @@
+rayleigh    scale none    : - ; fitted scale 0.5
+rayleigh    scale 0.5     : Rayleigh has a fixed scale, user specified value ignored ; fitted scale 0.5
+rayleigh    scale 1       : Rayleigh has a fixed scale, user specified value ignored ; fitted scale 0.5
+rayleigh    scale 1.3     : Rayleigh has a fixed scale, user specified value ignored ; fitted scale 0.5
+exponential scale none    : - ; fitted scale 1
+exponential scale 0.5     : Exponential has a fixed scale, user specified value ignored ; fitted scale 1
+exponential scale 1       : Exponential has a fixed scale, user specified value ignored ; fitted scale 1
+exponential scale 1.3     : Exponential has a fixed scale, user specified value ignored ; fitted scale 1
+weibull     scale none    : - ; fitted scale 0.6974356
+weibull     scale 0.5     : - ; fitted scale 0.5
+weibull     scale 1       : - ; fitted scale 1
+weibull     scale 1.3     : - ; fitted scale 1.3
+rayleigh with strata, scale 1.3: Rayleigh has a fixed scale, user specified value ignored ; ERROR: The scale argument is not valid with multiple strata 
+weibull with strata, scale 1.3: - ; ERROR: The scale argument is not valid with multiple strata 

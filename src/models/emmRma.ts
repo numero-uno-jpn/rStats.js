@@ -37,9 +37,11 @@ const LOG_MEASURES = new Set(["RR", "OR", "IRR", "PETO", "IRLN", "ROM", "PLN", "
  * @param options The df, sigma and the measure (for the back-transformation).
  * @returns An object to pass to emmeans.
  * @example
+ * ```ts
  * const data = { yi: [-0.9, -1.6, -1.4, -1.4, -0.2, -0.8], vi: [0.3, 0.2, 0.4, 0.02, 0.05, 0.01], alloc: ["a", "b", "a", "b", "a", "b"] };
  * const f = rma(data.yi, data.vi, { mods: "~ alloc", data });
  * emmSummary(emmeans(emmprep(f), "alloc"));
+ * ```
  * @category Estimated marginal means
  */
 export function emmprep(fit: RmaResult | RmaMvResult | RmaGlmmResult, options: EmmprepOptions = {}): EmmprepObject {

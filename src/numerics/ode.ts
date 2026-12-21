@@ -36,6 +36,11 @@ export interface OdeOptions {
  *
  * @returns One row per time: `[t, y1, y2, ...]`.
  *
+ * @param y The initial state vector at `times[0]`.
+ * @param times The time points at which to return the solution.
+ * @param func The derivative function, evaluated as `func(t, y, parms)`.
+ * @param parms Additional parameters passed to `func`.
+ * @param options The integration method to use for each time interval.
  * @example
  * ```ts
  * // exponential decay y' = -0.7 y

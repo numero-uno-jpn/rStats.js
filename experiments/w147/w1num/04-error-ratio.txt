@@ -1,0 +1,46 @@
+== Deming -1 
+ERROR: error in evaluating the argument '.Object' in selecting a method for function 'getCoefficients': error.ratio >= 0 is not TRUE 
+== Deming 0 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+ERROR: error in evaluating the argument '.Object' in selecting a method for function 'getCoefficients': error.ratio > 0 is not TRUE 
+== Deming 1 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+                EST         SE        LCI       UCI
+Intercept 0.1143378 0.20231358 -0.3521982 0.5808737
+Slope     0.9920399 0.03806527  0.9042612 1.0798186
+== WDeming -1 
+ERROR: error in evaluating the argument '.Object' in selecting a method for function 'getCoefficients': error.ratio >= 0 is not TRUE 
+== WDeming 0 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+ERROR: error in evaluating the argument '.Object' in selecting a method for function 'getCoefficients': error.ratio > 0 is not TRUE 
+== WDeming 1 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+                EST        SE        LCI       UCI
+Intercept 0.1586720 0.2876904 -0.5047433 0.8220872
+Slope     0.9801075 0.0560451  0.8508672 1.1093477
+== PaBa -1 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+           EST        SE         LCI       UCI
+Intercept 0.25 1.500e-01 -0.09590062 0.5959006
+Slope     1.00 5.588e-16  1.00000000 1.0000000
+== PaBa 0 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+           EST        SE         LCI       UCI
+Intercept 0.25 1.500e-01 -0.09590062 0.5959006
+Slope     1.00 5.588e-16  1.00000000 1.0000000
+== PaBa 1 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+           EST        SE         LCI       UCI
+Intercept 0.25 1.500e-01 -0.09590062 0.5959006
+Slope     1.00 5.588e-16  1.00000000 1.0000000
+== LinReg -1 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+ERROR: error in evaluating the argument '.Object' in selecting a method for function 'getCoefficients': error.ratio > 0 is not TRUE 
+== LinReg 0 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+ERROR: error in evaluating the argument '.Object' in selecting a method for function 'getCoefficients': error.ratio > 0 is not TRUE 
+== LinReg 1 
+Jackknife based calculation of standard error and confidence intervals according to Linnet's method.
+                EST         SE        LCI       UCI
+Intercept 0.1381091 0.19866183 -0.3200059 0.5962241
+Slope     0.9877722 0.03746634  0.9013746 1.0741697

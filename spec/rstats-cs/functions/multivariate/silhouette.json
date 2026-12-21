@@ -91,14 +91,124 @@
   },
   "result": {
     "type": "typescript-type",
-    "fields": [],
+    "fields": [
+      {
+        "id": "cluster",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The cluster of each observation (the codes given)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "neighbor",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The neighbour of each observation: the cluster, other than its own, at the smallest mean dissimilarity",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "silWidth",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The silhouette width of each observation, in [-1, 1] (R's sil_width)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "clusters",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The cluster codes in increasing order (the order of the next two)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "clusAvgWidths",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The mean silhouette width of each cluster (R's clus.avg.widths)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "clusSizes",
+        "type": "numeric-vector",
+        "tsType": "readonly number[]",
+        "description": "The number of observations of each cluster (R's clus.sizes)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "avgWidth",
+        "type": "number",
+        "tsType": "number",
+        "description": "The mean silhouette width of all observations (R's avg.width)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "siSummary",
+        "type": "typescript-type",
+        "tsType": "{ readonly min: number; readonly q1: number; readonly median: number; readonly mean: number; readonly q3: number; readonly max: number; }",
+        "description": "R's si.summary: the minimum, first quartile, median, mean, third quartile and maximum of the widths",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      }
+    ],
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -317,10 +427,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

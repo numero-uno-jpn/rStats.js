@@ -1,0 +1,14 @@
+case 185 times 1 : statistic 0.065746219592373437 p 0.48 
+case 185 times 5.486124e+303 : statistic 0.065746219592373437 p 0.48 
+Warning messages:
+1: In roc.test.roc(roc1, roc2, method = method, ...) :
+  The ROC curves seem to be paired. Consider performing a paired roc.test.
+2: In roc.test.roc(roc1, roc2, method = method, ...) :
+  The ROC curves seem to be paired. Consider performing a paired roc.test.
+case 222 times 1 : statistic 0.080000000000000016 p 0.5 
+case 222 times 3.733054e-301 : statistic 0.080000000000000016 p 0.5 
+Warning messages:
+1: In roc.test.roc(roc1, roc2, method = method, ...) :
+  The ROC curves seem to be paired. Consider performing a paired roc.test.
+2: In roc.test.roc(roc1, roc2, method = method, ...) :
+  The ROC curves seem to be paired. Consider performing a paired roc.test.

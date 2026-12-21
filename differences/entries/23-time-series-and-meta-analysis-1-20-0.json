@@ -117,8 +117,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval\n  coefficients, as the model defines them; `ets`'s amse for damped trends likewise.",
-        "ja": "- `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。\n  `ets` の減衰傾向の amse も同じです。"
+        "en": "- `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval\n  coefficients, as the model defines them; `ets`'s amse for damped trends likewise.\n  forecast 9.1.0 (CRAN, 2026-12-10; R008, R044) computes all three so: at its own estimates rStats.js's forecasts,\n  intervals and amse agree with it to 1e-12 in every fit of test/fixtures/ets.json (experiments/w147/w3/c57-ets-f91.mts;\n  the fixture is of 9.0.2).",
+        "ja": "- `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。\n  `ets` の減衰傾向の amse も同じです。\n  forecast 9.1.0 (CRAN、2026-12-10; R008、R044) は 3 点ともそう計算します: その推定値で rStats.js の予測・区間・amse は\n  test/fixtures/ets.json のすべての当てはめで 1e-12 まで一致します (experiments/w147/w3/c57-ets-f91.mts。fixture は 9.0.2 のもの)。"
       },
       "functions": [
         "ets",
@@ -140,18 +140,22 @@
         "R044"
       ],
       "evidence": [
-        "experiments/issue579-round3.md"
+        "experiments/issue579-round3.md",
+        "experiments/w147/w3/c57-ets-f91.mts",
+        "experiments/w147/w3/f91/ets-9.1.0.json"
       ],
-      "followUp": [],
+      "followUp": [
+        "Compared with forecast 9.1.0 on 2026-12-21: agrees. The fixture test/fixtures/ets.json (9.0.2) is not made again yet; with 9.1.0 the departures that test/ets.test.ts leaves out (air_MAdM, the ANA / MNA intervals, the damped amse) would be compared too (a decision of the maintainer, W3 batch 4)"
+      ],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
-        "note": ""
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "topic:intervals"
       ]
     },
@@ -418,6 +422,58 @@
         "pkg:metafor",
         "topic:convergence",
         "topic:large"
+      ]
+    },
+    {
+      "id": "D1518",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **rma without intercept: Q_E and τ² as if yi were centred** (`rma` with `intercept: false`; 1.47.0): metafor's rma fits the coefficients of the model without intercept, but its test of residual heterogeneity QE and its τ² (DL, REML, ML, PM, SJ; also with weights = 1/vi) are those of yi − mean(yi): they do not change when a constant is added to yi, as they must for a model without intercept, and QE equals the weighted residual sum of squares of lm(yi − mean(yi) ~ 0 + x) (33.47 where the model's is 55.83). In the fuzz case (an outlying estimate) metafor's REML τ² is 1716.3 where its own restricted log-likelihood is higher at 1879.7, rStats.js's estimate. rStats.js fits the model given. experiments/w147/w3/20-rema-outlier.R, 20c-rema-qe.R, 21-rema-shift.R.",
+        "ja": "- **切片のない rma: yi を中心化したかのような Q_E と τ²** (`rma` の `intercept: false`; 1.47.0): metafor の rma は切片のないモデルの係数を推定しますが、残差の異質性の検定 QE と τ² (DL・REML・ML・PM・SJ。weights = 1/vi でも) は yi − mean(yi) のものです。yi に定数を足しても変わらず (切片のないモデルなら変わるはず)、QE は lm(yi − mean(yi) ~ 0 + x) の重みつき残差平方和に等しくなります (モデルのものは 55.83 のところ 33.47)。外れた推定値を含む fuzz の例では metafor の REML の τ² は 1716.3 で、metafor 自身の制限つき対数尤度は rStats.js の推定値 1879.7 のほうが高くなります。rStats.js は与えたモデルを当てはめます。experiments/w147/w3/20-rema-outlier.R、20c-rema-qe.R、21-rema-shift.R。"
+      },
+      "functions": [
+        "rma"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "from the output: QE and tau2 without intercept unchanged by a shift of yi and equal to those of yi - mean(yi) (experiments/w147/w3/21-rema-shift.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/21-rema-shift.txt",
+        "experiments/w147/w3/20-rema-outlier.txt",
+        "test/fuzz1351-tests-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:metafor",
+        "topic:degenerate",
+        "topic:weights"
       ]
     },
     {
@@ -886,6 +942,115 @@
       ]
     },
     {
+      "id": "D1546",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **netmeta's reference group when none is given** (`netmeta`; 1.47.0): netmeta stores the first treatment (in its order of the treatments) as `reference.group`; rStats.js's `referenceGroup` stays null (none given). A reference given is matched as netmeta matches it.",
+        "ja": "- **基準の群を与えないときの netmeta** (`netmeta`; 1.47.0): netmeta は (処理の順で) 最初の処理を `reference.group` に入れます。rStats.js の `referenceGroup` は null (与えられていない) のままです。与えた基準は netmeta と同じ規則で処理に対応させます。"
+      },
+      "functions": [
+        "netmeta"
+      ],
+      "rFunctions": [
+        "netmeta"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-gaps-meta.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta"
+      ]
+    },
+    {
+      "id": "D1533",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Scale"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "尺度"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **netmeta's Q.inconsistency with a multi-arm study whose contrasts do not close** (`netmeta`, `decompDesign`; 1.47.0): where a three-arm study's contrasts are inconsistent within `tol.multiarm` (A−B 0.373, A−C 0.634, B−C 0.262, case 130), R's Q.inconsistency is the between-designs Q with the study's contrasts closed on its alphabetically first treatment (B−C replaced by (A−C) − (A−B)): it changes with the treatments' names (2.145476 as recorded, 2.140823 with A renamed Z) and Q.heterogeneity + Q.inconsistency is not Q (2.145494 = Q − Q.heterogeneity). rStats.js's Q.inconsistency is Q − Q.heterogeneity, which does not depend on the names. experiments/w147/w3/32-netmeta-qinc.R.",
+        "ja": "- **対比が閉じない多群試験での netmeta の Q.inconsistency** (`netmeta`・`decompDesign`; 1.47.0): 3 群試験の対比が `tol.multiarm` の範囲で整合しないとき (A−B 0.373、A−C 0.634、B−C 0.262、case 130)、R の Q.inconsistency は、その試験の対比をアルファベット順で最初の治療を基準に閉じた (B−C を (A−C) − (A−B) に置き換えた) デザイン間の Q です。治療の名前で値が変わり (記録のまま 2.145476、A を Z に改名すると 2.140823)、Q.heterogeneity + Q.inconsistency は Q になりません (Q − Q.heterogeneity は 2.145494)。rStats.js の Q.inconsistency は Q − Q.heterogeneity で、名前によりません。experiments/w147/w3/32-netmeta-qinc.R。"
+      },
+      "functions": [
+        "decompDesign",
+        "netmeta"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/32-netmeta-qinc.txt",
+        "test/fuzz1351-tests-Cnet.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:meta-analysis",
+        "pkg:netmeta",
+        "topic:output"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:output"
+        ],
+        "remove": [
+          "topic:interface"
+        ]
+      }
+    },
+    {
       "id": "D1348",
       "kind": "item",
       "section": {
@@ -1308,13 +1473,14 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`; elsewhere they are errors, as in R.",
-        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`。そのほかでは R と同じくエラーです。"
+        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`, and from 1.47.0 `decompose` (at the ends), `thetaf` (without a\n  seasonal period) and `ppTest` (one at the end; D1443); elsewhere they are errors, as in R.",
+        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`、1.47.0 から `decompose` (端)・`thetaf` (季節の周期なし)・`ppTest` (末尾に 1 つ; D1443)。そのほかでは R と同じくエラーです。"
       },
       "functions": [
         "arima",
         "boxCoxLambda",
         "boxTest",
+        "decompose",
         "ets",
         "holt",
         "hw",
@@ -1324,10 +1490,12 @@
         "naive",
         "ndiffs",
         "nsdiffs",
+        "ppTest",
         "rwf",
         "ses",
         "snaive",
         "stlf",
+        "thetaf",
         "tsclean",
         "tslm"
       ],
@@ -2415,14 +2583,15 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`; 1.35.1): R fails (\"No model able to be fitted\"); rStats.js fits, the missing values skipped by the filter (D0812).",
-        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`; 1.35.1): R は失敗します (\"No model able to be fitted\")。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。"
+        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`, and `thetaf` from 1.47.0; 1.35.1): R fails (\"No model able to be fitted\"; thetaf on a series whose first value is missing, D1443); rStats.js fits, the missing values skipped by the filter (D0812).",
+        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`、1.47.0 から `thetaf`; 1.35.1): R は失敗します (\"No model able to be fitted\"。thetaf では最初の値が欠測の系列で、D1443)。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。"
       },
       "functions": [
         "ets",
         "holt",
         "hw",
-        "ses"
+        "ses",
+        "thetaf"
       ],
       "rFunctions": [],
       "links": {
@@ -2437,7 +2606,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-timeseries-expsmooth.json"
+        "experiments/fuzz1351-timeseries-expsmooth.json",
+        "experiments/w147/w1num2/03-end-missing.txt"
       ],
       "followUp": [],
       "review": {

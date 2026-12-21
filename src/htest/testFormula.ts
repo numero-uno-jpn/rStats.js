@@ -235,7 +235,7 @@ const INCORRECT_BLOCKS = "incorrect specification for 'formula'";
  * (friedman.test, quade.test). Rows with a missing value are dropped first; every combination of group and block must
  * then occur exactly once.
  */
-export function blockData(formula: string, data: DataFrame): number[][] {
+export function blockData(formula: string, data: DataFrame, keepMissingResponse = false): number[][] {
   const sides = splitTilde(formula);
   const parts = sides?.rhs.split("|");
   if (sides === undefined || sides.lhs === "" || parts!.length !== 2) throw new TypeError(INCORRECT_BLOCKS);
@@ -254,10 +254,27 @@ export function blockData(formula: string, data: DataFrame): number[][] {
   // 1.44.3 (T3): the calls of the whole formula (log(y) ~ w | b) evaluated on the data, as in the other formula forms;
   // the frame was taken from the raw data, which has no column log(y)
   const { data: fd, frame: fo } = plainTerms(`${sides.lhs} ~ (${parts![0]!}) + (${parts![1]!})`, data);
-  const frame = modelFrame(fd, [response, groupName, blockName], { ...fo, dropUnusedLevels: true });
-  const values = numericValues(frame.variables[0]!, response);
-  const group = groupFactor(frame.variables[1]!);
-  const block = groupFactor(frame.variables[2]!);
+  // keepMissingResponse (pageTest, 1.47.0): the rows with a missing response stay in their cells as NaN (PMCMRplus ranks
+  // them largest in their block); the rows without a treatment or block are left out
+  let values: number[], group: ReturnType<typeof groupFactor>, block: ReturnType<typeof groupFactor>;
+  if (keepMissingResponse) {
+    const frame = modelFrame(fd, [groupName, blockName], { ...fo, dropUnusedLevels: true });
+    const raw = Object.hasOwn(fd, response) ? (fd[response] as ArrayLike<unknown>) : undefined;
+    if (raw === undefined) throw new RangeError(`object '${response}' not found`);
+    values = frame.rows.map((r) => {
+      const v = raw[r];
+      if (v === null || v === undefined) return NaN;
+      if (typeof v !== "number") throw new TypeError(`'${response}' must be a numeric column`);
+      return v;
+    });
+    group = groupFactor(frame.variables[0]!);
+    block = groupFactor(frame.variables[1]!);
+  } else {
+    const frame = modelFrame(fd, [response, groupName, blockName], { ...fo, dropUnusedLevels: true });
+    values = numericValues(frame.variables[0]!, response);
+    group = groupFactor(frame.variables[1]!);
+    block = groupFactor(frame.variables[2]!);
+  }
   const matrix = block.levels.map(() => group.levels.map(() => NaN));
   const counts = block.levels.map(() => group.levels.map(() => 0));
   values.forEach((v, i) => {

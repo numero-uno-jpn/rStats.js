@@ -109,6 +109,9 @@ function method(options: DerivOptions): "Richardson" | "simple" {
 /**
  * Gradient of a scalar function of a vector. Equivalent to `numDeriv::grad(func, x, method)` in R.
  *
+ * @param func The scalar-valued function to differentiate.
+ * @param x The point at which to evaluate the gradient.
+ * @param options Finite-difference method and step-size settings.
  * @example
  * ```ts
  * grad((x) => x[0]! ** 2 + Math.sin(x[1]!), [1, 0]); // [2, 1]
@@ -152,6 +155,9 @@ export function grad(func: (x: number[]) => number, x: readonly number[], option
  * Jacobian of a vector function of a vector: row i holds the derivatives of the i-th value. Equivalent to
  * `numDeriv::jacobian(func, x, method)` in R.
  *
+ * @param func The vector-valued function to differentiate.
+ * @param x The point at which to evaluate the Jacobian matrix.
+ * @param options Finite-difference method and step-size settings.
  * @example
  * ```ts
  * jacobian((x) => [x[0]! * x[1]!, x[0]! + 2 * x[1]!], [2, 3]); // [[3, 2], [1, 2]]
@@ -199,6 +205,9 @@ export function jacobian(func: (x: number[]) => readonly number[], x: readonly n
  * Hessian matrix of a scalar function of a vector, by Richardson extrapolation (Bates and Watts). Equivalent to
  * `numDeriv::hessian(func, x)` in R.
  *
+ * @param func The scalar-valued function whose Hessian matrix is computed.
+ * @param x The point at which to evaluate the Hessian matrix.
+ * @param options Richardson step-size settings.
  * @example
  * ```ts
  * hessian((x) => x[0]! ** 2 * x[1]! ** 2, [1, 2]); // [[8, 8], [8, 2]]

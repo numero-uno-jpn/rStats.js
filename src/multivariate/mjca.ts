@@ -248,7 +248,9 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
   if (
     !(total > 0) ||
     rowTotals.some((v) => v <= 0) ||
-    activeRowTotals.some((v) => v <= 0) ||
+    // (a subset analysis keeps the full table's rows and masses: a row without a category of the subset is a row
+    // of the subset matrix like any other, as the ca package's; 1.47.0, W3 mv-2)
+    (selectedSet === null && activeRowTotals.some((v) => v <= 0)) ||
     colTotals.some((v) => v <= 0) ||
     rowColTotals.some((v) => v <= 0)
   )
@@ -260,7 +262,10 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
     row.map((v, j) => (v / total - rowMass[i]! * activeMass[j]!) / Math.sqrt(rowMass[i]! * activeMass[j]!)),
   );
   const dec = svd(S),
-    maxRank = Math.min(n, Math.max(0, activeJ - tableQ));
+    // (the subset matrix is centred with the full table's masses, not within each variable, so its rank is not
+    // J_sub - Q_sub: up to min(J_sub, J - Q) dimensions, the numerically zero ones left out below; the ca package's
+    // Burt subset analysis has J_sub of them; 1.47.0, W3 mv-2)
+    maxRank = selectedSet === null ? Math.min(n, Math.max(0, activeJ - tableQ)) : Math.min(n, activeJ, Math.max(0, rowCats.length - activeQ));
   const rawSingular = dec.d.slice(0, maxRank),
     largest = rawSingular[0] ?? 0;
   const singular = maxRank === n ? rawSingular : rawSingular.filter((v) => v > largest * 1e-12);
@@ -350,12 +355,28 @@ export function mjca(input: MjcaInputTable, options: MjcaOptions = {}): MjcaFit 
       .slice(0, axisCount)
       .map((v, j) => (activePosition.has(chosenCats[i]!.global) ? allColCoords[i]![j]! * modeSv[j]! : v)),
   );
+  // the squared distance behind colcor: under the adjusted lambda an active category's adjusted inertia over its mass,
+  // the inertia being its share of the off-diagonal tables of the Burt matrix (its cross-tables with the other active
+  // variables) over Q (Q - 1), whose sum over the categories is the adjusted total inertia. 1.47.0 (W3, UNRESOLVED-mv-3,
+  // experiments/w147/w3/log.md): it was Q / (Q - 1) times the sum over the dimensions of the standard coordinates
+  // squared times (lambda - 1/Q)^2, which is that only where the indicator has all its J - Q dimensions; on small data
+  // some of them have singular value 0 and are not kept (D1216), and colcor exceeded 1 (1.427 where R has 0.908, case
+  // 519: R's v1:a1 0.171875 = 0.275 / 6 / (4/15), this rule's). The subset analysis keeps the sum over its dimensions
+  // (the ca package's values of the wg93 subset fixture; UNRESOLVED-mv-2 for the rest of subsetcat).
   const colCorDistance2 = chosenCats.map((c, i) => {
     if (lambda !== "adjusted" || !activePosition.has(c.global)) return sum(colPrincipal[i]!.map((v) => v * v));
-    const q = activeQ,
-      threshold = 1 / q,
-      factor = q / (q - 1);
-    return factor * sum(coords[i]!.map((v, j) => v * v * (singular[j]! * singular[j]! - threshold) ** 2));
+    if (selectedSet !== null) {
+      const q = activeQ;
+      return (q / (q - 1)) * sum(coords[i]!.map((v, j) => v * v * (singular[j]! * singular[j]! - 1 / q) ** 2));
+    }
+    const rj = colTotals[activePosition.get(c.global)!]! / n;
+    let s = 0;
+    rowCats.forEach((k, j) => {
+      if (k.factor === c.factor) return;
+      const ck = rowColTotals[j]! / n, e = rj * ck;
+      s += (fullBurt[i]![j]! / n - e) ** 2 / e;
+    });
+    return s / ((activeQ - 1) * rj);
   });
   const colStats = coordinateStats(allColCoords, colMass, colPrincipal, colCorDistance2);
   const levelnames = chosenCats.map((c) => raw.cols[c.factor]! + (options.ps ?? ":") + c.level);

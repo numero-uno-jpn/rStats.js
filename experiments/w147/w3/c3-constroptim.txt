@@ -1,0 +1,82 @@
+A rosen BFGS oi=1 | counts 82 25 | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.012535031839973563 | barrier 0.00045556104540791484 | par 0.8889256027800628 0.7887833443329283 
+A rosen BFGS oi=2 | counts 170 39 | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.012494420722630035 | barrier -0.00007366306220941063 | par 0.8891333739979593 0.7891333340959119 
+A rosen BFGS oi=3 | counts 254 48 | outer 3 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.012494409364368199 | barrier -0.00007399928722386217 | par 0.8891334968701772 0.7891334968472744 
+A rosen BFGS oi=4 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=5 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=6 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=7 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=8 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=9 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=10 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=11 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=12 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+A rosen BFGS oi=100 | counts 271 49 | outer 4 | conv 0 | NULL | value 0.012494409359044948 | barrier -0.00007399944048850129 | par 0.8891334968608373 0.7891334968566125 
+B rosen NM oi=1 | counts 117 NA | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.012533386465549592 | barrier 0.0004572404619188541 | par 0.8889318350687547 0.788795353040758 
+B rosen NM oi=2 | counts 230 NA | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.012494424434483222 | barrier -0.00007367957883632295 | par 0.8891326484774851 0.7891325955439248 
+B rosen NM oi=3 | counts 387 NA | outer 3 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.012494409362701185 | barrier -0.000073998927398118 | par 0.8891326578067793 0.7891326577830692 
+B rosen NM oi=4 | counts 568 NA | outer 4 | conv 0 | NULL | value 0.012494409362701185 | barrier -0.00007399906106139793 | par 0.8891326578067793 0.7891326577830692 
+B rosen NM oi=5 | counts 568 NA | outer 4 | conv 0 | NULL | value 0.012494409362701185 | barrier -0.00007399906106139793 | par 0.8891326578067793 0.7891326577830692 
+B rosen NM oi=6 | counts 568 NA | outer 4 | conv 0 | NULL | value 0.012494409362701185 | barrier -0.00007399906106139793 | par 0.8891326578067793 0.7891326577830692 
+B rosen NM oi=100 | counts 568 NA | outer 4 | conv 0 | NULL | value 0.012494409362701185 | barrier -0.00007399906106139793 | par 0.8891326578067793 0.7891326577830692 
+C q2 NM oi=1 | counts 135 NA | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26024144656383374 | barrier 0.0017731593133649118 | par 0.8995413326212949 1.499850519632052 
+C q2 NM oi=2 | counts 242 NA | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26003242043197033 | barrier -0.0002393107825968266 | par 0.8998380887107688 1.4999999880411417 
+C q2 NM oi=3 | counts 369 NA | outer 3 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.2600000158660393 | barrier -0.00023973500088353354 | par 0.8999999218637834 1.4999999997612101 
+C q2 NM oi=4 | counts 480 NA | outer 4 | conv 0 | NULL | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+C q2 NM oi=5 | counts 480 NA | outer 4 | conv 0 | NULL | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+C q2 NM oi=6 | counts 480 NA | outer 4 | conv 0 | NULL | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+C q2 NM oi=7 | counts 480 NA | outer 4 | conv 0 | NULL | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+C q2 NM oi=8 | counts 480 NA | outer 4 | conv 0 | NULL | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+C q2 NM oi=100 | counts 480 NA | outer 4 | conv 0 | NULL | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+D q2 interior BFGS oi=1 | counts 19 4 | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 1.2989176448839623e-9 | barrier -0.001542455888912921 | par 0.9999860126352502 1.9999667844724218 
+D q2 interior BFGS oi=2 | counts 27 7 | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 4.336808689942018e-19 | barrier -0.001184107019207555 | par 0.9999999997716985 1.9999999994689301 
+D q2 interior BFGS oi=3 | counts 29 8 | outer 3 | conv 0 | NULL | value 4.336808689942018e-19 | barrier -0.0011841014311383825 | par 1.0000000002283014 2.00000000053107 
+D q2 interior BFGS oi=4 | counts 29 8 | outer 3 | conv 0 | NULL | value 4.336808689942018e-19 | barrier -0.0011841014311383825 | par 1.0000000002283014 2.00000000053107 
+D q2 interior BFGS oi=100 | counts 29 8 | outer 3 | conv 0 | NULL | value 4.336808689942018e-19 | barrier -0.0011841014311383825 | par 1.0000000002283014 2.00000000053107 
+E q2 NM maxit0 oi=1 | counts 0 NA | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+E q2 NM maxit0 oi=2 | counts 0 NA | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+E q2 NM maxit0 oi=3 | counts 0 NA | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+E q2 NM maxit0 oi=100 | counts 0 NA | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+F q2 BFGS maxit0 oi=1 | counts 0 0 | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+F q2 BFGS maxit0 oi=2 | counts 0 0 | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+F q2 BFGS maxit0 oi=3 | counts 0 0 | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+F q2 BFGS maxit0 oi=100 | counts 0 0 | outer 1 | conv 0 | NULL | value 5 | barrier -0.00005133731980702029 | par 0 0 
+G q2 NM mu=0 oi=1 | counts 315 NA | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.2600100103219879 | barrier 0 | par 0.8999630942285444 1.4999973722012445 
+G q2 NM mu=0 oi=2 | counts 514 NA | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26000002233146624 | barrier 0 | par 0.8999999785624178 1.499999981956051 
+G q2 NM mu=0 oi=3 | counts 625 NA | outer 3 | conv 0 | NULL | value 0.26000000192502387 | barrier 0 | par 0.8999999935450694 1.4999999993659623 
+G q2 NM mu=0 oi=4 | counts 625 NA | outer 3 | conv 0 | NULL | value 0.26000000192502387 | barrier 0 | par 0.8999999935450694 1.4999999993659623 
+G q2 NM mu=0 oi=5 | counts 625 NA | outer 3 | conv 0 | NULL | value 0.26000000192502387 | barrier 0 | par 0.8999999935450694 1.4999999993659623 
+G q2 NM mu=0 oi=100 | counts 625 NA | outer 3 | conv 0 | NULL | value 0.26000000192502387 | barrier 0 | par 0.8999999935450694 1.4999999993659623 
+G q2 NM mu=-1 oi=1 | counts 297 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.6448565433917537 | barrier -52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+G q2 NM mu=-1 oi=2 | counts 297 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.6448565433917537 | barrier -52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+G q2 NM mu=-1 oi=3 | counts 297 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.6448565433917537 | barrier -52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+G q2 NM mu=-1 oi=4 | counts 297 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.6448565433917537 | barrier -52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+G q2 NM mu=-1 oi=5 | counts 297 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.6448565433917537 | barrier -52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+G q2 NM mu=-1 oi=100 | counts 297 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.6448565433917537 | barrier -52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+G q2 NM mu=-0.0001 oi=1 | counts 389 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.26025141180975436 | barrier -0.005768341584348131 | par 0.8987507441520968 1.4999999999999998 
+G q2 NM mu=-0.0001 oi=2 | counts 389 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.26025141180975436 | barrier -0.005768341584348131 | par 0.8987507441520968 1.4999999999999998 
+G q2 NM mu=-0.0001 oi=3 | counts 389 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.26025141180975436 | barrier -0.005768341584348131 | par 0.8987507441520968 1.4999999999999998 
+G q2 NM mu=-0.0001 oi=4 | counts 389 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.26025141180975436 | barrier -0.005768341584348131 | par 0.8987507441520968 1.4999999999999998 
+G q2 NM mu=-0.0001 oi=5 | counts 389 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.26025141180975436 | barrier -0.005768341584348131 | par 0.8987507441520968 1.4999999999999998 
+G q2 NM mu=-0.0001 oi=100 | counts 389 NA | outer 1 | conv 11 | Objective function decreased at outer iteration 1 | value 0.26025141180975436 | barrier -0.005768341584348131 | par 0.8987507441520968 1.4999999999999998 
+H -q2 max NM mu=0.0001 oi=1 | counts 135 NA | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value -0.26024144656383374 | barrier -0.0017731593133649118 | par 0.8995413326212949 1.499850519632052 
+H -q2 max NM mu=0.0001 oi=2 | counts 242 NA | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value -0.26003242043197033 | barrier 0.0002393107825968266 | par 0.8998380887107688 1.4999999880411417 
+H -q2 max NM mu=0.0001 oi=3 | counts 369 NA | outer 3 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value -0.2600000158660393 | barrier 0.00023973500088353354 | par 0.8999999218637834 1.4999999997612101 
+H -q2 max NM mu=0.0001 oi=4 | counts 480 NA | outer 4 | conv 0 | NULL | value -0.2600000007468478 | barrier 0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+H -q2 max NM mu=0.0001 oi=5 | counts 480 NA | outer 4 | conv 0 | NULL | value -0.2600000007468478 | barrier 0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+H -q2 max NM mu=0.0001 oi=100 | counts 480 NA | outer 4 | conv 0 | NULL | value -0.2600000007468478 | barrier 0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+H -q2 max NM mu=-1 oi=1 | counts 297 NA | outer 1 | conv 11 | Objective function increased at outer iteration 1 | value -0.6448565433917537 | barrier 52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+H -q2 max NM mu=-1 oi=2 | counts 297 NA | outer 1 | conv 11 | Objective function increased at outer iteration 1 | value -0.6448565433917537 | barrier 52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+H -q2 max NM mu=-1 oi=3 | counts 297 NA | outer 1 | conv 11 | Objective function increased at outer iteration 1 | value -0.6448565433917537 | barrier 52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+H -q2 max NM mu=-1 oi=4 | counts 297 NA | outer 1 | conv 11 | Objective function increased at outer iteration 1 | value -0.6448565433917537 | barrier 52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+H -q2 max NM mu=-1 oi=5 | counts 297 NA | outer 1 | conv 11 | Objective function increased at outer iteration 1 | value -0.6448565433917537 | barrier 52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+H -q2 max NM mu=-1 oi=100 | counts 297 NA | outer 1 | conv 11 | Objective function increased at outer iteration 1 | value -0.6448565433917537 | barrier 52.76800841671064 | par 0.3716238838149935 1.4999999999999998 
+I q2 NM eps=0 oi=1 | counts 135 NA | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26024144656383374 | barrier 0.0017731593133649118 | par 0.8995413326212949 1.499850519632052 
+I q2 NM eps=0 oi=2 | counts 242 NA | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26003242043197033 | barrier -0.0002393107825968266 | par 0.8998380887107688 1.4999999880411417 
+I q2 NM eps=0 oi=3 | counts 369 NA | outer 3 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.2600000158660393 | barrier -0.00023973500088353354 | par 0.8999999218637834 1.4999999997612101 
+I q2 NM eps=0 oi=4 | counts 480 NA | outer 4 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+I q2 NM eps=0 oi=100 | counts 19588 NA | outer 100 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26000000000000023 | barrier -0.00023999999999999876 | par 0.8999999999999999 1.4999999999999998 
+I q2 NM eps=-1 oi=1 | counts 135 NA | outer 1 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26024144656383374 | barrier 0.0017731593133649118 | par 0.8995413326212949 1.499850519632052 
+I q2 NM eps=-1 oi=2 | counts 242 NA | outer 2 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26003242043197033 | barrier -0.0002393107825968266 | par 0.8998380887107688 1.4999999880411417 
+I q2 NM eps=-1 oi=3 | counts 369 NA | outer 3 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.2600000158660393 | barrier -0.00023973500088353354 | par 0.8999999218637834 1.4999999997612101 
+I q2 NM eps=-1 oi=4 | counts 480 NA | outer 4 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.2600000007468478 | barrier -0.0002399998439265213 | par 0.8999999976616178 1.4999999997208286 
+I q2 NM eps=-1 oi=100 | counts 19588 NA | outer 100 | conv 7 | Barrier algorithm ran out of iterations and did not converge | value 0.26000000000000023 | barrier -0.00023999999999999876 | par 0.8999999999999999 1.4999999999999998 

@@ -384,6 +384,15 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
   });
   if (groups.length === 0) throw new Error("the proportional-hazards test has no estimable terms");
 
+  // a fit from a formula with the user's groups: a group that is exactly the columns of one formula term is named by
+  // that term (as R's terms = TRUE names it), a single column by its coefficient's name (1.47.0 W4: they were named
+  // g<k> and x<column> as for a fit from arrays; experiments/fuzz1351-gaps-surv.R)
+  const termOf = (group: readonly number[]): string | undefined => {
+    if (sinfo === undefined) return undefined;
+    const a = sinfo.assign[group[0]!]!;
+    const cols = sinfo.assign.flatMap((t, j) => (t === a ? [j] : []));
+    return cols.length === group.length && cols.every((c) => group.includes(c)) ? sinfo.termLabels[a - 1] : undefined;
+  };
   const expanded: { col: number; group: number; collapsed: boolean }[] = [];
   groups.forEach((group, gi) => {
     if (collapse && group.length > 1) {
@@ -405,12 +414,14 @@ export function coxZph(fit: CoxphResult, options: CoxZphOptions = {}): CoxZphRes
         L[k]![j] = beta[k]!;
       }
       intercept.push(1);
-      rowNames.push(formulaGroups === undefined ? `g${sourceIndex + 1}` : sinfo!.termLabels[sinfo!.assign[group[0]!]! - 1]!);
+      rowNames.push(formulaGroups === undefined ? (termOf(group) ?? `g${sourceIndex + 1}`) : sinfo!.termLabels[sinfo!.assign[group[0]!]! - 1]!);
     } else {
       const k = columns.indexOf(term.col);
       L[k]![j] = data.inverseCovariateScale[term.col]!;
       intercept.push(fit.coefficients[term.col]!);
-      rowNames.push(sinfo !== undefined && (formulaGroups !== undefined || options.terms === false) ? (formulaGroups !== undefined && group.length === 1 ? sinfo.termLabels[sinfo.assign[term.col]! - 1]! : sinfo.coefNames[term.col]!) : group.length > 1 ? `g${sourceIndex + 1}x${term.col + 1}` : `x${term.col + 1}`);
+      rowNames.push(sinfo !== undefined && (formulaGroups !== undefined || options.terms === false) ? (formulaGroups !== undefined && group.length === 1 ? sinfo.termLabels[sinfo.assign[term.col]! - 1]! : sinfo.coefNames[term.col]!)
+        : sinfo !== undefined ? (group.length === 1 ? termOf(group) ?? sinfo.coefNames[term.col]! : sinfo.coefNames[term.col]!)
+        : group.length > 1 ? `g${sourceIndex + 1}x${term.col + 1}` : `x${term.col + 1}`);
     }
   });
 

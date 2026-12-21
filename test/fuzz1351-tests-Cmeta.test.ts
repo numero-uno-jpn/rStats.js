@@ -81,14 +81,34 @@ const KNOWN: KnownFuzz[] = [
     reason: "D1334 (NEW-Cmeta-7, R's rounding): effects near 1e8 apart by 1e-4 or less with standard errors near 1e-7: R's contributions and influences lose up to 2% in TE - TE.common; rStats.js works on the effects' differences (from 1.35.1)",
   },
   {
-    fn: "metareg",
-    when: (c) => nums(c.input.TE).some(Number.isNaN),
-    reason: "D1335 (NEW-meta-1, design, 1.35.1 P1's proposal): a missing estimate is an error of rStats.js's metagen; meta keeps the study and metafor leaves it out of the meta-regression (\"1 study with NAs omitted from model fitting.\")",
+    fn: "baujat",
+    when: (c) => {
+      // checked: rStats.js's coordinates are those of the fit without the missing studies
+      if (!(nums(c.input.TE).some(Number.isNaN) && rError(c, /invalid 'pos' value|singular matrix/))) return false;
+      const keep = nums(c.input.TE).map((v) => !Number.isNaN(v));
+      const sub = { ...c.input, TE: (c.input.TE as unknown[]).filter((_, i) => keep[i]), seTE: (c.input.seTE as unknown[]).filter((_, i) => keep[i]) };
+      return JSON.stringify(CALLS.baujat!.call(c.input, camelOptions(c.opts))) === JSON.stringify({ ...(CALLS.baujat!.call(sub, camelOptions(c.opts)) as object), studlab: (CALLS.baujat!.call(c.input, camelOptions(c.opts)) as unknown as Opts).studlab });
+    },
+    reason: "D1499 (r-fails): meta's baujat stops on a fit with a missing study (\"invalid 'pos' value\"; \"singular matrix 'a' in solve\" at extreme scales); rStats.js gives the coordinates of the studies used (R's baujat of the fit without the missing study)",
   },
   {
     fn: "metareg",
-    when: (c) => ax(c, "scaleHuge") && (nums(c.input.TE).length === 1 || ax(c, "pow2")) && (rError(c, /singular matrix/) || throwsWith(c, /sampling variances/)),
-    reason: "UNRESOLVED-Cmeta-1 (1.35.1 P3w): effects near 1e294 (scaleHuge with pow2) or a single study near 1e300: rStats.js stops (\"non-positive sampling variances\", the squared standard errors overflow in metagen's fit) where R gives NA or a value, or R stops (\"singular matrix 'a' in solve\") where rStats.js gives a value; not examined further",
+    when: (c) => {
+      const te = nums(c.input.TE).filter((v) => !Number.isNaN(v));
+      return ax(c, "offset") && !(constantTE(c) && nums((c.r.value as Opts)?.beta).slice(1).every((v) => Math.abs(v) < 1e-5)) && (Math.max(...te) - Math.min(...te)) <= 1e-13 * Math.abs(te[0]!);
+    },
+    // (cases compared from 1.47.0, when a missing estimate stopped being an error of metagen, D1425)
+    reason: "D1334 (rounding): effects near 1e8 apart by about 1e-6 (offset) with standard errors near 1e-7: the moderators' coefficients are at the rounding level of the effects (1e-15 relative), so QM, QE, z and p are rounding noise in R and rStats.js alike",
+  },
+  {
+    fn: "metareg",
+    when: (c) => {
+      // R's slopes are rounding noise of the common effect; rStats.js's (on the effects less that value) are 0
+      if (!(constantTE(c) && ax(c, "scaleHuge"))) return false;
+      const rb = nums((c.r.value as Opts)?.beta), jb = (CALLS.metareg!.call(c.input, camelOptions(c.opts)) as Opts).beta as number[];
+      return rb.length > 1 && rb.slice(1).every((v) => Math.abs(v) < 1e-14 * Math.abs(rb[0]!)) && jb.slice(1).every((v) => v === 0) && Math.abs(jb[0]! - rb[0]!) <= 1e-15 * Math.abs(rb[0]!);
+    },
+    reason: "D1528 (r-inaccurate; UNRESOLVED-Cmeta-1 until 1.47.0): equal effects near 1e293 with standard errors near 1e-7 (case 95): R's slope 1.77e277 is rounding noise of the constant 3.09e293 (and so its z, p and QM Inf); rStats.js fits the effects less their common value (one scale for both made (seTE / c)^2 underflow before, and rma refused the fit) and gives the slope 0, QM 0, with R's intercept, standard errors and se(tau2)",
   },
   {
     fn: "metareg",

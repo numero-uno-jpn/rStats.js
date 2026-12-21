@@ -167,7 +167,7 @@
     ]
   },
   "semantics": {
-    "summary": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, and for a limit that the profile does not reach), for a `glm` fit. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
+    "summary": "Profile likelihood confidence intervals for the coefficients of a generalized linear model (NaN for aliased\ncolumns, for a limit that the profile does not reach, and for one beyond where its fits can be computed in double\nprecision, as with prior weights far below 1 under a fixed dispersion), for a `glm` fit. Every limit is checked to be\na root of the profile (1.47.0): where the profile is flat up to where its fits leave the double range (separated or\nsaturated binomial data), or levels off below the cutoff (an inverse Gaussian group whose mean grows), the limit is\ninfinite; where the computed profile jumps over the cutoff (restricted fits\nthat reach other maxima) NaN; for an exact fit (an estimated dispersion of rounding residue) the Wald limit, which\nthe profile's tends to. Equivalent to R's `confint()`. With\nthe exact solutions of the profile equations, where R interpolates a spline through a grid of profile points (and\nis up to about 5e-4 standard errors from them).",
     "details": [
       "Returns profile likelihood confidence intervals as lower and upper arrays, one entry per requested coefficient, with intercept first.",
       "Coefficients that are aliased (not estimable) receive NaN limits, and so does any limit that the profile does not reach.",
@@ -184,14 +184,44 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
-        "required": false,
+        "id": "lower",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Lower limits, one per coefficient (R's first column, `2.5 %` by default).",
+        "required": true,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "upper",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "Upper limits, one per coefficient (R's second column, `97.5 %` by default).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -199,10 +229,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -478,15 +505,293 @@
         }
       }
     ],
-    "warnings": [],
+    "warnings": [
+      {
+        "id": "meta.nan-produced",
+        "when": "a log or square root is taken of a negative value, producing NaN",
+        "message": "NaNs produced",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm-family.noninteger-binomial-counts",
+        "when": "a binomial two-column response has counts that are not whole numbers",
+        "message": "non-integer counts in a binomial glm!",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm-family.noninteger-binomial-successes",
+        "when": "binomial successes weighted by prior weights are not whole numbers",
+        "message": "non-integer #successes in a binomial glm!",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm.no-informative-observations",
+        "when": "no observations with positive weight and nonzero mean derivative remain at an IRLS iteration",
+        "message": "no observations informative at iteration {iteration}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm.nonfinite-coefficients-iteration",
+        "when": "the IRLS coefficients become non-finite at an iteration",
+        "message": "non-finite coefficients at iteration {iteration}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "models.glm.zero-weight-dispersion",
+        "when": "some observations have zero weight while the dispersion is estimated from residuals",
+        "message": "observations with zero weight not used for calculating dispersion",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.inf-replaced-positive",
+        "when": "the function returns positive infinity during the search",
+        "message": "Inf replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.nan-replaced-positive",
+        "when": "the function returns NaN or missing during the search",
+        "message": "NA/NaN replaced by maximum positive value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.neg-inf-replaced-negative",
+        "when": "the function returns negative infinity during the search",
+        "message": "-Inf replaced by maximally negative value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-iterations",
+        "when": "Brent's root or optimum search uses its full iteration budget without converging",
+        "message": "_NOT_ converged in {count} iterations",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "numerics.integrate.not-converged-one-iteration",
+        "when": "Brent's root or optimum search uses its single allowed iteration without converging",
+        "message": "_NOT_ converged in {count} iteration",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm-fit.non-convergence",
+        "when": "the iteratively reweighted least squares fit does not converge",
+        "message": "glm.fit: algorithm did not converge",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm-fit.probabilities-boundary",
+        "when": "a binomial fit has fitted probabilities numerically at 0 or 1",
+        "message": "glm.fit: fitted probabilities numerically 0 or 1 occurred",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm-fit.rates-zero",
+        "when": "a poisson fit has a fitted mean numerically zero (below 10 times machine epsilon)",
+        "message": "glm.fit: fitted rates numerically 0 occurred",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.boundary-stop",
+        "when": "the IRLS iteration stops because the step left the admissible parameter boundary",
+        "message": "glm.fit: algorithm stopped at boundary value",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-inner-loop-3",
+        "when": "step halving fails to reduce the deviance below the previous iterate's deviance",
+        "message": "inner loop 3; cannot correct step size",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-step-divergence",
+        "when": "the deviance at a trial coefficient vector is not finite, forcing step halving",
+        "message": "step size truncated due to divergence",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-step-increasing-deviance",
+        "when": "the deviance rises from the previous iteration without a rank drop, forcing step halving",
+        "message": "step size truncated due to increasing deviance",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.irls-step-out-of-bounds",
+        "when": "fitted linear predictor or mean values fall outside their admissible range, forcing step halving",
+        "message": "step size truncated: out of bounds",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      },
+      {
+        "id": "optim.glm.separation-at-convergence",
+        "when": "the linear predictor still moves substantially at convergence, suggesting separated data",
+        "message": "glm.fit: the linear predictor was still changing at convergence: the data may be separated (no finite maximum likelihood estimates)",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
     "llmModel": "anthropic/claude-haiku-5.5",
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -646,6 +951,7 @@
     "tests": [
       "test/fix135-models.test.ts",
       "test/fuzz135-models.test.ts",
+      "test/fuzz1351-gaps-models.test.ts",
       "test/glmConfint.test.ts",
       "test/glmnb142.test.ts",
       "test/glmnb142edge.test.ts",
@@ -657,6 +963,7 @@
       "test/scaleInvarianceModels.test.ts"
     ],
     "fixtures": [
+      "test/fixtures/fuzz1351/gaps.json",
       "test/fixtures/glmConfint.json"
     ],
     "oracle": [],
@@ -666,9 +973,18 @@
         "fixture": "test/fixtures/glmConfint.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-models",
+        "rFunction": "confint.glm.w4",
+        "cases": 36
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

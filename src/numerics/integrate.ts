@@ -71,6 +71,10 @@ const TOL = Number.EPSILON ** 0.25;
 /**
  * Integral of a function of one variable over a finite or infinite range. Equivalent to R's `integrate()`.
  *
+ * @param f The function to integrate.
+ * @param lower The lower limit of integration.
+ * @param upper The upper limit of integration.
+ * @param options Integration accuracy and subdivision settings.
  * @example
  * ```ts
  * integrate((x) => Math.exp(-x * x / 2), -Infinity, Infinity).value; // 2.506628274115034 (sqrt(2 pi) = 2.5066282746310002)
@@ -150,6 +154,10 @@ export interface OptimizeOptions {
  * {@link setWarningHandler}): "NA/NaN replaced by maximum positive value", "Inf replaced by maximum positive value",
  * "-Inf replaced by maximally negative value" (of the value searched, -f with `maximum`).
  *
+ * @param f The scalar-valued function to minimize or maximize.
+ * @param lower The finite lower endpoint of the search interval.
+ * @param upper The finite upper endpoint of the search interval.
+ * @param options Settings for minimization or maximization and search accuracy.
  * @example
  * ```ts
  * optimize((x) => (x - 1 / 3) ** 2, 0, 1).optimum; // 0.3333333333333333
@@ -274,6 +282,10 @@ function extendIntArg(e: unknown): "no" | "yes" | "downX" | "upX" {
 /**
  * A root of a function of one variable in an interval, by Brent's zeroin. Equivalent to R's `uniroot()`.
  *
+ * @param f The scalar-valued function whose root is sought.
+ * @param lower The lower endpoint of the interval containing the root.
+ * @param upper The upper endpoint of the interval containing the root.
+ * @param options Root-search accuracy, iteration limit, and interval-extension settings.
  * @example
  * ```ts
  * uniroot((x) => x * x - 2, 0, 2, { tol: 1e-12 }).root; // 1.4142135623731364

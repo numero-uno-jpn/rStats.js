@@ -34,6 +34,7 @@ const RARCSINE_KEYS = ["a", "b"] as const;
  * @param alpha Shape.
  * @param options.beta Scale. Default `1`.
  *
+ * @param options The inverse-gamma scale parameter settings.
  * @example
  * ```ts
  * setSeed(1);
@@ -42,7 +43,7 @@ const RARCSINE_KEYS = ["a", "b"] as const;
  *
  * @category Random numbers
  */
-export function rinvgamma(n: number, alpha: number, options: { beta?: number } = {}): number[] {
+export function rinvgamma(n: number, alpha: number, options: { /** Scale parameter. Default `1`. */ beta?: number } = {}): number[] {
   checkOptions(options, RINVGAMMA_KEYS, "rinvgamma"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   alpha = naNumber(alpha); // generated: na-normalize.mjs
@@ -93,7 +94,7 @@ export function rkumar(n: number, a: number, b: number): number[] {
  * @param options Positive scale `a` and shape `b`.
  * @category Random numbers
  */
-export function rpareto(n: number, options: { a?: number; b?: number } = {}): number[] {
+export function rpareto(n: number, options: { /** Positive scale parameter. Default `1`. */ a?: number; /** Positive shape parameter. Default `1`. */ b?: number } = {}): number[] {
   checkOptions(options, RPARETO_KEYS, "rpareto"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs
@@ -118,7 +119,7 @@ export function rpareto(n: number, options: { a?: number; b?: number } = {}): nu
  * @param options Shape parameters: lower bound `a`, upper bound `b`, and mode `c`.
  * @category Random numbers
  */
-export function rtriang(n: number, options: { a?: number; b?: number; c?: number } = {}): number[] {
+export function rtriang(n: number, options: { /** Lower endpoint of the support. Default `-1`. */ a?: number; /** Upper endpoint of the support. Default `1`. */ b?: number; /** Mode of the distribution. Default: the midpoint of `a` and `b`. */ c?: number } = {}): number[] {
   checkOptions(options, RTRIANG_KEYS, "rtriang"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b", "c"]); // generated: na-normalize.mjs
@@ -148,7 +149,7 @@ export function rtriang(n: number, options: { a?: number; b?: number; c?: number
  * @param options Location `mu` and positive scale `sigma`.
  * @category Random numbers
  */
-export function rlaplace(n: number, options: { mu?: number; sigma?: number } = {}): number[] {
+export function rlaplace(n: number, options: { /** Location parameter. Default `0`. */ mu?: number; /** Positive scale parameter. Default `1`. */ sigma?: number } = {}): number[] {
   checkOptions(options, RLAPLACE_KEYS, "rlaplace"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["mu", "sigma"]); // generated: na-normalize.mjs
@@ -177,7 +178,7 @@ export function rlaplace(n: number, options: { mu?: number; sigma?: number } = {
  * @param options Support interval endpoints `a` and `b`.
  * @category Random numbers
  */
-export function rarcsine(n: number, options: { a?: number; b?: number } = {}): number[] {
+export function rarcsine(n: number, options: { /** Lower endpoint of the support interval. */ a?: number; /** Upper endpoint of the support interval. */ b?: number } = {}): number[] {
   checkOptions(options, RARCSINE_KEYS, "rarcsine"); // generated: option-keys.mjs
   n = naNumber(n); // generated: na-normalize.mjs
   options = naOptions(options, [], ["a", "b"]); // generated: na-normalize.mjs

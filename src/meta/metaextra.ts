@@ -8,6 +8,8 @@ import { naNumbers } from "../internal/missing.js";
 import { pchisq } from "../distributions/chisq.js";
 import { pnorm } from "../distributions/normal.js";
 import { pt1 } from "../distributions/t.js";
+import { pf } from "../distributions/f.js";
+import { shiftReference } from "../timeseries/scale.js";
 import { lm } from "../models/lm.js";
 import { extremeEffectScale, rescaleRma, rma, type MetaMethod, type RmaResult } from "../models/metaAnalysis.js";
 import { metaCore, type MetaCommonOptions, type MetaResult } from "./metagen.js";
@@ -133,7 +135,7 @@ export interface MetaSubgroupResult extends DataUsageResult {
  * @param options Common meta-analysis settings; `tauCommon` requests a common between-study variance across subgroups.
  * @category Meta-analysis
  */
-export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { tauCommon?: boolean } = {}): MetaSubgroupResult {
+export function metaSubgroup(overall: MetaResult, subgroup: readonly (string | number)[], refit: (rows: number[]) => MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Whether to estimate one common between-study variance across the subgroups; defaults to false. */ tauCommon?: boolean } = {}): MetaSubgroupResult {
   checkOptions(options, META_SUBGROUP_KEYS, "metaSubgroup"); // generated: option-keys.mjs
   if (subgroup.length !== overall.TE.length) throw new RangeError("metaSubgroup: one subgroup per study");
   const ok = new Set(finiteIdx(overall));
@@ -225,7 +227,10 @@ interface MetabiasCounts {
 
 /** Options for tests of funnel-plot asymmetry. */
 interface MetabiasOptions {
-  /** Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests. */
+  /**
+   * Test method: Egger, Begg, Thompson, or the binary-outcome Harbord/Peters tests. Default, as meta: Harbord for the
+   * odds ratio of a binary outcome (`counts` given), else Egger.
+   */
   method?: "Egger" | "Begg" | "Thompson" | "Harbord" | "Peters";
   /** Per-study 2 x 2 event counts, required for Harbord and Peters. */
   counts?: MetabiasCounts;
@@ -253,7 +258,9 @@ export function metabias(m: MetaResult, options: MetabiasOptions = {}): Metabias
 }
 
 function metabiasTest(m: MetaResult, options: Parameters<typeof metabias>[1] & object): Omit<MetabiasResult, "warnings"> {
-  const method = options.method ?? "Egger"; const idx = finiteIdx(m); const k = idx.length;
+  // (the default, as meta: Harbord for a binary outcome with the odds ratio, here where the counts are given, else
+  // Egger; 1.47.0 W4, fuzz1351-gaps-meta: Egger always)
+  const method = options.method ?? (options.counts !== undefined && m.sm === "OR" ? "Harbord" : "Egger"); const idx = finiteIdx(m); const k = idx.length;
   if (k < 3) throw new RangeError("metabias: at least three studies");
   // TE and seTE divided by a power of two beyond 2^+-200 (the statistics do not depend on it; log 110)
   const cs = extremeEffectScale(idx.map((i) => m.TE[i]!), idx.map((i) => m.seTE[i]!));
@@ -321,16 +328,45 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
   // column was dropped before); an infinite one stops in rma with metafor's message
   const idx = finiteIdx(m).filter((i) => !mods[i]!.some(Number.isNaN));
   // TE and seTE divided by a power of two beyond 2^+-200 before squaring, the fit mapped back (log 110)
-  const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!); const c = extremeEffectScale(te, se);
-  const r = unreported(() => rma(te.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: idx.map((i) => [...mods[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}) }));
+  const te = idx.map((i) => m.TE[i]!), se = idx.map((i) => m.seTE[i]!);
+  // 1.47.0 (W3, UNRESOLVED-Cmeta-1): effects near 1e294 beside standard errors near 1e-7 gave one scale from both
+  // (2^975), under which (seTE / c)^2 fell to 0 and rma refused the "zero" variances. Where the effects' scale would
+  // push a positive variance below the normal range, the effects are taken relative to a common value first (the
+  // first effect when all are equal, else shiftReference's), so that their scale is that of their deviations, and the
+  // value is added back to the intercept (metareg's model always has one): constant effects 3.09e293 then fit with
+  // R's standard errors (R's slope 1.8e277 is rounding noise of the constant, D1528). Ordinary data keep the fit as it was.
+  const underflows = (c: number): boolean => c !== 1 && se.some((s) => s > 0 && (s / c) ** 2 < 2 ** -1022);
+  const t0 = underflows(extremeEffectScale(te, se)) ? (te.every((t) => t === te[0]) ? te[0]! : shiftReference(te)) : 0;
+  const ted = t0 === 0 ? te : te.map((t) => t - t0); const c = extremeEffectScale(ted, se);
+  // effects that differ by more than 2^1000 times their standard errors (QE and tau2 beyond the doubles; R stops with
+  // "singular matrix 'a' in solve"): a plain error instead of rma's about the variances that fell to 0 here
+  if (c !== 1 && se.some((s) => s > 0 && (s / c) ** 2 === 0))
+    throw new RangeError("metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented");
+  const r0 = unreported(() => rma(ted.map((t) => t / c), se.map((s) => (s / c) ** 2), { method: m.methodTau as MetaMethod, mods: idx.map((i) => [...mods[i]!]), ...(m.methodRandomCi === "HK" ? { test: "knha" as const } : {}) }));
+  const scaled = rescaleRma(r0, c, te, se.map((s) => s * s));
   // metafor's note on the studies left out, before the fit's own warnings (experiments/check134-meta-log.md, 3-4)
-  const n = m.TE.length - idx.length; const res = rescaleRma(r, c, te, se.map((s) => s * s));
+  const n = m.TE.length - idx.length; const res = t0 === 0 ? scaled : addToIntercept(c === 1 ? { ...scaled, yi: [...te] } : scaled, t0);
   if (n > 0) res.warnings = [`${n} ${n === 1 ? "study" : "studies"} with NAs omitted from model fitting.`, ...res.warnings];
   // (dataUsage, 1.46.0: the studies without weight in m, and those with a missing moderator)
   const usage = new Usage("study", m.TE.length);
   for (const d of usageOf(withStudies({ TE: m.TE, seTE: m.seTE }))!.dropped) for (const i of d.rows) usage.drop(i, d.reason, d.variable);
   mods.forEach((row, i) => { if (row.some(Number.isNaN)) usage.drop(i, "missing", "mods"); });
   return reported("metareg", attachUsage(res, usage));
+}
+
+/** The fit of y - t0 (with an intercept) expressed on y: t0 added to the intercept, its test redone (metareg, 1.47.0). */
+function addToIntercept(r: RmaResult, t0: number): RmaResult {
+  const list = (z: number | number[]): number[] => (Array.isArray(z) ? [...z] : [z]);
+  const one = (z: number[]): number | number[] => (z.length === 1 ? z[0]! : z);
+  const se = list(r.se), zval = list(r.zval), pval = list(r.pval), lb = list(r["ci.lb"]), ub = list(r["ci.ub"]);
+  const rows = (r.beta.rows as number[][]).map((row) => [...row]);
+  const df = r.k - r.p, b0 = rows[0]![0]! + t0, z = b0 / se[0]!;
+  rows[0]![0] = b0; zval[0] = z; lb[0] = lb[0]! + t0; ub[0] = ub[0]! + t0;
+  pval[0] = 2 * (r.test === "z" ? pnorm(-Math.abs(z)) : pt1(-Math.abs(z), df, true, false));
+  // with the intercept alone (the moderators dropped as redundant) QM tests the intercept
+  const qm = r.p === 1 ? z * z : r.QM;
+  const qmp = r.p === 1 ? (r.test === "z" ? pchisq(qm, 1, { lowerTail: false }) : pf(qm, 1, df, { lowerTail: false })) : r.QMp;
+  return { ...r, beta: { ...r.beta, rows }, zval: one(zval), pval: one(pval), "ci.lb": one(lb), "ci.ub": one(ub), QM: qm, QMp: qmp };
 }
 
 /**
@@ -342,6 +378,8 @@ export function metareg(m: MetaResult, mods: readonly (readonly number[])[]): Rm
 export interface MetaInfluenceResult extends DataUsageResult {
   /** Study labels, in the order of the leave-one-out or cumulative steps. */
   studlab: string[];
+  /** Number of studies with usable data in each refitted step. */
+  k: number[];
   /** The operation represented by each row: omit one study or add one study. */
   action: "omit" | "add";
   /** Summary measure of the pooled estimates. */
@@ -390,7 +428,7 @@ function refitOf(m: MetaResult): ((rows: readonly number[], over: MetaCommonOpti
  * with weight among the rows.
  */
 function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "random", options: MetaCommonOptions & { pooled?: unknown }): Omit<MetaInfluenceResult, "studlab" | "action"> {
-  const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
+  const out: Omit<MetaInfluenceResult, "studlab" | "action"> = { k: [], TE: [], seTE: [], lower: [], upper: [], pval: [], tau2: [], I2: [], warnings: (m.warnings ?? []).slice() };
   const { pooled: _pooled, ...given } = options; void _pooled;
   // 1.44.3 (K4): the fit's levelMa too, as meta (the steps were at 0.95 whatever m used)
   const opt: MetaCommonOptions = { methodTau: m.methodTau, methodRandomCi: m.methodRandomCi, levelMa: m.levelMa, ...given };
@@ -400,8 +438,8 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
     // (without the tau2 interval, which the steps do not report: 1.34.1, BUG-meta-25, a metainf of 40 studies took 10 s)
     const f = refit !== undefined && all.length > 0 ? refit(all, given) : metaCore(rows.map((i) => m.TE[i]!), rows.map((i) => m.seTE[i]!), { ...opt, noTauCi: true });
     const p = pooled === "common" ? "common" : "random";
-    out.TE.push(f[`TE.${p}`]); out.seTE.push(f[`seTE.${p}`]); out.lower.push(f[`lower.${p}`]); out.upper.push(f[`upper.${p}`]); out.pval.push(f[`pval.${p}`]);
-    out.tau2.push(rows.length > 1 ? f.tau2 : NaN); out.I2.push(f.I2);
+    out.k.push(f.k); out.TE.push(f[`TE.${p}`]); out.seTE.push(f[`seTE.${p}`]); out.lower.push(f[`lower.${p}`]); out.upper.push(f[`upper.${p}`]); out.pval.push(f[`pval.${p}`]);
+    out.tau2.push(f.k > 1 ? f.tau2 : NaN); out.I2.push(f.k > 1 ? f.I2 : NaN);
   }
   return out;
 }
@@ -418,7 +456,7 @@ function sequenceOf(m: MetaResult, subsets: number[][], pooled: "common" | "rand
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METAINF_KEYS, "metainf"); // generated: option-keys.mjs
   // one step per study; omitting a study without weight gives the full fit (meta: experiments/check134-meta-log.md, 1, 3)
   const all = m.TE.map((_, i) => i);
@@ -437,7 +475,7 @@ export function metainf(m: MetaResult, options: Omit<MetaCommonOptions, "studlab
  * @param options Common meta-analysis settings and the pooled estimate (`common` or `random`) to report at each step.
  * @category Meta-analysis
  */
-export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { pooled?: "common" | "random" } = {}): MetaInfluenceResult {
+export function metacum(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Pooled estimate to report at each step: common-effect (default) or random-effects. */ pooled?: "common" | "random" } = {}): MetaInfluenceResult {
   checkOptions(options, METACUM_KEYS, "metacum"); // generated: option-keys.mjs
   // one step per study; adding a study without weight repeats the step before (NaN when there is none yet: meta,
   // experiments/check134-meta-log.md, 1, 3)
@@ -527,7 +565,7 @@ export interface TrimfillResult extends DataUsageResult {
  * @param options Common meta-analysis settings plus the side to fill and maximum iteration count.
  * @category Meta-analysis
  */
-export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { side?: "left" | "right"; maxiter?: number } = {}): TrimfillResult {
+export function trimfill(m: MetaResult, options: Omit<MetaCommonOptions, "studlab"> & { /** Side of the funnel plot to fill; when omitted, it is selected from the estimated asymmetry. */ side?: "left" | "right"; /** Maximum number of iterations; default `100`. */ maxiter?: number } = {}): TrimfillResult {
   checkOptions(options, TRIMFILL_KEYS, "trimfill"); // generated: option-keys.mjs
   // TE and seTE divided by a power of two beyond 2^+-200 for the trimming (k0 does not depend on it), the filled
   // studies mapped back (log 110)

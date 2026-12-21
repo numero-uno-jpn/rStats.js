@@ -29,6 +29,11 @@ SciPy (`scipy.stats`、`scipy.special`、`scipy.linalg`) は移植元のコー�
 
 ## 現状
 
+1.47.0: 当面の完成版 (briefs/w147/completion-plan.ja.md)。警告の 8 言語の訳 (`translateWarning`、`format` の警告の一覧) と
+APA 形式の結果の文 (`report`)。R との照合で残っていた誤りと数の違いを直し、乱数の照合の UNRESOLVED の差は、直すか理由つきで
+記録するか絞り込んだ。照合の一覧のすべての選択肢と値を新しい分野 `gaps` で R と照合し、rStats-CS の説明を埋めた。差異 D1495〜D1554。
+experiments/w147-log.md。
+
 1.46.0: アプリ (rStats Studio・rstats-ui 0.2.0) のための版。`levels` で、2 値・多値の入力の符号を値で指定する ("dead"/"alive"、対照群、
 順序のある応答の並び。64 関数)。`dataUsage` で、すべての検定・当てはめ・当てはめから作る結果が、数えた単位・使った数・除いた数を
 理由と行ごとに報告する。rStats-CS に、データの入力の役割と受けられる尺度と、2597 のエラーの条件ごとの実行前の検査の規則
@@ -198,7 +203,7 @@ style をすべて (ユーザーの決定、2026-12-08: 案どおりの範囲)�
 回帰: MASS の `glm.nb` とその分布族 (lme4 の `glmer.nb` は含めない)。1.42.0 で完了。2026-12-04 の計画の残りの候補: 相関のある
 誤差と反復測定 (nlme の `gls`・`lme`)、ブートストラップ (boot の `boot`・`boot.ci`)、一般化加法モデル (mgcv の `gam`)。この 3 つの
 間の順番は未定。1.42.0 で見つかった小さな候補: glm の当てはめに対する car の `Anova` (rStats.js の `Anova` は lm だけ)、負の二項の
-分布族の survey の `svyglm` (D1418)、最小の手前で収束と報告しうる glm の半減 (D1419)。その後 (1.44.0、ユーザーの決定
+分布族の survey の `svyglm` (D1418) (最小の手前で収束と報告するように見えた glm の半減 D1419 は、1.42.1 で R の丸めと分かった)。その後 (1.44.0、ユーザーの決定
 2026-12-11) EZR と ReactiveStat のメニューを覆う **標本サイズと検出力**: TrialSize、WebPower、選択デザイン。1.44.0 で完了。
 ReactiveStat が次に目指す G*Power の全範囲は、後の版の候補。
 

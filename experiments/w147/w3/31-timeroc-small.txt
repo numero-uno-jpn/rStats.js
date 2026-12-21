@@ -1,0 +1,72 @@
+W1 times 1, 4 (1: before every time) 
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: NAs introduced by coercion to integer range 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1 4 | TP NA 0 | PPV NA 0 | Stats ncol 6 
+W2 times 1.6, 4 (1.6: after a censoring, no event yet) 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 4 | TP NA 0 | PPV NA 0 | Stats ncol 6 
+W3 times 2, 4 (2: after the cause-2 event, no case) 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 2 4 | TP NA 0 | PPV NA 0 | Stats ncol 6 
+W4 times 3, 4 (cases at both) 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 3 4 | TP 0 0 | PPV 0 0 | Stats ncol 6 
+W5 times 4 (single) 
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: NAs introduced by coercion to integer range 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 0 4 | TP NA 0 | PPV NA 0 | Stats ncol 6 
+W6 no competing, times 1.6, 4 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 4 | TP NA 0 | PPV NA 0 | Stats ncol 5 
+W7 no competing, times 1, 4 
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: NAs introduced by coercion to integer range 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1 4 | TP NA 0 | PPV NA 0 | Stats ncol 5 
+W8 no competing, times 1.6, 4, cut above all (no positive) 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 4 | TP NA 0 | PPV NA NaN | Stats ncol 5 
+W9 no competing, times 1, 4, cut above all (no positive) 
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: NAs introduced by coercion to integer range 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1 4 | TP NA 0 | PPV NA NaN | Stats ncol 5 
+W10 no competing, times 1.6, 4, constant marker at the cut 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 4 | TP NA 0 | PPV NA NaN | Stats ncol 5 
+W11 no competing, times 1, 4, constant marker at the cut 
+  warning: no non-missing arguments to max; returning -Inf 
+  warning: NAs introduced by coercion to integer range 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1 4 | TP NA 0 | PPV NA NaN | Stats ncol 5 
+P1 no competing, times 1.6, 4, positives exist 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 4 | TP NA 0 | PPV NA 0 | Stats ncol 5 
+P2 no competing, times 1.6, 4, no positive 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 4 | TP NA 0 | PPV NA NaN | Stats ncol 5 
+P3 competing, times 2, 4, positives exist 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 2 4 | TP NA 0 | PPV NA 0 | Stats ncol 6 
+P4 cause 2 never before the times (cause = 2), times 1.6, 1.7 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 1.6 1.7 | TP NA NA | PPV NA NA | Stats ncol 5 
+C SeSpPPVNPV times 3 4 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 3 4 | TP 1 1 | PPV 0.17241379 0.2173913 | Stats ncol 5 
+C timeROC times 3 4 
+  names TP,FP,AUC,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 3 
+C SeSpPPVNPV times 3 5 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 3 5 | TP 1 1 | PPV 0.17241379 0.47826087 | Stats ncol 5 
+C timeROC times 3 5 
+  names TP,FP,AUC,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 3 
+C SeSpPPVNPV times 3 6 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 3 6 | TP 1 1 | PPV 0.17241379 0.47826087 | Stats ncol 6 
+C timeROC times 3 6 
+  names TP,FP_1,AUC_1,FP_2,AUC_2,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 4 
+C SeSpPPVNPV times 6 3 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 3 6 | TP 1 1 | PPV 0.17241379 0.47826087 | Stats ncol 6 
+C timeROC times 6 3 
+  names TP,FP_1,AUC_1,FP_2,AUC_2,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 4 
+C SeSpPPVNPV times 4.5 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 0 4.5 | TP NA 1 | PPV NA 0.37931034 | Stats ncol 5 
+C timeROC times 4.5 
+  names TP,FP,AUC,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 3 
+C SeSpPPVNPV times 5 
+  names TP,FP,PPV,NPV,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 0 5 | TP NA 1 | PPV NA 0.47826087 | Stats ncol 5 
+C timeROC times 5 
+  names TP,FP,AUC,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 3 
+C SeSpPPVNPV times 5.5 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 0 5.5 | TP NA 1 | PPV NA 0.37931034 | Stats ncol 6 
+C timeROC times 5.5 
+  names TP,FP_1,AUC_1,FP_2,AUC_2,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 4 
+C SeSpPPVNPV times 5 7 
+  names TP,FP_1,FP_2,PPV,NPV_1,NPV_2,Stats,inference,computation_time,iid,n,times,weights,cutpoint | times 5 7 | TP 1 1 | PPV 0.47826087 0.48571429 | Stats ncol 6 
+C timeROC times 5 7 
+  names TP,FP_1,AUC_1,FP_2,AUC_2,times,CumulativeIncidence,survProb,n,Stats,weights,inference,computation_time,iid | Stats ncol 4 

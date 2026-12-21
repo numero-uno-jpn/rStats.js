@@ -44,10 +44,10 @@
     "en": "`\"text\"` (default, for a console or a `<pre>`) or `\"markdown\"`.",
     "ja": "`\"text\"` (既定。コンソールや `<pre>` 向け) または `\"markdown\"`。"
   },
-  "FormatOptions.backtransf#summary": {
-    "hash": "45a4fbccb845",
-    "en": "Keep logarithmic effect measures on their original scale instead of exponentiating ratio measures. Default `true`.",
-    "ja": "対数尺度の効果量を指数変換せず、元の尺度で表示します。既定は `true` です。"
+  "FormatOptions.backtransf#@deprecated": {
+    "hash": "713d9ec6b422",
+    "en": "Alias for `exponentiate`: `true` means `\"auto\"`, `false` means `\"never\"`. Cannot be combined with `exponentiate`.",
+    "ja": "`exponentiate` の別名です。`true` は `\"auto\"`、`false` は `\"never\"` を意味します。`exponentiate` と同時には指定できません。"
   },
   "FormatOptions.digits#summary": {
     "hash": "fadfad5338ed",
@@ -59,6 +59,11 @@
     "en": "Add explanations of what is shown (where the locale has them). Default `false`.",
     "ja": "表示したものの説明を足す (言語の辞書にあるとき)。既定は `false`。"
   },
+  "FormatOptions.exponentiate#summary": {
+    "hash": "67541a4f464a",
+    "en": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+    "ja": "メタ分析の効果尺度です。auto は既知の比率尺度のみを指数変換し、always はすべての TE と CI を指数変換し、never は元の尺度を維持します。既定は auto です。"
+  },
   "FormatOptions.full#summary": {
     "hash": "0896df866d9b",
     "en": "Show long vectors and nested objects too. Default `false` (they are listed by name).",
@@ -69,6 +74,61 @@
     "en": "The words to use: English by default, `localeJa()`, or a locale of your own.",
     "ja": "使う語: 既定は英語。`localeJa()` または独自の言語の辞書。"
   },
+  "ReportEffectSize#summary": {
+    "hash": "73d5204d6434",
+    "en": "An explicitly supplied effect-size result; never inferred from the primary test.",
+    "ja": "呼び出し側が明示して渡す効果量の結果です。主な検定から推し量ることはしません。"
+  },
+  "ReportOptions#summary": {
+    "hash": "fd09000faa13",
+    "en": "Options of {@link report}.",
+    "ja": "{@link report} のオプションです。"
+  },
+  "ReportOptions.as#summary": {
+    "hash": "6be3e1c4688c",
+    "en": "Plain text (default) or Markdown with statistical symbols italicized.",
+    "ja": "プレーンテキスト (既定) または統計記号をイタリック体にした Markdown です。"
+  },
+  "ReportOptions.digits#summary": {
+    "hash": "a82420e59e64",
+    "en": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
+    "ja": "統計量、推定値、信頼限界の小数点以下の桁数です (1〜8、既定は 2)。"
+  },
+  "ReportOptions.effectSize#summary": {
+    "hash": "6c29b386a0ec",
+    "en": "An effect-size result explicitly associated by the caller with the primary result.",
+    "ja": "呼び出し側が主結果に明示的に関連付けた効果量の結果です。"
+  },
+  "ReportOptions.exponentiate#summary": {
+    "hash": "af051f17358c",
+    "en": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
+    "ja": "メタ分析の TE と信頼限界を指数変換するかどうかです。既定は auto です。"
+  },
+  "ReportOptions.locale#summary": {
+    "hash": "249be9347367",
+    "en": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
+    "ja": "組み込みの 8 つの言語のいずれかです。それ以外の言語タグでは、レポートの文言に英語を使用します。既定は英語です。"
+  },
+  "ReportOptions.pDigits#summary": {
+    "hash": "cd6b2a032739",
+    "en": "Decimal places for exact p-values (2 or 3; default 3).",
+    "ja": "正確な p 値の小数点以下の桁数です (2 または 3、既定は 3)。"
+  },
+  "ReportOptions.pooled#summary": {
+    "hash": "c2e2f2036281",
+    "en": "Required for MetaResult: choose the common- or random-effects estimate.",
+    "ja": "MetaResult では必須です。共通効果モデルまたは変量効果モデルの推定値を選択します。"
+  },
+  "ReportOptions.style#summary": {
+    "hash": "33f352de5165",
+    "en": "APA 7 result wording and number conventions. Default \"apa\".",
+    "ja": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は \"apa\" です。"
+  },
+  "ReportStyle#summary": {
+    "hash": "034e8092f1ad",
+    "en": "The citation style used to format statistical results.",
+    "ja": "統計の結果を整える書式 (引用の様式) です。"
+  },
   "Text#summary": {
     "hash": "68316416d5cf",
     "en": "A final string, or a key of the locale's dictionaries (a label, a message with parameters, a term carried by a\nresult, an explanation), or a join of such texts.",
@@ -78,6 +138,16 @@
     "hash": "f2167be5edf2",
     "en": "⟦code1⟧",
     "ja": "⟦code1⟧"
+  },
+  "format#@param options": {
+    "hash": "ed14c99c0b53",
+    "en": "Output format, locale, numeric precision, detail, and effect-scale settings.",
+    "ja": "出力形式、ロケール、数値の精度、詳細度、効果尺度の設定です。"
+  },
+  "format#@param x": {
+    "hash": "1bfd5e685bea",
+    "en": "Statistical result or other value to render as readable text.",
+    "ja": "読みやすいテキストに整形する統計結果またはその他の値です。"
   },
   "format#summary": {
     "hash": "d609b4392b43",
@@ -164,10 +234,45 @@
     "en": "The Chinese (Simplified) words of {@link format} and {@link print}: pass `{ locale: localeZh() }`. Machine-translated and\nchecked against jamovi's translation; a word it lacks is taken from English.\nNot an R function.",
     "ja": "{@link format} と {@link print} の中国語 (簡体字) の語です。`{ locale: localeZh() }` と渡します。機械翻訳し、jamovi の訳と照合しました。辞書にない語は英語になります。\nR の関数ではありません。"
   },
+  "print#@param options": {
+    "hash": "ed14c99c0b53",
+    "en": "Output format, locale, numeric precision, detail, and effect-scale settings.",
+    "ja": "出力形式、ロケール、数値の精度、詳細度、効果尺度の設定です。"
+  },
+  "print#@param x": {
+    "hash": "937b4e3dccbd",
+    "en": "Statistical result or other value to print.",
+    "ja": "出力する統計結果またはその他の値です。"
+  },
   "print#summary": {
     "hash": "2986739c0829",
     "en": "Writes {@link format}'s text to the console, then the hints for the programmer in English (the properties not\nshown and how to show them), which are not part of the text.\nNot an R function. It is the counterpart of print in R.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
     "ja": "{@link format} の文字をコンソールに書き、その後に、プログラムを書く人への案内 (表示していない項目とその出し方) を英語で書きます。案内は文字には含まれません。\nR の関数ではありません。R の print にあたります。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+  },
+  "report#@param options": {
+    "hash": "430b6e67e742",
+    "en": "Reporting style, locale, numeric precision, pooled model, and effect-scale settings.",
+    "ja": "報告形式、ロケール、数値の精度、統合モデル、効果尺度の設定です。"
+  },
+  "report#@param result": {
+    "hash": "634050654be5",
+    "en": "Supported statistical result whose stored values are rendered as an APA-style sentence.",
+    "ja": "保存された値を APA 形式の文に整形する、対応済みの統計結果です。"
+  },
+  "report#@throws[0]": {
+    "hash": "79dda6b432c4",
+    "en": "RangeError for invalid options or a meta-analysis without an explicit pooled model.",
+    "ja": "オプションが無効な場合、または併合モデルを明示せずにメタ分析を指定した場合に RangeError を投げます。"
+  },
+  "report#@throws[1]": {
+    "hash": "717678f9fcb4",
+    "en": "TypeError when the result shape is unsupported or lacks the fields needed for a truthful report.",
+    "ja": "結果の形式がサポートされていない場合、または正確なレポートに必要なフィールドが不足している場合に TypeError を投げます。"
+  },
+  "report#summary": {
+    "hash": "dbd1c7baae97",
+    "en": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "対応する統計の結果を、APA の書式の 1 文にします。結果が持つ値を整えるだけで、検定の推定値から効果量を推し量ったり、統計量を計算し直したりはしません。\nR の関数ではありません。\n使い方: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
   },
   "resolveText#@example": {
     "hash": "f2167be5edf2",
@@ -199,9 +304,39 @@
     "en": "A text of {@link toBlocks}' blocks in the words of a locale, as {@link format} writes it: a label, a term, a message\nwith its parameters, a join or an explanation looked up in the locale, and a word the locale lacks taken from English.\nNot an R function. With {@link toBlocks}, it is what a renderer of one's own (HTML, a spreadsheet) needs.",
     "ja": "{@link toBlocks} のブロックの文字を、locale の言葉にして {@link format} と同じように書きます。ラベル・語・差し込みのある文・つなぎ・説明を locale で引き、locale にない語は英語から取ります。\nR の関数ではありません。{@link toBlocks} とあわせて、独自の描画 (HTML・表計算) に必要なものです。"
   },
+  "toBlocks#@param options": {
+    "hash": "a4dda6ea2eea",
+    "en": "Text, locale, detail, and effect-scale settings for the blocks.",
+    "ja": "ブロックのテキスト、ロケール、詳細度、効果尺度の設定です。"
+  },
+  "toBlocks#@param x": {
+    "hash": "76a56ff6e3cb",
+    "en": "Statistical result or other value to convert into structured output blocks.",
+    "ja": "構造化された出力ブロックに変換する統計結果またはその他の値です。"
+  },
   "toBlocks#summary": {
-    "hash": "72d241c0d86b",
-    "en": "The language-neutral blocks of a result (headings, lines, fields, tables), for a renderer of your own.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
-    "ja": "結果の、言語に依らないブロック (見出し・行・項目・表)。独自の描画に使います。\nR の関数ではありません。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+    "hash": "44f3634b9198",
+    "en": "The blocks of a result (headings, lines, fields, tables and lists), for a renderer of your own. Warning-list items are translated when a locale is supplied.\nNot an R function.\nHow to use it and how its text differs from R's print: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "結果のブロック (見出し・行・項目・表・リスト) を返します。独自の描画に使います。言語を指定すると、警告リストの項目は翻訳されます。\nR の関数ではありません。\n使い方と、表示の文字が R の print と違う点: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
+  },
+  "translateWarning#@param locale": {
+    "hash": "8ea4606a7949",
+    "en": "The locale whose translation is requested. Defaults to English.",
+    "ja": "翻訳先の言語。省略時は英語です。"
+  },
+  "translateWarning#@param message": {
+    "hash": "f4da54eb5034",
+    "en": "The original English warning.",
+    "ja": "元の英語の警告文。"
+  },
+  "translateWarning#@returns": {
+    "hash": "45b19ab562b8",
+    "en": "The translated warning, or the original message when it is not catalogued.",
+    "ja": "翻訳後の警告文。カタログにない場合は元の文を返します。"
+  },
+  "translateWarning#summary": {
+    "hash": "88de40f4c222",
+    "en": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "ja": "組み込みのカタログにある警告の文を、まるごと訳します。カタログにない文は、そのまま返します。\nR の関数ではありません。\n使い方: 分析の手引きの 12 章 (docs/ja/guide/12-printing-results.md)。"
   }
 }

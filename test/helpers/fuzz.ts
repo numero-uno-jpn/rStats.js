@@ -429,6 +429,10 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
     for (const c of cases) audited[c.fn] ??= 1;
     return audited;
   }
+  // FUZZ_SKIP_KNOWN=<regular expression>: the known differences whose reason matches it are left out (their cases then
+  // show as unexpected; with FUZZ_DUMP, the triage of one item)
+  const skipRe = process.env.FUZZ_SKIP_KNOWN ? new RegExp(process.env.FUZZ_SKIP_KNOWN) : undefined;
+  const skipKnown = (k: KnownFuzz): boolean => skipRe?.test(k.reason) ?? false;
   const counts: Record<string, number> = {};
   try {
     const unexpected: string[] = [];
@@ -450,7 +454,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
         ? compareCall(r, () => f.call(c.input, camelOptions(c.opts, f.keepStrings)), options)
         : compareCall(mapR(r, f.map), () => mapFields(f.call(c.input, camelOptions(c.opts, f.keepStrings)), f.map!), options);
       if (bad.length === 0) return;
-      const k = known.find((x) => x.fn === c.fn && x.when(c));
+      const k = known.find((x) => x.fn === c.fn && !skipKnown(x) && x.when(c));
       if (k === undefined) unexpected.push(`${label(c, i)}: ${bad.join("; ")}`);
       else used.add(k);
       if (process.env.FUZZ_SUMMARY) {
@@ -473,7 +477,7 @@ export function checkFuzz(experiment: string, calls: Record<string, FuzzCall>, k
       }
     });
     if (process.env.FUZZ_SUMMARY) writeSummary(part === undefined ? experiment : `${experiment}.${part.name}`, kinds, part === undefined ? cases.length : cases.filter(part.select).length);
-    const stale = known.filter((k) => !used.has(k) && k.optional !== true).map((k) => `${k.fn}: ${k.reason}`);
+    const stale = known.filter((k) => !used.has(k) && k.optional !== true && !skipKnown(k)).map((k) => `${k.fn}: ${k.reason}`);
     // FUZZ_DUMP=<dir>: the differing cases of each experiment written out for the triage (<dir>/<experiment>.json)
     if (process.env.FUZZ_DUMP) writeFileSync(`${process.env.FUZZ_DUMP}/${experiment}.json`, JSON.stringify({ unexpected, stale }, null, 1));
     expect(unexpected, "differences from R not listed as known").toEqual([]);

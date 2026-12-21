@@ -440,7 +440,9 @@ function curve(data: Data, at: AtTime, inGroup: (r: number) => boolean, cuts: re
     while (p < idx.length && marker[idx[p]!]! > c) acc += at.w[idx[p++]!]!;
     out.push(acc / tot);
   }
-  out.push(1);
+  // the cut below every marker: 1, or 0/0 (NaN, as timeROC's NA) when the group is empty at that time (no case of
+  // the cause, no control left; 1.47.0, W3 UNRESOLVED-Ctd-2: it was 1 whatever the group)
+  out.push(tot > 0 ? 1 : NaN);
   return out;
 }
 
@@ -1244,9 +1246,9 @@ export interface SeSpPPVNPVResult extends DataUsageResult {
   inference?: SeSpPPVNPVInference;
   /**
    * R's warnings, each once, in R's order (an empty array when there are none). With `iid`, R's "no non-missing
-   * arguments to max; returning -Inf" and "NAs introduced by coercion to integer range" when an evaluation time has no
-   * case, or when there is a single time (R adds the time 0, which has none; experiments/check134-C2-roc2.json); the
-   * results here are those of the times given.
+   * arguments to max; returning -Inf" and "NAs introduced by coercion to integer range" when an evaluation time is
+   * before every observed time, or when there is a single time (R adds the time 0; experiments/check134-C2-roc2.json,
+   * experiments/w147/w3/31-timeroc-small.R); the results here are those of the times given.
    */
   warnings: string[];
 }
@@ -1334,7 +1336,10 @@ export function seSpPPVNPV(cutpoint: number, time: readonly number[], delta: rea
     stats: res.map((r) => r.stats),
     weights,
     ...(inference ? { inference } : {}),
-    warnings: iid && (p.times.length === 1 || res.some((r) => r.stats.cases === 0))
+    // (R's warnings come with a time before every observed time, not with every time without a case: 1.47.0, W3,
+    // UNRESOLVED-Ctd-2, experiments/w147/w3/31-timeroc-small.R and 31b: a time after a censoring or after an event of
+    // another cause but before the first case gives none; a time equal to the first observed time none)
+    warnings: iid && (p.times.length === 1 || p.times.some((t) => !(data.u[0]! <= t)))
       ? ["no non-missing arguments to max; returning -Inf", "NAs introduced by coercion to integer range"] : [],
   }, columnsUsage(time.length, { time, delta, marker, otherMarkers: options.otherMarkers })));
 }

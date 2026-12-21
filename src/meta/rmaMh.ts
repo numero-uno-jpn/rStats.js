@@ -213,8 +213,13 @@ function prepare(measure: RmaMhMeasure | "PETO", options: RmaMhOptions) {
   } else {
     if (options.ai === undefined || options.ci === undefined) throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
     a = Array.from(options.ai, Number); c = Array.from(options.ci, Number);
-    if (options.bi !== undefined && options.di !== undefined) { b = Array.from(options.bi, Number); d = Array.from(options.di, Number); }
-    else if (options.n1i !== undefined && options.n2i !== undefined) { b = Array.from(options.n1i, (n, i) => Number(n) - a[i]!); d = Array.from(options.n2i, (n, i) => Number(n) - c[i]!); }
+    // (each group's non-events or its size, independently: bi with n2i as metafor; 1.47.0 W4, fuzz1351-gaps-meta: the
+    // mixed forms were an error)
+    if (options.bi !== undefined) b = Array.from(options.bi, Number);
+    else if (options.n1i !== undefined) b = Array.from(options.n1i, (n, i) => Number(n) - a[i]!);
+    else throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
+    if (options.di !== undefined) d = Array.from(options.di, Number);
+    else if (options.n2i !== undefined) d = Array.from(options.n2i, (n, i) => Number(n) - c[i]!);
     else throw new TypeError("missing required arguments (ai, bi, ci and di, or ai, ci, n1i and n2i)");
   }
   const kAll = a.length;
@@ -336,8 +341,10 @@ function finish(fit: Omit<RmaMhResult, "zval" | "pval" | "ci.lb" | "ci.ub" | "QE
  * @param options The tables (or counts and person-times), the measure, the continuity corrections and the level.
  * @returns The pooled estimate (on the log scale for ratios), its test and interval, Q, I², H² and the tests.
  * @example
+ * ```ts
  * const f = rmaMh({ measure: "OR", ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });
  * Math.exp(f.beta); // the pooled odds ratio
+ * ```
  * @category Meta-analysis
  */
 export function rmaMh(options: RmaMhOptions): RmaMhResult {
@@ -446,8 +453,10 @@ export function rmaMh(options: RmaMhOptions): RmaMhResult {
  * @param options The 2x2 tables, the continuity corrections and the level.
  * @returns The pooled log odds ratio, its test and interval, and the test of heterogeneity.
  * @example
+ * ```ts
  * const f = rmaPeto({ ai: [4, 6, 3], bi: [119, 300, 228], ci: [11, 29, 11], di: [128, 274, 209] });
  * Math.exp(f.beta); // Peto's pooled odds ratio
+ * ```
  * @category Meta-analysis
  */
 export function rmaPeto(options: RmaPetoOptions): RmaMhResult {

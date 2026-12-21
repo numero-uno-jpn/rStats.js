@@ -1,0 +1,54 @@
+== d5 MAD huber 
+case weights                       coef -1.50922152004 1.8647770756 | s 1.25195618153365 | conv TRUE it 5
+                                   s*0.6745 0.844444444444444 | median|r| rows 0.844444444444447 | weighted median 0.844444444444447
+replicated                         coef -1.50922152004 1.8647770756 | s 1.25195618153364 | conv TRUE it 5
+                                   s*0.6745 0.844444444444443 | median|r| rows 0.844444444444446 | weighted median 0.844444444444446
+== d5 MAD bisquare 
+case weights                       coef -1.48877260812 1.85158850908 | s 1.24115602327054 | conv TRUE it 5
+                                   s*0.6745 0.837159737695981 | median|r| rows 0.837184099044417 | weighted median 0.837184099044417
+replicated                         coef -1.48877260812 1.85158850908 | s 1.24115602327054 | conv TRUE it 5
+                                   s*0.6745 0.837159737695981 | median|r| rows 0.83718409904442 | weighted median 0.83718409904442
+== d5 proposal 2 huber 
+case weights                       coef -1.4995657224 1.85512127795 | s 1.35973590567553 | conv TRUE it 6
+                                   s*0.6745 0.917141868378146 | median|r| rows 0.844444444444443 | weighted median 0.844444444444443
+replicated                         coef -1.49956571068 1.85512126623 | s 1.35973600950187 | conv TRUE it 6
+                                   s*0.6745 0.917141938409009 | median|r| rows 0.844444444444443 | weighted median 0.844444444444443
+== d5 proposal 2 bisquare 
+case weights                       coef -1.48676039831 1.84875632483 | s 1.36431300311541 | conv TRUE it 4
+                                   s*0.6745 0.920229120601345 | median|r| rows 0.838004073482939 | weighted median 0.838004073482939
+replicated                         coef -1.48676038886 1.84875631517 | s 1.364313324976 | conv TRUE it 4
+                                   s*0.6745 0.920229337696312 | median|r| rows 0.838004073691639 | weighted median 0.838004073691639
+== d6 MAD huber 
+case weights                       coef -2.52854137062 2.18271680419 | s 1.91123083206547 | conv TRUE it 6
+                                   s*0.6745 1.28912519622816 | median|r| rows 1.28903255596334 | weighted median 1.28903255596334
+replicated                         coef -2.52854137062 2.18271680419 | s 1.91123083206547 | conv TRUE it 6
+                                   s*0.6745 1.28912519622816 | median|r| rows 1.28903255596334 | weighted median 1.28903255596334
+== d6 MAD bisquare 
+case weights                       coef -2.49240692673 2.17456338597 | s 1.90990821439926 | conv TRUE it 6
+                                   s*0.6745 1.2882330906123 | median|r| rows 1.28815492104114 | weighted median 1.28815492104114
+replicated                         coef -2.49240692673 2.17456338597 | s 1.90990821439926 | conv TRUE it 6
+                                   s*0.6745 1.2882330906123 | median|r| rows 1.28815492104114 | weighted median 1.28815492104114
+== d6 proposal 2 huber 
+case weights                       coef -2.5436063486 2.19338783026 | s 1.73292348063045 | conv TRUE it 6
+                                   s*0.6745 1.16885688768524 | median|r| rows 1.26674894269276 | weighted median 1.26674894269276
+replicated                         coef -2.54363534406 2.19340836871 | s 1.7326577273618 | conv TRUE it 7
+                                   s*0.6745 1.16867763710553 | median|r| rows 1.26670605357779 | weighted median 1.26670605357779
+== d6 proposal 2 bisquare 
+case weights                       coef -2.50131729575 2.1844396444 | s 1.73350123962 | conv TRUE it 8
+                                   s*0.6745 1.16924658612369 | median|r| rows 1.27334053339567 | weighted median 1.27334053339567
+replicated                         coef -2.50131729505 2.18443964384 | s 1.73350124346267 | conv TRUE it 8
+                                   s*0.6745 1.16924658871557 | median|r| rows 1.27334053424566 | weighted median 1.27334053424566
+== weight 0 against the row left out (d5, MAD, huber)
+case weights with a 0              coef -1.02491397404 1.95001568432 | s 0.408539884361461 | conv FALSE it 200
+                                   s*0.6745 0.275560152001805 | median|r| rows 0.975117394598559 | weighted median 0.274898289722545
+Warning message:
+In rlm.default(x, y, weights, method = method, wt.method = wt.method,  :
+  'rlm' failed to converge in 200 steps
+replicated (row 3 left out)        coef -1.02493657966 1.95001568707 | s 0.408573456185204 | conv FALSE it 200
+Warning message:
+In rlm.default(x, y, weights, method = method, wt.method = wt.method,  :
+  'rlm' failed to converge in 200 steps
+                                   s*0.6745 0.27558279619692 | median|r| rows 0.274920892588306 | weighted median 0.274920892588306
+== fractional case weights (d5, MAD, huber): 0.5 1 1.5 1 2
+case weights fractional            coef -2.43333333333 2.1291890855 | s 1.16756685436814 | conv TRUE it 15
+                                   s*0.6745 0.787523843271307 | median|r| rows 0.787387905851617 | weighted median 0.787387905851617

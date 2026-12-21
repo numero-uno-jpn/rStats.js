@@ -13,6 +13,7 @@ import {
   polrVcov, type ClmResult, type MultinomResult, type PolrResult,
 } from "../src/entries/regression.js";
 import { glm } from "../src/models/glm.js";
+import { qnorm } from "../src/index.js";
 import { checkFuzzPart, nums, type FuzzCall, type FuzzCase, type FuzzPart, type KnownFuzz } from "./helpers/fuzz.js";
 
 export const EXP = "fuzz1351-regression-ordinal";
@@ -739,11 +740,21 @@ export const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "confint.polr",
-    when: (c) => has(c, "smallN") && has(c, "outlier") && (c.opts.method ?? "profile") === "profile" && nums(rv(c).values).some(Number.isNaN) && (() => {
-      const j = jsFields(c);
-      return j !== undefined && nums(j.values).every(Number.isFinite);
+    // checked: every limit R leaves NA lies beyond the reach of MASS's default profile, maxsteps (10) steps of
+    // del = zmax / 5 standard errors, zmax = qnorm(1 - (1 - level) / 8) (confint's alpha (1 - level) / 4)
+    when: (c) => (c.opts.method ?? "profile") === "profile" && (() => {
+      const j = jsFields(c), f = ownFit(c, polrOf);
+      if (j === undefined || f === undefined) return false;
+      const rvals = nums(rv(c).values), jv = nums(j.values), names = j.rows as string[], v = polrVcov(f);
+      const level = c.opts.level === undefined ? 0.95 : nums(c.opts.level)[0]!, reach = 2 * qnorm(1 - (1 - level) / 8);
+      const na = rvals.map((x, k) => Number.isNaN(x) && Number.isFinite(jv[k]!));
+      return rvals.length === jv.length && na.some(Boolean) && na.every((x, k) => {
+        if (!x) return true;
+        const name = names[Math.floor(k / 2)]!, at = v.rows.indexOf(name);
+        return at >= 0 && Math.abs(jv[k]! - f.coefficients[name]!) / Math.sqrt(v.values[at]![at]!) > reach;
+      });
     })(),
-    reason: "UNRESOLVED-reg-5 (was NEW-reg-78): R's profile limit NA at level 0.9 on 12 rows with an outlier, a missing y and ties (seed 1351010, #975: x1's lower limit; rStats.js -0.437), its other limits 1e-4 to 2e-3 of the width from rStats.js's; not the 99% edge of NEW-reg-49. Not checked further",
+    reason: "D1534 (r-fails; UNRESOLVED-reg-5 until 1.47.0): an outlier of x1 (near 248) makes x1's profile flat: MASS's default profile of polr reaches only z -0.95 and -1.13 below the estimate in its 10 steps (cases 1501 and 1607, the cutoffs -1.645 and -1.96), so R's lower limit is NA; with maxsteps = 200 it crosses the cutoff at rStats.js's limit (-0.4366 and -0.3989, 11 and 12 standard errors out; experiments/w147/w3/35-polr-profile.R). R's other limits are its spline's (1e-4 to 2e-3 of the width from the exact ones)",
   },
   ...["nominal_test", "scale_test"].map((fn): KnownFuzz => ({
     fn,

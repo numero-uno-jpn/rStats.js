@@ -1,0 +1,17 @@
+case 5 as recorded:
+  AUC NA 0.66637931  survProb 1 0.49152542 
+case 5 less 1e8:
+  AUC NA 0.66637931  survProb 1 0.49152542 
+case 36 as recorded:
+  AUC 0.5 0.5 0.5  survProb 0.57894737 0.47368421 0.26315789 
+case 36 less 1e8:
+  AUC 0.5 0.5 0.5  survProb 0.57894737 0.47368421 0.26315789 
+case 45 as recorded:
+  warning: Loglik converged before variable  1 ; coefficient may be infinite.  
+  AUC NA 0.77126174  survProb 1 0.62347948 
+case 45 times 2^996:
+  AUC NA 0.77126174  survProb 1 0.62347948 
+case 41 as recorded:
+  error: missing value where TRUE/FALSE needed 
+case 41 times 2^-976:
+  AUC 0 0 0.24289346  survProb 0.68301132 0.68301132 0.48301132 

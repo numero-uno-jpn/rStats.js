@@ -325,10 +325,10 @@
           "全般"
         ]
       },
-      "version": null,
+      "version": "1.47.0",
       "text": {
-        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`;\n  1.43.0): R accepts an NA at the start or the end there (decompose refuses only internal NAs; thetaf and tseries's\n  pp.test compute with a last NA and stop otherwise); rStats.js refuses missing values in these functions (D0812).\n  experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0): R はそこでは先頭や末尾の NA を\n  受け付けます (decompose は内部の NA だけを拒み、thetaf と tseries の pp.test は最後の NA なら計算し他では止まる)。rStats.js は\n  これらの関数で欠測を拒みます (D0812)。experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **A missing value at an end of the series in decompose, thetaf and pp.test** (`decompose`, `thetaf`, `ppTest`; 1.43.0, as R since 1.47.0): R's decompose accepts missing values at the start and the end (they propagate through the moving average and are left out of the figure's means) and stops on internal ones (\"time series contains internal NAs\"); forecast's thetaf without a seasonal period computes with missing values (ets skips them in its filter, the slope leaves them out, with the warning \"1 missing value deleted\"; with trailing ones the forecasts equal those of the shortened series, but not the intervals) and stops with a seasonal period (\"missing values in object\"); tseries' pp.test accepts one missing value at the end (the regression leaves its row out while n, in n - 1, the variances' divisor and det(X'X), is the length including it) and stops on others (\"missing value where TRUE/FALSE needed\"). From 1.47.0 rStats.js does the same (equal to 1e-13; thetaf to R's optimiser, 1e-5); before, it refused missing values in these functions (D0812). Where R's ets fails under thetaf (a missing first value: \"No model able to be fitted\") rStats.js fits (D1242). experiments/fuzz1351-na-ts.R (1.43.0), experiments/w147/w1num2/03-end-missing.R, experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0).",
+        "ja": "- **decompose・thetaf・pp.test の系列の端の欠測** (`decompose`・`thetaf`・`ppTest`、1.43.0。1.47.0 から R と同じ): R の decompose は先頭と末尾の欠測を受け付け (移動平均を通じて伝わり、季節の図の平均からは除かれる)、内部の欠測では止まります (\"time series contains internal NAs\")。forecast の thetaf は季節の周期がなければ欠測値のまま計算し (ets はフィルタで飛ばし、傾きはその値を除き、警告 \"1 missing value deleted\" を出す。末尾の欠測では予測値は短くした系列と同じで、区間は違う)、季節の周期があると止まります (\"missing values in object\")。tseries の pp.test は末尾の欠測 1 つを受け付け (回帰はその行を除き、n − 1・分散の割る数・det(X'X) の n はそれを含む長さ)、ほかでは止まります (\"missing value where TRUE/FALSE needed\")。1.47.0 から rStats.js も同じです (1e-13 まで一致。thetaf は R の最適化の精度 1e-5 まで)。以前はこれらの関数で欠測値を拒んでいました (D0812)。thetaf の下で R の ets が失敗する所 (最初の値が欠測: \"No model able to be fitted\") では rStats.js は当てはめます (D1242)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/03-end-missing.R、experiments/w147/w1num2/03b-thetaf-alpha.R (1.47.0)。"
       },
       "functions": [
         "decompose",
@@ -340,26 +340,39 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num2/03-end-missing.txt",
+        "experiments/w147/w1num2/03b-thetaf-alpha.txt",
+        "test/endMissing147.test.ts",
+        "test/fuzz1351-na-ts.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "pkg:tseries",
+        "topic:intervals",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:convergence",
+          "topic:output"
+        ]
+      }
     },
     {
       "id": "D1444",
@@ -374,46 +387,65 @@
           "全般"
         ]
       },
-      "version": null,
+      "version": "1.47.0",
       "text": {
-        "en": "- **na.interp with several missing values, or one at an end** (`naInterp`, `tsclean`, `nsdiffs`; 1.43.0, unresolved):\n  with one missing value inside the series rStats.js's interpolation agrees with forecast's, but with three in a row,\n  three apart or one at an end it is up to 1e-3 relative from it, and `tsclean` (which replaces outliers found on the\n  interpolated series) and `nsdiffs` (whose seasonal strength comes from it) can then decide otherwise (a value\n  replaced or not; 0 or 1 seasonal difference). Not explained from R's outputs. experiments/fuzz1351-na-ts.R (1.43.0).",
-        "ja": "- **欠測が複数、または端にある na.interp** (`naInterp`・`tsclean`・`nsdiffs`、1.43.0、未解明): 系列の内部に欠測が 1 つなら\n  rStats.js の補間は forecast と一致しますが、3 つ連続・3 つ離れて・端に 1 つでは相対 1e-3 まで違い、補間した系列で外れ値を探す\n  `tsclean` と、そこから季節性の強さを求める `nsdiffs` は判断が分かれることがあります (値を置き換えるかどうか、季節差分 0 か 1 か)。\n  R の出力からは説明できていません。experiments/fuzz1351-na-ts.R (1.43.0)。"
+        "en": "- **na.interp with missing values on series of even length** (`naInterp`, `tsclean`, `tsoutliers`, `nsdiffs`; 1.43.0, resolved in 1.47.0): forecast's na.interp fills the missing values by a regression (Fourier terms K = min(5, floor(m/2)) and a time polynomial of degree min(6, max(1, floor(n/10)))), takes the seasonal component of the robust stl (s.window 11) of that filling, interpolates the seasonally adjusted series linearly and adds the seasonal component back, and falls back to the linear interpolation when the result leaves [min - r/2, max + r/2] of the observed values (r their range); with at most two periods observed it interpolates linearly. Checked step by step on R's output, rStats.js does the same (1.47.0: the degree at least 1, a cycle position never observed counted 0 as R's prediction from a rank-deficient fit, the range check, the observed values kept as given). The remaining difference is R's stl: on some series of even length its robustness scale is a wrong order statistic of |remainder| at some passes (D0800, R Bugzilla 19370; on the regression filling of a 48-value series of the fixture 3 (s_25 + s_18) at the first pass where 6 median is 3 (s_24 + s_25)), so na.interp, and tsclean and nsdiffs through it, can differ by up to 1e-3 relative there; on series of odd length they agree to 1e-12. Also in 1.47.0: tsoutliers' passes work on the series interpolated by the pass before (the outliers and the missing values), so that a second pass can find outliers where the first found none, and its replacements are the last interpolated values, as forecast's; nsdiffs keeps the missing values in place (it dropped them, which moved the later values to other seasons). experiments/fuzz1351-na-ts.R (1.43.0), experiments/w147/w1num2/02-nainterp-steps.R, 02b-nainterp-cases.R, 02c-tsoutliers.R, 02d-nainterp-range.R, 02e-even-fill.R (1.47.0).",
+        "ja": "- **偶数の長さの系列の欠測と na.interp** (`naInterp`・`tsclean`・`tsoutliers`・`nsdiffs`、1.43.0。1.47.0 で解明): forecast の na.interp は欠測を回帰 (Fourier の項 K = min(5, floor(m/2)) と次数 min(6, max(1, floor(n/10))) の時間の多項式) で埋め、その系列の頑健な stl (s.window 11) の季節成分を取り、季節調整した系列を線形補間して季節成分を戻します。結果が観測値の [最小 - r/2, 最大 + r/2] (r は範囲) を出るときは線形補間を使い、観測が 2 周期以下なら線形補間です。R の出力で 1 段ずつ確かめ、rStats.js も同じにしました (1.47.0: 次数は 1 以上、一度も観測のない周期の位置は R の階数落ちの当てはめの予測と同じく 0 と数える、範囲の検査、観測値はそのまま)。残る違いは R の stl です。偶数の長さの一部の系列で、頑健化の尺度が一部の反復で |残差| の違う順序統計量になり (D0800、R Bugzilla 19370。フィクスチャの 48 個の系列の回帰の埋めでは、1 回目の反復で 6 × 中央値 = 3 (s_24 + s_25) のところ 3 (s_25 + s_18))、na.interp と、それを使う tsclean と nsdiffs は相対 1e-3 まで違うことがあります。奇数の長さの系列では 1e-12 まで一致します。1.47.0 ではほかに、tsoutliers の各反復を前の反復が補間した系列 (外れ値と欠測) で行うようにし (最初の反復で外れ値がなくても 2 回目で見つかることがある)、置き換えの値は最後に補間した値にしました (forecast と同じ)。nsdiffs は欠測をその位置に残します (以前は除いていたので、後の値が別の季節にずれていた)。experiments/fuzz1351-na-ts.R (1.43.0)、experiments/w147/w1num2/02-nainterp-steps.R・02b-nainterp-cases.R・02c-tsoutliers.R・02d-nainterp-range.R・02e-even-fill.R (1.47.0)。"
       },
       "functions": [
         "naInterp",
         "nsdiffs",
-        "tsclean"
+        "tsclean",
+        "tsoutliers"
       ],
       "rFunctions": [],
       "links": {
         "paths": [],
         "urls": []
       },
-      "classification": "note",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
-        "basis": ""
+        "verdict": "confirmed",
+        "basis": "R's stl robustness scale (D0800, confirmed by an outside reading of R's source and reported as R Bugzilla 19370), shown here on the regression filling: the implied scale of R's stl weights is 3 (s_25 + s_18) at pass 1 (experiments/w147/w1num2/02b-nainterp-cases.txt); with R's own filling and the true median rStats.js agrees on every odd-length series"
       },
-      "reports": [],
+      "reports": [
+        "R002"
+      ],
       "evidence": [
-        "experiments/na143-chatgpt-answer.md"
+        "experiments/na143-chatgpt-answer.md",
+        "experiments/w147/w1num2/02-nainterp-steps.txt",
+        "experiments/w147/w1num2/02b-nainterp-cases.txt",
+        "experiments/w147/w1num2/02c-tsoutliers.txt",
+        "experiments/w147/w1num2/02d-nainterp-range.txt",
+        "experiments/w147/w1num2/02e-even-fill.txt",
+        "test/naInterp147.test.ts",
+        "test/fuzz1351-na-ts.test.ts"
       ],
-      "followUp": [
-        "The procedure from the outside reader (experiments/na143-chatgpt-answer.md, item 1): a regression start (Fourier terms and a time polynomial), robust MSTL, linear interpolation of the seasonally adjusted series, a range check that falls back to linear interpolation. To implement and compare with R in a later version."
-      ],
+      "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:base-r",
         "pkg:forecast",
         "pkg:outliers",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:base-r"
+        ],
+        "remove": [
+          "topic:degenerate",
+          "topic:large",
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D1446",
@@ -477,8 +509,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **nls with weights of 0** (`nls`, 1.43.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0\n  (their fitted values at their x; with `na.exclude` NA only at the missing rows); rStats.js's `residuals` and `fitted`\n  leave the rows of weight 0 out (as before 1.43.0). Under `naAction: \"exclude\"`, `naResid` pads them with NaN at the\n  rows with a missing value and at the rows of weight 0 (one value per input row); `naAction.omitted` lists only the\n  rows with a missing value, as R's. experiments/na143-review-probe1.R. A candidate for a later version: include them\n  as R.",
-        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での\n  当てはめ値。`na.exclude` では NA は欠測の行だけ)。rStats.js の `residuals` と `fitted` は重み 0 の行を除きます (1.43.0 より前から)。\n  `naAction: \"exclude\"` では、`naResid` が欠測の行と重み 0 の行を NaN で埋めます (入力の行ごとに 1 つ)。`naAction.omitted` は R と\n  同じく欠測の行だけです。experiments/na143-review-probe1.R。後の版の候補: R と同じく含める。"
+        "en": "- **nls with weights of 0** (`nls`, 1.43.0; as R's since 1.47.0): R's `residuals()` and `fitted()` of an nls fit include the rows of weight 0 (their fitted values at their x; with `na.exclude` NA only at the missing rows). Since 1.47.0 rStats.js's `residuals`, `fitted`, `y` and `weights` keep them too, one value per row of `rows` (before, they left those rows out and `naResid` padded them with NaN under `naAction: \"exclude\"`). `nobs` and the residual degrees of freedom count the rows of positive weight, as R's; `naAction.omitted` lists only the rows with a missing value. experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R.",
+        "ja": "- **重み 0 の行のある nls** (`nls`、1.43.0。1.47.0 から R と同じ): R の nls の当てはめの `residuals()` と `fitted()` は重み 0 の行を含みます (その x での当てはめ値。`na.exclude` では NA は欠測の行だけ)。1.47.0 から rStats.js の `residuals`、`fitted`、`y`、`weights` もそれらの行を含み、`rows` の行ごとに 1 つの値を持ちます (以前はそれらの行を除き、`naAction: \"exclude\"` では `naResid` が NaN で埋めていました)。`nobs` と残差の自由度は R と同じく正の重みの行を数えます。`naAction.omitted` は欠測の行だけです。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。"
       },
       "functions": [
         "nls"
@@ -491,7 +523,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -500,7 +532,9 @@
       "reports": [],
       "evidence": [
         "experiments/na143-review-probe1.R",
-        "experiments/na143-review-probe1.txt"
+        "experiments/na143-review-probe1.txt",
+        "experiments/w147/w1num/02-zero-weights.txt",
+        "test/naaction143review.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -532,8 +566,8 @@
       },
       "version": "1.43.0",
       "text": {
-        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0): geepack's fitted values of a geeglm fit include the rows of weight 0\n  (their fitted values, with residuals); rStats.js gives NaN there (as before 1.43.0). experiments/na143-review-probe1.R.\n  A candidate for a later version: their fitted values as geepack.",
-        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0): geepack の geeglm の当てはめ値は重み 0 の行を含みます (当てはめ値と残差)。\n  rStats.js はそこを NaN にします (1.43.0 より前から)。experiments/na143-review-probe1.R。後の版の候補: geepack と同じく当てはめ値を返す。"
+        "en": "- **geeglm with weights of 0** (`geeglm`, 1.43.0; as geepack's since 1.47.0): geepack's fitted values of a geeglm fit include the rows of weight 0, with their response residuals and Pearson residuals of 0 (sqrt(0) times the residual). Since 1.47.0 rStats.js's `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` give the same (NaN before). experiments/na143-review-probe1.R, experiments/w147/w1num/02-zero-weights.R.",
+        "ja": "- **重み 0 の行のある geeglm** (`geeglm`、1.43.0。1.47.0 から geepack と同じ): geepack の geeglm の当てはめ値は重み 0 の行を含み、その応答の残差と、0 の Pearson 残差 (残差の sqrt(0) 倍) を持ちます。1.47.0 から rStats.js の `fittedValues`、`linearPredictors`、`residuals`、`pearsonResiduals` も同じ値を返します (以前は NaN)。experiments/na143-review-probe1.R、experiments/w147/w1num/02-zero-weights.R。"
       },
       "functions": [
         "geeglm"
@@ -543,7 +577,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -552,7 +586,9 @@
       "reports": [],
       "evidence": [
         "experiments/na143-review-probe1.R",
-        "experiments/na143-review-probe1.txt"
+        "experiments/na143-review-probe1.txt",
+        "experiments/w147/w1num/02-zero-weights.txt",
+        "test/naaction143review.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -2587,8 +2623,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **pmvt in two dimensions far in the upper tail with maxpts below 1000** (`pmvt`, 1.35.1; a limitation): for probabilities of 1e-11 to 1e-8 rStats.js's quasi-Monte Carlo with 64 to 100 points a shift misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11); mvtnorm computes the two-dimensional t exactly.",
-        "ja": "- **maxpts が 1000 未満のときの、上側の裾の奥での 2 次元の pmvt** (`pmvt`, 1.35.1; 制限事項): 確率が 1e-11 から 1e-8 のとき、rStats.js の準モンテカルロは 64 から 100 点のシフトで、裾を担うカイ因子の小さな値を取りこぼし、値も誤差推定も小さすぎます (R の 3.94e-11 に対して 3.2e-13 で、誤差推定は 7.7e-13。maxpts が 1e6 では 3.52e-11)。mvtnorm は 2 次元の t 分布を厳密に計算します。"
+        "en": "- **The two-dimensional t** (`pmvt`, 1.35.1; a one-dimensional quadrature since 1.47.0): rStats.js's lattice rule with 64 to 100 points a shift missed the small values of the chi factor that carry a far upper tail (3.2e-13 with an error estimate of 7.7e-13 for 3.94e-11). Since 1.47.0 the two-dimensional t (a correlation inside (-1, 1)) is E[Φ₂(aS, bS; ρ)] over log S by adaptive Gauss-Kronrod quadrature, accurate to about 1e-13 relative whatever abseps and maxpts, and agrees with mpmath. mvtnorm's two-dimensional t, reported with an error of 1e-15, is itself off there: 3.9397688e-11 for 3.9397709e-11 (df 21), 2.29e-16 for 2.19e-16 (a correlation of -0.8), and 1e-13 to 6e-12 relative with df of 1e5 to 1e6 (0.19764658692178888 for 0.19764658692184025). experiments/w147/w1num/c5-bvt.py, 06-pmvt.R.",
+        "ja": "- **2 次元の t 分布** (`pmvt`、1.35.1。1.47.0 から 1 次元の数値積分): rStats.js の格子則は、シフトあたり 64 から 100 点では上側の裾の奥を担うカイ因子の小さな値を取りこぼしていました (3.94e-11 に対して 3.2e-13、誤差推定は 7.7e-13)。1.47.0 から 2 次元の t 分布 (相関が (-1, 1) の中) は log S 上の E[Φ₂(aS, bS; ρ)] を適応的な Gauss-Kronrod 求積で計算し、abseps と maxpts によらず相対で約 1e-13 の精度で、mpmath と一致します。誤差 1e-15 と報告される mvtnorm の 2 次元の t 分布もそこではずれています: 3.9397709e-11 に対して 3.9397688e-11 (df 21)、2.19e-16 に対して 2.29e-16 (相関 -0.8)、df が 1e5 から 1e6 では相対で 1e-13 から 6e-12 (0.19764658692184025 に対して 0.19764658692178888)。experiments/w147/w1num/c5-bvt.py、06-pmvt.R。"
       },
       "functions": [
         "pmvt"
@@ -2598,7 +2634,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "r-inaccurate",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -2606,7 +2642,10 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-distributions-misc.json"
+        "experiments/fuzz1351-distributions-misc.json",
+        "experiments/w147/w1num/c5-bvt.txt",
+        "experiments/w147/w1num/06-pmvt.txt",
+        "test/mvt.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -2618,7 +2657,7 @@
       "tags": [
         "area:distributions",
         "pkg:mvtnorm",
-        "topic:random",
+        "topic:r-version",
         "topic:tail"
       ]
     },
@@ -3464,41 +3503,49 @@
           "乱数"
         ]
       },
-      "version": "1.35.1",
+      "version": "1.47.0",
       "text": {
-        "en": "- **ksmooth with a missing value** (`ksmooth`, 1.43.0): R's `ksmooth` gives NA at the evaluation points from some\n  point on (it sorts x with the NA last) and values before it; rStats.js leaves out the pairs with a missing x or y\n  (the grid still spans every x that is not missing, as R's `range(x)`), so that its values are those of the complete\n  pairs. experiments/fuzz1351-na-vec.R (1.43.0).",
-        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0): R の `ksmooth` は、ある評価点から先が NA になり (NA を最後に並べて x を\n  整列するため)、その手前は値を返します。rStats.js は x か y が欠けた組を除きます (評価点の範囲は R の `range(x)` と同じく、\n  欠けていないすべての x から取ります)。値は欠けていない組だけの値になります。experiments/fuzz1351-na-vec.R (1.43.0)。"
+        "en": "- **ksmooth with a missing value** (`ksmooth`; 1.43.0, revised in 1.47.0): R's `ksmooth` gives NA at the evaluation points whose kernel window holds the x of a missing y; since 1.47.0 rStats.js does the same (before, it left the pair out). A missing x R sorts last and then counts its pair's y at the upper evaluation points: the box kernel's averages there include it (x = c(1, 2.5, 3, NA, 5, ...), bandwidth 1: 5.5 at 12.5 for 7.7 of the other pairs, the mean of 7.7 and the 3.3 whose x is missing) and the normal kernel gives NA there; with `n.points` R stops (\"'from' must be a finite number\", from range(x)). rStats.js leaves out a pair with a missing x (its grid spans the x that are not missing). experiments/fuzz1351-na-vec.R (1.43.0), experiments/w147/w1num2/05-ksmooth.R (1.47.0).",
+        "ja": "- **欠測値のある ksmooth** (`ksmooth`、1.43.0。1.47.0 で見直し): R の `ksmooth` は、欠測の y の x を核の窓に含む評価点で NA を返します。1.47.0 から rStats.js も同じです (以前はその組を除いていました)。欠測の x は R では最後に並べられ、その組の y が上側の評価点で数えられます。箱型の核ではそこの平均にその y が入り (x = c(1, 2.5, 3, NA, 5, ...)、bandwidth 1 で、12.5 の値がほかの組では 7.7 のところ 5.5。7.7 と x が欠測の 3.3 の平均)、正規の核ではそこが NA です。`n.points` では R は止まります (\"'from' must be a finite number\"。range(x) から)。rStats.js は x が欠測の組を除きます (評価点の格子は欠測でない x にわたる)。experiments/fuzz1351-na-vec.R (1.43.0)、experiments/w147/w1num2/05-ksmooth.R (1.47.0)。"
       },
       "functions": [
-        "ksmooth",
-        "mean"
+        "ksmooth"
       ],
       "rFunctions": [],
       "links": {
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "n/a",
+        "verdict": "suspected",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w147/w1num2/05-ksmooth.txt",
+        "test/smooth130ksmooth.test.ts",
+        "test/fuzz1351-na-vec.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
-        "area:descriptive-statistics",
         "area:smoothing",
         "pkg:base-r",
         "topic:missing"
-      ]
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:r-version",
+          "topic:validation"
+        ]
+      }
     },
     {
       "id": "D1432",
@@ -3609,10 +3656,10 @@
           "乱数"
         ]
       },
-      "version": "1.35.1",
+      "version": "1.47.0",
       "text": {
-        "en": "- **geeglm's per-row fields** (`geeglm`, `geePredict`; 1.43.0): `fittedValues`, `linearPredictors`, `residuals` and\n  `pearsonResiduals` have one value per input row, NaN at the rows left out, whatever `naAction` (as R's na.exclude);\n  geepack's fitted values under na.omit have the rows used only. (The fields were documented so before naAction.)\n  experiments/fuzz1351-na-model.R (1.43.0).",
-        "ja": "- **geeglm の行ごとのフィールド** (`geeglm`・`geePredict`、1.43.0): `fittedValues`・`linearPredictors`・`residuals`・\n  `pearsonResiduals` は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN です (R の na.exclude と同じ)。geepack の\n  na.omit での当てはめ値は使った行だけです (このフィールドは naAction より前からこう文書にしてある)。\n  experiments/fuzz1351-na-model.R (1.43.0)。"
+        "en": "- **geeglm's per-row fields** (`geeglm`, `geePredict`; 1.43.0, as geepack's since 1.47.0): `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per row of the model frame (the input rows without a missing value, the rows of weight 0 included), as geepack's fitted values under na.omit; `geePredict` without new data (and `naResid`) pads them with NaN at the rows left out under `naAction: \"exclude\"`, as R's fitted() of a na.exclude fit. Before 1.47.0 they had one value per input row, NaN at the rows left out, whatever `naAction`. experiments/fuzz1351-na-model.R (1.43.0; compared from 1.47.0).",
+        "ja": "- **geeglm の行ごとのフィールド** (`geeglm`・`geePredict`、1.43.0。1.47.0 から geepack と同じ): `fittedValues`・`linearPredictors`・`residuals`・`pearsonResiduals` はモデルフレームの行 (欠測値のない入力の行。重み 0 の行を含む) ごとに 1 つで、na.omit での geepack の当てはめ値と同じです。新しいデータなしの `geePredict` (と `naResid`) は、`naAction: \"exclude\"` のとき除いた行を NaN で埋めます (R の na.exclude の当てはめの fitted() と同じ)。1.47.0 より前は `naAction` によらず入力の行ごとに 1 つで、除いた行は NaN でした。experiments/fuzz1351-na-model.R (1.43.0。1.47.0 から照合)。"
       },
       "functions": [
         "geePredict",
@@ -3623,25 +3670,30 @@
         "paths": [],
         "urls": []
       },
-      "classification": "design-choice",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/fuzz1351-na-model.R",
+        "test/fuzz1351-na-model.test.ts",
+        "test/gee.test.ts"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-11"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
         "area:regression",
         "pkg:geepack",
-        "topic:missing"
+        "topic:missing",
+        "topic:weights"
       ]
     },
     {
@@ -6388,6 +6440,117 @@
       ]
     },
     {
+      "id": "D1502",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`dnbinom` with a size far beyond x and mu** (`dnbinom`; 1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` is +4.9999999999999995e-101 in R, which is not the logarithm of a probability (it is positive); the negative binomial with size 1e200 times x is the Poisson to O(x^2 / size) = 1e-100, and rStats.js gives dpois's -116.04819318290696 (before 1.47.0 -3.6e34). experiments/w147/w1/01-batch.R.",
+        "ja": "- **size が x と mu よりはるかに大きい `dnbinom`** (`dnbinom`、1.47.0): `dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE)` は R では +4.9999999999999995e-101 で、確率の対数ではありません (正の値)。size が x の 1e200 倍の負の二項分布は O(x^2 / size) = 1e-100 まで Poisson 分布で、rStats.js は dpois の -116.04819318290696 を返します (1.47.0 より前は -3.6e34)。experiments/w147/w1/01-batch.R。"
+      },
+      "functions": [
+        "dnbinom"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1/01-batch.txt",
+        "experiments/w147/w1num2/c8-batch.mts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:distributions",
+        "pkg:base-r",
+        "topic:overflow",
+        "topic:tail"
+      ],
+      "tagEdits": {
+        "add": [
+          "pkg:base-r",
+          "topic:tail"
+        ]
+      }
+    },
+    {
+      "id": "D1547",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Grubbs' test, type 10: the p-value in the far tail** (`grubbsTest`; issue #551): outliers' `grubbs.test` (type 10)\n  forms the tail from t² = n(n − 2)G² / ((n − 1)² − nG²) and loses digits to cancellation; rStats.js evaluates the same\n  probability directly as a beta tail, p = (n / 2) I_x((n − 2) / 2, 1 / 2) with x = ((n − 1)² − nG²) / (n − 1)², which\n  agrees with an 80-digit evaluation: 1.5013193410354187e-7 where R gives 1.50131933551734e-7 (3.7e-9 relative) and, for\n  n = 200, 6.4406587212188423e-5 where R gives 6.4406587219068e-5 (1.1e-10). The statistic itself agrees. The tests keep\n  R's values and compare the p-value with an absolute tolerance of 1e-14 (test/grubbsTest.test.ts).",
+        "ja": "- **Grubbs の検定 (type 10) の裾の p 値** (`grubbsTest`、issue #551): outliers の `grubbs.test` (type 10) は裾を\n  t² = n(n − 2)G² / ((n − 1)² − nG²) から作り、桁落ちで桁を失います。rStats.js は同じ確率をベータ分布の裾として直接\n  p = (n / 2) I_x((n − 2) / 2, 1 / 2)、x = ((n − 1)² − nG²) / (n − 1)² で求め、80 桁の計算と一致します: R の\n  1.50131933551734e-7 に対して 1.5013193410354187e-7 (相対 3.7e-9)、n = 200 では R の 6.4406587219068e-5 に対して\n  6.4406587212188423e-5 (1.1e-10)。統計量そのものは一致します。試験は R の値を残し、p 値を絶対の許容差 1e-14 で比べます\n  (test/grubbsTest.test.ts)。"
+      },
+      "functions": [
+        "grubbsTest"
+      ],
+      "rFunctions": [
+        "outliers::grubbs.test"
+      ],
+      "links": {
+        "paths": [],
+        "urls": [
+          "https://github.com/numero-uno-jpn/rStats.js/issues/551"
+        ]
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:outliers",
+        "topic:cancellation",
+        "topic:convergence",
+        "topic:p-values",
+        "topic:tail"
+      ]
+    },
+    {
       "id": "D0476",
       "kind": "item",
       "section": {
@@ -8450,6 +8613,57 @@
       ]
     },
     {
+      "id": "D1514",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Hypothesis tests"
+        ],
+        "ja": [
+          "意図的な違い",
+          "仮説検定"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **boot_t_TOST's SMD bounds with glass** (`bootTTOST`; 1.47.0): TOSTER's boot_t_TOST converts bounds given on the SMD scale to raw ones with the pooled SD (var.equal) or the average SD whatever glass says, while its t_TOST uses the SD of the group glass names (glass1: the first). rStats.js's bootTTOST converts as tTOST and t_TOST do, so with glass and SMD bounds its raw bounds (and the tests on them) differ from boot_t_TOST's; without a missing value and with equal sizes TOSTER's two SDs coincide, which hid it. experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R.",
+        "ja": "- **glass を指定した boot_t_TOST の SMD の境界** (`bootTTOST`; 1.47.0): TOSTER の boot_t_TOST は、SMD の尺度で与えた境界を、glass の指定によらず併合 SD (var.equal) か平均 SD で生の尺度に変換します。一方 t_TOST は glass が指す群の SD (glass1 なら第 1 群) を使います。rStats.js の bootTTOST は tTOST・t_TOST と同じく変換するので、glass と SMD の境界では生の境界 (とそれによる検定) が boot_t_TOST と異なります。欠測がなく大きさが等しいと TOSTER の二つの SD が一致し、違いは見えませんでした。experiments/w147/w3/12-boottost-glass.R、12b-ttost-glass.R。"
+      },
+      "functions": [
+        "bootTTOST"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "TOSTER's own t_TOST converts with the glass SD; boot_t_TOST with the pooled or average SD whatever glass says (experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/12-boottost-glass.txt",
+        "experiments/w147/w3/12b-ttost-glass.txt",
+        "test/fuzz1351-tests-boottost.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:hypothesis-tests",
+        "pkg:TOSTER",
+        "topic:missing"
+      ]
+    },
+    {
       "id": "D1316",
       "kind": "item",
       "section": {
@@ -9571,8 +9785,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm** (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model.",
-        "ja": "- **ANOVA の補助関数、自己開始モデル、rlm での 1e300、1e308、1e-300 付近の応答と入力** (`seContrast`、`modelTables`、`SSlogis` とそのほかの自己開始モデル、`rlm`; 1.35.1): R の QR、平方和、積はオーバーフローまたはアンダーフローし (\"NA/NaN/Inf in foreign function call\"、NaN、Inf。勾配で Vm·input / (K + input) が Inf、0·Inf が NaN)、MASS の rlm は精度を失うか停止します。rStats.js の結果は、データを 2 のべきでスケーリングして元に戻したものの結果か、自己開始モデルの極限 (Vm, 0) です (D0684 と同じ)。"
+        "en": "- **Responses and inputs near 1e300, 1e308 or 1e-300 in the ANOVA helpers, the self-starting models and rlm** (`seContrast`, `modelTables`, `SSlogis` and the other self-starting models, `rlm`; 1.35.1): R's QR, sums of squares and products overflow or underflow (\"NA/NaN/Inf in foreign function call\", NaN, Inf; Vm·input / (K + input) Inf and 0·Inf NaN in a gradient), and MASS's rlm loses accuracy or stops; rStats.js's results are those of the data scaled by a power of 2 and scaled back (as D0684), or the limits (Vm, 0) of a self-starting model. With case weights on a few rows near 1e±300 MASS's rlm stops after\n  its first iteration (its stopping test on the residuals under- or overflows; the same data times 2^k iterate on, to\n  rStats.js's fit; 1.47.0, experiments/w147/w3/42-rlm-scaled.R), and rStats.js's criterion and its weighted\n  least squares are taken over powers of 2 (a column near 1e300 with a case weight of 1e8 never stopped, then\n  \"'x' is singular\").",
+        "ja": "- **ANOVA の補助関数、自己開始モデル、rlm での 1e300、1e308、1e-300 付近の応答と入力** (`seContrast`、`modelTables`、`SSlogis` とそのほかの自己開始モデル、`rlm`; 1.35.1): R の QR、平方和、積はオーバーフローまたはアンダーフローし (\"NA/NaN/Inf in foreign function call\"、NaN、Inf。勾配で Vm·input / (K + input) が Inf、0·Inf が NaN)、MASS の rlm は精度を失うか停止します。rStats.js の結果は、データを 2 のべきでスケーリングして元に戻したものの結果か、自己開始モデルの極限 (Vm, 0) です (D0684 と同じ)。 1e±300 付近の少ない行にケースの重みを与えると、MASS の rlm は最初の反復の後で止まります\n  (残差についての停止の判定がアンダーフロー・オーバーフローする。同じデータを 2^k 倍すると反復が続き、rStats.js の当てはめに\n  なる。1.47.0、experiments/w147/w3/42-rlm-scaled.R)。rStats.js は停止の判定と重みつき最小二乗を 2 のべきで割った列で計算します\n  (1e300 付近の列にケースの重み 1e8 があると止まらず、\"'x' is singular\" になっていた)。"
       },
       "functions": [
         "SSlogis",
@@ -9595,21 +9809,27 @@
       "evidence": [
         "experiments/fuzz1351-regression-aovtools.json",
         "experiments/fuzz1351-regression-nls.json",
-        "experiments/fuzz1351-regression-robust.json"
+        "experiments/fuzz1351-regression-robust.json",
+        "experiments/w147/w3/41-rlm-case-weights.txt",
+        "experiments/w147/w3/42-rlm-scaled.txt",
+        "test/fuzz1351-regression-robust.test.ts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:linear-models-and-anova",
         "area:regression",
         "pkg:MASS",
+        "topic:convergence",
+        "topic:degenerate",
         "topic:overflow",
-        "topic:scale"
+        "topic:scale",
+        "topic:weights"
       ]
     },
     {
@@ -9879,6 +10099,182 @@
         "topic:convergence",
         "topic:intervals",
         "topic:missing"
+      ]
+    },
+    {
+      "id": "D1495",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmConfint` with prior weights far from 1** (1.47.0): a common factor s of the weights leaves the profile's shape unchanged; with a fixed dispersion (poisson, binomial) the deviance change the limits need is divided by s. For a poisson fit with every weight 1e100 R stops with \"profiling has found a better solution, so original fit had not converged\", with every weight 1e-10 with \"no valid set of coefficients has been found: please supply starting values\". rStats.js profiles with the weights divided by a power of 2 and gives the limits: for weights of 1e100 they are the estimate to double precision (a deviance change of 3.8e-100), for weights of 1e-10 those the fits can reach (an intercept-only poisson fit's upper limit 22.29), and NaN where the limit lies beyond where the fits can be computed in double precision (its lower limit near -1.9e9, where the fitted mean exp(b) is 0). An estimated dispersion (Gamma, the quasi families) gives the same limits for every s.",
+        "ja": "- **事前の重みが 1 から遠いときの `glmConfint`** (1.47.0): 重みに共通の係数 s を掛けても、プロファイルの形は変わりません。分散が固定のとき (poisson、binomial) は、限界に要る逸脱度の変化が s で割られます。すべての重みが 1e100 の poisson の当てはめで R は \"profiling has found a better solution, so original fit had not converged\"、すべての重みが 1e-10 では \"no valid set of coefficients has been found: please supply starting values\" で止まります。rStats.js は重みを 2 のべきで割ってプロファイルを求め、限界を返します。重み 1e100 では限界は倍精度で推定値に等しく (逸脱度の変化 3.8e-100)、重み 1e-10 では当てはめが届く限界を返し (切片だけの poisson の当てはめの上限 22.29)、倍精度で当てはめを計算できる範囲の外にある限界は NaN です (その下限は約 -1.9e9 で、当てはめた平均 exp(b) が 0 になります)。分散を推定するとき (Gamma、quasi の族) は、どの s でも限界は同じです。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [
+        "confint.glm"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w1/01-batch.txt",
+        "experiments/w147/w1num/c1-closed.txt",
+        "test/glmConfint.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:intervals",
+        "topic:scale",
+        "topic:weights"
+      ]
+    },
+    {
+      "id": "D1500",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmConfint`'s limits checked to be roots of the profile** (`glmConfint`; 1.47.0): every limit is checked: the profile is recomputed at the root found and must reach the cutoff (to 1e-4). In the tests' comparisons with R 30 limits had been returned where the computed profile only jumped over the cutoff: on separated or saturated binomial data (and a quasi-separated logit fit) the likelihood ratio statistic stays 0 up to where the fits leave the double range, and the limit was that point (745.14, where exp(-eta) underflows, or up to 2e13); rStats.js now gives an infinite limit there. Where restricted fits from other starts reach other maxima, so that the computed profile jumps over the cutoff (cauchit fits, the inverse Gaussian with the log link), the limit is NaN (as D0470). A profile that levels off below the cutoff (the same signed root, to 1e-9 of the cutoff, at a point and at twice its distance from the estimate) gives an infinite limit (1.47.0, W3): separated poisson data far out (NaN before: -4.7e14 with z -2.14 at the cutoff -1.96, a jump where the fits left the double range) and an inverse Gaussian with the log link whose group coefficient's profile stays at 1.774 < 1.96 as the group's mean grows (fuzz135-models case 1875: 1178 standard errors out before; R's limit NA; experiments/w147/w3/33-confint-glm.R). For an exact fit with an estimated dispersion (residuals of rounding size, a dispersion of 1e-31) the deviance cannot resolve the profile; rStats.js gives the Wald limits, which the profile's tend to as the interval shrinks. R's confint gives the ends of its grid or of its spline there, or fails. experiments/w147/w1num2/log.md (item 7), experiments/w147/w1num2/c7-profile.mts.",
+        "ja": "- **プロファイルの根であることを確かめた `glmConfint` の限界** (`glmConfint`、1.47.0): すべての限界について、見つけた根でプロファイルを計算し直し、それが閾値に届くこと (1e-4 まで) を確かめます。R との照合の試験では、計算したプロファイルが閾値を飛び越えただけの所を 30 個の限界として返していました。分離した、または飽和した二項のデータ (と準分離したロジットの当てはめ) では、尤度比の統計量は当てはめが倍精度の範囲を出るまで 0 のままで、限界はその点でした (exp(-eta) がアンダーフローする 745.14、または 2e13 まで)。rStats.js はそこで無限大の限界を返すようになりました。制約した当てはめが別の出発点から別の極大に達して、計算したプロファイルが閾値を飛び越える所 (cauchit の当てはめ、log リンクの逆ガウス) では NaN です (D0470 と同じ)。閾値より下で平らになるプロファイル (推定値からある距離とその 2 倍の距離で符号つきの根が閾値の 1e-9 まで同じ) では限界は無限大です (1.47.0、W3)。遠くの分離した poisson のデータ (以前は NaN: 閾値 -1.96 で z -2.14 の -4.7e14、当てはめが倍精度の範囲を出た所の飛び) と、群の平均が大きくなるにつれ群の係数のプロファイルが 1.774 < 1.96 にとどまる log リンクの逆ガウス (fuzz135-models の case 1875: 以前は 1178 標準誤差の所。R の限界は NA。experiments/w147/w3/33-confint-glm.R) がその例です。分散を推定する完全な当てはめ (残差が丸めの大きさ、分散 1e-31) では逸脱度がプロファイルを分解できないので、区間が縮むときプロファイルの限界が近づく Wald の限界を返します。R の confint はそこで格子かスプラインの端を返すか、失敗します。experiments/w147/w1num2/log.md (項目 7)、experiments/w147/w1num2/c7-profile.mts。"
+      },
+      "functions": [
+        "glmConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/glmConfint.test.ts",
+        "test/fuzz135-models.test.ts",
+        "test/degenerate134-models.test.ts",
+        "experiments/w147/w3/33-confint-glm.txt"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:overflow"
+      ],
+      "tagEdits": {
+        "add": [
+          "topic:convergence",
+          "topic:degenerate"
+        ],
+        "remove": [
+          "topic:validation"
+        ]
+      }
+    },
+    {
+      "id": "D1534",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Generalized linear models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "一般化線形モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **confint of a glm or polr whose profile reaches the cutoff far from the estimate** (`glmConfint`, `polrConfint`; 1.47.0): R's profile takes at most `maxsteps` (10) steps of `del` = zmax/5 standard errors from the estimate (?profile.glm), so a limit beyond about 2 zmax standard errors is NA: a cauchit fit of five binomial counts at level 0.99 (its upper limits 18.3, 17.7 and 16.7 standard errors out; R's profile ends at z 1.69 to 1.74) and a logit fit of x1 near 1e−8 and its square (6.6 standard errors; R's profile ends at z 1.55). R's profile with maxsteps = 200 gives rStats.js's limits (z 18.347, 17.720, 16.675 and 6.598). rStats.js's search doubles the distance up to 2^30 standard errors. experiments/w147/w3/33-confint-glm.R (fuzz135-models cases 1868, 1893). The same holds for `polrConfint` (MASS's profile of polr, the same defaults): an outlier of x1 near 248 makes x1's profile so flat that 10 steps reach only z −0.95 and −1.13 where the cutoffs are −1.645 and −1.96, and R's lower limit is NA; with maxsteps = 200 R's profile crosses the cutoff at rStats.js's limits (−0.4366, −0.3989: 11 and 12 standard errors out; experiments/w147/w3/35-polr-profile.R, fuzz1351-regression-ordinal cases 1501, 1607).",
+        "ja": "- **推定値から遠くで閾値に届くプロファイルでの glm と polr の confint** (`glmConfint`・`polrConfint`; 1.47.0): R のプロファイルは推定値から最大 `maxsteps` (10) 歩、1 歩 `del` = zmax/5 標準誤差しか進まない (?profile.glm) ため、約 2 zmax 標準誤差より遠い限界は NA になります。水準 0.99 での 5 つの二項の度数の cauchit の当てはめ (上限は 18.3・17.7・16.7 標準誤差先。R のプロファイルは z 1.69〜1.74 で終わる) と、1e−8 付近の x1 とその 2 乗のロジットの当てはめ (6.6 標準誤差。R のプロファイルは z 1.55 で終わる) がその例です。maxsteps = 200 の R のプロファイルは rStats.js の限界を返します (z 18.347・17.720・16.675 と 6.598)。rStats.js の探索は距離を 2^30 標準誤差まで倍にしていきます。experiments/w147/w3/33-confint-glm.R (fuzz135-models の case 1868・1893)。 `polrConfint` (polr の MASS のプロファイル、同じ既定値) も同じです。x1 の 248 付近の外れ値で x1 のプロファイルが平らになり、10 歩では閾値 −1.645 と −1.96 に対して z −0.95 と −1.13 までしか届かず、R の下限は NA になります。maxsteps = 200 では R のプロファイルは rStats.js の限界で閾値を横切ります (−0.4366、−0.3989: 11 と 12 標準誤差先。experiments/w147/w3/35-polr-profile.R、fuzz1351-regression-ordinal の case 1501・1607)。"
+      },
+      "functions": [
+        "glmConfint",
+        "polrConfint"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/33-confint-glm.txt",
+        "test/fuzz135-models.test.ts",
+        "experiments/w147/w3/35-polr-profile.txt",
+        "test/fuzz1351-regression-ordinal.shared.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:generalized-linear-models",
+        "area:regression",
+        "pkg:MASS",
+        "pkg:ordinal",
+        "topic:intervals",
+        "topic:large"
       ]
     },
     {
@@ -12367,8 +12763,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\").",
-        "ja": "- **geeglm の alpha のモーメント推定** (`geeglm`, 1.35.1): rStats.js はこれを [−0.99, 0.99] に制限し、作業相関が正定値のままになるようにします。2 行のクラスターが 3 つあるとき、推定値は境界に達しますが、geepack は alpha が −1 に達する、またはそれを超えることを許します (共分散が 1e-26 付近で alpha が −1.0000000000000002、anova の df が 0 で \"NaNs produced\")。"
+        "en": "- **geeglm's moment estimate of alpha** (`geeglm`, 1.35.1): rStats.js bounds it to [−0.99, 0.99], so the working correlation stays positive definite; on three clusters of two rows the estimate reaches the bound where geepack lets alpha reach −1 or pass it (alpha −1.0000000000000002 with covariances near 1e-26 and anova's df 0 with \"NaNs produced\"). There geepack's variances and criteria are rounding noise that changes with the\n  units of a covariate (x1 times 2^20: a variance of 0.8177 becomes 1.6e-15; 1.47.0, experiments/w147/w3/44-gee-pow2.R).",
+        "ja": "- **geeglm の alpha のモーメント推定** (`geeglm`, 1.35.1): rStats.js はこれを [−0.99, 0.99] に制限し、作業相関が正定値のままになるようにします。2 行のクラスターが 3 つあるとき、推定値は境界に達しますが、geepack は alpha が −1 に達する、またはそれを超えることを許します (共分散が 1e-26 付近で alpha が −1.0000000000000002、anova の df が 0 で \"NaNs produced\")。 そこでの geepack の分散や基準は丸めの雑音で、共変量の単位で変わります (x1 を 2^20 倍すると分散\n  0.8177 が 1.6e-15 になる。1.47.0、experiments/w147/w3/44-gee-pow2.R)。"
       },
       "functions": [
         "geeglm"
@@ -12386,18 +12782,21 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-p3k-geeprobe2.txt"
+        "experiments/check1351-p3k-geeprobe2.txt",
+        "experiments/w147/w3/44-gee-pow2.txt"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:regression",
-        "pkg:geepack"
+        "pkg:geepack",
+        "topic:degenerate",
+        "topic:scale"
       ]
     },
     {
@@ -12796,6 +13195,108 @@
         "topic:intervals",
         "topic:ties",
         "topic:weights"
+      ]
+    },
+    {
+      "id": "D1552",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Rank intervals that depend on the units** (`rqSummary` with `se: \"rank\"`; 1.47.0): quantreg's rank-inversion\n  intervals change with the units of the data where the response is a large common value plus small differences: on\n  five rows of y ~ x1 + g (one residual degree of freedom), y near 95.367 with differences of 1e-6 and x1 near 1e-5,\n  its interval of x1 at level 0.5 is the estimate alone (0.2585); on the same data shifted by 95.367431640625 and with\n  x1 times 2^17 (both exact) it is [0.2585, 0.4709]. rStats.js's interval is [0.2585, 0.4709] at both scales; on\n  designed data with one residual degree of freedom the two agree at every level. experiments/w147/w3/43-rq-rank-onedf.R.",
+        "ja": "- **単位で変わる順位の区間** (`se: \"rank\"` の `rqSummary`; 1.47.0): 応答が大きな共通の値と小さな差からなるとき、quantreg の\n  順位の検定の反転による区間はデータの単位で変わります。y ~ x1 + g の 5 行 (残差の自由度 1)、y が 95.367 付近で差が 1e-6、\n  x1 が 1e-5 付近のデータで、水準 0.5 の x1 の区間は推定値だけ (0.2585) ですが、同じデータを 95.367431640625 ずらし x1 を 2^17 倍\n  する (どちらも厳密) と [0.2585, 0.4709] になります。rStats.js の区間はどちらの尺度でも [0.2585, 0.4709] です。残差の自由度が 1\n  の設計したデータでは、両者はどの水準でも一致します。experiments/w147/w3/43-rq-rank-onedf.R。"
+      },
+      "functions": [
+        "rqSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/43-rq-rank-onedf.txt",
+        "test/fuzz1351-regression-rq.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:quantreg",
+        "topic:intervals",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1553",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Regression: rq, geeglm and glmnet"
+        ],
+        "ja": [
+          "意図的な違い",
+          "回帰: rq・geeglm・glmnet"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **Rank intervals of a response fitted exactly by every row** (`rqSummary` with `se: \"rank\"`; 1.47.0, a\n  limitation): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose\n  critical value the rank statistic passes at once (0.5), rStats.js stops with \"rank inversion: no feasible restricted\n  basis at the estimate\": the restricted problem's vertex at the estimate is degenerate (rows that stay fitted exactly\n  as the coefficient moves), which its path-following does not handle. quantreg gives the estimates as both endpoints.\n  At higher levels both give unbounded intervals; with more rows R stops instead (D1297).",
+        "ja": "- **すべての行で厳密に当てはまる応答の順位の区間** (`se: \"rank\"` の `rqSummary`; 1.47.0、制限): 定数の応答 (すべての行が\n  厳密に当てはまる) で残差の自由度が 1、順位の統計量がすぐに臨界値を越える水準 (0.5) では、rStats.js は \"rank inversion: no\n  feasible restricted basis at the estimate\" で止まります。推定値での制約つきの問題の頂点が退化していて (係数を動かしても\n  厳密に当てはまり続ける行がある)、rStats.js の経路の追跡はそれを扱いません。quantreg は推定値を両端として返します。\n  より高い水準では両者とも区間は有界でなく、行が多いと R のほうが止まります (D1297)。"
+      },
+      "functions": [
+        "rqSummary"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "unsupported",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/43-rq-rank-onedf.txt",
+        "test/fuzz1351-regression-rq.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:quantreg",
+        "topic:degenerate",
+        "topic:intervals"
       ]
     },
     {
@@ -13255,6 +13756,63 @@
       "tagEdits": {
         "remove": [
           "topic:random"
+        ]
+      }
+    },
+    {
+      "id": "D1551",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **REML with one residual degree of freedom** (`lmer`; 1.47.0): with n − p = 1 the REML criterion profiled over\n  sigma does not depend on theta (one residual contrast has one variance, sigma^2 (1 + theta^2 ...), which the two\n  parameters share), so every theta is an optimum and theta, sigma and the fixed effects are not determined. On 7 rows\n  with 6 fixed effects (case 269 of the random comparisons) the criterion is 5.232278068816875 from theta 0 to 100;\n  lme4 ends at theta 1.93 with \"Hessian is numerically singular: parameters are not uniquely determined\", rStats.js\n  at 1 (its starting value), without a warning. Both fits are equally valid; the means and contrasts computed from\n  them differ. experiments/w147/w3/40-lmer-269-ridge.R.",
+        "ja": "- **残差の自由度が 1 の REML** (`lmer`; 1.47.0): n − p = 1 では sigma について最大化した REML の基準が theta に\n  よりません (1 つの残差の対比の分散 sigma^2 (1 + theta^2 ...) を 2 つのパラメータが分け合う) ので、どの theta も最適で、\n  theta・sigma・固定効果は定まりません。固定効果 6 個の 7 行 (乱数入力の照合の case 269) では theta 0 から 100 まで基準は\n  5.232278068816875 です。lme4 は \"Hessian is numerically singular: parameters are not uniquely determined\" とともに\n  theta 1.93 で止まり、rStats.js は警告なしに 1 (初期値) で止まります。どちらの当てはめも同じく正当で、そこから計算した\n  平均と対比が違います。experiments/w147/w3/40-lmer-269-ridge.R。"
+      },
+      "functions": [
+        "lmer"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/40-lmer-269-ridge.txt",
+        "test/fuzz1351-plot-emmip.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:random"
+      ],
+      "tagEdits": {
+        "remove": [
+          "topic:output"
         ]
       }
     },
@@ -13859,6 +14417,59 @@
       ]
     },
     {
+      "id": "D1536",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **`glmer` where lme4's penalised IRLS ends in NaN** (`glmer`; 1.47.0): with links whose means can leave the family's range in a step (the identity link of Gamma and poisson, Gamma's inverse link, inverse.gaussian's `1/mu^2`, gaussian's inverse link with an offset), lme4 stops with \"PIRLS loop resulted in NaN value\" (or \"Downdated VtV is not positive definite\") where a step of its penalised IRLS takes a mean out of range; rStats.js halves such a step (as `glm` does) and fits. Where neither iteration finds a valid step both stop with an error (the messages may differ). experiments/fuzz1351-gaps-mixed.R (1.47.0 W4).",
+        "ja": "- **lme4 の penalised IRLS が NaN で止まる `glmer`** (`glmer`; 1.47.0): 1 回の段で平均が分布の範囲の外へ出うるリンク (Gamma と poisson の identity、Gamma の inverse、inverse.gaussian の `1/mu^2`、offset のある gaussian の inverse) で、lme4 は penalised IRLS の段が平均を範囲の外へ出すと \"PIRLS loop resulted in NaN value\" (または \"Downdated VtV is not positive definite\") で止まります。rStats.js はその段を (`glm` と同じく) 半分にして当てはめます。どちらの反復も有効な段を見つけられないときは両方ともエラーで止まります (文は違うことがあります)。experiments/fuzz1351-gaps-mixed.R (1.47.0 W4)。"
+      },
+      "functions": [
+        "glmer"
+      ],
+      "rFunctions": [
+        "glmer"
+      ],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-gaps-mixed.json",
+        "test/fuzz1351-gaps-mixed.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:convergence",
+        "topic:output"
+      ]
+    },
+    {
       "id": "D0561",
       "kind": "item",
       "section": {
@@ -14281,8 +14892,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on the column rescaled, but where an element of θ near 2^±1000 overflows in the units of the data (y ~ x + (x | S) with x a constant near 4e-306) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\"; lme4 returns its start, θ (0, 0, 1), with convergence warnings (the slope's variance is not identified there).",
-        "ja": "- **推定値がオーバーフローする 2^±500 を超える変量効果の列** (`lmer`, 1.35.1; 制限事項): θ は再スケーリングした列で最小化されますが、θ の要素が 2^±1000 付近でデータの単位ではオーバーフローする場合 (x が 4e-306 付近の定数の y ~ x + (x | S))、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で停止します。lme4 は収束の警告つきで開始値 θ (0, 0, 1) を返します (傾きの分散はそこでは識別されません)。"
+        "en": "- **A random-effects column beyond 2^±500 whose estimate overflows** (`lmer`, 1.35.1; a limitation): θ is minimised on Z with its columns rescaled by powers of 2, and since 1.47.0 the solution at θ̂ (the criteria, the random effects, the variance components) is computed there too (in the units of the data Z'Z of a column of 1e-301 was 0 next to θ² of 1e600: for x a constant of 2^-1000 the REML criterion was 19.56 for 19.909, the ML deviance 71.13 for 19.80, the slope's SD Infinity). Where an element of θ in the data's units still overflows when squared (y ~ x + (x | S) with x a constant near 4e-306: the random slope on a constant column repeats the random intercept, θ is not identified, and the point of the ridge found is near 2^1015) `lmer` stops with \"the estimate of theta overflows in the units of the data ... rescale that predictor\", as the functions that take the fit work in the data's units; lme4 returns another point of the ridge with \"Hessian is numerically singular: parameters are not uniquely determined\" (experiments/w147/w1num/05-const-slope.R). A column near 1e300 is also such an error.",
+        "ja": "- **推定値が溢れる 2^±500 を超える変量効果の列** (`lmer`、1.35.1。限界): θ は Z の列を 2 のべきで縮尺し直して最小化し、1.47.0 からは θ̂ での解 (基準、変量効果、分散成分) もそこで計算します (データの単位では 1e-301 の列の Z'Z が θ² の 1e600 に対して 0 になり、x が定数 2^-1000 のとき REML 基準は 19.909 の所で 19.56、ML 逸脱度は 19.80 の所で 71.13、傾きの SD は Infinity でした)。データの単位での θ の要素の 2 乗がそれでも溢れるとき (x が 4e-306 付近の定数の y ~ x + (x | S): 定数の列の変量の傾きは変量切片の繰り返しで θ は識別されず、見つかる尾根の点は 2^1015 付近) は、当てはめを受け取る関数がデータの単位で計算するため、`lmer` は \"the estimate of theta overflows in the units of the data ... rescale that predictor\" で止まります。lme4 は \"Hessian is numerically singular: parameters are not uniquely determined\" とともに尾根の別の点を返します (experiments/w147/w1num/05-const-slope.R)。1e300 付近の列も同じエラーです。"
       },
       "functions": [
         "lmer"
@@ -14300,7 +14911,9 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-mpost-log.md"
+        "experiments/check1351-mpost-log.md",
+        "experiments/w147/w1num/05-const-slope.txt",
+        "test/lmerEdgeScale.test.ts"
       ],
       "followUp": [],
       "review": {
@@ -14312,9 +14925,7 @@
       "tags": [
         "area:mixed-models",
         "pkg:lme4",
-        "topic:convergence",
         "topic:degenerate",
-        "topic:output",
         "topic:overflow",
         "topic:random",
         "topic:scale"
@@ -14923,8 +15534,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation.",
-        "ja": "- **線形代数の端での丸め** (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 \"exactly singular\" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。"
+        "en": "- **Rounding at the edges of linear algebra** (`kappa`, `rcond`, `solve`, `lu`, `crossprod` and the products; 1.35.1): the condition number of a numerically singular matrix (1e15 and above) is rounding noise in both (both call it singular above 1/eps); whether the elimination of an exactly singular matrix ends on an exact 0, and so R's warning \"exactly singular\", depends on the rounding of the updates (R's BLAS; rStats.js's pivot may be a rounding error such as 1.5e284 for entries of 4e300); and where a sum of products overflows, Inf or NaN (Inf − Inf) depends on the order of the summation; and the QR of a numerically rank-deficient matrix (`qr`, `qrQty`; 1.47.0): with the same rank and pivot as R, the columns beyond the rank hold the rounding noise of a zero column, so their Householder vectors (`qr`, `qraux`, the rows of Q'y beyond the rank) differ. experiments/w147/w3/09-qr-scaled.R.",
+        "ja": "- **線形代数の端での丸め** (`kappa`、`rcond`、`solve`、`lu`、`crossprod` と積; 1.35.1): 数値的に特異な行列 (1e15 以上) の条件数は、どちらでも丸めの雑音です (どちらも 1/eps より大きいと特異とします)。厳密に特異な行列の消去がちょうど 0 で終わるか、したがって R の警告 \"exactly singular\" が出るかは、更新の丸めによります (R の BLAS。rStats.js のピボットは、成分が 4e300 のとき 1.5e284 のような丸め誤差になることがあります)。積の和がオーバーフローするとき、Inf になるか NaN (Inf − Inf) になるかは、和をとる順序によります。数値的に階数が落ちた行列の QR (`qr`、`qrQty`; 1.47.0) では、階数とピボットは R と同じでも、階数より後の列は 0 の列の丸めの誤差なので、その Householder ベクトル (`qr`、`qraux`、階数より後の Q'y の行) が異なります。experiments/w147/w3/09-qr-scaled.R。"
       },
       "functions": [
         "crossprod",
@@ -14946,13 +15557,15 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-linalg-fns.json"
+        "experiments/fuzz1351-linalg-fns.json",
+        "experiments/w147/w3/09-qr-scaled.txt",
+        "test/fuzz1351-linalg-fns.test.ts"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-18"
       },
       "notes": "",
       "tags": [
@@ -15010,6 +15623,61 @@
       "tags": [
         "area:linear-algebra",
         "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1512",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Linear algebra"
+        ],
+        "ja": [
+          "意図的な違い",
+          "線形代数"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **qr of a rank-deficient matrix of entries near 1e-300** (`qr`, `qrQ`, `qrX`, `kappa`; 1.47.0): R's LINPACK QR leaves Inf or NaN in qraux beyond the rank (the norm of a column of rounding noise divided into), and qr.Q, qr.X and kappa then stop (\"NA/NaN/Inf in foreign function call\"). rStats.js's results equal R's on the matrix rescaled by a power of 2 (to 1e-15; kappa Inf). experiments/w147/w3/09-qr-scaled.R.",
+        "ja": "- **要素が 1e-300 程度の階数が落ちた行列の qr** (`qr`、`qrQ`、`qrX`、`kappa`; 1.47.0): R の LINPACK の QR は階数より後の qraux に Inf か NaN を残し (丸めの誤差の列のノルムで割るため)、qr.Q・qr.X・kappa はそこで止まります (\"NA/NaN/Inf in foreign function call\")。rStats.js の結果は、2 の冪で尺度を変えた行列での R の結果と一致します (1e-15 まで。kappa は Inf)。experiments/w147/w3/09-qr-scaled.R。"
+      },
+      "functions": [
+        "kappa",
+        "qr",
+        "qrQ",
+        "qrX"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/09-qr-scaled.txt",
+        "test/fuzz1351-linalg-fns.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:linear-algebra",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:overflow",
+        "topic:scale"
       ]
     },
     {
@@ -15419,6 +16087,60 @@
       "tags": [
         "area:numerical-methods",
         "topic:convergence",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1505",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Numerical methods"
+        ],
+        "ja": [
+          "意図的な違い",
+          "数値計算"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with the same subintervals, value, error estimate and count as R, rStats.js reports QUADPACK's code 3 \"extremely bad integrand behaviour\" where a subinterval has reached the resolution of the doubles at a singularity or a jump (1/sqrt|x - c|, 1/|x - c|, log|x - c| and a step at c = 1e8 or 1e4), and code 4 \"roundoff error is detected in the extrapolation table\" where the extrapolation stops improving (1/|x| over (-1.76, 1.79) with 200 subdivisions). R's integrate reports these one code higher: \"roundoff error is detected in the extrapolation table\" and \"the integral is probably divergent\". QUADPACK's documentation (Piessens et al. 1983) gives code 3 for the first condition (the extrapolation cannot have stopped there: it improved at the step before), so R's labels are taken as an error of its mapping (suspected, from the output). On an integrand of 1e300 over the whole line the sums overflow (the area Inf, the error sum NaN) from the 13th subdivision on; from there the two follow different subdivisions (R to its 100, rStats.js stops when its roundoff count reaches 10 and its divergence test applies), with the same value and error estimate (the extrapolation's, from before the overflow): R \"maximum number of subdivisions reached\", rStats.js \"the integral is probably divergent\". experiments/w147/w3/02-integrate-codes.R.",
+        "ja": "- **QUADPACK が早く止まる所の integrate のメッセージ** (`integrate`; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = 1e8 や 1e4 での 1/sqrt|x - c|、1/|x - c|、log|x - c|、階段) では rStats.js は QUADPACK の符号 3 \"extremely bad integrand behaviour\" を、外挿が改善しなくなった所 (200 分割での (-1.76, 1.79) 上の 1/|x|) では符号 4 \"roundoff error is detected in the extrapolation table\" を返します。R の integrate はこれらを一つ大きい符号で返します (\"roundoff error is detected in the extrapolation table\" と \"the integral is probably divergent\")。QUADPACK の文書 (Piessens ほか 1983) は最初の条件に符号 3 を与えており (外挿はその前の段で改善していたので、そこで止まったはずがない)、R の表示は符号の対応の誤りと見ています (出力からの疑い)。1e300 の被積分関数を実数全体で積分すると、13 回目の分割から和がオーバーフローし (面積が Inf、誤差の和が NaN)、そこから両者は別の分割をたどります (R は 100 まで、rStats.js は丸めの数が 10 に達して発散の判定が当てはまる所で止まる)。値と誤差の推定はオーバーフロー前の外挿のもので同じで、R は \"maximum number of subdivisions reached\"、rStats.js は \"the integral is probably divergent\" です。experiments/w147/w3/02-integrate-codes.R。"
+      },
+      "functions": [
+        "integrate"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "the same subdivisions, value, error and count as rStats.js's QUADPACK, whose trace shows the bad-integrand condition at the last step (experiments/w147/w3/02-integrate-codes.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/02-integrate-codes.txt",
+        "experiments/w147/w3/c2-integrate.txt",
+        "test/fuzz1351-numerics-roots.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:degenerate",
+        "topic:intervals",
+        "topic:output",
         "topic:overflow"
       ]
     }

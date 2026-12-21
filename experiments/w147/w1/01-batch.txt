@@ -1,0 +1,31 @@
+== kmeans centers 2.5 
+[1] 2
+== kmeans centers 2.9 
+[1] 2
+== metamean MLN, one mean 0 
+        k     k.all       TE1       TE2       TE3       TE4 TE.common TE.random 
+4.0000000 4.0000000 0.7419373      -Inf 1.2237754 1.0296194 1.0776058 1.0181601 
+== metagen NA TE 
+        k     k.all TE.common TE.random 
+2.0000000 4.0000000 0.1692308 0.1692308 
+== glmnet multinomial lambda 0.05 
+WARNING: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+              a         b          c
+[1,] -0.9863967 0.3186528  0.6677439
+[2,]  1.2572994 0.0000000 -2.9252634
+[3,]  0.0000000 0.0000000  0.0000000
+== glmnet multinomial lambda 0.05, sum of intercepts 
+WARNING: one multinomial or binomial class has fewer than 8  observations; dangerous ground 
+[1] 0
+== dnbinom(1e100, size = 1e300, mu = 1e100, log = TRUE) 
+4.9999999999999995e-101 
+== dpois(1e100, 1e100, log = TRUE) 
+-116.04819318290696 
+== poisson glm confint, weights x 1 
+                2.5 %    97.5 %
+(Intercept) 0.2993243 1.5908025
+x           0.1004414 0.2937834
+== poisson glm confint, weights x 1e-10 
+ERROR: no valid set of coefficients has been found: please supply starting values 
+== poisson glm confint, weights x 1e+100 
+ERROR: profiling has found a better solution, so original fit had not converged 

@@ -177,7 +177,8 @@ export function survSplit(formula: string, data: DataFrame, options: SurvSplitOp
     if (texts.length !== 2 || texts[0] === texts[1]) {
       throw new RangeError(`survSplit: levels.${simpleName(sExpr)!} must have exactly two different values, [<censored value>, <event value>]`);
     }
-    // TODO(1.46.0 b): dataUsage notInLevels
+    // (no dataUsage here: the result is a data frame, which has none; the row keeps a NaN status, R's NA, and a fit of
+    // the split data leaves it out as missing)
     status = Array.from(statusRaw as ArrayLike<unknown>, (v) => {
       const t = levelKey(v);
       return t === texts[0] ? 0 : t === texts[1] ? 1 : NaN;

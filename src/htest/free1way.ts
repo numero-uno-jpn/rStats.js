@@ -169,9 +169,9 @@ export interface Free1wayResult extends DataUsageResult {
   jeffreys: number;
   /** Warnings. */
   warnings: string[];
-  /** @internal the score of the shifts at delta = mu (the sign of the one-sided Rao statistic). */
+  /** The score of the shifts at delta = mu (the sign of the one-sided Rao statistic). @internal */
   raoScore: number[];
-  /** @internal the fitting state for confint. */
+  /** The fitting state for confint. @internal */
   fitAt: (mu: readonly number[], fixedIndex?: number) => { logLik: number; rao: number; perm?: { centred: number[]; covariance: number[][] } };
 }
 
@@ -953,7 +953,7 @@ export interface Free1waySummary extends DataUsageResult {
  * @param options Selects the test statistic and alternative hypothesis for the summary.
  * @category Hypothesis tests
  */
-export function free1waySummary(fit: Free1wayResult, options: { test?: Free1wayTest; alternative?: "two.sided" | "less" | "greater" } = {}): Free1waySummary {
+export function free1waySummary(fit: Free1wayResult, options: { /** Test to include; when omitted, only the coefficient table is returned. */ test?: Free1wayTest; /** Direction of the alternative hypothesis; defaults to two-sided. */ alternative?: "two.sided" | "less" | "greater" } = {}): Free1waySummary {
   checkOptions(options, FREE1WAY_SUMMARY_KEYS, "free1waySummary"); // generated: option-keys.mjs
   const coefficients = fit.coefficients.map((e, i) => {
     const se = Math.sqrt(fit.vcov[i]![i]!), z = e / se;

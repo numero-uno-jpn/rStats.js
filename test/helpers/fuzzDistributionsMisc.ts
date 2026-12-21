@@ -190,8 +190,8 @@ const lowBudget = (c: FuzzCase): boolean => has(c, "maxpts") && !(num1(c.opts.ma
 
 /** Two dimensions far in the upper tail: every lower limit above 5, every upper limit Inf */
 const farTail2 = (c: FuzzCase): boolean => nums(c.input.lower).length === 2 && nums(c.input.lower).every((v) => v > 5) && nums(c.input.upper).every((v) => v === Infinity);
-const PMVT_TAIL_LARGE_DF = "D1119 (NEW-misc-10, r-inaccurate): mvtnorm's two-dimensional pmvt far in the upper tail with a large df (89651, lower limits 5.658 and 6.889, rho 0.5): R 3.54e-14 with error 1e-15, where the normal's probability is 1.9151e-14 (pbvnorm) and the t's can be at most a few per mille above it at that df (rStats.js 1.9318e-14 to 3.5e-17 with maxpts 1e6; with df 1000 4.06e-14); 1.35.1 P3j, case 1811";
-const PMVT_TAIL_LOW_BUDGET = "D1120 (NEW-misc-11, rStats.js's limitation): pmvt in two dimensions far in the upper tail (probability 1e-11 to 1e-8) with maxpts below 1000 (64 to 100 points a shift): rStats.js's quasi-Monte Carlo misses the small values of the chi factor that carry the tail, and its value and error estimate are too small (3.2e-13 with 7.7e-13 for R's 3.94e-11; with maxpts 1e6 3.52e-11 with 1.9e-11); mvtnorm's two-dimensional t is computed exactly (error 1e-15); 1.35.1 P3j, cases 1847, 2223, 2240";
+const PMVT_TAIL_LARGE_DF = "D1119 (NEW-misc-10, r-inaccurate): mvtnorm's two-dimensional pmvt far in the upper tail with a large df (89651, lower limits 5.658 and 6.889, rho 0.5): R 3.54e-14 with error 1e-15, where the normal's probability is 1.9151e-14 (pbvnorm) and the t's can be at most a few per mille above it at that df (rStats.js 1.9318277558821670e-14 since 1.47.0, mpmath 1.9318277558821732e-14: experiments/w147/w1num/c5-bvt.txt; with df 1000 4.06e-14); 1.35.1 P3j, case 1811";
+const PMVT_LARGE_DF = "D1120 (NEW-misc-11, r-inaccurate): mvtnorm's two-dimensional pmvt with df of 1e5 to 1e6 is 1e-13 to 6e-12 relative off (with its error 1e-15): rStats.js's one-dimensional quadrature (1.47.0) agrees with mpmath to 1e-16 (0.19764658692184025 for R's 0.19764658692178888, case 1521; experiments/w147/w1num/c5-bvt.txt)";
 const BIRTHDAY_INF = "D1121 (NEW-misc-9, R's value has no meaning): pbirthday with classes not an integer and n above them: R's product 1 - prod (1 - i / c) runs through negative factors and gives Inf (pbirthday(691805, classes = 365.5)); rStats.js 1 (n > c: a coincidence is certain)";
 
 export const KNOWN: KnownFuzz[] = [
@@ -212,7 +212,7 @@ export const KNOWN: KnownFuzz[] = [
   { fn: "pmvt", when: reversed, reason: MV_REVERSED },
   { fn: "pmvt", when: rNaN, reason: MV_TAIL_NAN },
   { fn: "pmvt", when: (c) => farTail2(c) && num1(c.input.df) >= 1e3, reason: PMVT_TAIL_LARGE_DF },
-  { fn: "pmvt", when: (c) => farTail2(c) && has(c, "maxpts") && num1(c.opts.maxpts) < 1000, reason: PMVT_TAIL_LOW_BUDGET },
+  { fn: "pmvt", when: (c) => nums(c.input.lower).length === 2 && num1(c.input.df) >= 1e4 && num1(c.input.df) < Infinity, reason: PMVT_LARGE_DF },
   { fn: "pbirthday", when: badBirthday, reason: BIRTHDAY },
   { fn: "pbirthday", when: (c) => Number.isNaN(num1(c.input.x)) && c.r.error !== undefined, reason: R_STOPS },
   { fn: "qbirthday", when: badBirthday, reason: BIRTHDAY },

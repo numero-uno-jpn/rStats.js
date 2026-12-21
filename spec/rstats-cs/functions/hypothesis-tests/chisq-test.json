@@ -607,6 +607,12 @@
     ],
     "fuzz": [
       {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-htest",
+        "rFunction": "chisq.test",
+        "cases": 62
+      },
+      {
         "fixture": "test/fixtures/fuzz1351/na.json",
         "experiment": "fuzz1351-na-group",
         "rFunction": "chisq.test",

@@ -50,6 +50,9 @@ const sum = (v: readonly number[]): number => v.reduce((a, b) => a + b, 0);
  * studies with no events in both groups for RR (before 1.34.1 also those with all events: R keeps them, with TE 0 and
  * the standard error sqrt(1/n1 - 1/(n1 + incr) + 1/n2 - 1/(n2 + incr))).
  * {@link metacum} and {@link metainf} pool the steps of a fit by Mantel-Haenszel or Peto with that method, as meta.
+ * A study with a missing count (NaN) is left out of the pooled values and of k, as in meta (its TE and seTE NaN,
+ * `dataUsage` records it as missing; before 1.47.0 an error); the Mantel-Haenszel estimate is that of the other
+ * studies (meta's counts such a study in one of its two sums, D1425).
  * Equivalent to `meta::metabin()` in R.
  *
  * @param e1 Number of events in the first group for each study.
@@ -67,11 +70,16 @@ export function metabin(e1: readonly number[], n1: readonly number[], e2: readon
   n2 = naNumbers(n2); // generated: na-normalize.mjs
   const K = e1.length;
   if (![n1, e2, n2].every((v) => v.length === K)) throw new RangeError("metabin: e1, n1, e2 and n2 must have the same length");
-  for (let i = 0; i < K; i++) if (!(e1[i]! >= 0 && e1[i]! <= n1[i]! && e2[i]! >= 0 && e2[i]! <= n2[i]! && n1[i]! > 0 && n2[i]! > 0)) throw new RangeError("metabin: events must lie in 0..n and n > 0");
+  // a study with a missing count (NaN) is left out of the pooling and of k, as meta (1.47.0, D1425: before, an error);
+  // the values given are checked as before
+  const missing = e1.map((_, i) => [e1[i]!, n1[i]!, e2[i]!, n2[i]!].some(Number.isNaN));
+  const okGroup = (e: number, n: number): boolean => (Number.isNaN(n) || n > 0) && (Number.isNaN(e) || e >= 0) && (Number.isNaN(e) || Number.isNaN(n) || e <= n);
+  for (let i = 0; i < K; i++) if (!(okGroup(e1[i]!, n1[i]!) && okGroup(e2[i]!, n2[i]!))) throw new RangeError("metabin: events must lie in 0..n and n > 0");
   const sm = options.sm ?? "RR"; const method = options.method ?? "MH"; const incr = options.incr ?? 0.5; const mi = options.methodIncr ?? "only0";
   if (method === "Peto" && sm !== "OR") throw new RangeError("metabin: Peto's method is for sm = 'OR'");
   const a = e1.map(Number), c = e2.map(Number), b = a.map((x, i) => n1[i]! - x), d = c.map((x, i) => n2[i]! - x);
-  const zeroCell = a.map((_, i) => a[i] === 0 || b[i] === 0 || c[i] === 0 || d[i] === 0);
+  // (a study with a missing count has no zero cell: it does not ask for the increments of the others with "if0all")
+  const zeroCell = a.map((_, i) => !missing[i] && (a[i] === 0 || b[i] === 0 || c[i] === 0 || d[i] === 0));
   // RR: only the studies without events in both groups (a study with all events in both is kept, as meta; 1.34.1,
   // BUG-meta-18)
   const doubleZero = a.map((_, i) => (a[i] === 0 && c[i] === 0) || (sm !== "RR" && b[i] === 0 && d[i] === 0));
@@ -169,7 +177,7 @@ export function metabin(e1: readonly number[], n1: readonly number[], e2: readon
   if (method !== "Inverse") {
     res.refitInputs = { fn: "metabin", data: [e1, n1, e2, n2].map((v) => v.slice()), options: { ...options } };
   }
-  return reported("metabin", withStudies(attachStudyLabels(res, options.studlab, K, "metabin")));
+  return reported("metabin", withStudies(attachStudyLabels(res, options.studlab, K, "metabin"), { e1, n1, e2, n2 }));
 }
 
 function pickRandom(m: MetaResult): Partial<MetaResult> {

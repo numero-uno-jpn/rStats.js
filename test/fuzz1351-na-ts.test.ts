@@ -114,9 +114,9 @@ const KNOWN: KnownFuzz[] = [
     },
     reason: "D1442 (r-bug, suspected): forecast's dm.test uses the length including the missing end value in the variance's divisor and the small-sample correction: R's statistic is sqrt(k / (k - 1)) times rStats.js's (k observed)",
   },
-  ...["decompose", "thetaf", "pp.test"].map((fn): KnownFuzz => ({
-    fn, when: (c) => c.r.error === undefined && throwsWith(c, /missing/), reason: "D1443: R accepts a missing value at an end of the series there; rStats.js refuses missing values (D0812)",
-  })),
+  // (1.47.0, D1443: decompose with missing values at the ends, thetaf without a seasonal period and pp.test with one
+  // at the end compute as R's)
+  { fn: "thetaf", when: (c) => /No model able to be fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets (under thetaf) finds no model on these series with missing values; rStats.js fits, the missing values skipped by the filter" },
   ...["ses", "holt"].map((fn): KnownFuzz => ({
     fn, when: (c) => /No model able to be fitted/.test(c.r.error ?? ""), reason: "D1242 (r-fails): forecast's ets finds no model on the series with missing values; rStats.js fits, the missing values skipped by the filter",
   })),
@@ -125,8 +125,15 @@ const KNOWN: KnownFuzz[] = [
     when: (c) => A.holt(series(c), { h: 3 }).model.loglik >= nums((c.r.value as Any)?.ll)[0]! - 1e-8,
     reason: "D0802: R's optimiser stops at a worse point (rStats.js's log-likelihood of the same model is higher)",
   },
-  ...["na.interp", "tsclean", "nsdiffs"].map((fn): KnownFuzz => ({
-    fn, when: (c) => place(c) !== "default" || fn !== "na.interp", reason: "D1444 (unresolved): na.interp with several missing values or one at an end is up to 1e-3 from forecast's; tsclean and nsdiffs follow it",
+  ...["na.interp", "tsclean"].map((fn): KnownFuzz => ({
+    fn,
+    when: (c) => {
+      // checked: the regression filling is R's (the steps of experiments/w147/w1num2/02-nainterp-steps.R); R's stl on
+      // it takes, at some robustness passes, a wrong order statistic as the median of |remainder| (48 values: even)
+      const x = series(c);
+      return x.length % 2 === 0 && x.some(Number.isNaN);
+    },
+    reason: "D1444 (D0800): forecast's na.interp follows the robust stl of a regression filling; R's stl takes a wrong order statistic for the robustness scale on some series of even length (R bug 19370), up to 1e-3 relative here; tsclean follows it",
   })),
 ];
 

@@ -298,7 +298,7 @@ const JOINT_FAIL = "D1043: R's joint_tests fails (\"numbers of columns of argume
 const JOINT_DUP = "D1112 (NEW-emm-7, r-fails): joint_tests(by = \"B\") of a fit with an empty cell and x at 1e300 stops (\"factor level [2] is duplicated\"); rStats.js gives the table";
 const JOINT_NEST = "D1113 (NEW-emm-9, unsupported): jointTests with by where the empty cells make a factor nested in the by variable (\"'by' is not supported with nested factors\"); R gives the table";
 const CF_NA = "D1114 (NEW-emm-8, r-fails): counterfactual means of a fit with non-estimable combinations: R gives NA for every mean and contrast of the grid (the regrid of a grid with an NA row, cf. D1040), with asymptotic columns; rStats.js gives the estimable ones";
-const GLMER_FAIL = "D1102 (NEW-mixed-4, rStats.js's limitation): glmer of a binary response on 6 or 8 rows in groups of one or two rows: rStats.js's minimiser of the deviance stops (\"did not converge\"); lme4 returns a fit";
+const GLMER_FAIL = "D1102 (NEW-mixed-4): glmer of a binary response on 6 or 8 rows in groups of one or two rows (smallN) whose fixed part is separated (a level or a side of x with all successes or all failures: glm warns that the data may be separated; experiments/w147/w1num/c5-sep.mts): there is no finite maximum, rStats.js's minimiser of the deviance stops (\"did not converge\"), lme4 returns where its optimiser stopped (coefficients near 20, standard errors near 1e3)";
 const KNOWN: KnownFuzz[] = [
   ...Object.keys(CALLS).map((fn) => ({ fn, when: (c: FuzzCase) => has(c, "offset") && !invariant(c) && jsResult(c) !== undefined, reason: OFFSET })),
   // (each known difference listed for the functions where it shows, in the three seeds' arrays)

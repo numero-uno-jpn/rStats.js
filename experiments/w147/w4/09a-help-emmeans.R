@@ -1,0 +1,8 @@
+options(help_type = "text", pager = "cat")
+print(help("ref_grid", package = "emmeans"))
+print(help("contrast", package = "emmeans"))
+print(help("summary.emmGrid", package = "emmeans"))
+print(help("models", package = "emmeans"))
+print(help("regrid", package = "emmeans"))
+print(help("emtrends", package = "emmeans"))
+print(help("joint_tests", package = "emmeans"))

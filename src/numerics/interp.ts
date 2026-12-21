@@ -244,6 +244,9 @@ function approxRule(rule: unknown): [1 | 2, 1 | 2] {
  * As R, it warns (through {@link setWarningHandler}) "collapsing to unique 'x' values" where `ties` is not given and
  * two pairs share an x.
  *
+ * @param x The x coordinates of the data points.
+ * @param y The y values corresponding to `x`.
+ * @param options Interpolation settings, including the output points and method.
  * @example
  * ```ts
  * approx([1, 2, 3], [10, 20, 40], { xout: [1.5, 2.5] }).y; // [15, 30]
@@ -514,6 +517,28 @@ function knotScale(x: readonly number[]): number {
   return Math.floor(Math.log2(maxOf(x.map(Math.abs))));
 }
 
+/**
+ * knotScale for the b/c/d splines (fmm, natural, periodic, hyman), which also rescale knots whose range is finite but
+ * outside [2^-100, 2^100] (1.47.0, UNRESOLVED-num-2 of the 1.35.1 check): their coefficients c and d divide by the
+ * squares and cubes of the spacings, and the evaluation multiplies by the cubes of u - x_i, which overflow or
+ * underflow for knots about 1e+-300 apart (a hyman spline of knots 1e300 apart gave 2.947e300 at a knot whose value
+ * is 9.67e299; a natural spline of knots 2^-700 apart NaN). The spline is then built in x / 2^k with 2^k near the
+ * range, where the spacings are of order 1 (exact for normal numbers); R gives the wrong values there and the right
+ * ones on the data rescaled by a power of 2 (experiments/w147/w3/01-spline-scaled.R). Ranges inside the bounds: the
+ * same bits as before.
+ */
+function splineKnotScale(x: readonly number[]): number {
+  const k = knotScale(x);
+  const n = x.length;
+  if (k !== 0 || n < 2 || !x.every(Number.isFinite)) return k;
+  const range = x[n - 1]! - x[0]!;
+  if (!(range > 0) || (range >= 2 ** -100 && range <= 2 ** 100)) return 0;
+  const s = Math.floor(Math.log2(range));
+  // only where the rescaling is exact (no knot pushed into the subnormal range or past the largest double), so that the
+  // knots stay distinct and in order
+  return x.every((v) => v === 0 || (Math.abs(ldexp(v, -s)) >= 2 ** -1022 && Number.isFinite(ldexp(v, -s)))) ? s : 0;
+}
+
 /** Regularized data and coefficients of a b/c/d spline. */
 function cubicSpline(x: Sample, y: Sample, method: SplineMethod, ties: Ties): Cubic {
   const pts = regularize(x, y, ties);
@@ -637,6 +662,9 @@ function splineMethod(m: unknown, choices: readonly string[]): string {
  * two pairs share an x, and with `method: "periodic"` "spline: first and last y values differ - using y[1] for both"
  * where they differ.
  *
+ * @param x The x coordinates of the data points.
+ * @param y The y values corresponding to `x`.
+ * @param options Spline method and output-point settings.
  * @example
  * ```ts
  * spline([1, 2, 3, 4], [1, 4, 9, 16], { xout: [2.5] }).y; // [6.25]
@@ -663,8 +691,9 @@ export function spline(
   const ties = options.ties ?? "mean";
   const warned = interpWarnings("spline", x, y, options.ties, method);
   let sp = cubicSpline(x, y, method, ties);
-  // knots whose range overflows (x from -1e308 to 1e308; R gives NaN): the spline in x / 2^k, evaluated at xout / 2^k
-  const k = knotScale(sp.x);
+  // knots whose range overflows (x from -1e308 to 1e308; R gives NaN) or is outside [2^-100, 2^100]: the spline in
+  // x / 2^k, evaluated at xout / 2^k (splineKnotScale)
+  const k = splineKnotScale(sp.x);
   if (k !== 0) sp = cubicSpline(Array.from(x, (v) => ldexp(v, -k)), y, method, ties);
   let xout: number[];
   if (options.xout !== undefined) xout = Array.from(options.xout);
@@ -727,6 +756,9 @@ export interface SplineFunction {
  * where `ties` is not given and two pairs share an x, and with `method: "periodic"` "spline: first and last y values
  * differ - using y[1L] for both" where they differ.
  *
+ * @param x The x coordinates of the data points.
+ * @param y The y values corresponding to `x`.
+ * @param options Spline method and tie-handling settings.
  * @example
  * ```ts
  * const s = splinefun([1, 2, 3, 4], [1, 4, 9, 16]);
@@ -764,12 +796,13 @@ function splinefunOrder(x: Sample, y: Sample, options: SplinefunOptions): (xq: S
     return (xq, deriv) => evalHermite(pts.x, pts.y, m, k, k, xq, deriv);
   }
   let sp = cubicSpline(x, y, method, ties);
-  const k = knotScale(sp.x);
+  const k = splineKnotScale(sp.x);
   if (k === 0) return (xq, deriv) => evalCubic(sp, xq, deriv);
   sp = cubicSpline(Array.from(x, (v) => ldexp(v, -k)), y, method, ties);
   return (xq, deriv) => {
     const d = checkDeriv(deriv);
-    return evalCubic(sp, Array.from(xq, (v) => ldexp(v, -k)), d).map((v) => ldexp(v, -d * k));
+    // (ldexpWide: d k reaches 3 times 1015, beyond ldexp's range, where 0 times its overflowed factor was NaN)
+    return evalCubic(sp, Array.from(xq, (v) => ldexp(v, -k)), d).map((v) => ldexpWide(v, -d * k));
   };
 }
 
@@ -914,6 +947,9 @@ function evalHermite(
  * h = x_{i+1} - x_i and delta = (y_{i+1} - y_i) / h, where R divides by h only once (the two agree when h = 1). The
  * order of derivative is the second argument of the function or its option `deriv` ({@link SplineFunction}).
  *
+ * @param x The interpolation nodes.
+ * @param y The function values at the corresponding nodes in `x`.
+ * @param m The slopes at the corresponding nodes in `x`.
  * @example
  * ```ts
  * splinefunH([0, 2], [0, 0], [1, 1])([1], 3);           // [3] (R: 6)
@@ -945,6 +981,9 @@ export function splinefunH(x: Sample, y: Sample, m: Sample): SplineFunction {
  * Lagrange interpolation in barycentric form through the points (xi, yi). Equivalent to `pracma::barylag()` in R.
  * The points must lie within the range of the nodes.
  *
+ * @param xi The interpolation nodes.
+ * @param yi The values at the corresponding nodes in `xi`.
+ * @param x The points at which to evaluate the interpolating polynomial.
  * @example
  * ```ts
  * barylag([0, 1, 2], [1, 3, 7], [0.5, 1.5]); // [1.75, 4.75]
@@ -1092,6 +1131,10 @@ export function barylag(xi: Sample, yi: Sample, x: Sample): number[] {
  * have it (for piecewise cubic Hermite interpolation, see {@link splinefunH}). Computed by divided differences on
  * the doubled nodes.
  *
+ * @param xi The interpolation nodes.
+ * @param yi The function values at the corresponding nodes in `xi`.
+ * @param di The first derivatives at the corresponding nodes in `xi`.
+ * @param x The points at which to evaluate the Hermite interpolating polynomial.
  * @example
  * ```ts
  * hermiteInterp([0, 1], [0, 1], [0, 0], [0.25, 0.5]); // [0.15625, 0.5]

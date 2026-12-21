@@ -649,7 +649,7 @@ export function qrResid(q: QR, y: VectorOrMatrix): number[] | number[][] {
  *
  * @category Linear algebra
  */
-export function qrFitted(q: QR, y: readonly number[] | Float64Array, options?: { k?: number }): number[];
+export function qrFitted(q: QR, y: readonly number[] | Float64Array, options?: { /** Number of pivoted columns used for the projection; defaults to the decomposition's rank. */ k?: number }): number[];
 /**
  * Least-squares fitted values for each column of a matrix response.
  *
@@ -658,7 +658,7 @@ export function qrFitted(q: QR, y: readonly number[] | Float64Array, options?: {
  * @param options `k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.
  * @returns The fitted values as an array of rows.
  */
-export function qrFitted(q: QR, y: MatrixInput, options?: { k?: number }): number[][];
+export function qrFitted(q: QR, y: MatrixInput, options?: { /** Number of pivoted columns used for the projection; defaults to the decomposition's rank. */ k?: number }): number[][];
 /**
  * Least-squares fitted values.
  *
@@ -667,8 +667,8 @@ export function qrFitted(q: QR, y: MatrixInput, options?: { k?: number }): numbe
  * @param options `k`: the number of pivoted columns to project onto (an integer from 0 to `rank`). Default: `q.rank`.
  * @returns A vector if `y` is a vector, otherwise an array of rows.
  */
-export function qrFitted(q: QR, y: VectorOrMatrix, options?: { k?: number }): number[] | number[][];
-export function qrFitted(q: QR, y: VectorOrMatrix, options: { k?: number } = {}): number[] | number[][] {
+export function qrFitted(q: QR, y: VectorOrMatrix, options?: { /** Number of pivoted columns used for the projection; defaults to the decomposition's rank. */ k?: number }): number[] | number[][];
+export function qrFitted(q: QR, y: VectorOrMatrix, options: { /** Number of pivoted columns used for the projection; defaults to the decomposition's rank. */ k?: number } = {}): number[] | number[][] {
   checkOptions(options, QR_FITTED_KEYS, "qrFitted"); // generated: option-keys.mjs
   y = naNumbers(y); // generated: na-normalize.mjs
   return residOrFitted(q, y, true, options.k);
@@ -730,7 +730,7 @@ export function qrQ(q: QR, options: QRQOptions = {}): number[][] {
  *
  * @category Linear algebra
  */
-export function qrR(q: QR, options: { complete?: boolean } = {}): number[][] {
+export function qrR(q: QR, options: { /** Whether to return all rows of the upper triangular factor. Default `false`. */ complete?: boolean } = {}): number[][] {
   checkOptions(options, QR_R_KEYS, "qrR"); // generated: option-keys.mjs
   const a = toMat(q.qr);
   const nr = options.complete ? a.nrow : Math.min(a.nrow, a.ncol);
@@ -758,7 +758,7 @@ export function qrR(q: QR, options: { complete?: boolean } = {}): number[][] {
  *
  * @category Linear algebra
  */
-export function qrX(q: QR, options: { complete?: boolean; ncol?: number } = {}): number[][] {
+export function qrX(q: QR, options: { /** Whether the default column count includes all rows of `Q`. Default `false`. */ complete?: boolean; /** Number of columns to reconstruct. */ ncol?: number } = {}): number[][] {
   checkOptions(options, QR_X_KEYS, "qrX"); // generated: option-keys.mjs
   const d = decomp(q);
   const n = d.a.nrow;
@@ -810,7 +810,7 @@ export function qrX(q: QR, options: { complete?: boolean; ncol?: number } = {}):
  *
  * @category Linear algebra
  */
-export function qrSolve(a: MatrixInput | QR, b?: VectorOrMatrix, options: { tol?: number } = {}): number[] | number[][] {
+export function qrSolve(a: MatrixInput | QR, b?: VectorOrMatrix, options: { /** Relative tolerance used to determine numerical rank. Default `1e-7`. */ tol?: number } = {}): number[] | number[][] {
   checkOptions(options, QR_SOLVE_KEYS, "qrSolve"); // generated: option-keys.mjs
   a = naNumbers(a); // generated: na-normalize.mjs
   b = naNumbers(b); // generated: na-normalize.mjs

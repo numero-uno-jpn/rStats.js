@@ -50,7 +50,10 @@ const CALLS: Record<string, FuzzCall> = {
   vcalc: {
     call: (i, o) => {
       const opts: Opts = { ...o };
-      for (const k of VCALC_KEYS) if (i[k] !== undefined) opts[k] = nums(i[k]);
+      // (the experiment's R call with rvars passes the clusters only: a subgroup recorded with it never reached R;
+      // 1.47.0, was UNRESOLVED-metamv-8. With a subgroup R's rule is rStats.js's: the clusters split by it must hold as
+      // many rows as rvars has variables, experiments/w147/w3/22-vcalc-rvars-sub.R)
+      for (const k of i.rvars !== undefined ? ["cluster"] : VCALC_KEYS) if (i[k] !== undefined) opts[k] = nums(i[k]);
       if (o.rho !== undefined) opts.rho = nums(o.rho).length === 1 ? nums(o.rho)[0] : nums(o.rho);
       let vi = nums(i.vi);
       if (i.rvars !== undefined) {
@@ -109,12 +112,7 @@ const KNOWN: KnownFuzz[] = [
   {
     fn: "rma.mv",
     when: (c) => c.r.error === undefined && axis(c, "pow2") && (c.opts.sigma2 !== undefined || c.opts.tau2 !== undefined),
-    reason: "UNRESOLVED-metamv-6 (P1 part 3, not examined): sampling variances 2^-40 times smaller than fixed components of 0.05 to 2 (~ 1 | study, a known correlation matrix rounded to 3 decimals, CAR): the standard errors and log-likelihoods differ by 1e-6 to 1e-2 with the components fixed (an ill-conditioned M, presumably; R's log-likelihood is the higher)",
-  },
-  {
-    fn: "rma.mv",
-    when: (c) => c.r.error === undefined && c.opts.struct === "GEN" && axis(c, "constant"),
-    reason: "UNRESOLVED-metamv-7 (P1 part 3, not examined): GEN on constant estimates with a missing value: R's log-likelihood is higher than rStats.js's (rho estimated; a local optimum of rStats.js's search, presumably)",
+    reason: "D1519 (note, rounding in both; was UNRESOLVED-metamv-6): sampling variances 2^-40 times smaller than fixed components of 0.05 to 2: M is near the rank of the random part (condition number about 1e15), so the standard errors and log-likelihoods are rounding noise in R and rStats.js alike (case 315 in exact arithmetic: se 0.7071068, R 0.7068480, rStats.js 0.7074091; experiments/w147/w3/c19-metamv-exact.py)",
   },
   {
     fn: "vcalc",
@@ -125,8 +123,9 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "vcalc",
-    when: (c) => c.input.rvars !== undefined && c.input.subgroup !== undefined,
-    reason: "UNRESOLVED-metamv-8 (P1 part 3, one experiment): rvars with subgroups that split every cluster of two rows into single rows: metafor gives V (the second row's value from the second column) where rStats.js stops (\"no cluster with this many rows\"); yet metafor stops on the fixture's subgroups (test/metafor135.test.ts rvSub), so its rule is not known",
+    // (1.47.0: with the subgroup no longer passed to rStats.js for rvars, as the experiment's R call; was UNRESOLVED-metamv-8)
+    when: (c) => c.input.rvars !== undefined && (axis(c, "scaleHuge") || axis(c, "scaleTiny")) && (/infinite or missing values in 'x'/.test(c.r.error ?? "") || c.r.warnings.every((w) => /appears to be not positive definite/.test(w))),
+    reason: "D1520 (r-fails): metafor's positive-definiteness check is not scale-free: it warns on diag(1.81e-301, 1.81e-301) and stops (\"infinite or missing values in 'x'\") on the infinite covariances of rvars that overflowed near 1e299; rStats.js checks in the correlation scale and warns on the latter",
   },
   {
     fn: "vcalc",

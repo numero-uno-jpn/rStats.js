@@ -34,8 +34,8 @@ Common analyses written in R and in rStats.js side by side, on R's example data 
     `medpolish` and Tukey's line, projection pursuit regression.
 12. [Printing results](12-printing-results.md): `format`, `print` and `toBlocks` for any result, and where they
     differ from R's print (read it first if you come from R): which function to use, R's calls side by side, why the
-    text is not R's, the options, English, Japanese and other languages, Markdown, and the blocks for a renderer of
-    one's own (its outputs are checked by `test/guide12.test.ts`).
+    text is not R's, the options, English, Japanese and other languages, Markdown, the blocks for a renderer of one's
+    own, the warnings in other languages and `report`'s sentences for a paper (its outputs are checked by `test/guide12.test.ts`).
 13. [Counts: overdispersion and negative binomial regression](13-counts-negative-binomial.md): the Poisson model's
     overdispersion, quasi-Poisson, MASS's `glm.nb` with theta, rate ratios and their intervals, likelihood-ratio tests
     of terms, rates by emmeans, the estimators of theta.

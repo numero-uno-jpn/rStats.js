@@ -231,3 +231,11 @@ RUN install2.r --error --skipinstalled Ckmeans.1d.dp \
 # its own at the end, so that the layers above stay the cached ones (the owner's decision of 2026-12-11).
 RUN install2.r --error --skipinstalled TrialSize WebPower \
     && Rscript -e 'for (p in c("TrialSize", "WebPower", "pwr", "clinfun")) cat(p, as.character(packageVersion(p)), "\n")'
+
+# 1.47.0 (the completion: the features left out by decision, W8 of briefs/w147/completion-plan.ja.md): statmod (the
+# inverse Gaussian draws that lme4's simulate uses), sp (metafor's great-circle distances, dist = "gcd"), clubSandwich
+# (the CR2 of robust), logcondens (pROC's smoothing by a log-concave density). Their functions are only called, their
+# source is not read. A layer of its own at the end, so that the layers above stay the cached ones (the owner's
+# decision of 2026-12-18); built as rstats-oracle-amd64:4.6.2-w147, the fixtures before it keep the 4.6.2 tag.
+RUN install2.r --error --skipinstalled statmod sp clubSandwich logcondens \
+    && Rscript -e 'for (p in c("statmod", "sp", "clubSandwich", "logcondens", "metafor", "lme4", "pROC")) cat(p, as.character(packageVersion(p)), "\n")'

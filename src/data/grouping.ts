@@ -78,7 +78,7 @@ function factorOf(name: string, labels: GroupingLabels, given?: unknown, fn = ""
       return { levels: [...(given as GroupingLevel[])], codes: codes.map((c) => (Number.isNaN(c) ? -1 : c)) };
     }
     const pos = new Map(levels.map((l, i) => [l, i]));
-    // TODO(1.46.0 b): dataUsage notInLevels
+    // (no dataUsage here: aggregate's result is a data frame, which has none; the row is left out of every cell, as R)
     return { levels: [...(given as GroupingLevel[])], codes: Array.from(labels as ArrayLike<unknown>, (v) => { const t = levelKey(v); return t == null ? -1 : (pos.get(t) ?? -1); }) };
   }
   const vals = numberLevels(labels as ArrayLike<Label>); // numbers by their text; -0 is the label 0
@@ -203,6 +203,9 @@ export interface TapplyResult<R> {
  * @param options See {@link TapplyOptions} (the order of the groups).
  *
  * @category Data frames
+ * @param x Values to divide into groups and summarize.
+ * @param index Group labels for each value of `x`, or one label array per grouping factor.
+ * @param fun Function applied to the values in each non-empty group.
  */
 export function tapply<T, R>(x: readonly T[] | Float64Array, index: GroupingLabels | readonly GroupingLabels[], fun: (values: T[]) => R, options: TapplyOptions = {}): TapplyResult<R> {
   checkOptions(options, TAPPLY_KEYS, "tapply"); // generated: option-keys.mjs
@@ -274,6 +277,9 @@ function rowCount(data: DataFrame): number {
  * ```
  *
  * @category Data frames
+ * @param x Values or data-frame rows to divide into groups.
+ * @param f Group labels for each value or row, or one label array per grouping factor.
+ * @param options Whether to drop empty groups and the separator used to join factor labels.
  */
 export function split(x: DataFrame, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, DataFrame>;
 export function split(x: Float64Array, f: GroupingLabels | readonly GroupingLabels[], options?: SplitOptions): Map<string, number[]>;
@@ -456,6 +462,12 @@ function aggregateRows(
  * @param options See {@link AggregateOptions} (the order of the groups).
  *
  * @category Data frames
+ * @param formula Formula specifying the response columns and grouping variables.
+ * @param data Data frame containing the variables named in `formula`.
+ * @param fun Function applied to each grouped set of numeric values.
+ * @param x Data frame whose columns are summarized by groups.
+ * @param by Named grouping-label arrays, one per grouping variable.
+ * @param options Group ordering and other aggregation settings.
  */
 export function aggregate(formula: string, data: DataFrame, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame;
 export function aggregate(x: DataFrame, by: Readonly<Record<string, GroupingLabels>>, fun: (values: number[]) => AggregateValue, options?: AggregateOptions): DataFrame;

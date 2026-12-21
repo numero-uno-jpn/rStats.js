@@ -1,0 +1,864 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.report",
+    "name": "report",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "result",
+            "position": 1,
+            "type": "typescript-type",
+            "required": true,
+            "tsType": "unknown",
+            "description": "Supported statistical result whose stored values are rendered as an APA-style sentence.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "ReportOptions",
+            "default": {},
+            "options": [
+              {
+                "id": "style",
+                "type": "string",
+                "required": false,
+                "tsType": "\"apa\"",
+                "default": "apa",
+                "description": "APA 7 result wording and number conventions. Default \"apa\".",
+                "acceptedValues": [
+                  "apa"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "locale",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "FormatLocale",
+                "description": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "as",
+                "type": "string",
+                "required": false,
+                "tsType": "\"markdown\" | \"text\"",
+                "description": "Plain text (default) or Markdown with statistical symbols italicized.",
+                "acceptedValues": [
+                  "text",
+                  "markdown"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "digits",
+                "type": "number",
+                "required": false,
+                "tsType": "number",
+                "default": 2,
+                "description": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "range",
+                    "expression": "value >= 1 and value <= 8",
+                    "message": "options.digits must be >= 1 and <= 8",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.digits must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "pDigits",
+                "type": "number",
+                "required": false,
+                "tsType": "2 | 3",
+                "default": 3,
+                "description": "Decimal places for exact p-values (2 or 3; default 3).",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [
+                  {
+                    "kind": "domain",
+                    "expression": "isInteger(value)",
+                    "message": "options.pDigits must be an integer",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  },
+                  {
+                    "kind": "enum",
+                    "expression": "value == 2 or value == 3",
+                    "message": "options.pDigits must be one of 2, 3",
+                    "provenance": {
+                      "expression": "llm",
+                      "kind": "llm",
+                      "message": "llm"
+                    },
+                    "llmModel": "anthropic/claude-haiku-5.5"
+                  }
+                ],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "pooled",
+                "type": "string",
+                "required": false,
+                "tsType": "\"common\" | \"random\"",
+                "description": "Required for MetaResult: choose the common- or random-effects estimate.",
+                "acceptedValues": [
+                  "common",
+                  "random"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "effectSize",
+                "type": "typescript-type",
+                "required": false,
+                "tsType": "ReportEffectSize",
+                "description": "An effect-size result explicitly associated by the caller with the primary result.",
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "exponentiate",
+                "type": "string",
+                "required": false,
+                "tsType": "\"always\" | \"auto\" | \"never\"",
+                "description": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
+                "acceptedValues": [
+                  "auto",
+                  "always",
+                  "never"
+                ],
+                "conditional": "always",
+                "llmModel": "anthropic/claude-haiku-5.5",
+                "constraints": [],
+                "provenance": {
+                  "acceptedValues": "typescript",
+                  "conditional": "llm",
+                  "constraints": "llm",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "description": "Reporting style, locale, numeric precision, pooled model, and effect-scale settings.",
+            "provenance": {
+              "default": "typescript",
+              "description": "tsdoc",
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(result: unknown, options?: ReportOptions): string",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Turn a supported statistical result into an APA-style sentence. This function formats stored results only; it never\ninfers an effect size from a test estimate or recomputes a statistic.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "details": [
+      "The function only formats stored values; it never derives an effect size from a test estimate or recomputes a statistic.",
+      "options.pooled is required for a MetaResult and selects the common-effects or random-effects estimate. The applicability expression cannot name the result type, so it is recorded as always; the requirement applies only to meta-analysis results.",
+      "options.style accepts only \"apa\", which is also its default, so the test value equals the default; the material gives no other style.",
+      "Locale tags outside the eight bundled locales use English report wording. options.effectSize is an effect-size result the caller associates explicitly with the primary result; its shape is not given in the material, so no test value is supplied.",
+      "The default text output is plain; markdown output italicizes statistical symbols. The digits option applies to statistics, estimates and confidence limits, while pDigits applies only to exact p-values."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "string",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "style is not \"apa\"",
+        "message": "style must be apa",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "style": "vancouver"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "as is neither \"text\" nor \"markdown\"",
+        "message": "as must be text or markdown",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "as": "html"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "digits is not an integer from 1 to 8",
+        "message": "digits must be an integer from 1 to 8",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "digits": 9
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "pDigits is neither 2 nor 3",
+        "message": "pDigits must be 2 or 3",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "pDigits": 4
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "pooled is neither \"common\" nor \"random\"",
+        "message": "pooled must be common or random",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "pooled": "fixed"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "exponentiate is not auto, always, or never",
+        "message": "exponentiate must be auto, always, or never",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "exponentiate": "yes"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "locale is given but is not an object with a string tag",
+        "message": "locale must be a FormatLocale",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            {},
+            {
+              "locale": "ja"
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "when": "result is not an object",
+        "message": "result must be a supported result object",
+        "kind": "TypeError",
+        "trigger": {
+          "arguments": [
+            "not a result"
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "models.warning.prefixed",
+        "when": "a warning concerns a named variable and is prefixed with its name",
+        "message": "{variable}: {message}",
+        "evidence": [
+          "static"
+        ],
+        "provenance": {
+          "evidence": "scaffold",
+          "id": "scaffold",
+          "message": "scaffold",
+          "when": "llm"
+        }
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    }
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "result",
+        "widget": "unknown",
+        "order": 1,
+        "label": "Statistical result",
+        "help": "Supported statistical result whose stored values are rendered as an APA-style sentence.",
+        "localized": {
+          "ja": {
+            "label": "統計結果",
+            "help": "保存された値を APA 形式の文に整形する、対応済みの統計結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.style",
+        "widget": "text-input",
+        "order": 2,
+        "label": "Report style",
+        "help": "APA 7 result wording and number conventions. Default \"apa\".",
+        "localized": {
+          "ja": {
+            "label": "レポートの形式",
+            "help": "APA 第 7 版に準拠した結果の文言と数値表記です。既定は \"apa\" です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "apa",
+            "help": "APA 7 wording and number conventions",
+            "localized": {
+              "ja": {
+                "help": "APA 第 7 版に準拠した文言と数値表記"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.locale",
+        "widget": "group",
+        "order": 3,
+        "label": "Report language",
+        "help": "One of the eight bundled locales. Other locale tags use English report wording. Default English.",
+        "localized": {
+          "ja": {
+            "label": "レポートの言語",
+            "help": "組み込みの 8 つの言語のいずれかです。それ以外の言語タグでは、レポートの文言に英語を使用します。既定は英語です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.as",
+        "widget": "select",
+        "order": 4,
+        "label": "Output format",
+        "help": "Plain text (default) or Markdown with statistical symbols italicized.",
+        "localized": {
+          "ja": {
+            "label": "出力形式",
+            "help": "プレーンテキスト (既定) または統計記号をイタリック体にした Markdown です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "text",
+            "help": "Plain text output (default)",
+            "localized": {
+              "ja": {
+                "help": "プレーンテキスト出力 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "markdown",
+            "help": "Markdown with statistical symbols in italics",
+            "localized": {
+              "ja": {
+                "help": "統計記号をイタリック体にした Markdown"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.digits",
+        "widget": "number-input",
+        "order": 5,
+        "label": "Decimal places",
+        "help": "Decimal places for statistics, estimates and confidence limits (1–8; default 2).",
+        "localized": {
+          "ja": {
+            "label": "小数点以下の桁数",
+            "help": "統計量、推定値、信頼限界の小数点以下の桁数です (1〜8、既定は 2)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pDigits",
+        "widget": "select",
+        "order": 6,
+        "label": "p-value decimal places",
+        "help": "Decimal places for exact p-values (2 or 3; default 3).",
+        "localized": {
+          "ja": {
+            "label": "p 値の小数点以下の桁数",
+            "help": "正確な p 値の小数点以下の桁数です (2 または 3、既定は 3)。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.pooled",
+        "widget": "select",
+        "order": 7,
+        "label": "Pooled estimate",
+        "help": "Required for MetaResult: choose the common- or random-effects estimate.",
+        "localized": {
+          "ja": {
+            "label": "統合推定値",
+            "help": "MetaResult では必須です。共通効果モデルまたは変量効果モデルの推定値を選択します。"
+          }
+        },
+        "choices": [
+          {
+            "value": "common",
+            "help": "Common-effects estimate",
+            "localized": {
+              "ja": {
+                "help": "共通効果モデルの推定値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "random",
+            "help": "Random-effects estimate",
+            "localized": {
+              "ja": {
+                "help": "変量効果モデルの推定値"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.effectSize",
+        "widget": "union-input",
+        "order": 8,
+        "label": "Effect size",
+        "help": "An effect-size result explicitly associated by the caller with the primary result.",
+        "localized": {
+          "ja": {
+            "label": "効果量",
+            "help": "呼び出し側が主結果に明示的に関連付けた効果量の結果です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "options.exponentiate",
+        "widget": "select",
+        "order": 9,
+        "label": "Exponentiate estimates",
+        "help": "Exponentiation of meta-analysis TE and confidence limits. Default auto.",
+        "localized": {
+          "ja": {
+            "label": "推定値の指数変換",
+            "help": "メタ分析の TE と信頼限界を指数変換するかどうかです。既定は auto です。"
+          }
+        },
+        "choices": [
+          {
+            "value": "auto",
+            "help": "Automatic choice (default)",
+            "localized": {
+              "ja": {
+                "help": "自動判定 (既定)"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "always",
+            "help": "Always exponentiate TE and confidence limits",
+            "localized": {
+              "ja": {
+                "help": "TE と信頼限界を常に指数変換"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          },
+          {
+            "value": "never",
+            "help": "Never exponentiate; keep stored scale",
+            "localized": {
+              "ja": {
+                "help": "指数変換せず、保存された尺度のまま表示"
+              }
+            },
+            "provenance": {
+              "help": "llm",
+              "localized": "llm"
+            }
+          }
+        ],
+        "provenance": {
+          "argument": "scaffold",
+          "choices": "llm",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "report",
+      "source": "src/format/report.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "throws": [
+        "RangeError for invalid options or a meta-analysis without an explicit pooled model.",
+        "TypeError when the result shape is unsupported or lacks the fields needed for a truthful report."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/guide12.test.ts",
+      "test/report-w147.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "APA-style sentences from a result's stored values (no R output to compare with: no R function writes them); the sentences of each supported result in the eight languages are checked in test/report-w147.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

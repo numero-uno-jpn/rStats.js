@@ -122,12 +122,8 @@ function stateOf(fit: AovStrataFit): StrataState {
  */
 export function proj(fit: LmFormulaResult, options?: ProjOptions): ProjResult;
 /**
- * The projections of the response onto the terms of each error stratum of an aov fit with an Error() term: one table
- * per stratum ("(Intercept)", the strata of the Error() terms, "Within"), the columns of all strata adding up to the
- * response, as R's proj of an aovlist.
- */
-/**
- * Projections for an ANOVA fit with multiple error strata.
+ * Project the response onto the terms of an ANOVA fit with multiple error strata (one table per stratum).
+ * The columns across all strata add up to the response.
  *
  * @param fit ANOVA-strata fit returned by {@link aov} with an Error() term.
  * @param options See {@link ProjOptions}.
@@ -588,7 +584,12 @@ export interface AliasResult extends DataUsageResult {
  * @param options Set `complete` and `partial` to request exact dependencies and estimate correlations.
  * @category Linear models and ANOVA
  */
-export function alias(fit: LmFormulaResult, options: { /** Whether to compute `complete`. Default `true` (it is still absent without aliasing). */ complete?: boolean; /** Whether to compute `partial`. Default `false`. */ partial?: boolean } = {}): AliasResult {
+export function alias(fit: LmFormulaResult, options: {
+  /** Whether to compute `complete`. Default `true` (it is still absent without aliasing). */
+  complete?: boolean;
+  /** Whether to compute `partial`. Default `false`. */
+  partial?: boolean;
+} = {}): AliasResult {
   checkOptions(options, ALIAS_KEYS, "alias"); // generated: option-keys.mjs
   const { qr } = fit;
   const rank = qr.rank, p = qr.pivot.length;

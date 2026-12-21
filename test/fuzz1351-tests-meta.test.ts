@@ -92,6 +92,8 @@ const CALLS: Record<string, FuzzCall> = {
 };
 
 const ax = (c: FuzzCase, a: string): boolean => c.factors?.[`@${a}`] === "yes";
+/** R's value of a field (the first) */
+const rv = (c: FuzzCase, k: string): number => nums((c.r.value as Opts)[k])[0]!;
 const hasNaN = (c: FuzzCase): boolean => Object.values(c.input).some((v) => Array.isArray(v) && nums(v).some(Number.isNaN));
 const extreme = (c: FuzzCase): boolean => ax(c, "scaleHuge") || ax(c, "scaleTiny") || ax(c, "offset") || ax(c, "weightsExtreme");
 
@@ -140,18 +142,22 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "rma.glmm",
-    when: (c) => c.r.warnings.includes("Some 'yi' and/or 'vi' values equal to +-Inf. Recoded to NAs.") && c.r.warnings.includes("Some yi/vi values are NA."),
-    reason: "UNRESOLVED-meta-2 (P1 part 3): metafor adds \"Some yi/vi values are NA.\" after recoding infinite study estimates; rStats.js does not (adding it on every NA estimate broke test/resultWarnings134c.test.ts, where drop00's NA estimates give no such note)",
-  },
-  {
-    fn: "rma.glmm",
-    when: (c) => c.opts.method === "EE" && (c.opts.measure === "IRLN" || c.opts.model === "CM.EL" || c.opts.model === "CM.AL") && c.r.error === undefined,
-    reason: "UNRESOLVED-meta-3 (P1 part 3, not examined): equal-effects fits of IRLN and of the conditional models: the Wald heterogeneity test (6.86 against R's 7.41; NA in R) and AICc (by 2 or 4: the count of parameters, presumably; D0876, D0878 are the nearest items)",
+    // (1.47.0: was UNRESOLVED-meta-3, with AICc, now metafor's AIC + 2q(q + 1) / max(n - q - 1, 1); UNRESOLVED-meta-2, the
+    // note "Some yi/vi values are NA.", is rStats.js's too from 1.47.0)
+    when: (c) => c.r.error === undefined && c.opts.measure === "IRLN" && nums(c.input.xi).some((v) => v === 0),
+    reason: "D1517 (r-inaccurate; was UNRESOLVED-meta-3): a study of zero events in a single-group model (IRLN): its saturated estimate is -Inf; R's QE.Wld depends on how far its glm runs toward it (the experiment's glm epsilon 1e-14: 7.41 for the limit 6.86, or NA with \"Cannot invert the Hessian for the saturated model.\"), rStats.js gives the limit (experiments/w147/w3/19-glmm-control-rema.R)",
   },
   {
     fn: "rma",
-    when: (c) => c.opts.method === undefined && c.opts.intercept === false && ax(c, "outlier"),
-    reason: "UNRESOLVED-meta-4 (P1 part 3, one case): REML without intercept with an outlying estimate: tau2 1879.7 against R's 1716.3 (R's Fisher scoring stops at 1e-5 as rStats.js, D0806; another stationary point, presumably)",
+    // rStats.js on yi - mean(yi) gives R's QE and tau2 (the check of the entry's rule)
+    when: (c) => {
+      if (c.opts.intercept !== false || c.opts.weights !== undefined) return false;
+      const y = nums(c.input.yi), m = y.reduce((s, v) => s + v, 0) / y.length;
+      const f = rma(y.map((v) => v - m), nums(c.input.vi), rmaOptions(c.input, c.opts));
+      const close = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-8 * Math.abs(b);
+      return close(f.QE, rv(c, "QE")) && close(f.tau2, rv(c, "tau2"));
+    },
+    reason: "D1518 (r-bug, suspected; was UNRESOLVED-meta-4): metafor's rma without intercept computes QE and tau2 as if yi were centred by its mean (they do not change when a constant is added to yi; experiments/w147/w3/21-rema-shift.R): case 18's REML tau2 1716.3 for the model's 1879.7, where metafor's own restricted log-likelihood is higher (experiments/w147/w3/20-rema-outlier.R)",
   },
   ...(["rma", "robust"] as const).map((fn) => ({
     fn,

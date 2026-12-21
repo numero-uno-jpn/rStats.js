@@ -1,0 +1,2 @@
+options(help_type = "text", pager = "cat")
+for (h in list(c("metainf", "meta"), c("metacum", "meta"), c("trimfill", "meta"), c("metabias", "meta"), c("metaprop", "meta"), c("netmeta", "netmeta"), c("rma.mh", "metafor"), c("rma.peto", "metafor"), c("rma.mv", "metafor"), c("predict.rma", "metafor"), c("ranktest", "metafor"), c("regtest", "metafor"), c("rma.uni", "metafor"))) print(help(h[1], package = (h[2])))

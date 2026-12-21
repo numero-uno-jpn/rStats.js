@@ -14,7 +14,7 @@ import type { GlmFormulaResult } from "../models/glm.js";
 import type { DataFrame } from "../models/modelFrame.js";
 import { modelCovariance, vcovHC } from "../models/sandwich.js";
 import { quantile } from "../descriptive/quantile.js";
-import { mean as meanDD, variance } from "../internal/summary.js";
+import { mean as meanDD, standardDeviation } from "../internal/summary.js";
 import { pnorm } from "../distributions/normal.js";
 import { rnorm } from "../random/continuous.js";
 import { mvrnorm } from "../random/mvrnorm.js";
@@ -317,7 +317,9 @@ function twoValues(data: DataFrame, rows: readonly number[], name: string): [num
   if (v.some((x) => !Number.isFinite(x))) throw new RangeError(`'${name}' must be numeric`);
   const u = [...new Set(v)].sort((a, b) => a - b);
   if (u.length === 2) return [u[0]!, u[1]!];
-  const m = meanDD(v), s = Math.sqrt(variance(v));
+  // (the standard deviation from the scaled deviations, the same bits as sqrt(variance) where that is a normal
+  // number: a moderator near 1e200 made the variance Infinity and the values -Inf and Inf; 1.47.0)
+  const m = meanDD(v), s = standardDeviation(v);
   return [m - s, m + s];
 }
 

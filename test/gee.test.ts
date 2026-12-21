@@ -191,7 +191,15 @@ describe("generalized estimating equations", () => {
     });
     expect(fit.rows).toEqual([0, 1, 3]);
     expect(fit.clusterIds).toEqual([1, 1, 2]);
-    expect(Number.isNaN(fit.fittedValues[2]!)).toBe(true);
+    // one value per row of the model frame, as geepack's under na.omit (1.47.0, D1436: was per input row with NaN);
+    // padded by geePredict under "exclude"
+    expect(fit.fittedValues).toHaveLength(3);
+    const ex = geeglm("y ~ x", { x: [0, 1, 0, 1], y: [1, 3, 2, 4] }, { id: [1, 1, NaN, 2], waves: [1, 2, 1, 2], naAction: "exclude" });
+    expect(ex.fittedValues).toHaveLength(3);
+    const p = geePredict(ex, { type: "response" });
+    expect(p).toHaveLength(4);
+    expect(p[2]).toBeNaN();
+    expect(p.filter((v) => !Number.isNaN(v))).toEqual(ex.fittedValues);
   });
 
   it("omits rows with missing vector offsets and weights before forming clusters", () => {

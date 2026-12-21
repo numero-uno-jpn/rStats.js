@@ -1125,6 +1125,18 @@ export interface GlmSummaryOptions {
  * @category Generalized linear models
  */
 export interface GlmSummary extends DataUsageResult {
+  /** The fitted family's name. */
+  family: GlmFamilyName;
+  /** Deviance of the null model, copied from the fit. */
+  nullDeviance: number;
+  /** Degrees of freedom of the null deviance. */
+  dfNull: number;
+  /** Residual deviance, copied from the fit. */
+  deviance: number;
+  /** AIC of the fit (NaN for quasi families). */
+  aic: number;
+  /** Number of iterations used by the fit. */
+  iter: number;
   /** Names of the model-matrix columns represented by the coefficient table, in its pivot order. */
   coefNames: string[];
   /** The dispersion used (estimated, given, or 1 for binomial and poisson). */
@@ -1234,6 +1246,12 @@ export function glmSummary(given: GlmResult, options: GlmSummaryOptions = {}): G
   const up = (v: number): number => ldexp(v, k);
   const up2 = (v: number): number => ldexp(v, 2 * k);
   return reported("glmSummary", {
+    family: given.family,
+    nullDeviance: given.nullDeviance,
+    dfNull: given.dfNull,
+    deviance: given.deviance,
+    aic: given.aic,
+    iter: given.iter,
     coefNames: piv.map((j) => given.model.columnNames[j]!),
     dispersion: s === 0 ? up2(dispersion) : options.dispersion!,
     estimate: estimate.map(up),
@@ -1402,6 +1420,9 @@ export interface GlmRstandardOptions extends GlmSummaryOptions {
  * Standardized Pearson (default) or deviance residuals, for the rows of non-zero prior weight, for a `glm` fit.
  * Equivalent to R's `rstandard()`. The residuals are divided by sigma sqrt(1 - h), sigma the square root of the
  * dispersion, as R 4.6, whose default type is `"pearson"` (R before 4.6: `"deviance"`).
+ *
+ * @param given The fitted generalized linear model.
+ * @param options See {@link GlmRstandardOptions}.
  *
  * @example
  * ```ts

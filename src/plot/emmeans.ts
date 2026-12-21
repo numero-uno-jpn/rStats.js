@@ -271,7 +271,9 @@ function choleskySolve(S: readonly (readonly number[])[], b: readonly number[]):
  * arrows contradict are listed in `meta.warnings` (R's warnings); a negative arrow is an error, as in R.
  * Equivalent to `emmeans::plot.emmGrid()` in R.
  *
- * @example
+ *  * @param grid The estimated marginal means grid to represent.
+ * @param options The confidence intervals, response-scale back-transformation, and optional comparison arrows.
+@example
  * ```ts
  * const d = { y: [5, 7, 6, 9, 11, 10], g: ["a", "a", "b", "b", "c", "c"] };
  * emmPlotData(emmeans(lm("y ~ g", d), "g")).layers.means[0]!["the.emmean"]; // 6

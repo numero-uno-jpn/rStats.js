@@ -13,8 +13,8 @@ export interface WalkOptions {
   full: boolean;
   /** Add the properties' explanations where the locale has them (default false) */
   explain: boolean;
-  /** Whether logarithmic ratio measures are exponentiated for display. */
-  backtransf: boolean;
+  /** How logarithmic meta-analysis measures are exponentiated for display. */
+  exponentiate: "auto" | "always" | "never";
 }
 
 /** What the layouts and the generic walk share: the options, the number formats and the objects already visited */

@@ -27,7 +27,8 @@ const HIST_PLOT_DATA_KEYS = ["breaks", "right", "includeLowest"] as const;
  * Layers: `points` (`x`, `y`, `index`: the position in the data); `line` (two points). `meta.intercept` and
  * `meta.slope` give the line. Missing values are left out.
  *
- * @example
+ *  * @param y The sample whose values are plotted against normal theoretical quantiles.
+@example
  * ```ts
  * qqPlotData([3.1, 1.2, 5.5, 1.2, 9.0]).layers.points.length; // 5
  * ```
@@ -82,7 +83,9 @@ export function qqPlotData(y: Sample) {
  *
  * Layers: `curve` (`x`, `y`); `rug` (`x`: the finite values). `meta.bw` and `meta.n` as R's plot title shows them.
  *
- * @example
+ *  * @param x The sample for which to estimate the kernel density.
+ * @param options The kernel density estimation settings, including bandwidth, kernel, and evaluation range.
+@example
  * ```ts
  * densityPlotData([1.2, 2.3, 2.9, 3.1, 4.8]).layers.curve.length; // 512
  * ```
@@ -136,7 +139,9 @@ export function densityPlotData(x: Sample, options: KernelDensityOptions = {}) {
  * Layers: `boxes` (`group`, `lower` whisker, `q1`, `median`, `q3`, `upper` whisker, `n`, `notchLower`,
  * `notchUpper`); `outliers` (`group`, `y`).
  *
- * @example
+ *  * @param groups A sample or an object mapping group names to samples, with one box produced for each group.
+ * @param options The settings for the boxplot whiskers, notches, and outlier handling.
+@example
  * ```ts
  * boxplotData({ a: [1, 2, 3, 4, 40], b: [2, 3, 3, 5] }).layers.outliers; // [{ group: "a", y: 40 }]
  * ```
@@ -203,7 +208,8 @@ export function boxplotData(
  *
  * Layer `steps`: `x`, `y`. Missing values are left out.
  *
- * @example
+ *  * @param x The sample whose empirical distribution function is plotted.
+@example
  * ```ts
  * ecdfPlotData([3, 1, 2, 2]).layers.steps; // [{ x: 1, y: 0.25 }, { x: 2, y: 0.75 }, { x: 3, y: 1 }]
  * ```
@@ -246,7 +252,9 @@ export function ecdfPlotData(x: Sample) {
  *
  * Layer `bars`: `x0`, `x1` (the cell's ends), `mid`, `count`, `density`.
  *
- * @example
+ *  * @param x The sample or histogram result whose bars are plotted.
+ * @param options The histogram breakpoints and the treatment of observations on interval boundaries.
+@example
  * ```ts
  * histPlotData([1, 2, 2, 3, 3, 3, 4]).layers.bars.length;
  * ```

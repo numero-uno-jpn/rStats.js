@@ -29,6 +29,13 @@ against R and are not a priority.
 
 ## Status
 
+1.47.0: the finished release for now (briefs/w147/completion-plan.ja.md): warnings in eight languages
+(`translateWarning`, and the warning lists of `format`) and APA-style result sentences (`report`); the faults and
+differences of numbers that the comparisons with R had left open; the UNRESOLVED differences of the randomized
+comparisons, each fixed, recorded with its reason or narrowed; every option and option value of the comparisons' list
+compared with R in a new area, `gaps`; the descriptions of rStats-CS complete. Differences D1495-D1554.
+experiments/w147-log.md.
+
 1.46.0: for applications (rStats Studio and rstats-ui 0.2.0). `levels` names the coding of binary and multi-level
 inputs by their values ("dead"/"alive", the control group, the order of an ordinal response) in 64 functions;
 `dataUsage` reports in every test, fit and result made from a fit what was counted, used and left out, by reason and
@@ -233,7 +240,8 @@ regression: MASS's `glm.nb` and its family, without lme4's `glmer.nb`. Done in 1
 2026-12-04 left: correlated errors and repeated measures (nlme's `gls` and `lme`), the bootstrap (boot's `boot` and
 `boot.ci`) and generalised additive models (mgcv's `gam`), their order among themselves not decided. Smaller
 candidates found in 1.42.0: car's `Anova` for glm fits (rStats.js's `Anova` takes lm fits only), survey's `svyglm`
-with the negative binomial family (D1418), glm's halving that can report convergence short of the minimum (D1419).
+with the negative binomial family (D1418) (glm's halving that seemed to report convergence short of the minimum,
+D1419, turned out to be R's rounding in 1.42.1).
 Then (1.44.0, the user, 2026-12-11) **sample size and power** to cover EZR's and ReactiveStat's menus: TrialSize,
 WebPower and the selection design. Done in 1.44.0. G*Power's whole range, ReactiveStat's next aim, is a candidate for a
 later version.

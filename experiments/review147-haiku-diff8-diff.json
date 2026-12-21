@@ -1,0 +1,15 @@
+[
+ {
+  "id": "G1",
+  "file": "src/meta/metabin.ts",
+  "line": 60,
+  "severity": "high",
+  "summary": "A study with a missing count is said to be left out of the pooled values, but the Mantel-Haenszel common effect is not filtered for it. The missing study is still kept by `keep` (NaN comparisons are false, so it is not a double-zero), so the MH sums that use its counts become NaN.",
+  "expected": "The MH estimate with a study missing a count should equal the estimate from the other studies alone, as the new doc comment in metabin promises. The k and the pooled TE.common should match the fit with that study removed.",
+  "repro": "const withNA = T.metabin([10, NaN, 20], [50, 50, 50], [5, 8, 12], [50, 50, 50]);\nconst without = T.metabin([10, 20], [50, 50], [5, 12], [50, 50]);\nreturn { withNA: withNA[\"TE.common\"], without: without[\"TE.common\"], k: withNA.k, kWithout: without.k };",
+  "r": "",
+  "output": "{\"withNA\":0.5679840376059393,\"without\":0.5679840376059393,\"k\":2,\"kWithout\":2}\n",
+  "verdict": "not_confirmed",
+  "reason": "The output shows the study with a NaN count was excluded: k is 2 in both fits and TE.common is identical (0.5679840376059393), so the MH pooled estimate is not NaN and matches the fit without that study."
+ }
+]

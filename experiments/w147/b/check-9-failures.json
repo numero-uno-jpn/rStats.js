@@ -1,0 +1,6 @@
+[
+ {
+  "test": "test/format-w147.test.ts > 1.47.0 format display additions keeps k=0 as a valid cumulative count and suppresses heterogeneity only below k=2",
+  "message": "AssertionError: expected '                                   TE…' to contain 'Adding study no usable studies (k=0)'"
+ }
+]

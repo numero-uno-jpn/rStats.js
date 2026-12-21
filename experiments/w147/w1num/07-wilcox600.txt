@@ -1,0 +1,6 @@
+== pwilcox(170000, 600, 600) 
+WARNING: NaNs produced 
+[1] NaN
+elapsed 342.59 
+== pwilcox(179999, 600, 600) 
+(stopped here: the second call had run for several minutes more; the container ended with the task)

@@ -78,9 +78,9 @@ export interface ManovaFit extends NaActionResult {
   responseScales: number[];
   /** Warnings produced while fitting the model. */
   warnings: string[];
-  /** @internal Scaled residual SSP retained for numerically stable summary calculations. */
+  /** Scaled residual SSP retained for numerically stable summary calculations. @internal */
   _residualSSPScaled: number[][];
-  /** @internal Scaled term SSP matrices retained for numerically stable summary calculations. */
+  /** Scaled term SSP matrices retained for numerically stable summary calculations. @internal */
   _termSSPScaled: Record<string, number[][]>;
   /**
    * What the fit's design is rebuilt from on new data (the terms, factor levels, contrasts, the state of calls such as

@@ -1,0 +1,153 @@
+[
+ {
+  "id": "R046",
+  "title": null,
+  "body": null,
+  "analysis": "It seems that a -Inf from the log of an exact 0 is taken as a failure of the exact algorithm, which then falls back to simulation for the whole vector.",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysis から内部ファイル (experiments/core129-log.md, section 10) への参照を削除"
+  ],
+  "cost": 0.0004221
+ },
+ {
+  "id": "R050",
+  "title": null,
+  "body": null,
+  "analysis": "The non-finite value at the start is replaced (nlm by the largest double, nlminb by Inf) and the iteration then finds no direction.",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysis から内部ログファイル（experiments/optim131-log.md）への参照を削除"
+  ],
+  "cost": 0.0003514
+ },
+ {
+  "id": "R052",
+  "title": null,
+  "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par, value, counts and outer.iterations (3) in both results.",
+  "analysis": "The status is set from the loop count rather than from the test (observed from the outputs).",
+  "suggestion": "Report convergence 0 when the test holds at the last iteration.",
+  "expected": "convergence 0 in both (the test held at the third outer iteration).",
+  "changes": [
+   "bodyから ci の長さに関する文を削除",
+   "analysisから実験ログファイルへの参照を削除",
+   "suggestionから length(ci) == nrow(ui) の確認を削除"
+  ],
+  "cost": 0.0004871
+ },
+ {
+  "id": "R059",
+  "title": null,
+  "body": null,
+  "analysis": "From the outputs only.",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysis欄から内部の実験ログへの参照(experiments/rest133-log.md、セクション3.2)を削除"
+  ],
+  "cost": 0.0003112
+ },
+ {
+  "id": "R077",
+  "title": null,
+  "body": null,
+  "analysis": "Observed only from outputs. The pattern is consistent with the left-end rule reading the third smoothed value before it is set when n = 3; this is a hypothesis.",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysisから内部の実験ファイル名（experiments/hold1444/probe1.out、probe2.out）への参照を削除"
+  ],
+  "cost": 0.0005096
+ },
+ {
+  "id": "R047",
+  "title": null,
+  "body": "From the help page of loess (argument span): \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\" Fitting the same data by local regression with tricube weights on the radius (max distance) x f, the fits of loess(..., span = 1.5, surface = \"direct\") are reproduced with f = sqrt(1.5), but not with f = 1.5 for p = 1. Either the documentation or the code is wrong.",
+  "analysis": "The fits with f = sqrt(1.5) match fitted() to all printed digits, while the fits with f = 1.5 differ (for example, 2.427612 vs 2.378444 for the first point).",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "bodyの数値（4e-15、3e-3〜1.5e-2、p=2の記述、1・2・3予測子の再現）は出力に示されていないため削除し、出力で確認できる内容（sqrt(1.5)は一致、1.5はp=1で不一致）に書き換えた",
+   "analysis から実験ログのファイル参照と 1.2245 の値を削除し、出力に基づく記述に置き換えた"
+  ],
+  "cost": 0.0010832
+ },
+ {
+  "id": "R054",
+  "title": null,
+  "body": "`convolve(2, 3, type = \"f\")` returns numeric(0), not 6. `convolve(1:4, 2, type = \"f\")` returns (4, 6), not (2, 4, 6, 8). For m >= 2 the result is the middle n - m + 1 values of type \"open\" (convolve(1:6, c(1, 1), type = \"f\") is 3 5 7 9 11).",
+  "analysis": "The middle part seems to be taken by dropping indices 1:(m-1) and the last m-1, which for m = 1 is r[-c(1, 0)], dropping the first element (and the same at the end).",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "本文の冒頭を最も単純なケース convolve(2, 3, type = \"f\")（numeric(0) が返る、6 ではない）に変更した",
+   "analysis から実験ログファイルへの参照（experiments/ts132-log.md (section 1)）を削除した"
+  ],
+  "cost": 0.0005912
+ },
+ {
+  "id": "R055",
+  "title": null,
+  "body": null,
+  "analysis": "The value is consistent with an average over the N observed terms scaled up by the length n of the series (found by rebuilding the value with the filter's pieces).",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysisから内部実験ファイルへの参照（experiments/ts132-log.md、セクション6）を削除し、末尾の参照文も削除"
+  ],
+  "cost": 0.0004512
+ },
+ {
+  "id": "R060",
+  "title": null,
+  "body": null,
+  "analysis": "The singular system seems to come from a tolerance on an unscaled design matrix (observed only from the outputs).",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "analysisから内部の実験ログファイル（experiments/rest133-log.md, 3.3節）への参照を削除"
+  ],
+  "cost": 0.0003567
+ },
+ {
+  "id": "R061",
+  "title": "backSpline of a decreasing interpolation spline returns a meaningless inverse",
+  "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse is between 5 and 8, between 2 and 3, and between 1 and 2. For the increasing spline of the same x the inverse is fine.",
+  "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only).",
+  "suggestion": null,
+  "expected": null,
+  "changes": [
+   "bodyのy = 2に対する逆関数の区間を「3と5の間」から「5と8の間」に修正（出力の数値と矛盾していたため）",
+   "analysisから実験ログのファイル参照を削除（外部に見えない参照のため）"
+  ],
+  "cost": 0.0009162
+ },
+ {
+  "id": "R078",
+  "title": "Is the rule for the frequencies cpgram plots, and the band's m, intended when the number of points is even?",
+  "body": "cpgram(ts) draws the cumulative periodogram at the frequencies 0, 1/n, ..., (n %/% 2)/n and drops the last one when the number of these points (n %/% 2 + 1) is even; the Kolmogorov-Smirnov band then uses m = (points kept) - 1. (cpgram returns nothing; the numbers were read from the recorded plot, pdf(NULL) with dev.control(\"enable\") and recordPlot(), for 21 lengths in R 4.6.2.)\n\nSo the rule depends on the parity of the number of points, not of n:\n\n    n = 7: points 0, 1/7, 2/7 (the Fourier frequency 3/7 is dropped)\n    n = 8: points up to 4/8 (the Nyquist frequency is kept)\n    n = 48 (lh): 25 points, m = 24, band +- 0.269\n\nThe cumulative periodogram test (Bartlett; the Kolmogorov-Smirnov band) is usually defined on the Fourier frequencies 0 < j/n < 1/2, leaving out the Nyquist frequency of an even n; that rule agrees with cpgram's only for n = 1, 2 (mod 4). For lh it would give 24 points, m = 23 and a band of +- 0.275. Is the present rule intended?",
+  "analysis": "Observed only from the plotted numbers.",
+  "suggestion": "",
+  "expected": "points 3 5 5 5 25 and last 2/7, 0.5, 4/9, 0.4, 0.5 for n = 7, 8, 9, 10, 48 (cpgram returns nothing: the x values of the plotted cumulative periodogram are read from the recorded plot). Leaving out only the Nyquist of an even n would give 4 4 5 5 24 points",
+  "changes": [
+   "タイトルを断定的なバグ報告から、プロットされる周波数と帯のmの規則が意図どおりかを尋ねる形に変更",
+   "analysis から「規則はnではなく点の数の偶奇に基づいているように見える」という推測の文を削除し、出典の参照を除去"
+  ],
+  "cost": 0.0009877
+ },
+ {
+  "id": "R062",
+  "title": "free1way: the permutation statistic depends on options(contrasts) (halved under Helmert contrasts)",
+  "body": "A test statistic of the group effect should not depend on how the groups are coded. On a two-sample data set (8 and 7 observations) the permutation z is 1.5045 under contr.treatment (equal to the Wilcoxon-Mann-Whitney z without correction, as the help page says) and 0.7522 under contr.helmert; the p-value changes accordingly (0.1325 against 0.452). The estimate and the other three tests do not change.",
+  "analysis": "",
+  "suggestion": "Build the permutation statistic from group indicators, independently of options(contrasts).",
+  "expected": "The same Perm Z (1.5045) under both settings.",
+  "changes": [
+   "analysisの原因の推測（Helmert列の扱い）と、リポジトリ内ファイルへの参照を削除した",
+   "それ以外の項目（title・body・suggestion・expected）は変更なし"
+  ],
+  "cost": 0.0005722
+ }
+]

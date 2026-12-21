@@ -49,6 +49,16 @@ CALLS.boot_t_TOST = {
   },
 };
 
+/** R's raw bounds converted with the pooled (var.equal) or average SD where glass is given (D1514) */
+function glassIgnored(c: FuzzCase): boolean {
+  if (c.opts.eqbound_type !== "SMD" || c.opts.glass === undefined || c.opts.paired === true || c.r.error !== undefined) return false;
+  const x = nums(c.input.x).filter((v) => !Number.isNaN(v)), y = nums(c.input.y).filter((v) => !Number.isNaN(v));
+  const v = (a: number[]): number => { const m = a.reduce((s, t) => s + t, 0) / a.length; return a.reduce((s, t) => s + (t - m) ** 2, 0) / (a.length - 1); };
+  const sd = c.opts["var.equal"] === true ? Math.sqrt(((x.length - 1) * v(x) + (y.length - 1) * v(y)) / (x.length + y.length - 2)) : Math.sqrt((v(x) + v(y)) / 2);
+  const hi = nums((c.r.value as Record<string, unknown>).eqbRaw)[1]!;
+  return Math.abs(hi - Number(c.opts.eqb ?? c.opts.high_eqbound) * sd) <= 1e-10 * Math.abs(hi);
+}
+
 const KNOWN: KnownFuzz[] = [
   {
     fn: "boot_t_TOST",
@@ -72,8 +82,8 @@ const KNOWN: KnownFuzz[] = [
   },
   {
     fn: "boot_t_TOST",
-    when: (c) => c.opts.eqbound_type === "SMD" && c.factors?.["@na"] === "yes" && c.opts.paired !== true,
-    reason: "UNRESOLVED-boottost-1 (P1, not examined): two samples with a missing value and bounds on the SMD scale: the raw bounds differ by 30% (the standard deviation that converts them)",
+    when: glassIgnored,
+    reason: "D1514 (r-bug, suspected; was UNRESOLVED-boottost-1): two samples, bounds on the SMD scale and glass: TOSTER's boot_t_TOST converts the bounds with the pooled (var.equal) or average SD whatever glass says, its t_TOST with the SD of the group glass names, as rStats.js's bootTTOST and tTOST (checked: R's raw bounds are eqb times the pooled or average SD; experiments/w147/w3/12-boottost-glass.R, 12b-ttost-glass.R)",
   },
 ];
 

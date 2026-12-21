@@ -49,7 +49,9 @@ export interface RanktestResult extends DataUsageResult {
  * @param options The variances or standard errors (when x is a vector).
  * @returns Kendall's tau and its p-value.
  * @example
+ * ```ts
  * ranktest([0.1, 0.4, -0.2, 0.5, 0.3], { vi: [0.01, 0.04, 0.02, 0.09, 0.05] }).tau;
+ * ```
  * @category Meta-analysis
  */
 export function ranktest(x: readonly number[] | RmaResult, options: RanktestOptions = {}): RanktestResult {
@@ -83,6 +85,7 @@ export function ranktest(x: readonly number[] | RmaResult, options: RanktestOpti
   const z = y.map((t, i) => (t - est) / Math.sqrt(v[i]! - vEst));
   // exact whenever cor.test can (no ties), whatever k (experiment 5: k = 60 has the exact p)
   const ct = unreported(() => corTest(z, v, { method: "kendall", exact: true }));
-  // with ties the normal approximation, without cor.test's warning (R's ranktest gives none: experiment 5)
-  return attachUsage(reported("ranktest", { tau: ct.estimate, pval: ct.pValue, pValue: ct.pValue, exact: ct.statisticName === "T", warnings: [] }, ct), usage);
+  // with ties the normal approximation, without cor.test's warning (R's ranktest gives none: experiment 5). The
+  // "given" of reported() is what the function received (the fit, when one was given), not the inner rank correlation
+  return attachUsage(reported("ranktest", { tau: ct.estimate, pval: ct.pValue, pValue: ct.pValue, exact: ct.statisticName === "T", warnings: [] }, ...(Array.isArray(x) ? [] : [x])), usage);
 }

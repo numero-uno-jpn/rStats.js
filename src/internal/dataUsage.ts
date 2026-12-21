@@ -405,13 +405,17 @@ export function withSubjects<T extends object>(fit: T, id: ArrayLike<unknown> | 
 /**
  * Gives a meta-analysis of the meta package's kind (the studies' TE and seTE, as given, NaN for a study without
  * weight) the counts of its studies: a study with a missing estimate or standard error, or a standard error that is
- * not positive, is left out of the pooling (R's k against k.all). Returns the result.
+ * not positive, is left out of the pooling (R's k against k.all). A study with a missing value (NaN) in one of the
+ * `inputs` (the function's data vectors by their names: e1, n1, ...) is left out as missing in those variables (1.47.0,
+ * D1425); the others by their TE and seTE as before. Returns the result.
  */
-export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly number[] }>(result: T): T {
+export function withStudies<T extends { TE?: readonly number[]; seTE?: readonly number[] }>(result: T, inputs?: Readonly<Record<string, ArrayLike<number>>>): T {
   const te = result.TE ?? [];
   const se = result.seTE ?? [];
   const u = new Usage("study", te.length);
+  if (inputs !== undefined) for (const [name, v] of Object.entries(inputs)) for (let i = 0; i < te.length; i++) if (Number.isNaN(v[i]!)) u.drop(i, "missing", name);
   for (let i = 0; i < te.length; i++) {
+    if (u.has(i)) continue;
     if (Number.isNaN(te[i]!)) u.drop(i, "missing", "TE");
     else if (!Number.isFinite(te[i]!)) u.drop(i, "nonFinite", "TE");
     const s = se[i];

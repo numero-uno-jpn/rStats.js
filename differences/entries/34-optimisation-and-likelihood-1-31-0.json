@@ -1419,6 +1419,248 @@
         "area:numerical-methods",
         "topic:convergence"
       ]
+    },
+    {
+      "id": "D1506",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **constrOptim's counts** (`constrOptim`; 1.47.0): R's help page says the counts are \"the sum of all optim()$counts\", but where its outer convergence test ends the loop R leaves out the last inner run (with one outer iteration a scalar 0): on the help page's Rosenbrock example 254 and 48 after four outer iterations, the counts of the first three. rStats.js sums every inner run, as documented. experiments/w147/w3/03-constroptim.R (the counts with 1, 2, ... outer iterations).",
+        "ja": "- **constrOptim の counts** (`constrOptim`; 1.47.0): R の help は counts を \"the sum of all optim()$counts\" としていますが、外側の収束の判定でループが終わる所では最後の内側の実行を除きます (外側の反復が 1 回ならスカラーの 0)。help の Rosenbrock の例では外側 4 回の後で 254 と 48 で、最初の 3 回の数です。rStats.js は文書どおりすべての内側の実行を合計します。experiments/w147/w3/03-constroptim.R (外側の反復 1, 2, ... 回での counts)。"
+      },
+      "functions": [
+        "constrOptim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "R's help page: the counts are the sum of all optim()$counts; its counts with k outer iterations equal those with k - 1 where its test ends the loop (experiments/w147/w3/03-constroptim.R)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/03-constroptim.txt",
+        "test/fuzz1351-numerics-nlm.test.ts",
+        "test/unresolved147.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence"
+      ]
+    },
+    {
+      "id": "D1507",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **constrOptim's barrier.value** (`constrOptim`; 1.47.0): R's barrier.value is its inner optim's value less f at par, which keeps only the digits of the barrier above f's rounding: 0 for a barrier of 1e-3 next to f of 1e300, 1e-9 off at an offset of 1e8. rStats.js computes the barrier at par from its formula, -mu sum(s_old log s - ui par) (equal to R's elsewhere to the last digits). experiments/w147/w3/03b-constroptim-value.R.",
+        "ja": "- **constrOptim の barrier.value** (`constrOptim`; 1.47.0): R の barrier.value は内側の optim の値から par での f を引いたもので、f の丸めより上の桁しか残りません (f が 1e300 の隣の 1e-3 の障壁は 0、1e8 のずれでは 1e-9 の誤差)。rStats.js は par での障壁をその式 -mu sum(s_old log s - ui par) から計算します (ほかの所では R と最後の桁まで一致)。experiments/w147/w3/03b-constroptim-value.R。"
+      },
+      "functions": [
+        "constrOptim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/03b-constroptim-value.txt",
+        "test/fuzz1351-numerics-nlm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1508",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **nlm's ndigit** (`nlm`; 1.47.0, as R): ndigit is an integer (a fraction truncated toward 0); 0 is R's error \"minimization function has no good digits in nlm\" and a negative value stands for 15 digits (R's results for −1, −2 and −100 are those of 15). Before 1.47.0 rStats.js used the value as given (ndigit 0: finite differences of step 1). experiments/w147/w3/04b-nlm-ndigit2.R.",
+        "ja": "- **nlm の ndigit** (`nlm`; 1.47.0、R と同じ): ndigit は整数です (小数は 0 の方向に切り捨て)。0 は R のエラー \"minimization function has no good digits in nlm\"、負の値は 15 桁を意味します (−1、−2、−100 での R の結果は 15 のもの)。1.47.0 より前の rStats.js は与えられた値をそのまま使っていました (ndigit 0 では刻み 1 の差分)。experiments/w147/w3/04b-nlm-ndigit2.R。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/04b-nlm-ndigit2.txt",
+        "test/unresolved147.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r"
+      ]
+    },
+    {
+      "id": "D1509",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **nlm with a negative steptol** (`nlm`; 1.47.0): a negative steptol never ends the iterations, so both go on to iterlim (code 4). On f of 1e300 (and at an offset of 1e8) R's further iterates reach a non-finite value of f and R stops (\"non-finite value supplied by 'nlm'\"; with steptol 0 it stays at the start with code 2); rStats.js returns its last point with code 4, as R where f stays finite. experiments/w147/w3/04c-nlm-steptol.R.",
+        "ja": "- **負の steptol の nlm** (`nlm`; 1.47.0): 負の steptol は反復を終わらせないので、両者とも iterlim まで続けます (code 4)。f が 1e300 の所 (と 1e8 のずれ) では R のその先の反復が f の有限でない値に達して止まります (\"non-finite value supplied by 'nlm'\"。steptol 0 では code 2 で出発点に留まる)。rStats.js は f が有限のままの所での R と同じく、最後の点を code 4 で返します。experiments/w147/w3/04c-nlm-steptol.R。"
+      },
+      "functions": [
+        "nlm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "design-choice",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/04c-nlm-steptol.txt",
+        "test/fuzz1351-numerics-nlm.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "pkg:base-r",
+        "topic:convergence",
+        "topic:overflow"
+      ]
+    },
+    {
+      "id": "D1510",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Optimisation and likelihood (1.31.0)"
+        ],
+        "ja": [
+          "最適化と尤度 (1.31.0)"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **constrOptim's stop where f moves the wrong way, and its value** (`constrOptim`; 1.47.0, as R): after each outer iteration that has not converged, f at the new point is compared with f at the previous one; where it moves against the barrier's direction (up when minimising with mu > 0, down with mu < 0; the other way when maximising) the loop stops there with convergence 11 and \"Objective function increased (decreased) at outer iteration i\" (mu 0: no test). value is f evaluated at par (it was the barrier objective less the barrier, which lost f of 1e-300 next to a barrier of 1e-3). Before 1.47.0 rStats.js went on (with mu < 0 to other points) and gave 0 there. experiments/w147/w3/03-constroptim.R, 03b-constroptim-value.R.",
+        "ja": "- **f が逆の向きに動いた所での constrOptim の停止と value** (`constrOptim`; 1.47.0、R と同じ): 収束していない外側の反復ごとに新しい点での f を前の点での f と比べ、障壁の向きに逆らって動いた所 (mu > 0 の最小化では増加、mu < 0 では減少、最大化では逆) でループを止め、convergence 11 と \"Objective function increased (decreased) at outer iteration i\" を返します (mu 0 では判定なし)。value は par で評価した f です (以前は障壁つきの目的関数から障壁を引いたもので、1e-3 の障壁の隣の 1e-300 の f を失っていた)。1.47.0 より前の rStats.js はそこで続け (mu < 0 では別の点へ)、0 を返していました。experiments/w147/w3/03-constroptim.R、03b-constroptim-value.R。"
+      },
+      "functions": [
+        "constrOptim"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w147/w3/03-constroptim.txt",
+        "experiments/w147/w3/03b-constroptim-value.txt",
+        "test/unresolved147.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-18"
+      },
+      "notes": "",
+      "tags": [
+        "area:numerical-methods",
+        "topic:convergence",
+        "topic:overflow"
+      ]
     }
   ]
 }

@@ -41,3 +41,26 @@ describe("lmer with predictors of extreme scale", () => {
     }
   }
 });
+
+// 1.47.0 (W1 numerics, experiments/w147/w1num/c5-tiny2.mts, c5-tiny3.mts): a random slope on a column beyond 2^±500
+// (θ minimised on Z rescaled). The solution at θ̂ was computed in the units of the data, where Z'Z of a column of
+// 1e-301 is subnormal or 0 next to θ² of 1e600: the REML criterion 19.56 for 19.909 (x constant), the ML deviance 71.13
+// for 19.80, the slope's SD Infinity and its correlation 0 for -1. Now the fit of x times 2^-1000 is that of x.
+describe("lmer with a random-effects column of 2^-1000", () => {
+  const S = ["a", "a", "a", "b", "b", "b", "c", "c", "c", "d", "d", "d"];
+  const y = [1.2, 1.9, 1.4, 2.8, 3.1, 2.5, 0.7, 1.1, 0.4, 2.2, 2.6, 1.8];
+  const x = [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3].map((v, i) => v + 0.1 * (i % 5));
+  const c = 2 ** -1000;
+  it.each([true, false])("REML %s: the criteria, random effects, fitted values and variance components of x's fit", (REML) => {
+    const a = lmer("y ~ 1 + (x | S)", { y, x, S }, { REML });
+    const b = lmer("y ~ 1 + (x | S)", { y, x: x.map((v) => v * c), S }, { REML });
+    expectClose([b.deviance, b.REMLcrit, b.sigma], [a.deviance, a.REMLcrit, a.sigma], 1e-13, "criteria");
+    expectClose(b.fitted, a.fitted, 1e-13, "fitted");
+    expectClose(b.ranef[0]!.values.map((r) => r[1]! * c), a.ranef[0]!.values.map((r) => r[1]!), 1e-12, "slopes' modes");
+    expectClose([b.varCorr[0]!.sd[0]!, b.varCorr[0]!.sd[1]! * c, b.varCorr[0]!.corr[0]![1]!], [a.varCorr[0]!.sd[0]!, a.varCorr[0]!.sd[1]!, a.varCorr[0]!.corr[0]![1]!], 1e-12, "varCorr");
+    // a constant x (the slope not identified, a point on the ridge): the criteria of x = 1 (19.909, 19.80 in R as well)
+    const one = lmer("y ~ 1 + (x | S)", { y, x: S.map(() => 1), S }, { REML });
+    const tiny = lmer("y ~ 1 + (x | S)", { y, x: S.map(() => c), S }, { REML });
+    expectClose([tiny.deviance, tiny.REMLcrit], [one.deviance, one.REMLcrit], 1e-12, "constant x");
+  });
+});

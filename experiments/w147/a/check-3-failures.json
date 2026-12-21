@@ -1,0 +1,14 @@
+[
+ {
+  "test": "test/formatAll.test.ts",
+  "message": "format: no \"export function translateWarning\" in /Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/cb-chatgpt-w147-a/src/format/index.ts"
+ },
+ {
+  "test": "test/formatDictionaries.test.ts",
+  "message": "format: no \"export function translateWarning\" in /Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/cb-chatgpt-w147-a/src/format/index.ts"
+ },
+ {
+  "test": "test/formatWarnings.test.ts > translateWarning translates only warning lists in toBlocks and format, without mutating the result",
+  "message": "AssertionError: expected undefined to be 'list' // Object.is equality"
+ }
+]

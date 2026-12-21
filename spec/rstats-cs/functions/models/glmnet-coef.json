@@ -23,17 +23,16 @@
             "tsType": "GlmnetScalarResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Fitted penalized model returned by {@link glmnet}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "s",
@@ -55,28 +54,26 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Positive penalty value(s) at which to extract coefficients; omitted to use the fitted lambda sequence.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "tsSignature": "(fit: GlmnetScalarResult, s?: number | readonly number[]): number[][]",
+        "description": "Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -89,17 +86,16 @@
             "tsType": "GlmnetMultinomialResult",
             "constraints": [],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Fitted multinomial model returned by {@link glmnet}.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           },
           {
             "id": "s",
@@ -121,35 +117,33 @@
               }
             ],
             "llmModel": "anthropic/claude-haiku-5.5",
+            "description": "Positive penalty value(s) at which to extract coefficients; omitted to use the fitted lambda sequence.",
             "provenance": {
               "constraints": "llm",
+              "description": "tsdoc",
               "id": "typescript",
               "position": "typescript",
               "required": "typescript",
               "tsType": "typescript",
               "type": "typescript"
-            },
-            "pending": [
-              "description"
-            ]
+            }
           }
         ],
         "resultType": "typescript-type",
         "tsSignature": "(fit: GlmnetMultinomialResult, s?: number | readonly number[]): Record<string, number[][]>",
+        "description": "Extract coefficients for each class of a multinomial penalized model.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
   "semantics": {
-    "summary": "Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.",
+    "summary": "Extract coefficients at selected penalty values. Equivalent to R's `coef.glmnet()`.\nExtract coefficients for each class of a multinomial penalized model.",
     "details": [
       "s may be a single number or an array of numbers; each element must be a positive finite lambda value.",
       "When s is omitted, the penalty values stored in the fit are used.",
@@ -168,10 +162,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -357,10 +348,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

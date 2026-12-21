@@ -152,16 +152,20 @@ describe("dataUsage: the counts R decides (06-datausage/01-counts)", () => {
     expect(usage(chisqTest(cx, cy))).toMatchObject({ nInput: 10, nUsed: 7 });
   });
 
-  it("meta-analysis: the studies with weight (R's k 4 of 6; a missing value is an error, D1425, D1335)", () => {
+  it("meta-analysis: the studies with weight (R's k 4 of 6; a missing value left out as meta, D1425)", () => {
     // an sd of 0 gives the study no weight (seTE NaN, R's NA), as meta
     const m = metamean([20, 30, 25, 40, 22, 35], [0.1, 0.3, 0.2, 0.6, 0.5, 0.4], [0.5, 0.7, 0, 0, 0.6, 1.2]);
     const u = usage(m);
     expect(u).toMatchObject({ unit: "study", nInput: 6, nUsed: 4 });
     expect(u.dropped).toEqual([{ reason: "missing", variable: "seTE", count: 2, rows: [2, 3] }]);
-    // a missing mean: an error, as the other meta functions' missing values (1.46.0; it was left out silently)
-    expect(() => metamean([20, 30, 25], [0.1, NaN, 0.2], [0.5, 0.7, 0.8])).toThrow("metamean: means must be finite");
+    // a missing mean: the study left out, as meta (R's k 2 of 3; 1.47.0, D1425: in 1.46.0 an error); an infinite mean
+    // stays an error
+    for (const na of [NaN, null as unknown as number]) {
+      const mm = metamean([20, 30, 25], [0.1, na, 0.2], [0.5, 0.7, 0.8]);
+      expect(mm.k).toBe(2);
+      expect(usage(mm)).toEqual({ unit: "study", nInput: 3, nUsed: 2, dropped: [{ reason: "missing", variable: "mean", count: 1, rows: [1] }] });
+    }
     expect(() => metamean([20, 30, 25], [0.1, Infinity, 0.2], [0.5, 0.7, 0.8])).toThrow("metamean: means must be finite");
-    expect(() => metamean([20, 30, 25], [0.1, null as unknown as number, 0.2], [0.5, 0.7, 0.8])).toThrow("metamean: means must be finite");
   });
 
   const cp = {
@@ -312,5 +316,34 @@ describe("dataUsage: emmeans and emtrends lists", () => {
     const trends = emtrends(fit, "pairwise ~ g", { var: "x" }) as unknown as Record<string, { dataUsage?: unknown }>;
     expect(Object.keys(trends)).toEqual(["emtrends", "contrasts"]);
     expect(trends.emtrends!.dataUsage).toEqual(expected);
+  });
+});
+
+describe("notInLevels in the survival formulas' inner columns (1.47.0, the TODO of 1.46.0 b)", () => {
+  // the rows of Surv's event, strata(), cluster() and frailty() whose value is not among the levels given were recorded
+  // as "missing" (their value became null before the model frame saw it)
+  const d = {
+    time: [5, 8, 3, 12, 7, 9, 4, 11, 6, 10],
+    st: ["dead", "alive", "dead", "dead", "lost", "alive", "dead", "dead", "alive", "dead"],
+    g: ["a", "b", "a", "b", "a", "z", "b", "a", "b", "a"],
+    x: [1.2, 0.4, 2.2, 1.9, 0.7, 1.1, 2.8, 0.3, 1.5, 2.0],
+  };
+  it("the event column (row 4, 'lost') and a strata() variable (row 5, 'z')", () => {
+    const u = usage(survfit("Surv(time, st) ~ strata(g)", d, { levels: { st: ["alive", "dead"], g: ["a", "b"] } }));
+    expect(rowsOf(u, "notInLevels")).toEqual([4, 5]);
+    expect(rowsOf(u, "missing")).toEqual([]);
+  });
+  it("coxph with strata(): the same rows", () => {
+    const u = usage(coxph("Surv(time, st) ~ x + strata(g)", d, { levels: { st: ["alive", "dead"], g: ["a", "b"] } }));
+    expect(rowsOf(u, "notInLevels")).toEqual([4, 5]);
+  });
+});
+
+describe("survfit's formula form: the rows left out for a group or an id have their variable (1.47.0)", () => {
+  const d = { start: [0, 0, 0, 0, 0, 0], time: [5, 8, 3, 12, 7, 9], st: [1, 0, 1, 1, 0, 1], g: ["a", "b", null, "b", "z", "a"], id: [1, 2, 3, null, 5, 6] };
+  it("a group not among the levels, a missing group, a missing id (counting-process data, which id needs)", () => {
+    const u = usage(survfit("Surv(start, time, st) ~ g", d, { levels: { g: ["a", "b"] }, id: "id" }));
+    expect(u.dropped.filter((x) => x.reason === "notInLevels").map((x) => [x.variable, x.rows])).toEqual([["g", [4]]]);
+    expect(u.dropped.filter((x) => x.reason === "missing").map((x) => [x.variable, x.rows])).toEqual([["g", [2]], ["(id)", [3]]]);
   });
 });

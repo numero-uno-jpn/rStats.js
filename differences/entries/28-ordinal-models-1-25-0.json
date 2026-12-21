@@ -682,7 +682,8 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-regression-ordinal.json"
+        "experiments/fuzz1351-regression-ordinal.json",
+        "experiments/w147/w3/47-clm-emmip-shrink.txt"
       ],
       "followUp": [],
       "review": {

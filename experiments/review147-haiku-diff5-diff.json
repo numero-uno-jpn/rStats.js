@@ -1,0 +1,16 @@
+[
+ {
+  "id": "G1",
+  "file": "src/format/warnings/en.ts",
+  "line": 330,
+  "severity": "low",
+  "summary": "The class-intervals n-exceeds-distinct and n-equals-distinct messages use the escape \\\\n, which yields a literal backslash followed by 'n' instead of a line break. The ckmeans messages in the same file use real \\n, so the two families are inconsistent. The same escape appears in the es, fr and ja tables.",
+  "expected": "A line break between the two sentences, as in R's message, so the translated text shows two lines rather than the literal characters backslash and n. The repro's key and locale arguments are guesses at translateWarning's signature, so verify it against the source before relying on it.",
+  "repro": "return [T.translateWarning(\"multivariate.class-intervals.n-exceeds-distinct\"), T.translateWarning(\"multivariate.class-intervals.n-equals-distinct\")];",
+  "r": "",
+  "output": "[\"multivariate.class-intervals.n-exceeds-distinct\",\"multivariate.class-intervals.n-equals-distinct\"]\n",
+  "verdict": "script_error (twice)",
+  "reason": "The output is just the two lookup keys echoed back, so translateWarning either got the wrong arguments or the key was not found. Neither the message text nor the presence of a literal backslash-n is shown, so the claim is untested.",
+  "fixedRepro": "return [T.translateWarning(\"multivariate.class-intervals.n-exceeds-distinct\"), T.translateWarning(\"multivariate.class-intervals.n-equals-distinct\")];"
+ }
+]

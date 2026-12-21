@@ -1,0 +1,218 @@
+{
+  "formatVersion": "0.1.0",
+  "function": {
+    "id": "rstats.format.translate-warning",
+    "name": "translateWarning",
+    "area": "format",
+    "provenance": {
+      "area": "scaffold",
+      "id": "scaffold",
+      "name": "typescript"
+    }
+  },
+  "contract": {
+    "overloads": [
+      {
+        "id": "sig-01",
+        "arguments": [
+          {
+            "id": "message",
+            "position": 1,
+            "type": "string",
+            "required": true,
+            "tsType": "string",
+            "description": "The original English warning.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "locale",
+            "position": 2,
+            "type": "typescript-type",
+            "required": false,
+            "tsType": "FormatLocale | undefined",
+            "description": "The locale whose translation is requested. Defaults to English.",
+            "constraints": [],
+            "llmModel": "anthropic/claude-haiku-5.5",
+            "provenance": {
+              "constraints": "llm",
+              "description": "tsdoc",
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "tsSignature": "(message: string, locale?: FormatLocale): string",
+        "provenance": {
+          "arguments": "typescript",
+          "id": "scaffold",
+          "tsSignature": "typescript"
+        }
+      }
+    ]
+  },
+  "semantics": {
+    "summary": "Translates a complete warning from the built-in catalogue; unknown text is returned unchanged.\nNot an R function.\nHow to use it: the analysis guide's chapter 12 (docs/guide/12-printing-results.md).",
+    "details": [
+      "The function translates a whole warning sentence that exists in the built-in catalogue; it does not translate fragments of a sentence.",
+      "A message that is not in the catalogue is returned exactly as given, so the call never fails for unknown text.",
+      "When locale is omitted, the English text is used.",
+      "The locale argument is checked for unknown keys against the known translateWarning keys before translation.",
+      "Usage is described in chapter 12 of the analysis guide (docs/guide/12-printing-results.md)."
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "details": "llm",
+      "summary": "tsdoc"
+    }
+  },
+  "result": {
+    "type": "string",
+    "fields": [],
+    "provenance": {
+      "fields": "scaffold",
+      "type": "typescript"
+    }
+  },
+  "errors": {
+    "conditions": [
+      {
+        "when": "the locale object contains a key that translateWarning does not know",
+        "message": "unknown option 'bogus' for translateWarning",
+        "kind": "RangeError",
+        "trigger": {
+          "arguments": [
+            "Some warning text",
+            {
+              "bogus": 1
+            }
+          ]
+        },
+        "provenance": {
+          "kind": "llm",
+          "message": "llm",
+          "trigger": "llm",
+          "when": "llm"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "warnings": [],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "conditions": "llm",
+      "warnings": "scaffold"
+    }
+  },
+  "interface": {
+    "controls": [
+      {
+        "argument": "message",
+        "widget": "text-input",
+        "order": 1,
+        "label": "Warning text",
+        "help": "The original English warning.",
+        "localized": {
+          "ja": {
+            "label": "警告文",
+            "help": "元の英語の警告文。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      },
+      {
+        "argument": "locale",
+        "widget": "object-editor",
+        "order": 2,
+        "label": "Locale",
+        "help": "The locale whose translation is requested. Defaults to English.",
+        "localized": {
+          "ja": {
+            "label": "翻訳先の言語",
+            "help": "翻訳先の言語。省略時は英語です。"
+          }
+        },
+        "provenance": {
+          "argument": "scaffold",
+          "help": "tsdoc",
+          "label": "llm",
+          "localized": "llm",
+          "order": "scaffold",
+          "widget": "scaffold"
+        },
+        "llmModel": "anthropic/claude-haiku-5.5"
+      }
+    ],
+    "llmModel": "anthropic/claude-haiku-5.5",
+    "provenance": {
+      "controls": "llm"
+    }
+  },
+  "implementations": {
+    "typescript": {
+      "status": "implemented",
+      "symbol": "translateWarning",
+      "source": "src/format/index.ts",
+      "subpaths": [
+        "./format"
+      ],
+      "provenance": {
+        "source": "typescript",
+        "status": "typescript",
+        "subpaths": "typescript",
+        "symbol": "typescript"
+      }
+    }
+  },
+  "documentation": {
+    "tsdoc": {
+      "category": [
+        "Output"
+      ],
+      "returns": [
+        "The translated warning, or the original message when it is not catalogued."
+      ]
+    },
+    "provenance": {
+      "tsdoc": "tsdoc"
+    }
+  },
+  "verification": {
+    "tests": [
+      "test/formatWarnings.test.ts",
+      "test/guide12.test.ts",
+      "test/review147.test.ts",
+      "test/warningAudit.validate.test.ts",
+      "test/warningInventory.test.ts"
+    ],
+    "fixtures": [],
+    "oracle": [],
+    "comparisonExempt": "Translates rStats.js's own warnings from its catalogue (R translates its messages with gettext, not with this catalogue); the catalogued warnings in the eight languages are checked in test/formatWarnings.test.ts and test/warningInventory.test.ts.",
+    "provenance": {
+      "comparisonExempt": "scaffold",
+      "fixtures": "scaffold",
+      "oracle": "scaffold",
+      "tests": "scaffold"
+    }
+  }
+}

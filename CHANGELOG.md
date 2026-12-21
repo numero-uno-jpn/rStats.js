@@ -7,6 +7,138 @@ While the version is 0.x, a minor release (0.y.0) may contain breaking changes;
 they are listed under **Breaking** for each release. From 1.0.0 the project follows
 [Semantic Versioning](https://semver.org/).
 
+## 1.47.0 - 2026-12-21
+
+The release that finishes, for now, what was known to be left undone (the plan briefs/w147/completion-plan.ja.md and
+its triage): warnings in eight languages and result sentences (`report`); the faults and differences of numbers that
+the comparisons with R had left open; the UNRESOLVED differences of the randomized comparisons, each fixed, recorded
+with its reason in the differences database, or narrowed; every option and option value of the comparisons' list
+compared with R (a new area, `gaps`); and the descriptions of the specification rStats-CS. An independent review of the
+change (claude-haiku-5.5) found six faults, fixed before the release (experiments/review147-haiku-summary.md). The log
+is experiments/w147-log.md with one log per part under experiments/w147/.
+
+### Added
+
+- `report(result, options)` creates APA-style result sentences for hypothesis tests, ANOVA, linear/GLM coefficients, meta-analysis, log-rank tests and Cox models. It supports eight locales, text/Markdown, explicit effect-size results, and explicit common/random pooling for meta-analysis.
+- `format()`, `toBlocks()` and `print()` accept `exponentiate: "auto" | "always" | "never"` for meta-analysis effect estimates and confidence limits. The deprecated `backtransf` option remains an alias; specifying both is an error.
+- **Warning translation at the display boundary.** `translateWarning()` translates exact catalogued warning messages in the eight built-in locales; `format()`, `print()` and `toBlocks()` translate only warning lists. Unknown messages and all source result/handler warnings remain unchanged. The catalogue also holds the warnings that a run of the whole test suite emitted without a translation (227 shapes, `npm run warning:audit`).
+
+### Changed
+
+- `glmSummary` retains the fitted family, null and residual deviances, their degrees of freedom, AIC and iteration count; `format()` prints these fit statistics after the coefficient table, with quasi-family AIC shown as `NA`.
+- `format()` displays `timepoints()` results as separate estimate and variance tables, preserving the numeric result and rendering its NaN cells as `NA` only in the display.
+- `metainf()` and `metacum()` results retain the actual usable-study count for each step; `format()` uses it in cumulative labels and prints heterogeneity fields as `.` when fewer than two studies are usable.
+- `CoxphResult` retains the confidence level used to calculate its exponentiated coefficient intervals so `report()` does not assume 95%.
+- The texts of `format` in its six other languages were reviewed (wording and terms); the Chinese uses half-width parentheses and colons, and its alternative hypothesis joins a Chinese name without spaces (真实的 rho 不等于 0), as the Japanese.
+- `metagen`, `metabin`, `metacont`, `metaprop`, `metapropGlmm`, `metamean`, `metarate`, `metacor` and `metainc` leave out a study with a missing value (NaN) as meta does: k counts the other studies, `dataUsage` records the study as missing in its variable, its weights are 0, and with every study missing the pooled values are NaN with k 0 (before, a missing value was an error); `escalc` gives NaN where the missing value enters, as metafor's NA (MD and SMD stopped). The Mantel-Haenszel estimates of `metabin` and `metainc` are those of the studies without a missing value (meta's keeps such a study in one of its two sums, D1496) (D1425, D1497, D1498).
+- `nls` keeps the rows of weight 0 in `residuals`, `fitted`, `y` and `weights` (their fitted values at their x), as R's; `nobs` and the residual degrees of freedom still count the rows of positive weight (before, those rows were left out and `naResid` padded them with NaN) (D1447).
+- `geeglm` gives the rows of weight 0 their fitted values, linear predictors and response residuals, and Pearson residuals of 0, as geepack's (were NaN) (D1448).
+- `geeglm`'s `fittedValues`, `linearPredictors`, `residuals` and `pearsonResiduals` have one value per row of the model frame (the rows left out for a missing value are not in them), as geepack's under na.omit; `geePredict` without new data and `naResid` pad them with NaN under `naAction: "exclude"` (before, they had one value per input row with NaN, whatever `naAction`) (D1436).
+- `glmnet` (multinomial): the intercepts sum to 0, as R's (an unpenalised constant; the probabilities are unchanged).
+- `lm` and the analyses built on its double-double least squares (anova, aovEz, car's Anova, aov with strata) are about 1.75 times faster for wide model matrices (a factor of 300 levels on 3000 rows: 5.0 s to 2.8 s), with bit-identical results.
+
+### Fixed
+
+- **`forecastFromArima` accepts stats `arima` fits directly.** The forecast-only Box-Cox fields are normalised to no transformation for stats fits, and `forecast()` uses the same path; this prevents an omitted `lambda` from being treated as a transformation and producing `NaN`. Its input check lets sigma2 overflow to Infinity and the state follow the series' scale (a series near 2^1000).
+- `dnbinom` with `mu`: a size so large that size + x loses x is the Poisson's to O(1/size) (`dnbinom(1e100, 1e300, { mu: 1e100, log: true })` was -3.6e34; now -116.048, where R gives +5e-101).
+- `qccGroups` with every sample label missing is an error, as R's (it gave an empty result); `ranktest`'s `reported()` is given the fit it received, not the inner rank correlation.
+- `dataUsage`: the rows of the survival formulas' `Surv` event, `strata()`, `cluster()` and `frailty()` whose value is not among the levels given are `notInLevels` (they were `missing`); `survfit`'s formula form records the rows left out for a group or a missing id with their variable.
+- `rlm` with a column above about 1.27e308 in magnitude: the power of 2 that scales the columns for the covariance (and, from this release, the fit and its stopping criterion) is at most 2^1023 (it was 2^1024 = Infinity, so that the column became 0 and the fit "singular").
+- `glmConfint` gives the limits when the prior weights are all far from 1 (all 1e100: the estimate to double precision; R stops with an error), profiling with the weights divided by a power of 2; with weights far below 1 under a fixed dispersion, a limit beyond where the fits can be computed in double precision is NaN instead of a wrong value (all 1e-10: was -116.7 for an intercept whose limit is near -8.7e8) (D1495).
+- `aovEz` takes factor columns whose names are not syntactic (`__proto__`, `my grp`, `_g`, `1g`, `g-h`), as afex: the row names give them in R's backquotes (`` `my grp`:t ``); before, such a name was an error of the formula, and a between factor named `__proto__` was lost.
+- `mcreg` makes an `errorRatio` of 0 or below (or infinite) an error with every regression method, not only Deming and weighted Deming (mcr stops for Deming, WDeming and LinReg and ignores it for Passing-Bablok) (D1364).
+- `lmer` with a random-effects column beyond 2^±500 (a slope on x near 1e-301): the deviance, the REML criterion, the random effects and the variance components are computed on the rescaled columns, where θ was minimised (the REML criterion was 19.56 for 19.909 and the ML deviance 71.13 for 19.80 with x a constant of 2^-1000, the slope's SD Infinity and its correlation 0 for -1) (D1095).
+- `pmvt` (and `qmvt` and the `mvt` adjustment of emmeans) computes the two-dimensional t by a one-dimensional quadrature over the chi factor, accurate to about 1e-13 relative whatever `abseps` and `maxpts`: the lattice rule with a small `maxpts` gave 3.2e-13 for a far-tail probability of 3.94e-11 (D1120); mvtnorm's own two-dimensional t is 1e-13 to 5e-7 relative off in places (D1119, D1120). The TSDoc example of `pmvt` gave ≈ 0.8807 for 0.87281.
+- `gamma(x)` for |x| > 33 is correctly rounded but for about 1 in 400 points (1 ulp) for x > 33 and within 2 ulp for x < -33 (Stirling's form and the reflection in double-double; were up to 2 and 4 ulp).
+- `besselJ` and `besselY` of a large order below the turning point return 0 and -Infinity at once where the result leaves the double range (Kapteyn's inequality, Debye's expansion): `besselY(0.9e8, 1e8)` took 2.1 s.
+- `naInterp` follows forecast's na.interp in full: the polynomial's degree is at least 1, a cycle position never observed no longer makes the filling NaN (it recursed until the stack ran out), the result falls back to the linear interpolation when it leaves half the observed range beyond either end, and the observed values are returned as given; `tsoutliers` (and so `tsclean`) runs each pass on the series the pass before interpolated, as forecast's, so that missing values no longer change which outliers are found and their replacements; `nsdiffs` keeps missing values in place instead of dropping them (which moved the later values to other seasons). The values differ from R's only where R's stl takes a wrong robustness scale on series of even length (D0800) (D1444).
+- `decompose` accepts missing values at the start and the end of the series, as R's (an internal one is R's error "time series contains internal NAs"); `thetaf` without a seasonal period accepts missing values (ets skips them, as R's; R's warning "n missing values deleted") and stops with one, as R's; `ppTest` accepts one missing value at the end, computed as tseries' (D1443).
+- `ksmooth` gives NaN at the evaluation points whose kernel window holds the x of a missing y, as R's (from 1.43.0 the pair was left out); a pair with a missing x is still left out (R counts its y at the upper points) (D1429).
+- `pageTest` ranks a missing value after the observed values of its block (several in their order), as PMCMRplus's pageTest, in the matrix, long and formula forms (before, an error; the formula form dropped the row); one block keeps giving R's value (D0678, D1325).
+- `glmConfint` checks that every limit is a root of the profile: where the profile is flat up to where its fits leave the double range (separated or saturated binomial data) the limit is infinite (it was the point where the fits broke down, such as 745.14 or 2e13); where the computed profile jumps over the cutoff (restricted fits reaching other maxima) it is NaN; for an exact fit with an estimated dispersion the Wald limits, which the profile's tend to (D1500).
+- `spline` and `splinefun` with knots whose range is outside [2^-100, 2^100] (about 1e±30 and beyond) build the spline in x / 2^k, so that the squares and cubes of the spacings no longer overflow or underflow (NaN, infinities or wrong values before, as in R; D1504); a derivative of a spline so rescaled is no longer NaN where it is 0.
+- `constrOptim` stops, as R, where f moves against the barrier's direction between outer iterations (convergence 11, "Objective function increased (decreased) at outer iteration i"), and its `value` is f evaluated at the solution (it lost f where f was far below the barrier, e.g. 0 for f of 1e-300); D1510.
+- `nlm` takes `ndigit` as R: truncated to an integer, 0 an error ("minimization function has no good digits in nlm"), a negative value 15 digits (D1508).
+- `density` with `from` and `to` inside the data leaves out the points beyond `to + 4 bw`, as R (they added their kernel's tail before: 1.4e-5 relative off R).
+- `lowess` decides which points are fitted (the `delta` cut) on the x given, as R: the x centred first made `x + delta` round otherwise, so that on a grid such as 0, 0.01, ... the fits were at other points than R's (3.8e-3 relative off R).
+- `chol` scales each row by the reciprocal of its pivot, as LAPACK behind R, so that a matrix whose leading minor is 0 up to rounding is decided as R decides it; `rWishart` of such a Sigma stops with R's "'scal' matrix is not positive-definite" (it drew from it before).
+- `rmaGlmm` and `rmaMv` compute AICc as metafor, AIC + 2q(q + 1) / max(n − q − 1, 1): with as many parameters as observations (n − q − 1 ≤ 0) it was 2q (q + 1 − n) smaller.
+- `rmaGlmm` notes "Some yi/vi values are NA." after a study estimate escalc recoded from ±Inf or a table drop00 leaves out, and counts the tables left out ("1 study with NAs omitted from model fitting.", as metafor; it said "Studies with NAs omitted ...").
+- `rmaMv`: a correlation (rho, phi) whose fit ends on a bound of its range is fitted once more from the other side and the better fit kept: GEN on equal estimates went to rho −1, a lower maximum than metafor's +1.
+- `powerRocTest` of binormal parameters refuses some but not all of `FPR11`, `FPR12`, `FPR21`, `FPR22` ("FPR11, FPR12, FPR21 and FPR22 must all be given for partial areas (or none of them)", as pROC's help requires): it took a missing upper limit as 1 and a missing lower one as 0 (D1522).
+- `density` (and `smoothRoc`'s density smoothing) with a bandwidth outside [2^−100, 2^100] computes on the data times a power of 2 and brings the result back exactly: near 1e−306 the kernel's 1/bw overflowed to NaN; the result no longer depends on the units (D1524).
+- Venkatraman's tests in `rocTest` count a permutation whose E ties the observed E (up to rounding) as at least as extreme: the side of an exact tie was the sums' rounding before (pROC has the same, D1523).
+- `timeROC`'s TP and FP at the cut below every marker are NaN (R's NA) when the group is empty at that time (no case of the cause, or no control left); they were 1.
+- `metareg` of effects far larger than their standard errors (equal effects near 1e293, standard errors near 1e−7) takes the effects relative to their common value and adds it back to the intercept: it stopped with an error about non-positive sampling variances (their squares underflowed under one scale for both); where the effects themselves differ by more than 2^1000 times their standard errors it stops with "metareg: the effects and their standard errors are too far apart in scale (more than 2^1000) for the variances to be represented" (D1528).
+- `mjca` with the adjusted lambda computes colcor from each active category's adjusted inertia (its share of the off-diagonal tables of the Burt matrix) as the ca package: on small data, where some of the indicator's J − Q dimensions have singular value 0, colcor exceeded 1 (1.427 where R has 0.908).
+- `seSpPPVNPV` with `iid` gives R's warnings ("no non-missing arguments to max; returning -Inf", "NAs introduced by coercion to integer range") where an evaluation time comes before every observed time, as R; it gave them at every time without a case (also after a censoring or an event of another cause).
+- `glmConfint` gives an infinite limit where the profile levels off below the cutoff (the same signed root at a point and at twice its distance): an inverse Gaussian fit with the log link whose group coefficient's profile stays at 1.77 < 1.96 gave a limit 1178 standard errors out, where its fits overflowed; separated poisson data give ±Inf where they gave NaN (D1500).
+- `isoMDS` is MASS's optimizer: optim's BFGS on Kruskal's stress with `reltol` = `tol` and `abstol` 0.01 (a stress of 0.01 per cent counts as a perfect fit). It stopped at its own tolerance test where R goes on (3.2603 where R reaches 3.2155) and went on to 0 where R stops below 0.01 per cent; its trace and result are now R's, line by line (D0709).
+- `rlm` takes its stopping criterion and its weighted least squares over the columns divided by powers of 2: with a column near 1e300 and a case weight of 1e8 the criterion overflowed to NaN, so the fit never stopped and ended with "'x' is singular"; it now converges as on the same data times 2^−1005 (D1261).
+- `survreg` and `tobit` take a trial cut back from a worse one without the convergence test when it improves on the last accepted point, as R's survreg: with a coarse `relTolerance` (0.5) the fit stopped at the cut-back point, within the tolerance of the last one, where R goes on (−92.77 where R reaches −80.89).
+- `mjca` with `subsetcat` keeps the rows that hold no category of the subset and up to min(J_sub, J − Q) dimensions (the subset matrix is centred with the full table's masses): it stopped with "empty active category" on such a row and kept J_sub − Q_sub dimensions, none where the subset has one category of each variable; the Burt subset analysis now has the ca package's singular values, inertias and column results.
+- `coxph` (and `survfitCoxph`, which fits one): the warning "For numerical accuracy, tolerance should be < eps" where
+  `control.tolerChol` is not below `control.eps`, as R's `coxph.control` (the fit goes on, as R's).
+- `survreg`: a scale given with the `rayleigh` distribution gives R's warning "Rayleigh has a fixed scale, user
+  specified value ignored", as the exponential distribution already did.
+- `coxZph` of a fit from a formula with the user's `terms` groups: a group that is exactly the columns of one formula
+  term is named by the term and a single column by its coefficient's name, as R names them (they were `g<k>` and
+  `x<column>`, the names of a fit from arrays).
+- `contrast`: `reverse` now reverses trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk and dunnett (the control minus each
+  treatment), consec (each level minus the next) and mean_chg (the changes negated), as emmeans; it was ignored there.
+  `simple = "each"` gives the simple contrasts of each variable within the levels of the others, bound into one grid
+  as emmeans' data frame of its list of them ("." in the columns a part has none of; each part keeps its families and
+  adjustment, and the summaries list the notes of only some parts after "The following messages apply only to some
+  rows:"); it gave an empty table. A name in `simple` that is not a variable of the grid (`"all"` too) is an error (it
+  gave an empty table).
+- `emtrends`: the trends of the ordinal probability modes (cum.prob, exc.prob, prob, mean.class; clm, clmm, polr) and
+  of a clm with a scale model in every mode are the difference quotients of the mode's values, with the delta-method
+  standard errors from their Jacobians, as emmeans (they were 0 with standard errors 0); `regrid` other than
+  "response" gives the trends of the values on that scale, as emmeans (it was an error), and "identity" is "response".
+- `emmTest` with `joint: true`: a group with non-estimable rows is tested on its estimable part, with the note "e",
+  as emmeans and `jointTests` (it was NaN, "nonEst").
+- `emmeans`, `refGrid` and the other grids: a covariate kept as a factor (`covKeep`) takes part in the detection of
+  nesting from the data, as emmeans (`x %in% (A*B)` for a covariate whose values each occur with one combination);
+  the summaries say "Results are averaged over the levels of: 1 nuisance factors" and "Degrees-of-freedom method:
+  user-specified" as emmeans.
+- `rmaMh` and `rmaPeto` take `bi` or `n1i` and `di` or `n2i` independently, as metafor (a mixed form was an error);
+  `rma`'s EB estimator no longer bounds its root by `control.tau2Max` (PM's and PMM's bound in metafor; a root beyond
+  it gave NaN); `metabias` defaults to the Harbord test for the odds ratio when `counts` are given, as meta (Egger
+  before).
+
+### Differences from R and the comparisons
+
+- New entries D1495 to D1554 in differences/ (docs/differences-from-r.md): R's own faults that the comparisons found (rStats.js computes the right values), deliberate differences, and the differences left unexplained, each with its experiments.
+- Comparisons with R: every option and option value of the randomized comparisons' list that no comparison reached
+  before (236 options, 265 values and naResid at the start of W4) is now compared on covering arrays, in a new area of
+  experiments, `gaps` (experiments/fuzz1351-gaps-*.R, test/fuzz1351-gaps-*.test.ts, fixture
+  test/fixtures/fuzz1351/gaps.json), or exempt with its reason (briefs/check-1.35.1/exempt.json).
+- Differences from R: D1536 (`glmer` fits where lme4's penalised IRLS ends in NaN), D1537 (`survfitCoxph`'s
+  `at.stdErr` is the standard error of the cumulative hazard; R's `summary(fit, times)` gives that of the survival),
+  D1538 (emmeans' emtrends adds the offset argument to the trends), D1539 to D1545 (emmeans: contrast's reverse with
+  pairwise, regrid "identity", the contrasts not supported (exclude/include with interaction contrasts, simple as a
+  list, combine), the df of a joint test, the mean of the class probabilities, joint_tests' errors, the static offset
+  column), D1546 (netmeta's reference group when none is given), D1548 (emmeans' emtrends of a clm with a scale model
+  in the latent, linear.predictor and mean.class modes are not the difference quotients of its own emmeans;
+  rStats.js's are).
+- D1547: the far-tail p-value of Grubbs' test type 10 is R's cancellation (issue #551); D0616 corrected (`glm` takes formulas since 1.15.0).
+
+### Repository (not in the npm package)
+
+- rStats-CS (repository only; no change to src or the npm package): the fields that tools fill. Overloads carry their
+  own TSDoc summary (also in `ui-api-metadata.json` as an optional overload `description`); options of inline type
+  literals are documented from their `/** */` comments, dotted `@param options.x` tags and "`x`: ..." prose; an
+  argument of a later overload takes the `@param` of the same name in another overload. Object results list their
+  fields from the TypeScript return types (5429 fields, with `tsType`, `required` and the overloads that return them).
+  `errors.warnings` lists the catalogued warnings each function can emit (`spec/rstats-cs/warning-evidence.json`, built
+  by `scripts/rstats-cs/build-warning-evidence.mjs` from the warning sites reached through the call graph and the
+  `npm run warning:audit` capture; empty for the 450 functions that reach no warning machinery). Option defaults: none
+  for a required option or a `null` "not given", none read from an options bag's prose ("omit") or from alternatives
+  ("Default 8 or 4.685"); densityPlotData's cut 3 restored. `check-exports.mjs --unverified` lists the shape checks it
+  cannot decide (84 -> 1: conditional types, open strings and named recursive types are now checked).
+- rStats-CS: every result field has a description (the fields documented as `/** @internal text */` now put the text before `@internal`); a default stated for some cases only ("default X for A, else Y", "Default 1 with robust, otherwise 2") or followed by more of an expression ("Default 2^-39", "default 1/2") is no default (20 options read wrongly before, among them the meta functions' `methodTauCi`, `stl`'s `inner` and `outer`, `coxph`'s `control.tolerChol` and `escalc`'s `add`; found by rstats-ui's round trip); the judgement fields of 188 contracts and the `when` of the 401 catalogued warnings filled by `llm-fill` and `scripts/rstats-cs/fill-warning-when.mjs`.
+- The documents (README in English and Japanese, llms.txt, the analysis guide's chapter 12 on warnings in other languages, `report` and `exponentiate`), the glossary and the Japanese API reviewed and brought up to date.
+
 ## 1.46.0 - 2026-12-17
 
 ### Added

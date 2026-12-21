@@ -134,7 +134,9 @@
                     "llmModel": "anthropic/claude-haiku-5.5"
                   }
                 ],
+                "conditional": "method == \"trt.vs.ctrl\" or method == \"trt.vs.ctrl1\" or method == \"trt.vs.ctrlk\" or method == \"dunnett\"",
                 "provenance": {
+                  "conditional": "llm",
                   "constraints": "llm",
                   "default": "tsdoc",
                   "description": "tsdoc",
@@ -142,17 +144,14 @@
                   "required": "typescript",
                   "tsType": "typescript",
                   "type": "typescript"
-                },
-                "pending": [
-                  "conditional"
-                ]
+                }
               },
               {
                 "id": "reverse",
                 "type": "boolean",
                 "required": false,
                 "tsType": "boolean",
-                "description": "Reverse the order of pairwise differences (pairs and pairwise only).",
+                "description": "Reverse the direction of the comparisons: pairwise differences (pairs, and also pairwise and revpairwise here,\nwhere emmeans' contrast ignores it), the control minus each treatment (trt.vs.ctrl, trt.vs.ctrl1, trt.vs.ctrlk,\ndunnett), each level minus the next (consec), the mean changes negated (mean_chg), as emmeans. Ignored by eff,\ndel.eff, poly and identity, as in emmeans.",
                 "conditional": "method == \"pairwise\"",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -190,7 +189,7 @@
                 "type": "string-scalar-or-vector",
                 "required": false,
                 "tsType": "readonly string[] | string",
-                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables.",
+                "description": "Simple contrasts: the variable(s) contrasted, the others becoming `by` variables (a given `by` is then ignored, as\nemmeans). `\"each\"`: the simple contrasts of each variable in turn, bound into one grid as emmeans' data frame of\nits list of them (the `by` columns of all of them, \".\" where a part has none); each part keeps its families and\nadjustment, and the notes of only some parts follow \"The following messages apply only to some rows:\".",
                 "conditional": "always",
                 "llmModel": "anthropic/claude-haiku-5.5",
                 "constraints": [],
@@ -311,7 +310,7 @@
     ]
   },
   "semantics": {
-    "summary": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others.\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
+    "summary": "Contrasts of estimated marginal means, as R's `contrast(emm, method)`: \"pairwise\" (\"a - b\" for every pair),\n\"revpairwise\", \"trt.vs.ctrl\" (each level minus the reference `ref`, default the first; \"trt.vs.ctrlk\" the last;\n\"dunnett\" the same), \"consec\" (each level minus the previous), \"poly\" (orthogonal polynomials, integer\ncoefficients), \"eff\" (each level minus the mean of all), \"del.eff\" (minus the mean of the others), \"mean_chg\"\n(the mean of the later levels minus the mean of the earlier ones), \"identity\", or named coefficient vectors. Each\n`by` group is a family. `interaction` makes interaction contrasts of several variables (products of the methods);\n`simple` contrasts one variable within the levels of the others (`\"each\"`: every variable in turn).\n\nThe default p-value adjustment depends on the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec\nand mean_chg, fdr for eff and del.eff, none otherwise. Equivalent to `emmeans::contrast()` in R.",
     "details": [
       "The default method is \"eff\" and the default p-value adjustment follows the method: tukey for pairwise, dunnettx for trt.vs.ctrl, mvt for consec and mean_chg, fdr for eff and del.eff, none otherwise.",
       "Each `by` group of the grid forms its own family of contrasts, so adjustment is applied within groups.",
@@ -329,14 +328,604 @@
     "type": "typescript-type",
     "fields": [
       {
-        "id": "dataUsage",
-        "type": "data-usage",
-        "description": "The observations used and left out (1.46.0).",
+        "id": "emmGrid",
+        "type": "boolean",
+        "tsType": "true",
+        "description": "Marks the object as a grid.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "variables",
+        "type": "typescript-type",
+        "tsType": "{ name: string; levels: GridValue[]; }[]",
+        "description": "The variables of the grid, in order (the first varies fastest), with their levels.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "grid",
+        "type": "typescript-type",
+        "tsType": "Record<string, GridValue[]>",
+        "description": "The value of each variable on each row.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "weights",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The frequencies of each row in the data (R's `.wgt.`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "offset",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The offset of each row (R's `.offset.`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "linfct",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The linear functions of the coefficients, one row per grid row (R's `linfct`).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "by",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The `by` variables.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estName",
+        "type": "string",
+        "tsType": "string",
+        "description": "The name of the estimate (\"prediction\", \"emmean\", \"estimate\", \"x.trend\").",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "estType",
+        "type": "string",
+        "tsType": "\"contrast\" | \"pairs\" | \"prediction\"",
+        "description": "The kind of estimate (\"prediction\", \"contrast\", \"pairs\" for pairwise comparisons).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "adjust",
+        "type": "string",
+        "tsType": "string",
+        "description": "The default p-value adjustment.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "famSize",
+        "type": "number",
+        "tsType": "number",
+        "description": "The number of means a family of pairwise comparisons compares (tukey).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "tran",
+        "type": "typescript-type",
+        "tsType": "EmmTransform",
+        "description": "The transformation of the estimates (undefined: none).",
         "required": false,
         "provenance": {
           "description": "tsdoc",
           "id": "typescript",
           "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "invLabel",
+        "type": "string",
+        "tsType": "string",
+        "description": "The label of back-transformed estimates.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "avgdOver",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The variables averaged over.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nuisance",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The nuisance factors among them (R's `nuisance`; its summaries count them, \"1 nuisance factors\").",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "methDesc",
+        "type": "string",
+        "tsType": "string",
+        "description": "The method's description (\"pairwise differences\", ...).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "lmerDf",
+        "type": "string",
+        "tsType": "LmerDfMethod",
+        "description": "The df method for lmer fits.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "df",
+        "type": "number",
+        "tsType": "number",
+        "description": "A fixed df for every row (the `df` option), if given.",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "level",
+        "type": "number",
+        "tsType": "number",
+        "description": "The confidence level (default 0.95).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "notes",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's messages (notes) to report with the summaries.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "warnings",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's warnings, each once, in R's order (an empty array when there are none): those of the fit the grid comes from.\nemmeans gives none of its own in the situations rStats.js reproduces (its notes are messages, in `notes`;\nexperiments/check134-C2-log.md).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "model",
+        "type": "typescript-type",
+        "tsType": "EmmModel",
+        "description": "What emmeans needs from the fitted model (EmmModel), kept for the functions that work further on the grid",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "bhat",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The coefficients and their covariance (sd² 2^(−e_a − e_b) cov_ab), after regrid too",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "cov",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "The scaled covariance of `bhat`: the covariance of the coefficients a and b is sd² 2^(−e_a − e_b) cov_ab with e =\n`covExp` (after regrid too)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "covExp",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The binary exponents e of the scaling of `cov`, one per coefficient (kept apart so that extreme scales do not\noverflow or underflow)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sd",
+        "type": "number",
+        "tsType": "number",
+        "description": "The common factor of `cov` (its square multiplies every element)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowDf",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "After regrid: the df of each row of the new coefficients, else undefined",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "type",
+        "type": "string",
+        "tsType": "\"link\" | \"response\"",
+        "description": "The predict.type (\"response\") given to ref_grid or emmeans",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nullBasis",
+        "type": "typescript-type",
+        "tsType": "{ basis: number[][]; scales: number[]; }",
+        "description": "The null basis of the model matrix (scaled columns), for the estimability of the rows",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "regridded",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the grid is a regridded one (no model-matrix structure)",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "messages",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "R's messages at the construction (the note on interactions).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "labelVars",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The label columns of a contrast grid",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "stillOn",
+        "type": "string",
+        "tsType": "string",
+        "description": "Contrasts of a transformation without a ratio scale: its name (the note of the summaries)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "factorVars",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The variables counted as factors (factors and covariates kept)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "nesting",
+        "type": "typescript-type",
+        "tsType": "Record<string, string[]>",
+        "description": "The nesting: each nested factor with its grouping factors (R's `nesting`, `drug %in% route`).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "rowFam",
+        "type": "numeric-vector",
+        "tsType": "number[]",
+        "description": "The family of each row for tukey (the number of means of its by group, contrasts of uneven groups)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sigma",
+        "type": "number",
+        "tsType": "number",
+        "description": "The error SD of the bias adjustment of back-transformed estimates (R's `misc$sigma`): the fit's residual SD for lm,\nlmer and gaussian glm fits or the `sigma` given, NaN when there is none (other families, contrasts, regridded\ngrids).",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "biasAdjust",
+        "type": "boolean",
+        "tsType": "boolean",
+        "description": "Whether the summaries adjust back-transformed estimates for bias by default (the `biasAdjust` given).",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "counterfactuals",
+        "type": "typescript-type",
+        "tsType": "{ vars: string[]; actual: Record<string, string>; averaged: string[]; }",
+        "description": "Counterfactual grids (1.35.0): the counterfactual variables (each with its \"actual_\" factor when it is a\nfactor) and the model's variables averaged over the observations (for R's note on interactions)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "multVars",
+        "type": "string-vector",
+        "tsType": "string[]",
+        "description": "The factors of a multivariate response (rep.meas, or those of multLevs)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "valueBase",
+        "type": "typescript-type",
+        "tsType": "{ bhat: number[]; jac: number[][]; cov: number[][]; covExp: number[]; sd: number; nullBasis: EmmGrid[\"nullBasis\"]; }",
+        "description": "A grid whose estimates are values (an ordinal fit's probability modes, a regridded grid): the\ncoefficients they come from (the model's), their covariance, and the Jacobian of `bhat` in them, so that emtrends\ncan take the differences of the values with their delta-method covariance (1.47.0 W4)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "simpleParts",
+        "type": "matrix",
+        "tsType": "number[][]",
+        "description": "Contrast's `simple: \"each\"`: the rows of each variable's simple contrasts (the summaries' families and notes)",
+        "required": false,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "dataUsage",
+        "type": "data-usage",
+        "description": "The observations used and left out (1.46.0).",
+        "required": false,
+        "tsType": "DataUsage",
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
           "type": "scaffold"
         }
       }
@@ -344,10 +933,7 @@
     "provenance": {
       "fields": "scaffold",
       "type": "typescript"
-    },
-    "pending": [
-      "fields"
-    ]
+    }
   },
   "errors": {
     "conditions": [
@@ -835,10 +1421,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [
@@ -1110,14 +1693,17 @@
       "test/emmeans124.test.ts",
       "test/emmeans124edge.test.ts",
       "test/emmeans135.test.ts",
+      "test/emmeansSimpleEach.test.ts",
       "test/fix135-emmixed.test.ts",
+      "test/fuzz1351-gaps-emm.test.ts",
       "test/guide02.test.ts",
       "test/levelsOrder1451.test.ts",
       "test/resultWarnings134b.test.ts"
     ],
     "fixtures": [
       "test/fixtures/emmeans123.json",
-      "test/fixtures/emmeans135.json"
+      "test/fixtures/emmeans135.json",
+      "test/fixtures/fuzz1351/gaps.json"
     ],
     "oracle": [],
     "comparisons": [
@@ -1130,9 +1716,18 @@
         "fixture": "test/fixtures/emmeans135.json"
       }
     ],
+    "fuzz": [
+      {
+        "fixture": "test/fixtures/fuzz1351/gaps.json",
+        "experiment": "fuzz1351-gaps-emm",
+        "rFunction": "contrast.w4",
+        "cases": 281
+      }
+    ],
     "provenance": {
       "comparisons": "scaffold",
       "fixtures": "scaffold",
+      "fuzz": "scaffold",
       "oracle": "scaffold",
       "tests": "scaffold"
     }

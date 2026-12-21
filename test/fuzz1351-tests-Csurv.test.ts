@@ -274,7 +274,7 @@ const KNOWN: KnownFuzz[] = [
       const hi = Math.max(...t.map(Math.abs));
       return hi > 1e7 && (Math.max(...t) - Math.min(...t)) / hi < 1e-10;
     },
-    reason: "UNRESOLVED-Csurv-1 (1.35.1 P3w): crr on times near 1e8 apart by 1e-6 to 2e-4: R's fit differs (coefficients 0.2018, 1.5772 against 0.1454, 1.9722; experiments/check1351-p3w-crr1.txt, the case of seed 1351721); neither merging the times in the censoring curve (as R's for times 1e8 apart by 0.1 to 15, where it agrees) nor keeping them apart reproduces R's",
+    reason: "D1526 (r-inaccurate; was UNRESOLVED-Csurv-1): crr is not invariant to shifting the times: on times near 1e8 apart by 1e-6 to 2e-4 its fit on the times less 1e8 is rStats.js's (case 274: 0.1454, 1.9722 for crr's 0.2018, 1.5772 as recorded; experiments/w147/w3/28d-crr-shift.R)",
   },
   {
     fn: "tmerge",

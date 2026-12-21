@@ -72,6 +72,8 @@ const checkSum = (coef: readonly number[]): void => {
  * A smoothing kernel: by name ("daniell", "modified.daniell", "dirichlet", "fejer") or by its coefficients k[0..m].
  * Equivalent to R's `kernel()`.
  *
+ * @param coef Kernel name or its coefficient sequence.
+ * @param options Kernel construction settings, including the half-width or order where required.
  * @example
  * ```ts
  * kernel("daniell", { m: 1 }); // { coef: [0.33333, 0.33333], m: 1, name: "Daniell(1)" }
@@ -132,6 +134,8 @@ export function kernel(coef: string | readonly number[], options: KernelOptions 
  * The kernel's coefficient k[i] (k[-i] = k[i]; NaN outside -m..m; i truncated to an integer, as R). Not an R
  * function. R indexes a tskernel as `k[i]`.
  *
+ * @param k Smoothing kernel whose coefficient is requested.
+ * @param i Integer index of the coefficient, truncated toward zero.
  * @example
  * ```ts
  * kernelValue(kernel("modified.daniell", { m: 2 }), -2); // 0.125
@@ -149,6 +153,7 @@ export function kernelValue(k: Kernel, i: number): number {
 /**
  * The kernel's coefficients on -m..m. Not an R function. R writes `k[-m:m]`.
  *
+ * @param k Smoothing kernel whose coefficients are returned.
  * @example
  * ```ts
  * kernelCoefficients(kernel("modified.daniell", { m: 1 })); // [0.25, 0.5, 0.25]
@@ -164,6 +169,7 @@ export function kernelCoefficients(k: Kernel): number[] {
 /**
  * The equivalent degrees of freedom of a smoothing kernel, 2 / sum k[i]^2. Equivalent to R's `df.kernel()`.
  *
+ * @param k Smoothing kernel whose equivalent degrees of freedom are calculated.
  * @example
  * ```ts
  * dfKernel(kernel("daniell", { m: 1 })); // 6
@@ -180,6 +186,7 @@ export function dfKernel(k: Kernel): number {
  * The bandwidth of a smoothing kernel, sqrt(sum (1/12 + i^2) k[i]) (Bloomfield, with a continuity correction). NaN when
  * the sum is negative (some Dirichlet kernels), as R (which also warns). Equivalent to R's `bandwidth.kernel()`.
  *
+ * @param k Smoothing kernel whose bandwidth is calculated.
  * @example
  * ```ts
  * bandwidthKernel(kernel("daniell", { m: 1 })); // 0.86603
@@ -209,6 +216,9 @@ export interface KernapplyOptions {
  * values centred on each x[i]. The sums are direct: a missing value makes NaN only the values whose window holds it (R:
  * every value, through fft).
  *
+ * @param x Numeric series, matrix-like columns, or a kernel to combine with `k`.
+ * @param k Smoothing kernel applied to the series, or the second kernel to convolve.
+ * @param options Whether to wrap the series around its ends when smoothing.
  * @example
  * ```ts
  * kernapply([3, 1, 4, 1, 5], kernel("daniell", { m: 1 })); // [2.6667, 2, 3.3333]

@@ -95,14 +95,13 @@
           }
         ],
         "tsSignature": "(a: MatrixInput, b?: undefined, options?: SolveOptions): number[][]",
+        "description": "Inverse of a square matrix. Equivalent to R's `solve(a)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-02",
@@ -188,15 +187,14 @@
         ],
         "resultType": "numeric-vector",
         "tsSignature": "(a: MatrixInput, b: Float64Array | readonly number[], options?: SolveOptions): number[]",
+        "description": "Solves the linear system `a x = b` for a vector `b`, as R's `solve(a, b)`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-03",
@@ -281,14 +279,13 @@
           }
         ],
         "tsSignature": "(a: MatrixInput, b: MatrixInput, options?: SolveOptions): number[][]",
+        "description": "Solves the linear system `a x = b` for a matrix `b`.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       },
       {
         "id": "sig-04",
@@ -374,15 +371,14 @@
         ],
         "resultType": "numeric-vector-or-rows",
         "tsSignature": "(a: MatrixInput, b?: VectorOrMatrix, options?: SolveOptions): number[] | number[][]",
+        "description": "Solves the linear system `a x = b`, or inverts `a` when `b` is omitted.",
         "provenance": {
           "arguments": "typescript",
+          "description": "tsdoc",
           "id": "scaffold",
           "resultType": "typescript",
           "tsSignature": "typescript"
-        },
-        "pending": [
-          "description"
-        ]
+        }
       }
     ]
   },
@@ -595,10 +591,7 @@
     "provenance": {
       "conditions": "verified",
       "warnings": "scaffold"
-    },
-    "pending": [
-      "warnings"
-    ]
+    }
   },
   "interface": {
     "controls": [

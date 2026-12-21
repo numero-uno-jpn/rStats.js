@@ -120,7 +120,8 @@
     "drafts": [],
     "reproductions": [],
     "entries": [
-      "D0800"
+      "D0800",
+      "D1444"
     ],
     "summary": "For about one in ten even lengths the robustness weights use a wrong order statistic instead of the median of |R| (6 h scale).",
     "response": "Bugzilla status UNCONFIRMED with no comment as of 2026-12-15 (the fields and the comment list only).",
@@ -496,8 +497,8 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": "2026-11-27",
-      "lastChecked": "2026-12-01",
-      "resolved": null
+      "lastChecked": "2026-12-21",
+      "resolved": "2026-12-21"
     },
     "drafts": [],
     "reproductions": [
@@ -508,10 +509,8 @@
     ],
     "summary": "For ETS(M,Ad,M) the analytical forecast uses the trend multiplier 1 + phi + ... + phi^(h-1) instead of phi + ... + phi^h (at h = 1: l + b instead of l + phi b).",
     "response": "The maintainer answered on 2026-11-27 (not read); the development NEWS records the fix. The issue is open.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"forecast.ets() now uses the damping parameter in forecasts and prediction intervals for ETS(M,Ad,M) models\"",
-    "followUp": [
-      "When forecast's next release is on CRAN: compare forecastEts's ETS(M,Ad,M) forecasts and ets's amse with R again"
-    ],
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (experiments/w147/w3/c57-ets-f91.mts)",
+    "followUp": [],
     "notes": "Whether to report is the user's decision (HANDOFF, 1.20.0). Found to be already reported by the user (forecast#1339, 2026-11-26 UTC) when round 3 was read. Its other points: the seasonal variance term is R044 (forecast#1340); ets's amse for damped trends is changed in the development source as well (round 3), not reported.",
     "submission": {
       "on": "2026-11-27",
@@ -527,6 +526,12 @@
         "from": "the maintainer (comment not read by Claude, to keep the clean room)",
         "summary": "an answer",
         "url": "https://github.com/robjhyndman/forecast/issues/1339#issuecomment-7209063703"
+      },
+      {
+        "on": "2026-12-21",
+        "from": "claude (comparison with the release)",
+        "summary": "Compared with forecast 9.1.0 (CRAN 2026-12-10) on rstats-oracle-amd64:4.6.2-w147b: forecast.ets's ETS(M,Ad,M) forecasts (air_MAdM: mean and intervals) and ets's amse for damped trends now agree with rStats.js to 1e-12 (experiments/w147/w3/c57-ets-f91.mts). Fixed.",
+        "url": null
       }
     ]
   },
@@ -893,7 +898,8 @@
       "severity": "high",
       "evidence": [
         "experiments/issue579-log.md",
-        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932"
+        "https://github.com/numero-uno-jpn/rStats.js/issues/579#issuecomment-7276512932",
+        "experiments/w147/w9/R015-windows-check-2026-12-19.ja.md"
       ],
       "reproduction": {
         "code": "x <- c(10.1, 9.8, 11.2, 10.5, 9.9, 10.8, 11.5, 12.1, 11.8, 10.9, 12.6, 11.4, 12.9, 13.4, 12.2, 13.8, 12.7, 14.1)\ng <- rep(1:3, each = 6)\nDescTools::JonckheereTerpstraTest(x, g)$p.value\nDescTools::JonckheereTerpstraTest(x, g, alternative = \"increasing\")$p.value\nDescTools::JonckheereTerpstraTest(rev(x), g)$p.value\nclinfun::jonckheere.test(x, g)$p.value",
@@ -2344,8 +2350,8 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": "2026-11-27",
-      "lastChecked": "2026-12-01",
-      "resolved": null
+      "lastChecked": "2026-12-21",
+      "resolved": "2026-12-21"
     },
     "drafts": [],
     "reproductions": [
@@ -2356,10 +2362,8 @@
     ],
     "summary": "For ETS(A,N,A) and ETS(M,N,A) the seasonal term of the interval coefficients c_j enters at (j + 1) mod m = 0 instead of j mod m = 0 (UKgas: the 95% half-width at h = 4 is 115.32 instead of 85.52).",
     "response": "The maintainer answered on 2026-11-27 (not read); the development NEWS records the fix. The issue is open.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"forecast.ets() now adds the seasonal disturbance at the correct horizon in prediction intervals for ETS(A,N,A) and ETS(M,N,A) models\"",
-    "followUp": [
-      "When forecast's next release is on CRAN: compare forecastEts's ANA / MNA intervals with R again"
-    ],
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (experiments/w147/w3/c57-ets-f91.mts)",
+    "followUp": [],
     "notes": "Split from R008 on 2026-12-01; already reported by the user (forecast#1340).",
     "submission": {
       "on": "2026-11-27",
@@ -2375,6 +2379,12 @@
         "from": "the maintainer (comment not read by Claude, to keep the clean room)",
         "summary": "an answer",
         "url": "https://github.com/robjhyndman/forecast/issues/1340#issuecomment-7209020805"
+      },
+      {
+        "on": "2026-12-21",
+        "from": "claude (comparison with the release)",
+        "summary": "Compared with forecast 9.1.0 (CRAN 2026-12-10) on rstats-oracle-amd64:4.6.2-w147b: forecast.ets's ANA / MNA intervals (usacc_ANA, usacc_MNA, ukgas_ANA) now agree with rStats.js to 3e-15 of the series' scale (experiments/w147/w3/c57-ets-f91.mts). Fixed.",
+        "url": null
       }
     ]
   },
@@ -2409,13 +2419,16 @@
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Models",
       "body": "In a one-way layout where one level has a single observation, that observation has hat value 1. `lm.influence(fit)$sigma` for it is 2.3774 while the residual standard error of the fit is 2.1703 (d = 6 residual df): the value of the deletion formula (d s^2 - e_i^2 / (1 - h_i)) / (d - 1) with e_i = 0. But dropping that row also drops the coefficient of its level, so the refit has the same residual sum of squares and the same residual df, and its residual standard deviation is s. The help page defines sigma as \"the estimate of the residual standard deviation obtained when the i-th case is dropped from the regression\", which is s here.",
       "environment": [
-        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
+        "x86_64 Linux (Docker image rocker/r-ver:4.6.2)",
+        "R-devel r91121: aarch64 Linux, built from CRAN's daily snapshot of 2026-12-19 (the same output on x86_64 R-devel r91079)"
       ],
-      "analysis": "The deletion formula assumes the row's removal costs one residual degree of freedom; for h_i = 1 it costs none (the column space loses a dimension too). See experiments/core129-log.md (section 8).",
+      "analysis": "The deletion formula assumes the row's removal costs one residual degree of freedom; for h_i = 1 it costs none (the column space loses a dimension too).",
       "suggestion": "For h_i = 1 (within the tolerance used for the hat values), return s (or NaN with a note), not the formula's value. The refit in the reproduction shows the value.",
       "severity": "low",
       "evidence": [
-        "experiments/core129-log.md"
+        "experiments/core129-log.md",
+        "experiments/repro/R045-r91121-arm64.R",
+        "experiments/repro/R045-r91121-arm64.out"
       ],
       "reproduction": {
         "code": "y <- c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30)\ng <- factor(c(\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\"))\nfit <- lm(y ~ g)\nlm.influence(fit)$hat[10]\nlm.influence(fit)$sigma[10]\nsummary(fit)$sigma\nsummary(lm(y ~ g, subset = -10))$sigma",
@@ -2424,7 +2437,7 @@
         "script": "experiments/repro/R045.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> y <- c(2.1, 3.9, 6.2, 7.8, 10.1, 12.2, 13.8, 16.1, 18.3, 30)\n> g <- factor(c(\"a\", \"a\", \"a\", \"b\", \"b\", \"b\", \"c\", \"c\", \"c\", \"d\"))\n> fit <- lm(y ~ g)\n> lm.influence(fit)$hat[10]\n10 \n 1 \n> lm.influence(fit)$sigma[10]\n      10 \n2.377394 \n> summary(fit)$sigma\n[1] 2.170253\n> summary(lm(y ~ g, subset = -10))$sigma\n[1] 2.170253",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-19 r91121)"
       },
       "versions": {}
     }
@@ -2462,7 +2475,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "It seems that a -Inf from the log of an exact 0 is taken as a failure of the exact algorithm, which then falls back to simulation for the whole vector. See experiments/core129-log.md (section 10).",
+      "analysis": "It seems that a -Inf from the log of an exact 0 is taken as a failure of the exact algorithm, which then falls back to simulation for the whole vector.",
       "suggestion": "Return log(exact) (with -Inf for exact zeros) when log.p = TRUE; keep the Monte Carlo fallback for real failures.",
       "severity": "medium",
       "evidence": [
@@ -2475,7 +2488,7 @@
         "script": "experiments/repro/R046.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> set.seed(1)\n> psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\n[1]       -Inf -3.2701691 -0.4004776\nWarning message: computation of exact probability failed, returning Monte Carlo approximation\n> log(psmirnov(c(0.1, 0.25, 0.5), sizes = c(5, 7)))\n[1]       -Inf -3.2088255 -0.3979179\n> psmirnov(c(0.25, 0.5), sizes = c(5, 7), log.p = TRUE)\n[1] -3.2088255 -0.3979179",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2509,11 +2522,11 @@
     "bugReport": {
       "title": "loess: for span > 1 the neighbourhood is the largest distance times sqrt(span) for every number of predictors, not span^(1/p)",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "From the help page of loess (argument span): \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\" Fitting the same data by local regression with tricube weights on the radius (max distance) x f, the fits of loess(..., span = 1.5, surface = \"direct\") are reproduced to 4e-15 with f = sqrt(1.5) for one, two and three predictors, and are off by 3e-3 to 1.5e-2 with f = 1.5^(1/p) for p = 1 and 3 (for p = 2 the two agree). Either the documentation or the code is wrong.",
+      "body": "From the help page of loess (argument span): \"For alpha > 1 all points are used, with the 'maximum distance' assumed to be alpha^(1/p) times the actual maximum distance for p explanatory variables.\" Fitting the same data by local regression with tricube weights on the radius (max distance) x f, the fits of loess(..., span = 1.5, surface = \"direct\") are reproduced to 4e-15 with f = sqrt(1.5) for one, two and three predictors, and are off with f = 1.5^(1/p) for p = 1 and 3 (by up to 0.049 for p = 1, the reproduction below; for p = 2 the two agree). Either the documentation or the code is wrong.",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The factor found by scanning f for p = 1 was 1.2245 = sqrt(1.5) (experiments/smooth130-log.md, the loess section). See experiments/smooth130-log.md (loess, span > 1).",
+      "analysis": "The fits with f = sqrt(1.5) match fitted() to all printed digits, while the fits with f = 1.5 differ (for example, 2.427612 vs 2.378444 for the first point).",
       "suggestion": "Make the code and the help page agree (span^(1/p) as documented, or document sqrt(span)).",
       "severity": "low",
       "evidence": [
@@ -2526,7 +2539,7 @@
         "script": "experiments/repro/R047.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> x <- c(1, 2, 3, 5, 6, 8, 9, 11, 13, 14)\n> y <- c(2.1, 2.9, 4.2, 4.8, 6.3, 6.9, 8.4, 9.1, 9.7, 11.2)\n> fitted(loess(y ~ x, span = 1.5, degree = 1, surface = \"direct\"))\n [1]  2.378444  3.068352  3.757974  5.138753  5.829407  7.166606  7.787673\n [8]  9.050224 10.313519 10.943405\n> w <- function(x0, f) { d <- abs(x - x0); h <- max(d) * f; (1 - pmin(d / h, 1)^3)^3 }\n> sapply(x, function(x0) { ww <- w(x0, sqrt(1.5)); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\n [1]  2.378444  3.068352  3.757974  5.138753  5.829407  7.166606  7.787673\n [8]  9.050224 10.313519 10.943405\n> sapply(x, function(x0) { ww <- w(x0, 1.5); sum(coef(lm(y ~ x, weights = ww)) * c(1, x0)) })\n [1]  2.427612  3.100861  3.774156  5.122899  5.798872  7.130791  7.768152\n [8]  9.056055 10.347243 10.992495",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2579,7 +2592,7 @@
         "script": "experiments/repro/R048.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> s <- smooth(c(4, 4, 4, 4, 2, 2, 3, 3, 2, 2, 3, 3, 1, 0), kind = \"S\")\n> as.vector(s)\n [1] 4 4 4 4 4 3 2 2 3 3 2 3 1 0\n> attr(s, \"changed\")\n[1] TRUE",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2678,7 +2691,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The non-finite value at the start is replaced (nlm by the largest double, nlminb by Inf) and the iteration then finds no direction. See experiments/optim131-log.md (nlm and nlminb, non-finite values).",
+      "analysis": "The non-finite value at the start is replaced (nlm by the largest double, nlminb by Inf) and the iteration then finds no direction.",
       "suggestion": "Stop with an error at a non-finite start, as optim does.",
       "severity": "low",
       "evidence": [
@@ -2691,7 +2704,7 @@
         "script": "experiments/repro/R050.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> a <- nlm(function(p) NaN, c(1, 2))\nWarning message: NA/NaN replaced by maximum positive value\nWarning message: NA/NaN replaced by maximum positive value\nWarning message: NA/NaN replaced by maximum positive value\n> a$minimum\n[1] 1.797693e+308\n> a$estimate\n[1] 1 2\n> a$code\n[1] 1\n> b <- nlminb(c(1, 2), function(p) NaN)\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\nWarning message: NA/NaN function evaluation\n> b$objective\n[1] Inf\n> b$convergence\n[1] 0\n> b$message\n[1] \"X-convergence (3)\"\n> tryCatch(optim(c(1, 2), function(p) NaN), error = conditionMessage)\n[1] \"function cannot be evaluated at initial parameters\"",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2742,7 +2755,7 @@
         "script": "experiments/repro/R051.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> x0 <- c(0.3, -0.7, 1.4, 0.2, -1.1)\n> r <- nlminb(x0, function(x) sum((x - 1)^2))\n> r$par\n[1] 1 1 1 1 1\n> r$objective\n[1] 9.387363e-16\n> r$convergence\n[1] 1\n> r$message\n[1] \"false convergence (8)\"",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2776,12 +2789,12 @@
     "bugReport": {
       "title": "constrOptim reports convergence 7 when the outer test holds at the last allowed outer iteration",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par, value, counts and outer.iterations (3) in both results. Also, a `ci` of the wrong length is recycled with a warning from %*% instead of an error.",
+      "body": "With the help page's quadratic programming example, outer.iterations = 3 gives convergence 7 and outer.iterations = 4 gives convergence 0, with the same par, value, counts and outer.iterations (3) in both results.",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The status is set from the loop count rather than from the test (observed from the outputs). See experiments/optim131-log.md (section 3).",
-      "suggestion": "Report convergence 0 when the test holds at the last iteration; check length(ci) == nrow(ui).",
+      "analysis": "The status is set from the loop count rather than from the test (observed from the outputs).",
+      "suggestion": "Report convergence 0 when the test holds at the last iteration.",
       "severity": "low",
       "evidence": [
         "experiments/optim131-log.md"
@@ -2793,7 +2806,7 @@
         "script": "experiments/repro/R052.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> fQP <- function(b) { -sum(c(0, 5, 0) * b) + 0.5 * sum(b * b) }\n> gQP <- function(b) { -c(0, 5, 0) + b }\n> Amat <- matrix(c(-4, -3, 0, 2, 1, 0, 0, -2, 1), 3, 3)\n> bvec <- c(-8, 2, 0)\n> a <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 3)\n> b <- constrOptim(c(2, -1, -1), fQP, gQP, ui = t(Amat), ci = bvec, outer.iterations = 4)\n> rbind(a$par, b$par)\n          [,1]     [,2]     [,3]\n[1,] 0.4761908 1.047619 2.095238\n[2,] 0.4761908 1.047619 2.095238\n> c(a$convergence, b$convergence)\n[1] 7 0\n> c(a$outer.iterations, b$outer.iterations)\n[1] 3 3",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2844,7 +2857,7 @@
         "script": "experiments/repro/R053.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> nextn(10.5)\n[1] 10\n> nextn(-5)\n[1] 1\n> nextn(91, c(2, 6))\n[1] 128\n> 6 * 2^4\n[1] 96",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2878,11 +2891,11 @@
     "bugReport": {
       "title": "convolve(type = \"filter\") drops values when y has length 1 and returns an empty vector when n = m = 1",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
-      "body": "`convolve(1:4, 2, type = \"f\")` returns (4, 6), not (2, 4, 6, 8). `convolve(2, 3, type = \"f\")` returns numeric(0), not 6. For m >= 2 the result is the middle n - m + 1 values of type \"open\" (convolve(1:6, c(1, 1), type = \"f\") is 3 5 7 9 11).",
+      "body": "`convolve(2, 3, type = \"f\")` returns numeric(0), not 6. `convolve(1:4, 2, type = \"f\")` returns (4, 6), not (2, 4, 6, 8). For m >= 2 the result is the middle n - m + 1 values of type \"open\" (convolve(1:6, c(1, 1), type = \"f\") is 3 5 7 9 11).",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The middle part seems to be taken by dropping indices 1:(m-1) and the last m-1, which for m = 1 is r[-c(1, 0)], dropping the first element (and the same at the end). See experiments/ts132-log.md (section 1).",
+      "analysis": "The middle part seems to be taken by dropping indices 1:(m-1) and the last m-1, which for m = 1 is r[-c(1, 0)], dropping the first element (and the same at the end).",
       "suggestion": "Return r[m:n] of the open result (all of it when m = 1); an error for m > n.",
       "severity": "low",
       "evidence": [
@@ -2895,7 +2908,7 @@
         "script": "experiments/repro/R054.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> convolve(1:4, 2, type = \"f\")\n[1] 4 6\n> convolve(2, 3, type = \"f\")\nnumeric(0)\n> convolve(1:6, c(1, 1), type = \"f\")\n[1]  3  5  7  9 11\n> convolve(1:3, 1:5, type = \"f\")\nnumeric(0)",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2933,7 +2946,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The value is consistent with an average over the N observed terms scaled up by the length n of the series (found by rebuilding the value with the filter's pieces, experiments/ts132-log.md section 6). See experiments/ts132-log.md (section 6).",
+      "analysis": "The value is consistent with an average over the N observed terms scaled up by the length n of the series (found by rebuilding the value with the filter's pieces).",
       "suggestion": "Use the sum over the observed values (no n/N factor), and the same in loglik0.",
       "severity": "medium",
       "evidence": [
@@ -2947,7 +2960,7 @@
         "script": "experiments/repro/R055.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> x <- Nile\n> x[c(20, 21, 50)] <- NA\n> fit <- StructTS(x, \"level\")\n> fit$loglik\n[1] -642.1179\n> k <- KalmanLike(as.vector(x), fit$model0, nit = -1L)\n> N <- sum(!is.na(x))\n> -0.5 * (N * (2 * k$Lik - log(k$s2)) + N * k$s2) - 0.5 * N * log(2 * pi)\n[1] -625.5285",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -2998,7 +3011,7 @@
         "script": "experiments/repro/R056.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> makeARIMA(1.1, numeric(0), numeric(0))$Pn\n          [,1]\n[1,] -4.761905\n> makeARIMA(1, numeric(0), numeric(0))$Pn\n     [,1]\n[1,]  Inf\n> makeARIMA(0.5, numeric(0), numeric(0), SSinit = \"foo\")$Pn\n         [,1]\n[1,] 1.333333",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -3111,7 +3124,7 @@
         "script": "experiments/repro/R058.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> acf2AR(c(1, 0.9, 0.1))\n             1         2\nar(1) 0.900000  0.000000\nar(2) 4.263158 -3.736842\n> acf2AR(c(1, 1.2))\n        1\nar(1) 1.2",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -3149,7 +3162,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "From the outputs only. See experiments/rest133-log.md (section 3.2).",
+      "analysis": "From the outputs only.",
       "suggestion": "The same error for derivs < 0.",
       "severity": "low",
       "evidence": [
@@ -3162,7 +3175,7 @@
         "script": "experiments/repro/R059.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> library(splines)\n> all.equal(splineDesign(1:10, 4:7, derivs = -1), splineDesign(1:10, 4:7))\n[1] TRUE\n> tryCatch(splineDesign(1:10, 4:7, derivs = 4), error = conditionMessage)\n[1] \"derivs = 4 >= ord = 4, but should be in {0,..,ord-1}\"",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -3200,7 +3213,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The singular system seems to come from a tolerance on an unscaled design matrix (observed only from the outputs). See experiments/rest133-log.md (section 3.3).",
+      "analysis": "The singular system seems to come from a tolerance on an unscaled design matrix (observed only from the outputs).",
       "suggestion": "Scale x (e.g. to [0, 1]) before solving; document or remove period and ord.",
       "severity": "low",
       "evidence": [
@@ -3213,7 +3226,7 @@
         "script": "experiments/repro/R060.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> library(splines)\n> xi <- c(1, 2, 4, 5, 7, 8, 10)\n> yi <- c(1, 3, 2, 6, 5, 8, 9)\n> predict(interpSpline(xi, yi), 3)$y\n[1] 1.874739\n> tryCatch(predict(interpSpline(xi * 1e8, yi), 3e8)$y, error = conditionMessage)\n[1] \"system is computationally singular: reciprocal condition number = 3.25813e-17\"\n> class(interpSpline(xi, yi, period = 12))\n[1] \"npolySpline\" \"polySpline\"  \"spline\"     \n> tryCatch(interpSpline(xi, yi, ord = 3L), error = conditionMessage)\n[1] \"object 'derivs' not found\"",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -3247,11 +3260,11 @@
     "bugReport": {
       "title": "backSpline of a decreasing interpolation spline returns a meaningless inverse",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Add-ons",
-      "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse is between 3 and 5, between 2 and 3, and between 1 and 2. For the increasing spline of the same x the inverse is fine.",
+      "body": "`backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))` is accepted (the spline is strictly monotone), but its coefficient matrix starts with the row (8, NA, NA, NA) and its pieces do not interpolate the data: predict() gives NA at y = 2, 76.26 at y = 4 and 1.65 at y = 7, where the inverse is between 5 and 8, between 2 and 3, and between 1 and 2. For the increasing spline of the same x the inverse is fine.",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only). See experiments/rest133-log.md (sections 3.5 and 3.7).",
+      "analysis": "The construction seems to assume increasing fitted values at the knots (observed from the outputs only).",
       "suggestion": "Sort by the fitted values and mirror (or use y -> -y) for decreasing splines, or stop with an error.",
       "severity": "medium",
       "evidence": [
@@ -3264,7 +3277,7 @@
         "script": "experiments/repro/R061.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> library(splines)\n> b <- backSpline(interpSpline(c(1, 2, 3, 5, 8), c(9, 6, 3, 2.5, 1)))\n> b$knots\n[1] 1.0 2.5 3.0 6.0 9.0\n> b$coefficients\n     [,1]       [,2]         [,3]        [,4]\n[1,]    8         NA           NA          NA\n[2,]    5  3.5966387  3.731092437  0.00000000\n[3,]    3 -0.4798206 29.273994800 44.46727211\n[4,]    2 -0.3065903 -0.031000381 -0.01330491\n[5,]    1 -0.3600764 -0.008914358  0.00000000\n> predict(b, c(2, 4, 7))$y\n[1]        NA 76.261446  1.649104",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -3302,7 +3315,7 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "The permutation statistic seems to be computed from the model matrix of the groups, whose Helmert column is (-1, 1) instead of (0, 1), without rescaling (observed from the outputs only). See experiments/rest133-log.md (section 6.8); demo/examples.json (aov-helpers-free1way-133).",
+      "analysis": "The groups and the responses are the same in both calls; only the coding of the group factor differs, which should not change a test statistic.",
       "suggestion": "Build the permutation statistic from group indicators, independently of options(contrasts).",
       "severity": "medium",
       "evidence": [
@@ -3316,7 +3329,7 @@
         "script": "experiments/repro/R062.R",
         "observedOn": "R version 4.6.2 (2026-10-29)",
         "observedDevel": "> v <- c(1.1, 2.3, 2.9, 3.4, 4.8, 5.2, 6.7, 7.1, 2.2, 3.8, 5.9, 6.4, 8.0, 8.8, 9.5)\n> g <- factor(rep(c(\"a\", \"b\"), c(8, 7)))\n> d <- data.frame(v, g)\n> summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\n  Perm Z \n1.504458 \n> op <- options(contrasts = c(\"contr.helmert\", \"contr.poly\"))\n> summary(free1way(v ~ g, data = d), test = \"Permutation\")$statistic\n   Perm Z \n0.7522288 \n> coef(free1way(v ~ g, data = d))\n      gb \n1.539342 \n> options(op)",
-        "observedDevelOn": "R Under development (unstable) (2026-11-28 r91005)"
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {}
     }
@@ -4129,14 +4142,16 @@
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "Observed only from outputs (experiments/hold1444/probe1.out, probe2.out). The pattern is consistent with the left-end rule reading the third smoothed value before it is set when n = 3; this is a hypothesis.",
+      "analysis": "Observed only from outputs. The pattern is consistent with the left-end rule reading the third smoothed value before it is set when n = 3; this is a hypothesis.",
       "expected": "For n = 3, the end-point rule with y[3] the smoothed third value (as for kind \"3R\" and n >= 4): smooth(c(5, 1, 1), \"3\") = 1 1 1.",
       "reproduction": {
         "code": "print(smooth(c(5, 1, 1), kind = \"3\"))\nprint(smooth(c(105, 101, 101), kind = \"3\"))\nprint(smooth(c(1, 2, 3), kind = \"3\"))\nprint(smooth(c(5, 1, 1), kind = \"3R\"))\nprint(smooth(c(5, 1, 1, 1), kind = \"3\"))\n",
         "expected": "3 1 1, 105 101 101, 2 2 2 for kind \"3\" (Tukey's rule: 1 1 1, 101 101 101, 1 2 3); 1 1 1 for \"3R\" and 1 1 1 1 for n = 4",
         "script": "experiments/repro/R077.R",
         "observed": "> print(smooth(c(5, 1, 1), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(5, 1, 1), kind = \"3\") \n used 1 iterations\n[1] 3 1 1\n> print(smooth(c(105, 101, 101), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(105, 101, 101), kind = \"3\") \n used 0 iterations\n[1] 105 101 101\n> print(smooth(c(1, 2, 3), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(1, 2, 3), kind = \"3\") \n used 1 iterations\n[1] 2 2 2\n> print(smooth(c(5, 1, 1), kind = \"3R\"))\n3R Tukey smoother resulting from  smooth(x = c(5, 1, 1), kind = \"3R\") \n used 1 iterations\n[1] 1 1 1\n> print(smooth(c(5, 1, 1, 1), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(5, 1, 1, 1), kind = \"3\") \n used 1 iterations\n[1] 1 1 1 1",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> print(smooth(c(5, 1, 1), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(5, 1, 1), kind = \"3\") \n used 1 iterations\n[1] 3 1 1\n> print(smooth(c(105, 101, 101), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(105, 101, 101), kind = \"3\") \n used 0 iterations\n[1] 105 101 101\n> print(smooth(c(1, 2, 3), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(1, 2, 3), kind = \"3\") \n used 1 iterations\n[1] 2 2 2\n> print(smooth(c(5, 1, 1), kind = \"3R\"))\n3R Tukey smoother resulting from  smooth(x = c(5, 1, 1), kind = \"3R\") \n used 1 iterations\n[1] 1 1 1\n> print(smooth(c(5, 1, 1, 1), kind = \"3\"))\n3 Tukey smoother resulting from  smooth(x = c(5, 1, 1, 1), kind = \"3\") \n used 1 iterations\n[1] 1 1 1 1",
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {},
       "evidence": []
@@ -4171,23 +4186,26 @@
     ],
     "notes": "Drafted by Claude on 2026-12-14 (session 80); found from R's plotted numbers (recordPlot, 1.32.0: experiments/ts132-log.md 5, 21 lengths). Checked first by the outside reader (experiments/review1444-cpgram-chatgpt-answer.md): no earlier report, no NEWS entry (read by Claude 2026-12-14), the rule as we described; the intent (Venables & Ripley 2002, ch. 14) unchecked, so the text asks whether it is intended. The outside reader suggested component Models; Analyses as R048. The user sends it.",
     "bugReport": {
-      "title": "cpgram drops the last ordinate when their number is even, not the Nyquist ordinate when the length is even; the band's m follows",
+      "title": "Is the rule for the frequencies cpgram plots, and the band's m, intended when the number of points is even?",
       "to": "R Bugzilla (https://bugs.r-project.org), product R, component Analyses",
       "body": "cpgram(ts) draws the cumulative periodogram at the frequencies 0, 1/n, ..., (n %/% 2)/n and drops the last one when the number of these points (n %/% 2 + 1) is even; the Kolmogorov-Smirnov band then uses m = (points kept) - 1. (cpgram returns nothing; the numbers were read from the recorded plot, pdf(NULL) with dev.control(\"enable\") and recordPlot(), for 21 lengths in R 4.6.2.)\n\nSo the rule depends on the parity of the number of points, not of n:\n\n    n = 7: points 0, 1/7, 2/7 (the Fourier frequency 3/7 is dropped)\n    n = 8: points up to 4/8 (the Nyquist frequency is kept)\n    n = 48 (lh): 25 points, m = 24, band +- 0.269\n\nThe cumulative periodogram test (Bartlett; the Kolmogorov-Smirnov band) is usually defined on the Fourier frequencies 0 < j/n < 1/2, leaving out the Nyquist frequency of an even n; that rule agrees with cpgram's only for n = 1, 2 (mod 4). For lh it would give 24 points, m = 23 and a band of +- 0.275. Is the present rule intended?",
       "environment": [
         "x86_64 Linux (Docker image rocker/r-ver:4.6.2)"
       ],
-      "analysis": "Observed only from the plotted numbers (experiments/ts132-log.md 5). The parity test looks as if it was meant for n.",
+      "analysis": "Observed only from the plotted numbers.",
       "expected": "Leave out the Nyquist ordinate when n is even and keep every Fourier frequency when n is odd (or document the present rule).",
       "reproduction": {
         "code": "nums <- function(e) if (is.numeric(e)) list(e) else if (is.list(e) || is.pairlist(e)) do.call(c, lapply(as.list(e), nums)) else list()\nplotted_x <- function(n) { set.seed(1); pdf(NULL); dev.control(\"enable\"); cpgram(rnorm(n)); dl <- recordPlot()[[1]]; dev.off(); Filter(function(v) length(v) > 2 && v[1] == 0 && all(diff(v) > 0), do.call(c, lapply(dl, nums)))[[1]] }\nsapply(c(7, 8, 9, 10, 48), function(n) length(plotted_x(n)))\nsapply(c(7, 8, 9, 10, 48), function(n) max(plotted_x(n)))\n",
         "expected": "points 3 5 5 5 25 and last 2/7, 0.5, 4/9, 0.4, 0.5 for n = 7, 8, 9, 10, 48 (cpgram returns nothing: the x values of the plotted cumulative periodogram are read from the recorded plot). Leaving out only the Nyquist of an even n would give 4 4 5 5 24 points",
         "script": "experiments/repro/R078.R",
         "observed": "> nums <- function(e) if (is.numeric(e)) list(e) else if (is.list(e) || is.pairlist(e)) do.call(c, lapply(as.list(e), nums)) else list()\n> plotted_x <- function(n) { set.seed(1); pdf(NULL); dev.control(\"enable\"); cpgram(rnorm(n)); dl <- recordPlot()[[1]]; dev.off(); Filter(function(v) length(v) > 2 && v[1] == 0 && all(diff(v) > 0), do.call(c, lapply(dl, nums)))[[1]] }\n> sapply(c(7, 8, 9, 10, 48), function(n) length(plotted_x(n)))\n[1]  3  5  5  5 25\n> sapply(c(7, 8, 9, 10, 48), function(n) max(plotted_x(n)))\n[1] 0.2857143 0.5000000 0.4444444 0.4000000 0.5000000",
-        "observedOn": "R version 4.6.2 (2026-10-29)"
+        "observedOn": "R version 4.6.2 (2026-10-29)",
+        "observedDevel": "> nums <- function(e) if (is.numeric(e)) list(e) else if (is.list(e) || is.pairlist(e)) do.call(c, lapply(as.list(e), nums)) else list()\n> plotted_x <- function(n) { set.seed(1); pdf(NULL); dev.control(\"enable\"); cpgram(rnorm(n)); dl <- recordPlot()[[1]]; dev.off(); Filter(function(v) length(v) > 2 && v[1] == 0 && all(diff(v) > 0), do.call(c, lapply(dl, nums)))[[1]] }\n> sapply(c(7, 8, 9, 10, 48), function(n) length(plotted_x(n)))\n[1]  3  5  5  5 25\n> sapply(c(7, 8, 9, 10, 48), function(n) max(plotted_x(n)))\n[1] 0.2857143 0.5000000 0.4444444 0.4000000 0.5000000",
+        "observedDevelOn": "R Under development (unstable) (2026-12-13 r91079)"
       },
       "versions": {},
-      "evidence": []
+      "evidence": [],
+      "suggestion": ""
     }
   },
   {

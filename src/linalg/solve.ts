@@ -474,7 +474,7 @@ export interface Determinant {
  *
  * @category Linear algebra
  */
-export function determinant(x: MatrixInput, options: { logarithm?: boolean } = {}): Determinant {
+export function determinant(x: MatrixInput, options: { /** Whether to return the natural logarithm of the absolute determinant. Default `true`. */ logarithm?: boolean } = {}): Determinant {
   checkOptions(options, DETERMINANT_KEYS, "determinant"); // generated: option-keys.mjs
   x = naNumbers(x); // generated: na-normalize.mjs
   const logarithm = options.logarithm ?? true;

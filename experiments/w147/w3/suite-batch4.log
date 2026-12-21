@@ -1,0 +1,14 @@
+5aa27c2d3
+
+ RUN  v5.0.5 /Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/w147num
+
+
+ Test Files  1160 passed | 1 skipped (1161)
+      Tests  13603 passed | 36 skipped (13639)
+   Start at  12:03:17
+   Duration  628.52s (tests 86%, import 11%, transform 3%)
+
+    Isolate  1161 workers spawned · ~90ms startup each (spawn + environment, per file)
+             at least ~14.78s faster with isolate: false — reuses workers across files instead of one per file
+
+fnm exec --using=v24.19.0 -- npx vitest run  4384.73s user 139.87s system 719% cpu 10:28.95 total

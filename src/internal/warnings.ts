@@ -28,6 +28,21 @@ const HANDLER_KEY = "@numero-uno-jpn/rstats.warningHandler";
 
 type HandlerHolder = { [key: symbol]: WarningHandler | null | undefined };
 
+type WarningAuditCollector = (message: string, source: string) => void;
+const AUDIT_KEY = "@numero-uno-jpn/rstats.warningAuditCollector";
+type AuditHolder = { [key: symbol]: WarningAuditCollector | null | undefined };
+function currentAuditCollector(): WarningAuditCollector | null {
+  return (globalThis as unknown as AuditHolder)[Symbol.for(AUDIT_KEY)] ?? null;
+}
+
+/** Internal test hook: records emitted warnings independently of the user-facing handler. */
+export function setWarningAuditCollector(collector: WarningAuditCollector | null): WarningAuditCollector | null {
+  if (collector !== null && typeof collector !== "function") throw new TypeError("warning audit collector must be a function or null");
+  const previous = currentAuditCollector();
+  (globalThis as unknown as AuditHolder)[Symbol.for(AUDIT_KEY)] = collector;
+  return previous;
+}
+
 /** The handler set by setWarningHandler (null when none) */
 function currentHandler(): WarningHandler | null {
   return (globalThis as unknown as HandlerHolder)[Symbol.for(HANDLER_KEY)] ?? null;
@@ -83,9 +98,12 @@ let depth = 0;
  */
 export function reportWarnings(source: string, warnings: readonly string[]): void {
   if (depth > 0 || warnings.length === 0) return;
+  const messages = [...new Set(warnings)];
+  const audit = currentAuditCollector();
+  if (audit !== null) for (const message of messages) audit(message, source);
   const handler = currentHandler();
   if (handler === null) return;
-  for (const message of new Set(warnings)) handler(message, source);
+  for (const message of messages) handler(message, source);
 }
 
 /**
