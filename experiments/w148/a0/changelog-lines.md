@@ -7,6 +7,9 @@
 - `nsdiffs` warns as forecast when its test fails ("The chosen seasonal unit root test encountered an error when testing for the first difference. ... 0 seasonal differences will be used. ..."): a series too short for the test, an internal missing value for "ocsb", fewer than two periods for "seas". It had been silent since 1.20.0's log 107.
 - The TSDoc of `naOmit` and `aggregate` had duplicate `@param` tags (from ChatGPT c1 of 1.47.0, archive/chatgpt-w147-c1).
 
+## Demo
+- The demo falls back to the previous release when the files of its release do not load within 30 s (as when jsDelivr did not answer for four chunks of 1.42.0), and says so on the status line.
+
 ## Repository
 - `scripts/api-ja-extract.mjs`: a key that moves to another category keeps its translation, the file of a category that no longer exists is removed, and the script stops when a key is in two files (1.47.0's Pages build of the Japanese API stopped on other.json's leftovers).
 
