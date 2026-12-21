@@ -13263,8 +13263,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **Rank intervals of a response fitted exactly by every row** (`rqSummary` with `se: \"rank\"`; 1.47.0, a\n  limitation): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose\n  critical value the rank statistic passes at once (0.5), rStats.js stops with \"rank inversion: no feasible restricted\n  basis at the estimate\": the restricted problem's vertex at the estimate is degenerate (rows that stay fitted exactly\n  as the coefficient moves), which its path-following does not handle. quantreg gives the estimates as both endpoints.\n  At higher levels both give unbounded intervals; with more rows R stops instead (D1297).",
-        "ja": "- **すべての行で厳密に当てはまる応答の順位の区間** (`se: \"rank\"` の `rqSummary`; 1.47.0、制限): 定数の応答 (すべての行が\n  厳密に当てはまる) で残差の自由度が 1、順位の統計量がすぐに臨界値を越える水準 (0.5) では、rStats.js は \"rank inversion: no\n  feasible restricted basis at the estimate\" で止まります。推定値での制約つきの問題の頂点が退化していて (係数を動かしても\n  厳密に当てはまり続ける行がある)、rStats.js の経路の追跡はそれを扱いません。quantreg は推定値を両端として返します。\n  より高い水準では両者とも区間は有界でなく、行が多いと R のほうが止まります (D1297)。"
+        "en": "- **Rank intervals of a response fitted exactly by every row** (`rqSummary` with `se: \"rank\"`; 1.47.0, as quantreg's\n  from 1.48.0): for a constant response (every row fitted exactly) with one residual degree of freedom at a level whose\n  critical value the rank statistic passes at once (0.5), the restricted problem's vertex at the estimate is degenerate\n  (the rows stay fitted exactly as the coefficient moves) and no restricted basis is dual feasible there; rStats.js then\n  gives the estimates as both endpoints, as quantreg (1.47.0 stopped with \"rank inversion: no feasible restricted basis\n  at the estimate\"). At higher levels both give unbounded intervals; with more rows R stops instead (D1297).",
+        "ja": "- **すべての行で厳密に当てはまる応答の順位の区間** (`se: \"rank\"` の `rqSummary`; 1.47.0、1.48.0 から quantreg と同じ): 定数の応答\n  (すべての行で厳密に当てはまる) で残差の自由度が 1、順位の統計量がすぐに臨界値を超える水準 (0.5) のとき、推定値での制約つきの問題の\n  頂点が退化していて (係数を動かしても行が厳密に当てはまったまま)、そこで双対実行可能な制約つきの基底がありません。rStats.js は\n  quantreg と同じく推定値を両端にします (1.47.0 は \"rank inversion: no feasible restricted basis at the estimate\" で止まっていました)。\n  より高い水準ではどちらも区間が有界になりません。行が多いと R は代わりに止まります (D1297)。"
       },
       "functions": [
         "rqSummary"
@@ -13274,7 +13274,7 @@
         "paths": [],
         "urls": []
       },
-      "classification": "unsupported",
+      "classification": "matched",
       "classSource": "manual",
       "bug": {
         "verdict": "n/a",
@@ -13296,6 +13296,7 @@
         "area:regression",
         "pkg:quantreg",
         "topic:degenerate",
+        "topic:exact",
         "topic:intervals"
       ]
     },

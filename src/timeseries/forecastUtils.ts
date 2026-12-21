@@ -264,7 +264,7 @@ export function fourier(options: FourierOptions): {
   if (!(options.n >= 1)) throw new RangeError("'ts' object must have one or more observations");
   if (options.h !== undefined && !(options.h >= 1)) throw new RangeError("fourier: 'h' must be at least 1");
   // R's error (K above m / 2 gave terms that repeat lower frequencies)
-  if (options.K > m / 2) throw new RangeError("K must be not be greater than period/2");
+  if (options.K > m / 2) throw new RangeError("`K` must not be greater than half the seasonal period.");
   const names: string[] = [], columns: number[][] = [];
   for (let k = 1; k <= options.K; k++) {
     const t = Array.from({ length: len }, (_, i) => t0 + i + 1);
@@ -277,7 +277,7 @@ export function fourier(options: FourierOptions): {
 /**
  * Seasonal dummies (forecast's `seasonaldummy()`): m - 1 columns, the last period omitted; `start` the cycle position
  * (1-based; 0 is the last period of the cycle before, as R's start c(1, 0)) of the first row. The frequency must be
- * above 1 ("Non-seasonal time series"), `n` at least 1 and `h` (when given) at least 1, as R's.
+ * above 1 ("`x` must be a seasonal time series."), `n` at least 1 and `h` (when given) at least 1, as R's.
  * Equivalent to `forecast::seasonaldummy()` in R.
  *
  * @param options See {@link SeasonalDummyOptions}.
@@ -287,7 +287,7 @@ export function seasonaldummy(options: SeasonalDummyOptions): number[][] {
   checkOptions(options, SEASONALDUMMY_KEYS, "seasonaldummy"); // generated: option-keys.mjs
   const m = options.frequency; const s0 = (options.start ?? 1) - 1 + (options.h !== undefined ? options.n : 0); const len = options.h ?? options.n;
   // (R's errors: experiments/fuzz1351-timeseries-fcutil.json, check1351-p2f-fcutil-probe1.txt)
-  if (!(m > 1)) throw new RangeError("Non-seasonal time series");
+  if (!(m > 1)) throw new RangeError("`x` must be a seasonal time series.");
   if (!(options.n >= 1) || (options.h !== undefined && !(options.h >= 1))) throw new RangeError("'ts' object must have one or more observations");
   // (the position modulo m: a start of 0 or below is a period of the cycle before)
   return Array.from({ length: m - 1 }, (_, k) => Array.from({ length: len }, (_, i) => ((((s0 + i) % m) + m) % m === k ? 1 : 0)));
@@ -342,9 +342,9 @@ export function easterSunday(Y: number): [number, number] {
 
 /**
  * The Easter holidays in each month or quarter (forecast's `easter()`): the share of Good Friday .. Easter Sunday (..
- * Monday with `easterMon`) falling in the period, rounded to two decimals (as R). Departs from R for quarterly data
- * with `easterMon` when the holidays span two quarters: R's shares are shifted there (it warns about a replacement
- * length; log 91), rStats.js gives each quarter its share.
+ * Monday with `easterMon`) falling in the period, rounded to two decimals (as R). For quarterly data with `easterMon`
+ * where the holidays span two quarters each quarter gets its share, as forecast 9.1.0 (9.0.2 shifted the shares
+ * there and warned about a replacement length; log 91).
  * Equivalent to `forecast::easter()` in R.
  *
  * @param options See {@link EasterOptions}.
@@ -442,8 +442,8 @@ interface DmTestOptions {
  * The Diebold-Mariano test with the Harvey-Leybourne-Newbold correction (forecast's `dm.test()`): d = |e1|^power -
  * |e2|^power, its variance from the autocovariances up to h - 1 (over n), t(n - 1). As forecast, h below 1 or above the
  * number of errors is an error, missing differences at the ends are dropped (an internal one is an error, as R's
- * na.omit of a series), and a variance of 0 or below with h > 1 gives the warning "Variance is negative. Try varestimator = bartlett. Proceeding
- * with horizon h=1." and the test with h = 1. Unlike R (whose parameter is c(h, power)), `parameter` is the t's degrees
+ * na.omit of a series), and a variance of 0 or below with h > 1 gives the warning "Variance is negative, proceeding
+ * with horizon `h = 1`. Try `varestimator = \"bartlett\"`." (forecast 9.1.0's text) and the test with h = 1. Unlike R (whose parameter is c(h, power)), `parameter` is the t's degrees
  * of freedom.
  * Equivalent to `forecast::dm.test()` in R.
  *
@@ -471,9 +471,9 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   // 1.44.3 (GLM timeseries1 H4): an unknown alternative is R's match.arg error, not the greater-sided p-value
   if (alt !== "two.sided" && alt !== "less" && alt !== "greater") throw new RangeError("'arg' should be one of \"two.sided\", \"less\", \"greater\"");
   // (forecast's check; experiments/fuzz1351-timeseries-urtest.json)
-  if (!(h >= 1)) throw new RangeError("h must be at least 1");
+  if (!(h >= 1)) throw new RangeError("`h` must be a positive integer.");
   if (e1.length !== e2.length) throw new RangeError("dmTest: e1 and e2 must have the same length");
-  if (h > e1.length) throw new RangeError("h cannot be longer than the number of forecast errors");
+  if (h > e1.length) throw new RangeError("`h` can't be longer than the number of forecast errors.");
   // both errors divided by one power of two (exact; the statistic does not depend on their common scale), so that
   // |e|^power stays in range at 1e+-300 (log 110)
   const c = powerOfTwoScale([...e1, ...e2]);
@@ -493,11 +493,11 @@ export function dmTest(e1: readonly number[], e2: readonly number[], options: Dm
   // also at 0, which R's rounding makes negative: two errors with h = 2, whose autocovariances cancel exactly)
   const warnings: string[] = [];
   if (v <= 0 && h > 1) {
-    warnings.push("Variance is negative. Try varestimator = bartlett. Proceeding with horizon h=1.");
+    warnings.push("Variance is negative, proceeding with horizon `h = 1`. Try `varestimator = \"bartlett\"`.");
     h = 1; v = gamma(0);
   }
   // (forecast's error, as for power 0: experiments/fuzz1351-timeseries-urtest.json)
-  if (v === 0) throw new RangeError("Variance of DM statistic is zero");
+  if (v === 0) throw new RangeError("Variance of DM statistic is zero.");
   const stat0 = dm / Math.sqrt(v / n);
   const k = Math.sqrt((n + 1 - 2 * h + (h * (h - 1)) / n) / n); const statistic = stat0 * k;
   const df = n - 1;

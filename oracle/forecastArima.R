@@ -1,6 +1,8 @@
 # issue: 570
 # oracle-platform: amd64
-# Public outputs of forecast 9.0.2's Arima, forecast.Arima, BoxCox, InvBoxCox, BoxCox.lambda and ndiffs for
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
+# Public outputs of forecast 9.1.0's (9.0.2's before 1.48.0) Arima, forecast.Arima, BoxCox, InvBoxCox, BoxCox.lambda and ndiffs for
 # test/fixtures/forecastArima.json (1.20.0). The behaviour is in oracle/tsmeta-behaviour.md; the experiments behind it
 # in experiments/tsmeta120-farima.R, -fsmall2/3.R and -ndiffs*.R. stats' arima itself is checked at the optimum in
 # test/fixtures/arima.json; here R's default fits are recorded (they stop about 1e-6 short, hence the tolerances).

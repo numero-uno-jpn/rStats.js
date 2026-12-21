@@ -36,16 +36,13 @@ describe("ets at R's estimates (filter, criteria, forecasts)", () => {
       for (const k of ["loglik", "aic", "bic", "aicc"] as const) expect(Math.abs(f[k] - num(c[k]))).toBeLessThan(1e-9 * Math.max(1, Math.abs(num(c[k]))));
       expect(Math.abs(f.sigma2 / num(c.sigma2) - 1)).toBeLessThan(1e-12);
       expect(Math.abs(f.mse / num(c.mse) - 1)).toBeLessThan(1e-12);
-      // damped trends: R's in-sample h-step forecasts depart from the model (log 82, not imitated)
-      if (!spec.damped) expect(Math.abs(f.amse / num(c.amse) - 1)).toBeLessThan(1e-12);
+      // the damped trends' amse, the damped class 3 (MAdM) means and intervals and the ANA / MNA intervals as the model
+      // defines them, as forecast 9.1.0 (D0801; R008, R044: 9.0.2 departed there, log 82, and the test left them out)
+      expect(Math.abs(f.amse / num(c.amse) - 1)).toBeLessThan(1e-12);
       const h = arr(c.mean).length; const fc = forecastEts(f, { h, level: [80, 95] });
-      // departures from R (the model's formulas): damped class 3 (MAdM) means and intervals; ANA / MNA intervals
-      const meanDeparts = name === "air_MAdM"; const intervalDeparts = meanDeparts || /_(ANA|MNA)$/.test(name);
-      if (!meanDeparts) expect(maxRel(fc.mean, arr(c.mean), scale)).toBeLessThan(1e-11);
-      if (!intervalDeparts) {
-        expect(maxRel(fc.lower.flat(), (c.lower as number[][]).flat().map(num), scale)).toBeLessThan(1e-9);
-        expect(maxRel(fc.upper.flat(), (c.upper as number[][]).flat().map(num), scale)).toBeLessThan(1e-9);
-      }
+      expect(maxRel(fc.mean, arr(c.mean), scale)).toBeLessThan(1e-11);
+      expect(maxRel(fc.lower.flat(), (c.lower as number[][]).flat().map(num), scale)).toBeLessThan(1e-9);
+      expect(maxRel(fc.upper.flat(), (c.upper as number[][]).flat().map(num), scale)).toBeLessThan(1e-9);
     });
   }
 });

@@ -421,6 +421,10 @@ function normalP(z: number, alternative: Alternative): number {
  * cases in each curve, as does the stratified bootstrap. The method is DeLong's unless given (pROC switches to the
  * bootstrap silently for curves of different directions; here DeLong's test gives pROC's warning).
  *
+ * `dataUsage` of two curves given as fits: the counts of each curve are its part (`parts["1"]` and `parts["2"]`, each
+ * with its own `controls` and `cases`), as for every comparison of fits; the top level repeats the first curve's
+ * counts, so that its `dropped` indices are those of the first curve's observations.
+ *
  * @param roc1 The first curve, from {@link roc}.
  * @param roc2 The second curve.
  * @param options See {@link RocTestOptions}.

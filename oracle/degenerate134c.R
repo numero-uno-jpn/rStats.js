@@ -1,4 +1,6 @@
 # oracle-platform: amd64
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
 # R's values of the experiments of 1.34.0 X3c (degenerate data, the areas after X3: experiments/check134-X3c-log.md) for
 # test/fixtures/degenerate134c.json, read by the tests test/degenerate134c-*.test.ts through test/helpers/degenerate.ts.
 # As oracle/rest133.R: each experiment is copied unchanged to oracle/_<name>.R (checked with

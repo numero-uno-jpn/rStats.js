@@ -1,6 +1,8 @@
 # issue: 570
 # oracle-platform: amd64
-# Public outputs of forecast 9.0.2's ets and forecast.ets for test/fixtures/ets.json (1.20.0). The behaviour is in
+# oracle-image: rstats-oracle-amd64:4.6.2-w147b
+# (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
+# Public outputs of forecast 9.1.0's (9.0.2's before 1.48.0) ets and forecast.ets for test/fixtures/ets.json (1.20.0). The behaviour is in
 # oracle/tsmeta-behaviour.md ("ets"); the experiments behind it in experiments/tsmeta120-ets*.R. rStats.js is checked
 # at R's own estimates (filter, likelihood, criteria, forecasts) and, for the estimation, by its likelihood against R's
 # (R's optimiser stops early; rStats.js optimises further).

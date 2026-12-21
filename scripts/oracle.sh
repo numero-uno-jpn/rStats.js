@@ -38,9 +38,18 @@ for name in "$@"; do
   # An oracle may raise its cap with a line "# oracle-memory: 3g" (fisher's gmp references need more)
   MEM="$MEMORY"
   if grep -q '^# oracle-memory:' "oracle/$name.R"; then MEM=$(sed -n 's/^# oracle-memory: *//p' "oracle/$name.R" | head -1); fi
+  # An oracle may name its own x86_64 image with a line "# oracle-image: <image>" (with "# oracle-platform: amd64"):
+  # the fixtures of a package newer than the 4.6.2 image's, e.g. forecast 9.1.0 on rstats-oracle-amd64:4.6.2-w147b
+  # (1.48.0 A1), while the other fixtures keep their tag. RSTATS_ORACLE_AMD64_IMAGE does not override it.
+  OWN_IMAGE=""
+  if grep -q '^# oracle-image:' "oracle/$name.R"; then OWN_IMAGE=$(sed -n 's/^# oracle-image: *//p' "oracle/$name.R" | head -1); fi
   # Oracles starting with "# oracle-platform: amd64" run on x86_64 R
   # (random-number fixtures: arm64 R differs from x86_64 R in the last digit
   # because of FMA contraction; see oracle/_random.R)
+  if [ -n "$OWN_IMAGE" ] && ! grep -q '^# oracle-platform: amd64' "oracle/$name.R"; then
+    echo "oracle/$name.R: '# oracle-image:' needs '# oracle-platform: amd64' (the tagged images are x86_64)" >&2
+    exit 1
+  fi
   if grep -q '^# oracle-platform: amd64' "oracle/$name.R"; then
     docker run --rm ${RSTATS_ORACLE_NAME:+--name "$RSTATS_ORACLE_NAME"} --network none --memory "$MEM" --memory-swap "$MEM" --platform linux/amd64 --entrypoint Rscript \
       -e LANGUAGE=en -e LC_ALL=C.UTF-8 -e FUZZ1351_ONLY -e DEMO_ONLY \
@@ -48,7 +57,7 @@ for name in "$@"; do
       -v "$PWD/test/fixtures:/out" \
       -v "$PWD/demo:/demo" \
       -v "$PWD/datasets:/datasets:ro" \
-      "$AMD64_IMAGE" --vanilla "/oracle/$name.R"
+      "${OWN_IMAGE:-$AMD64_IMAGE}" --vanilla "/oracle/$name.R"
   else
     docker run --rm ${RSTATS_ORACLE_NAME:+--name "$RSTATS_ORACLE_NAME"} --network none --memory "$MEM" --memory-swap "$MEM" --entrypoint Rscript \
       -e LANGUAGE=en -e LC_ALL=C.UTF-8 -e FUZZ1351_ONLY -e DEMO_ONLY \

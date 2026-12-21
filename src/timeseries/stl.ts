@@ -561,7 +561,7 @@ function nearlyConstant(x: readonly number[]): boolean {
  * The number of seasonal differences: 1 when the seasonal strength of mstl, max(0, 1 - var(remainder) /
  * var(seasonal + remainder)), exceeds 0.64 (test "seas"), or by the OCSB test. Equivalent to `forecast::nsdiffs()` in R.
  * As forecast, a constant series (without missing values; constant within all.equal's tolerance 1.5e-8 relative to
- * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("Non seasonal data"), a frequency
+ * the first value; R's comparison is absolute below that, so R gives 0 for any series near 1e-305) gives 0, a frequency of 1 is an error ("`x` must be a seasonal time series."), a frequency
  * below 1 gives 0 with forecast's warning, and one of 0 or below is an error. A test that fails (a series too short
  * for it, an internal missing value for "ocsb") ends the differencing with forecast's warning "The chosen seasonal unit
  * root test encountered an error when testing for the first difference. ..." (1.48.0).
@@ -587,8 +587,8 @@ export function nsdiffs(x: readonly number[], options: NsdiffsOptions): number {
   // experiments/fuzz1351-timeseries-urtest.json); rStats.js compared exactly
   if (!input.some(Number.isNaN) && nearlyConstant(input)) return 0;
   if (!(m > 0)) throw new RangeError("nsdiffs: 'frequency' must be positive");
-  if (m === 1) throw new RangeError("Non seasonal data");
-  if (m < 1) { reportWarnings("nsdiffs", ["I can't handle data with frequency less than 1. Seasonality will be ignored."]); return 0; }
+  if (m === 1) throw new RangeError("`x` must be a seasonal time series.");
+  if (m < 1) { reportWarnings("nsdiffs", ["Seasonality is not supported for data with frequency less than 1, ignoring it."]); return 0; }
   if (y.every((v) => v === y[0])) return 0;
   let D = 0;
   const dodiff = (v: readonly number[]): boolean => {
@@ -718,7 +718,7 @@ export function ocsbTest(
   // missing values: an error, as R's (log 107)
   const m = options.frequency; const y = tsInput(x, "ocsbTest"); const maxlag = options.maxlag ?? 0; const method = options.lagMethod ?? "fixed";
   // (forecast's check of the ts' frequency; experiments/fuzz1351-timeseries-urtest.json)
-  if (!(m > 1)) throw new RangeError("Data must be seasonal to use `ocsb.test`. Check your ts frequency.");
+  if (!(m > 1)) throw new RangeError("`x` must be a seasonal time series.");
   // 1.45.0 (LB16): a negative or fractional maxlag is an error, as forecast's ("argument must be coercible to
   // non-negative integer" for -1, an error for 0.5; experiments/cs145-lib/p4); -1 gave a statistic
   if (!(Number.isInteger(maxlag) && maxlag >= 0)) throw new RangeError("'maxlag' must be a non-negative integer");

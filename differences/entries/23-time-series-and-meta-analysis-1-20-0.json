@@ -117,8 +117,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval\n  coefficients, as the model defines them; `ets`'s amse for damped trends likewise.\n  forecast 9.1.0 (CRAN, 2026-12-10; R008, R044) computes all three so: at its own estimates rStats.js's forecasts,\n  intervals and amse agree with it to 1e-12 in every fit of test/fixtures/ets.json (experiments/w147/w3/c57-ets-f91.mts;\n  the fixture is of 9.0.2).",
-        "ja": "- `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。\n  `ets` の減衰傾向の amse も同じです。\n  forecast 9.1.0 (CRAN、2026-12-10; R008、R044) は 3 点ともそう計算します: その推定値で rStats.js の予測・区間・amse は\n  test/fixtures/ets.json のすべての当てはめで 1e-12 まで一致します (experiments/w147/w3/c57-ets-f91.mts。fixture は 9.0.2 のもの)。"
+        "en": "- `forecastEts`: the damped trend of class 3 models at h = 1, and the seasonal term of the ANA / MNA interval\n  coefficients, as the model defines them; `ets`'s amse for damped trends likewise.\n  forecast 9.1.0 (CRAN, 2026-12-10; R008, R044) computes all three so: at its own estimates rStats.js's forecasts,\n  intervals and amse agree with it to 1e-12 in every fit of test/fixtures/ets.json (experiments/w147/w3/c57-ets-f91.mts;\n  the fixture is of 9.0.2).\n  From 1.48.0 test/fixtures/ets.json is of 9.1.0, and test/ets.test.ts compares these three too.",
+        "ja": "- `forecastEts`: クラス 3 の減衰傾向の h = 1 と、ANA・MNA の区間の係数の季節の項を、模型の定義どおりにします。\n  `ets` の減衰傾向の amse も同じです。\n  forecast 9.1.0 (CRAN、2026-12-10; R008、R044) は 3 点ともそう計算します: その推定値で rStats.js の予測・区間・amse は\n  test/fixtures/ets.json のすべての当てはめで 1e-12 まで一致します (experiments/w147/w3/c57-ets-f91.mts。fixture は 9.0.2 のもの)。\n  1.48.0 から test/fixtures/ets.json は 9.1.0 のもので、test/ets.test.ts はこの 3 点も照合します。"
       },
       "functions": [
         "ets",
@@ -142,10 +142,11 @@
       "evidence": [
         "experiments/issue579-round3.md",
         "experiments/w147/w3/c57-ets-f91.mts",
-        "experiments/w147/w3/f91/ets-9.1.0.json"
+        "experiments/w147/w3/f91/ets-9.1.0.json",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [
-        "Compared with forecast 9.1.0 on 2026-12-21: agrees. The fixture test/fixtures/ets.json (9.0.2) is not made again yet; with 9.1.0 the departures that test/ets.test.ts leaves out (air_MAdM, the ANA / MNA intervals, the damped amse) would be compared too (a decision of the maintainer, W3 batch 4)"
+        "Compared with forecast 9.1.0 on 2026-12-21: agrees. 1.48.0 (A1): test/fixtures/ets.json made again on 9.1.0 (rstats-oracle-amd64:4.6.2-w147b), and test/ets.test.ts compares the three departures too"
       ],
       "review": {
         "status": "reviewed",
@@ -223,8 +224,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `autoArima`'s stepwise search continues from the best model's own neighbours (R skips the neighbours without the\n  constant after ARIMA(0,d,0) without one).",
-        "ja": "- `autoArima` の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの\n  近傍を飛ばします)。"
+        "en": "- `autoArima`'s stepwise search continues from the best model's own neighbours (R skips the neighbours without the\n  constant after ARIMA(0,d,0) without one).\n  forecast 9.1.0 searches so (LakeHuron's trace is rStats.js's: test/autoArima.test.ts; one candidate differs, D1556).",
+        "ja": "- `autoArima` の段階的な探索は、最良の模型そのものの近傍から続けます (R は定数なしの ARIMA(0,d,0) の後、定数なしの\n  近傍を飛ばします)。\n  forecast 9.1.0 はそう探索します (LakeHuron の trace は rStats.js と同じ: test/autoArima.test.ts。候補 1 つが違う: D1556)。"
       },
       "functions": [
         "autoArima"
@@ -244,19 +245,73 @@
         "R013"
       ],
       "evidence": [
-        "experiments/issue579-round3.md"
+        "experiments/issue579-round3.md",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "note": ""
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "topic:degenerate"
+      ]
+    },
+    {
+      "id": "D1556",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **auto.arima's candidate fits that stop at a saddle point** (`autoArima`; 1.48.0, forecast 9.1.0): on LakeHuron\n  forecast 9.1.0's search (now rStats.js's path, D0803) prints ARIMA(1,1,1) as Inf, also outside the stepwise path:\n  its CSS-ML fit stops at a point whose coefficient covariance has a negative variance (eigenvalues 0.0031 and -0.133),\n  which auto.arima rejects. R's ML fit of the same model and rStats.js's reach the maximum, AICc 221.057 (CSS-ML's\n  point: 221.396). The chosen model, ARIMA(2,1,1), is the same. experiments/w148/a1/07-lakehuron-111.txt,\n  07b-lakehuron-111-search.txt, 07c-lakehuron-111-varcoef.txt.",
+        "ja": "- **鞍点で止まる auto.arima の候補の当てはめ** (`autoArima`; 1.48.0、forecast 9.1.0): LakeHuron で forecast 9.1.0 の探索\n  (今は rStats.js と同じ道筋、D0803) は ARIMA(1,1,1) を Inf と表示します (段階的でない探索でも同じ)。その CSS-ML の当てはめは\n  係数の共分散に負の分散がある点 (固有値 0.0031 と -0.133) で止まり、auto.arima はそれを捨てます。同じ模型の R の ML の当てはめと\n  rStats.js は最大に達します (AICc 221.057。CSS-ML の点は 221.396)。選ばれる模型 ARIMA(2,1,1) は同じです。\n  experiments/w148/a1/07-lakehuron-111.txt、07b-lakehuron-111-search.txt、07c-lakehuron-111-varcoef.txt。"
+      },
+      "functions": [
+        "autoArima"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-inaccurate",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/07-lakehuron-111.txt",
+        "experiments/w148/a1/07b-lakehuron-111-search.txt",
+        "experiments/w148/a1/07c-lakehuron-111-varcoef.txt",
+        "test/autoArima.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:convergence"
       ]
     },
     {
@@ -274,8 +329,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `ndiffs(test = \"pp\")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one);\n  `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag\n  less), so `nsdiffs(test = \"ocsb\", maxD = 2)` can difference once more than R (2 against 1 in the 1.34.0 check, with the\n  lag 3 chosen where R uses 2).",
-        "ja": "- `ndiffs(test = \"pp\")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。\n  ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。そのため\n  `nsdiffs(test = \"ocsb\", maxD = 2)` は R より 1 回多く差分を取ることがあります (1.34.0 の点検の例で 2 対 1。rStats.js はラグ 3、R はラグ 2)。"
+        "en": "- `ndiffs(test = \"pp\")` uses Phillips and Perron's statistic with the lagged level (urca's ur.pp uses the current one);\n  `ocsbTest` with a lag method compares the lags 0..maxlag and uses the chosen one (forecast reports and uses one lag\n  less), so `nsdiffs(test = \"ocsb\", maxD = 2)` can difference once more than R (2 against 1 in the 1.34.0 check, with the\n  lag 3 chosen where R uses 2).\n  forecast 9.1.0 compares the lags 0..maxlag and uses the chosen one, as rStats.js (R007; test/stl.test.ts,\n  test/options134.test.ts); on a short series it can stop instead (D1555).",
+        "ja": "- `ndiffs(test = \"pp\")` は 1 期前の水準を使う Phillips と Perron の統計量 (urca の ur.pp は今期の値を使います)。\n  ラグの選び方を指定した `ocsbTest` は 0..maxlag を比べ、選んだラグを使います (forecast は 1 つ少ないラグを報告し使います)。そのため\n  `nsdiffs(test = \"ocsb\", maxD = 2)` は R より 1 回多く差分を取ることがあります (1.34.0 の点検の例で 2 対 1。rStats.js はラグ 3、R はラグ 2)。\n  forecast 9.1.0 はラグ 0..maxlag を比べて選んだものを使い、rStats.js と同じです (R007; test/stl.test.ts、\n  test/options134.test.ts)。短い系列では代わりに止まることがあります (D1555)。"
       },
       "functions": [
         "ndiffs",
@@ -299,19 +354,73 @@
       ],
       "evidence": [
         "oracle/options134.R",
-        "test/options134.test.ts"
+        "test/options134.test.ts",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-02",
+        "date": "2026-12-21",
         "note": "1.34.0 check: the consequence for nsdiffs added"
       },
       "notes": "",
       "tags": [
         "area:time-series",
-        "pkg:forecast"
+        "pkg:forecast",
+        "topic:interface"
+      ]
+    },
+    {
+      "id": "D1555",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Where R is in error and rStats.js follows the method"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "R の誤りで、rStats.js は手法どおりにしたもの"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **nsdiffs and ocsb.test on a short series with lag selection** (`nsdiffs`, `ocsbTest`; 1.48.0, forecast 9.1.0):\n  forecast 9.1.0's ocsb.test with `lag.method = \"AIC\"` and `maxlag = 3` stops (\"Model did not reach a solution.\n  Consider using a longer series or a different test.\") when the lag-3 candidate's regression has no residual degrees\n  of freedom (13 values of frequency 4: 5 rows), and nsdiffs then warns and uses 0 seasonal differences; with maxlag 1\n  or 2 it chooses lag 0. rStats.js chooses from the lags it can fit (lag 0 here, R's choice with maxlag 1 or 2) and\n  differences once, 9.0.2's answer. experiments/w148/a1/06-ocsb-case40.txt, 06b-ocsb-case40-maxlag.txt.",
+        "ja": "- **ラグを選ぶ短い系列での nsdiffs と ocsb.test** (`nsdiffs`、`ocsbTest`; 1.48.0、forecast 9.1.0): forecast 9.1.0 の\n  ocsb.test は `lag.method = \"AIC\"`・`maxlag = 3` で、ラグ 3 の候補の回帰に残差の自由度がないとき (頻度 4 の 13 個の値で 5 行)\n  止まり (\"Model did not reach a solution. Consider using a longer series or a different test.\")、nsdiffs は警告して季節の差分を\n  0 にします。maxlag 1 か 2 ならラグ 0 を選びます。rStats.js は当てはめられるラグから選び (ここではラグ 0、maxlag 1・2 の R の\n  選択と同じ)、差分を 1 回とります (9.0.2 の答え)。experiments/w148/a1/06-ocsb-case40.txt、06b-ocsb-case40-maxlag.txt。"
+      },
+      "functions": [
+        "nsdiffs",
+        "ocsbTest"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/06-ocsb-case40.txt",
+        "experiments/w148/a1/06b-ocsb-case40-maxlag.txt",
+        "test/stl.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:degenerate"
       ]
     },
     {
@@ -329,8 +438,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives\n  each quarter its share; `holt(initial = \"simple\")`'s and `hw(initial = \"simple\")`'s intervals use the model's beta (R puts Holt-Winters' beta* into the ets variance); `thetaf` with a seasonal\n  adjustment reseasonalises the interval bounds and gives the residuals y - fitted.",
-        "ja": "- `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。\n  `holt(initial = \"simple\")` と `hw(initial = \"simple\")` の区間は模型の beta を使います (R は Holt-Winters の beta* を ets の分散に入れます)。季節調整のある `thetaf` は区間の端を季節に戻し、残差は\n  y − 当てはめ値です。"
+        "en": "- `croston` forecasts from the state after the last observation; `easter(easterMon = true)` on quarterly data gives\n  each quarter its share; `holt(initial = \"simple\")`'s and `hw(initial = \"simple\")`'s intervals use the model's beta (R puts Holt-Winters' beta* into the ets variance); `thetaf` with a seasonal\n  adjustment reseasonalises the interval bounds and gives the residuals y - fitted.\n  forecast 9.1.0 (CRAN, 2026-12-10) forecasts croston from the state after the last observation and gives easter's\n  shares per quarter, as rStats.js (R009, R040; test/forecastSimple.test.ts); from 1.48.0 croston's fitted values are\n  missing up to and including the first demand, as 9.1.0's (9.0.2 and rStats.js before: 0).",
+        "ja": "- `croston` は最後の観測の後の状態から予測します。四半期の `easter(easterMon = true)` は各四半期に割り当てます。\n  `holt(initial = \"simple\")` と `hw(initial = \"simple\")` の区間は模型の beta を使います (R は Holt-Winters の beta* を ets の分散に入れます)。季節調整のある `thetaf` は区間の端を季節に戻し、残差は\n  y − 当てはめ値です。\n  forecast 9.1.0 (CRAN、2026-12-10) は croston を最後の観測の後の状態から予測し、easter は四半期ごとの割合を返し、rStats.js と\n  同じです (R009、R040; test/forecastSimple.test.ts)。1.48.0 から croston の当てはめ値は最初の需要まで (その時点を含む) 欠測で、\n  9.1.0 と同じです (9.0.2 と以前の rStats.js は 0)。"
       },
       "functions": [
         "croston",
@@ -358,20 +467,23 @@
       ],
       "evidence": [
         "experiments/issue579-round3.md",
-        "experiments/check134-F2-log.md"
+        "experiments/check134-F2-log.md",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-02",
+        "date": "2026-12-21",
         "note": "1.34.0 check: holt added beside hw"
       },
       "notes": "holt added in the 1.34.0 check (demo examples, experiments/check134-F2-log.md): the same symptom as hw (95% upper limit 6.5e-3 off for Nile's first 40 years, h = 2, the means within 5e-7); that its cause is the same as hw's was presumed from the output, not confirmed.",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "topic:dates-calendar",
-        "topic:intervals"
+        "topic:intervals",
+        "topic:missing"
       ]
     },
     {
@@ -491,8 +603,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- `meanf` with a missing value: the interval uses the number of observed values (R uses the length).",
-        "ja": "- 欠測のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。"
+        "en": "- `meanf` with a missing value: the interval uses the number of observed values (R uses the length).\n  forecast 9.1.0 does the same (R014): the comparisons agree from 1.48.0.",
+        "ja": "- 欠測のある `meanf`: 区間に観測値の数を使います (R は長さを使います)。\n  forecast 9.1.0 も同じです (R014): 1.48.0 から照合は一致します。"
       },
       "functions": [
         "meanf"
@@ -512,19 +624,20 @@
         "R014"
       ],
       "evidence": [
-        "experiments/issue579-round3.md"
+        "experiments/issue579-round3.md",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "note": ""
       },
       "notes": "",
       "tags": [
         "area:time-series",
-        "pkg:base-r",
+        "pkg:forecast",
         "topic:intervals",
         "topic:missing"
       ]
@@ -1473,8 +1586,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`, and from 1.47.0 `decompose` (at the ends), `thetaf` (without a\n  seasonal period) and `ppTest` (one at the end; D1443); elsewhere they are errors, as in R.",
-        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`、1.47.0 から `decompose` (端)・`thetaf` (季節の周期なし)・`ppTest` (末尾に 1 つ; D1443)。そのほかでは R と同じくエラーです。"
+        "en": "- Missing values are accepted as R accepts them: `arima` and its relatives, `ets` / `ses` / `holt` / `hw` (skipped by\n  the filter; R's log-likelihood with n the length, and from 1.48.0 log|mu| at the missing times for multiplicative\n  errors, as R's: D1557), `boxTest` (the pairs both observed), `kpssTest`, `mstl` / `stlf`\n  (through `naInterp`), `naive` / `snaive` / `rwf` (the last observed value of the season), `boxCoxLambda`,\n  `ndiffs` / `nsdiffs`, `naInterp`, `tsclean`, `tslm`, and from 1.47.0 `decompose` (at the ends), `thetaf` (without a\n  seasonal period) and `ppTest` (one at the end; D1443); elsewhere they are errors, as in R.",
+        "ja": "- 欠測値は R が受け付けるところで受け付けます: `arima` とその仲間、`ets`・`ses`・`holt`・`hw` (フィルタで飛ばします。\n  対数尤度の n は R と同じく長さ、1.48.0 から乗法誤差では欠測の時点の log|mu| も R と同じく数えます: D1557)、`boxTest` (両方観測された対)、`kpssTest`、`mstl`・`stlf` (`naInterp` を通して)、\n  `naive`・`snaive`・`rwf` (同じ季節で最後に観測された値)、`boxCoxLambda`、`ndiffs`・`nsdiffs`、`naInterp`、`tsclean`、\n  `tslm`、1.47.0 から `decompose` (端)・`thetaf` (季節の周期なし)・`ppTest` (末尾に 1 つ; D1443)。そのほかでは R と同じくエラーです。"
       },
       "functions": [
         "arima",
@@ -1516,7 +1629,7 @@
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
@@ -1542,8 +1655,8 @@
       },
       "version": "1.34.0",
       "text": {
-        "en": "- **`ets` with missing values among the first observations** gives no warning; forecast's ets warns \"1 missing value deleted\" when one of the first 10 observations, which it uses for the initial states, is missing. rStats.js interpolates the missing values for the initial states (D0812), so R's condition does not arise.",
-        "ja": "- **最初の観測に欠測がある `ets`** は警告しません。forecast の ets は、初期状態に使う最初の 10 個の観測に欠測があると \"1 missing value deleted\" と警告します。rStats.js は初期状態のために欠測を補間する (D0812) ので、R の条件が起きません。"
+        "en": "- **`ets` with missing values among the first observations** gives no warning; forecast's ets warns \"1 missing value deleted\" when one of the first 10 observations, which it uses for the initial states, is missing. rStats.js interpolates the missing values for the initial states (D0812), so R's condition does not arise.\n  forecast 9.1.0 (1.48.0) gives no warning there; where 9.0.2 fitted, its fits are the same\n  (experiments/w148/a1/03-ets-na-91.txt). The comparisons tell these cases by the place of the missing value.",
+        "ja": "- **最初の観測に欠測がある `ets`** は警告しません。forecast の ets は、初期状態に使う最初の 10 個の観測に欠測があると \"1 missing value deleted\" と警告します。rStats.js は初期状態のために欠測を補間する (D0812) ので、R の条件が起きません。\n  forecast 9.1.0 (1.48.0) はそこで警告しません。9.0.2 が当てはめた所では当てはめは同じです\n  (experiments/w148/a1/03-ets-na-91.txt)。照合では欠測の位置でこれらの例を見分けます。"
       },
       "functions": [
         "ets"
@@ -1565,13 +1678,14 @@
       "evidence": [
         "experiments/check134-C-ts.R",
         "experiments/check134-C-ts2.R",
-        "experiments/check134-C-log.md"
+        "experiments/check134-C-log.md",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-02",
+        "date": "2026-12-21",
         "note": "from the 1.34.0 check"
       },
       "notes": "",
@@ -1580,6 +1694,59 @@
         "pkg:forecast",
         "topic:missing",
         "topic:output"
+      ]
+    },
+    {
+      "id": "D1557",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Time series and meta-analysis (1.20.0)",
+          "Short, degenerate and invalid series"
+        ],
+        "ja": [
+          "時系列とメタ分析 (1.20.0)",
+          "短い系列・退化した系列・不正な入力"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **The log-likelihood of a multiplicative-error ets with missing values** (`ets`; 1.48.0): forecast's ets (9.0.2 and\n  9.1.0) counts log|mu_t| at each missing time in the log-likelihood of a model with multiplicative errors, as it counts\n  the missing times in n of the sum-of-squares term (D0812): at R's own estimates R's value minus that over the observed\n  times is exactly -log of R's fitted value at the missing time (all six designed fits of\n  experiments/w148/a1/03-ets-na-91.txt). From 1.48.0 rStats.js counts both as R's (test/etsMissing.test.ts); 1.47.0 left\n  the missing times out of the sum of log|mu_t| only, so that its criteria of multiplicative models were not R's and the\n  choice between additive and multiplicative models with missing values depended on the scale of the series (the\n  standardised fit's criteria then differed from the original ones by another constant for the two kinds).",
+        "ja": "- **欠測値のある乗法誤差の ets の対数尤度** (`ets`; 1.48.0): forecast の ets (9.0.2 も 9.1.0 も) は乗法誤差の模型の対数尤度で、\n  欠測の時点ごとに log|mu_t| を数えます (平方和の項の n に欠測の時点を数えるのと同じ: D0812)。R の推定値で、R の値から観測された\n  時点だけの値を引くと、欠測の時点の R の当てはめ値の -log にちょうどなります (experiments/w148/a1/03-ets-na-91.txt の設計した\n  6 つの当てはめのすべて)。1.48.0 から rStats.js は両方を R と同じく数えます (test/etsMissing.test.ts)。1.47.0 は log|mu_t| の和\n  だけから欠測の時点を除いていたので、乗法の模型の基準が R と違い、欠測値のある系列で加法と乗法の模型の選択が系列の尺度に\n  よっていました (標準化した当てはめの基準と元の基準の差が、2 種類の模型で別の定数になっていました)。"
+      },
+      "functions": [
+        "ets"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "matched",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/03-ets-na-91.txt",
+        "experiments/w148/a1/c04b-ets-na-at.mts",
+        "experiments/w148/a1/c09-mnn-na-profile.mts",
+        "test/etsMissing.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:time-series",
+        "pkg:forecast",
+        "topic:degenerate",
+        "topic:missing"
       ]
     },
     {
@@ -1702,8 +1869,8 @@
       },
       "version": "1.20.0",
       "text": {
-        "en": "- A constant series: `ets` forecasts the constant (the model asked for at its starting parameters); `stl` with\n  robustness weights and `tsoutliers` handle exact fits (R's results there come from rounding noise).",
-        "ja": "- 定数の系列: `ets` はその定数を予測します (指定の模型を出発点のパラメタで)。頑健化した `stl` と `tsoutliers` は\n  完全な当てはめを扱えます (R の結果はそこでは丸め誤差によります)。"
+        "en": "- A constant series: `ets` forecasts the constant (the model asked for at its starting parameters); `stl` with\n  robustness weights and `tsoutliers` handle exact fits (R's results there come from rounding noise).\n  forecast 9.1.0 (1.48.0) fits ses on such series with missing values as rStats.js; a series that is constant after\n  its Box-Cox transformation (values near 1e-305 with lambda 2 or 0.5) is of this kind too\n  (experiments/fuzz1351-timeseries-expsmooth.json).",
+        "ja": "- 定数の系列: `ets` はその定数を予測します (指定の模型を出発点のパラメタで)。頑健化した `stl` と `tsoutliers` は\n  完全な当てはめを扱えます (R の結果はそこでは丸め誤差によります)。\n  forecast 9.1.0 (1.48.0) は欠測のあるそうした系列で ses を rStats.js と同じく当てはめます。Box-Cox 変換の後に定数になる系列\n  (lambda 2 か 0.5 で 1e-305 付近の値) もこの種類です (experiments/fuzz1351-timeseries-expsmooth.json)。"
       },
       "functions": [
         "ets",
@@ -1722,19 +1889,24 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/w148/a1/log.md"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-11-30",
+        "date": "2026-12-21",
         "file": "differences/review/2026-11-30-claude.txt"
       },
       "notes": "",
       "tags": [
         "area:time-series",
-        "pkg:base-r",
+        "pkg:forecast",
         "topic:degenerate",
+        "topic:missing",
+        "topic:overflow",
+        "topic:r-version",
         "topic:weights"
       ]
     },
@@ -2583,8 +2755,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`, and `thetaf` from 1.47.0; 1.35.1): R fails (\"No model able to be fitted\"; thetaf on a series whose first value is missing, D1443); rStats.js fits, the missing values skipped by the filter (D0812).",
-        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`、1.47.0 から `thetaf`; 1.35.1): R は失敗します (\"No model able to be fitted\"。thetaf では最初の値が欠測の系列で、D1443)。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。"
+        "en": "- **ets on series with missing values** (`ets`, `ses`, `holt`, `hw`, and `thetaf` from 1.47.0; 1.35.1): R fails (\"No model able to be fitted\"; thetaf on a series whose first value is missing, D1443); rStats.js fits, the missing values skipped by the filter (D0812).\n  forecast 9.1.0 (1.48.0) says \"No model could be fitted.\" and fits some of these series (with the simple models,\n  a missing value among the first observations: experiments/w148/a1/03-ets-na-91.txt); on the others it still fails\n  (experiments/fuzz1351-na-ts.json).",
+        "ja": "- **欠測値のある系列での ets** (`ets`、`ses`、`holt`、`hw`、1.47.0 から `thetaf`; 1.35.1): R は失敗します (\"No model able to be fitted\"。thetaf では最初の値が欠測の系列で、D1443)。rStats.js は当てはめ、欠測値はフィルタで飛ばします (D0812)。\n  forecast 9.1.0 (1.48.0) の文言は \"No model could be fitted.\" で、これらの系列の一部 (単純な模型、最初の観測に欠測) は\n  当てはめます (experiments/w148/a1/03-ets-na-91.txt)。ほかの系列では今も失敗します (experiments/fuzz1351-na-ts.json)。"
       },
       "functions": [
         "ets",
@@ -2607,17 +2779,19 @@
       "reports": [],
       "evidence": [
         "experiments/fuzz1351-timeseries-expsmooth.json",
-        "experiments/w147/w1num2/03-end-missing.txt"
+        "experiments/w147/w1num2/03-end-missing.txt",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:time-series",
+        "pkg:forecast",
         "topic:missing"
       ]
     },
@@ -2781,8 +2955,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **stlm with a Box-Cox lambda, biasadj and a missing value** (`stlm`, 1.35.1): R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA; rStats.js takes the variance of the observed residuals.",
-        "ja": "- **Box-Cox の lambda、biasadj、欠測値がある stlm** (`stlm`, 1.35.1): R のバイアス調整は欠測のある残差の分散 (NA) をとるので、すべての当てはめ値が NA になります。rStats.js は観測された残差の分散をとります。"
+        "en": "- **stlm with a Box-Cox lambda, biasadj and a missing value** (`stlm`, 1.35.1): R's bias adjustment takes the variance of the residuals with the missing one (NA), so every fitted value is NA; rStats.js takes the variance of the observed residuals.\n  forecast 9.1.0 takes the variance of the observed residuals, as rStats.js (1.48.0: experiments/fuzz1351-timeseries-fcstl.json).",
+        "ja": "- **Box-Cox の lambda、biasadj、欠測値がある stlm** (`stlm`, 1.35.1): R のバイアス調整は欠測のある残差の分散 (NA) をとるので、すべての当てはめ値が NA になります。rStats.js は観測された残差の分散をとります。\n  forecast 9.1.0 は観測された残差の分散をとり、rStats.js と同じです (1.48.0: experiments/fuzz1351-timeseries-fcstl.json)。"
       },
       "functions": [
         "stlm"
@@ -2800,18 +2974,19 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/check1351-p2k-stlm-lambda1.txt"
+        "experiments/check1351-p2k-stlm-lambda1.txt",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:time-series",
-        "pkg:base-r",
+        "pkg:forecast",
         "topic:missing"
       ]
     },
@@ -2983,8 +3158,8 @@
       },
       "version": "1.35.1",
       "text": {
-        "en": "- **Unit-root tests of constant or exactly fitted series** (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning \"essentially perfect fit\".",
-        "ja": "- **定数または厳密に当てはまる系列の単位根検定** (`kpssTest`、`poTest`、検定の長期分散; 1.35.1): 定数の系列の KPSS 検定は NaN (水準のまわりの分散がない) で、厳密に当てはまる列の poTest はエラーで、丸めを除いて 0 の長期分散は rStats.js では 0 です。R の値は丸めの残りから出ており (1e8 の 3 つの値で 0.833、統計量が −1.02e8)、summary.lm の警告 \"essentially perfect fit\" が出る場合も出ない場合もあります。"
+        "en": "- **Unit-root tests of constant or exactly fitted series** (`kpssTest`, `poTest`, the tests' long-run variance; 1.35.1): the KPSS test of a constant series is NaN (no variance about the level), poTest of columns that fit exactly is an error, and a long-run variance that is 0 up to rounding is 0 in rStats.js; R's values come from the rounding residues (0.833 for three values of 1e8; a statistic of −1.02e8), with or without summary.lm's warning \"essentially perfect fit\". dm.test's long-run variance of two differences with h = 2 agrees with forecast 9.1.0 (1.48.0), which uses the observed differences.",
+        "ja": "- **定数または厳密に当てはまる系列の単位根検定** (`kpssTest`、`poTest`、検定の長期分散; 1.35.1): 定数の系列の KPSS 検定は NaN (水準のまわりの分散がない) で、厳密に当てはまる列の poTest はエラーで、丸めを除いて 0 の長期分散は rStats.js では 0 です。R の値は丸めの残りから出ており (1e8 の 3 つの値で 0.833、統計量が −1.02e8)、summary.lm の警告 \"essentially perfect fit\" が出る場合も出ない場合もあります。 h = 2 の 2 つの差の dm.test の長期分散は forecast 9.1.0 (1.48.0) と一致します (観測された差を使います)。"
       },
       "functions": [
         "kpssTest",
@@ -3003,18 +3178,19 @@
       },
       "reports": [],
       "evidence": [
-        "experiments/fuzz1351-timeseries-urtest.json"
+        "experiments/fuzz1351-timeseries-urtest.json",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
         "status": "reviewed",
         "by": "claude",
-        "date": "2026-12-06"
+        "date": "2026-12-21"
       },
       "notes": "",
       "tags": [
         "area:time-series",
-        "pkg:base-r",
+        "pkg:forecast",
         "topic:degenerate",
         "topic:output",
         "topic:validation"

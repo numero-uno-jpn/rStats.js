@@ -483,8 +483,8 @@
       },
       "version": "1.47.0",
       "text": {
-        "en": "- **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmipData` with `offset` and `regrid`;\n  1.47.0): emmeans regrids the grid's estimates without the offset and then adds the offset on the new scale, with the\n  standard errors of offset 0: for a Poisson fit with offset 0.5 and regrid \"response\" its rates are the rates without\n  the offset plus 0.5 (4.40 for 3.90, where exp(eta + 0.5) is 6.42); for a logit fit with offset 2 and regrid \"log\"\n  (type \"response\") e^2 times the probability without it (3.97, a probability above 1); with regrid \"sqrt\"\n  (sqrt(mu) + 0.5)^2. `regrid()` applied afterwards to the same grid puts the offset on the linear predictor (6.42),\n  and so does a model offset (an `offset()` term) in the same call; so does `ref_grid()`'s offset with regrid (6.42). The\n  help says only that emmeans' offset \"adds an offset to the predictions, or overrides any offset in the model or its\n  reference grid\", without the scale; an outside reader's account (experiments/w148/c/answer-a.md, A2) and R's outputs\n  agree that emmeans' offset is added to the grid's predictions on their current scale, after regrid: an order of the\n  steps, not clearly a bug (since 1.48.0 recorded as a difference of design, R083 asks for the help to name the scale).\n  rStats.js applies the offset to the linear predictor before regrid in every case (R's regrid() afterwards, R's\n  ref_grid()). experiments/w147/w3/38-emm-offset-regrid.R, experiments/w148/c/01-verify-a.R.",
-        "ja": "- **同じ呼び出しで regrid を伴う emmeans の offset** (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`;\n  1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差は\n  offset 0 のもの)。offset 0.5・regrid \"response\" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの\n  (exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid \"log\" (type \"response\") の logit の当てはめでは\n  offset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid \"sqrt\" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から\n  `regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそう\n  なります。regrid を与えた `ref_grid()` の offset も同じです (6.42)。ヘルプは emmeans の offset を「予測に offset を足す。\n  またはモデルや参照格子の offset を置き換える」とだけ書き、尺度を書いていません。外部の読み手の説明\n  (experiments/w148/c/answer-a.md の A2) と R の出力は、emmeans の offset が regrid の後の今の尺度で格子の予測に足されると\n  いう点で一致し、手順の順序であって誤りとは言い切れません (1.48.0 から設計の違いとして記録し、R083 でヘルプに尺度を書く\n  ことを提案)。rStats.js はどの場合も offset を regrid の前に線形予測子へ入れます (R の後からの regrid()・R の ref_grid()\n  と同じ)。experiments/w147/w3/38-emm-offset-regrid.R、experiments/w148/c/01-verify-a.R。"
+        "en": "- **emmeans' offset with regrid in the same call** (`refGrid`, `emmeans`, `emmipData` with `offset` and `regrid`;\n  1.47.0): emmeans regrids the grid's estimates without the offset and then adds the offset on the new scale, with the\n  standard errors of offset 0: for a Poisson fit with offset 0.5 and regrid \"response\" its rates are the rates without\n  the offset plus 0.5 (4.40 for 3.90, where exp(eta + 0.5) is 6.42); for a logit fit with offset 2 and regrid \"log\"\n  (type \"response\") e^2 times the probability without it (3.97, a probability above 1); with regrid \"sqrt\"\n  (sqrt(mu) + 0.5)^2. `regrid()` applied afterwards to the same grid puts the offset on the linear predictor (6.42),\n  and so does a model offset (an `offset()` term) in the same call; so does `ref_grid()`'s offset with regrid (6.42). The\n  help says only that emmeans' offset \"adds an offset to the predictions, or overrides any offset in the model or its\n  reference grid\", without the scale; an outside reader's account (experiments/w148/c/answer-a.md, A2) and R's outputs\n  agree that emmeans' offset is added to the grid's predictions on their current scale, after regrid: an order of the\n  steps, not clearly a bug (since 1.48.0 recorded as a difference of design, R083 asks for the help to name the scale).\n  rStats.js applies the offset to the linear predictor before regrid in every case (R's regrid() afterwards, R's\n  ref_grid()). experiments/w147/w3/38-emm-offset-regrid.R, experiments/w148/c/01-verify-a.R.\n  An ordinal mode of a clm grid (prob, cum.prob, exc.prob, mean.class) is such a regrid: emmeans adds the offset to\n  the probabilities (cum.prob 0.856 + 0.5 = 1.356, experiments/w147/w3/46-clm-emmip-offset.txt); rStats.js leaves it\n  out of the probability modes (1.48.0: the clm cases of test/fuzz1351-plot-emmip.test.ts).",
+        "ja": "- **同じ呼び出しで regrid を伴う emmeans の offset** (`offset` と `regrid` を与えた `refGrid`・`emmeans`・`emmipData`;\n  1.47.0): emmeans は格子の推定値を offset なしで regrid し、そのあと新しい尺度の上で offset を足します (標準誤差は\n  offset 0 のもの)。offset 0.5・regrid \"response\" の Poisson の当てはめでは、率は offset なしの率に 0.5 を足したもの\n  (exp(eta + 0.5) は 6.42 なのに 3.90 に対して 4.40)、offset 2・regrid \"log\" (type \"response\") の logit の当てはめでは\n  offset なしの確率の e^2 倍 (3.97、1 を超える確率)、regrid \"sqrt\" では (sqrt(mu) + 0.5)^2 になります。同じ格子に後から\n  `regrid()` を適用すると offset は線形予測子に入り (6.42)、同じ呼び出しでもモデルの offset (`offset()` の項) はそう\n  なります。regrid を与えた `ref_grid()` の offset も同じです (6.42)。ヘルプは emmeans の offset を「予測に offset を足す。\n  またはモデルや参照格子の offset を置き換える」とだけ書き、尺度を書いていません。外部の読み手の説明\n  (experiments/w148/c/answer-a.md の A2) と R の出力は、emmeans の offset が regrid の後の今の尺度で格子の予測に足されると\n  いう点で一致し、手順の順序であって誤りとは言い切れません (1.48.0 から設計の違いとして記録し、R083 でヘルプに尺度を書く\n  ことを提案)。rStats.js はどの場合も offset を regrid の前に線形予測子へ入れます (R の後からの regrid()・R の ref_grid()\n  と同じ)。experiments/w147/w3/38-emm-offset-regrid.R、experiments/w148/c/01-verify-a.R。\n  clm の格子の順序のモード (prob・cum.prob・exc.prob・mean.class) もこの regrid にあたり、emmeans は確率に offset を足します\n  (cum.prob 0.856 + 0.5 = 1.356、experiments/w147/w3/46-clm-emmip-offset.txt)。rStats.js は確率のモードには入れません\n  (1.48.0: test/fuzz1351-plot-emmip.test.ts の clm の例)。"
       },
       "functions": [
         "emmeans",
@@ -512,7 +512,8 @@
         "experiments/w147/w3/38-emm-offset-regrid.txt",
         "test/fuzz1351-plot-emmip.test.ts",
         "experiments/w148/c/01-verify-a.txt",
-        "experiments/w148/c/02-help-offset.txt"
+        "experiments/w148/c/02-help-offset.txt",
+        "experiments/w148/a1/log.md"
       ],
       "followUp": [],
       "review": {
@@ -525,6 +526,7 @@
         "area:estimated-marginal-means",
         "area:plot-data",
         "pkg:emmeans",
+        "pkg:ordinal",
         "topic:interface"
       ],
       "tagEdits": {
@@ -535,6 +537,59 @@
           "topic:r-version"
         ]
       }
+    },
+    {
+      "id": "D1560",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **emmeans' bias adjustment with regrid in the same call** (`emmeans`, `refGrid`, `emmipData` with `regrid`,\n  `biasAdjust` and `sigma`; 1.48.0): emmeans adjusts the back-transformation at the regrid and keeps `bias.adjust` and\n  `sigma` for the regridded grid's summaries, which adjust again: for a poisson fit with regrid \"log\", bias.adjust and\n  sigma 1.5 its response-scale rates are the unadjusted ones times (1 + 1.5^2/2) twice (14.956 for 3.312; once 7.038,\n  which its own `regrid()` afterwards gives). rStats.js adjusts once (at the regrid). Where the regrid has no\n  transformation to undo (an ordinal grid's latent mode), both keep the given sigma and adjust the summary's\n  back-transformation of the new scale (0.4748 for 0.2945, the same values). experiments/w148/a1/10-emm-regrid-sigma.txt,\n  c14-regrid-sigma.mts.",
+        "ja": "- **同じ呼び出しの regrid での emmeans のバイアス調整** (`regrid`・`biasAdjust`・`sigma` を与えた `emmeans`・`refGrid`・`emmipData`;\n  1.48.0): emmeans は regrid で逆変換を調整し、さらに regrid した格子の要約のために `bias.adjust` と `sigma` を残すので、要約で\n  もう一度調整します: poisson の当てはめで regrid \"log\"、bias.adjust、sigma 1.5 のとき、応答の尺度の率は調整なしの値の\n  (1 + 1.5^2/2) の 2 乗倍です (3.312 に対して 14.956。1 回なら 7.038 で、後から emmeans 自身の `regrid()` をかけるとこの値です)。\n  rStats.js は 1 回 (regrid のとき) だけ調整します。regrid で戻す変換がないとき (順序の格子の latent のモード) は、どちらも与えた\n  sigma を残し、要約での新しい尺度の逆変換を調整します (0.2945 に対して 0.4748、同じ値)。experiments/w148/a1/10-emm-regrid-sigma.txt、\n  c14-regrid-sigma.mts。"
+      },
+      "functions": [
+        "emmeans",
+        "emmipData",
+        "refGrid",
+        "regrid"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/w148/a1/10-emm-regrid-sigma.txt",
+        "experiments/w148/a1/c14-regrid-sigma.mts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:estimated-marginal-means",
+        "area:plot-data",
+        "pkg:emmeans",
+        "pkg:ordinal",
+        "topic:r-version"
+      ]
     },
     {
       "id": "D1550",
@@ -658,6 +713,56 @@
           "topic:validation"
         ]
       }
+    },
+    {
+      "id": "D1561",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Estimated marginal means, continued (1.24.0)"
+        ],
+        "ja": [
+          "推定周辺平均の続き (1.24.0)"
+        ]
+      },
+      "version": "1.48.0",
+      "text": {
+        "en": "- **clm's convergence messages on a fit with an aliased covariate** (`clm`, and the emmeans grids of such fits; 1.48.0):\n  where x is a constant, 1e8 plus small differences or near 1e+-300 (aliased), the code and the second line of the\n  fit's message (\"(1) Hessian is numerically singular: parameters are not uniquely determined\" with or without \"In\n  addition: Absolute and relative convergence criteria were met\", or R's \"(-1) Model failed to converge ...\") follow each\n  optimiser's path; the estimates of the estimable part, and the plot data, are the same\n  (test/fuzz1351-plot-emmip.test.ts, the cases of UNRESOLVED-plot-2 in 1.47.0).",
+        "ja": "- **別名の共変量がある当てはめでの clm の収束のメッセージ** (`clm` と、その当てはめの emmeans の格子; 1.48.0): x が定数、1e8 と小さな差、\n  1e±300 付近 (別名) のとき、当てはめのメッセージのコードと 2 行目 (\"(1) Hessian is numerically singular: parameters are not uniquely\n  determined\" に \"In addition: Absolute and relative convergence criteria were met\" がつくかどうか、R の \"(-1) Model failed to converge\n  ...\") はそれぞれの最適化の道筋によります。推定できる部分の推定値と描画のデータは同じです (test/fuzz1351-plot-emmip.test.ts、\n  1.47.0 の UNRESOLVED-plot-2 の例)。"
+      },
+      "functions": [
+        "clm"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "note",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "test/fuzz1351-plot-emmip.test.ts"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-21"
+      },
+      "notes": "",
+      "tags": [
+        "area:regression",
+        "pkg:emmeans",
+        "topic:convergence",
+        "topic:degenerate",
+        "topic:large",
+        "topic:output"
+      ]
     },
     {
       "id": "D1230",

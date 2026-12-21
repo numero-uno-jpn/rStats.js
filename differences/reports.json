@@ -468,8 +468,8 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-01",
-      "resolved": null
+      "lastChecked": "2026-12-21",
+      "resolved": "2026-12-21"
     },
     "drafts": [],
     "reproductions": [],
@@ -478,7 +478,7 @@
     ],
     "summary": "rStats.js compares 0..maxlag and uses the chosen lag (ocsbTest's lagMethod).",
     "response": "Not sent (the user, 2026-12-01); fixed in forecast's development version.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01): \"ocsb.test() lag selection now considers lag 0 and returns the lag that minimises the criterion\"; not in 9.0.2 on CRAN",
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (1.48.0 A1: the forecast fixtures made again on 9.1.0)",
     "followUp": [
       "When forecast's next release is on CRAN: compare ocsbTest and nsdiffs(test = \"ocsb\") with R again"
     ],
@@ -548,8 +548,8 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-01",
-      "resolved": null
+      "lastChecked": "2026-12-21",
+      "resolved": "2026-12-21"
     },
     "drafts": [],
     "reproductions": [],
@@ -558,7 +558,7 @@
     ],
     "summary": "croston's forecast is its last fitted value, the state before the last observation: series ending in 0, 4 and 100 give the same forecast.",
     "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
-    "fixedIn": "the development source (round 3; the NEWS has no entry): croston's forecast uses the state after the last observation",
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (1.48.0 A1: the forecast fixtures made again on 9.1.0)",
     "followUp": [
       "When forecast's next release is on CRAN: compare with R again"
     ],
@@ -821,8 +821,8 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-01",
-      "resolved": null
+      "lastChecked": "2026-12-21",
+      "resolved": "2026-12-21"
     },
     "drafts": [],
     "reproductions": [],
@@ -831,7 +831,7 @@
     ],
     "summary": "The interval's n counts the missing values.",
     "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"mean_model() and meanf() now exclude missing observations when estimating uncertainty\"",
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (1.48.0 A1: the forecast fixtures made again on 9.1.0)",
     "followUp": [
       "When forecast's next release is on CRAN: compare with R again"
     ],
@@ -2109,8 +2109,8 @@
       "found": "2026-11-27",
       "drafted": null,
       "sent": null,
-      "lastChecked": "2026-12-01",
-      "resolved": null
+      "lastChecked": "2026-12-21",
+      "resolved": "2026-12-21"
     },
     "drafts": [],
     "reproductions": [
@@ -2121,7 +2121,7 @@
       "D0805"
     ],
     "response": "the outside reading of the source (issue #579, round 3, 2026-12-01: forecast 9.0.2 and the development version, MASS 7.3-66): a bug, fixed in the development version.",
-    "fixedIn": "forecast's development version (GitHub; NEWS.md, checked 2026-12-01), not in 9.0.2 on CRAN: \"easter() now returns the correct fractions when Easter spans two months or quarters and the series starts in April (or the second quarter) or ends in March (or the first quarter)\"",
+    "fixedIn": "forecast 9.1.0 on CRAN (2026-12-10); compared and agreeing on 2026-12-21 (1.48.0 A1: the forecast fixtures made again on 9.1.0)",
     "followUp": [
       "When forecast's next release is on CRAN: compare with R again"
     ],
