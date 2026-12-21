@@ -1057,8 +1057,8 @@
     },
     "burnham_anderson2002_book": {
       "note": {
-        "ja": "情報量規準に基づくモデル選択とマルチモデル推論を体系的に扱う第2版の教科書。AIC、候補モデル集合、モデル選択の不確実性、モデル平均化などを説明する。",
-        "en": "The second edition of a textbook on information-theoretic model selection and multimodel inference. It discusses AIC, candidate model sets, model-selection uncertainty, and model averaging.",
+        "ja": "情報量規準に基づくモデル選択とマルチモデル推論を体系的に扱う教科書。AIC、候補モデル集合、モデル選択の不確実性、モデル平均化、情報量規準による推論を説明する。単一の最良モデルを選ぶだけでなく、複数モデルにわたる不確実性を考慮する枠組みを提供する。",
+        "en": "A comprehensive textbook on information-theoretic model selection and multimodel inference. It discusses AIC, candidate model sets, model-selection uncertainty, model averaging, and inference based on information criteria. It provides a framework for accounting for uncertainty across multiple models rather than selecting only one best model.",
         "de": "Die zweite Auflage eines Lehrbuchs zur informations-theoretischen Modellselektion und multimodalen Inferenz. Behandelt werden AIC, Kandidatenmodelle, Unsicherheit der Modellauswahl und Modellmittelung.",
         "es": "Segunda edición de un libro sobre selección de modelos basada en la teoría de la información e inferencia multimodelo. Trata el AIC, los conjuntos de modelos candidatos, la incertidumbre en la selección de modelos y el promediado de modelos.",
         "fr": "Deuxième édition d'un ouvrage consacré à la sélection de modèles fondée sur la théorie de l'information et à l'inférence multimodèle. Il traite de l'AIC, des ensembles de modèles candidats, de l'incertitude liée à la sélection et de la moyenne de modèles.",
@@ -1069,8 +1069,8 @@
     },
     "butcher2008_book": {
       "note": {
-        "ja": "常微分方程式の数値解法を扱う第2版の教科書。Euler法からRunge–Kutta法、線形多段法、一般線形法までを体系的に解説し、次数・安定性・誤差解析を扱う。",
-        "en": "The second edition of a textbook on numerical methods for ordinary differential equations. It systematically covers methods from Euler and Runge–Kutta schemes to linear multistep and general linear methods, including order, stability, and error analysis.",
+        "ja": "常微分方程式の数値解法を体系的に扱う教科書。Euler法、Runge–Kutta法、線形多段法、一般線形法などを取り上げ、次数、安定性、局所・大域誤差、剛性問題を理論とともに解説する。",
+        "en": "A comprehensive textbook on numerical methods for ordinary differential equations. It covers Euler methods, Runge–Kutta methods, linear multistep methods, and general linear methods, with theoretical treatment of order, stability, local and global error, and stiffness.",
         "de": "Die zweite Auflage eines Lehrbuchs über numerische Verfahren für gewöhnliche Differentialgleichungen. Systematisch behandelt werden Verfahren von Euler- und Runge-Kutta-Methoden bis zu linearen Mehrschritt- und allgemeinen linearen Verfahren, einschließlich Ordnung, Stabilität und Fehleranalyse.",
         "es": "Segunda edición de un libro sobre métodos numéricos para ecuaciones diferenciales ordinarias. Presenta sistemáticamente métodos que van desde los esquemas de Euler y Runge–Kutta hasta los métodos lineales multipaso y los métodos lineales generales, incluidos el orden, la estabilidad y el análisis del error.",
         "fr": "Deuxième édition d'un ouvrage sur les méthodes numériques pour les équations différentielles ordinaires. Il présente systématiquement les méthodes d'Euler et de Runge-Kutta, les méthodes linéaires multipas et les méthodes linéaires générales, ainsi que l'ordre, la stabilité et l'analyse de l'erreur.",
@@ -1081,8 +1081,8 @@
     },
     "byrd_lu_nocedal_zhu1995": {
       "note": {
-        "ja": "単純な上下限制約を持つ大規模非線形最適化のためのL-BFGS-B法を提示した原著論文。勾配射影とlimited-memory BFGS近似を組み合わせ、制約付き問題を効率的に解く方法を示す。",
-        "en": "The original paper presenting L-BFGS-B for large-scale nonlinear optimization with simple bound constraints. It combines gradient projection with a limited-memory BFGS approximation to solve constrained problems efficiently.",
+        "ja": "単純な上下限制約を持つ大規模非線形最適化のためのL-BFGS-B法を提示した原著論文。勾配射影で一般化Cauchy点を求め、自由変数部分空間でlimited-memory BFGS近似を用いて制約付き問題を効率的に解く。",
+        "en": "The original paper presenting L-BFGS-B for large-scale nonlinear optimization with simple bound constraints. It uses gradient projection to obtain a generalized Cauchy point and a limited-memory BFGS approximation in the free-variable subspace to solve bound-constrained problems efficiently.",
         "de": "Der Originalartikel stellt L-BFGS-B für großskalige nichtlineare Optimierung mit einfachen Schrankenrestriktionen vor. Das Verfahren kombiniert Gradientenprojektion mit einer Limited-Memory-BFGS-Approximation, um beschränkte Probleme effizient zu lösen.",
         "es": "Artículo original que presenta L-BFGS-B para optimización no lineal a gran escala con restricciones simples de cotas. Combina la proyección del gradiente con una aproximación BFGS de memoria limitada para resolver eficientemente problemas con restricciones.",
         "fr": "Article original présentant L-BFGS-B pour l'optimisation non linéaire à grande échelle avec de simples contraintes de bornes. La méthode combine la projection du gradient et une approximation BFGS à mémoire limitée afin de résoudre efficacement des problèmes contraints.",
@@ -1093,8 +1093,8 @@
     },
     "cailliez1983": {
       "note": {
-        "ja": "非ユークリッド距離をユークリッド距離として表現するために加える最小定数の解析解を導いた論文。最小加法定数を、特定の2n×2n行列の最大固有値として表す。",
-        "en": "This paper derives an analytical solution for the smallest additive constant needed to represent a non-Euclidean dissimilarity matrix in Euclidean space. It expresses the minimum constant as the largest eigenvalue of a particular 2n×2n matrix.",
+        "ja": "非ユークリッドな非類似度行列をユークリッド距離として表現するために加える最小の加法定数を解析的に導いた論文。その最小定数を、非類似度行列から構成される特定の2n×2n行列の最大固有値として表す。",
+        "en": "This paper derives the smallest additive constant needed to represent a non-Euclidean dissimilarity matrix in Euclidean space. It expresses the minimum constant as the largest eigenvalue of a particular 2n×2n matrix constructed from the dissimilarity matrix.",
         "de": "Diese Arbeit leitet eine analytische Lösung für die kleinste additive Konstante her, die erforderlich ist, um eine nicht-euklidische Unähnlichkeitsmatrix im euklidischen Raum darzustellen. Die minimale Konstante wird als größter Eigenwert einer bestimmten 2n×2n-Matrix ausgedrückt.",
         "es": "Este artículo deriva una solución analítica para la menor constante aditiva necesaria para representar una matriz de disimilitudes no euclidianas en un espacio euclidiano. Expresa la constante mínima como el mayor valor propio de una matriz específica de 2n×2n.",
         "fr": "Cet article établit une solution analytique pour la plus petite constante additive nécessaire à la représentation d'une matrice de dissimilarités non euclidiennes dans un espace euclidien. La constante minimale est exprimée comme la plus grande valeur propre d'une matrice particulière de dimension 2n×2n.",
@@ -1105,8 +1105,8 @@
     },
     "cain_lange1984": {
       "note": {
-        "ja": "Cox比例ハザード回帰の係数推定に対する個々の観測値の影響を近似評価する方法を提示した論文。推定や推論に大きく影響する症例を特定するための影響診断の基礎資料である。",
-        "en": "This paper presents an approximate method for assessing the influence of individual observations on coefficient estimates in Cox proportional-hazards regression. It provides a basis for influence diagnostics that identify cases with potentially large effects on estimation and inference.",
+        "ja": "Cox比例ハザード回帰の係数推定に対する個々の症例の影響を近似評価する方法を提示した論文。推定係数を大きく変化させ、予後因子の効果に関する推論を左右し得る観測値を特定するための影響診断の基礎資料である。",
+        "en": "This paper presents an approximate method for assessing the influence of individual cases on coefficient estimates in Cox proportional-hazards regression. It provides a basis for influence diagnostics that identify observations capable of substantially changing estimates and inference about prognostic effects.",
         "de": "Diese Arbeit stellt ein approximatives Verfahren zur Beurteilung des Einflusses einzelner Beobachtungen auf die Koeffizientenschätzungen in der Cox-Proportional-Hazards-Regression vor. Sie bietet eine Grundlage für Einflussdiagnostik zur Identifizierung von Fällen, die Schätzung und Inferenz stark beeinflussen können.",
         "es": "Este artículo presenta un método aproximado para evaluar la influencia de observaciones individuales en las estimaciones de coeficientes de la regresión de riesgos proporcionales de Cox. Proporciona fundamentos para diagnósticos de influencia que identifican casos con posibles efectos importantes sobre la estimación y la inferencia.",
         "fr": "Cet article présente une méthode approchée pour évaluer l'influence d'observations individuelles sur les estimations des coefficients d'une régression de Cox à risques proportionnels. Il constitue une base pour les diagnostics d'influence visant à repérer les observations susceptibles d'affecter fortement l'estimation et l'inférence.",
@@ -1123,8 +1123,8 @@
     },
     "cameron_trivedi1986": {
       "note": {
-        "ja": "計数アウトカムに対するPoisson、複合Poissonなどの回帰モデルと推定量・検定を比較した論文。分布仮定の違いが推定と検定に与える影響を検討し、医師受診回数データへの適用例を示す。",
-        "en": "This paper compares regression models, estimators, and tests for count outcomes, including Poisson and compound Poisson models. It examines how distributional assumptions affect estimation and testing and illustrates the methods with data on physician consultation counts.",
+        "ja": "非負整数の計数アウトカムを持つ回帰モデルについて、Poisson・複合Poissonなどの確率モデル、推定量、検定を比較した論文。データ生成過程の仮定が不確かな状況で各推定法の性質を検討し、医師受診回数データへの適用例を示す。",
+        "en": "This paper compares stochastic models, estimators, and tests for regression with nonnegative integer count outcomes, including Poisson and compound-Poisson models. It examines estimator properties when the data-generating process is uncertain and illustrates the methods using data on the number of physician consultations.",
         "de": "Diese Arbeit vergleicht Regressionsmodelle, Schätzer und Tests für Zähldaten, darunter Poisson- und zusammengesetzte Poisson-Modelle. Sie untersucht, wie Verteilungsannahmen die Schätzung und das Testen beeinflussen, und veranschaulicht die Verfahren anhand von Daten zur Häufigkeit von Arztbesuchen.",
         "es": "Este artículo compara modelos de regresión, estimadores y pruebas para datos de recuento, incluidos los modelos de Poisson y Poisson compuesto. Examina cómo los supuestos distributivos afectan a la estimación y a las pruebas, e ilustra los métodos con datos sobre el número de consultas médicas.",
         "fr": "Cet article compare des modèles de régression, des estimateurs et des tests pour les données de comptage, notamment les modèles de Poisson et de Poisson composé. Il examine l'effet des hypothèses de distribution sur l'estimation et les tests, et illustre les méthodes à l'aide de données sur le nombre de consultations médicales.",
@@ -1135,8 +1135,8 @@
     },
     "carkeet2015": {
       "note": {
-        "ja": "Bland–Altman一致限界の信頼区間について、測定差が正規分布に従う仮定の下で厳密なパラメトリック区間を導いた論文。従来の近似区間と区別し、正規性仮定が適用条件となることを明示する。",
-        "en": "This paper derives exact parametric confidence intervals for Bland–Altman limits of agreement under the assumption that paired measurement differences are normally distributed. It distinguishes these exact intervals from earlier approximations and makes the normality assumption explicit.",
+        "ja": "Bland–Altman一致限界の信頼区間について、対応する測定差が正規分布に従う仮定の下で厳密なパラメトリック区間を導いた論文。従来の近似区間と区別し、正規性仮定と区間推定の対象を明確にする。",
+        "en": "This paper derives exact parametric confidence intervals for Bland–Altman limits of agreement under the assumption that paired measurement differences are normally distributed. It distinguishes these exact intervals from earlier approximations and makes the normality assumption and inferential target explicit.",
         "de": "Diese Arbeit leitet exakte parametrische Konfidenzintervalle für Bland-Altman-Übereinstimmungsgrenzen unter der Annahme her, dass die gepaarten Messdifferenzen normalverteilt sind. Sie unterscheidet diese exakten Intervalle von früheren Approximationen und benennt die Normalitätsannahme ausdrücklich.",
         "es": "Este artículo deriva intervalos de confianza paramétricos exactos para los límites de concordancia de Bland–Altman bajo el supuesto de que las diferencias entre mediciones pareadas siguen una distribución normal. Distingue estos intervalos exactos de aproximaciones anteriores y explicita el supuesto de normalidad.",
         "fr": "Cet article établit des intervalles de confiance paramétriques exacts pour les limites d'accord de Bland-Altman, en supposant que les différences entre mesures appariées suivent une loi normale. Il distingue ces intervalles exacts des approximations antérieures et explicite l'hypothèse de normalité.",
@@ -1171,8 +1171,8 @@
     },
     "chalmers2012_mirt": {
       "note": {
-        "ja": "多次元項目反応理論を扱うRパッケージmirtの解説論文。探索的・確認的な多次元モデル、二値・多値項目、Gauss–Hermite求積によるEM推定、確率的推定アルゴリズムなどを紹介する。",
-        "en": "A paper describing the mirt package for multidimensional item response theory in R. It introduces exploratory and confirmatory multidimensional models, dichotomous and polytomous items, EM estimation using Gauss–Hermite quadrature, and stochastic estimation algorithms.",
+        "ja": "多次元項目反応理論を扱うRパッケージmirtの解説論文。探索的・確認的な多次元モデル、二値・多値項目、Gauss–Hermite求積を用いるEM推定、確率的推定アルゴリズムを紹介し、プログラム間の比較と応用例を示す。",
+        "en": "A paper describing the mirt R package for multidimensional item response theory. It introduces exploratory and confirmatory multidimensional models, dichotomous and polytomous items, EM estimation using Gauss–Hermite quadrature, and stochastic estimation algorithms, with software comparisons and applications.",
         "de": "Ein Artikel zur Beschreibung des R-Pakets mirt für die multidimensionale Item-Response-Theorie. Er stellt explorative und konfirmatorische multidimensionale Modelle, dichotome und polytome Items, EM-Schätzung mit Gauss-Hermite-Quadratur sowie stochastische Schätzalgorithmen vor.",
         "es": "Artículo que describe el paquete mirt de R para la teoría de respuesta al ítem multidimensional. Presenta modelos multidimensionales exploratorios y confirmatorios, ítems dicotómicos y politómicos, estimación EM mediante cuadratura de Gauss–Hermite y algoritmos de estimación estocástica.",
         "fr": "Article décrivant le package R mirt pour la théorie de réponse à l'item multidimensionnelle. Il présente des modèles multidimensionnels exploratoires et confirmatoires, des items dichotomiques et polytomiques, l'estimation EM par quadrature de Gauss-Hermite et des algorithmes d'estimation stochastiques.",
@@ -1183,8 +1183,8 @@
     },
     "chambers_freeny_heiberger1992": {
       "note": {
-        "ja": "Statistical Models in Sの第5章「Analysis of Variance; Designed Experiments」。因子で表される実験計画の分散分析、モデル表現、設計生成、診断、コントラスト、エイリアシングを扱う。",
-        "en": "Chapter 5, “Analysis of Variance; Designed Experiments,” in Statistical Models in S. It covers ANOVA for factor-based experimental designs, model representation, design generation, diagnostics, contrasts, and aliasing.",
+        "ja": "因子で表される実験計画の分散分析を扱う資料。応答変数を因子水準で説明するモデル表現、実験計画の生成、診断、コントラスト、エイリアシングを解説し、設計実験の統計モデル化と解析の計算的基盤を示す。",
+        "en": "A reference on analysis of variance for factor-based experimental designs. It explains model representations for responses in terms of factor levels, design generation, diagnostics, contrasts, and aliasing, providing a computational foundation for statistical modelling and analysis of designed experiments.",
         "de": "Kapitel 5, „Analysis of Variance; Designed Experiments“, aus *Statistical Models in S*. Es behandelt die ANOVA für faktorbasierte Versuchspläne, die Modelldarstellung, die Erzeugung von Versuchsplänen, Diagnostik, Kontraste und Aliasstrukturen.",
         "es": "Capítulo 5, «Analysis of Variance; Designed Experiments», de *Statistical Models in S*. Trata el ANOVA para diseños experimentales basados en factores, la representación de modelos, la generación de diseños, el diagnóstico, los contrastes y la aliasación.",
         "fr": "Chapitre 5, « Analysis of Variance; Designed Experiments », de *Statistical Models in S*. Il traite de l'ANOVA pour les plans expérimentaux définis par des facteurs, de la représentation des modèles, de la génération des plans, du diagnostic, des contrastes et de l'aliasage.",
@@ -1219,8 +1219,8 @@
     },
     "choi2011_lordif": {
       "note": {
-        "ja": "順序ロジスティック回帰と項目反応理論を反復的に組み合わせ、差異項目機能（DIF）を検出するRパッケージlordifの解説論文。群別項目パラメータによるtrait scoreの調整と、Monte Carloシミュレーションによる判定基準の構築を扱う。",
-        "en": "A paper describing the lordif R package, which iteratively combines ordinal logistic regression and item response theory to detect differential item functioning (DIF). It covers adjustment of trait scores using group-specific item parameters and Monte Carlo-based criteria.",
+        "ja": "順序ロジスティック回帰と項目反応理論を反復的に組み合わせ、差異項目機能（DIF）を検出するソフトウェアを解説した論文。群別項目パラメータを用いてtrait scoreを反復的に調整し、Monte CarloシミュレーションからDIF統計量と効果量の経験的判定基準を構築する。",
+        "en": "A paper describing software that iteratively combines ordinal logistic regression and item response theory to detect differential item functioning (DIF). It iteratively adjusts trait scores using group-specific item parameters and derives empirical criteria for DIF statistics and effect sizes through Monte Carlo simulations.",
         "de": "Ein Artikel zum R-Paket lordif, das ordinale logistische Regression und Item-Response-Theorie iterativ kombiniert, um Differential Item Functioning (DIF) zu erkennen. Behandelt werden die Anpassung von Merkmalswerten anhand gruppenspezifischer Itemparameter und auf Monte-Carlo-Simulationen beruhende Entscheidungskriterien.",
         "es": "Artículo que describe el paquete lordif de R, que combina iterativamente la regresión logística ordinal y la teoría de respuesta al ítem para detectar el funcionamiento diferencial de los ítems (DIF). Trata el ajuste de las puntuaciones del rasgo mediante parámetros de ítem específicos por grupo y criterios basados en simulaciones de Monte Carlo.",
         "fr": "Article décrivant le package R lordif, qui combine de manière itérative la régression logistique ordinale et la théorie de réponse à l'item pour détecter le fonctionnement différentiel des items (DIF). Il traite de l'ajustement des scores de trait à l'aide de paramètres d'item propres aux groupes et de critères fondés sur des simulations de Monte-Carlo.",
