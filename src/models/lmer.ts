@@ -774,8 +774,12 @@ export function lmerWithCriterion(formula: string, data: DataFrame, options: Lme
   };
   const thetaLarge = s.theta.map((_, j) => (s.lower[j] === 0 ? 1e8 : 0));
   let large = Infinity;
+  // (not under REML with n − p = 1, whose criterion is the same for every θ (D1551, below): its value at θ 1e8 carries
+  // the rounding of that size, which came out 2e-4 below the one found on 5 rows of y ~ A * B + (1 | S), and the fit was
+  // this error where lme4 fits with the warning of the flat criterion; 1.48.0 B3b, experiments/w148/b3b/log.md)
+  const flatReml = reml && n - p === 1;
   try {
-    large = criterionAt(thetaLarge);
+    if (!flatReml) large = criterionAt(thetaLarge);
   } catch {
     // (the penalised least-squares matrix not positive definite in double at that theta: no evidence)
   }
