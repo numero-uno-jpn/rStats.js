@@ -8508,10 +8508,33 @@
         ],
         "issues": [
           {
-            "field": "journal title / page range / DOI",
+            "field": "publisher page range and DOI scope",
             "existingValue": "Journal of the Royal Statistical Society, 98(1), 39–82; DOI 10.2307/2342435",
-            "proposedValue": "Journal of the Royal Statistical Society, 98(1), 39–54; DOI 10.1111/j.2397-2335.1935.tb04208.x",
-            "explanation": "The publisher's official record identifies the article as The Logic of Inductive Inference, pages 39–54, with the publisher DOI shown. The protected record's page range and DOI do not match this article."
+            "proposedValue": "For Fisher's article itself, cite Journal of the Royal Statistical Society, 98(1), 39–54 (1935), DOI 10.1111/j.2397-2335.1935.tb04208.x. Treat pages 55–82 as the separately published discussion.",
+            "explanation": "The official Oxford Academic issue contents separate Fisher's article (pages 39–54) from the discussion (pages 55–82), with a distinct publisher DOI for the discussion. The JSTOR record under 10.2307/2342435 spans pages 39–82 and therefore appears to combine the article with its discussion. The existing DOI is not invented, but its page span does not isolate Fisher's article; the publisher's article-level citation is more precise.",
+            "evidence": [
+              {
+                "source": "Oxford Academic (official journal publisher)",
+                "url": "https://academic.oup.com/jrsssa/article/98/1/39/7096012",
+                "checkedOn": "2026-12-21",
+                "supports": "Fisher's article title, author, volume 98, issue 1, pages 39–54, and publisher DOI 10.1111/j.2397-2335.1935.tb04208.x.",
+                "notes": "Article-level record."
+              },
+              {
+                "source": "Oxford Academic (official issue contents)",
+                "url": "https://academic.oup.com/jrsssa/issue/98/1",
+                "checkedOn": "2026-12-21",
+                "supports": "The article occupies pages 39–54; the discussion is separately listed at pages 55–82 with DOI 10.1111/j.2397-2335.1935.tb04209.x.",
+                "notes": "Confirms that pages 55–82 are the separate discussion."
+              },
+              {
+                "source": "JSTOR",
+                "url": "https://www.jstor.org/stable/2342435",
+                "checkedOn": "2026-12-21",
+                "supports": "The existing stable identifier is associated with the combined 39–82 record, explaining the current page span.",
+                "notes": "Retained as evidence of the legacy identifier's scope."
+              }
+            ]
           }
         ],
         "evidence": [
@@ -8519,8 +8542,22 @@
             "source": "Oxford Academic (official journal publisher)",
             "url": "https://academic.oup.com/jrsssa/article/98/1/39/7096012",
             "checkedOn": "2026-12-21",
-            "supports": "Title, author, journal, volume, issue, pages 39–54, and publisher DOI.",
-            "notes": "The publisher's record identifies the article as The Logic of Inductive Inference, not by the metadata currently recorded."
+            "supports": "Fisher's article title, author, volume 98, issue 1, pages 39–54, and publisher DOI 10.1111/j.2397-2335.1935.tb04208.x.",
+            "notes": "Article-level record."
+          },
+          {
+            "source": "Oxford Academic (official issue contents)",
+            "url": "https://academic.oup.com/jrsssa/issue/98/1",
+            "checkedOn": "2026-12-21",
+            "supports": "The article occupies pages 39–54; the discussion is separately listed at pages 55–82 with DOI 10.1111/j.2397-2335.1935.tb04209.x.",
+            "notes": "Confirms that pages 55–82 are the separate discussion."
+          },
+          {
+            "source": "JSTOR",
+            "url": "https://www.jstor.org/stable/2342435",
+            "checkedOn": "2026-12-21",
+            "supports": "The existing stable identifier is associated with the combined 39–82 record, explaining the current page span.",
+            "notes": "Retained as evidence of the legacy identifier's scope."
           }
         ]
       },
