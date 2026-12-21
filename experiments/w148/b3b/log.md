@@ -88,3 +88,8 @@
   fuzzMixedNew と同じ)・D1567・D1571・D0988・D0548・D1095・D1551・D1093・D1094・D1092・D0565・D0558・D0559・D1536・D1102・
   D0618・ブートストラップの当て直し (fuzzMixedNew の replicates を写した)、ranova・step の当て直しの止まり方 (1e-3)、境界の
   項の LRT の p 値 (1 の近く)。
+
+## 2026-12-22 — 全体の試験 1 回目 (Node 24、計算の直しの後、984aeeaf1 と TSDoc)
+
+- 13821 件のうち失敗 11: 新しい試験 fuzz1351-mixed-w148* (fixture がまだない) と fuzzCoverage (todo の未記入)。ほかの計算の
+  試験の失敗は 0 (lmer・glmer・mixedSubset・lmerStep・lmerTest の直しでの退行なし)。
