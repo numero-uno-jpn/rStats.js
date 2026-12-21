@@ -846,6 +846,7 @@
     "tests": [
       "test/check1351Fixes-p2.test.ts",
       "test/corFrame.test.ts",
+      "test/corFrameFuzz.test.ts",
       "test/core129multivariate.test.ts",
       "test/degenerate134-mvsmooth.test.ts",
       "test/fuzz1351-multivariate-basic.test.ts",

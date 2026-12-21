@@ -855,6 +855,7 @@
       "test/meta134.test.ts",
       "test/meta1443.test.ts",
       "test/metaEdge120.test.ts",
+      "test/netmetaExponentiate.test.ts",
       "test/unresolved147.test.ts"
     ],
     "fixtures": [

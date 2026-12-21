@@ -35,7 +35,8 @@
 //   function        anything callable (callbacks, SplineFunction)
 //   builtin         another object type of the standard library (Map, Set, Date, RegExp, Promise)
 //   result          a result of the library given back to it (a fitted model, a test result): an interface or alias
-//                   whose name ends in Result, Fit, Summary, Table or Grid (EmmGrid) or is QR (qr's decomposition), or a parameter
+//                   whose name ends in Result, Fit, Summary, Table or Grid (EmmGrid) or is QR (qr's decomposition) or
+//                   NamedMatrix (cov2cor's named matrix, 1.48.0), or a parameter
 //                   named fit, object or model
 //   anyOrUnknown    any, unknown or object: no keys to check (but an interface of the library without members, such as
 //                   GlmerSummaryOptions, is an options object that takes no key)
@@ -61,7 +62,8 @@ const write = args.includes("--write") || args.includes("--dry-run");
 const dryRun = args.includes("--dry-run");
 
 const TYPED_ARRAY = /^(Float(16|32|64)|Int(8|16|32)|Uint(8|16|32)|Uint8Clamped|BigInt64|BigUint64)Array$|^(ArrayBuffer|SharedArrayBuffer|DataView)$/;
-const RESULT_NAME = /(Result|Fit|Summary|Table|Grid)$|^QR$/;
+// (NamedMatrix: cov, cor and covWt of a data frame given to cov2cor, 1.48.0)
+const RESULT_NAME = /(Result|Fit|Summary|Table|Grid)$|^QR$|^NamedMatrix$/;
 const RESULT_PARAM = new Set(["fit", "object", "model"]);
 const MAX_DEPTH = 6;
 

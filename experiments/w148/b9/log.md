@@ -71,3 +71,48 @@
   既存の配列の全件で行列の形と同じ値になることを確かめる変態試験にした (推奨: 計算は行列と同じ道を通るので、R の実行を増やさずに
   全部の軸を覆える。ほかの案: データフレームの配列を新しく作って R で流す)。(4) cov のエラーの文は R の stopifnot の文のまま。
   (5) covWt の center は名前のない number[] のまま (R は名前つき)。format() は名前なしで「center 3, 3.2, 5.4」と出る。
+
+### 項目 3: netmeta の format() と exponentiate
+
+- c04-netmeta-format.mts: 変更前は netmeta の結果に family がなく、generic の表示。exponentiate を渡しても同じ出力 (Studio の報告どおり)。
+- 03a-help-netmeta.R/.txt: netmeta の sm (要約指標の文字列)、backtransf (print・netsplit・netleague の引数、既定 TRUE、OR なら
+  オッズ比で出す)。
+- 03-netmeta-backtransf.R/.txt: Studio の例を sm "OR" と "MD" で。print・summary・netsplit・netleague の backtransf TRUE/FALSE。
+  - print: 比の指標では推定値と区間を exp (B 0.8092 [0.6833; 0.9583])、z・p はそのまま。backtransf = FALSE は "logOR"。
+    summary の「Original data」の TE は変換しない。"MD" は backtransf TRUE でも変換しない。
+  - netsplit: nma・direct・indir. を exp、差は RoR = exp(差)。z・p はそのまま。
+  - netleague: 推定値と区間を exp してから丸め・整形 ("1.2358 [1.0435; 1.4634]")。
+- 03b-netmeta-sm-metareg.R/.txt: sm を渡さないと fit$sm は ""。netleague の文字列 (rStats.js の既定 digits 2・"("・" to " と netmeta の既定)
+  を backtransf TRUE/FALSE で。metabias・metareg: ヘルプに backtransf はなく、metareg のヘルプは "results are not back-transformed in
+  printouts" と書く。metabias の出力 (t・df・p・bias estimate) にも比の尺度にする値はない → **「今のまま」は正しい** (Studio の理解どおり)。
+- 実装:
+  - netmeta に選択肢 `sm` (文字列、既定 "")、結果に `sm`。netsplit の結果にも `sm` (fit から)。当てはめは変えない。
+  - format(): src/format/families.ts の `networkOnScale` が netmeta・netsplit の結果を見分け、exponentiate が効くとき推定値と区間の
+    行列 (TE・lower・upper の common・random、prediction、direct) と netsplit の TE・lower・upper を exp した写しを作る (標準誤差・
+    z・p・入力の TE はそのまま)。表示は今までの generic の配置のまま、先頭に「summary measure」(OR、never で lnOR、sm なしで
+    always なら exp(TE))。
+  - netleague に選択肢 `exponentiate` (auto・always・never、既定 auto = netmeta の backtransf TRUE)。結果が文字の表なので format() では
+    変換できないため、netleague 自身の選択肢にした。
+  - 決まりの追加 (コーディネーター): format()・print()・toBlocks() に exponentiate を "always" か "never" (または backtransf: false) で
+    渡し、どの layout もそれを使わなかったら RangeError。meta の結果・metacum・metainf・subgroup・trimfill (既存の family が
+    measureLabel・backtransforms を呼ぶ) と netmeta・netsplit が使う。"auto" と backtransf: true は既定なのでエラーにしない。
+- c05-netmeta-exp.mts/.txt: rStats.js の出力。netleague の文字列は R の 4 通りと文字まで一致。
+- c06-netsplit-diff.mts/.txt: netsplit の indirect と compare は対数の尺度で R と最大 1.8e-14 違う (既存の back-calculation の桁落ち、
+  今回の変更と関係ない)。そのため新しい試験の netsplit の許容は相対 5e-14 にした (理由をコメントに)。
+- 試験: oracle/netmetaBacktransf.R → test/fixtures/netmetaBacktransf.json、test/netmetaExponentiate.test.ts (sm、exp の行列は相対 1e-14、
+  netsplit、netleague の 4 通り、metareg・metabias・netleague の表・tTest・行列・数でのエラー、対応する結果ではエラーにならない)。
+  網羅: 04-netleague-backtransf-gen.mjs が fuzz1351-tests-Cnet の netleague 70 件の入力を埋め込んだ R (04-netleague-backtransf.R)
+  と oracle (oracle/netleagueBacktransf.R) を書く。sm "OR"・backtransf TRUE の R と rStats.js (exponentiate auto) を照合
+  (test/netleagueBacktransfFuzz.test.ts)。既知の差は対数の尺度の配列と同じ (D0809・D0401・D1349)。
+- 差異 **D1566** (design-choice): netmeta の backtransf の代わりに format() と netleague の exponentiate、"always" は netmeta にない。
+- 手引き 12 章 (英日) の選択肢の表の exponentiate・backtransf の行を直した。
+- 判断:
+  (1) netleague は文字の表を返すので、format() の exponentiate は効かせられない。netleague 自身に `exponentiate` を足し、
+      format(netleague(...), { exponentiate }) はエラー (決まりどおり)。**Studio の理解 (netleague も format() の exponentiate が効く)
+      と違う**: Studio は netleague に `exponentiate` を渡し、format() には渡さない形にする必要がある。ほかの案: netleague の結果を
+      数を持つ object に変える (戻り値の型が変わり、今の使い手を壊す)。
+  (2) 選択肢の名前は R の `backtransf` ではなく `exponentiate` (format() と同じ 3 値。Studio の例は sm がないので "always" が要る)。
+      ほかの案: R と同じ `backtransf: boolean` (always ができない)。
+  (3) 明示した "auto" はエラーにしない (既定の値なので)。ほかの案: "auto" も明示ならエラー。
+  (4) netmeta の format() の配置は R の print (参照の治療との比較の表) に寄せず、今の generic の配置のまま値だけ変えた。
+      ほかの案: R の print に似た family の layout を作る (大きい)。

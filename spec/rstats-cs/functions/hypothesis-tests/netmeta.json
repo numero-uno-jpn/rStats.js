@@ -281,6 +281,24 @@
                   "tsType": "typescript",
                   "type": "typescript"
                 }
+              },
+              {
+                "id": "sm",
+                "type": "string",
+                "required": false,
+                "tsType": "string",
+                "default": "",
+                "description": "The summary measure of TE, as netmeta's `sm` (\"OR\", \"RR\", \"HR\", \"MD\", \"SMD\", ...; 1.48.0). It does not change the\nfit; with a ratio measure (OR, RR, HR, IRR, ROM) TE is on the log scale and {@link format } and {@link netleague}\nshow the estimates exponentiated by default (netmeta's `backtransf = TRUE`). Default \"\" (none).",
+                "provenance": {
+                  "default": "typescript",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                },
+                "conditional": "always",
+                "constraints": []
               }
             ],
             "provenance": {
@@ -439,6 +457,20 @@
         "type": "number",
         "tsType": "number",
         "description": "The number of contrasts (pairwise comparisons) in the data.",
+        "required": true,
+        "provenance": {
+          "description": "tsdoc",
+          "id": "typescript",
+          "required": "typescript",
+          "tsType": "typescript",
+          "type": "typescript"
+        }
+      },
+      {
+        "id": "sm",
+        "type": "string",
+        "tsType": "string",
+        "description": "The summary measure (`options.sm`, netmeta's `sm`; \"\" when not given, as netmeta). It only labels the results: with\na ratio measure (OR, RR, HR, IRR, ROM) {@link format } and {@link netleague} show the estimates exponentiated by\ndefault, as netmeta's printouts with `backtransf = TRUE` (1.48.0).",
         "required": true,
         "provenance": {
           "description": "tsdoc",
@@ -1218,6 +1250,15 @@
           "description": "For netmeta, confidence, level, strictly, between must first be resolved through a formula, column mapping, or factor construction. The preflight DSL receives the formula/data object but has no formula parser or dynamic column lookup, so it cannot safely identify the exact observations or groups that produce \"Argument 'level' must be a numeric between 0 and 1.\".",
           "provenance": "llm"
         }
+      },
+      {
+        "when": "options.sm is not a string",
+        "message": "netmeta: 'sm' must be a string",
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "choice-validation",
+          "description": "A type check of an option's value; the ordinary option validation of a form covers it."
+        }
       }
     ],
     "warnings": [
@@ -1498,6 +1539,7 @@
       "test/metaEdge120.test.ts",
       "test/metaLevel121.test.ts",
       "test/netmeta.test.ts",
+      "test/netmetaExponentiate.test.ts",
       "test/options134.test.ts",
       "test/plot.test.ts",
       "test/plotEdge121.test.ts",

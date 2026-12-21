@@ -178,7 +178,7 @@
                 "type": "string",
                 "required": false,
                 "tsType": "\"always\" | \"auto\" | \"never\"",
-                "description": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never keeps the original scale. Default auto.",
+                "description": "Meta-analysis effect scale: auto exponentiates known ratio measures only; always exponentiates all TE and CI; never\nkeeps the original scale. Default auto. It applies to meta's results, metacum, metainf, subgroups, trimfill and (from\n1.48.0) netmeta and netsplit (whose estimates and limits it exponentiates; see `netleague`'s own `exponentiate` for\nthe league table); \"always\" or \"never\" for any other result (metareg, metabias, a test, a model) is a RangeError\n(1.48.0; before, it was ignored).",
                 "acceptedValues": [
                   "auto",
                   "always",
@@ -422,6 +422,15 @@
           "code": "unsupported-structure",
           "description": "The invalid field is a dynamically enumerated key inside options.locale. The DSL can read named paths but cannot enumerate an object's own keys to compare them with the locale schema.",
           "provenance": "llm"
+        }
+      },
+      {
+        "when": "options.exponentiate is \"always\" or \"never\" (or options.backtransf is false) and no layout of the value uses it: a result other than meta's, metacum, metainf, subgroups, trimfill, netmeta and netsplit (1.48.0)",
+        "message": "'exponentiate' (\"always\") applies to meta-analyses (meta's results, metacum, metainf, subgroups, trimfill, netmeta, netsplit) only; leave it out for this result",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Whether a value is a meta-analysis result is decided by the shape of the value, which the restricted preflight DSL does not inspect."
         }
       }
     ],
@@ -726,6 +735,7 @@
     "tests": [
       "test/format.test.ts",
       "test/formatWarnings.test.ts",
+      "test/netmetaExponentiate.test.ts",
       "test/warningAudit.validate.test.ts"
     ],
     "fixtures": [],

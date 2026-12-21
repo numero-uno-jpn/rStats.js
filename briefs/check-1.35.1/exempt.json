@@ -580,6 +580,16 @@
       "fn": "survreg",
       "key": "confLevel",
       "reason": "rStats.js's own option, not used by the fit (its TSDoc: the table has no intervals); R's survreg has none (1.47.0 W4)"
+    },
+    {
+      "fn": "netmeta",
+      "key": "sm",
+      "reason": "a label of the fit (netmeta's sm names the measure; the fit does not change: test/netmetaExponentiate.test.ts). What it does, the back transformation of netleague, is compared with netmeta's backtransf on the 70 netleague cases of fuzz1351-tests-Cnet with sm \"OR\" (test/netleagueBacktransfFuzz.test.ts, oracle/netleagueBacktransf.R; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "key": "exponentiate",
+      "reason": "compared outside the covering arrays' fixtures (1.48.0 B9): \"auto\" with sm \"OR\" against netmeta's backtransf = TRUE on the 70 netleague cases of fuzz1351-tests-Cnet, all their levels (test/netleagueBacktransfFuzz.test.ts, oracle/netleagueBacktransf.R); \"never\" is the scale of TE, the array's own cases (and \"auto\" without sm); \"always\" has no counterpart in netmeta (its backtransf exponentiates the ratio measures only)"
     }
   ],
   "values": [
@@ -4790,6 +4800,238 @@
         "nMax": "*"
       },
       "reason": "dates is rStats.js's own (exempt above): its pairs have nothing in R to compare with"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "random": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "digits": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "bracket": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "separator": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@constant": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@na": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@offset": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@optionsCombined": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@outlier": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@pow2": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@scaleHuge": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@scaleTiny": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@smallN": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netleague",
+      "levels": {
+        "exponentiate": "*",
+        "@ties": "*"
+      },
+      "reason": "netleague's exponentiate (exempt above): its pairs are those of the 70 netleague cases of fuzz1351-tests-Cnet run again with sm \"OR\" and exponentiate \"auto\" against netmeta's backtransf (test/netleagueBacktransfFuzz.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "referenceGroup": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "level": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "levelMa": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "levelPredict": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "tau2": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@constant": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@na": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@offset": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@optionsCombined": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@outlier": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@pow2": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@scaleHuge": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@scaleTiny": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@smallN": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
+    },
+    {
+      "fn": "netmeta",
+      "levels": {
+        "sm": "*",
+        "@ties": "*"
+      },
+      "reason": "netmeta's sm (exempt above) only labels the fit: the fit is the same with any sm (test/netmetaExponentiate.test.ts; 1.48.0 B9)"
     }
   ]
 }

@@ -2175,7 +2175,7 @@
    ],
    "netmeta": [
     26,
-    "ec45f6e9354e"
+    "d56f6d3238cc"
    ],
    "numDEpi": [
     47,
@@ -31937,7 +31937,7 @@
     "single",
     "largeN"
    ],
-   "factors": 14,
+   "factors": 15,
    "groups": 0,
    "pairs": {
     "total": 501,
@@ -32020,7 +32020,7 @@
     "single",
     "largeN"
    ],
-   "factors": 15,
+   "factors": 16,
    "groups": 0,
    "pairs": {
     "total": 810,

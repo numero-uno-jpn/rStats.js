@@ -571,8 +571,9 @@
   "verification": {
     "tests": [
       "test/cor.test.ts",
-      "test/fuzz1351-descriptive-basic.test.ts",
-      "test/corFrame.test.ts"
+      "test/corFrame.test.ts",
+      "test/corFrameFuzz.test.ts",
+      "test/fuzz1351-descriptive-basic.test.ts"
     ],
     "fixtures": [],
     "oracle": [],
