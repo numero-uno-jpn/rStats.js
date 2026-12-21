@@ -158,3 +158,4 @@
 - 1 回目: 1174 ファイル、2 件失敗 (13694 通過)。(1) test/differences.test.ts: D1566 の自動の tag area:output (format の分類) が
   taxonomy にない → D1566 の functions から format を外した (D1565 の rFunctions も stats::cor・stats::cov にして pkg:pROC の誤りを
   消した)。(2) test/docExamples.test.ts: covWt の TSDoc の例の `values: [...]` が読めない → 値を書いた。どちらも直して該当の試験は通過。
+- 2 回目 (直した後、HEAD の上で): 1173 ファイル通過・1 skipped、13696 通過・4 expected fail・36 skipped、**失敗 0**。
