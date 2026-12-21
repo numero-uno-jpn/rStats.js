@@ -28,6 +28,20 @@ The imported bibliography is a valuable starting corpus, not a claim that every 
 
 From the repository root, run `node scripts/validate-reference-data.mjs`. The validator checks both new JSON Schemas, confirms that the YAML and normalized index contain the same unique IDs, checks that the review ledger covers every reference, verifies locale references and completed-translation text, and flags explicit identifiers or URLs duplicated in annotation text. It does not modify the protected bibliography or API crosswalk.
 
+## Final completion check (required before sign-off)
+
+The bibliographic screening, annotation review, and eight-language translation work are substantively complete. **Formal completion sign-off is still pending the official validator run.** The custom structural and cross-reference checks performed during this work are not a substitute for this final check.
+
+Before declaring this work fully complete, run the following command from the repository root on the final branch state:
+
+```sh
+node scripts/validate-reference-data.mjs
+```
+
+Confirm that the command exits successfully with no validation errors. If it reports errors, investigate and fix the underlying issues in the permitted locale/review data or documentation, then rerun the validator. Do not modify the protected `references.yaml`, `references-index.json`, or `api-reference-map.json` as part of this final check.
+
+After a successful run, record the command, successful result, date, and validated commit SHA in the project work record (or an appropriate validation record) before giving final sign-off. Until that evidence is recorded, describe the status as **content/review complete; official validation pending**, not fully validated.
+
 ## How to use it
 
 1. Search the YAML by method name, statistical term, author, DOI, or record ID.
