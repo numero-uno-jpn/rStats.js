@@ -922,7 +922,7 @@ take_control <- function(o) {
 # R's control from the recorded list: lme4's defaults of check.conv.singular's action ("message") and tolerance (1e-4)
 # filled in where the row gives one of them (experiments/w148/b3/08-control-help.txt), the tight optimiser added
 r_control <- function(ctl, glmm) {
-  if (!is.null(ctl$check.conv.singular)) {
+  if (is.list(ctl$check.conv.singular)) {
     s <- ctl$check.conv.singular
     ctl$check.conv.singular <- list(action = if (is.null(s$action)) "message" else s$action, tol = if (is.null(s$tol)) 1e-4 else s$tol)
   }
@@ -952,11 +952,12 @@ lmer_rec <- function(fit, head = NULL) {
 }
 HEAD <- function(mode) if (mode == "large") 20 else NULL
 levels_of <- function(A) { lv <- sort(unique(A)); pick(list(rev(lv), lv[-1], c(lv, "a9"))) }
-fz_lmer <- function(row, mode = "normal") {
+fz_lmer <- function(row, mode = "normal", singular = NULL) {
   f <- with_singular(LFORM[[row[["form"]]]], row)
   D <- data_of(row, mode)
   n <- nrow(D)
   o <- take_control(fz_opts("lmer.w148", row))
+  if (!is.null(singular)) o$control$check.conv.singular <- singular
   if (row[["contrasts"]] == "given") o$contrasts <- list(A = pick(c("contr.sum", "contr.helmert")))
   DD <- D
   if (row[["levels"]] == "given") { lv <- levels_of(D$A); o$levels <- list(A = I(lv)); DD$A <- factor(DD$A, levels = lv) }
@@ -996,7 +997,7 @@ famobj <- function(fam, link) {
 # their linear predictors by the family's link (log where the family and link do not go together, R refusing those, or
 # where the link does not take the starting means)
 start_means <- function(fam, y) switch(if (fam == "default") "gaussian" else fam, binomial = (y + 0.5) / 2, poisson = y + 0.5, y)
-fz_glmer <- function(row, mode = "normal") {
+fz_glmer <- function(row, mode = "normal", singular = NULL) {
   fam <- row[["family"]]
   link <- if (row[["link"]] == "default") NULL else row[["link"]]
   resp <- GRESP[[fam]]
@@ -1007,6 +1008,7 @@ fz_glmer <- function(row, mode = "normal") {
   F <- tryCatch(famobj(fam, link), error = function(e) NULL)
   D$eta0 <- tryCatch(suppressWarnings(F$linkfun(D$mu0)), error = function(e) log(D$mu0))
   o <- take_control(fz_opts("glmer.w148", row))
+  if (!is.null(singular)) o$control$check.conv.singular <- singular
   if (row[["contrasts"]] == "given") o$contrasts <- list(A = pick(c("contr.sum", "contr.helmert")))
   DD <- D
   if (row[["levels"]] == "given") { lv <- levels_of(D$A); o$levels <- list(A = I(lv)); DD$A <- factor(DD$A, levels = lv) }
@@ -1335,6 +1337,26 @@ for (fn in names(FZ_ARRAYS)) {
   message("large ", fn)
   fz_oneway(fn, w$maker, "large", 1481070 + 100 * match(fn, names(FZ_ARRAYS)), w$cyc, if (is.null(w$grid)) character(0) else w$grid, if (is.null(w$large)) character(0) else w$large,
     if (is.null(w$base)) character(0) else w$base)
+}
+
+# ---- the singular-fit check given as its action alone (control = list(check.conv.singular = "warning")), each action
+# once, for lmer and glmer (binomial): the rows of the arrays give it as a list of action and tolerance ----
+ACTIONS <- c("ignore", "message", "stop", "warning")
+if (!nzchar(ONLY) || grepl(ONLY, "singular")) {
+  message("singular as an action")
+  for (fn in c("lmer.w148", "glmer.w148")) {
+    fac <- FZ_ARRAYS[[fn]]$factors
+    for (i in seq_along(ACTIONS)) {
+      row <- setNames(ifelse(startsWith(fac, "@"), "no", "default"), fac)
+      if (fn == "glmer.w148") row[["family"]] <- "binomial"
+      FZ_ROW <<- row
+      FZ_SEED <<- 1481200 + 10 * match(fn, names(FZ_ARRAYS)) + i
+      FZ_SET <<- NULL
+      set.seed(FZ_SEED)
+      ONEWAY[[fn]]$maker(row, "normal", ACTIONS[i])
+    }
+  }
+  FZ_ROW <<- NULL
 }
 
 emit(packages = list(lme4 = as.character(packageVersion("lme4")), lmerTest = as.character(packageVersion("lmerTest")), pbkrtest = as.character(packageVersion("pbkrtest"))))
