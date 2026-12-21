@@ -182,18 +182,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "agresti2002": {
@@ -365,18 +365,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "ahrens_dieter1982_gamma": {
@@ -404,18 +404,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "ahrens_dieter1982_poisson": {
@@ -528,18 +528,34 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Annotation / attribution of PRESS",
+            "existingValue": "The 1974 paper is described as a source for PRESS / leave-one-out prediction error without distinguishing the earlier source.",
+            "proposedValue": "Describe the 1974 article as extending PRESS to a broader class of predictors, and identify Allen (1971), Technical Report 23, as the earlier source cited by the article.",
+            "explanation": "The full text defines PRESS for the augmented prediction procedure and explicitly states that this is an extension of PRESS defined in reference [2], Allen (1971), Technical Report 23. The 1974 article is relevant methodological background but is not the original introduction of PRESS.",
+            "evidence": [
+              {
+                "source": "Technometrics full text (author-hosted scan)",
+                "url": "https://stat.cmu.edu/technometrics/70-79/VOL-16-01/v1601125.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The 1974 article defines PRESS(D) and states that it extends the PRESS defined in Allen (1971), Technical Report 23.",
+                "notes": "See the PRESS definition and discussion on printed page 127, and reference [2] on the same page. The article is a valid extension source; the earlier report is the original source identified by the paper."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "amemiya1984": {
@@ -822,18 +838,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "ansari_bradley1960": {
@@ -1498,18 +1514,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bandara_hyndman_bergmeir2021": {
@@ -1978,18 +1994,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "begg_mazumdar1994": {
@@ -2311,18 +2327,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "benton_krishnamoorthy2003": {
@@ -2350,18 +2366,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "bernaards2005": {
@@ -2467,18 +2483,18 @@
         ]
       },
       "annotation": {
-        "status": "in_progress",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "birch1964": {
