@@ -26,9 +26,15 @@
 //
 // Re-running is idempotent: an existing entry with the same hash is kept as it is; keys that no longer exist are
 // removed. Duplicate keys stop the script with the key in the message.
+//
+// A key that moved to another category (its reflection got a @category, or changed it) keeps its translation: the
+// previous entries of every file are looked up when the key's own file has none. A file of docs/ja/api whose category
+// no longer exists (other.json once every reflection has a category) is removed, and the script checks at the end
+// that no key is in two files: typedoc-ja-plugin.mjs, and with it the Pages build of the Japanese API, stops on such a
+// key (1.47.0: other.json kept ReportEffectSize and ReportStyle after they moved to output.json).
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,6 +88,13 @@ function main(tmpDir) {
   }
 
   mkdirSync(outDir, { recursive: true });
+  // The previous entries of every file, for keys that moved between categories.
+  const previousAll = new Map();
+  for (const name of entryFiles()) {
+    for (const [key, entry] of Object.entries(JSON.parse(readFileSync(join(outDir, name), "utf8")))) {
+      if (!previousAll.has(key)) previousAll.set(key, entry);
+    }
+  }
   const rows = [];
   for (const g of groups) {
     const next = new Map();
@@ -92,11 +105,27 @@ function main(tmpDir) {
     }
     const file = join(outDir, `${g.slug}.json`);
     const previous = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
-    const merged = mergeEntries(previous, next);
+    const merged = mergeEntries(previous, next, previousAll);
     if (Object.keys(merged).length === 0 && !existsSync(file)) continue;
     const body = JSON.stringify(merged, null, 2) + "\n";
     if (!existsSync(file) || readFileSync(file, "utf8") !== body) writeFileSync(file, body, "utf8");
     rows.push({ slug: g.slug, entries: merged });
+  }
+
+  // Files of categories that no longer exist: their keys are now in other files, or gone.
+  for (const name of entryFiles()) {
+    if (slugs.has(name.slice(0, -".json".length))) continue;
+    const n = Object.keys(JSON.parse(readFileSync(join(outDir, name), "utf8"))).length;
+    rmSync(join(outDir, name));
+    console.log(`removed ${name} (${n} entries): its category no longer exists`);
+  }
+  // No key may be in two files (typedoc-ja-plugin.mjs stops on one).
+  const owner = new Map();
+  for (const name of entryFiles()) {
+    for (const key of Object.keys(JSON.parse(readFileSync(join(outDir, name), "utf8")))) {
+      if (owner.has(key)) throw new Error(`key ${key} is in both ${owner.get(key)} and ${name}`);
+      owner.set(key, name);
+    }
   }
 
   console.log(`${"file".padEnd(48)} ${"entries".padStart(8)} ${"untranslated".padStart(13)} ${"stale".padStart(7)} ${"placeholders".padStart(13)}`);
@@ -117,12 +146,18 @@ function runTypeDoc(tmpDir) {
   return JSON.parse(readFileSync(json, "utf8"));
 }
 
-// Keeps ja and the stale flag of entries whose hash did not change; takes the new en when it did.
-function mergeEntries(previous, next) {
+// The entry files of docs/ja/api (every .json there), sorted.
+function entryFiles() {
+  return readdirSync(outDir).filter((name) => name.endsWith(".json")).sort();
+}
+
+// Keeps ja and the stale flag of entries whose hash did not change; takes the new en when it did. A key without an
+// entry in its own file takes the one it had in another file (it moved category).
+function mergeEntries(previous, next, previousAll) {
   const out = {};
   for (const key of [...next.keys()].sort()) {
     const { en, hash } = next.get(key);
-    const old = previous[key];
+    const old = previous[key] ?? previousAll.get(key);
     if (!old) {
       out[key] = { hash, en, ja: "" };
     } else if (old.hash === hash) {

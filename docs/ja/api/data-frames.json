@@ -305,9 +305,9 @@
     "ja": "グループごとの数値に適用する関数です。"
   },
   "aggregate(0)#@param options": {
-    "hash": "abd982d18422",
-    "en": "See {@link AggregateOptions} (the order of the groups).",
-    "ja": "{@link AggregateOptions} を参照してください (群の順序)。"
+    "hash": "0149c988da69",
+    "en": "See {@link AggregateOptions}; controls the ordering of group levels and other aggregation settings.",
+    "ja": "{@link AggregateOptions} を参照してください。群の水準の順序などの集計の設定を制御します。"
   },
   "aggregate(0)#summary": {
     "hash": "b827026f3cec",
@@ -330,9 +330,9 @@
     "ja": "グループごとの数値に適用する関数です。"
   },
   "aggregate(1)#@param options": {
-    "hash": "abd982d18422",
-    "en": "See {@link AggregateOptions} (the order of the groups).",
-    "ja": "{@link AggregateOptions} を参照してください (群の順序)。"
+    "hash": "0149c988da69",
+    "en": "See {@link AggregateOptions}; controls the ordering of group levels and other aggregation settings.",
+    "ja": "{@link AggregateOptions} を参照してください。群の水準の順序などの集計の設定を制御します。"
   },
   "aggregate(1)#@param x": {
     "hash": "7512cfbfb4a0",
@@ -410,9 +410,9 @@
     "ja": "⟦code1⟧"
   },
   "naOmit(0)#@param x": {
-    "hash": "eb071deb53c5",
-    "en": "Numeric or categorical vector from which missing values are omitted.",
-    "ja": "欠測値を取り除く、数値またはカテゴリのベクトル。"
+    "hash": "fe2d68dc60ba",
+    "en": "Numeric, string, boolean, or nullable vector from which missing values are omitted.",
+    "ja": "欠測値を取り除く対象となる、数値、文字列、真偽値、または null 許容のベクトルです。"
   },
   "naOmit(0)#summary": {
     "hash": "540527f3ea3c",
@@ -425,9 +425,9 @@
     "ja": "⟦code1⟧"
   },
   "naOmit(1)#@param x": {
-    "hash": "eb071deb53c5",
-    "en": "Numeric or categorical vector from which missing values are omitted.",
-    "ja": "欠測値を取り除く、数値またはカテゴリのベクトル。"
+    "hash": "fe2d68dc60ba",
+    "en": "Numeric, string, boolean, or nullable vector from which missing values are omitted.",
+    "ja": "欠測値を取り除く対象となる、数値、文字列、真偽値、または null 許容のベクトルです。"
   },
   "naOmit(1)#summary": {
     "hash": "540527f3ea3c",
