@@ -28023,18 +28023,68 @@
         ]
       },
       "annotation": {
-        "status": "pending",
-        "issues": []
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Japanese annotation: small-argument method attribution and implementation scope",
+            "existingValue": "The protected Japanese note says the paper's BESSCC source also refers to Temme (1975) as a small-argument method.",
+            "proposedValue": "Describe BESSCC as a region-dependent algorithm: Temme methods for large/moderate arguments, and Miller backward recurrence with a Neumann series for small arguments. State that rStats.js uses selected real-argument methods, not the full BESSCC program or complex-argument routines; attribute the current `temmeIK` series separately to Temme (1976).",
+            "explanation": "The paper's program summary states that large and moderate arguments use Temme's methods, whereas small arguments use Miller's method and a Neumann series for K. The existing annotation incorrectly characterizes the paper's small-argument method as a Temme method. The current `temmeIK` source comment cites Temme (1976), and the rStats implementation only uses selected methods for real arguments.",
+            "evidence": [
+              {
+                "source": "Original Thompson and Barnett article PDF",
+                "url": "https://www.ianthompson.org/papers/Besscc-CPC.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The program summary distinguishes large/moderate-argument Temme methods from the small-argument Miller/Neumann-series branch; the article also describes the Steed-type continued fraction and Wronskian normalization.",
+                "notes": "Author-hosted copy of the 1987 Computer Physics Communications article, especially printed pages 245–251."
+              },
+              {
+                "source": "rStats.js modified Bessel implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/special/besselIK.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "`cf2IKScaled` computes scaled Kν and Kν+1 by the Thompson–Barnett Steed-type continued fraction; `cf1IK` computes Iν+1/Iν using Abramowitz & Stegun 9.1.73, and `iPos` obtains Iν using the Wronskian with K.",
+                "notes": "The source comments and call structure distinguish the K continued fraction from the I ratio and normalization."
+              }
+            ]
+          }
+        ]
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "besselI API-reference scope",
+            "existingValue": "The protected crosswalk links both `besselI` and `besselK` to this paper as an algorithm-or-method source; the `besselI` scope describes the Steed continued fraction / adjacent-order method.",
+            "proposedValue": "Keep this paper as the direct source for `besselK`'s `cf2IKScaled` calculation of Kν and Kν+1. For `besselI`, limit the scope to the K/Wronskian dependency; cite Abramowitz & Stegun 9.1.73 for the Iν+1/Iν continued fraction and assess the other I branches separately.",
+            "explanation": "In `besselIK.ts`, `cf2IKScaled` returns Kν and Kν+1. By contrast, `iPos` computes Iν+1/Iν with `cf1IK`, explicitly attributed to Abramowitz & Stegun 9.1.73, and obtains Iν through the Wronskian using K. The 1987 BESSCC paper describes Miller's backward recurrence and Wronskian normalization for I; it does not provide the exact `cf1IK` continued-fraction implementation. The current direct algorithm-source scope for `besselI` is therefore broader than the code supports.",
+            "evidence": [
+              {
+                "source": "Original Thompson and Barnett article PDF",
+                "url": "https://www.ianthompson.org/papers/Besscc-CPC.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The program summary distinguishes large/moderate-argument Temme methods from the small-argument Miller/Neumann-series branch; the article also describes the Steed-type continued fraction and Wronskian normalization.",
+                "notes": "Author-hosted copy of the 1987 Computer Physics Communications article, especially printed pages 245–251."
+              },
+              {
+                "source": "rStats.js modified Bessel implementation",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/src/special/besselIK.ts",
+                "checkedOn": "2026-12-21",
+                "supports": "`cf2IKScaled` computes scaled Kν and Kν+1 by the Thompson–Barnett Steed-type continued fraction; `cf1IK` computes Iν+1/Iν using Abramowitz & Stegun 9.1.73, and `iPos` obtains Iν using the Wronskian with K.",
+                "notes": "The source comments and call structure distinguish the K continued fraction from the I ratio and normalization."
+              }
+            ]
+          }
+        ]
       }
     },
     "thompson_higgins2002": {
