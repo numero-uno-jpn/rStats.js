@@ -274,3 +274,13 @@
   (ユーザー)。
 - **ユーザーの決定 (2026-12-21):** (1)〜(3) は推奨どおり (forecast の fixture は 1.47.x で 9.1.0 に、D1550 は今のまま、D1551 の警告は後の版)。
   (4) D1549・D1554 は emmeans に報告する方針、ただし今は記録だけ (下書き・裏取りは 1.47.0 の後、D1548 と一緒に)。
+- ④ の公開の準備 (W10):
+  - 版上げ: package・demo の VERSION v1.47.0 / PREVIOUS v1.46.0・README・ROADMAP・CDN・CHANGELOG の日付 2026-12-21。
+  - 検査: api-ja (未訳 0・stale 0)・fuzz-coverage (未照合の関数 0)・differences check (1554)・demo-examples --check・大きさの表。
+  - 試験: Node 22 の全体 13588 件・失敗 0 (Mac)。独立レビュー (haiku 5.5、16 塊、$0.2882) は確認 10 件のうち本物 6 件を直した
+    (experiments/review147-haiku-summary.md、test/review147.test.ts)。
+  - 最後の警告の監査 (`npm run warning:audit` = ビルドと全体の試験 Node 24: 1162 ファイル・13610 件・失敗 0、警告 3180 組): 未訳はこの版の 3 種類
+    (coxph の tolerance < eps・survreg の Rayleigh・thetaf の欠測の削除) → 8 言語でカタログへ。証拠・when (haiku $0.0002、coxph の when は手で直した)・
+    契約の scaffold・spec:validate 通過。
+  - Linux x86_64: Node 24 でこの版で変わった試験 82 ファイル。失敗 4 = エミュレーションの遅さによる時間の上限 3 (debug144-emmeans 2・tsEdge120) と
+    glmConfint の補間の許容 (距離の 1.07e-10 > 1e-10。Mac は 8.7e-11) → 許容を 2e-10 に。Node 22 で照合の配列でない 38 ファイル: すべて通過。

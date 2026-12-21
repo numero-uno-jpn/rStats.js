@@ -1,0 +1,108 @@
+
+> @numero-uno-jpn/rstats@1.47.0 warning:audit
+> node scripts/warnings/collect-runtime.mjs /Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/audit/capture.jsonl
+
+
+> @numero-uno-jpn/rstats@1.47.0 build
+> node -e "require('fs').rmSync('dist', { recursive: true, force: true })" && tsc -p tsconfig.build.json && node scripts/bundle.mjs
+
+
+> @numero-uno-jpn/rstats@1.47.0 test
+> vitest run
+
+
+ RUN  v5.0.5 /Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/w147
+
+
+ Test Files  1162 passed (1162)
+      Tests  13610 passed | 35 skipped (13645)
+   Start at  12:43:12
+   Duration  1191.20s (tests 86%, import 9%, transform 4%)
+
+    Isolate  1162 workers spawned · ~92ms startup each (spawn + environment, per file)
+             at least ~15.17s faster with isolate: false — reuses workers across files instead of one per file
+
+Executed 748 TSDoc examples (748 code blocks); 4 js block(s) marked "(not run: ...)" excluded.
+Captured 35478 warning emissions (3180 distinct source/message pairs).
+Capture: /Users/umetaninaoyuki/.claude/jobs/e76da9c2/tmp/audit/capture.jsonl
+
+> @numero-uno-jpn/rstats@1.47.0 test
+> vitest run test/warningAudit.validate.test.ts
+
+
+ RUN  v5.0.5 /Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/w147
+
+ ❯ test/warningAudit.validate.test.ts (2 tests | 1 failed) 1205ms
+   ❯ runtime warning audit (2)
+     × translates and displays every warning emitted by the full Vitest run 1203ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/warningAudit.validate.test.ts > runtime warning audit > translates and displays every warning emitted by the full Vitest run
+AssertionError: expected [ …(42) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "coxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survfitCoxph: For numerical accuracy, tolerance should be < eps",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "survreg: Rayleigh has a fixed scale, user specified value ignored",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 1 missing value deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 2 missing values deleted",
++   "thetaf: 3 missing values deleted",
++   "thetaf: 3 missing values deleted",
++   "thetaf: 3 missing values deleted",
++   "thetaf: 3 missing values deleted",
++   "thetaf: 3 missing values deleted",
++   "thetaf: 3 missing values deleted",
++   "thetaf: 3 missing values deleted",
++ ]
+
+ ❯ test/warningAudit.validate.test.ts:79:26
+     77|       log.mockRestore();
+     78|     }
+     79|     expect(untranslated).toEqual([]);
+       |                          ^
+     80|   });
+     81| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  13:03:08
+   Duration  1.64s (tests 79%, import 11%, transform 10%, setup 1%)
+

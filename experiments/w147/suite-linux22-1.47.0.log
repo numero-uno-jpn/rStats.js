@@ -1,0 +1,309 @@
+v22.23.5
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.5 [39m[90m/work[39m
+
+ [32m✓[39m test/warningInventory.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2539[2mms[22m[39m
+   [32m✓[39m warning inventory baseline (WA6) [2m(13)[22m
+     [33m[2m✓[22m[39m preserves every typed warning placeholder in all eight locale dictionaries[33m 453[2mms[22m[39m
+     [33m[2m✓[22m[39m accounts for every catalog ID in the baseline ledger or its audited supplement[33m 641[2mms[22m[39m
+     [33m[2m✓[22m[39m translates every catalog entry in all eight locales and preserves every placeholder value[33m 897[2mms[22m[39m
+ [32m✓[39m test/formatWarnings.test.ts [2m([22m[2m74 tests[22m[2m)[22m[33m 1050[2mms[22m[39m
+[90mstdout[2m | test/mcreg.test.ts[2m > [22m[2mmcreg[2m > [22m[2mmatches mcr (mcreg, R version 4.6.2 (2026-10-29))
+[22m[39mmcreg: 120 cases (17 errors), 8 closer to the reference than to R
+  max error: Intercept 1.9e-14, Slope 8.4e-14, xmean 1.9e-16, B0jack 9.0e-15, B1jack 8.0e-16, B0 1.6e-14, B1 8.8e-16, sigmaB0 9.5e-15, sigmaB1 5.3e-14, glob.sigma 2.1e-14, nsamples 0.0e+0, weight 6.2e-16, nPos 0.0e+0, nNeg 0.0e+0, max.cusum 0.0e+0
+  1: a Deming covariance of 0 is an error (mcr: NaN)
+  1: CUSUM for a slope of exactly 1: residuals 0 where mcr's tan(atan(1)) leaves them positive (choice 9)
+  1: CUSUM of data scaled by 2^1020: that of the unscaled data (mcr's intercept overflows)
+
+ [32m✓[39m test/unresolved147.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 2352[2mms[22m[39m
+   [32m✓[39m rma.mv: a correlation that ends on a bound is fitted again from the other side (UNRESOLVED-metamv-7) [2m(1)[22m
+     [33m[2m✓[22m[39m GEN on equal estimates: rho +1 with R's log-likelihood, not the lower maximum at -1 (fuzz1351-tests-metamv case 91)[33m 389[2mms[22m[39m
+[90mstdout[2m | test/mcreg.test.ts[2m > [22m[2mmcreg[2m > [22m[2mmatches mcr (mcreg2, R version 4.6.2 (2026-10-29))
+[22m[39mmcreg: 159 cases (8 errors), 0 closer to the reference than to R
+  max error: Intercept 6.3e-14, Slope 5.2e-14, xmean 4.4e-16, B0jack 1.5e-14, B1jack 2.9e-15, B0 2.7e-14, B1 6.5e-15, sigmaB0 9.6e-15, sigmaB1 5.7e-14, glob.sigma 1.9e-15, nsamples 0.0e+0, nPos 0.0e+0, nNeg 0.0e+0, max.cusum 0.0e+0
+  2: PaBaLarge interval undefined (mcr reads past its counts): -Inf and Inf as PaBa
+  4: mcr fails inside its code (PBequi and TS with 2 points left, or a degenerate resample)
+  6: resamples' analytical SEs of PBequi/TS (repeated points): not compared
+
+[90mstdout[2m | test/mcreg.test.ts[2m > [22m[2mmcreg[2m > [22m[2mmatches mcr (mcregEqui, R version 4.6.2 (2026-10-29))
+[22m[39mmcreg: 100 cases (2 errors), 0 closer to the reference than to R
+  max error: Intercept 8.2e-16, Slope 7.8e-16, xmean 3.5e-15, B0 1.2e-15, B1 1.9e-16, glob.sigma 3.7e-16, nsamples 0.0e+0, sigmaB0 9.5e-17, sigmaB1 8.6e-16
+  15: many tied slopes or residuals, seen in part by mcr's rounding: estimates only
+  14: PBequi/TS slope SE 0 in mcr (and intercept NaN): no interval (-Inf, Inf) in rStats.js
+  2: an end of the slope's interval at a vertical pair (mcr: tan(π/2) as a slope): estimates only
+  2: PBequi/TS intercept SE NaN in mcr: no interval (-Inf, Inf) in rStats.js
+  1: resamples' analytical SEs of PBequi/TS (repeated points): not compared
+  2: bootstrap-t of PBequi/TS without nested resamples (the resamples' SEs with repeated points are not mcr's)
+  23: Theil-Sen with ties in x: estimates only (mcr's tie rule there is not consistent)
+  2: mcr's quasilinear Theil-Sen misses the median: the estimates of methodlarge = FALSE
+
+ [32m✓[39m test/naInterp147.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 3033[2mms[22m[39m
+[90mstdout[2m | test/isoMDS.test.ts[2m > [22m[2misoMDS: swiss, eurodist and USArrests R fixtures[2m > [22m[2mtests all invalid-input cases
+[22m[39misoMDS fixture comparisons: 39/39; printed progress: 32; tight choice-12: 10/10; max tight absolute stress error=2.231e-9; max tight relative stress error=4.070e-10; max sign-aligned coordinate error=3.623e-6
+
+ [32m✓[39m test/isoMDS.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 6653[2mms[22m[39m
+   [32m✓[39m isoMDS: swiss, eurodist and USArrests R fixtures [2m(4)[22m
+     [33m[2m✓[22m[39m matches all public-data starts, dimensions, tolerances, Minkowski powers and printed progress[33m 6129[2mms[22m[39m
+ [32m✓[39m test/naaction143review.test.ts [2m([22m[2m23 tests[22m[2m)[22m[33m 1253[2mms[22m[39m
+   [32m✓[39m rows of weight 0 are not rows left out for a missing value (rq, nls, geeglm) [2m(5)[22m
+     [33m[2m✓[22m[39m nls: the row of weight 0 in residuals and fitted (all algorithms), nobs and df without it, as R's (1.47.0, D1447)[33m 505[2mms[22m[39m
+ [32m✓[39m test/dataUsage146.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 3030[2mms[22m[39m
+   [32m✓[39m dataUsage: counting without R [2m(10)[22m
+     [33m[2m✓[22m[39m the findings of the contract audit (08-contract): replications, clmmAnova, emmeans' lists, regtest's vectors[33m 1907[2mms[22m[39m
+ [32m✓[39m test/metaMissing147.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2273[2mms[22m[39m
+   [32m✓[39m meta functions with a missing study value (D1425) [2m(10)[22m
+     [33m[2m✓[22m[39m metabin leaves out a study with a missing count: the Mantel-Haenszel estimate of the other studies (R's own on them)[33m 323[2mms[22m[39m
+     [33m[2m✓[22m[39m metainf and metacum of a metabin fit with a missing study refit the studies without it[33m 390[2mms[22m[39m
+     [33m[2m✓[22m[39m metaprop and metapropGlmm leave out a study with a missing count (meta stops on a missing n)[33m 505[2mms[22m[39m
+     [33m[2m✓[22m[39m metamean, metarate and metacor[33m 341[2mms[22m[39m
+ [32m✓[39m test/degenerate134b-models.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 4005[2mms[22m[39m
+   [32m✓[39m the owner's decisions on X3's findings against R (experiments/degenerate134b-models.R) [2m(2)[22m
+     [33m[2m✓[22m[39m every call: R's values and warnings, an error where R errors, the listed differences[33m 3897[2mms[22m[39m
+ [32m✓[39m test/metaEdge120.test.ts [2m([22m[2m42 tests[22m[2m)[22m[33m 3916[2mms[22m[39m
+   [32m✓[39m meta: scale [2m(3)[22m
+     [33m[2m✓[22m[39m metagen: invariant statistics and equivariant estimates from 1e-300 to 2^1000[33m 950[2mms[22m[39m
+   [32m✓[39m netmeta: special networks and scale as R (log 109) [2m(8)[22m
+     [33m[2m✓[22m[39m large[33m 523[2mms[22m[39m
+   [32m✓[39m meta: the rest of the function x axis matrix (log 110) [2m(6)[22m
+     [33m[2m✓[22m[39m metacont and metainc's IRD at 1e+-300 (hypot instead of the squares)[33m 373[2mms[22m[39m
+     [33m[2m✓[22m[39m metabias, trimfill, baujat and the subgroups' common tau2 at 1e+-300[33m 519[2mms[22m[39m
+     [33m[2m✓[22m[39m metaprop near 0 and 1 against R (zero cells, all events, rare events, large counts)[33m 354[2mms[22m[39m
+ [32m✓[39m test/degenerate134-models.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 11123[2mms[22m[39m
+   [32m✓[39m lm and glm on degenerate data against R (experiments/degenerate134-lmglm.R) [2m(2)[22m
+     [33m[2m✓[22m[39m every call: R's values and warnings, an error where R errors, the listed differences[33m 11092[2mms[22m[39m
+ [32m✓[39m test/report-w147.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 974[2mms[22m[39m
+   [32m✓[39m 1.47.0 APA report [2m(16)[22m
+     [33m[2m✓[22m[39m formats actual ANOVA effect-size result columns from all three public functions[33m 738[2mms[22m[39m
+[90mstdout[2m | test/pageTest.test.ts[2m > [22m[2mpageTest[2m > [22m[2mhandles 100,000 two-treatment blocks
+[22m[39mpageTest 100,000 blocks: 928.2 ms
+
+ [32m✓[39m test/pageTest.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 3190[2mms[22m[39m
+   [32m✓[39m pageTest [2m(7)[22m
+     [33m[2m✓[22m[39m matches all 84 Page size and alternative fixture cases[33m 1992[2mms[22m[39m
+     [33m[2m✓[22m[39m handles 100,000 two-treatment blocks[33m 1032[2mms[22m[39m
+ [32m✓[39m test/format-w147.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 504[2mms[22m[39m
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mrocTest[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mrocTest: 68 cases (exception verified for 10 inputs on which R raised an error)
+  max relative error vs R (passing values): statistic 3.6e-15, pValue 3.2e-15, confInt 8.0e-15, confLevel 0.0e+0, estimate 1.5e-16, nullValue 0.0e+0, parameter 0.0e+0
+  6 known differences: one case or one control is an error (pROC: an R error or NaN)
+  1 known differences: a level outside [0, 1] is an error also without 'method' (pROC: NaN limits)
+  3 known differences: unpaired curves with both variances 0 and equal AUCs: D = 0, p = 1 (pROC: NaN)
+
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mciAucBoot[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mciAucBoot: 28 cases (exception verified for 4 inputs on which R raised an error)
+  max relative error vs R (passing values): ci 1.8e-16, next 0.0e+0
+  22 known differences: the median of the bootstrap AUCs is not returned
+  2 known differences: a non-stratified resample without controls is dropped with the warning (pROC: an R error)
+  4 known differences: a stratified bootstrap with one case is an error (pROC resamples 1:x for a single value x >= 1)
+
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mrocTestBoot[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mrocTestBoot: 17 cases (exception verified for 1 inputs on which R raised an error)
+  max relative error vs R (passing values): statistic 6.8e-16, parameter 0.0e+0, pValue 2.7e-15, estimate 0.0e+0, nullValue 0.0e+0, next 0.0e+0
+  2 known differences: pROC's pooled proportion of cases (m1 + m2)/(2 N1) (D1067)
+
+[90mstdout[2m | test/rocTest.test.ts[2m > [22m[2mrocVenkatraman[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mrocVenkatraman: 17 cases (exception verified for 0 inputs on which R raised an error)
+  max relative error vs R (passing values): statistic 1.5e-16, parameter 0.0e+0, pValue 0.0e+0, nullValue 0.0e+0, next 0.0e+0
+  6 disagree with R but match the reference (more accurate than R): statistic 3.0e-16
+  1 known differences: D1523: an exact tie of E counted by rStats.js, not by pROC's rounding
+
+ [32m✓[39m test/rocTest.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 6122[2mms[22m[39m
+   [32m✓[39m rocTest [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 547[2mms[22m[39m
+   [32m✓[39m ciAucBoot [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 2178[2mms[22m[39m
+   [32m✓[39m rocTestBoot [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 1411[2mms[22m[39m
+   [32m✓[39m rocVenkatraman [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 1041[2mms[22m[39m
+   [32m✓[39m Venkatraman's unpaired test with pROC's pooled proportion [2m(1)[22m
+     [33m[2m✓[22m[39m reproduces R's statistic, p-value and random stream[33m 858[2mms[22m[39m
+ [32m✓[39m test/gee.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 726[2mms[22m[39m
+ [32m✓[39m test/endMissing147.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 414[2mms[22m[39m
+ [32m✓[39m test/smooth130ksmooth.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 320[2mms[22m[39m
+[90mstdout[2m | test/glmConfint.test.ts[2m > [22m[2mglmConfint[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mglmConfint: 30 cases (exception verified for 0 inputs on which R raised an error)
+  max relative error vs R (passing values): confLower 5.2e-15, confUpper 3.3e-15
+  29 disagree with R but match the reference (more accurate than R): confLower 1.1e-14, confUpper 1.0e-14
+
+ [32m✓[39m test/fuzz135-models.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 136394[2mms[22m[39m
+   [32m✓[39m R's lm and glm on random data, formulas and options (fuzz135-models) [2m(1)[22m
+     [33m[2m✓[22m[39m agrees with R on every case but the known differences[33m 136382[2mms[22m[39m
+ [32m✓[39m test/mcreg.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 143278[2mms[22m[39m
+   [32m✓[39m mcreg [2m(11)[22m
+     [33m[2m✓[22m[39m matches mcr (mcreg, R version 4.6.2 (2026-10-29))[33m 2810[2mms[22m[39m
+     [33m[2m✓[22m[39m matches mcr (mcreg2, R version 4.6.2 (2026-10-29))[33m 3566[2mms[22m[39m
+     [33m[2m✓[22m[39m matches mcr (mcregEqui, R version 4.6.2 (2026-10-29))[33m 602[2mms[22m[39m
+     [33m[2m✓[22m[39m iterates weighted Deming to the fixed point with threshold 0 (the reference 'converged')[33m 135577[2mms[22m[39m
+     [33m[2m✓[22m[39m does not depend on the units of the data[33m 457[2mms[22m[39m
+ [2m[90m↓[39m[22m test/warningTSDoc.test.ts [2m([22m[2m1 test[22m[2m | [22m[33m1 skipped[39m[2m)[22m
+ [32m✓[39m test/glmConfint.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 28627[2mms[22m[39m
+   [32m✓[39m glmConfint [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 7614[2mms[22m[39m
+   [32m✓[39m glmConfint with the prior weights scaled by a common factor [2m(3)[22m
+     [33m[2m✓[22m[39m gives the limits for weights far below 1 where the profile can be computed, NaN beyond[33m 19123[2mms[22m[39m
+   [32m✓[39m glmConfint: every limit a root of the profile (1.47.0, D1500) [2m(4)[22m
+     [33m[2m✓[22m[39m a flat profile (separated data) gives an infinite limit; the other limits are roots as before[33m 547[2mms[22m[39m
+     [33m[2m✓[22m[39m a profile that levels off below the cutoff gives an infinite limit (inverse Gaussian, log link, a group)[33m 852[2mms[22m[39m
+[90mstdout[2m | test/aovEz.test.ts[2m > [22m[2maovEz[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39maovEz: 29 cases (4 errors verified), 1381 numeric cells
+  max relative error vs R 8.65e-14 (by the rules 8.65e-14), vs the reference 1.37e-14 (by the rules 1.37e-14)
+  0 known differences
+  1 known difference(s): a within factor with one level is an error (afex returns an empty table)
+
+ [32m✓[39m test/aovEz.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 851[2mms[22m[39m
+   [32m✓[39m aovEz [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 726[2mms[22m[39m
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselI: 1288 cases, max relative error 4.38e-15, 35 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselK: 1288 cases, max relative error 3.02e-15, 5 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselJ[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselJ: 644 cases, max relative error 7.74e-14, 24 more accurate than R (match the high-precision value), 1 excluded as known differences (result much smaller than the cancelling terms; checked against mpmath relative to them)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselY[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbesselY: 644 cases, max relative error 3.31e-14, 65 more accurate than R (match the high-precision value), 2 excluded as known differences (result much smaller than the cancelling terms; checked against mpmath relative to them)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselI: 1056 cases, max relative error 8.69e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselK: 1056 cases, max relative error 8.76e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselJ[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselJ: 576 cases, max relative error 2.36e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselY[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselY: 576 cases, max relative error 6.03e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselI_random: 300 cases, max relative error 1.59e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselK_random: 299 cases, max relative error 1.68e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselJ_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselJ_random: 300 cases, max relative error 1.75e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselK_regions[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselK_regions: 380 cases, max relative error 9.91e-16 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselI_regions[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselI_regions: 380 cases, max relative error 1.30e-15 (mpmath 1.4.1)
+
+[90mstdout[2m | test/bessel.test.ts[2m > [22m[2mbesselY_random[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbesselY_random: 300 cases, max relative error 1.42e-15 (mpmath 1.4.1)
+
+ [32m✓[39m test/bessel.test.ts [2m([22m[2m19 tests[22m[2m)[22m[33m 2336[2mms[22m[39m
+   [32m✓[39m besselJ [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 378[2mms[22m[39m
+   [32m✓[39m besselY [2m(1)[22m
+     [33m[2m✓[22m[39m matches R (R version 4.6.2 (2026-10-29))[33m 315[2mms[22m[39m
+ [32m✓[39m test/emmeansSimpleEach.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 2033[2mms[22m[39m
+   [32m✓[39m contrast and pairs with simple = "each" [2m(10)[22m
+     [33m[2m✓[22m[39m pairs: the parts of A (by B) and of B (by A), "." in the other's columns; tukey within each part's families[33m 1444[2mms[22m[39m
+ [32m✓[39m test/forecastFromArimaStats.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1895[2mms[22m[39m
+   [32m✓[39m forecastFromArima with stats arima fits [2m(7)[22m
+     [33m[2m✓[22m[39m matches the differenced ARIMA(2,1,1) means and 80/95 percent intervals[33m 1184[2mms[22m[39m
+ [32m✓[39m test/formatB2146-stage4.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 1232[2mms[22m[39m
+   [32m✓[39m format 1.46.0 b2, stage 4 [2m(3)[22m
+     [33m[2m✓[22m[39m translates meta, subgroup, influence, and trim-fill output in every non-English locale[33m 1066[2mms[22m[39m
+ [32m✓[39m test/lmerEdgeScale.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1087[2mms[22m[39m
+   [32m✓[39m lmer with a random-effects column of 2^-1000 [2m(2)[22m
+     [33m[2m✓[22m[39m REML true: the criteria, random effects, fitted values and variance components of x's fit[33m 437[2mms[22m[39m
+ [32m✓[39m test/emtrendsOrdinalModes.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 625[2mms[22m[39m
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mdnorm[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mdnorm: 1494 cases, max relative error 8.73e-16
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mgamma[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mgamma: 55 cases, max relative error 9.56e-15, 3 more accurate than R (match the high-precision value), 1 excluded as known differences (R underflows to 0 where Gamma is subnormal)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mlgamma[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mlgamma: 55 cases, max relative error 7.01e-15, 4 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mbeta[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mbeta: 354 cases, max relative error 9.35e-15, 54 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mlbeta[2m > [22m[2mmatches R (R version 4.6.2 (2026-10-29))
+[22m[39mlbeta: 354 cases, max relative error 7.38e-16, 2 more accurate than R (match the high-precision value)
+
+[90mstdout[2m | test/special.test.ts[2m > [22m[2mbeta_regions[2m > [22m[2mmatches the high-precision values (mpmath 1.4.1)
+[22m[39mbeta_regions: 28 cases, max relative error 1.95e-15 (mpmath 1.4.1)
+
+ [32m✓[39m test/special.test.ts [2m([22m[2m21 tests[22m[2m)[22m[32m 256[2mms[22m[39m
+ [32m✓[39m test/warningAudit.validate.test.ts [2m([22m[2m2 tests[22m[2m | [22m[33m1 skipped[39m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m test/guide12.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [2m[90m↓[39m[22m test/precleanroomBits.test.ts [2m([22m[2m15 tests[22m[2m | [22m[33m15 skipped[39m[2m)[22m
+ [32m✓[39m test/completion147.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 1184[2mms[22m[39m
+   [32m✓[39m glmnet's multinomial intercepts sum to 0, as R's (the 1.45.1 review's finding) [2m(1)[22m
+     [33m[2m✓[22m[39m the intercepts[33m 470[2mms[22m[39m
+   [32m✓[39m the alternative hypothesis in Japanese and Chinese: a space only where the name's edge is an ASCII letter or digit [2m(1)[22m
+     [33m[2m✓[22m[39m rho and a name in the language[33m 662[2mms[22m[39m
+ [32m✓[39m test/warningJapaneseSpacing.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m test/review147.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 216[2mms[22m[39m
+ [32m✓[39m test/warningAuditCollector.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m test/mvt.test.ts [2m([22m[2m73 tests[22m[2m)[22m[33m 563564[2mms[22m[39m
+   [32m✓[39m pmvnorm against R and high-precision references [2m(22)[22m
+     [33m[2m✓[22m[39m 2d rho 0.5[33m 4641[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho -0.7[33m 4844[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.99 lower tail[33m 910[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho -0.999[33m 4522[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d lower tail[33m 6869[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d lower tail 2[33m 3092[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d box[33m 9349[2mms[22m[39m
+     [33m[2m✓[22m[39m 5d box[33m 8956[2mms[22m[39m
+     [33m[2m✓[22m[39m 5d lower tail[33m 12001[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d equicorrelated 0.5[33m 17371[2mms[22m[39m
+     [33m[2m✓[22m[39m 10d equicorrelated 0.3[33m 52638[2mms[22m[39m
+     [33m[2m✓[22m[39m 6d equicorrelated 0.9 lower[33m 19606[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d sigma[33m 8671[2mms[22m[39m
+     [33m[2m✓[22m[39m maxpts 2000[33m 506[2mms[22m[39m
+     [33m[2m✓[22m[39m abseps 2e-7[33m 17118[2mms[22m[39m
+   [32m✓[39m pmvt against R and high-precision references [2m(15)[22m
+     [33m[2m✓[22m[39m 3d df 5 lower tail[33m 12264[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 4 lower tail 2[33m 9960[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d df 6 equicorrelated[33m 22223[2mms[22m[39m
+     [33m[2m✓[22m[39m 8d df 12 equicorrelated[33m 46422[2mms[22m[39m
+     [33m[2m✓[22m[39m 5d df 3 equicorrelated lower[33m 18206[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d df 7.3 (fractional)[33m 22493[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 4 singular[33m 4139[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 5 sigma[33m 10540[2mms[22m[39m
+   [32m✓[39m qmvnorm against R and high-precision references [2m(15)[22m
+     [33m[2m✓[22m[39m 2d rho 0.5 both[33m 3202[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.5 lower[33m 2141[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.5 upper[33m 2022[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0 both[33m 758[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho -0.6 lower 0.99[33m 8077[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d rho 0.5 lower 0.1[33m 1717[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma lower[33m 570[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma both[33m 589[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma upper[33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d sigma lower 0.2[33m 1761[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d sigma lower[33m 1082[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d equicorrelated both[33m 33325[2mms[22m[39m
+     [33m[2m✓[22m[39m 6d equicorrelated lower 0.99[33m 10267[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d equicorrelated upper 0.8[33m 12803[2mms[22m[39m
+   [32m✓[39m qmvt against R and high-precision references [2m(12)[22m
+     [33m[2m✓[22m[39m 2d df 20 both[33m 613[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 3 rho -0.5 both 0.99[33m 652[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 8 sigma both[33m 519[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 5 sigma lower[33m 36107[2mms[22m[39m
+     [33m[2m✓[22m[39m 4d df 10 equicorrelated both[33m 82416[2mms[22m[39m
+     [33m[2m✓[22m[39m 3d df 6 equicorrelated lower[33m 40490[2mms[22m[39m
+     [33m[2m✓[22m[39m 2d df 12.5 both (fractional)[33m 566[2mms[22m[39m
+   [32m✓[39m qmvnorm and qmvt: the default tail [2m(1)[22m
+     [33m[2m✓[22m[39m is both.tails, where R's is lower.tail[33m 3686[2mms[22m[39m
+   [32m✓[39m pmvt in two dimensions: the quadrature [2m(8)[22m
+     [33m[2m✓[22m[39m pmvt([5.6,6.6], [null,null], 21)[33m 381[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m36 passed[39m[22m[2m | [22m[33m2 skipped[39m[90m (38)[39m
+[2m      Tests [22m [1m[32m520 passed[39m[22m[2m | [22m[33m17 skipped[39m[90m (537)[39m
+[2m   Start at [22m 04:16:59
+[2m   Duration [22m 723.04s[2m (tests 85%, import 9%, transform 6%)[22m
+
+[2m    Isolate [22m [33m38 workers spawned[39m[2m · ~1.12s startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~13.05s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+
+vitest-exit 0
