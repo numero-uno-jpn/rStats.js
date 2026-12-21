@@ -1,0 +1,443 @@
+netmeta 3.7.0 
+
+######## sm OR | fit$sm OR | fit$backtransf TRUE 
+
+==== print(fit)
+Number of studies: k = 4
+Number of pairwise comparisons: m = 4
+Number of treatments: n = 3
+Number of designs: d = 3
+
+Common effects model
+
+Treatment estimate (other treatments vs 'A'):
+      OR           95% CI     z  p-value
+A      .                .     .        .
+B 0.8092 [0.6833; 0.9583] -2.45   0.0141
+C 0.7132 [0.6170; 0.8245] -4.57 < 0.0001
+
+Random effects model
+
+Treatment estimate (other treatments vs 'A'):
+      OR           95% CI     z  p-value
+A      .                .     .        .
+B 0.8092 [0.6833; 0.9583] -2.45   0.0141
+C 0.7132 [0.6170; 0.8245] -4.57 < 0.0001
+
+Quantifying heterogeneity / inconsistency:
+tau^2 = 0; tau = 0; I^2 = 0% [0.0%; 89.6%]
+
+Tests of heterogeneity (within designs) and inconsistency (between designs):
+                   Q d.f. p-value
+Total           0.43    2  0.8063
+Within designs  0.38    1  0.5390
+Between designs 0.05    1  0.8173
+
+Details of network meta-analysis methods:
+- Frequentist graph-theoretical approach
+- DerSimonian-Laird estimator for tau^2
+- Calculation of I^2 based on Q
+
+==== print(fit, backtransf = FALSE)
+Number of studies: k = 4
+Number of pairwise comparisons: m = 4
+Number of treatments: n = 3
+Number of designs: d = 3
+
+Common effects model
+
+Treatment estimate (other treatments vs 'A'):
+    logOR             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Random effects model
+
+Treatment estimate (other treatments vs 'A'):
+    logOR             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Quantifying heterogeneity / inconsistency:
+tau^2 = 0; tau = 0; I^2 = 0% [0.0%; 89.6%]
+
+Tests of heterogeneity (within designs) and inconsistency (between designs):
+                   Q d.f. p-value
+Total           0.43    2  0.8063
+Within designs  0.38    1  0.5390
+Between designs 0.05    1  0.8173
+
+Details of network meta-analysis methods:
+- Frequentist graph-theoretical approach
+- DerSimonian-Laird estimator for tau^2
+- Calculation of I^2 based on Q
+
+==== summary(fit)
+Original data:
+
+   treat1 treat2     TE   seTE
+s1      A      B 0.2000 0.1000
+s2      A      C 0.4000 0.1200
+s3      B      C 0.1000 0.1500
+s4      A      C 0.3000 0.1100
+
+Number of treatment arms per study:
+   narms
+s1     2
+s2     2
+s3     2
+s4     2
+
+Results (common effects model):
+
+   treat1 treat2     OR           95% CI    Q leverage
+s1      A      B 1.2358 [1.0435; 1.4634] 0.01     0.74
+s2      A      C 1.4021 [1.2129; 1.6208] 0.27     0.38
+s3      B      C 1.1346 [0.9369; 1.3741] 0.03     0.42
+s4      A      C 1.4021 [1.2129; 1.6208] 0.12     0.45
+
+Results (random effects model):
+
+   treat1 treat2     OR           95% CI
+s1      A      B 1.2358 [1.0435; 1.4634]
+s2      A      C 1.4021 [1.2129; 1.6208]
+s3      B      C 1.1346 [0.9369; 1.3741]
+s4      A      C 1.4021 [1.2129; 1.6208]
+
+Number of studies: k = 4
+Number of pairwise comparisons: m = 4
+Number of treatments: n = 3
+Number of designs: d = 3
+
+Common effects model
+
+Treatment estimate (other treatments vs 'A'):
+      OR           95% CI     z  p-value
+A      .                .     .        .
+B 0.8092 [0.6833; 0.9583] -2.45   0.0141
+C 0.7132 [0.6170; 0.8245] -4.57 < 0.0001
+
+Random effects model
+
+Treatment estimate (other treatments vs 'A'):
+      OR           95% CI     z  p-value
+A      .                .     .        .
+B 0.8092 [0.6833; 0.9583] -2.45   0.0141
+C 0.7132 [0.6170; 0.8245] -4.57 < 0.0001
+
+Quantifying heterogeneity / inconsistency:
+tau^2 = 0; tau = 0; I^2 = 0% [0.0%; 89.6%]
+
+Tests of heterogeneity (within designs) and inconsistency (between designs):
+                   Q d.f. p-value
+Total           0.43    2  0.8063
+Within designs  0.38    1  0.5390
+Between designs 0.05    1  0.8173
+
+Details of network meta-analysis methods:
+- Frequentist graph-theoretical approach
+- DerSimonian-Laird estimator for tau^2
+- Calculation of I^2 based on Q
+
+==== netsplit(fit)
+Separate indirect from direct evidence (SIDE) using back-calculation method
+
+Common effects model: 
+
+ comparison k prop    nma direct indir.    RoR     z p-value
+        B:A 1 0.74 0.8092 0.8187 0.7822 1.0467  0.23  0.8173
+        C:A 2 0.83 0.7132 0.7078 0.7408 0.9554 -0.23  0.8173
+        B:C 1 0.42 1.1346 1.1052 1.1568 0.9554 -0.23  0.8173
+
+Random effects model: 
+
+ comparison k prop    nma direct indir.    RoR     z p-value
+        B:A 1 0.74 0.8092 0.8187 0.7822 1.0467  0.23  0.8173
+        C:A 2 0.83 0.7132 0.7078 0.7408 0.9554 -0.23  0.8173
+        B:C 1 0.42 1.1346 1.1052 1.1568 0.9554 -0.23  0.8173
+
+Legend:
+ comparison - Treatment comparison
+ k          - Number of studies providing direct evidence
+ prop       - Direct evidence proportion
+ nma        - Estimated treatment effect (OR) in network meta-analysis
+ direct     - Estimated treatment effect (OR) derived from direct evidence
+ indir.     - Estimated treatment effect (OR) derived from indirect evidence
+ RoR        - Ratio of Ratios (direct versus indirect)
+ z          - z-value of test for disagreement (direct versus indirect)
+ p-value    - p-value of test for disagreement (direct versus indirect)
+
+==== netsplit(fit), backtransf = FALSE
+Separate indirect from direct evidence (SIDE) using back-calculation method
+
+Common effects model: 
+
+ comparison k prop     nma  direct  indir.    Diff     z p-value
+        B:A 1 0.74 -0.2117 -0.2000 -0.2457  0.0457  0.23  0.8173
+        C:A 2 0.83 -0.3380 -0.3457 -0.3000 -0.0457 -0.23  0.8173
+        B:C 1 0.42  0.1263  0.1000  0.1457 -0.0457 -0.23  0.8173
+
+Random effects model: 
+
+ comparison k prop     nma  direct  indir.    Diff     z p-value
+        B:A 1 0.74 -0.2117 -0.2000 -0.2457  0.0457  0.23  0.8173
+        C:A 2 0.83 -0.3380 -0.3457 -0.3000 -0.0457 -0.23  0.8173
+        B:C 1 0.42  0.1263  0.1000  0.1457 -0.0457 -0.23  0.8173
+
+Legend:
+ comparison - Treatment comparison
+ k          - Number of studies providing direct evidence
+ prop       - Direct evidence proportion
+ nma        - Estimated treatment effect (logOR) in network meta-analysis
+ direct     - Estimated treatment effect (logOR) derived from direct evidence
+ indir.     - Estimated treatment effect (logOR) derived from indirect evidence
+ Diff       - Difference between direct and indirect treatment estimates
+ z          - z-value of test for disagreement (direct versus indirect)
+ p-value    - p-value of test for disagreement (direct versus indirect)
+
+==== netleague(fit) random
+League table (random effects model):
+                                                                        
+                       A 1.2214 [1.0040; 1.4859] 1.4129 [1.2053; 1.6563]
+ 1.2358 [1.0435; 1.4634]                       B 1.1052 [0.8237; 1.4829]
+ 1.4021 [1.2129; 1.6208] 1.1346 [0.9369; 1.3741]                       C
+
+Lower triangle: results from network meta-analysis (column vs row)
+Upper triangle: results from direct comparisons (row vs column)
+
+==== netleague(fit) random, backtransf = FALSE
+League table (random effects model):
+                                                                              
+                         A 0.2000 [ 0.0040;  0.3960] 0.3457 [ 0.1867;  0.5046]
+ 0.2117 [ 0.0426;  0.3808]                         B 0.1000 [-0.1940;  0.3940]
+ 0.3380 [ 0.1930;  0.4829] 0.1263 [-0.0652;  0.3178]                         C
+
+Lower triangle: results from network meta-analysis (column vs row)
+Upper triangle: results from direct comparisons (row vs column)
+
+######## sm MD | fit$sm MD | fit$backtransf TRUE 
+
+==== print(fit)
+Number of studies: k = 4
+Number of pairwise comparisons: m = 4
+Number of treatments: n = 3
+Number of designs: d = 3
+
+Common effects model
+
+Treatment estimate (other treatments vs 'A'):
+       MD             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Random effects model
+
+Treatment estimate (other treatments vs 'A'):
+       MD             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Quantifying heterogeneity / inconsistency:
+tau^2 = 0; tau = 0; I^2 = 0% [0.0%; 89.6%]
+
+Tests of heterogeneity (within designs) and inconsistency (between designs):
+                   Q d.f. p-value
+Total           0.43    2  0.8063
+Within designs  0.38    1  0.5390
+Between designs 0.05    1  0.8173
+
+Details of network meta-analysis methods:
+- Frequentist graph-theoretical approach
+- DerSimonian-Laird estimator for tau^2
+- Calculation of I^2 based on Q
+
+==== print(fit, backtransf = FALSE)
+Number of studies: k = 4
+Number of pairwise comparisons: m = 4
+Number of treatments: n = 3
+Number of designs: d = 3
+
+Common effects model
+
+Treatment estimate (other treatments vs 'A'):
+       MD             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Random effects model
+
+Treatment estimate (other treatments vs 'A'):
+       MD             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Quantifying heterogeneity / inconsistency:
+tau^2 = 0; tau = 0; I^2 = 0% [0.0%; 89.6%]
+
+Tests of heterogeneity (within designs) and inconsistency (between designs):
+                   Q d.f. p-value
+Total           0.43    2  0.8063
+Within designs  0.38    1  0.5390
+Between designs 0.05    1  0.8173
+
+Details of network meta-analysis methods:
+- Frequentist graph-theoretical approach
+- DerSimonian-Laird estimator for tau^2
+- Calculation of I^2 based on Q
+
+==== summary(fit)
+Original data:
+
+   treat1 treat2     TE   seTE
+s1      A      B 0.2000 0.1000
+s2      A      C 0.4000 0.1200
+s3      B      C 0.1000 0.1500
+s4      A      C 0.3000 0.1100
+
+Number of treatment arms per study:
+   narms
+s1     2
+s2     2
+s3     2
+s4     2
+
+Results (common effects model):
+
+   treat1 treat2     MD            95% CI    Q leverage
+s1      A      B 0.2117 [ 0.0426; 0.3808] 0.01     0.74
+s2      A      C 0.3380 [ 0.1930; 0.4829] 0.27     0.38
+s3      B      C 0.1263 [-0.0652; 0.3178] 0.03     0.42
+s4      A      C 0.3380 [ 0.1930; 0.4829] 0.12     0.45
+
+Results (random effects model):
+
+   treat1 treat2     MD            95% CI
+s1      A      B 0.2117 [ 0.0426; 0.3808]
+s2      A      C 0.3380 [ 0.1930; 0.4829]
+s3      B      C 0.1263 [-0.0652; 0.3178]
+s4      A      C 0.3380 [ 0.1930; 0.4829]
+
+Number of studies: k = 4
+Number of pairwise comparisons: m = 4
+Number of treatments: n = 3
+Number of designs: d = 3
+
+Common effects model
+
+Treatment estimate (other treatments vs 'A'):
+       MD             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Random effects model
+
+Treatment estimate (other treatments vs 'A'):
+       MD             95% CI     z  p-value
+A       .                  .     .        .
+B -0.2117 [-0.3808; -0.0426] -2.45   0.0141
+C -0.3380 [-0.4829; -0.1930] -4.57 < 0.0001
+
+Quantifying heterogeneity / inconsistency:
+tau^2 = 0; tau = 0; I^2 = 0% [0.0%; 89.6%]
+
+Tests of heterogeneity (within designs) and inconsistency (between designs):
+                   Q d.f. p-value
+Total           0.43    2  0.8063
+Within designs  0.38    1  0.5390
+Between designs 0.05    1  0.8173
+
+Details of network meta-analysis methods:
+- Frequentist graph-theoretical approach
+- DerSimonian-Laird estimator for tau^2
+- Calculation of I^2 based on Q
+
+==== netsplit(fit)
+Separate indirect from direct evidence (SIDE) using back-calculation method
+
+Common effects model: 
+
+ comparison k prop     nma  direct  indir.    Diff     z p-value
+        B:A 1 0.74 -0.2117 -0.2000 -0.2457  0.0457  0.23  0.8173
+        C:A 2 0.83 -0.3380 -0.3457 -0.3000 -0.0457 -0.23  0.8173
+        B:C 1 0.42  0.1263  0.1000  0.1457 -0.0457 -0.23  0.8173
+
+Random effects model: 
+
+ comparison k prop     nma  direct  indir.    Diff     z p-value
+        B:A 1 0.74 -0.2117 -0.2000 -0.2457  0.0457  0.23  0.8173
+        C:A 2 0.83 -0.3380 -0.3457 -0.3000 -0.0457 -0.23  0.8173
+        B:C 1 0.42  0.1263  0.1000  0.1457 -0.0457 -0.23  0.8173
+
+Legend:
+ comparison - Treatment comparison
+ k          - Number of studies providing direct evidence
+ prop       - Direct evidence proportion
+ nma        - Estimated treatment effect (MD) in network meta-analysis
+ direct     - Estimated treatment effect (MD) derived from direct evidence
+ indir.     - Estimated treatment effect (MD) derived from indirect evidence
+ Diff       - Difference between direct and indirect treatment estimates
+ z          - z-value of test for disagreement (direct versus indirect)
+ p-value    - p-value of test for disagreement (direct versus indirect)
+
+==== netsplit(fit), backtransf = FALSE
+Separate indirect from direct evidence (SIDE) using back-calculation method
+
+Common effects model: 
+
+ comparison k prop     nma  direct  indir.    Diff     z p-value
+        B:A 1 0.74 -0.2117 -0.2000 -0.2457  0.0457  0.23  0.8173
+        C:A 2 0.83 -0.3380 -0.3457 -0.3000 -0.0457 -0.23  0.8173
+        B:C 1 0.42  0.1263  0.1000  0.1457 -0.0457 -0.23  0.8173
+
+Random effects model: 
+
+ comparison k prop     nma  direct  indir.    Diff     z p-value
+        B:A 1 0.74 -0.2117 -0.2000 -0.2457  0.0457  0.23  0.8173
+        C:A 2 0.83 -0.3380 -0.3457 -0.3000 -0.0457 -0.23  0.8173
+        B:C 1 0.42  0.1263  0.1000  0.1457 -0.0457 -0.23  0.8173
+
+Legend:
+ comparison - Treatment comparison
+ k          - Number of studies providing direct evidence
+ prop       - Direct evidence proportion
+ nma        - Estimated treatment effect (MD) in network meta-analysis
+ direct     - Estimated treatment effect (MD) derived from direct evidence
+ indir.     - Estimated treatment effect (MD) derived from indirect evidence
+ Diff       - Difference between direct and indirect treatment estimates
+ z          - z-value of test for disagreement (direct versus indirect)
+ p-value    - p-value of test for disagreement (direct versus indirect)
+
+==== netleague(fit) random
+League table (random effects model):
+                                                                              
+                         A 0.2000 [ 0.0040;  0.3960] 0.3457 [ 0.1867;  0.5046]
+ 0.2117 [ 0.0426;  0.3808]                         B 0.1000 [-0.1940;  0.3940]
+ 0.3380 [ 0.1930;  0.4829] 0.1263 [-0.0652;  0.3178]                         C
+
+Lower triangle: results from network meta-analysis (column vs row)
+Upper triangle: results from direct comparisons (row vs column)
+
+==== netleague(fit) random, backtransf = FALSE
+League table (random effects model):
+                                                                              
+                         A 0.2000 [ 0.0040;  0.3960] 0.3457 [ 0.1867;  0.5046]
+ 0.2117 [ 0.0426;  0.3808]                         B 0.1000 [-0.1940;  0.3940]
+ 0.3380 [ 0.1930;  0.4829] 0.1263 [-0.0652;  0.3178]                         C
+
+Lower triangle: results from network meta-analysis (column vs row)
+Upper triangle: results from direct comparisons (row vs column)
+
+==== exp of the random-effects matrices (17 digits)
+TE.random : 1 0.80921932764780757 0.71321155639419098 1.2357589170623777 1 0.88135754056605842 1.4021085203046 1.1346133140901506 1 
+lower.random : 1 0.68334719619118178 0.61698040077625893 1.0435395723893939 1 0.72777072470624726 1.2129268924958603 0.93689373024074918 1 
+upper.random : 1 0.95827702797153869 0.82445199804440472 1.4633849462963608 1 1.0673569133001197 1.6207970281419617 1.3740591178679693 1 
+lower.predict : 1 0.55831439173218611 0.51883900810889572 0.8526019640593463 1 0.57889360958222802 1.0199899138114974 0.74523716725888045 1 
+upper.predict : 1 1.1728802444212891 0.9804018514881262 1.7911055398329869 1 1.3418547060369876 1.9273801398334915 1.7274331301077426 1 
+TE.direct.random : NA 0.81873075307798182 0.70775281517439026 1.2214027581601699 NA 0.90483741803595952 1.4129226737919791 1.1051709180756477 NA 
