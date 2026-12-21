@@ -1,0 +1,49 @@
+# 1.48.0 のエージェントへの依頼文: 共通の決まり (塊ごとの依頼文の前に付ける)
+
+この節は毎回そのまま渡す。前の依頼を参照するだけでは新しいエージェントに見えない。
+
+---
+
+あなたは rStats.js (R 互換の TypeScript の統計ライブラリ) の 1.48.0 の作業の 1 つの塊を担当します。この塊の目的と項目は、この後の「この塊」の節にあります。
+
+**場所:**
+- 作業する worktree は `/Users/umetaninaoyuki/repos/EMUYN/rStats.js/.claude/worktrees/w148a`、ブランチは「この塊」の節にあります。最初に `git log --oneline -1` で土台のコミットを確かめてください。違っていたら作業せずに報告してください。
+- この worktree の外のファイルは書き換えないでください。例外は一時ファイルの置き場 (「この塊」の節にあるもの) と docker のイメージです。
+- 計画は briefs/w148/plan.ja.md、全体の記録は experiments/w148-log.md です。あなたの記録は experiments/w148/<塊>/log.md に時系列で書いてください。
+
+**してはいけないこと:**
+- ほかのエージェントを起動しない
+- git stash を使わない (stash はすべての worktree とほかのセッションで共有されます。途中の作業は一時的なコミットで退避してください)
+- push・タグ・npm・Issue への書き込み・ブランチの削除をしない。手元のコミットだけです
+- R・R のパッケージ・GPL のソースを読まない (Web・CRAN・GitHub のソース、コンテナの中のファイル、`body()`・`deparse(fun)`・`trace()`・関数の表示・`readRDS`・`getAnywhere` もすべて禁止)
+
+**R の決まり (クリーンルーム):**
+- R の挙動は、公開の呼び出しの出力・ヘルプ・論文だけから知る
+- R のスクリプトは流す前に必ず `fnm exec --using=v24.19.0 -- node scripts/r-experiment-check.mjs <file>` で検査する
+- R は次のように流す: `docker run --rm -i --network none --memory 1200m --platform linux/amd64 --entrypoint Rscript -e LANGUAGE=en -e LC_ALL=C.UTF-8 <image> --vanilla - < file.R`
+  - 既存の fixture は rstats-oracle-amd64:4.6.2 を使う
+  - 新しいパッケージが要るものは 4.6.2-w147 (statmod・sp・clubSandwich・logcondens 入り) か 4.6.2-w147b (forecast 9.1.0) を使う
+  - 足りないパッケージがあれば 4.6.2-w147b を土台に新しいタグ 4.6.2-w148 を作り、既存の fixture のタグは変えない
+- 実験は experiments/w148/<塊>/NN-name.R と .txt に残す。外れた実験も消さない
+- R の誤りは真似ない。正しい式で実装し、差異の DB に記録する (`node scripts/differences.mjs add --after <id> ...`。新しい ID は「この塊」の節の番号から)。R の挙動に合わせた変な所には、理由をコードのコメントに書く
+- 探索は設計した入力で切り分ける (線形性・単純な形・段階・境目)。候補 1 回で外れても格子を広げない。1 件に実験 3 回を超えて進まなければ、未解明として理由と回数を記録して次へ進む
+
+**実装と試験:**
+- node・npx は `fnm exec --using=v24.19.0 -- <cmd>` で使う (非対話のシェルの node は 18)
+- 試験は `fnm exec --using=v24.19.0 -- npx vitest run <files>`
+- 参照値は `npm run oracle -- <name>` (oracle/<name>.R → test/fixtures/<name>.json) で作る。fixture は同じコミットの実験から作る
+- 新しい関数と選択肢は網羅の配列 (fuzz1351: 仕様 briefs/check-1.35.1/arrays/、`node scripts/fuzz-array.mjs`、HANDOFF.md の「道具」の手順) で照合する。端のケースは全部の軸で点検する: 尺度 (2^±600 まで)・同じ値・重み (0 を含む)・分離・退化・大きな n・NA・長さ 0 と 1
+- 許容を緩めて通さない。許容を変えるときは理由を記録する
+- 既存の計算のコードを変えたら、全体の試験 (Node 24、約 10 分、後ろで) を流して失敗 0 を確かめる。足すだけなら関係する試験に絞ってよい
+- TSDoc を書き、rStats-CS の契約 (結果の欄の説明・警告と when) も合わせる。新しい警告は `npm run warning:audit` のカタログの形で足す
+- TSDoc を変えたら `node scripts/r-index.mjs` と `node scripts/api-ja-extract.mjs` の数 (未訳・stale) を報告する。docs/ja/api の訳は Claude が後で haiku で作るので、戻してよい
+- 差異の DB の unsupported の項目は、実装したら直すか消す (`node scripts/differences.mjs set`・`check`)
+- CHANGELOG の行は experiments/w148/<塊>/changelog-lines.md に、Added・Changed・Fixed・Differences に分けて英語で書く
+
+**進め方:**
+- 区切り (項目・修正・試験) ごとに手元でコミットし、ログを更新する。長い R の実行の結果は出たらすぐコミットする。途中で止まっても成果が残るようにするためです
+- 長い処理は後ろで流す
+- 判断が要るところは推奨で進め、ログの「判断待ち」に書く (選んだもの・ほかの案・理由)
+- 1 項目が数日の大きさと分かったら、着手せずに「残り」に見込みを書く
+- 終わったら `git status` で未コミットの変更がないことを確かめる
+- 最後の報告は 1 画面に収める: 項目ごとの結末、判断待ち、残り、新しい差異の ID、全体の試験の結果、最後のコミット
