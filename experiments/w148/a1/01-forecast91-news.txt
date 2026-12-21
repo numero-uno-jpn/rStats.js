@@ -1,0 +1,4 @@
+forecast 9.1.0 
+Error in loadNamespace(x) : there is no package called ‘commonmark’
+Calls: <Anonymous> ... loadNamespace -> withRestarts -> withOneRestart -> doWithOneRestart
+Execution halted

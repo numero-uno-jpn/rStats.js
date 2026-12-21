@@ -12,3 +12,6 @@
 (なし)
 
 ## 2026-12-21 開始
+- 決まりの変更 (コーディネーターから、作業中に): 新しい警告は英語の文を src に書くだけ。8 言語のカタログ・when・契約は
+  P9 でメインのセッションが作る。新しい警告は changelog-lines.md の「## Warnings (to catalogue in P9)」に 1 行ずつ。
+  warning:audit は流さない。
