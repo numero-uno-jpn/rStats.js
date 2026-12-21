@@ -71,6 +71,34 @@
         "names": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
       }
     },
+    "lmerStep": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [["alphaFixed","reduceFixed"]],
+      "factors": {
+        "alphaRandom": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "alphaFixed": {"levels":[{"level":"default","absent":true},{"level":"<0","range":[null,0],"rep":-1},{"level":"0","eq":[0],"rep":0},{"level":"(0,1)","range":[0,1],"rep":0.5},{"level":">=1","range":[1,null],"rep":2}]},
+        "reduceRandom": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "reduceFixed": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "keep": {"levels":[{"level":"default","absent":true},{"level":"given","type":"any"}]}
+      }
+    },
+    "lsMeans": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","optionsCombined"],
+      "groups": [],
+      "factors": {
+        "which": {"levels":[{"level":"default","absent":true},{"level":"string","type":"string"},{"level":"given","type":"any"}]},
+        "pairwise": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]},
+        "ddf": {"levels":[{"level":"default","absent":true},{"level":"Kenward-Roger","eq":["Kenward-Roger"]},{"level":"Satterthwaite","eq":["Satterthwaite"]}]},
+        "level": {"levels":[{"level":"default","absent":true},{"level":"<0.9","range":[0,0.9],"rep":0.5},{"level":"0.9..0.98","range":[0.9,0.98],"rep":0.9},{"level":">=0.98","range":[0.98,1.0000001],"rep":0.99}]}
+      }
+    },
+    "ranova": {
+      "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier"],
+      "groups": [],
+      "factors": {
+        "reduceTerms": {"levels":[{"level":"default","absent":true},{"level":"true","eq":[true]},{"level":"false","eq":[false]}]}
+      }
+    },
     "glmer": {
       "axes": ["na","ties","constant","single","smallN","largeN","scaleHuge","scaleTiny","pow2","offset","outlier","weights0","weightsExtreme","weightsFrac","separation","singular","optionsCombined"],
       "groups": [["family","nAGQ"],["family","link"]],

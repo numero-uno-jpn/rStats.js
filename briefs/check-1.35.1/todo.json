@@ -1,6 +1,10 @@
 {
   "$comment": "The uncovered items allowed for now (written by node scripts/fuzz-coverage.mjs --write-todo; test/fuzzCoverage.test.ts fails on an uncovered item not listed here and on a listed item that is covered). pairs and triples: per function the number of uncovered combinations and a hash of their list (node scripts/fuzz-coverage.mjs --list <fn> prints them); a change either way fails until the list is written again. 1.35.1 is released with every list empty.",
-  "functions": [],
+  "functions": [
+    "lmerStep",
+    "lsMeans",
+    "ranova"
+  ],
   "options": [
     ["bootMerGlmer","type"],
     ["bootMerLmer","type"],
@@ -74,7 +78,17 @@
     ["lmer","start.theta"],
     ["lmerAnova","ddf"],
     ["lmerContest","ddf"],
-    ["lmerPredict","newoffset"]
+    ["lmerPredict","newoffset"],
+    ["lmerStep","alphaRandom"],
+    ["lmerStep","alphaFixed"],
+    ["lmerStep","reduceRandom"],
+    ["lmerStep","reduceFixed"],
+    ["lmerStep","keep"],
+    ["lsMeans","which"],
+    ["lsMeans","pairwise"],
+    ["lsMeans","ddf"],
+    ["lsMeans","level"],
+    ["ranova","reduceTerms"]
   ],
   "values": [
     ["bootMerGlmer","type","parametric"],
@@ -171,7 +185,9 @@
     ["lmerAnova","ddf","Satterthwaite"],
     ["lmerContest","ddf","Kenward-Roger"],
     ["lmerContest","ddf","Satterthwaite"],
-    ["lmerSummary","ddf","Kenward-Roger"]
+    ["lmerSummary","ddf","Kenward-Roger"],
+    ["lsMeans","ddf","Kenward-Roger"],
+    ["lsMeans","ddf","Satterthwaite"]
   ],
   "pairs": {
     "balTab": [2,"60a8184658a5"],
@@ -245,7 +261,10 @@
     "lmerAnova": [402,"b7682cbd17cd"],
     "lmerContest": [143,"f0282227fa30"],
     "lmerPredict": [472,"3b252f0c50d8"],
+    "lmerStep": [822,"7358790e400c"],
     "lmerSummary": [196,"b6117d139e5c"],
+    "lsMeans": [639,"957ce709356b"],
+    "ranova": [286,"773d7ffaa80c"],
     "simulateGlmer": [441,"fb897b26b5e7"],
     "simulateLmer": [462,"42e2f0e2717c"],
     "ca": [1,"aca750b3f64e"],
@@ -535,6 +554,7 @@
     "glmer": [13460,"bbc601c8b2ae"],
     "glmerPredict": [87,"502ed071a4b3"],
     "lmer": [1297,"b651b9133456"],
+    "lmerStep": [510,"781bcd2378e6"],
     "simulateGlmer": [400,"3fb20b6fb435"],
     "simulateLmer": [423,"2cc8611ffc85"],
     "classIntervals": [1559,"15c2968085b1"],
