@@ -116,3 +116,37 @@
   FUZZ_FROM_EXPERIMENTS=1 で通る (lmer 3 秒、glmer 34 秒、post 5 秒、post-large 73 秒)。
 - 道具の変更: scripts/fuzz-coverage.mjs に exempt.json の options の "combinations": true (その因子の組と三つ組も外す)。
   lme4 の最適化の control のキー 28 件 (lmer 14・glmer 14) に使った。ほかの分野の todo は変わらない (既存の項目は使わない)。
+
+## 判断待ち
+
+- (道具) exempt.json の options に "combinations": true (その因子の組と三つ組も外す) を足した (scripts/fuzz-coverage.mjs に
+  12 行)。ほかの案: combos に (キー × ほかの因子) を 1 つずつ書く (lmer・glmer で約 1300 件、照合の時間も増える)、因子の水準を
+  既定だけに edited で書き換える (見えにくい)。理由: 依頼の「exempt.json に理由つきで」のまま、組の除外も同じ項目に書ける。
+  既存の項目は "combinations" を持たないので、ほかの分野の数は変わらない。
+- (D1577) lmerStep の alpha が [0, 1] の外は RangeError のまま (B3 の決め)。ほかの案: lmerTest と同じくどんな数も受ける
+  (2 はすべて残す、-1 はすべて除く)。理由: 有意水準の外の値は誤りの可能性が高く、同じ結果は reduceRandom/reduceFixed で
+  書ける。
+- (glmer) 与えた start から最小化が終わらないとき、既定の出発点からやり直す (黙って)。ほかの案: エラーのまま、警告つきで
+  やり直す。理由: 推定値は出発点によらない (極小が 1 つなら) し、lme4 もその start から当てはめる。
+- (lmer) 「限りなく下がる」のエラーの条件に θ 1e4 でも見つけた点より低いことを足した (1e8 で評価できなければ 1e6)。
+  θ によらない基準 (D1551、Z が X の中) は当てはめになる (θ は出発点 1 のまま、n − p = 1 だけ D1551 の警告)。ほかの案:
+  Z が X の中のときも警告を出す。理由: 新しい警告は今回足さない (依頼の範囲)。lme4 は "Hessian is numerically singular"。
+- (lsMeans) emmeans の入れ子の検出を切った (lmerTest は全部の水準の組み合わせで、空のセルの平均は NA)。
+- (KR の Sum Sq) lmerTest に合わせて尺度づけ前の Wald の F × σ² に直した (F・df・p は変わらない)。
+- (factors/mixed.json) 人の修正を足した: forbidden (重みの軸と重みなし、1 行と数行・同順位・定数・位置・外れ値・1e4 行、
+  newoffset と newdata なし、ddf と比較の refit・names、2 つの選択肢と optionsCombined no) と error の水準 (lmer の control の
+  glmer のキー 4 つ、lmerPredict の reForm true)。B3 の前からの組も一部この forbidden で外れる (減るだけ)。
+- (実験の出力) experiments/fuzz1351-mixed-w148.json は 30 MB (largeN 54 件で 23 MB)。predict・bootMer の流し直しと
+  check.conv.singular の 8 件は、全体の出力に差し込んだ (fixture は oracle が全体を流して作る)。ほかの案: largeN の行を
+  減らす (B3 の新しい水準ごとに n = 10000 が 1 件は要る)。
+
+## 残り
+
+- UNRESOLVED-B3b-1: 極端な応答 (中央値の 100 倍) や重み (1e8) の glmer で rStats.js の PIRLS か最小化が終わらない
+  (inverse.gaussian の sqrt・log、gaussian の sqrt・logit、Gamma の cloglog・logit)。外れの行を除くと当てはまる。PIRLS の
+  一歩の大きさか作業重みの尺度の扱いを調べる必要 (半日〜1 日の見込み)。
+- UNRESOLVED-B3b-2 (今の配列には出ない): lme4 の新しい水準の行の se.fit が固定部分の標準誤差より小さい (04)。lme4 の
+  定義が出力から分からない。外部の読み手 (ChatGPT) に聞く候補。
+- D1576 (lmerTest の Type II の尺度) と D1580 (se.fit の長さ) は R の誤り: 報告の候補 (裏取りはまだ)。
+- 気づいたこと: emmSummary は df に NaN があると列の名前を z.ratio・asymp.LCL にする (lsMeans で見つけた。R の emmeans の
+  同じ場合は調べていない: B5 の候補)。
