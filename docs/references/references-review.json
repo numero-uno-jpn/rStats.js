@@ -22248,18 +22248,18 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "needs_review",
-        "en": "needs_review",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
       }
     },
     "patefield1981": {
@@ -24495,18 +24495,45 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "Textbook role for Mantel–Haenszel and Peto APIs",
+            "existingValue": "The crosswalk assigns this textbook the `algorithm-or-method-source` role for `metabin`, `metacum`, `metainf`, and `rmaMh`, while assigning it `theoretical-background` for `rmaPeto`.",
+            "proposedValue": "Use `theoretical-background` consistently for this textbook across the MH/Peto APIs. Retain the original method papers already listed in the crosswalk as the algorithm-or-method sources for the estimators, variance formulas, and heterogeneity tests.",
+            "explanation": "This book is a comprehensive epidemiology textbook that explains effect measures and stratified analysis; it is not the original source of the Mantel–Haenszel or Peto estimators or their measure-specific variance formulas. The crosswalk already cites the relevant primary method papers and already classifies the same book as theoretical background for `rmaPeto`, so the other roles should be aligned.",
+            "evidence": [
+              {
+                "source": "Google Books (publisher-derived book record)",
+                "url": "https://books.google.com/books/about/Modern_Epidemiology.html?id=Z3vjT9ALxHUC",
+                "checkedOn": "2026-12-21",
+                "supports": "The book's identity and general textbook scope.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The book is assigned inconsistent roles across MH/Peto API entries while primary method sources are separately cited.",
+                "notes": "The crosswalk remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "rousseeuw_croux1993": {
@@ -24774,7 +24801,7 @@
     },
     "rucker2012": {
       "bibliography": {
-        "status": "verified",
+        "status": "verified_with_issues",
         "checkedFields": [
           "title",
           "author list and order",
@@ -24786,7 +24813,30 @@
           "DOI",
           "PMID"
         ],
-        "issues": [],
+        "issues": [
+          {
+            "field": "Possible duplicate publication",
+            "existingValue": "`ruecker2012` is a separate reference ID with the same title, author, year, journal, volume, issue, pages, and DOI.",
+            "proposedValue": "Record `rucker2012` and `ruecker2012` as a suspected duplicate pair; retain both IDs until an explicit canonical-ID decision.",
+            "explanation": "Both IDs identify the same graph-theoretic network meta-analysis paper. The spelling differs only by omission of the author's umlaut, and one record additionally stores the PMID.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/10.1002/jrsm.1058",
+                "checkedOn": "2026-12-21",
+                "supports": "The DOI identifies one publication by Gerta Rücker with matching title, journal, volume, issue, and pages.",
+                "notes": ""
+              },
+              {
+                "source": "PubMed / MEDLINE",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/26053424/",
+                "checkedOn": "2026-12-21",
+                "supports": "The same PMID and DOI are attached to the publication represented by both IDs.",
+                "notes": ""
+              }
+            ]
+          }
+        ],
         "evidence": [
           {
             "source": "Wiley (official journal publisher)",
@@ -24955,18 +25005,52 @@
         ]
       },
       "annotation": {
-        "status": "pending",
+        "status": "verified",
         "issues": []
       },
       "translations": {
-        "ja": "pending",
-        "en": "pending",
-        "de": "pending",
-        "es": "pending",
-        "fr": "pending",
-        "ko": "pending",
-        "pt": "pending",
-        "zh": "pending"
+        "ja": "completed",
+        "en": "completed",
+        "de": "completed",
+        "es": "completed",
+        "fr": "completed",
+        "ko": "completed",
+        "pt": "completed",
+        "zh": "completed"
+      },
+      "apiReference": {
+        "status": "verified_with_issues",
+        "issues": [
+          {
+            "field": "decompDesign and netsplit method attribution",
+            "existingValue": "The crosswalk cites this paper as the sole algorithm-or-method source for both design-by-treatment decomposition (`decompDesign`) and direct-versus-indirect evidence splitting (`netsplit`).",
+            "proposedValue": "Retain this paper as the direct source for graph-theoretic `netmeta` and network connectedness. Cite the design-by-treatment interaction source for `decompDesign` and the direct/indirect evidence-splitting source for `netsplit`; do not attribute those specific procedures to this graph-theory paper alone.",
+            "explanation": "The publisher abstract supports the Laplacian/electrical-network estimator and says that inconsistency is addressed generally. It does not establish the specific design-by-treatment interaction model or the specific direct-versus-indirect splitting procedure. The primary design-by-treatment paper explicitly distinguishes those approaches and cites the direct/indirect decomposition work separately.",
+            "evidence": [
+              {
+                "source": "Wiley (official journal publisher)",
+                "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/jrsm.1058",
+                "checkedOn": "2026-12-21",
+                "supports": "The article directly describes graph-theoretic network meta-analysis, the weighted Laplacian pseudoinverse, effective-resistance variances, and discusses inconsistency in general.",
+                "notes": "It does not present the specific design-by-treatment interaction model or the direct-versus-indirect split procedure."
+              },
+              {
+                "source": "Primary design-by-treatment interaction paper",
+                "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4433772/",
+                "checkedOn": "2026-12-21",
+                "supports": "The discussion identifies the design-by-treatment interaction model as the proposed approach for identifying inconsistency and distinguishes it from direct/indirect evidence separation.",
+                "notes": ""
+              },
+              {
+                "source": "rStats.js protected API reference map",
+                "url": "https://github.com/numero-uno-jpn/rStats.js/blob/docs/statistical-references/docs/references/api-reference-map.json",
+                "checkedOn": "2026-12-21",
+                "supports": "The `decompDesign` and `netsplit` entries currently cite this paper as their only algorithm-or-method source.",
+                "notes": "The crosswalk remains unchanged."
+              }
+            ]
+          }
+        ]
       }
     },
     "sammon1969": {
