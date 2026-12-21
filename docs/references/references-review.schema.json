@@ -46,6 +46,12 @@
                 "items": {
                   "$ref": "#/$defs/issue"
                 }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
+                }
               }
             }
           },
@@ -144,6 +150,12 @@
                 "type": "array",
                 "items": {
                   "$ref": "#/$defs/issue"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/evidence"
                 }
               }
             }
