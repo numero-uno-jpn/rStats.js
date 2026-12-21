@@ -37,3 +37,47 @@
   (正しい: 必要な逸脱度の変化が 3.8e-100)、×1e-10 で NaN は当てはめが倍精度で計算できない所の NaN として D1495 (r-fails、R はエラー) と
   glmConfint の TSDoc に書いてある。
 - 結末: 残りなし (どちらの読み方でも直っている)。判断待ちに書いた (読み方の確認)。
+
+## 項目 1 forecast の fixture を 9.1.0 に (直した・記録した)
+
+**fixture のタグ: rstats-oracle-amd64:4.6.2-w147b (forecast 9.1.0、ほかのパッケージは 4.6.2-w147 と同じ)。**
+- 道具: scripts/oracle.sh に `# oracle-image: <image>` の行を足した (その oracle だけそのイメージで流す。`# oracle-platform: amd64`
+  が要る)。oracle/fuzz1351.R は forecast を読む実験のある分野 (na と timeseries) を、forecast が 9.1.0 より古いイメージでは
+  分野ごと外す (ファイルに触れない)。その 2 分野は
+  `RSTATS_ORACLE_AMD64_IMAGE=rstats-oracle-amd64:4.6.2-w147b FUZZ1351_ONLY='^fuzz1351-(na|timeseries)-' npm run oracle -- fuzz1351`
+  で作る。fixture の見出しの packages に forecast を足した。
+- 作り直したもの: oracle の ets・forecastSimple・autoArima・stl・options134・degenerate134・degenerate134c・sizeedge (イメージの行つき)、
+  forecastArima と demoplots は同じ出力 (変化なし)。helpers134 は arm64 の fixture のまま (forecast の部分 easter・ocsbCritical は
+  9.1.0 でも同じと確かめた。x86_64 にすると他の部分が最後の桁で変わり、minRootModulus の「R が不正確」の試験が通らなくなるので
+  戻した)。網羅の配列の実験: na-ts と timeseries の forecast を読む 8 本 (arima・decomp・filter は出力が同じ)。
+- 外れも含めた R の実験: 01 (NEWS: commonmark がなく失敗)、03 (欠測 1 つの ets を設計)、04・08 (forecast の文言 35 種を 9.1.0 と
+  9.0.2 で)、05 (stlm の etsmodel)、06・06b (ocsb の case 40)、07・07b・07c (LakeHuron の ARIMA(1,1,1))。
+- 9.1.0 の変化と仕分け:
+  - 文言の書き直し: 警告 10 種・エラー 18 種を rStats.js でも 9.1.0 の文に (src/timeseries の ets・autoArima・forecastArima・
+    forecastUtils・forecastSimple・forecastDispatch・stl、カタログの英語 en.ts・warningCatalog.ts の文と正規表現、警告の台帳 3 つ
+    experiments/w147/warnings-inventory.json・a/warning-source-classification.json・a/warning-catalog-supplement.json の文)。
+    ほかの 7 言語の訳は ID のまま (意味は同じ)。
+  - D1242 の正規表現に "No model could be fitted." (na-ts・expsmooth)、fcarima の "No suitable ARIMA model found." と
+    "No ARIMA model could be estimated." も。
+  - 9.1.0 で R が rStats.js と同じになったもの (古い KNOWN を消した): croston の予測 (D0805、R009)、easter (D0805、R040)、meanf
+    (D0807、R014)、dm.test (D1442、D1257 の NEW-ts-14)、stlm の biasadj (D1247)、ocsb のラグ (D0804、R007: stl.test の 5 件、
+    options134 の sea_ocsb_max2)、auto.arima の探索 (D0803: LakeHuron)、ets の D0801 (ets.test で 3 点も照合するように)、
+    ses の定数 (D0814)、ets の 4 件のモデル選択 (#379・385・387・518)。
+  - 9.1.0 に合わせて rStats.js を変えたもの: croston の当てはめ値を最初の需要まで NaN に (9.0.2 は 0)。
+  - D0957: 9.1.0 は "1 missing value deleted" を出さないので、KNOWN を「最初の 10 個に欠測」の位置で見分けるように
+    (ets・forecast.ets・ses・forecast.stlm)。03 で、9.0.2 が当てはめた所では 9.1.0 の値は同じと確かめた。
+  - D0814: Box-Cox の後で定数になる系列 (1e-305 付近で lambda 2・0.5) を KNOWN に (#385・#397)。
+  - 新しい差: D1555 (r-fails: 9.1.0 の ocsb.test が 13 点・maxlag 3 で止まり nsdiffs が 0 に)、D1556 (r-inaccurate: LakeHuron の
+    ARIMA(1,1,1) を R の CSS-ML が鞍点で止まり Inf に)。
+  - options134: 9.1.0 の stlm(etsmodel = "MAdN") はエラー (oracle で記録、rStats.js も RangeError で一致)。
+- **rStats.js の誤り (見つけて直した): 欠測値のある乗法誤差の ets の対数尤度** (D1557、matched)。03 の設計した当てはめで、R の
+  対数尤度は欠測の時点の log|mu| も数える (R から観測だけの値を引くとちょうど -log(当てはめ値)、6 件とも)。rStats.js は平方和の
+  項の n は R と同じく長さなのに log|mu| の和だけ欠測を除いていたので、(a) 乗法の模型の基準が R と違い、(b) 系列を 2 の冪 c で
+  割って当てはめる仕組みで、加法と乗法の基準の戻し方が 2n log c と 2 nObs log c に分かれ、模型の選択が尺度によった
+  (c09: 自分の当てはめの報告の対数尤度が etsAt の値と log 32 ずれていた)。まず戻し方を nObs にする案を試したら、R と逆の選択に
+  なる例 (#425) が出た → R と同じく欠測の時点の log|mu| を数える形に (src/timeseries/ets.ts の etsFilter・etsLik)。その結果
+  ほかに 2 件 (expsmooth の nearTie、fcstl の #387) が R と一致するようになり、古い KNOWN を消した。test/etsMissing.test.ts
+  (oracle/etsMissing.R) で 24 件。
+- 見つけたが手をつけていないもの (残り): AAN で alpha を固定したときの rStats.js の最適化が R より悪い点で止まる
+  (欠測なしでも: -53.74 対 R の推定値で -52.81)、stlm に季節の etsModel ("AAA"・"ZZZ") を渡したとき R は警告して季節を外すが
+  rStats.js はエラーか黙って外す。

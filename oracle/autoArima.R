@@ -2,7 +2,7 @@
 # oracle-platform: amd64
 # oracle-image: rstats-oracle-amd64:4.6.2-w147b
 # (forecast 9.1.0 since 1.48.0, experiments/w148/a1/log.md)
-# Public outputs of forecast 9.0.2's auto.arima for test/fixtures/autoArima.json (1.20.0): the chosen model, its fit and
+# Public outputs of forecast 9.1.0's (9.0.2's before 1.48.0) auto.arima for test/fixtures/autoArima.json (1.20.0): the chosen model, its fit and
 # the printed search trace. The behaviour is in oracle/tsmeta-behaviour.md ("auto.arima"); the experiments behind it in
 # experiments/tsmeta120-autoarima*.R. With approximation R's printed values carry a constant per series (log 45-46), so
 # only the models and their Inf marks are compared there.
