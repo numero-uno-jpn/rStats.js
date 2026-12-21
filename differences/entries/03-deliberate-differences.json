@@ -14540,7 +14540,9 @@
         "basis": ""
       },
       "reports": [],
-      "evidence": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-w148.json"
+      ],
       "followUp": [],
       "review": {
         "status": "reviewed",
@@ -14551,6 +14553,106 @@
       "tags": [
         "area:mixed-models",
         "pkg:lme4"
+      ]
+    },
+    {
+      "id": "D1579",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **lmerTest's ls_means at a covariate far from 0** (`lsMeans` of y ~ A + x + (1 | S) with x at 1e8 + x; 1.48.0): lmerTest 3.2.1 gives NA for every mean, standard error and test (its check of estimability fails at that location of x: fuzz1351-mixed-w148, the axis offset), although the means at the mean of x are estimable. rStats.js gives them (emmeans' means, which do not depend on the location of x).",
+        "ja": "- **0 から遠い共変量での lmerTest の ls_means** (x が 1e8 + x の y ~ A + x + (1 | S) の `lsMeans`; 1.48.0): lmerTest 3.2.1 はすべての平均・標準誤差・検定を NA にします (x のその位置で推定可能性の判定が失敗する: fuzz1351-mixed-w148 の軸 offset)。x の平均での平均は推定可能です。rStats.js はそれを返します (emmeans の平均で、x の位置によりません)。"
+      },
+      "functions": [
+        "lsMeans"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-fails",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "n/a",
+        "basis": ""
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-w148.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:emmeans",
+        "pkg:lmerTest",
+        "topic:scale"
+      ]
+    },
+    {
+      "id": "D1580",
+      "kind": "item",
+      "section": {
+        "en": [
+          "Deliberate differences",
+          "Mixed models"
+        ],
+        "ja": [
+          "意図的な違い",
+          "混合モデル"
+        ]
+      },
+      "version": "1.47.0",
+      "text": {
+        "en": "- **predict of the random part with se.fit, without newdata** (`lmerPredict` with `randomOnly: true` and `seFit: true` of a fit with a row missing; 1.48.0): lme4 2.0.6's se.fit has one value per row of the data (24, the missing row's too) while its fit has one per row used (23; fuzz1351-mixed-w148); rStats.js gives one of each per row used.",
+        "ja": "- **newdata なしで se.fit つきの変量部分の予測** (行の欠けた当てはめの `randomOnly: true` と `seFit: true` の `lmerPredict`; 1.48.0): lme4 2.0.6 の se.fit はデータの行ごとに 1 つ (欠けた行も含めて 24) で、fit は使った行ごとに 1 つ (23) です (fuzz1351-mixed-w148)。rStats.js はどちらも使った行ごとに 1 つ返します。"
+      },
+      "functions": [
+        "lmerPredict"
+      ],
+      "rFunctions": [],
+      "links": {
+        "paths": [],
+        "urls": []
+      },
+      "classification": "r-bug",
+      "classSource": "manual",
+      "bug": {
+        "verdict": "suspected",
+        "basis": "From the outputs: se.fit of 24 values for a fit of 23 (fuzz1351-mixed-w148 case 2007)"
+      },
+      "reports": [],
+      "evidence": [
+        "experiments/fuzz1351-mixed-w148.json"
+      ],
+      "followUp": [],
+      "review": {
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
+      },
+      "notes": "",
+      "tags": [
+        "area:mixed-models",
+        "pkg:lme4",
+        "topic:missing",
+        "topic:random"
       ]
     },
     {

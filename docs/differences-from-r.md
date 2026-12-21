@@ -19,8 +19,8 @@ within them the areas of rStats.js (an entry about several areas stands in its f
 "Related", with the R packages compared and, for the errors of R, the verdict and the reports). Rows that compare
 values give R's value, the true value where it was computed, and rStats.js's.
 
-- [Where R is in error](#r-bug) (143)
-- [Where R fails and rStats.js returns a value](#r-fails) (410)
+- [Where R is in error](#r-bug) (144)
+- [Where R fails and rStats.js returns a value](#r-fails) (411)
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
 - [Deliberate differences](#design-choice) (653)
 - [Behaviour matched to R](#matched) (64)
@@ -184,6 +184,7 @@ R (or the package) computes a wrong result or uses a wrong formula; rStats.js co
 | D1570 | 1.47.0 | Kenward-Roger of a weighted lmer | (`lmerSummary`, `lmerAnova` and `lmerContest` with `ddf: "Kenward-Roger"`, `kenwardRoger`, emmeans' default df of lmer fits; 1.48.0): rStats.js computes Kenward and Roger's quantities for the weighted model, V = σ² W⁻¹ + Z G Z' (by its whitening, under which they do not change: they equal those of the unweighted fit of the whitened data written as a formula, test/lmerWeights148.test.ts). pbkrtest's (through lmerTest and emmeans) for weighted fits are neither these nor those of V without the weights nor of the weights taken as variances (experiments/w148/b3/04-kr-weights-hypothesis.mts; e.g. the intercept's df 17.04 against 10.73, Satterthwaite's 10.77); unresolved after 2 hypotheses. Without weights (an offset only) rStats.js's values are pbkrtest's. | Estimated marginal means; R: emmeans, lmerTest; error of R: suspected |
 | D1573 | 1.47.0 | The semiparametric bootstrap of a weighted lmer | (`bootMerLmer` with `type: "semiparametric"`; 1.48.0): rStats.js draws the Pearson residuals √w r of the rows of positive weight and divides each by √w of the row it goes to, so that row i's residual has variance σ² / w_i as in the model; a row of weight 0 gets NaN (its refit leaves it out). lme4 2.0.6 draws the raw residuals for every row, whatever the weights (experiments/w148/b3/15-bootmer-semiparametric.txt). Without weights the replicates are R's for the same seed. | R: lme4; error of R: confirmed |
 | D1576 | 1.47.0 | lmerTest's Type II test of a covariate in an interaction | (`lmerAnova` with `type: "II"` of y ~ x * A + (1 \| S); 1.48.0): lmerTest 3.2.1's test of x is not invariant to the scale of x. With x at its values times 2^-20 (about 5e-6), its Sum Sq is 14.34 where x unscaled gives 45.74 (and 0.0065 for 1601.26 on other data), while the rows of A and x:A are the same at both scales and the fits are the same (experiments/w148/b3b/03-nagq-weight0-typeII.txt). An F-test of a hypothesis about the coefficients does not depend on the units of x; rStats.js gives the test of x unscaled at every scale. | R: lmerTest; error of R: suspected |
+| D1580 | 1.47.0 | predict of the random part with se.fit, without newdata | (`lmerPredict` with `randomOnly: true` and `seFit: true` of a fit with a row missing; 1.48.0): lme4 2.0.6's se.fit has one value per row of the data (24, the missing row's too) while its fit has one per row used (23; fuzz1351-mixed-w148); rStats.js gives one of each per row used. | R: lme4; error of R: suspected |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -695,6 +696,7 @@ R stops, returns NA, NaN or Inf, or does not finish where a value exists.
 | D1574 | 1.47.0 | glmer with nAGQ between 0 and 1 | (`glmer`; 1.48.0): lme4 2.0.6 stops with "theta size mismatch" for `nAGQ = 0.5`, while it takes 1.5 and 2.5 as 1 and 2 (the same estimates; experiments/w148/b3b/03-nagq-weight0-typeII.txt). rStats.js takes the integer part, so 0.5 is 0 (the fit of `nAGQ = 0`), as R does for −0.5 (D0559). | R: lme4 |
 | D1575 | 1.47.0 | A gaussian glmer with a prior weight of 0 | (`glmer`, the gaussian family with a link other than the identity; 1.48.0): lme4 2.0.6's criterion is Inf at every θ (the log density of the row of weight 0), so its optimiser returns its start (θ 1, or the start given) with no warning or message; its fixed effects are those of the penalised IRLS there. rStats.js leaves the row out of the likelihood, as glm does: its fit is that of the data without the row (lme4 on the data without the row: θ 0.33697 for its 1.00000 with the row; experiments/w148/b3b/03-nagq-weight0-typeII.txt). | R: lme4 |
 | D1578 | 1.47.0 | predict of an lmer fit with se.fit and re.form a formula | (`lmerPredict` with `seFit: true` and <code>reForm: "~(1 &#124; S)"</code>; 1.48.0): lme4 2.0.6 stops ("number of rows of matrices must match", fuzz1351-mixed-w148); rStats.js gives the predictions and their standard errors. | R: lme4 |
+| D1579 | 1.47.0 | lmerTest's ls_means at a covariate far from 0 | (`lsMeans` of y ~ A + x + (1 \| S) with x at 1e8 + x; 1.48.0): lmerTest 3.2.1 gives NA for every mean, standard error and test (its check of estimability fails at that location of x: fuzz1351-mixed-w148, the axis offset), although the means at the mean of x are estimable. rStats.js gives them (emmeans' means, which do not depend on the location of x). | R: emmeans, lmerTest |
 
 <a id="r-fails-survival-analysis"></a>
 

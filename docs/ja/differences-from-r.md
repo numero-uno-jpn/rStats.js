@@ -20,8 +20,8 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 ほかの分野は「関連」に、比べている R のパッケージ、R の誤りでは判定と報告とともに書きます)。値を比べる行には、R の値、
 計算した場合は真の値、rStats.js の値を書きます。
 
-- [R の誤り](#r-bug) (143)
-- [R が失敗し、rStats.js は値を返す場合](#r-fails) (410)
+- [R の誤り](#r-bug) (144)
+- [R が失敗し、rStats.js は値を返す場合](#r-fails) (411)
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
 - [意図的な違い](#design-choice) (653)
 - [R に合わせた挙動](#matched) (64)
@@ -185,6 +185,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1570 | 1.47.0 | 重みつき lmer の Kenward-Roger | (`ddf: "Kenward-Roger"` の `lmerSummary`・`lmerAnova`・`lmerContest`、`kenwardRoger`、lmer の当てはめの emmeans の既定の df; 1.48.0): rStats.js は重みつきのモデル V = σ² W⁻¹ + Z G Z' の Kenward と Roger の量を計算します (白色化で変わらないので、白色化したデータを式で書いた重みなしの当てはめのものと一致します。test/lmerWeights148.test.ts)。重みつきの当てはめでの pbkrtest の値 (lmerTest と emmeans から) は、これとも、重みを除いた V のものとも、重みを分散とみなしたものとも違います (experiments/w148/b3/04-kr-weights-hypothesis.mts。たとえば切片の df は 10.73 に対し 17.04、Satterthwaite は 10.77)。仮説 2 つで未解明です。重みがない (offset だけの) ときは rStats.js の値は pbkrtest と一致します。 | 推定周辺平均; R: emmeans, lmerTest; R の誤り: 疑い |
 | D1573 | 1.47.0 | 重みつき lmer のセミパラメトリック・ブートストラップ | (`type: "semiparametric"` の `bootMerLmer`; 1.48.0): rStats.js は正の重みの行のピアソン残差 √w r を引き、行き先の行の √w で割ります。こうすると行 i の残差の分散はモデルのとおり σ² / w_i になります。重み 0 の行は NaN です (当て直しはその行を除きます)。lme4 2.0.6 は重みによらずすべての行で生の残差を引きます (experiments/w148/b3/15-bootmer-semiparametric.txt)。重みがなければ、同じ種で R と同じ複製になります。 | R: lme4; R の誤り: 確定 |
 | D1576 | 1.47.0 | 交互作用のある共変量の lmerTest の Type II 検定 | (y ~ x * A + (1 \| S) の `type: "II"` の `lmerAnova`; 1.48.0): lmerTest 3.2.1 の x の検定は x の尺度で変わります。x を 2^-20 倍 (約 5e-6) にすると Sum Sq は 14.34 になり、もとの尺度では 45.74 です (別のデータでは 0.0065 と 1601.26)。A と x:A の行はどちらの尺度でも同じで、当てはめも同じです (experiments/w148/b3b/03-nagq-weight0-typeII.txt)。係数についての仮説の F 検定は x の単位によらないはずです。rStats.js はどの尺度でも、もとの尺度の x の検定を返します。 | R: lmerTest; R の誤り: 疑い |
+| D1580 | 1.47.0 | newdata なしで se.fit つきの変量部分の予測 | (行の欠けた当てはめの `randomOnly: true` と `seFit: true` の `lmerPredict`; 1.48.0): lme4 2.0.6 の se.fit はデータの行ごとに 1 つ (欠けた行も含めて 24) で、fit は使った行ごとに 1 つ (23) です (fuzz1351-mixed-w148)。rStats.js はどちらも使った行ごとに 1 つ返します。 | R: lme4; R の誤り: 疑い |
 
 <a id="r-bug-survival-analysis"></a>
 
@@ -696,6 +697,7 @@ R (またはパッケージ) の結果や式が誤っている。rStats.js は�
 | D1574 | 1.47.0 | nAGQ が 0 と 1 の間の glmer | (`glmer`; 1.48.0): lme4 2.0.6 は `nAGQ = 0.5` で "theta size mismatch" のエラーで止まります。一方 1.5 と 2.5 は 1 と 2 として扱います (推定値が同じ。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。rStats.js は整数部分をとるので、0.5 は 0 (`nAGQ = 0` の当てはめ) です。R が −0.5 を 0 とするのと同じです (D0559)。 | R: lme4 |
 | D1575 | 1.47.0 | 事前重み 0 の行がある gaussian の glmer | (`glmer`、恒等以外のリンクの gaussian 族; 1.48.0): lme4 2.0.6 の基準はどの θ でも Inf になる (重み 0 の行の対数密度) ので、最適化は出発点 (θ 1、または与えた start) をそのまま返し、警告もメッセージも出しません。固定効果はそこでの penalized IRLS のものです。rStats.js は glm と同じくその行を尤度から除くので、当てはめはその行のないデータの当てはめです (行を除いたデータの lme4: θ 0.33697、行があると 1.00000。experiments/w148/b3b/03-nagq-weight0-typeII.txt)。 | R: lme4 |
 | D1578 | 1.47.0 | se.fit と式の re.form による lmer の予測 | (`seFit: true` と <code>reForm: "~(1 &#124; S)"</code> の `lmerPredict`; 1.48.0): lme4 2.0.6 は止まります ("number of rows of matrices must match"、fuzz1351-mixed-w148)。rStats.js は予測とその標準誤差を返します。 | R: lme4 |
+| D1579 | 1.47.0 | 0 から遠い共変量での lmerTest の ls_means | (x が 1e8 + x の y ~ A + x + (1 \| S) の `lsMeans`; 1.48.0): lmerTest 3.2.1 はすべての平均・標準誤差・検定を NA にします (x のその位置で推定可能性の判定が失敗する: fuzz1351-mixed-w148 の軸 offset)。x の平均での平均は推定可能です。rStats.js はそれを返します (emmeans の平均で、x の位置によりません)。 | R: emmeans, lmerTest |
 
 <a id="r-fails-survival-analysis"></a>
 

@@ -2,15 +2,15 @@
 
 このディレクトリのデータベースから `node scripts/differences.mjs render` で生成しています。直接は編集しません。仕組みは [README.ja.md](README.ja.md)、文書は [docs/ja/differences-from-r.md](../docs/ja/differences-from-r.md)、[一覧の画面](../docs/differences/index.html)。
 
-項目 1578 件 (箇条書き 1136、表の行 442)、報告 84 件。
+項目 1580 件 (箇条書き 1138、表の行 442)、報告 84 件。
 
 ## 分類ごと
 
 | 分類 | 件数 | 意味 |
 |---|---|---|
 | `r-inaccurate` | 236 | R の数値が不正確 (rStats.js の方が真の値に近い) |
-| `r-fails` | 410 | R が止まる・NA などを返す (rStats.js は値を返す) |
-| `r-bug` | 143 | R の誤り (疑い・確定)。rStats.js は真似ない |
+| `r-fails` | 411 | R が止まる・NA などを返す (rStats.js は値を返す) |
+| `r-bug` | 144 | R の誤り (疑い・確定)。rStats.js は真似ない |
 | `design-choice` | 653 | rStats.js の設計上の選択 |
 | `matched` | 64 | R に合わせたもの (R の癖も含む) |
 | `unsupported` | 35 | rStats.js にない R の機能 |
@@ -20,15 +20,15 @@
 
 | 判定 | 件数 | 意味 |
 |---|---|---|
-| `n/a` | 1420 | 該当しない |
-| `suspected` | 92 | 疑い |
+| `n/a` | 1421 | 該当しない |
+| `suspected` | 93 | 疑い |
 | `confirmed` | 59 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1578 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1580 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -36,7 +36,7 @@
 |---|---|---|---|---|---|---|---|---|
 | R が不正確で、rStats.js のほうが真値に近い場合 | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | R が失敗し、rStats.js が値を返す場合 | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| 意図的な違い | 323 | 14 | 31 | 22 | 238 | 6 | 1 | 11 |
+| 意図的な違い | 325 | 14 | 32 | 23 | 238 | 6 | 1 | 11 |
 | R に合わせた動作 | 38 |  |  |  |  | 38 |  |  |
 | 未対応 | 27 |  |  | 1 | 15 | 1 | 10 |  |
 | 競合リスク | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -92,7 +92,7 @@
 | 一般化線形モデル (`generalized-linear-models`) | 91 | 11 | 30 | 8 | 32 | 6 | 1 | 3 |
 | モデル選択 (`model-selection`) | 9 |  |  |  | 7 | 1 | 1 |  |
 | 回帰 (`regression`) | 142 | 15 | 31 | 4 | 77 | 7 | 1 | 7 |
-| 混合モデル (`mixed-models`) | 91 | 7 | 22 | 11 | 46 |  | 2 | 3 |
+| 混合モデル (`mixed-models`) | 93 | 7 | 23 | 12 | 46 |  | 2 | 3 |
 | 生存時間解析 (`survival-analysis`) | 120 | 5 | 28 | 9 | 70 | 1 | 5 | 2 |
 | メタ分析 (`meta-analysis`) | 81 | 14 | 14 | 5 | 37 | 5 | 3 | 3 |
 | 推定周辺平均 (`estimated-marginal-means`) | 51 | 6 | 11 | 5 | 23 |  | 5 | 1 |
@@ -113,8 +113,8 @@
 | パッケージ | 件数 | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
 | `base-r` | 457 | 60 | 112 | 39 | 218 | 13 | 7 | 8 |
-| `lme4` | 65 | 8 | 13 | 7 | 33 |  | 2 | 2 |
-| `emmeans` | 43 | 7 | 10 | 4 | 17 |  | 3 | 2 |
+| `lme4` | 66 | 8 | 13 | 8 | 33 |  | 2 | 2 |
+| `emmeans` | 44 | 7 | 11 | 4 | 17 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
 | `MASS` | 32 | 4 | 10 | 5 | 10 | 1 | 1 | 1 |
 | `survival` | 28 | 1 | 9 | 4 | 10 |  | 3 | 1 |
@@ -126,8 +126,8 @@
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
 | `PMCMRplus` | 16 | 1 | 5 | 2 | 6 | 1 | 1 |  |
+| `lmerTest` | 15 |  | 5 | 3 | 6 |  | 1 |  |
 | `geepack` | 14 | 1 | 3 | 1 | 6 | 2 | 1 |  |
-| `lmerTest` | 14 |  | 4 | 3 | 6 |  | 1 |  |
 | `ordinal` | 14 | 1 | 4 | 3 | 5 |  |  | 1 |
 | `psych` | 14 | 3 | 1 | 2 | 7 |  |  | 1 |
 | `haven` | 13 |  | 1 | 1 | 11 |  |  |  |
@@ -202,14 +202,14 @@
 | `tail` | 106 | 遠い裾と非常に小さい確率 | 55 | 26 | 6 | 19 |  |  |  |
 | `cancellation` | 88 | 引き算や近い値による桁落ち | 39 | 16 | 3 | 20 | 3 |  | 7 |
 | `overflow` | 327 | 倍精度の範囲を超える桁あふれ・アンダーフロー | 52 | 196 | 6 | 67 | 2 |  | 4 |
-| `scale` | 175 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 101 | 2 | 47 |  |  | 2 |
+| `scale` | 176 | 単位への不変性: 10 や 2 の冪倍したデータ、大きな共通の値 | 23 | 102 | 2 | 47 |  |  | 2 |
 | `ties` | 70 | 同順位 | 5 | 12 | 9 | 32 | 6 | 3 | 3 |
 | `degenerate` | 253 | 退化した入力: 分散 0、定数、完全な当てはめ、特異行列、1 群・1 観測、空 | 19 | 64 | 23 | 119 | 12 | 1 | 15 |
-| `missing` | 163 | 欠測値 (データの NA・NaN) | 1 | 59 | 16 | 74 | 11 |  | 2 |
+| `missing` | 164 | 欠測値 (データの NA・NaN) | 1 | 59 | 17 | 74 | 11 |  | 2 |
 | `infinite-input` | 17 | データの無限大 |  | 2 |  | 14 | 1 |  |  |
 | `validation` | 216 | 入力の検査: 一方でエラー、他方で通るもの | 5 | 28 | 12 | 157 | 10 | 3 | 1 |
 | `convergence` | 243 | 反復と最適化: 止まる所、最大点、初期値 | 49 | 52 | 17 | 96 | 11 | 3 | 15 |
-| `random` | 124 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 14 | 70 | 3 | 5 | 2 |
+| `random` | 125 | 乱数: R の乱数列、乱数を使う算法、シミュレーション、ブートストラップ、並べ替え | 11 | 19 | 15 | 70 | 3 | 5 | 2 |
 | `exact` | 50 | 一方が近似する所での厳密な計算 (厳密な分布、有理数、double-double) | 21 | 8 | 3 | 13 | 4 |  | 1 |
 | `large` | 72 | 大きな規模: 速さ、メモリ、大きさの上限 | 8 | 13 | 10 | 39 | 1 |  | 1 |
 | `interface` | 116 | 入出力: 名前、引数、オプション、結果の形 | 1 | 21 | 8 | 75 | 4 | 7 |  |
@@ -270,7 +270,7 @@
 | 1.45.0 | 6 |  | 2 | 2 | 2 |  |  |  |
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
-| 1.47.0 | 80 | 9 | 16 | 19 | 21 | 9 | 1 | 5 |
+| 1.47.0 | 82 | 9 | 17 | 20 | 21 | 9 | 1 | 5 |
 | 1.48.0 | 12 | 2 | 1 | 4 | 2 | 1 | 1 | 1 |
 
 ## R やパッケージの作者への報告
@@ -418,6 +418,7 @@
 | D1570 | 疑い | emmeans, lmerTest |  | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
 | D1573 | 確定 | lme4 |  | 重みつき lmer のセミパラメトリック・ブートストラップ (type: "semiparametric" の bootMerLmer; 1.48.0): rStats.js は正の重みの行のピアソン残差 √w r … |
 | D1576 | 疑い | lmerTest |  | 交互作用のある共変量の lmerTest の Type II 検定 (y ~ x * A + (1 — S) の type: "II" の lmerAnova; 1.48.0): lmerTest 3.2.1 の x … |
+| D1580 | 疑い | lme4 |  | newdata なしで se.fit つきの変量部分の予測 (行の欠けた当てはめの randomOnly: true と seFit: true の lmerPredict; 1.48.0): lme4 2.0.6 の … |
 | D1093 | 疑い | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
 | D1505 | 疑い | base-r |  | QUADPACK が早く止まる所の integrate のメッセージ (integrate; 1.47.0): 部分区間・値・誤差の推定・数が R と同じでも、部分区間が特異点や跳びで倍精度の分解能に達した所 (c = … |
@@ -616,6 +617,7 @@
 - D1570 r-bug (suspected) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
 - D1573 r-bug (confirmed) without a report: - **The semiparametric bootstrap of a weighted lmer** (`bootMerLmer` with `type:
 - D1576 r-bug (suspected) without a report: - **lmerTest's Type II test of a covariate in an interaction** (`lmerAnova` with
+- D1580 r-bug (suspected) without a report: - **predict of the random part with se.fit, without newdata** (`lmerPredict` wit
 - D1093 r-bug (suspected) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
 - D1505 r-bug (suspected) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with
 - D0631 r-bug (confirmed) without a report: - **Split points with `id` and survival before 3.8-12:** with counting-process d
