@@ -560,19 +560,37 @@
     "belsley_kuh_welsch1980_book": {
       "note": {
         "ja": "線形回帰における影響点、レバレッジ、残差、共線性などの診断方法を体系化した専門書。回帰モデルの適合結果を評価し、個々の観測値や説明変数が推定に与える影響を調べるための標準的資料である。",
-        "en": "A specialized textbook systematizing diagnostic methods for influential observations, leverage, residuals, and collinearity in linear regression. It is a standard reference for assessing regression fits and examining how individual observations or predictors affect estimates."
+        "en": "A specialized textbook systematizing diagnostic methods for influential observations, leverage, residuals, and collinearity in linear regression. It is a standard reference for assessing regression fits and examining how individual observations or predictors affect estimates.",
+        "de": "Dieses Fachbuch systematisiert Diagnoseverfahren für einflussreiche Beobachtungen, Leverage, Residuen und Multikollinearität in der linearen Regression. Es ist eine Standardreferenz zur Beurteilung angepasster Regressionsmodelle und dazu, den Einfluss einzelner Beobachtungen oder Prädiktoren auf die Schätzungen zu untersuchen.",
+        "es": "Este libro especializado sistematiza métodos de diagnóstico de observaciones influyentes, apalancamiento, residuos y colinealidad en la regresión lineal. Es una referencia estándar para evaluar el ajuste de modelos de regresión y examinar cómo las observaciones individuales o los predictores afectan a las estimaciones.",
+        "fr": "Cet ouvrage spécialisé systématise les méthodes de diagnostic des observations influentes, du levier, des résidus et de la colinéarité en régression linéaire. Il constitue une référence classique pour évaluer l'ajustement des modèles de régression et examiner l'influence des observations ou des prédicteurs individuels sur les estimations.",
+        "ko": "이 전문서는 선형회귀에서 영향 관측값, 레버리지, 잔차 및 공선성 등을 진단하는 방법을 체계화한다. 회귀모형의 적합 결과를 평가하고 개별 관측값이나 예측변수가 추정치에 미치는 영향을 조사하기 위한 표준 참고 문헌이다.",
+        "pt": "Este livro especializado sistematiza métodos de diagnóstico de observações influentes, alavancagem, resíduos e colinearidade na regressão linear. É uma referência padrão para avaliar o ajuste de modelos de regressão e examinar como observações ou preditores individuais afetam as estimativas.",
+        "zh": "本专业著作系统整理了线性回归中影响点、杠杆值、残差和共线性等诊断方法，是评估回归模型拟合结果以及考察单个观测或预测变量对估计值影响的标准参考资料。"
       }
     },
     "benjamini_hochberg1995": {
       "note": {
         "ja": "独立な検定統計量の下でfalse discovery rate（FDR）を制御するBenjamini–Hochberg法を提案した原著論文。FWER制御と比べ、FDRを基準とすることで検出力を高め得る逐次手順を示す。依存する検定への保証を本論文だけから一般化しない。",
-        "en": "The original paper introducing the Benjamini–Hochberg procedure for controlling the false discovery rate (FDR) under independence of test statistics. It presents a step-up procedure that can increase power relative to familywise-error-rate control when FDR is the target. Its guarantees should not be generalized to dependent tests based on this paper alone."
+        "en": "The original paper introducing the Benjamini–Hochberg procedure for controlling the false discovery rate (FDR) under independence of test statistics. It presents a step-up procedure that can increase power relative to familywise-error-rate control when FDR is the target. Its guarantees should not be generalized to dependent tests based on this paper alone.",
+        "de": "Der Originalartikel führt das Benjamini-Hochberg-Verfahren zur Kontrolle der False Discovery Rate (FDR) unter unabhängigen Teststatistiken ein. Er beschreibt ein Step-up-Verfahren, das gegenüber der Kontrolle der familienweisen Fehlerrate (FWER) die Teststärke erhöhen kann, wenn die FDR das Zielkriterium ist. Die Garantien sollten nicht allein auf Grundlage dieses Artikels auf abhängige Tests übertragen werden.",
+        "es": "Artículo original que introduce el procedimiento de Benjamini–Hochberg para controlar la tasa de falsos descubrimientos (FDR) bajo independencia de los estadísticos de prueba. Presenta un procedimiento step-up que puede aumentar la potencia respecto al control de la tasa de error familiar (FWER) cuando el objetivo es controlar la FDR. Sus garantías no deben generalizarse a pruebas dependientes basándose únicamente en este artículo.",
+        "fr": "Article original introduisant la procédure de Benjamini-Hochberg pour contrôler le taux de fausses découvertes (FDR) lorsque les statistiques de test sont indépendantes. Il présente une procédure ascendante susceptible d'accroître la puissance par rapport au contrôle du risque d'erreur familial (FWER) lorsque la FDR est le critère visé. Les garanties ne doivent pas être étendues aux tests dépendants sur la seule base de cet article.",
+        "ko": "이 논문은 검정통계량이 독립인 경우 거짓발견률(FDR)을 통제하는 Benjamini–Hochberg 절차를 처음 제안한다. FDR 통제를 목표로 할 때 가족단위 오류율(FWER) 통제에 비해 검정력을 높일 수 있는 단계적 상향(step-up) 절차를 제시한다. 이 논문만을 근거로 종속 검정에 대한 보장을 일반화해서는 안 된다.",
+        "pt": "Artigo original que introduz o procedimento de Benjamini–Hochberg para controlar a taxa de falsas descobertas (FDR) sob independência das estatísticas de teste. Apresenta um procedimento step-up que pode aumentar o poder em relação ao controle da taxa de erro familiar (FWER) quando o objetivo é controlar a FDR. Suas garantias não devem ser generalizadas para testes dependentes com base apenas neste artigo.",
+        "zh": "本文首次提出在检验统计量相互独立时控制错误发现率（FDR）的 Benjamini–Hochberg 方法。该逐步递增程序以 FDR 为控制目标时，相较于控制家族错误率（FWER）可能提高检验效能。不能仅依据本文将其保证推广到相依检验情形。"
       }
     },
     "benjamini_yekutieli2001": {
       "note": {
         "ja": "依存関係のある複数検定におけるFDR制御を扱う論文。正の回帰依存条件下ではBenjamini–Hochberg法の制御を示し、より一般的な依存構造に対しては保守的な修正手順を提示する。",
-        "en": "This paper addresses FDR control under dependence among multiple tests. It establishes control of the Benjamini–Hochberg procedure under positive regression dependence and provides a more conservative modified procedure for more general dependence structures."
+        "en": "This paper addresses FDR control under dependence among multiple tests. It establishes control of the Benjamini–Hochberg procedure under positive regression dependence and provides a more conservative modified procedure for more general dependence structures.",
+        "de": "Diese Arbeit behandelt die Kontrolle der FDR bei Abhängigkeit zwischen mehreren Tests. Sie zeigt die Kontrolle des Benjamini-Hochberg-Verfahrens unter positiver Regressionsabhängigkeit und stellt für allgemeinere Abhängigkeitsstrukturen ein konservativeres modifiziertes Verfahren vor.",
+        "es": "Este artículo aborda el control de la FDR cuando existe dependencia entre múltiples pruebas. Establece el control del procedimiento de Benjamini–Hochberg bajo dependencia positiva de regresión y propone un procedimiento modificado más conservador para estructuras de dependencia más generales.",
+        "fr": "Cet article traite du contrôle de la FDR en présence de dépendance entre plusieurs tests. Il établit le contrôle de la procédure de Benjamini-Hochberg sous dépendance positive de régression et propose une procédure modifiée plus conservatrice pour des structures de dépendance plus générales.",
+        "ko": "이 논문은 여러 검정 사이에 의존성이 있을 때 FDR을 통제하는 문제를 다룬다. 양의 회귀 의존 조건에서 Benjamini–Hochberg 절차의 통제를 보이고, 더 일반적인 의존 구조에 대해서는 보수적인 수정 절차를 제시한다.",
+        "pt": "Este artigo trata do controle da FDR quando há dependência entre múltiplos testes. Estabelece o controle do procedimento de Benjamini–Hochberg sob dependência positiva de regressão e propõe um procedimento modificado mais conservador para estruturas de dependência mais gerais.",
+        "zh": "本文讨论多个检验存在依赖关系时的 FDR 控制。在正回归依赖条件下，文中证明了 Benjamini–Hochberg 方法的控制性质；对于更一般的依赖结构，则提出了更保守的修正程序。"
       }
     },
     "benshachar2020": {
@@ -590,13 +608,25 @@
     "bernaards2005": {
       "note": {
         "ja": "因子分析の直交・斜交回転において、任意の回転基準を最適化する勾配射影アルゴリズムを説明した論文。基準関数と勾配を与えることで、複数の回転基準を統一的な枠組みで扱う。",
-        "en": "This paper describes gradient-projection algorithms for optimizing arbitrary rotation criteria in orthogonal and oblique factor rotation. By specifying a criterion function and its gradient, a range of rotation criteria can be handled within a common framework."
+        "en": "This paper describes gradient-projection algorithms for optimizing arbitrary rotation criteria in orthogonal and oblique factor rotation. By specifying a criterion function and its gradient, a range of rotation criteria can be handled within a common framework.",
+        "de": "Diese Arbeit beschreibt Gradientenprojektionsalgorithmen zur Optimierung beliebiger Rotationskriterien bei orthogonaler und schiefer Faktorenrotation. Durch Angabe einer Zielfunktion und ihres Gradienten lassen sich verschiedene Rotationskriterien in einem gemeinsamen Rahmen behandeln.",
+        "es": "Este artículo describe algoritmos de proyección del gradiente para optimizar criterios de rotación arbitrarios en rotaciones factoriales ortogonales y oblicuas. Al especificar una función criterio y su gradiente, distintos criterios de rotación pueden tratarse dentro de un marco común.",
+        "fr": "Cet article décrit des algorithmes de projection du gradient pour optimiser des critères de rotation arbitraires dans les rotations factorielles orthogonales et obliques. En spécifiant une fonction critère et son gradient, différents critères de rotation peuvent être traités dans un cadre commun.",
+        "ko": "이 논문은 직교 및 사각 요인회전에서 임의의 회전 기준을 최적화하는 경사투영 알고리즘을 설명한다. 기준 함수와 그 기울기를 지정하면 여러 회전 기준을 하나의 공통된 틀에서 다룰 수 있다.",
+        "pt": "Este artigo descreve algoritmos de projeção do gradiente para otimizar critérios de rotação arbitrários em rotações fatoriais ortogonais e oblíquas. Ao especificar uma função critério e seu gradiente, diferentes critérios de rotação podem ser tratados em uma estrutura comum.",
+        "zh": "本文介绍了用于优化正交和斜交因子旋转中任意旋转准则的梯度投影算法。通过指定准则函数及其梯度，可以在统一框架下处理多种旋转准则。"
       }
     },
     "berrut_trefethen2004": {
       "note": {
         "ja": "Lagrange補間をbarycentric形式で表す数値計算法を解説した論文。補間多項式を評価するための安定で効率的な公式を示し、数値補間アルゴリズムの標準的な参考資料となる。",
-        "en": "This paper explains the barycentric formulation of Lagrange interpolation. It presents stable and efficient formulas for evaluating the interpolation polynomial and is a standard reference for numerical interpolation algorithms."
+        "en": "This paper explains the barycentric formulation of Lagrange interpolation. It presents stable and efficient formulas for evaluating the interpolation polynomial and is a standard reference for numerical interpolation algorithms.",
+        "de": "Diese Arbeit erläutert die baryzentrische Darstellung der Lagrange-Interpolation. Sie stellt stabile und effiziente Formeln zur Auswertung des Interpolationspolynoms vor und ist eine Standardreferenz für numerische Interpolationsalgorithmen.",
+        "es": "Este artículo explica la formulación baricéntrica de la interpolación de Lagrange. Presenta fórmulas estables y eficientes para evaluar el polinomio de interpolación y es una referencia estándar para los algoritmos de interpolación numérica.",
+        "fr": "Cet article présente la formulation barycentrique de l'interpolation de Lagrange. Il propose des formules stables et efficaces pour évaluer le polynôme d'interpolation et constitue une référence classique pour les algorithmes d'interpolation numérique.",
+        "ko": "이 논문은 Lagrange 보간의 바리센트릭 표현을 설명한다. 보간 다항식을 안정적이고 효율적으로 계산하는 공식을 제시하며 수치 보간 알고리즘의 표준 참고 문헌이다.",
+        "pt": "Este artigo explica a formulação baricêntrica da interpolação de Lagrange. Apresenta fórmulas estáveis e eficientes para avaliar o polinômio interpolador e é uma referência padrão para algoritmos de interpolação numérica.",
+        "zh": "本文介绍了 Lagrange 插值的重心形式，给出了稳定且高效的插值多项式求值公式，是数值插值算法的标准参考文献。"
       }
     },
     "biggerstaff_jackson2008": {
@@ -608,7 +638,13 @@
     "birch1964": {
       "note": {
         "ja": "層別化された2×2分割表における部分関連を検出する方法を扱う論文。条件付き独立性の帰無仮説を検定し、層を通じた関連が一定であるという対立仮説の下での性質を導く。",
-        "en": "This paper develops a method for detecting partial association in stratified 2×2 tables. It tests conditional independence and derives properties under an alternative in which the association is constant across strata."
+        "en": "This paper develops a method for detecting partial association in stratified 2×2 tables. It tests conditional independence and derives properties under an alternative in which the association is constant across strata.",
+        "de": "Diese Arbeit entwickelt ein Verfahren zum Nachweis partieller Assoziation in geschichteten 2×2-Kontingenztafeln. Sie prüft die Nullhypothese bedingter Unabhängigkeit und leitet Eigenschaften unter einer Alternative her, bei der die Assoziation über die Schichten hinweg konstant ist.",
+        "es": "Este artículo desarrolla un método para detectar asociación parcial en tablas de contingencia 2×2 estratificadas. Contrasta la hipótesis nula de independencia condicional y deriva propiedades bajo una alternativa en la que la asociación es constante entre los estratos.",
+        "fr": "Cet article développe une méthode de détection de l'association partielle dans des tableaux de contingence 2×2 stratifiés. Il teste l'hypothèse nulle d'indépendance conditionnelle et établit des propriétés sous une hypothèse alternative où l'association est constante d'une strate à l'autre.",
+        "ko": "이 논문은 층화된 2×2 분할표에서 부분 연관성을 탐지하는 방법을 개발한다. 조건부 독립이라는 귀무가설을 검정하고 층에 걸쳐 연관성이 일정한 대립가설 아래에서의 성질을 도출한다.",
+        "pt": "Este artigo desenvolve um método para detectar associação parcial em tabelas de contingência 2×2 estratificadas. Testa a hipótese nula de independência condicional e deriva propriedades sob uma alternativa na qual a associação é constante entre os estratos.",
+        "zh": "本文提出了在分层 2×2 列联表中检测部分关联的方法，检验条件独立的原假设，并推导在各层关联程度保持恒定的备择假设下的性质。"
       }
     },
     "bishop_fienberg_holland1975": {
@@ -632,7 +668,13 @@
     "bland_altman2007": {
       "note": {
         "ja": "同一個人から複数回得られた測定値を含む測定法比較で、一致限界を解析する方法を扱う論文。真の測定対象が時間とともに変化する場合と一定の場合を区別し、クラスター化・反復測定データへの拡張を示す。",
-        "en": "This paper addresses limits-of-agreement analysis when method-comparison data include multiple observations per individual. It distinguishes settings in which the underlying true value changes over time from those in which it remains constant and develops methods for clustered and repeated measurements."
+        "en": "This paper addresses limits-of-agreement analysis when method-comparison data include multiple observations per individual. It distinguishes settings in which the underlying true value changes over time from those in which it remains constant and develops methods for clustered and repeated measurements.",
+        "de": "Diese Arbeit behandelt die Analyse der Übereinstimmungsgrenzen, wenn der Methodenvergleich mehrere Beobachtungen je Person umfasst. Sie unterscheidet Situationen, in denen sich der zugrunde liegende wahre Wert im Zeitverlauf ändert, von solchen mit konstantem wahrem Wert, und entwickelt Verfahren für geclusterte Daten und Messwiederholungen.",
+        "es": "Este artículo aborda el análisis de los límites de concordancia cuando los datos de comparación de métodos incluyen varias observaciones por individuo. Distingue entre situaciones en las que el valor verdadero subyacente cambia con el tiempo y aquellas en las que permanece constante, y desarrolla métodos para datos agrupados y medidas repetidas.",
+        "fr": "Cet article traite de l'analyse des limites d'accord lorsque les données de comparaison de méthodes comprennent plusieurs observations par individu. Il distingue les situations où la valeur vraie sous-jacente évolue au cours du temps de celles où elle reste constante, et développe des méthodes pour les données groupées et les mesures répétées.",
+        "ko": "이 논문은 측정법 비교 자료에서 개인별 관측값이 여러 개 있는 경우 일치한계 분석을 다룬다. 실제 측정 대상의 참값이 시간에 따라 변하는 경우와 일정한 경우를 구분하고, 군집 자료 및 반복측정 자료를 위한 방법을 제시한다.",
+        "pt": "Este artigo aborda a análise dos limites de concordância quando os dados de comparação de métodos incluem várias observações por indivíduo. Distingue situações em que o valor verdadeiro subjacente muda ao longo do tempo daquelas em que permanece constante e desenvolve métodos para dados agrupados e medidas repetidas.",
+        "zh": "本文讨论测量方法比较数据中每位受试者有多次观测时的一致性界限分析，区分真实测量值随时间变化与保持不变的情形，并提出适用于聚类数据和重复测量数据的方法。"
       }
     },
     "bland1986": {
@@ -644,7 +686,13 @@
     "bland1999": {
       "note": {
         "ja": "測定法比較研究における一致限界の方法を整理した総説。差と測定値の大きさの関係、対数変換や回帰による比例誤差への対応、信頼区間、反復測定データへの拡張を扱う。",
-        "en": "A review of limits-of-agreement methods in method-comparison studies. It discusses relationships between differences and measurement magnitude, proportional bias addressed through logarithmic transformations or regression, confidence intervals, and extensions to repeated-measures data."
+        "en": "A review of limits-of-agreement methods in method-comparison studies. It discusses relationships between differences and measurement magnitude, proportional bias addressed through logarithmic transformations or regression, confidence intervals, and extensions to repeated-measures data.",
+        "de": "Ein Überblick über Verfahren zu Übereinstimmungsgrenzen in Methodenvergleichsstudien. Behandelt werden der Zusammenhang zwischen Differenzen und Messwertgröße, der Umgang mit proportionalem Bias durch logarithmische Transformationen oder Regression, Konfidenzintervalle und Erweiterungen für Messwiederholungsdaten.",
+        "es": "Revisión de los métodos de límites de concordancia en estudios de comparación de métodos. Examina la relación entre las diferencias y la magnitud de las mediciones, el tratamiento del sesgo proporcional mediante transformaciones logarítmicas o regresión, los intervalos de confianza y las extensiones para datos de medidas repetidas.",
+        "fr": "Revue des méthodes des limites d'accord dans les études de comparaison de méthodes. Elle examine la relation entre les différences et l'amplitude des mesures, le traitement du biais proportionnel au moyen de transformations logarithmiques ou de la régression, les intervalles de confiance et les extensions aux données de mesures répétées.",
+        "ko": "이 논문은 측정법 비교 연구에서 일치한계 방법을 정리한 총설이다. 측정값의 크기와 차이 사이의 관계, 로그변환이나 회귀를 통한 비례 편향의 처리, 신뢰구간 및 반복측정 자료로의 확장을 다룬다.",
+        "pt": "Revisão dos métodos de limites de concordância em estudos de comparação de métodos. Examina a relação entre as diferenças e a magnitude das medições, o tratamento do viés proporcional por transformações logarítmicas ou regressão, os intervalos de confiança e as extensões para dados de medidas repetidas.",
+        "zh": "本文综述了测量方法比较研究中的一致性界限方法，讨论差值与测量值大小之间的关系、通过对数变换或回归处理比例偏倚、置信区间，以及向重复测量数据的扩展。"
       }
     },
     "blom1958_book": {
