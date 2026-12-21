@@ -21,14 +21,14 @@
 | 判定 | 件数 | 意味 |
 |---|---|---|
 | `n/a` | 1416 | 該当しない |
-| `suspected` | 94 | 疑い |
-| `confirmed` | 55 | 確定 |
+| `suspected` | 91 | 疑い |
+| `confirmed` | 58 | 確定 |
 | `not-a-bug` | 7 | 誤りではない |
 | `undecided` | 0 | 調査中 |
 
 ## 確認
 
-確認済み 1566 件、未確認 6 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
+確認済み 1572 件、未確認 0 件 (取り込み時の分類と判定は、確認するまでは節と語からの推定です)。
 
 ## 元の節ごと (表に組み直す前の文書の節)
 
@@ -412,9 +412,9 @@
 | D1263 | 疑い | geepack |  | scaleFix が true のときの geeglm (geeglm, 1.35.1): geepack の scale.fix = TRUE は、そのヘルプページに反して、scale.value … |
 | D1274 | 疑い | glmnet |  | 係数の上下限が 0 の glmnet と、短い分割パスでの cv.glmnet (glmnet、cvGlmnet; 1.35.1): ある列の限界がちょうど 0 のとき、R はパスを fdev で終えず (fdev … |
 | D1296 | 疑い |  |  | 重み付きの rq の rho (rq, 1.35.1): R は、最小化している重み付きの目的関数ではなく、解でのチェック損失の重みなしの和を報告します (ヘルプ: "the value(s) of objective … |
-| D1567 | 疑い | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
-| D1568 | 疑い | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
-| D1569 | 疑い | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
+| D1567 | 確定 | lme4 |  | 重み 0 の行のある lmer (lmer; 1.48.0): 重み 0 の行は残差の分散が無限大で、情報を持ちません。rStats.js はその行を尤度から除きます … |
+| D1568 | 確定 | lme4 |  | 重みつき lmer の simulate (simulateLmer; 1.48.0): rStats.js はモデルのとおり行 i の残差を標準偏差 σ / √w_i で引きます。重み 0 の行は NaN … |
+| D1569 | 確定 | lme4 |  | 重みつき lmer のプロファイル (confintLmer、method profile; 1.48.0): lme4 2.0.6 の重みつきの当てはめの固定効果のプロファイル区間は誤っています: 切片は NA … |
 | D1570 | 疑い | emmeans, lmerTest |  | 重みつき lmer の Kenward-Roger (ddf: "Kenward-Roger" の lmerSummary・lmerAnova・lmerContest、kenwardRoger、lmer の当てはめの … |
 | D1093 | 疑い | lmerTest |  | ランク落ちの L と 0 でない右辺での lmerTest の contest (lmerContest, 1.35.1): lmerTest は回転した推定値 P'Lβ を P'rhs … |
 | D0574 | 疑い |  | R011 | 3 次 Hermite スプラインの 3 階微分 (splinefunH と、method: "monoH.FC" の splinefun で deriv = 3): rStats.js は数学的に正しい値、幅 h … |
@@ -608,9 +608,9 @@
 - D1263 r-bug (suspected) without a report: - **geeglm with scaleFix true** (`geeglm`, 1.35.1): geepack's scale.fix = TRUE h
 - D1274 r-bug (suspected) without a report: - **glmnet with coefficient limits of 0, and cv.glmnet on short fold paths** (`g
 - D1296 r-bug (suspected) without a report: - **rq's rho with weights** (`rq`, 1.35.1): R reports the unweighted sum of the 
-- D1567 r-bug (suspected) without a report: - **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infi
-- D1568 r-bug (suspected) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
-- D1569 r-bug (suspected) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
+- D1567 r-bug (confirmed) without a report: - **lmer with a prior weight of 0** (`lmer`; 1.48.0): a row of weight 0 has infi
+- D1568 r-bug (confirmed) without a report: - **simulate of a weighted lmer** (`simulateLmer`; 1.48.0): rStats.js draws the 
+- D1569 r-bug (confirmed) without a report: - **The profile of a weighted lmer** (`confintLmer`, method profile; 1.48.0): lm
 - D1570 r-bug (suspected) without a report: - **Kenward-Roger of a weighted lmer** (`lmerSummary`, `lmerAnova` and `lmerCont
 - D1093 r-bug (suspected) without a report: - **lmerTest's contest with a rank-deficient L and a right-hand side not 0** (`l
 - D1505 r-bug (suspected) without a report: - **integrate's message where QUADPACK stops early** (`integrate`; 1.47.0): with

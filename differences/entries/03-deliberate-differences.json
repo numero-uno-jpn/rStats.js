@@ -13904,8 +13904,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "a row of weight 0 changes lme4's estimates and gives logLik -Inf"
+        "verdict": "confirmed",
+        "basis": "From the outputs: with one weight 0 lme4's theta is 3.954 and logLik -Inf, the fit without that row theta 2.915 (experiments/w148/b3/01-lmer-weights.txt)"
       },
       "reports": [],
       "evidence": [
@@ -13914,7 +13914,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -13955,8 +13957,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "simulate ignores the prior weights of an LMM"
+        "verdict": "confirmed",
+        "basis": "From the outputs: simulate(use.u = TRUE) of a weighted fit is fitted + sigma z for every row; the sd of 4000 draws is that of unit weights (experiments/w148/b3/02-lmer-weights-downstream.txt)"
       },
       "reports": [],
       "evidence": [
@@ -13965,7 +13967,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -14005,8 +14009,8 @@
       "classification": "r-bug",
       "classSource": "manual",
       "bug": {
-        "verdict": "suspected",
-        "basis": "R's own offset refits put the limits where rStats.js has them"
+        "verdict": "confirmed",
+        "basis": "R's own refits with the coefficient held by an offset put the limits at rStats.js's, lme4's profile gives NA or narrow limits (experiments/w148/b3/05-profile-weights-check.txt)"
       },
       "reports": [],
       "evidence": [
@@ -14015,7 +14019,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -14058,7 +14064,7 @@
       "classSource": "manual",
       "bug": {
         "verdict": "suspected",
-        "basis": "the KR quantities of a weighted model are invariant under its whitening; pbkrtest's are not those"
+        "basis": "KR is invariant under the whitening of a weighted model; pbkrtest's values for weighted fits are neither those nor those of V without weights (unresolved)"
       },
       "reports": [],
       "evidence": [
@@ -14067,7 +14073,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -14119,7 +14127,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
@@ -14168,7 +14178,9 @@
       ],
       "followUp": [],
       "review": {
-        "status": "unreviewed"
+        "status": "reviewed",
+        "by": "claude",
+        "date": "2026-12-22"
       },
       "notes": "",
       "tags": [
