@@ -124,6 +124,15 @@ describe("covWt and cov2cor of data frames (1.48.0)", () => {
     expectNamed(w0.cov, fx.covwt_wt0!.value.cov, "a weight of 0");
     expectNamed(w0.cor!, fx.covwt_wt0!.value.cor, "a weight of 0, cor");
   });
+  it("no rows: a p x p matrix of 0 and centre 0; one row: NaN (experiments/w148/b9/02c-covwt-frame-edges.txt)", () => {
+    const r0 = covWt({ a: [], b: [] });
+    expect(r0).toEqual({ cov: { rowNames: ["a", "b"], colNames: ["a", "b"], values: [[0, 0], [0, 0]] }, center: [0, 0], nObs: 0 });
+    const r1 = covWt({ a: [1], b: [2] }, { cor: true });
+    expect(r1.center).toEqual([1, 2]);
+    expect([...r1.cov.values.flat(), ...r1.cor!.values.flat()].every(Number.isNaN)).toBe(true);
+    expect(covWt({})).toEqual({ cov: { rowNames: [], colNames: [], values: [] }, center: [], nObs: 0 });
+    expect(cor({ a: [1], b: [2] }).values.flat().every(Number.isNaN)).toBe(true);
+  });
   it("R's error for a string column and a missing value", () => {
     expect(() => covWt(dc)).toThrow(err("covwt_character"));
     expect(() => covWt(dn)).toThrow(err("covwt_na"));

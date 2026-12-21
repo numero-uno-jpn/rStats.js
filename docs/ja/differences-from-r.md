@@ -25,7 +25,7 @@ R の誤りかどうかの判定・R やパッケージの作者への報告・�
 - [R が不正確で、rStats.js のほうが真値に近い場合](#r-inaccurate) (236)
 - [意図的な違い](#design-choice) (650)
 - [R に合わせた挙動](#matched) (64)
-- [対応していないもの](#unsupported) (34)
+- [対応していないもの](#unsupported) (35)
 - [補足](#note) (36)
 - [付録 A: 補足と参照](#appendix-a)
 - [付録 B: 例](#appendix-b)
@@ -2311,6 +2311,14 @@ rStats.js にない R の機能。
 |---|---|---|---|---|
 | D0612 |  |  | 分布パラメータのリサイクル (`rnorm(3, mean = c(0, 10, 100))`)。 |  |
 | D0613 |  |  | R の既定以外の RNG の種類。 | R: R 本体 |
+
+<a id="unsupported-descriptive-statistics"></a>
+
+### 記述統計
+
+| 番号 | 版 | 対象 | 違い | 関連 |
+|---|---|---|---|---|
+| D1565 | 1.48.0 | データフレームとベクトル・行列を組み合わせた `cor`・`cov` | : R の `cor(d, v)` や `cor(m, d)` は、データフレームとベクトルまたは行列を一緒に受け付け、結果のデータフレームの側にだけ名前を付けます (もう一方の名前は NULL で、`[,1]` と表示されます)。rStats.js はデータフレーム同士 (`cor(d)`・`cor(d1, d2)`: 名前つきの行列) か配列同士を受け付け、組み合わせは受け付けません: TypeError ("give 'x' and 'y' both as data frames, or neither") になります。ベクトルは 1 列のデータフレームにして渡します(`cor(d, { v })`)。experiments/w148/b9/02-cor-dataframe.txt。 | 検定; R: R 本体, pROC |
 
 <a id="unsupported-data-frames"></a>
 

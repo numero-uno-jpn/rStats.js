@@ -36,3 +36,38 @@
 - 項目 3: exponentiate に対応しない結果 (metareg・metabias など、比の尺度にする値のないもの) に `exponentiate` を明示して渡したときは、
   "always" でも "never" でもエラーにする (渡さないとき・既定のときは今のまま)。対応する結果は Studio の理解では、メタ分析の結果・
   metacum・metainf・subgroup・trimfill と、1.48.0 から netmeta・netleague・netsplit。違いがあれば判断待ちに書く。
+
+### 項目 2: cor・cov・covWt・cov2cor にデータフレーム
+
+- 02-cor-dataframe.R/.txt: R の cor(d)・cov(d)・cor(d1, d2)・cov.wt(d)・cov2cor の dimnames、method・use、文字列・因子・論理の列、
+  ベクトル・行列との組み合わせ、1 列・0 行・0 列。02b: cov の y の文 (`is.numeric(y) || is.logical(y) is not TRUE`)、行数の違い
+  (`incompatible dimensions`)。02c: cov.wt の 0 行 (p × p の 0、center 0) と 1 行 (NaN)。
+  - 文: cor は "'x' must be numeric" ("'y' ..."), cov は stopifnot の "is.numeric(x) || is.logical(x) is not TRUE"、cov.wt は
+    "'x' must contain finite values only" (文字列・因子・NA)。論理の列は 0/1。
+- c01-format-named.mts: 変更前の format() は NamedMatrix を「values」の見出しの下に出し、結果の中では何も出さなかった
+  ({ cov: nm } が空)。
+- 実装: src/descriptive/cov.ts (行列の計算を matrixOf に分け、データフレームは列にしてそこへ。結果は NamedMatrix。y の位置は
+  「値がすべて配列の、空でない object」をデータフレーム、それ以外の object を選択肢とする)、src/multivariate/princomp.ts
+  (covWt のデータフレームの多重定義 → CovWtFrameResult、cov2cor の NamedMatrix の多重定義)、src/format/shape.ts (キーが
+  rowNames・colNames・values だけの object を名前つきの行列として表示)。scripts/option-keys.mjs の CONDITIONS に cov・cor を足して
+  生成の行を `isOptionsObject(y) && !isFrameArg(y)` にした。今の `cor(行列)` の戻り値 (number[][]) は変えていない。
+- c02-frames.mts/.txt: rStats.js の出力 (format で R の 02 と同じ見出し)。
+- 試験: oracle/corFrame.R → test/fixtures/corFrame.json (37 件)、test/corFrame.test.ts (値は相対 1e-14、名前、文、0 行・0 列・1 行、
+  format の見出し)。test/corFrameFuzz.test.ts: 網羅の配列 (descriptive-basic・na-vec・na-matrix・multivariate-basic) の cor・cov・
+  cov.wt・cov2cor の全件を、行列をデータフレームにして同じ数がビットまで同じ (または同じエラー) か、名前が列のものかで照合
+  (R なしの変態試験)。尺度・同順位・重み 0・NA・退化・大きな n・長さ 0 と 1 の軸はこれで覆う。
+- 差異 **D1565** (unsupported): データフレームとベクトル・行列の組み合わせ (R は受け付けてデータフレームの側だけ名前を付ける)。
+  use "everything" で欠測のある列の対角が NaN になるのは行列と同じ (D0397・D1445、データフレームでも同じ)。
+- 契約: scaffold で多重定義を足し (cor・cov は two-data-frames・data-frame、covWt・cov2cor は sig-02)、説明・semantics・errors・
+  verification (corFrame) を手で書いた。結果の欄 (covWt の cov・cor・center) の説明も合わせた。scaffold を流すとほかの塊の TSDoc の
+  変更で 38 ファイルが変わるので、それは戻した (P9 でメインのセッションが流す)。`npm run spec:validate` 通過。
+- covWt の center の既定値 true と options の既定値 {} は、scaffold が実装の本体から読めなくなった (covWtRows に移った) ので
+  手書きにした。
+- r-index: docs/r-functions.md は変わらない。api-ja-extract: この塊の分は stale 7 (cor・cov の 2 つ・grubbsTest の 3 つ)、
+  未訳 24 (cor・cov・cov2cor・covWt の新しい多重定義と CovWtFrameResult)。ほかの塊の stale 10 (croston など A1 の分)。
+  docs/ja/api の変更は戻した (訳は P9)。
+- 判断: (1) データフレームとベクトル・行列の組み合わせはエラー (推奨: 名前のない側の名前を作らずに済む。ほかの案: R と同じく受け、
+  名前のない側は "" や "[,1]" にする)。(2) y の位置の空の object {} は選択肢 (cor(d, {}) = cor(d))。(3) 網羅の配列は新しく作らず、
+  既存の配列の全件で行列の形と同じ値になることを確かめる変態試験にした (推奨: 計算は行列と同じ道を通るので、R の実行を増やさずに
+  全部の軸を覆える。ほかの案: データフレームの配列を新しく作って R で流す)。(4) cov のエラーの文は R の stopifnot の文のまま。
+  (5) covWt の center は名前のない number[] のまま (R は名前つき)。format() は名前なしで「center 3, 3.2, 5.4」と出る。

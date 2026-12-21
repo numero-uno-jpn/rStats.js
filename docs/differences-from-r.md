@@ -24,7 +24,7 @@ values give R's value, the true value where it was computed, and rStats.js's.
 - [Where R is inaccurate and rStats.js is closer to the truth](#r-inaccurate) (236)
 - [Deliberate differences](#design-choice) (650)
 - [Behaviour matched to R](#matched) (64)
-- [Not supported](#unsupported) (34)
+- [Not supported](#unsupported) (35)
 - [Notes](#note) (36)
 - [Appendix A: notes and references](#appendix-a)
 - [Appendix B: examples](#appendix-b)
@@ -2310,6 +2310,14 @@ Features of R that rStats.js does not offer.
 |---|---|---|---|---|
 | D0612 |  |  | Recycling of distribution parameters (`rnorm(3, mean = c(0, 10, 100))`). |  |
 | D0613 |  |  | RNG kinds other than R's default. | R: base R |
+
+<a id="unsupported-descriptive-statistics"></a>
+
+### Descriptive statistics
+
+| Id | Version | Subject | Difference | Related |
+|---|---|---|---|---|
+| D1565 | 1.48.0 | `cor`, `cov` of a data frame with a vector or a matrix | : R's `cor(d, v)` and `cor(m, d)` take a data frame together with a vector or a matrix and name only the data frame's side of the result (the other side's names are NULL, printed `[,1]`). rStats.js takes data frames (`cor(d)`, `cor(d1, d2)`: named matrices) or arrays, not a mix: a TypeError ("give 'x' and 'y' both as data frames, or neither"). Give the vector as a data frame of one column (`cor(d, { v })`). experiments/w148/b9/02-cor-dataframe.txt. | Hypothesis tests; R: base R, pROC |
 
 <a id="unsupported-data-frames"></a>
 

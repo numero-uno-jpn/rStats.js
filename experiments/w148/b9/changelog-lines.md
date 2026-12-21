@@ -2,7 +2,17 @@
 
 ## Added
 
+- `cor`, `cov` and `covWt` take a data frame (an object of columns), as R's `cor(d)`, `cov(d)` and `cov.wt(d)`: the
+  result is a named matrix (`rowNames`, `colNames`, `values`) named by the columns, and `cor(d1, d2)` / `cov(d1, d2)`
+  have the columns of `d1` as rows and those of `d2` as columns (requested by rStats Studio). `method`, `use` and
+  `covWt`'s weights, `cor`, `center` and `method` work as for matrices; `null` is a missing value, booleans count as 1
+  and 0, and a column with a string is R's error. `cov2cor` keeps the names of a named matrix. The array forms and their
+  results are unchanged.
+
 ## Changed
+
+- `format()` shows a named matrix (`{ rowNames, colNames, values }`, such as `alias`'s `complete` and `partial`) as a
+  table with its names; before, it was shown under the heading "values", and not at all inside another result.
 
 ## Fixed
 
@@ -11,6 +21,9 @@
   Studio). Where the one-sided p is at most 0.5 nothing changes.
 
 ## Differences
+
+- D1565: a data frame together with a vector or a matrix in `cor` and `cov` is not supported (R takes it and names only
+  the data frame's side); give the vector as a data frame of one column (unsupported).
 
 - D1564: outliers' `grubbs.test(two.sided = TRUE)` reflects a doubled p-value above 1 to 2 minus it (types 10, 11 and
   20); rStats.js does not (r-bug, confirmed; report R084 drafted, not sent).

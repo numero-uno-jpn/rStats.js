@@ -2,7 +2,7 @@
 
 Generated from the database in this directory by `node scripts/differences.mjs render`; do not edit. How the database works: [README.md](README.md). The documents: [docs/differences-from-r.md](../docs/differences-from-r.md), [viewer](../docs/differences/index.html).
 
-1564 entries (1122 list items, 442 table rows) and 84 reports.
+1565 entries (1123 list items, 442 table rows) and 84 reports.
 
 ## By class
 
@@ -13,14 +13,14 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 | `r-bug` | 137 | R (or the package) gives a wrong result: a suspected or confirmed bug; rStats.js does not imitate it |
 | `design-choice` | 650 | rStats.js deliberately differs (interface, defaults, conventions, scope, an exact method instead of an approximation) |
 | `matched` | 64 | rStats.js deliberately matches R, including R's quirks |
-| `unsupported` | 34 | a feature of R that rStats.js does not offer |
+| `unsupported` | 35 | a feature of R that rStats.js does not offer |
 | `note` | 36 | background or context, not a difference by itself |
 
 ## Bugs in R: the verdicts
 
 | Verdict | Entries | Meaning |
 |---|---|---|
-| `n/a` | 1412 | not a question of a bug in R |
+| `n/a` | 1413 | not a question of a bug in R |
 | `suspected` | 90 | an error in R is suspected (from the output; not yet confirmed) |
 | `confirmed` | 55 | an error in R confirmed (by reading R's source outside the clean room, by the maintainer, or by a fix in R) |
 | `not-a-bug` | 7 | R's behaviour is intended or defensible |
@@ -28,7 +28,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 
 ## Review
 
-1564 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
+1565 reviewed, 0 not yet (the classes and verdicts set at the import are guesses from the sections and keywords until reviewed).
 
 ## By original section (of the documents before the tables)
 
@@ -36,7 +36,7 @@ Generated from the database in this directory by `node scripts/differences.mjs r
 |---|---|---|---|---|---|---|---|---|
 | Where R is inaccurate and rStats.js is closer to the truth | 215 | 161 | 32 | 19 | 2 |  |  | 1 |
 | Where R fails and rStats.js returns a value | 262 | 8 | 232 | 13 | 9 |  |  |  |
-| Deliberate differences | 309 | 13 | 28 | 16 | 236 | 6 |  | 10 |
+| Deliberate differences | 310 | 13 | 28 | 16 | 236 | 6 | 1 | 10 |
 | Behaviour matched to R | 38 |  |  |  |  | 38 |  |  |
 | Not supported | 28 | 1 |  | 1 | 15 | 1 | 10 |  |
 | Competing risks | 15 | 1 | 3 | 1 | 10 |  |  |  |
@@ -81,10 +81,10 @@ Every entry has one or more `area:` tags: the API category of the functions it n
 | Distributions (`distributions`) | 206 | 86 | 63 | 7 | 41 | 7 | 1 | 1 |
 | Random numbers (`random-numbers`) | 44 |  | 15 |  | 26 |  | 2 | 1 |
 | Special functions (`special-functions`) | 33 | 11 | 16 |  | 2 | 4 |  |  |
-| Descriptive statistics (`descriptive-statistics`) | 66 | 8 | 21 | 3 | 28 | 5 |  | 1 |
+| Descriptive statistics (`descriptive-statistics`) | 67 | 8 | 21 | 3 | 28 | 5 | 1 | 1 |
 | Data frames (`data-frames`) | 14 |  |  | 1 | 11 |  | 2 |  |
 | Data files (`data-files`) | 20 |  | 1 | 1 | 18 |  |  |  |
-| Hypothesis tests (`hypothesis-tests`) | 188 | 40 | 47 | 22 | 66 | 10 | 1 | 2 |
+| Hypothesis tests (`hypothesis-tests`) | 189 | 40 | 47 | 22 | 66 | 10 | 2 | 2 |
 | Multiple comparisons (`multiple-comparisons`) | 30 | 4 | 7 | 1 | 16 | 1 | 1 |  |
 | Effect sizes, power and sample size (`effect-sizes-and-power`) | 54 | 9 | 21 | 5 | 19 |  |  |  |
 | Agreement, reliability and factor analysis (`agreement-reliability-and-factor-analysis`) | 35 | 7 | 6 | 3 | 17 |  | 1 | 1 |
@@ -112,7 +112,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 
 | Package | Entries | `r-inaccurate` | `r-fails` | `r-bug` | `design-choice` | `matched` | `unsupported` | `note` |
 |---|---|---|---|---|---|---|---|---|
-| `base-r` | 456 | 60 | 112 | 39 | 218 | 13 | 6 | 8 |
+| `base-r` | 457 | 60 | 112 | 39 | 218 | 13 | 7 | 8 |
 | `lme4` | 55 | 8 | 10 | 3 | 32 |  | 1 | 1 |
 | `emmeans` | 42 | 7 | 10 | 3 | 17 |  | 3 | 2 |
 | `metafor` | 41 | 11 | 9 | 2 | 13 | 5 | 1 |  |
@@ -122,7 +122,7 @@ The `pkg:` tags: the package whose behaviour is compared (`base-r` for R's base 
 | `forecast` | 23 | 1 | 2 | 7 | 9 | 2 |  | 2 |
 | `qcc` | 23 |  | 7 | 2 | 11 | 2 |  | 1 |
 | `DescTools` | 20 | 8 | 3 | 3 | 5 |  | 1 |  |
-| `pROC` | 18 | 3 | 2 | 3 | 9 |  | 1 |  |
+| `pROC` | 19 | 3 | 2 | 3 | 9 |  | 2 |  |
 | `epiR` | 17 | 6 | 1 | 4 | 6 |  |  |  |
 | `mvtnorm` | 16 | 6 | 5 |  | 5 |  |  |  |
 | `PMCMRplus` | 16 | 1 | 5 | 2 | 6 | 1 | 1 |  |
@@ -207,13 +207,13 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | `degenerate` | 252 | degenerate input: zero variance, constant data, perfect fits, singular matrices, a single group or observation, empty input | 19 | 64 | 23 | 119 | 12 | 1 | 14 |
 | `missing` | 164 | missing values (NA, NaN in data) | 1 | 59 | 16 | 73 | 11 | 2 | 2 |
 | `infinite-input` | 17 | infinite values in the data |  | 2 |  | 14 | 1 |  |  |
-| `validation` | 214 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 2 | 1 |
+| `validation` | 215 | checking of the input: what is an error in one and accepted in the other | 5 | 28 | 12 | 156 | 10 | 3 | 1 |
 | `convergence` | 242 | iterations and optimisers: where they stop, maxima, starting values | 49 | 51 | 17 | 96 | 11 | 3 | 15 |
 | `random` | 120 | random numbers: R's streams, randomised algorithms, simulations, bootstraps, permutations | 11 | 19 | 12 | 69 | 3 | 5 | 1 |
 | `exact` | 50 | exact computation where the other side approximates (exact distributions, rationals, double-double) | 21 | 8 | 3 | 13 | 4 |  | 1 |
 | `large` | 72 | large sizes: performance, memory, limits on sizes | 8 | 13 | 10 | 39 | 1 |  | 1 |
-| `interface` | 112 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 74 | 4 | 4 |  |
-| `output` | 220 | messages, warnings, printing and labels | 7 | 42 | 18 | 132 | 10 | 2 | 9 |
+| `interface` | 113 | the interface: names, arguments, options, the shape of results | 1 | 21 | 8 | 74 | 4 | 5 |  |
+| `output` | 221 | messages, warnings, printing and labels | 7 | 42 | 18 | 132 | 10 | 3 | 9 |
 | `intervals` | 148 | confidence and prediction intervals | 17 | 36 | 18 | 61 | 9 | 5 | 2 |
 | `p-values` | 101 | p-values and test statistics | 20 | 15 | 13 | 47 | 6 |  |  |
 | `r-version` | 72 | depends on the version of R or of the package | 26 | 11 | 16 | 13 | 4 |  | 2 |
@@ -271,7 +271,7 @@ The `topic:` tags: properties across areas, from fixed patterns on the text and 
 | 1.45.1 | 7 |  | 2 | 1 | 2 | 2 |  |  |
 | 1.46.0 | 7 |  | 1 |  | 5 |  | 1 |  |
 | 1.47.0 | 68 | 9 | 13 | 13 | 19 | 9 | 1 | 4 |
-| 1.48.0 | 10 | 2 | 1 | 4 | 1 | 1 |  | 1 |
+| 1.48.0 | 11 | 2 | 1 | 4 | 1 | 1 | 1 | 1 |
 
 ## Reports to R and package authors
 

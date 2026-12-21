@@ -188,7 +188,9 @@ export function covWt(x: MatrixInput | DataFrame, options: CovWtOptions = {}): C
   options = naOptions(options, ["wt", "center"]); // generated: na-normalize.mjs
   if (isFrame(x)) {
     const f = frameRows(x);
-    const r = covWtRows(f.rows, options);
+    // (the number of columns from the names: a data frame of no rows has a p x p matrix of 0, as R's,
+    // experiments/w148/b9/02c-covwt-frame-edges.txt)
+    const r = covWtRows(f.rows, options, f.names.length);
     const named = (values: number[][]): NamedMatrix => ({ rowNames: [...f.names], colNames: [...f.names], values });
     const { cor: c, ...rest } = r;
     return { ...rest, cov: named(r.cov), ...(c !== undefined && { cor: named(c) }) };
@@ -196,10 +198,10 @@ export function covWt(x: MatrixInput | DataFrame, options: CovWtOptions = {}): C
   return covWtRows(rowsOf(x, "covWt"), options);
 }
 
-function covWtRows(rows: number[][], options: CovWtOptions): CovWtResult {
+function covWtRows(rows: number[][], options: CovWtOptions, p = rows[0]?.length ?? 0): CovWtResult {
   // as R (1.35.1 fuzz1351-multivariate-basic: R stops on NA and on infinite values)
   if (rows.some((r) => r.some((v) => !Number.isFinite(v)))) throw new RangeError("'x' must contain finite values only");
-  const n = rows.length, p = rows[0]?.length ?? 0;
+  const n = rows.length;
   const method = options.method ?? "unbiased";
   if (method !== "unbiased" && method !== "ML") throw new RangeError("covWt: 'method' must be \"unbiased\" or \"ML\"");
   let w: number[];

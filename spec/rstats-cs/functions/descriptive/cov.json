@@ -171,6 +171,190 @@
         "provenance": {
           "tsSignature": "typescript"
         }
+      },
+      {
+        "id": "two-data-frames",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame: an object of numeric columns of equal length; null and NaN are missing values, booleans count as 1 and 0.",
+            "constraints": [],
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "y",
+            "position": 2,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Second data frame with the same number of rows as x.",
+            "constraints": [],
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 3,
+            "type": "cor-options",
+            "required": false,
+            "tsType": "CovOptions | undefined",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | CorMethod",
+                "default": "pearson",
+                "description": "Default `\"pearson\"`. Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "constraints": [],
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "use",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | CorUse",
+                "default": "everything",
+                "description": "Default `\"everything\"`. Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "constraints": [],
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "description": "Association method and missing-value policy.",
+            "default": {},
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(x: DataFrame, y: DataFrame, options?: CovOptions): NamedMatrix",
+        "description": "Compute the covariance matrix between the columns of two data frames (1.48.0): a named matrix whose rows are the columns of x and whose columns are the columns of y, as R's cov(d1, d2) with its dimnames.",
+        "provenance": {
+          "arguments": "typescript",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        }
+      },
+      {
+        "id": "data-frame",
+        "arguments": [
+          {
+            "id": "x",
+            "position": 1,
+            "type": "data-frame",
+            "required": true,
+            "tsType": "DataFrame",
+            "description": "Data frame: an object of numeric columns of equal length; null and NaN are missing values, booleans count as 1 and 0.",
+            "constraints": [],
+            "provenance": {
+              "id": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          },
+          {
+            "id": "options",
+            "position": 2,
+            "type": "cor-options",
+            "required": false,
+            "tsType": "CovOptions | undefined",
+            "options": [
+              {
+                "id": "method",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | CorMethod",
+                "default": "pearson",
+                "description": "Default `\"pearson\"`. Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "constraints": [],
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              },
+              {
+                "id": "use",
+                "type": "string",
+                "required": false,
+                "tsType": "(string & {}) | CorUse",
+                "default": "everything",
+                "description": "Default `\"everything\"`. Unambiguous abbreviations are accepted.",
+                "conditional": "always",
+                "constraints": [],
+                "provenance": {
+                  "default": "tsdoc",
+                  "description": "tsdoc",
+                  "id": "typescript",
+                  "required": "typescript",
+                  "tsType": "typescript",
+                  "type": "typescript"
+                }
+              }
+            ],
+            "description": "Association method and missing-value policy.",
+            "default": {},
+            "provenance": {
+              "id": "typescript",
+              "options": "typescript",
+              "position": "typescript",
+              "required": "typescript",
+              "tsType": "typescript",
+              "type": "typescript"
+            }
+          }
+        ],
+        "resultType": "typescript-type",
+        "tsSignature": "(x: DataFrame, options?: CovOptions): NamedMatrix",
+        "description": "Compute the covariance matrix among the columns of a data frame (1.48.0): a named matrix whose rows and columns are named by the columns, as R's cov(d) with its dimnames.",
+        "provenance": {
+          "arguments": "typescript",
+          "resultType": "typescript",
+          "tsSignature": "typescript"
+        }
       }
     ]
   },
@@ -185,7 +369,8 @@
       "With use everything, missing values propagate to affected entries. all.obs raises an error if any missing observation is present.",
       "complete.obs removes every row with a missing value across all variables and errors if no complete rows remain. na.or.complete uses the same row deletion but returns NaN entries when no complete rows remain.",
       "pairwise.complete.obs uses the rows complete for each pair separately and is supported only with Pearson covariance.",
-      "Unambiguous prefixes of method and use values are accepted."
+      "Unambiguous prefixes of method and use values are accepted.",
+      "Given a data frame (an object of columns; 1.48.0), the result is a named matrix (rowNames, colNames, values) named by the columns, as R's dimnames; with a second data frame y, the rows are the columns of x and the columns those of y. In a data frame, null and NaN are missing values and booleans count as 1 and 0; a column with a string is a TypeError with R's message \"is.numeric(x) || is.logical(x) is not TRUE\" (\"y\" for the second data frame). A data frame together with a vector or a matrix is a TypeError (R accepts it and names only the data frame's side)."
     ],
     "statisticalNotes": [
       "Pearson and Spearman covariance use the sample covariance convention with denominator n − 1.",
@@ -295,6 +480,33 @@
           "description": "The condition restricts a field to a finite set of named or literal choices; validate it with the function's ordinary form-choice control.",
           "provenance": "llm"
         }
+      },
+      {
+        "when": "a column of a data frame (x or y) contains a string",
+        "message": "A TypeError with R's message \"is.numeric(x) || is.logical(x) is not TRUE\" (\"y\" for the second data frame).",
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Checking every value of every column of a data frame for strings needs data inspection that the restricted preflight DSL does not offer."
+        }
+      },
+      {
+        "when": "a data frame is given together with a vector or a matrix",
+        "message": "A TypeError reports that x and y must both be data frames, or neither.",
+        "kind": "TypeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Telling a data frame from an options object in the second position needs inspection of the values of the object."
+        }
+      },
+      {
+        "when": "the columns of a data frame have different lengths",
+        "message": "A RangeError reports that all columns of a data frame must have the same length.",
+        "kind": "RangeError",
+        "preflightUnsupported": {
+          "code": "requires-computation",
+          "description": "Comparing the lengths of the columns of a data frame needs data inspection that the restricted preflight DSL does not offer."
+        }
       }
     ],
     "warnings": []
@@ -359,7 +571,8 @@
   "verification": {
     "tests": [
       "test/cor.test.ts",
-      "test/fuzz1351-descriptive-basic.test.ts"
+      "test/fuzz1351-descriptive-basic.test.ts",
+      "test/corFrame.test.ts"
     ],
     "fixtures": [],
     "oracle": [],
@@ -367,6 +580,10 @@
       {
         "test": "test/descriptive.test.ts",
         "fixture": "test/fixtures/cov.json"
+      },
+      {
+        "test": "test/corFrame.test.ts",
+        "fixture": "test/fixtures/corFrame.json"
       }
     ],
     "fuzz": [
@@ -400,7 +617,7 @@
         "Descriptive statistics"
       ],
       "examples": [
-        "```ts\ncov([1, 2, 3, 4], [2, 4, 5, 9]);       // 3.6666666666666665\ncov([[1, 2], [2, 4], [3, 5], [4, 9]]); // [[1.6666666666666667, 3.6666666666666665], [3.6666666666666665, 8.666666666666666]]\n```"
+        "```ts\ncov([1, 2, 3, 4], [2, 4, 5, 9]);       // 3.6666666666666665\ncov([[1, 2], [2, 4], [3, 5], [4, 9]]); // [[1.6666666666666667, 3.6666666666666665], [3.6666666666666665, 8.666666666666666]]\ncov({ a: [1, 2, 3, 4], b: [2, 4, 5, 9] }); // { rowNames: [\"a\", \"b\"], colNames: [\"a\", \"b\"], values: [[1.6667, 3.6667], [3.6667, 8.6667]] }\n```"
       ]
     },
     "provenance": {
