@@ -21465,25 +21465,55 @@
         "issues": [
           {
             "field": "Erratum not yet inspected",
-            "existingValue": "The 1998 article is cited as the method source, while PubMed records an ErratumIn citation (Stat Med 1999;18(10):1293) whose content has not been reviewed.",
-            "proposedValue": "Retrieve and inspect the 1999 erratum before treating the article's method-specific formulas as fully verified; record any corrected expression in the annotation.",
-            "explanation": "PubMed confirms the erratum exists but does not expose its content in the article record. This review has verified the article abstract and method scope, not the erratum's correction.",
+            "existingValue": "The 1998 article's method scope and formulas were not fully checked; PubMed records an ErratumIn citation (Stat Med 1999;18(10):1293) whose correction text has not been reviewed.",
+            "proposedValue": "The full 1998 article has now been inspected and its main method distinctions and Appendix I scope are verified. Keep the annotation in progress and its translations at needs_review until the separate 1999 correction text is obtained and checked for any affected formulas or results.",
+            "explanation": "The complete article text confirms the fixed-denominator unconditional methods for the difference of proportions, the separate conditional ratio treatment in Appendix I, and the numbering of methods 10 and 11. The correction is separately recorded by PubMed and its DOI is cited by the publisher, but the correction page itself has not been obtained. Accuracy takes priority over marking the note and translations complete.",
             "evidence": [
               {
-                "source": "PubMed / MEDLINE (original article and linked correction metadata)",
+                "source": "PubMed / MEDLINE linked correction metadata",
                 "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
                 "checkedOn": "2026-12-21",
-                "supports": "The record confirms the article's scope and explicitly lists an ErratumIn citation to Stat Med 1999;18(10):1293.",
-                "notes": ""
+                "supports": "The original article record explicitly lists an ErratumIn citation to Statistics in Medicine 1999;18(10):1293.",
+                "notes": "This confirms the correction's existence and citation but does not expose its text."
+              },
+              {
+                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
+                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+                "checkedOn": "2026-12-21",
+                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
+                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
               },
               {
                 "source": "Wiley (official journal publisher)",
                 "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
                 "checkedOn": "2026-12-21",
-                "supports": "The publisher abstract confirms that the article compares eleven methods and develops two new approaches, including a Wilson-score combination method.",
-                "notes": ""
+                "supports": "Official title, author, journal, volume, issue, pages, DOI, and abstract.",
+                "notes": "The publisher's linked correction DOI is also cited in a later Wiley article's reference list."
               }
             ]
+          }
+        ],
+        "evidence": [
+          {
+            "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
+            "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
+            "checkedOn": "2026-12-21",
+            "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
+            "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
+          },
+          {
+            "source": "PubMed / MEDLINE linked correction metadata",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/9595617/",
+            "checkedOn": "2026-12-21",
+            "supports": "The original article record explicitly lists an ErratumIn citation to Statistics in Medicine 1999;18(10):1293.",
+            "notes": "This confirms the correction's existence and citation but does not expose its text."
+          },
+          {
+            "source": "Wiley (official journal publisher)",
+            "url": "https://onlinelibrary.wiley.com/doi/10.1002/%28SICI%291097-0258%2819980430%2917%3A8%3C873%3A%3AAID-SIM779%3E3.0.CO%3B2-I",
+            "checkedOn": "2026-12-21",
+            "supports": "Official publication metadata and abstract.",
+            "notes": ""
           }
         ]
       },
@@ -21507,11 +21537,11 @@
             "explanation": "The article's main text treats the difference with fixed m and n, but Appendix I does explicitly derive ratio intervals under a distinct conditional setup with m+n fixed. Thus the source is relevant to a narrowly specified conditional ratio method, not a generic fixed-denominator ratio interval. The current crosswalk description is wrong, and `propTest.ts` implements `propTest`, not `binomRatioCI`.",
             "evidence": [
               {
-                "source": "Author-uploaded full text of Newcombe (1998)",
-                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
+                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text compares difference intervals under fixed group denominators m and n; Appendix I separately describes conditional ratio intervals when the combined denominator m+n is fixed, and methods 10–11 combine Wilson score intervals.",
-                "notes": "The original article text, including pages 874–876 and Appendix I on page 887."
+                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
+                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
               },
               {
                 "source": "rStats.js propTest implementation",
@@ -21536,11 +21566,11 @@
             "explanation": "In this paper, method 4 is the Jeffreys–Perks method; methods 10 and 11 are the Wilson-score combinations for the difference between two independent proportions. The current `propTest.ts` code instead uses a continuity-corrected Wald interval for the two-group difference and a Wilson interval for a single proportion. It does not implement methods 10 or 11, and this paper is not the source for its single-proportion Wilson interval. The code's method-4 attribution is therefore inconsistent with the cited article.",
             "evidence": [
               {
-                "source": "Author-uploaded full text of Newcombe (1998)",
-                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
+                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text compares difference intervals under fixed group denominators m and n; Appendix I separately describes conditional ratio intervals when the combined denominator m+n is fixed, and methods 10–11 combine Wilson score intervals.",
-                "notes": "The original article text, including pages 874–876 and Appendix I on page 887."
+                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
+                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
               },
               {
                 "source": "rStats.js propTest implementation",
@@ -21558,11 +21588,11 @@
             "explanation": "The article compares confidence-interval procedures; it does not introduce the Pearson equality test or an equivalence-testing procedure. The API map marks the affected APIs as scaffold, while the cited source file contains only `propTest`. The method-source role and evidence paths should distinguish interval construction from the test algorithms and from future, unimplemented APIs.",
             "evidence": [
               {
-                "source": "Author-uploaded full text of Newcombe (1998)",
-                "url": "https://www.researchgate.net/profile/Robert-Newcombe-2/publication/13687790_Interval_estimation_for_the_difference_between_independent_proportions_Comparison_of_eleven_methods/links/611a7ade0c2bfa282a4b7f2a/Interval-estimation-for-the-difference-between-independent-proportions-Comparison-of-eleven-methods.pdf",
+                "source": "Complete full-text mirror of Newcombe (1998), Statistics in Medicine 17, 873–890",
+                "url": "https://s3-us-west-2.amazonaws.com/misc.biblio/Newcombe98abOnWMWprobCI.pdf",
                 "checkedOn": "2026-12-21",
-                "supports": "The main text compares difference intervals under fixed group denominators m and n; Appendix I separately describes conditional ratio intervals when the combined denominator m+n is fixed, and methods 10–11 combine Wilson score intervals.",
-                "notes": "The original article text, including pages 874–876 and Appendix I on page 887."
+                "supports": "The main text (pp. 873–886) specifies the fixed-m and fixed-n unconditional difference methods, distinguishes methods 1–11, identifies methods 10–11 as Wilson-score combinations, and Appendix I (pp. 887–888) separately treats conditional multiplicative-scale intervals with m+n fixed.",
+                "notes": "A full scan was inspected, including the formulas and tables. The scan does not include the separate 1999 correction."
               },
               {
                 "source": "rStats.js propTest implementation",
@@ -21580,7 +21610,8 @@
               }
             ]
           }
-        ]
+        ],
+        "evidence": []
       }
     },
     "newcombe1998_independent_proportions": {
