@@ -555,11 +555,16 @@ export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepRe
   let model = current.fit;
   let fixedStep = 0;
   for (;;) {
-    const candidates = droppable(labels, keep);
+    // (the terms not contained in another are tested and listed, those of keep too, as lmerTest's table lists them; the
+    // largest p-value is looked for among the others, a term without a test (aliased: NaN) left out as R's which.max
+    // leaves out NA. 1.48.0 B3b: the terms of keep and the aliased terms had been left out of the table, and an aliased
+    // term first had ended the elimination)
+    const candidates = droppable(labels, []);
     if (candidates.length === 0) break;
     const tests = model !== undefined ? fixedTestsLmer(model, candidates) : fixedTestsLm(fit, pieces, labels, candidates);
     let worst = -1;
     tests.forEach((t, k) => {
+      if (keep.includes(candidates[k]!) || Number.isNaN(t.pValue)) return;
       if (worst < 0 || t.pValue > tests[worst]!.pValue) worst = k;
     });
     const push = (t: FixedTest, term: string, e: number): void => {
@@ -574,7 +579,7 @@ export function lmerStep(fit: LmerResult, options?: LmerStepOptions): LmerStepRe
       fixed.F.push(t.F);
       fixed.pValue.push(t.pValue);
     };
-    if (!reduceFixed || !(tests[worst]!.pValue > alphaFixed)) {
+    if (!reduceFixed || worst < 0 || !(tests[worst]!.pValue > alphaFixed)) {
       // (the final model's terms in the order of its terms)
       tests.forEach((t, k) => push(t, candidates[k]!, 0));
       break;

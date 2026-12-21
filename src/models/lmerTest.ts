@@ -265,10 +265,15 @@ export function krTTest(kr: KenwardRoger, beta: readonly number[], l: readonly n
   return { estimate, stdError, df, tValue, pValue: 2 * pt1(Math.abs(tValue), df, false, false) };
 }
 
-/** An F row with σ̂ (lmerTest's Mean Sq = F σ̂², of the scaled F under Kenward-Roger: experiments/w148/b3/03-lmertest-kr-f.txt) */
-function krRowOf(sigma: number, f: number, numDF: number, denDF: number): LmerFRow {
+/**
+ * An F row with σ̂: lmerTest's Mean Sq under Kenward-Roger is the unscaled Wald F (with the adjusted covariance) times
+ * σ̂², its F value that times pbkrtest's scaling λ (1.48.0 B3b, experiments/w148/b3b/log.md: R's Sum Sq of a 2-df term
+ * is F σ̂² NumDF / λ for λ 0.9963, 0.9961 and 0.9242; at B3's λ 0.99999 the two could not be told apart,
+ * experiments/w148/b3/03-lmertest-kr-f.txt)
+ */
+function krRowOf(sigma: number, f: number, numDF: number, denDF: number, fUnscaled = f): LmerFRow {
   const s2 = sigma * sigma;
-  return { sumSq: f * s2 * numDF, meanSq: f * s2, numDF, denDF, F: f, pValue: pf1(f, numDF, denDF, false, false) };
+  return { sumSq: fUnscaled * s2 * numDF, meanSq: fUnscaled * s2, numDF, denDF, F: f, pValue: pf1(f, numDF, denDF, false, false) };
 }
 
 /**
@@ -312,7 +317,7 @@ export function krFTest(kr: KenwardRoger, beta0: readonly number[], sigma: numbe
   }
   let f = 0;
   rotated.forEach((row, i) => (f += dot(row, beta) ** 2 / d[i]!));
-  return krRowOf(sigma, (kr.fScaling(rotated) * f) / kept, kept, kr.ddf(rotated));
+  return krRowOf(sigma, (kr.fScaling(rotated) * f) / kept, kept, kr.ddf(rotated), f / kept);
 }
 
 /** The ddf option of lmerTest's functions (internal) */
